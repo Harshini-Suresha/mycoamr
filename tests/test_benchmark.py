@@ -156,6 +156,13 @@ def test_truth_counts_caveated_match_as_true_negative():
     assert report.caveated_baits == 1
 
 
+def test_sensitivity_only_record_is_never_asserted_resistance():
+    call = annotated("D116E", score=-3)
+    assert view(call).asserted_resistance is False
+    report = evaluate([], {"r1": Observed(run="r1", calls=(view(call),))})
+    assert report.sensitivity_only == 1
+
+
 def test_truth_gap_alone_does_not_erase_the_call():
     truth = [
         TruthRow(
