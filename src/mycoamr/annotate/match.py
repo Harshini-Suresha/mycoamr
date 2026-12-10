@@ -175,6 +175,7 @@ class AnnotationReport:
     novel_in_known_gene: int = 0
     novel_in_panel_gene_absent_from_db: int = 0
     systematic_ids: int = 0
+    systematic_ids_resolved: int = 0
     no_consequence: int = 0
     gene_not_in_database: int = 0
     heterozygous: int = 0
@@ -262,12 +263,17 @@ def annotate(
     index: ResistanceIndex,
     genes_of_interest: frozenset[str] | None = None,
     restrict_to_genes_of_interest: bool = True,
+    resolver: object | None = None,
 ) -> tuple[list[AnnotatedCall], AnnotationReport]:
     """Match variants against a resistance index.
 
     Args:
         variants: from :func:`mycoamr.variants.vcf.read_vcf`.
         index: a :class:`ResistanceIndex` for the sample's species.
+        resolver: an optional :class:`mycoamr.databases.cgd.GeneResolver`.
+            Without one, systematic identifiers (``C5_00660C_A``,
+            ``orf19.922``) cannot match and are only counted and warned
+            about. With one, they are translated to gene names first.
         genes_of_interest: canonical gene names worth reporting even when the
             database has nothing for them. Defaults to the curated panel for
             the species, union the genes the database knows. Pass an empty set
@@ -313,13 +319,20 @@ def annotate(
             substitution = consequence.substitution
             assert substitution is not None  # guaranteed by substitutions()
 
-            resolved = canonical_gene(consequence.gene, index.species)
+            gene_as_called = consequence.gene
+            if looks_like_systematic_id(gene_as_called) and resolver is not None:
+                translated = resolver.gene_name_for(gene_as_called)
+                if translated:
+                    gene_as_called = translated
+                    report.systematic_ids_resolved += 1
+
+            resolved = canonical_gene(gene_as_called, index.species)
             key = (resolved, str(substitution))
             if key in seen:
                 continue
             seen.add(key)
 
-            matched = index.lookup(consequence.gene, substitution)
+            matched = index.lookup(gene_as_called, substitution)
             of_interest = resolved.upper() in {g.upper() for g in genes_of_interest}
 
             # An annotator run against the CGD reference emits systematic
@@ -346,7 +359,7 @@ def annotate(
             caveats = _caveats_for(variant, matched, zygosity)
 
             call = Call(
-                gene=consequence.gene,
+                gene=gene_as_called,
                 mutation=substitution,
                 zygosity=zygosity,
                 allele_fraction=variant.allele_fraction,

@@ -6,7 +6,7 @@ transformed in memory; none is bundled with this package, because their
 licences do not all permit redistribution of derived copies.
 """
 
-from mycoamr.databases import fungamr, notation
+from mycoamr.databases import cgd, fungamr, notation
 
 ADAPTERS = {"fungamr": fungamr}
 
@@ -25,4 +25,4 @@ def load(name: str, **kwargs):
     return ADAPTERS[name].load(**kwargs)
 
 
-__all__ = ["ADAPTERS", "fungamr", "load", "notation"]
+__all__ = ["ADAPTERS", "cgd", "fungamr", "load", "notation"]

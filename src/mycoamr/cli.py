@@ -95,13 +95,46 @@ def cmd_annotate(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
 
+    resolver = None
+    if args.cgd:
+        from mycoamr.databases import cgd
+
+        path = None if args.cgd == "fetch" else args.cgd
+        if path is None and not cgd.cache_path().exists() and not args.quiet:
+            print(
+                f"Downloading CGD {cgd.RELEASE} feature table (once).",
+                file=sys.stderr,
+            )
+        resolver = cgd.GeneResolver(path)
+        if not args.quiet:
+            r = resolver.report()
+            print(
+                f"CGD {r.release}: {r.features:,} features, "
+                f"{r.gene_names:,} gene names "
+                f"({r.aliases_naming_several_features} ambiguous aliases "
+                f"refused rather than guessed)",
+                file=sys.stderr,
+            )
+
     calls, annotation_report = annotate(
         variants,
         index,
         restrict_to_genes_of_interest=not args.all_genes,
+        resolver=resolver,
     )
 
-    if annotation_report.systematic_ids and not args.quiet:
+    if annotation_report.systematic_ids_resolved and not args.quiet:
+        print(
+            f"Resolved {annotation_report.systematic_ids_resolved} systematic "
+            f"identifier(s) to gene names via CGD.",
+            file=sys.stderr,
+        )
+
+    if (
+        annotation_report.systematic_ids
+        and not annotation_report.systematic_ids_resolved
+        and not args.quiet
+    ):
         print(
             f"warning: {annotation_report.systematic_ids} variant(s) carry "
             f"systematic feature ids (e.g. C5_00660C_A) instead of gene names. "
@@ -268,6 +301,15 @@ def build_parser() -> argparse.ArgumentParser:
             "permit INFO/AF as an allele fraction. Off by default because in "
             "most VCFs it is a population frequency, not this sample's "
             "fraction."
+        ),
+    )
+    p.add_argument(
+        "--cgd",
+        nargs="?",
+        const="fetch",
+        help=(
+            "resolve systematic identifiers (C5_00660C_A, orf19.922) via CGD. "
+            "Pass a local feature table, or no value to fetch and cache it."
         ),
     )
     p.add_argument("-q", "--quiet", action="store_true")

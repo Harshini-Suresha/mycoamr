@@ -88,7 +88,14 @@ RULES: tuple[SynonymRule, ...] = (
             "Single-copy ERG11/CYP51 in these species. 'Cyp51A' appears for "
             "C. albicans by analogy with Aspergillus naming, not because a "
             "paralogue exists. Scoped by species so that Aspergillus and "
-            "Fusarium CYP51A/B/C are never merged."
+            "Fusarium CYP51A/B/C are never merged. Note that CGD treats "
+            "'CYP51' as ambiguous, listing it as an alias of both ERG11 "
+            "(the azole target) and CYP5 (a peptidyl-prolyl isomerase, where "
+            "CYP means cyclophilin rather than cytochrome P450). This rule "
+            "is a deliberate domain override: in a resistance database a "
+            "Cyp51 row is an azole-target row, which was confirmed against "
+            "FungAMR, where Erg11 and Cyp51 rows carry the same Y132F "
+            "fluconazole evidence. GeneResolver still reports the ambiguity."
         ),
     ),
     SynonymRule(

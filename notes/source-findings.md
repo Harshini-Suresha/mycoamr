@@ -484,3 +484,113 @@ The `_A` / `_B` haplotype convention is strongly corroborated — a phased
 diploid assembly, separate A/B accessions, and `_A`/`_B` suffixed aliases in a
 real alias list — but CGD's own documentation of the convention was not read
 directly. Confirm against a CGD GFF before relying on it in anger.
+
+---
+
+## 8. CGD identifier mapping — the authoritative source, and its traps
+
+The systematic-ID problem from §7 is now resolved properly, from CGD's own
+chromosomal feature table rather than a hand-written table.
+
+**Source:** `candidagenome.org/download/chromosomal_feature_files/C_albicans_SC5314/`,
+genome version `A22-s09-m01-r01` (file dated 2026-12-06).
+Cite Skrzypek et al. 2017, *Nucleic Acids Research* 45:D592.
+
+Files available there, relevant to this project:
+
+| file | use |
+|---|---|
+| `C_albicans_SC5314_version_A22-s09-m01-r01_chromosomal_feature.tab` | **used** — features, gene names, aliases |
+| `ORF19_Assembly22_mapping.tab` | 11,923 rows, explicit orf19 → A22 → gene name |
+| `C_albicans_SC5314_haplotype_variations.tab` | not yet used; likely relevant to LOH work |
+
+Also notable: the current A21 release is `A21-s02-m09-r12`, so the
+`A21-s02-m09-r08`/`r09` versions mentioned in Scott et al. are both superseded.
+
+### 8.1 Format
+
+No header; 18 tab-separated columns, read off the data:
+
+```
+1 feature_name    C5_00660C_A
+2 gene_name       ERG11
+3 aliases         orf19.8538|ERG16|CYP51|...|C5_00660C_B|C5_00660C|CAWG_04460
+4 feature_type    ORF|Verified
+5 chromosome      Ca22chr5A_C_albicans_SC5314
+6 start  7 stop  8 strand  9 CGDID  11 description  12/13 dates  17 flag
+```
+
+Comment lines begin with `!`. 13,455 feature rows.
+
+### 8.2 Aliases cannot be inverted naively
+
+| | count |
+|---|---|
+| standard gene names | 3,425 |
+| distinct aliases | 79,991 |
+| **aliases colliding with a different gene's standard name** | **261** |
+| **aliases naming more than one feature** | **409** |
+
+**`ERG251` is one of the 261.** It is the standard name of `C4_01530C_A` *and*
+an alias of `ERG25` (`CR_02370W_A`). A naive alias map resolves `ERG251` to
+`ERG25` and silently attributes the 2025 azole-tolerance finding to the wrong
+gene. This is the single best vindication of refusing to hand-write the table
+in §7.2.
+
+So resolution is ordered and refuses rather than guesses:
+
+1. an exact **standard gene name** always wins
+2. then a **systematic feature name**, which is unique
+3. then an **unambiguous alias**
+4. an **ambiguous alias does not resolve** — the ambiguity is returned
+
+### 8.3 CGD names the A haplotype and leaves B blank
+
+| | |
+|---|---|
+| `_B` features with no gene name | **6,694 of 6,699** |
+| `_A` features with no gene name | 3,330 of 6,703 |
+
+`C5_00660C_B` is its own row, type `ORF`, on `Ca22chr5B`, with an **empty gene
+name**. So a variant called on haplotype B never reaches `ERG11` by gene name.
+
+For a zygosity-aware tool that defeats the entire purpose: a heterozygous
+variant may be called on either haplotype. `GeneResolver` therefore falls back
+to the named sibling at the same locus, and reports the haplotype separately —
+`C5_00660C_B` → `ERG11`, haplotype `B`.
+
+### 8.4 CYP51 is genuinely ambiguous, and the panel overrides it deliberately
+
+CGD lists `CYP51` as an alias of **both**:
+
+- `ERG11` (`C5_00660C_A`) — lanosterol 14-alpha-demethylase, the azole target
+- `CYP5` (`C3_06360C_A`) — a putative peptidyl-prolyl cis-trans isomerase
+
+Unrelated genes: `CYP` means cytochrome P450 in the first and cyclophilin in
+the second. `GeneResolver` reports this as ambiguous and resolves nothing.
+
+The curated rule in `panels/genes.py` still maps `cyp51 → ERG11`, as a
+**deliberate domain override**: in a resistance database a `Cyp51` row is an
+azole-target row, confirmed against FungAMR where `Erg11` and `Cyp51` rows
+carry the same Y132F fluconazole evidence (§5.3). The override is documented
+in the rule's own note so it cannot be mistaken for an oversight.
+
+### 8.5 Licence position
+
+CGD publishes no formal licence; sources describe it as freely available, and
+`license.shtml` is an empty frameset. Rather than assume, the same
+conservative pattern as FungAMR is used: pinned version, fetched at runtime
+into the user's own cache, never vendored into the distribution. That is safe
+whatever the terms turn out to be.
+
+### 8.6 Measured effect
+
+On a VCF annotated with systematic identifiers:
+
+| | without `--cgd` | with `--cgd` |
+|---|---|---|
+| `C5_00660C_A` Y132F | `[NOVEL] C5_00660C_A` | `[MATCH] ERG11` |
+| `orf19.922` A134P | `[NOVEL] orf19.922` | `[NOVEL] ERG11` |
+
+Y132F is the commonest azole resistance substitution in *C. albicans*. Without
+the mapping it is missed entirely.

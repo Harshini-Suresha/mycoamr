@@ -33,11 +33,16 @@ install it.
       what the panel and synonym rules expect — **they do not**; see
       `notes/source-findings.md` §7. Systematic ids are now detected and warned
       about loudly
-- [ ] Fetch CGD's identifier mapping file so systematic ids (`C5_00660C_A`,
-      `orf19.922`) resolve to gene names instead of only warning. Must come
-      from CGD, not be hand-written
-- [ ] Verify the Assembly 22 `_A`/`_B` haplotype convention against a real CGD
-      GFF before relying on it
+- [x] Fetch CGD's identifier mapping file so systematic ids (`C5_00660C_A`,
+      `orf19.922`) resolve to gene names instead of only warning — done from
+      CGD's own feature table, `A22-s09-m01-r01`; see
+      `notes/source-findings.md` §8
+- [x] Verify the Assembly 22 `_A`/`_B` haplotype convention — confirmed from
+      CGD's own feature table; 6,694 of 6,699 `_B` features have no gene name,
+      which the resolver now handles
+- [ ] Use `C_albicans_SC5314_haplotype_variations.tab` for the LOH work
+- [ ] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to the
+      4.3 MB feature table
 - [ ] Resolve the Scott et al. preprint status and reference-version mismatch
 - [ ] Decide the `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them
