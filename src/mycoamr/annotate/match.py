@@ -29,6 +29,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Protocol
 
 from mycoamr.model import (
     Call,
@@ -41,6 +42,18 @@ from mycoamr.panels.genes import canonical_gene, looks_like_systematic_id
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
 from mycoamr.zygosity.loh import LOHMap
+
+
+class GeneResolverLike(Protocol):
+    """What :func:`annotate` needs from a gene resolver.
+
+    A Protocol rather than the concrete class, so a caller can supply any
+    mapping from a called gene name to a canonical one without importing
+    the CGD machinery or its 4 MB feature table.
+    """
+
+    def gene_name_for(self, name: str) -> str | None:
+        ...
 
 
 class Caveat(str, Enum):
@@ -339,7 +352,7 @@ def annotate(
     index: ResistanceIndex,
     genes_of_interest: frozenset[str] | None = None,
     restrict_to_genes_of_interest: bool = True,
-    resolver: object | None = None,
+    resolver: GeneResolverLike | None = None,
     loh: LOHMap | None = None,
 ) -> tuple[list[AnnotatedCall], AnnotationReport]:
     """Match variants against a resistance index.

@@ -287,11 +287,16 @@ class GeneResolver:
         if hits:
             if len(hits) > 1:
                 return Ambiguous(query=name, candidates=tuple(sorted(hits)))
-            feature, gene = next(iter(hits))
+            # A distinct name from the `gene` bound earlier in this function:
+            # an alias can point at a feature CGD never named, and 6,694 of
+            # the _B haplotype features have no gene name at all, so this one
+            # is legitimately optional. Resolution.gene_name accepts None and
+            # best_name falls back to the systematic feature name.
+            feature, alias_gene = next(iter(hits))
             parsed = parse_systematic_name(feature)
             return Resolution(
                 query=name,
-                gene_name=gene,
+                gene_name=alias_gene,
                 feature_name=feature,
                 matched_as="alias",
                 haplotype=parsed.haplotype if parsed else None,

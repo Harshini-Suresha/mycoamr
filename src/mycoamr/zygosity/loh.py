@@ -360,7 +360,9 @@ def scan(
                 and not _is_covered(covered_regions, w.chrom, w.start, w.end)
             ),
         )
-        for w, k in zip(windows, keep)
+        # strict: keep holds one flag per window, so a length mismatch
+            # would mean candidates silently going missing.
+        for w, k in zip(windows, keep, strict=True)
         if k
     ]
     report.usable = True

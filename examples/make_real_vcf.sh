@@ -33,10 +33,24 @@ if [ ! -s ref/calb.fa ]; then
 fi
 
 echo "### [$(date +%H:%M:%S)] $RUN: resolving FASTQ URLs from ENA"
-URLS=$(curl -s --max-time 120 \
-  "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${RUN}&result=read_run&fields=fastq_ftp&format=tsv" \
-  | sed 1d | tr ';' ' ')
-[ -n "$URLS" ] || { echo "no FASTQ for $RUN"; exit 1; }
+# Two things to be careful of. ENA always prepends run_accession to the
+# requested fields, so cutting by column or stripping the header is not
+# enough -- the accession itself would be handed to curl as a URL. And the
+# endpoint intermittently answers with an HTML 500 page, which must not be
+# parsed as a URL list. So keep only tokens that actually look like ENA
+# FASTQ paths, and retry a few times.
+URLS=""
+for attempt in 1 2 3 4 5; do
+  URLS=$(curl -s --max-time 120 \
+    "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${RUN}&result=read_run&fields=fastq_ftp&format=tsv" \
+    | tr ';\t' '\n\n' \
+    | grep -E '^ftp\.sra\.ebi\.ac\.uk/.+\.fastq\.gz$' || true)
+  [ -n "$URLS" ] && break
+  echo "    ENA lookup failed (attempt $attempt), retrying"
+  sleep $((attempt * 5))
+done
+[ -n "$URLS" ] || { echo "no FASTQ URLs for $RUN after 5 attempts"; exit 1; }
+echo "    $(echo "$URLS" | wc -l | tr -d ' ') file(s) to fetch"
 
 for u in $URLS; do
   f="reads/$(basename "$u")"

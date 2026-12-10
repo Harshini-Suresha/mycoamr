@@ -294,7 +294,9 @@ def parse_mutation_field(
                 gene=g,
                 mutations=tuple(parse_token(t) for t in grp.split(",") if t.strip()),
             )
-            for g, grp in zip(genes, groups)
+            # strict: a count mismatch is rejected above; this is the second
+                # line of defence against misattributing a mutation.
+            for g, grp in zip(genes, groups, strict=True)
         )
 
     # No pipe: every mutation belongs to the single named gene, even when the

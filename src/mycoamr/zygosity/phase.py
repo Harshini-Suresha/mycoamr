@@ -93,7 +93,9 @@ class Phase(str, Enum):
 
 def is_phased(genotype: str | None) -> bool:
     """Whether a ``GT`` uses ``|`` rather than ``/``."""
-    return bool(genotype) and "|" in genotype
+    if not genotype:
+        return False
+    return "|" in genotype
 
 
 def alt_haplotypes(genotype: str | None) -> frozenset[int] | None:

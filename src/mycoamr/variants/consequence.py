@@ -149,7 +149,9 @@ def parse_ann(value: str) -> tuple[Consequence, ...]:
         parts = entry.split("|")
         if len(parts) < 11:
             continue
-        rec = dict(zip(ANN_FIELDS, parts))
+        # strict=False: SnpEff may omit trailing fields, so a short record
+            # is valid and the missing keys are simply absent.
+        rec = dict(zip(ANN_FIELDS, parts, strict=False))
         hgvs_p = rec.get("hgvs_p") or None
         out.append(
             Consequence(

@@ -227,11 +227,14 @@ def extract_allele_fraction(
     # GATK and bcftools: derive from allelic depths.
     ad = fmt.get("AD")
     if ad:
-        depths = [_to_int(d) for d in ad.split(",")]
-        if len(depths) > alt_index + 1 and all(d is not None for d in depths):
-            total = sum(depths)  # type: ignore[arg-type]
+        parsed = [_to_int(d) for d in ad.split(",")]
+        # Narrow to int before arithmetic: a single unparsable depth makes
+        # the whole AD field untrustworthy, so drop it rather than guess.
+        if len(parsed) > alt_index + 1 and None not in parsed:
+            depths = [d for d in parsed if d is not None]
+            total = sum(depths)
             if total > 0:
-                return depths[alt_index + 1] / total, AFSource.FORMAT_AD  # type: ignore[index]
+                return depths[alt_index + 1] / total, AFSource.FORMAT_AD
 
     # FreeBayes: alt and ref observation counts.
     ao, ro = fmt.get("AO"), fmt.get("RO")
@@ -374,7 +377,9 @@ def read_vcf(
             if sample_index is not None and len(cols) > 9 + sample_index:
                 keys = cols[8].split(":")
                 values = cols[9 + sample_index].split(":")
-                fmt = dict(zip(keys, values))
+                # strict=False: the VCF spec lets a sample omit trailing FORMAT
+                    # fields, so a short value list is valid.
+                fmt = dict(zip(keys, values, strict=False))
 
             for i, alt in enumerate(alts):
                 af, source = extract_allele_fraction(

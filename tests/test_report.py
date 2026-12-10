@@ -115,7 +115,7 @@ class TestTsv:
         calls, _, _ = _calls_and_reports(vcf_file)
         rows = to_tsv(calls).strip().split("\n")
         header = rows[0].split("\t")
-        values = dict(zip(header, rows[1].split("\t")))
+        values = dict(zip(header, rows[1].split("\t"), strict=True))
         assert values["af_source"] == "FORMAT/AD"
         assert values["af_measured"] == "true"
 
