@@ -28,6 +28,12 @@ from mycoamr.zygosity.thresholds import (
     ZygosityThresholds,
     get_preset,
 )
+from mycoamr.zygosity.transitions import (
+    BufferChange,
+    Transition,
+    TransitionReport,
+    compare,
+)
 
 __all__ = [
     "DEFAULT",
@@ -37,16 +43,20 @@ __all__ = [
     "PRESETS",
     "SCOTT_2025_CALLING",
     "SCOTT_2025_COUNTING",
+    "BufferChange",
     "CompoundHet",
     "LOHCandidate",
     "LOHMap",
     "LOHReport",
     "Phase",
     "PhaseReport",
+    "Transition",
+    "TransitionReport",
     "Window",
     "ZygosityThresholds",
     "alt_haplotypes",
     "analyse",
+    "compare",
     "get_preset",
     "is_phased",
     "merge_adjacent",

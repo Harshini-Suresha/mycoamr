@@ -249,6 +249,45 @@ which is the only genuinely manual step.
 
 ---
 
+## 4b. The metric, corrected by the first real pair
+
+The first version of the measurement counted **transitions**: resistance
+mutations that had a wild-type copy in the earlier isolate and lost it in the
+later one. `mycoamr.zygosity.compare` still reports that as
+`buffer_losses`, and it is the quantity the thesis most directly describes.
+
+Run on Ford patient 9, it returned **zero** — across a 1024-fold rise in MIC.
+
+The reason is not a bug. Both ERG11 resistance mutations in the resistant
+isolate were **newly acquired**: absent from the progenitor, so there was
+never a buffer to lose. One of them, K143R, arrived already homozygous. A
+metric counting only transitions scores that patient as showing nothing,
+when what actually happened is that the isolate went from no unbuffered
+resistance mutations to one.
+
+So the headline figure is **`unbuffered_after`**: how many resistance
+mutations have no wild-type copy in the later isolate, by any route. There
+are two routes to that state and they reach the same place:
+
+| route | patient 9 | reported as |
+|---|---|---|
+| a buffered mutation loses its copy | 0 | `buffer_losses` |
+| a mutation arrives already unbuffered | 1 | `acquired_unbuffered` |
+
+Patient 9 therefore reads `unbuffered_before = 0 -> unbuffered_after = 1`.
+
+This matters for how the result is interpreted, not just computed. The naive
+reading of the buffering thesis is that resistance arises when an existing
+heterozygous mutation becomes homozygous. In this patient it did not: the
+mutations were new, and one was homozygous from the start. The thesis
+survives in its real form — what matters is whether a wild-type copy is
+present — but the mechanism is acquisition, not unbuffering. Had the metric
+not been widened, the cohort analysis would have correlated MIC against a
+quantity that is zero for the clearest case in the dataset.
+
+Both figures are kept and reported separately, because which route dominates
+is itself a result.
+
 ## 5. Publishing, which costs nothing
 
 All free. None done. In order:
@@ -289,15 +328,245 @@ and a package with users.
 
 ---
 
-## 7. Order of work
+## 7. Step-by-step plan
 
-1. Finish the paired comparison in flight — the progenitor/descendant
-   control that separates strain background from acquired LOH.
-2. Publish: GitHub, Zenodo, PyPI. Cheap, and everything else compounds on it.
-3. Find out how many public isolates have both reads and an MIC. This
-   decides whether §4 is feasible, and it is a day of database work.
-4. If feasible, measure the buffering thesis. This is the contribution.
-5. LOH proximity scoring, then the atlas.
-6. R wrapper, Bioconda, JOSS.
+Each step says what to do, how to do it, what "done" looks like, and what it
+depends on. Steps marked **[ready]** can be started now.
 
-Steps 2 and 3 are independent of each other and of step 1.
+---
+
+### Step 1 — Finish patient 42, the negative control  **[ready]**
+
+**Why first.** It is the single most informative run available. Patient 42's
+MIC does not move (256 → 256) while patient 9's rose 1024-fold. If the two
+look the same, the thesis is wrong.
+
+**How.**
+
+```bash
+bash examples/make_real_vcf.sh SRR1544598 "$WORK" 7000000   # isolate 3731
+bash examples/make_real_vcf.sh SRR1544616 "$WORK" 7000000   # isolate 3733
+```
+
+Then the same comparison already run for patient 9:
+
+```bash
+python examples/compare_isolate_pair.py \
+  "$WORK/align/SRR1544598.csq.vcf" "$WORK/align/SRR1544616.csq.vcf" \
+  "3731 (MIC 256)" "3733 (MIC 256)"
+```
+
+The read cap of 7,000,000 pairs is not optional: it is what makes depth
+comparable with patient 9 (87.5x and 87.1x). Heterozygous-site density
+depends on depth, so an uncapped run would partly measure sequencing effort.
+
+**Done when** `unbuffered_after` and the LOH totals are recorded for the
+pair, next to patient 9's.
+
+**Expected if the thesis holds:** patient 42 shows little or no change in
+`unbuffered_after`, and no acquisition of LOH over resistance genes.
+
+---
+
+### Step 2 — Sequence the rest of the cohort  **[ready]**
+
+**How.** Loop the manifest. Roughly 20 minutes a run, so about 13 hours for
+the remaining 38 — run it unattended.
+
+```bash
+cut -f1 data/ford2015_cohort.tsv | tail -n +2 | while read -r acc; do
+  [ -s "$WORK/align/$acc.csq.vcf" ] || \
+    bash examples/make_real_vcf.sh "$acc" "$WORK" 7000000
+done
+```
+
+The `[ -s ... ]` guard makes it resumable, which matters over 13 hours.
+
+**Watch for:** disk. 42 runs of capped reads plus BAMs is roughly 60 GB.
+Delete each run's FASTQ and BAM once its `.csq.vcf` exists; the VCF is 20-25
+MB and is all the analysis needs.
+
+**Done when** 42 `.csq.vcf` files exist and each one's depth is logged, so
+any isolate that came out much shallower can be excluded knowingly rather
+than silently.
+
+---
+
+### Step 3 — Supply coverage, so LOH calls are not ambiguous  **[ready]**
+
+**Why.** Without it, a third of LOH candidates cannot be distinguished from
+regions no read mapped to. Over 42 isolates that ambiguity would propagate
+into every per-patient figure.
+
+**How.** The library already accepts it; only the samtools call is needed.
+
+```bash
+samtools depth -a "$WORK/align/$acc.bam" > "$WORK/align/$acc.depth"
+python -m mycoamr.cli annotate "$WORK/align/$acc.csq.vcf" \
+  --loh --phase --coverage "$WORK/align/$acc.depth"
+```
+
+Generate the depth file **before deleting the BAM** in step 2. It compresses
+well; keep it gzipped if space is tight, and note the depth file is large
+(one line per base, ~14 million lines).
+
+**Done when** every isolate's LOH report has `coverage_checked = True` and
+`uncertain_candidates = 0`.
+
+---
+
+### Step 4 — Phase each isolate, so trans compound heterozygotes are visible
+
+**Why.** `unbuffered_after` is currently a **lower bound**, and the library
+says so in `TransitionReport.caveat`. Two heterozygous mutations in trans
+leave no wild-type copy while every genotype still reads heterozygous, and
+that case is prediction 2 — the one no other tool can even identify.
+
+**How.**
+
+```bash
+python examples/readbacked_phase.py \
+  "$WORK/align/$acc.bam" "$WORK/ref/calb.fa" \
+  "$WORK/align/$acc.csq.vcf" "$WORK/align/$acc.phased.vcf" \
+  ERG11,ERG3,ERG251,TAC1,MRR1,UPC2,CDR1,CDR2,MDR1,FKS1,FUR1,FCY1,FCY2
+```
+
+Then run the analysis on the `.phased.vcf` rather than the `.csq.vcf`.
+
+**Expect partial success.** The script now reports the fragment-length
+distribution and says, per unresolved pair, whether it was within or beyond
+reach. Pairs further apart than the 90th-percentile insert size cannot be
+phased from short reads at all. Record how many pairs resolved; that number
+is the honest ceiling on prediction 2.
+
+**Depends on** step 2 keeping the BAMs until phasing has run.
+
+---
+
+### Step 5 — Build the cross-patient analysis
+
+**Why.** This is the measurement. Everything before it is preparation.
+
+**How.** A new script, `examples/buffering_cohort.py`, which for each of the
+10 patients with a serial series:
+
+1. reads the manifest to get that patient's runs and MICs;
+2. takes the lowest-MIC isolate as the baseline and the highest as the
+   endpoint;
+3. runs `mycoamr.zygosity.compare` on the pair;
+4. records `mic_fold_change` and `unbuffered_after - unbuffered_before`,
+   plus `loh_bp` for each isolate.
+
+Then a rank correlation across the 10 patients:
+
+```python
+from scipy.stats import spearmanr
+rho, p = spearmanr(mic_fold_changes, unbuffered_deltas)
+```
+
+**Use the rank correlation, not a two-group test.** The cohort is a gradient
+(1x, 2x, 3x, 6x, 16x, 24x, 64x, 64x, 384x, 1024x), so Spearman on
+log-fold-change needs no threshold and is more powerful than splitting at
+one. Add `scipy` to the dev dependencies; it is not needed by the library
+itself and must not become a runtime dependency.
+
+**Done when** there is one table of 10 rows and one scatter plot of MIC
+fold-change against change in unbuffered count.
+
+**Report the effect size and confidence interval whichever way it falls.**
+With n = 10, only a strong effect will reach significance, so a null result
+must be reported as an effect-size estimate with a power calculation saying
+what cohort would settle it — not as "no effect".
+
+---
+
+### Step 6 — Sensitivity checks, decided before looking at step 5
+
+Write these down now so they cannot be chosen to suit the result. Re-run
+step 5 with each exclusion and report all of them:
+
+| exclusion | why | rows affected |
+|---|---|---|
+| drop patient 1 | its `TWTC` isolate mapping is inferred, not stated by the paper | 16 isolates, the largest series |
+| drop strain 15 | treated with clotrimazole; Table 1 does not say which drug its MIC measures | 1 isolate |
+| drop isolates below 40x | shallow calling inflates heterozygous miscalls | unknown until step 2 |
+| use the second-highest MIC as endpoint | tests sensitivity to one extreme isolate | patients with 3+ isolates |
+
+**The headline result is the one with no exclusions.** These are reported
+alongside it, not substituted for it.
+
+---
+
+### Step 7 — Add the Scott et al. cohort
+
+**Why.** It roughly triples the sample: 101 isolates, 55 patients, 19 with
+serial isolates, against Ford's 10. It also supplies a tolerance phenotype
+Ford does not have.
+
+**How.** Find the BioProject for *Microb Genom* 2026;12(2),
+doi:10.1099/mgen.0.001659, then transcribe its MIC table the same way Ford's
+was, into `data/scott2026_cohort.tsv` with the same provenance columns. Check
+whether its runs carry the paper's isolate labels in the ENA `strain` field,
+as Ford's do — if they do not, the join needs the paper's supplementary
+mapping and that is the step's real cost.
+
+**Note the design difference.** Scott et al. report a heterozygous ERG251
+variant driving *tolerance*, not resistance. Tolerance is supra-MIC growth
+and is not what an MIC measures, so do not pool it with the MIC analysis;
+treat it as a separate question.
+
+---
+
+### Step 8 — Publish the library and the finding together
+
+**Why last.** A tool that arrives with a result is far stronger than a bare
+tool, and nothing is lost by waiting: the git history timestamps priority,
+and the repository is private until you choose otherwise.
+
+**How, in order.**
+
+1. Make the repository public.
+2. Enable the Zenodo GitHub integration, then cut a tag — this mints the
+   DOI. Do this *before* PyPI so the DOI can be cited in the release.
+3. `python -m build && python -m twine upload dist/*` for PyPI. Reserve the
+   name first if that is a worry.
+4. A Bioconda recipe, which is how this field actually installs software.
+5. A thin R wrapper over `reticulate`, which roughly doubles the audience in
+   clinical mycology.
+6. JOSS, which reviews the software rather than the novelty, so it is
+   citable without being a results paper.
+
+**Before step 8:** re-read `CHANGELOG.md`'s Known limits and check each one
+is still accurate. Publishing a stale limitation is worse than publishing
+none.
+
+---
+
+### What is already done
+
+- The library, 494 tests, `mypy` and `ruff` clean.
+- `mycoamr.zygosity.compare`, which produces `unbuffered_after` — the
+  quantity step 5 correlates. Built, tested, and already corrected once by
+  real data: see §4b.
+- `data/ford2015_cohort.tsv`, the full Ford cohort with provenance.
+- Patient 9, end to end, with all three predictions confirmed.
+
+---
+
+## 8. Dependency order, at a glance
+
+```
+Step 1 (patient 42)  ---------------------+
+Step 2 (sequence 38 more) --+             |
+                            +--> Step 3 (coverage) --+
+                            +--> Step 4 (phase) -----+--> Step 5 (analysis)
+                                                          |
+                                                          +--> Step 6 (sensitivity)
+                                                          +--> Step 7 (Scott cohort)
+                                                                    |
+                                                                    +--> Step 8 (publish)
+```
+
+Steps 1 and 2 are independent and can run together. Step 5 is the only step
+that produces a result; everything before it is preparation and everything
+after it is extension.
