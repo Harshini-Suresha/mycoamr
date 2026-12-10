@@ -86,11 +86,20 @@ def classify(counts, min_reads=5):
 
 
 def main():
-    bam, ref, vcf_in, vcf_out, target_genes = (
-        sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4],
-        set(sys.argv[5].split(",")),
+    if len(sys.argv) < 5:
+        print(
+            "usage: readbacked_phase.py BAM REF VCF_IN VCF_OUT "
+            "[GENE,GENE,...]\n\n"
+            "Measures phase from the reads for heterozygous variant pairs in "
+            "the named genes\nand writes a phased VCF that mycoamr can read. "
+            "Needs samtools on PATH.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    bam, ref, vcf_in, vcf_out = sys.argv[1:5]
+    target_genes = (
+        set(sys.argv[5].split(",")) if len(sys.argv) > 5 else None
     )
-    sys.path.insert(0, "/Users/harshinisuresha/Desktop/new and unique/mycoamr/src")
     from mycoamr.model import Zygosity
     from mycoamr.panels import canonical_gene
     from mycoamr.variants import read_vcf
@@ -104,7 +113,7 @@ def main():
             if c.substitution is None or not c.gene:
                 continue
             g = canonical_gene(c.gene, "Candida albicans")
-            if g in target_genes:
+            if target_genes is None or g in target_genes:
                 by_gene[g].append(v)
                 break
 
