@@ -40,7 +40,11 @@ install it.
 - [x] Verify the Assembly 22 `_A`/`_B` haplotype convention — confirmed from
       CGD's own feature table; 6,694 of 6,699 `_B` features have no gene name,
       which the resolver now handles
-- [ ] Use `C_albicans_SC5314_haplotype_variations.tab` for the LOH work
+- [x] LOH scanning — done, but **not** from
+      `C_albicans_SC5314_haplotype_variations.tab`: that file lists every
+      variation twice, has empty allele and feature columns, and covers under
+      5% of heterozygous positions. Computed from the sample's own
+      heterozygosity density instead; see `notes/source-findings.md` §10.4
 - [ ] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to the
       4.3 MB feature table
 - [ ] Resolve the Scott et al. preprint status and reference-version mismatch
@@ -49,8 +53,8 @@ install it.
 - [x] Add panels for a second species so the design is proven beyond one
       organism — *A. fumigatus* added; it exposed two real bugs, see
       `notes/source-findings.md` §9
-- [ ] Add *C. auris* (1,033 FungAMR records) and *N. glabratus* (2,895) — both
-      have good coverage and neither needs new machinery now
+- [x] Add *C. auris* (1,033 FungAMR records) and *N. glabratus* (2,895) —
+      done; four panels now, and *C. albicans* is the only diploid of the four
 - [ ] Type-check and lint clean (`mypy`, `ruff`)
 - [ ] README badge, changelog, contribution note
 

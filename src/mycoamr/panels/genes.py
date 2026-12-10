@@ -122,7 +122,9 @@ RULES: tuple[SynonymRule, ...] = (
 #: Names that look like aliases but are distinct genes. Listed explicitly so
 #: that a future broadening of the rules cannot quietly swallow them.
 KNOWN_PARALOGS: dict[str, tuple[str, ...]] = {
-    "aspergillus fumigatus": ("Cyp51A", "Cyp51B"),
+    "nakaseomyces glabratus": ("Fks1", "Fks2", "Fks3"),
+    "saccharomyces cerevisiae": ("Fks1", "Fks2"),
+    "aspergillus fumigatus": ("Cyp51A", "Cyp51B", "Hmg1", "Hmg2"),
     "aspergillus flavus": ("Cyp51A", "Cyp51B", "Cyp51C"),
     "fusarium graminearum": ("Cyp51A", "Cyp51B"),
 }

@@ -697,3 +697,97 @@ these same genes.
 `Hmg1` matters disproportionately: **20–50% of azole-resistant clinical
 isolates carry no Cyp51A mutation**, so a Cyp51A-only panel would miss a large
 share of resistance.
+
+---
+
+## 10. Two more panels, and LOH
+
+### 10.1 All four species, and why the diploid case is the gap
+
+| species | ploidy | genes | note |
+|---|---|---|---|
+| *Candida albicans* | **2** | 14 | obligate heterozygous diploid |
+| *Aspergillus fumigatus* | 1 | 10 | Cyp51A/B paralogues, TR34/TR46 |
+| *Candidozyma auris* | 1 | 11 | plastic karyotype, aneuploidy route |
+| *Nakaseomyces glabratus* | 1 | 12 | Fks1/2/3 paralogues, Msh2 hypermutator |
+
+*C. albicans* is the **only diploid of the four**, which is the clearest
+statement yet of why the diploid case is underserved: most well-studied
+fungal pathogens are haploid, so tooling built for them does not need
+zygosity, and tooling built for them is what exists.
+
+The literature states the mechanism directly: *C. auris* is haploid, so SNVs
+act faster on adaptation, because **in diploid *C. albicans* recessive
+mutations are initially buffered by the other homologue**. That buffering is
+exactly what this package tracks, and exactly what LOH removes.
+
+### 10.2 Species-specific findings worth encoding
+
+- ***N. glabratus* Erg11 is minor**: 41 records against Pdr1's 1,232. An
+  ERG11-centric panel would miss most azole resistance in this species.
+  Resistance here is dominated by the Pdr1 transcription factor and efflux.
+- ***N. glabratus* Fks2 outweighs Fks1**: 862 records to 396. They are
+  genuine paralogues, so merging them would misattribute the *commoner*
+  mechanism to the wrong gene. Fks1/Fks2/Fks3 are now in `KNOWN_PARALOGS`,
+  as are *S. cerevisiae* Fks1/Fks2.
+- ***N. glabratus* Msh2** (204 records) is mismatch repair: loss causes
+  hypermutation, raising the *rate* of resistance acquisition rather than
+  conferring resistance. A hit there is a risk signal, not a resistance call,
+  and the panel says so.
+- ***C. auris* Tac1B** is not *C. albicans* TAC1. The names must not merge.
+
+### 10.3 A latent bug the panel tests caught
+
+Panel gene names must survive `canonical_gene()`, or a lookup canonicalises
+the query and never matches the panel entry. Three names failed:
+
+```
+Candidozyma auris        Erg11 -> ERG11
+Nakaseomyces glabratus   Erg11 -> ERG11
+Nakaseomyces glabratus   Fcy1  -> FCY1
+```
+
+Both species are in the single-copy ERG11 scope, and *N. glabratus* is in the
+FCY1 rule's scope, so those genes canonicalise to upper case while the panel
+spelled them in title case. Silent non-matching. Fixed, and a test now
+asserts the invariant for every panel.
+
+### 10.4 LOH: why CGD's haplotype file was rejected
+
+`C_albicans_SC5314_haplotype_variations.tab` was the obvious source and was
+checked first. It is **not fit for the purpose**:
+
+| property | finding |
+|---|---|
+| rows | 5,156, but **every variation is listed twice** → 2,578 distinct |
+| change types | 5,148 substitutions, 6 deletions, 2 insertions |
+| `Hap A Seq` / `Hap B Seq` | **empty throughout** |
+| `Affected Features` | **empty throughout** |
+| density | one marker per ~5,702 bp |
+
+Against a real heterozygous SNP roughly every 267 bp in *C. albicans*, that is
+**under 5% coverage**, with no alleles and no gene attribution. A reference
+marker panel that sparse cannot support window-level LOH calling.
+
+### 10.5 LOH from the sample's own heterozygosity
+
+So LOH is computed from the sample instead: heterozygous fraction per 10 kb
+window, compared against the genome-wide median, flagging windows at or below
+20% of it. That is also how Scott et al. approached it, and it is the reason
+`SCOTT_2025_COUNTING` exists as a separate narrower window from the
+variant-calling one — it is now used for exactly the statistic it was
+published for, rather than sitting unused.
+
+**The scan refuses rather than guessing**, and `usable=False` is kept distinct
+from "no LOH found":
+
+- **haploid species** — "there is no heterozygosity to lose"
+- **too few markers** — "LOH needs genome-wide variants; a VCF restricted to
+  resistance genes cannot support it"
+- **median heterozygous fraction of zero** — "either this is not a
+  heterozygous diploid, or the VCF was produced in haploid mode"
+
+Verified on a synthetic genome-wide VCF with a seeded tract at
+`chr3:100000-200000`: recovered exactly, with no false positives on the same
+genome without a tract. Adjacent candidate windows merge into tracts, since
+LOH occurs as tracts rather than isolated windows.

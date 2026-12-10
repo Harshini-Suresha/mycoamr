@@ -274,9 +274,200 @@ ASPERGILLUS_FUMIGATUS = Panel(
 )
 
 
+CANDIDOZYMA_AURIS = Panel(
+    species="Candidozyma auris",
+    ploidy=1,
+    note=(
+        "Haploid, with a highly plastic karyotype of five to seven "
+        "chromosomes that can rearrange within a short time under stress. "
+        "Because it is haploid, a single substitution is not buffered by a "
+        "second homologue the way a recessive mutation is in diploid "
+        "C. albicans, so SNVs act faster. Aneuploidy is a documented "
+        "resistance route: experimentally evolved fluconazole-resistant "
+        "strains carry an extra chromosome V. Formerly Candida auris."
+    ),
+    genes=(
+        PanelGene(
+            name="ERG11",
+            drug_classes=frozenset({AZOLES}),
+            role="lanosterol 14-alpha-demethylase; the azole target",
+            source="FungAMR PMID:29593275 (413 records)",
+        ),
+        PanelGene(
+            name="Fks1",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role="1,3-beta-glucan synthase; the echinocandin target",
+            source="FungAMR PMID:35770999 (176 records)",
+        ),
+        PanelGene(
+            name="Fcy1",
+            drug_classes=frozenset({FLUCYTOSINE}),
+            role="cytosine deaminase",
+            source="FungAMR PMID:35770999 (74 records)",
+        ),
+        PanelGene(
+            name="Cdr1",
+            drug_classes=frozenset({AZOLES}),
+            role="ABC transporter efflux pump; a dominant azole route here",
+            source="FungAMR PMID:35770999 (70 records)",
+        ),
+        PanelGene(
+            name="Erg6",
+            drug_classes=frozenset({POLYENES, AZOLES}),
+            role="sterol 24-C-methyltransferase; amphotericin B resistance",
+            source="FungAMR PMID:39472696 (68 records)",
+        ),
+        PanelGene(
+            name="Erg3",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="C-5 sterol desaturase",
+            source="FungAMR PMID:39472696 (40 records)",
+        ),
+        PanelGene(
+            name="Ncp1",
+            drug_classes=frozenset({POLYENES, AZOLES}),
+            role="NADP-cytochrome P450 reductase; partners Erg11",
+            source="FungAMR PMID:39472696 (36 records)",
+        ),
+        PanelGene(
+            name="Fur1",
+            drug_classes=frozenset({FLUCYTOSINE}),
+            role="uracil phosphoribosyltransferase",
+            source="FungAMR PMID:35770999 (29 records)",
+        ),
+        PanelGene(
+            name="Tac1B",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "transcription factor controlling CDR1. Note the B: this is "
+                "not C. albicans TAC1, and the names must not be merged"
+            ),
+            source="FungAMR PMID:33820824 (12 records)",
+        ),
+        PanelGene(
+            name="Erg10",
+            drug_classes=frozenset({POLYENES}),
+            role="acetyl-CoA acetyltransferase",
+            source="FungAMR PMID:39472696 (10 records)",
+        ),
+        PanelGene(
+            name="Hmg1",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="HMG-CoA reductase",
+            source="FungAMR PMID:39472696 (10 records)",
+        ),
+    ),
+)
+
+
+NAKASEOMYCES_GLABRATUS = Panel(
+    species="Nakaseomyces glabratus",
+    ploidy=1,
+    note=(
+        "Haploid and prone to multidrug resistance. Two features shape this "
+        "panel. FKS1, FKS2 and FKS3 are distinct paralogues, and FKS2 carries "
+        "more echinocandin evidence than FKS1 here, so merging them would "
+        "misattribute the commoner mechanism. MSH2 is a mismatch-repair gene: "
+        "loss gives a hypermutator phenotype that accelerates resistance "
+        "acquisition rather than conferring it directly. Formerly Candida "
+        "glabrata."
+    ),
+    genes=(
+        PanelGene(
+            name="Pdr1",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "transcription factor; gain of function upregulates efflux. "
+                "The dominant azole route in this species by record count"
+            ),
+            source="FungAMR PMID:35577042 (1,232 records)",
+        ),
+        PanelGene(
+            name="Fks2",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role=(
+                "1,3-beta-glucan synthase paralogue; carries more "
+                "echinocandin evidence here than FKS1"
+            ),
+            source="FungAMR PMID:24126582 (862 records)",
+        ),
+        PanelGene(
+            name="Fks1",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role="1,3-beta-glucan synthase; distinct gene from FKS2",
+            source="FungAMR PMID:24126582 (396 records)",
+        ),
+        PanelGene(
+            name="Msh2",
+            drug_classes=frozenset({AZOLES, ECHINOCANDINS}),
+            role=(
+                "DNA mismatch repair; loss causes hypermutation. Raises the "
+                "RATE of resistance acquisition rather than conferring "
+                "resistance itself, so a hit here is a risk signal, not a "
+                "resistance call"
+            ),
+            source="FungAMR PMID:35577042 (204 records)",
+        ),
+        PanelGene(
+            name="ERG11",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "azole target. Notably minor here: 41 records against Pdr1's "
+                "1,232, so an ERG11-centric panel would miss most resistance"
+            ),
+            source="FungAMR PMID:19196495 (41 records)",
+        ),
+        PanelGene(
+            name="Erg3",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="C-5 sterol desaturase",
+            source="FungAMR PMID:37233226 (20 records)",
+        ),
+        PanelGene(
+            name="Erg6",
+            drug_classes=frozenset({POLYENES, AZOLES}),
+            role="sterol 24-C-methyltransferase",
+            source="FungAMR PMID:37233226 (12 records)",
+        ),
+        PanelGene(
+            name="Cdr1",
+            drug_classes=frozenset({AZOLES}),
+            role="ABC transporter efflux pump, regulated by Pdr1",
+            source="FungAMR PMID:25132632 (10 records)",
+        ),
+        PanelGene(
+            name="Erg4",
+            drug_classes=frozenset({POLYENES}),
+            role="sterol C-24 reductase",
+            source="FungAMR PMID:37233226 (9 records)",
+        ),
+        PanelGene(
+            name="Fks3",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role="third glucan synthase paralogue",
+            source="FungAMR PMID:37233226 (6 records)",
+        ),
+        PanelGene(
+            name="FCY1",
+            drug_classes=frozenset({FLUCYTOSINE}),
+            role="cytosine deaminase",
+            source="FungAMR PMID:20823283 (8 records)",
+        ),
+        PanelGene(
+            name="Fur1",
+            drug_classes=frozenset({FLUCYTOSINE}),
+            role="uracil phosphoribosyltransferase",
+            source="FungAMR PMID:20823283 (8 records)",
+        ),
+    ),
+)
+
+
 PANELS: dict[str, Panel] = {
     "candida albicans": CANDIDA_ALBICANS,
     "aspergillus fumigatus": ASPERGILLUS_FUMIGATUS,
+    "candidozyma auris": CANDIDOZYMA_AURIS,
+    "nakaseomyces glabratus": NAKASEOMYCES_GLABRATUS,
 }
 
 
