@@ -85,6 +85,33 @@ provenance-carrying output.
 building a new resistance database (use FungAMR, MARDy, CanDRes); phenotype or
 MIC prediction.
 
+## Validated against real sequencing data
+
+Not only synthetic fixtures. The package has been run end to end on public
+SRA data aligned and called with standard tools:
+
+```
+bwa mem -> samtools sort -> bcftools mpileup/call -> bcftools csq -> mycoamr
+```
+
+On *C. albicans* SC5314 (`SRR1635038`, 25.8x, 85,326 variants):
+
+- allele fraction measured for **100%** of variants from `FORMAT/AD`
+- heterozygous density **1 per 171 bp** against a literature figure of ~267
+- the NCBI reference calls the echinocandin target **`GSC1`**, not FKS1, and
+  calls FCY1 `FCA1`; both resolved, so 22 variants that would otherwise have
+  matched nothing were matched
+- two ERG11 polymorphisms in this **susceptible** strain matched resistance
+  records and were correctly flagged `conflicting_evidence` rather than
+  reported as resistance
+
+It also exposed a real bug: the LOH scan had compared the *fraction* of
+variant sites that were heterozygous, which cannot work, because a VCF holds
+only variant sites and 97.9% of them were heterozygous. An LOH tract is the
+*absence* of heterozygous calls. See `notes/source-findings.md` §11.
+
+Reproduce with `examples/make_real_vcf.sh` and `examples/validate_real_vcf.py`.
+
 ## Install
 
 ```bash
