@@ -36,6 +36,22 @@ dataset is not attached.
 Publishing each batch's output as a Kaggle Dataset and attaching it to the
 next run is the tidiest way to accumulate all three in one place.
 
+### Reads come over HTTPS, not FTP
+
+Kaggle blocks outbound plain FTP, and ENA's portal API intermittently
+answers with an HTML 500 — it did for a whole run. The notebook therefore
+checks ENA's deterministic path first:
+
+```
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/004/SRR1548194/SRR1548194_1.fastq.gz
+```
+
+The bucket is the accession's last digit, zero-padded to three. Both mates
+are HEAD-checked, and the portal API is only a fallback for runs submitted
+under non-standard names. Downloads go to a `.part` file and must pass
+`gzip -t` before they are renamed, so a truncated read cannot enter the
+pipeline.
+
 ## Why the batches
 
 38 isolates at roughly 20 minutes each is about 13 hours, past the 12-hour
