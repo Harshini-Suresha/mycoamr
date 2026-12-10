@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mycoamr"
+version = "0.0.1.dev0"
+description = "Ploidy-aware annotation of fungal antimicrobial resistance variants"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Harshini Suresha" }]
+keywords = ["bioinformatics", "fungal", "antimicrobial-resistance", "candida", "zygosity"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "pandas>=2.0",
+    # "pysam>=0.22",  # re-add when variants/ is implemented
+    "platformdirs>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+mycoamr = "mycoamr.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Harshini-Suresha/mycoamr"
+Issues = "https://github.com/Harshini-Suresha/mycoamr/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mycoamr"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

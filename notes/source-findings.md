@@ -1,0 +1,218 @@
+# Source findings
+
+What I learned from reading the primary sources, before writing code.
+Everything here is verified against the actual data or paper text, not summaries.
+
+---
+
+## 1. FungAMR — the real schema
+
+Cloned from `github.com/Landrylab/FungAMR`. Published as Bédard et al. 2025,
+*Nature Microbiology*, DOI 10.1038/s41564-025-02084-7.
+
+Files: `FungAMR_070425.{csv,tsv,xlsx}` (~14 MB), plus `drugs_class.csv`,
+`genes_class.csv`, `species_class.csv`.
+
+**35,792 data rows, 30 columns:**
+
+```
+first author name, journal, year, pubmedid, species, gene or protein name,
+drug, mutation, confidence score, MIC, strain origin if available, notes,
+clinical_outcome, species_synonyms, ortho_homolog, drug_usage, host,
+Strongest resistance evidence reported, Strongest sensitivity evidence reported,
+ortho_mut, ortho_res, mutation_type, mutation_composition,
+accession number for protein name, source of accession number, strain_ID,
+curator, ref_seq_uniprot_accession, Verification, ID
+```
+
+Note the column names are inconsistent: some spaced, some snake_case, one
+with a trailing conditional phrase. The adapter must normalise these.
+
+### 1.1 LICENSE — this constrains the design
+
+**CC BY-NC-ND 4.0** (Attribution–NonCommercial–**NoDerivatives**).
+
+NoDerivatives means we **cannot ship a transformed copy** of FungAMR inside the
+package. Consequences:
+
+- Fetch at runtime from the upstream repo, transform in memory
+- Never vendor a normalised dump into the distribution
+- Cache locally in the user's own directory, not in the wheel
+- Document this clearly for users
+- If redistribution ever becomes necessary, contact `fungamr.db@gmail.com`
+
+This is a design constraint, not a detail. It shapes `mycoamr.databases`.
+
+### 1.2 mutation_type distribution
+
+| type | n |
+|---|---|
+| SNPs | 33,699 |
+| CNVs | 638 |
+| Tandem repeats | 550 |
+| Loss of function | 437 |
+| Indels | 417 |
+| Others | 51 |
+
+### 1.3 Confidence score
+
+Signed scale. **Sign** = direction (positive → resistance, negative →
+sensitivity). **Magnitude** = evidence strength, where 1 is strongest and 8
+weakest.
+
+| score | meaning |
+|---|---|
+| 1 | mutation created in same susceptible background, effect confirmed |
+| 2 | expressed in another species, possibly non-endogenous expression |
+| 3 | quantified by bulk competition assay (e.g. deep mutational scanning) |
+| 4 | from experimental evolution, high frequency across replicates |
+| 5 | gene deletion causes resistance |
+| 6 | overexpression or duplication causes resistance |
+| 7 | GWAS / QTL population association |
+| 8 | found in a resistant natural isolate, no further validation |
+
+**Observed distribution is lopsided:** `-3.0` accounts for 19,522 of 35,792
+rows. The database is dominated by *negative* deep-mutational-scanning results.
+The headline "35,792 entries" is therefore not 35,792 resistance observations —
+most are evidence that a mutation does *not* confer resistance.
+
+Anyone reporting coverage from this database without separating by sign and
+magnitude will mislead themselves. `mycoamr` should surface sign and strength
+on every call.
+
+### 1.4 Mutation notation
+
+**SNPs** use a simple one-letter amino acid format, not HGVS:
+
+```
+G1262A   E133D   A189V   H6N   H6Y
+```
+
+**Non-SNP entries are free text and inconsistent.** Real examples:
+
+```
+126 aa deletion
+Aneuploidy
+Chr(i(5R))
+Chr1 right arm duplication
+Chr1 segmental aneuploidy
+Chr10x2|Chr4x2
+Chr13x1|Chr6x2
+A27T|Duplication|F635del|D367V|F191del
+```
+
+Pipe-delimited compound entries mixing substitutions, deletions and
+duplications. There is no parser for this today. Writing one, with a typed
+normalised representation, is a genuine contribution of this package.
+
+### 1.5 Species coverage
+
+| species | n |
+|---|---|
+| *Candida albicans* | 24,284 |
+| *Saccharomyces cerevisiae* | 5,122 |
+| *Nakaseomyces glabratus* | 2,050 |
+| *Aspergillus fumigatus* | 1,508 |
+| *Candidozyma auris* | 652 |
+| *Pneumocystis jirovecii* | 396 |
+
+*C. albicans* is 68% of the database — the diploid species whose zygosity the
+existing tools handle worst. That alignment is favourable.
+
+Note *Candidozyma auris* and *Nakaseomyces glabratus* are the renamed
+*C. auris* and *C. glabrata*. Synonym handling is required; there is a
+`species_synonyms` column to lean on.
+
+### 1.6 ERG251 is absent
+
+```
+$ awk -F'\t' '$6 ~ /ERG251/' FungAMR_070425.tsv   # no rows
+```
+
+The variant shown in 2025 to drive azole tolerance is **not in FungAMR**. This
+is the motivating example for the package: tolerance mechanisms are
+under-captured, and a tool should make that visible rather than silently
+report "no resistance mutations found".
+
+---
+
+## 2. Scott et al. 2025 — serial bloodstream isolates
+
+bioRxiv 10.1101/2025.10.27.684856, posted 27 Oct 2025. **Still a preprint** —
+check status before citing.
+
+- **101 *C. albicans* bloodstream isolates from 55 patients**, serial isolates
+  from 19 patients. WGS in NCBI SRA **PRJNA1068683**.
+  Code: `github.com/selmeckilab/2024_Candida_albicans_MEC_analysis`
+
+### 2.1 The ERG251 case
+
+- Isolate **120**, euploid, highest fluconazole tolerance of any isolate
+- **Heterozygous nonsense mutation in ERG251 (W145\*)**, genotype
+  `ERG251/erg251W145*`
+- Complementation with wild-type ERG251 significantly decreased multi-azole
+  tolerance (p < 0.01); the allele accounted for ~60% of the phenotype
+- **No fitness defect without drug** (p = 0.658)
+- Heterozygous ERG251 mutations recurrently evolved during in vitro fluconazole
+  adaptation
+
+### 2.2 Tolerance is not resistance — this matters
+
+**All 101 isolates were sensitive to all drugs by EUCAST MIC.** Tolerance is
+defined as persistent growth above the MIC, measured as supra-MIC growth (SMG)
+at 48 h.
+
+So the phenotype driven by this heterozygous variant is **invisible to standard
+susceptibility testing**. A tool that reports only "resistant / susceptible"
+cannot express it. `mycoamr` must keep tolerance and resistance as distinct
+categories rather than collapsing them.
+
+### 2.3 Thresholds — and why they must be configurable
+
+Scott et al. use, per the Methods:
+
+- heterozygous call: VAF **0.15–0.85**
+- homozygous call: VAF **> 0.98**
+- heterozygous *counting* for genome-wide statistics: allelic ratio
+  **0.25–0.75**, tallied in 5,000 bp windows
+
+Two different heterozygosity thresholds in one paper, for calling versus
+counting. Other groups use others. **Hard-coding a threshold would bake in one
+lab's convention**, so these are parameters with documented defaults.
+
+Genome-wide heterozygosity across isolates: **0.3–0.65%** (mean 0.45%).
+Reference: SC5314 A21. Note a possible reference-version mismatch in their
+pipeline (alignment to `A21-s02-m09-r08`, SnpEff database built from `-r09`) —
+worth checking, and an argument for recording reference version in provenance.
+
+### 2.4 LOH detection
+
+Qualitative, via YMAP plots of heterozygous SNP density per 5 kb window. **No
+discrete LOH call or segment-level threshold is given.** So there is no standard
+method to reimplement — defining one is open work, and `mycoamr` should start
+by reporting the underlying density signal rather than pretending to a
+definitive call.
+
+### 2.5 Aneuploidy
+
+8 of 101 isolates aneuploid for a whole chromosome; 7 of those for multiple
+chromosomes. Chr1, 5, 7 most often amplified. ChrR is homozygous from the rDNA
+to the right telomere **in all isolates** — a known background LOH region that
+must not be flagged as an event.
+
+---
+
+## 3. Design consequences
+
+1. **Runtime fetch, never vendor** — CC BY-NC-ND forbids shipping derived data.
+2. **Signed confidence on every call** — the database is mostly negative
+   evidence; hiding that would mislead.
+3. **A real parser for compound CNV notation** — nothing parses
+   `Chr10x2|Chr4x2` or `A27T|Duplication|F635del` today.
+4. **Tolerance ≠ resistance** — separate categories, not one flag.
+5. **Zygosity thresholds are parameters**, with Scott et al. defaults cited.
+6. **Known-homozygous regions are background**, not findings (ChrR right arm).
+7. **Absence is a result** — "ERG251 not in database" must be reportable, not
+   silently equivalent to "nothing found".
+8. **Record reference genome version in provenance** — version mismatches
+   happen even in good papers.
