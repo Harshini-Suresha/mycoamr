@@ -94,16 +94,16 @@ def main():
         vals = [fn(*res[k]) for k in labels]
         print(f"  {name:24}{vals[0]:>25}{vals[1]:>25}")
 
-    row("variants", lambda v, l, m, c, a, p: f"{len(v):,}")
-    row("heterozygous", lambda v, l, m, c, a, p: f"{sum(1 for x in v if x.zygosity is Zygosity.HETEROZYGOUS):,}")
-    row("homozygous alt", lambda v, l, m, c, a, p: f"{sum(1 for x in v if x.zygosity is Zygosity.HOMOZYGOUS_ALT):,}")
-    row("median het / 10 kb", lambda v, l, m, c, a, p: f"{l.genome_median_het:.0f}" if l.usable else "n/a")
-    row("LOH tracts", lambda v, l, m, c, a, p: f"{len(merge_adjacent(l.candidates, l.window_size))}" if l.usable else "n/a")
-    row("LOH bp", lambda v, l, m, c, a, p: f"{sum(e-s for _, s, e in merge_adjacent(l.candidates, l.window_size)):,}" if l.usable else "n/a")
-    row("coverage-uncertain", lambda v, l, m, c, a, p: f"{l.uncertain_candidates}" if l.usable else "n/a")
-    row("resistance matches", lambda v, l, m, c, a, p: f"{sum(1 for x in c if x.call.matched)}")
-    row("homozygous by LOH", lambda v, l, m, c, a, p: f"{a.homozygous_by_loh}")
-    row("compound-het genes", lambda v, l, m, c, a, p: f"{len(p.compound_genes)}")
+    row("variants", lambda v, loh, lm, cl, ar, ph: f"{len(v):,}")
+    row("heterozygous", lambda v, loh, lm, cl, ar, ph: f"{sum(1 for x in v if x.zygosity is Zygosity.HETEROZYGOUS):,}")
+    row("homozygous alt", lambda v, loh, lm, cl, ar, ph: f"{sum(1 for x in v if x.zygosity is Zygosity.HOMOZYGOUS_ALT):,}")
+    row("median het / 10 kb", lambda v, loh, lm, cl, ar, ph: f"{loh.genome_median_het:.0f}" if loh.usable else "n/a")
+    row("LOH tracts", lambda v, loh, lm, cl, ar, ph: f"{len(merge_adjacent(loh.candidates, loh.window_size))}" if loh.usable else "n/a")
+    row("LOH bp", lambda v, loh, lm, cl, ar, ph: f"{sum(e-s for _, s, e in merge_adjacent(loh.candidates, loh.window_size)):,}" if loh.usable else "n/a")
+    row("coverage-uncertain", lambda v, loh, lm, cl, ar, ph: f"{loh.uncertain_candidates}" if loh.usable else "n/a")
+    row("resistance matches", lambda v, loh, lm, cl, ar, ph: f"{sum(1 for x in cl if x.call.matched)}")
+    row("homozygous by LOH", lambda v, loh, lm, cl, ar, ph: f"{ar.homozygous_by_loh}")
+    row("compound-het genes", lambda v, loh, lm, cl, ar, ph: f"{len(ph.compound_genes)}")
 
     print("\n" + "=" * 78)
     print("IS EACH LOCUS INSIDE AN LOH TRACT?")
@@ -123,7 +123,7 @@ def main():
             else "absent in both"
         )
         print(f"  {gene:7}{contig:14}{pos:>11}  "
-              f"{str(states[0]):>14}{str(states[1]):>14}   {verdict}"
+              f"{states[0]!s:>14}{states[1]!s:>14}   {verdict}"
               f"   (arm {arm})")
 
     print("\n" + "=" * 78)

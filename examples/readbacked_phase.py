@@ -16,8 +16,45 @@ from collections import defaultdict
 MAX_DISTANCE = 2000
 
 
+def insert_size_stats(bam, sample=200_000):
+    """Median and 90th-percentile template length, from the BAM itself.
+
+    This sets the real limit on read-backed phasing. Two heterozygous sites
+    can only be phased from short reads if one fragment spans both, so the
+    reach is the fragment-length distribution -- not the read length, and not
+    a number anyone picks. Measuring it turns "no shared reads" from a silent
+    result into an explained one.
+    """
+    out = subprocess.run(
+        ["samtools", "view", "-f", "66", bam],
+        capture_output=True, text=True,
+    )
+    sizes = []
+    for i, line in enumerate(out.stdout.splitlines()):
+        if i >= sample:
+            break
+        f = line.split("\t")
+        if len(f) > 8:
+            try:
+                t = abs(int(f[8]))
+            except ValueError:
+                continue
+            if 0 < t < 100_000:
+                sizes.append(t)
+    if not sizes:
+        return None, None
+    sizes.sort()
+    return sizes[len(sizes) // 2], sizes[int(len(sizes) * 0.9)]
+
+
 def pileup_reads(bam, ref, chrom, pos):
-    """Return {read_name: base} at a 1-based position."""
+    """Return {read_name: base} at a 1-based position.
+
+    A read name can appear twice when both mates of a pair overlap the
+    position. Keeping whichever came last would quietly accept a
+    disagreement between the two mates, which is exactly the case where the
+    base is least trustworthy, so a conflicting name is dropped instead.
+    """
     out = subprocess.run(
         [
             "samtools", "mpileup", "-f", ref, "-r", f"{chrom}:{pos}-{pos}",
@@ -56,11 +93,24 @@ def pileup_reads(bam, ref, chrom, pos):
         i += 1
     if len(calls) != len(names):
         return {}
-    return dict(zip(names, calls))
+    seen = {}
+    conflicting = set()
+    for name, call in zip(names, calls, strict=True):
+        if name in seen and seen[name] != call:
+            conflicting.add(name)
+        seen[name] = call
+    for name in conflicting:
+        del seen[name]
+    return seen
 
 
 def phase_pair(bam, ref, chrom, pos_a, alt_a, pos_b, alt_b):
-    """Count read support for each haplotype combination."""
+    """Count read support for each haplotype combination.
+
+    Both mates of a fragment carry one read name, so an intersection on name
+    links the two positions across the whole fragment, not merely within one
+    read. That is what makes the reach the fragment length.
+    """
     a = pileup_reads(bam, ref, chrom, pos_a)
     b = pileup_reads(bam, ref, chrom, pos_b)
     shared = set(a) & set(b)
@@ -104,6 +154,17 @@ def main():
     from mycoamr.panels import canonical_gene
     from mycoamr.variants import read_vcf
 
+    med, p90 = insert_size_stats(bam)
+    if med:
+        print(
+            f"fragment length: median {med} bp, 90th percentile {p90} bp.\n"
+            f"Two heterozygous sites can be phased from these reads only if "
+            f"one fragment spans both,\nso pairs much further apart than "
+            f"{p90} bp are beyond reach -- a property of the library, not a "
+            f"failure of the method.",
+            file=sys.stderr,
+        )
+
     variants, _ = read_vcf(vcf_in)
     by_gene = defaultdict(list)
     for v in variants:
@@ -120,6 +181,7 @@ def main():
     print(f"{'gene':8} {'pair':28} {'dist':>6} {'cis':>5} {'trans':>6} {'reads':>6}  verdict")
     print("-" * 78)
     decisions = {}
+    unreachable = []
     for gene, group in sorted(by_gene.items()):
         group.sort(key=lambda v: v.pos)
         for i in range(len(group) - 1):
@@ -137,10 +199,26 @@ def main():
             )
             if verdict in ("cis", "trans"):
                 decisions[(a.chrom, a.pos, b.pos)] = verdict
+            elif verdict == "insufficient" and med:
+                dist = abs(b.pos - a.pos)
+                reach = "within" if dist <= p90 else "beyond"
+                unreachable.append((a.chrom, a.pos, b.pos, dist, reach))
+
+    if unreachable:
+        print(
+            f"\n{len(unreachable)} pair(s) had too few shared reads:",
+            file=sys.stderr,
+        )
+        for chrom, pa, pb, dist, reach in unreachable:
+            print(
+                f"  {chrom}:{pa}-{pb}  {dist} bp apart, {reach} the "
+                f"{p90} bp fragment reach",
+                file=sys.stderr,
+            )
 
     # write a phased VCF: assign haplotypes gene by gene from the decisions
     hap = {}
-    for gene, group in sorted(by_gene.items()):
+    for _gene, group in sorted(by_gene.items()):
         group.sort(key=lambda v: v.pos)
         if not group:
             continue

@@ -133,10 +133,10 @@ class TestLicensing:
         assert fungamr.RELEASE in fungamr.SOURCE_URL
 
 
-REAL_FILE = Path(
-    "/private/tmp/claude-501/s/392408293264/scratchpad/fungamr-data/FungAMR"
-    "/FungAMR_070425.tsv"
-)
+# The runtime cache, not a path from whoever last ran this. fungamr.fetch()
+# populates it, so these figures are checked against the real release
+# whenever it has been downloaded once.
+REAL_FILE = fungamr.cache_path()
 
 
 @pytest.mark.skipif(not REAL_FILE.exists(), reason="full FungAMR file not present")

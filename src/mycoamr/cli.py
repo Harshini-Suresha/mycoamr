@@ -122,6 +122,25 @@ def cmd_annotate(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
 
+    covered = None
+    if args.coverage:
+        from mycoamr.variants import load_coverage, total_covered
+        from mycoamr.zygosity import DEFAULT_WINDOW
+
+        with open(args.coverage) as fh:
+            covered, fmt = load_coverage(
+                fh.read().splitlines(),
+                fmt=args.coverage_format,
+                window_size=args.loh_window or DEFAULT_WINDOW,
+                contig_lengths=read_report.contig_lengths or None,
+            )
+        if not args.quiet:
+            print(
+                f"coverage: read as {fmt}; {total_covered(covered):,} bp "
+                f"covered across {len(covered)} contig(s)",
+                file=sys.stderr,
+            )
+
     loh_report = None
     loh_map = None
     if args.loh:
@@ -136,6 +155,7 @@ def cmd_annotate(args: argparse.Namespace) -> int:
             contig_lengths=read_report.contig_lengths or None,
             ploidy=panel.ploidy if panel is not None else 2,
             window_size=args.loh_window or DEFAULT_WINDOW,
+            covered_regions=covered,
         )
         loh_map = LOHMap.from_report(loh_report)
         if not args.quiet:
@@ -388,6 +408,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--loh-window", type=int, default=None, help="LOH window size in bases"
+    )
+    p.add_argument(
+        "--coverage",
+        metavar="FILE",
+        help=(
+            "regions known to have read coverage, as a BED file or the "
+            "output of 'samtools depth -a'. Without it, an LOH candidate "
+            "holding no variants cannot be told apart from a region no read "
+            "mapped to"
+        ),
+    )
+    p.add_argument(
+        "--coverage-format",
+        choices=("auto", "bed", "depth"),
+        default="auto",
+        help="format of --coverage (default: detect)",
     )
     p.add_argument(
         "--phase",

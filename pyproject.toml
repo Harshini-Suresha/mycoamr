@@ -43,6 +43,10 @@ Issues = "https://github.com/Harshini-Suresha/mycoamr/issues"
 packages = ["src/mycoamr"]
 
 [tool.ruff]
+# examples/ is committed code that people are meant to run, so it is
+# linted on the same terms as the library. It was not, and carried 24
+# findings including a zip() that silently dropped data.
+extend-include = ["examples/*.py"]
 line-length = 88
 target-version = "py310"
 
