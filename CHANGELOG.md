@@ -22,12 +22,14 @@ unstable.
 - `mycoamr.cohort` — series endpoints under a mechanical tie rule, the
   coverage gate for genome-wide LOH, Spearman with bootstrap and permutation,
   Benjamini-Hochberg correction, and an optional mixed-effects model.
-  `python -m mycoamr.cohort` writes Markdown and JSON, and names missing VCFs
-  rather than imputing them.
+  `python -m mycoamr.cohort` writes Markdown and JSON, accepts several
+  `--results` directories so batches combine, and names missing VCFs rather
+  than imputing them.
 - `mycoamr.benchmark` — truth-set scoring, caller concordance, and synthetic
   read/LOH simulation. The truth set includes susceptible negatives, and a
-  resistance match demoted by a conflicting-evidence or
-  heterozygous-evidence-gap caveat is not counted as asserted resistance.
+  resistance match whose database records conflict on direction is not
+  counted as asserted resistance; a heterozygous-evidence gap is reported
+  but does not erase an otherwise asserted call.
 - `examples/evaluate_truth_set.py`, `examples/orthogonal_validation.py` and
   `examples/synthetic_calibration.py` expose those checks as runnable steps.
 - The cohort notebook keeps BAMs for four truth-set isolates (`KEEP_BAMS`),

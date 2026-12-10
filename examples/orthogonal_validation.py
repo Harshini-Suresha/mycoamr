@@ -45,7 +45,7 @@ def ensure_reference(ref: Path) -> None:
 
 def call_freebayes(bam: Path, ref: Path, out: Path) -> None:
     which("freebayes")
-    run(f"freebayes -f {ref} -p 1 {bam} > {out}")
+    run(f"freebayes -f {ref} -p 2 {bam} > {out}")
 
 
 def call_gatk(bam: Path, ref: Path, out: Path) -> None:

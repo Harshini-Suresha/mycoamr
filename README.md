@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-520%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-522%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -134,7 +134,8 @@ track fluconazole MIC? — is written down in
 [`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) **before** the cohort finishes. The
 plan fixes the endpoints, the 95% genome-coverage rule, the Spearman test with
 bootstrap and permutation, the mixed-effects model, and the multiple-testing
-correction. `python -m mycoamr.cohort --results <dir>` executes it and records
+correction. `python -m mycoamr.cohort --results <dir>` (repeat `--results` to
+combine batches) executes it and records
 the plan's SHA-256 in the output, so a later edit cannot pass as the original.
 
 Validation is separate from analysis and deliberately adversarial:

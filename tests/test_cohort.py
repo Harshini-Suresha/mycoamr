@@ -6,6 +6,7 @@ import pytest
 
 from mycoamr.cohort.manifest import load_manifest, series, singletons
 from mycoamr.cohort.metrics import read_coverage
+from mycoamr.cohort.report import find_vcf
 from mycoamr.cohort.stats import (
     benjamini_hochberg,
     bootstrap_ci,
@@ -87,6 +88,14 @@ def test_single_isolate_patient_is_not_a_series(tmp_path):
     isolates = load_manifest(path)
     assert [s.patient for s in series(isolates)] == ["p1"]
     assert [i.run for i in singletons(isolates)] == ["SRR3"]
+
+
+def test_results_directories_can_be_combined(tmp_path):
+    first, second = tmp_path / "one", tmp_path / "two"
+    first.mkdir()
+    second.mkdir()
+    (second / "SRR1.csq.vcf.gz").write_bytes(b"")
+    assert find_vcf([first, second], "SRR1") == second / "SRR1.csq.vcf.gz"
 
 
 def test_coverage_fraction_from_bed(tmp_path):

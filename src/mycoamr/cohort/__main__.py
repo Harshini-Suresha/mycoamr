@@ -20,8 +20,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--results",
         type=Path,
+        action="append",
         required=True,
-        help="directory holding <run>.csq.vcf.gz and <run>.cov.bed",
+        help=(
+            "directory holding <run>.csq.vcf.gz and <run>.cov.bed; repeat to "
+            "combine batches"
+        ),
     )
     parser.add_argument(
         "--manifest",
@@ -75,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         plan = candidate if candidate.exists() else None
     depths = args.depths
     if depths is None:
-        candidate = args.results.parent / "depths.tsv"
+        candidate = args.results[0].parent / "depths.tsv"
         depths = candidate if candidate.exists() else None
 
     try:

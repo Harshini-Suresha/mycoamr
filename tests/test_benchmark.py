@@ -156,6 +156,28 @@ def test_truth_counts_caveated_match_as_true_negative():
     assert report.caveated_baits == 1
 
 
+def test_truth_gap_alone_does_not_erase_the_call():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="F126L",
+            metric="asserted_resistance",
+            expected="1",
+        )
+    ]
+    call = annotated(
+        "F126L", caveats=frozenset({Caveat.HETEROZYGOUS_EVIDENCE_GAP})
+    )
+    report = evaluate(
+        truth, {"r1": Observed(run="r1", calls=(view(call),))}
+    )
+    assert report.variant_tp == 1
+    assert report.variant_fp == 0
+
+
 def test_truth_counts_asserted_match_as_true_positive():
     truth = [
         TruthRow(

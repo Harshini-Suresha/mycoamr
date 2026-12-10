@@ -7,10 +7,11 @@ score well on positives alone by calling everything; the negatives are here
 to make that fail.
 
 A call is counted as *asserted resistance* only when it carries a
-resistance-direction record and neither the conflicting-evidence nor the
-heterozygous-evidence-gap caveat. That is the same standard the package's
-own worked example uses: SC5314's ERG11 polymorphisms are reported, but the
-caveats are what stop them being read as resistance.
+resistance-direction record and no conflicting-evidence caveat. That is the
+same standard the package's own worked example uses: SC5314's ERG11
+polymorphisms are reported, but the database's own conflicting evidence is
+what stops them being read as resistance. A heterozygous-evidence gap is
+reported but does not erase an otherwise asserted call.
 """
 
 from __future__ import annotations
@@ -24,9 +25,12 @@ from mycoamr.annotate import AnnotatedCall, Caveat
 from mycoamr.cohort.stats import wilson_interval
 
 #: Caveats that demote a resistance match to "reported, not asserted".
-DEMOTING = frozenset(
-    {Caveat.CONFLICTING_EVIDENCE, Caveat.HETEROZYGOUS_EVIDENCE_GAP}
-)
+#: Conflicting evidence means the database itself disagrees about direction;
+#: that is what stops SC5314's ERG11 polymorphisms being scored as resistance.
+#: The heterozygous-evidence gap is kept separate: it limits what the match
+#: says about a heterozygote, but does not make the match disappear, and a
+#: resistant isolate's acquired variant must not be scored as a miss for it.
+DEMOTING = frozenset({Caveat.CONFLICTING_EVIDENCE})
 
 
 @dataclass(frozen=True)

@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -38,17 +39,29 @@ from mycoamr.zygosity import compare
 VCF_SUFFIXES = (".csq.vcf.gz", ".csq.vcf", ".vcf.gz", ".vcf")
 
 
-def find_vcf(results: Path, run: str) -> Path | None:
-    for suffix in VCF_SUFFIXES:
-        path = results / f"{run}{suffix}"
-        if path.exists():
-            return path
+def _dirs(results: Path | str | Sequence[Path | str]) -> list[Path]:
+    if isinstance(results, (str, Path)):
+        return [Path(results)]
+    return [Path(p) for p in results]
+
+
+def find_vcf(results: Path | str | Sequence[Path | str], run: str) -> Path | None:
+    for directory in _dirs(results):
+        for suffix in VCF_SUFFIXES:
+            path = directory / f"{run}{suffix}"
+            if path.exists():
+                return path
     return None
 
 
-def find_coverage(results: Path, run: str) -> Path | None:
-    path = results / f"{run}.cov.bed"
-    return path if path.exists() else None
+def find_coverage(
+    results: Path | str | Sequence[Path | str], run: str
+) -> Path | None:
+    for directory in _dirs(results):
+        path = directory / f"{run}.cov.bed"
+        if path.exists():
+            return path
+    return None
 
 
 def read_depths(path: Path | None) -> dict[str, float]:
@@ -67,7 +80,7 @@ def read_depths(path: Path | None) -> dict[str, float]:
 
 
 def collect(
-    results: Path,
+    results: Path | str | Sequence[Path | str],
     isolates: list[Isolate],
     index: ResistanceIndex,
     depths: dict[str, float] | None = None,
@@ -195,7 +208,7 @@ def _correlate(
 
 def build_report(
     manifest_path: Path | str,
-    results: Path | str,
+    results: Path | str | Sequence[Path | str],
     index: ResistanceIndex,
     depths_path: Path | str | None = None,
     min_coverage: float = MIN_COVERED,
@@ -203,12 +216,12 @@ def build_report(
 ) -> dict[str, Any]:
     """Run the analysis and return a JSON-serialisable report."""
     manifest_path = Path(manifest_path)
-    results = Path(results)
+    results_dirs = _dirs(results)
     isolates = load_manifest(manifest_path)
     members = series(isolates)
     depths = read_depths(Path(depths_path) if depths_path else None)
     analyses, missing = collect(
-        results, isolates, index, depths, min_coverage=min_coverage
+        results_dirs, isolates, index, depths, min_coverage=min_coverage
     )
 
     rows = [_series_row(m, analyses) for m in members]
@@ -287,7 +300,7 @@ def build_report(
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "plan_sha256": plan_hash,
         "manifest": str(manifest_path),
-        "results": str(results),
+        "results": [str(directory) for directory in results_dirs],
         "min_coverage": min_coverage,
         "genome_bp": GENOME_BP,
         "isolates_expected": len(isolates),
@@ -441,7 +454,7 @@ def write_report(report: dict[str, Any], markdown: Path, js: Path) -> None:
 
 
 def analysis_from_args(
-    results: Path,
+    results: Path | str | Sequence[Path | str],
     manifest: Path,
     records_path: Path | None = None,
     depths: Path | None = None,
