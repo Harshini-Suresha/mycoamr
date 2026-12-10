@@ -48,8 +48,11 @@ install it.
       variation twice, has empty allele and feature columns, and covers under
       5% of heterozygous positions. Computed from the sample's own
       heterozygosity density instead; see `notes/source-findings.md` §10.4
-- [ ] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to the
-      4.3 MB feature table
+- [x] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to
+      the 4.3 MB feature table — **not available.** Both plausible URLs under
+      `chromosomal_feature_files/` return 404 and the directory listing is not
+      served, so there is nothing lighter to switch to. Closed as unavailable
+      rather than left open
 - [x] Resolve the Scott et al. preprint status — the preprint (bioRxiv
       2025.10.27.684856) was peer-reviewed and published as *Microb Genom*
       2026;12(2), doi:10.1099/mgen.0.001659. Citations updated; the preprint

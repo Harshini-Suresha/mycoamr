@@ -17,7 +17,8 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 > and the API should be treated as unstable.
 >
 > Read [CHANGELOG.md](CHANGELOG.md) for what exists and, in particular, for
-> the known limits. Several are consequences of what a VCF can and cannot
+> the known limits, and [STRATEGY.md](STRATEGY.md) for what is still missing
+> and why it matters. Several are consequences of what a VCF can and cannot
 > say, not oversights.
 
 ---
