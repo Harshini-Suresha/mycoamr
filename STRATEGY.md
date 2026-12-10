@@ -222,8 +222,22 @@ becoming homozygous, and patient 42 should not. If patient 42 shows the same
 zygosity transitions as the others, the thesis is wrong, and that is worth
 knowing.
 
-Manifest: `data/ford2015_cohort.tsv`, 42 runs with accessions, isolate
-labels and the MICs verified so far.
+**The cohort is a gradient, which allows a stronger test.** Ford's Table 1
+is now fully transcribed: 37 of 42 runs carry a verified MIC across 10
+patients with serial isolates, and the fold-changes run 1x, 2x, 3x, 6x, 16x,
+24x, 64x, 64x, 384x, 1024x. So the analysis need not split patients into two
+groups at an arbitrary threshold — it can rank-correlate MIC fold-change
+against the number of zygosity transitions across all 10 patients, which is
+both more powerful and free of a threshold choice.
+
+Patient 42 remains the cleanest single contrast (1x against patient 9's
+1024x), and patients 30, 7 and 43 (2x, 3x, 6x) give three further
+low-movement series rather than one.
+
+Manifest: `data/ford2015_cohort.tsv`, with provenance columns recording the
+five MICs that are blank in the source, the inferred `TWTC` mapping for
+patient 1, and the one isolate whose MIC drug is unstated. See
+`data/README.md`.
 
 ### Cost
 
