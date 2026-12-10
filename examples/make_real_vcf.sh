@@ -10,6 +10,16 @@
 # Needs bwa, samtools and bcftools on PATH, and about 4 GB per run. Nothing
 # else: the reference and the run's FASTQ URLs are fetched from NCBI and ENA.
 #
+# A run takes about 20 minutes, so it is usually backgrounded. If you do
+# that, run a COPY of this file:
+#
+#   cp make_real_vcf.sh /tmp/frozen.sh && bash /tmp/frozen.sh SRR... &
+#
+# bash reads a script incrementally by byte offset rather than loading it
+# whole, so editing this file while a run is in flight makes that run resume
+# part-way into a different token and fail with something baffling like
+# "line 60: o: command not found". That cost one isolate here.
+#
 # Capping both runs at the same MAX_READ_PAIRS matters when comparing two
 # isolates: heterozygous-site density depends on depth, so an uncapped
 # comparison measures sequencing effort as much as biology.
