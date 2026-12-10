@@ -17,9 +17,17 @@ network, not compute.
 
 ## How to run
 
+The pushed kernel is
+<https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-calling>.
+Its metadata attaches the private dataset
+`harshinisuresha/calb-sc5314-reference`, which pins the reference FASTA and
+GFF. NCBI served this path as a 404 for 24 minutes during its 2026-12-10
+republish and killed a run; the notebook falls back to NCBI only if the
+dataset is not attached.
+
 1. Upload the notebook to Kaggle, or create a notebook and paste it in.
-2. **Settings → Internet → On.** It fetches the reference from NCBI and
-   reads from ENA; without internet it fails on the first cell that matters.
+2. **Settings → Internet → On.** Reads come from ENA; without internet the
+   run fails on the first isolate.
 3. **Settings → Accelerator → None.**
 4. Set `BATCH = 1`, Run All. About 4–5 hours against a 12-hour cap.
 5. **Save Version** when it finishes.
