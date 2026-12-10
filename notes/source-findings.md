@@ -359,3 +359,63 @@ Paralog safety was verified on the full file: *A. fumigatus*, *A. flavus* and
   genes. Correctly left unmerged.
 - `Pdr1`/`Pdr3`, `Hap1`/`Hap1A`/`Hap1B`, `Fcy2`/`Fcy2J`/`Fcy2L` need a
   species-by-species check before any rule is added.
+
+---
+
+## 6. What the first end-to-end run found
+
+Running a VCF through `read_vcf` → `ResistanceIndex` → `annotate` surfaced a
+design flaw that unit tests had not.
+
+### 6.1 A database-driven annotator discards the motivating case
+
+The first version reported novel variants only for genes the database already
+described. Annotating an isolate carrying heterozygous *ERG251* `W145*`
+against FungAMR produced **nothing for it**: FungAMR has zero *ERG251* rows,
+so the gene looked irrelevant and the variant was dropped.
+
+That is exactly the blindness this package exists to fix. The variant shown in
+2025 to drive azole tolerance was invisible, and the run still reported
+success.
+
+**Fix:** genes of interest now come from a curated panel
+(`panels/panel.py`) unioned with the database's genes, so a panel may contain
+genes no database covers. *ERG251* is in the panel with `in_fungamr=False`.
+A variant in a panel gene with no database match is reported as novel — a
+finding — rather than skipped, which is silence. Irrelevant genes are still
+filtered, so the net is widened deliberately, not indiscriminately.
+
+### 6.2 Allele fraction has no fixed home in a VCF
+
+| caller | where the alt fraction lives |
+|---|---|
+| GATK HaplotypeCaller | `FORMAT/AD` (derive it) |
+| FreeBayes | `FORMAT/AO` + `FORMAT/RO`, or `FORMAT/AF` |
+| bcftools / samtools | `FORMAT/AD`, older files `INFO/DP4` |
+| DeepVariant | `FORMAT/VAF` |
+| Mutect2 | `FORMAT/AF` |
+
+**`INFO/AF` is a trap.** In many VCFs it is the *population* allele frequency,
+not this sample's alt fraction — different quantities sharing a name and a 0–1
+range. Reading it as a sample fraction gives zygosity calls that look
+plausible and mean nothing. It is refused unless explicitly allowed, and even
+then `AFSource.is_measured` returns `False` for it.
+
+Every variant records which field its number came from, so a zygosity can
+always be traced back to the measurement behind it.
+
+### 6.3 A haploid genotype is a signal about the whole file
+
+A `GT` of `1` on a diploid organism means the caller collapsed the genotype.
+Where read depths are present the zygosity is recovered from them — depths are
+a measurement, `GT` is the caller's conclusion — but the haploid field is kept
+as a caveat, because it suggests the entire VCF was produced in haploid mode
+and other variants in it may also have been collapsed.
+
+### 6.4 Notation mismatch that would have failed silently
+
+SnpEff and VEP emit three-letter HGVS (`p.Tyr132Phe`, `p.Trp145Ter`); FungAMR
+uses bare one-letter (`Y132F`, `W145*`). Compared as strings these never
+match, on any variant — a tool would report zero hits and look like it had
+worked. `variants/consequence.py` translates, including `Ter` → `*`, and
+refuses to produce a substitution for a frameshift rather than inventing one.

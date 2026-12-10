@@ -1,0 +1,83 @@
+# Roadmap
+
+Status as of 2026-12-10. Nothing is published; the repository is local only.
+
+## 1. Before anything is published
+
+The package must be able to take a VCF and produce an interpretation. Until
+then there is nothing for a user to install.
+
+- [x] Data model (`model.py`)
+- [x] Zygosity thresholds, cited and configurable (`zygosity/`)
+- [x] FungAMR adapter — runtime fetch, no vendored copy (`databases/fungamr.py`)
+- [x] Mutation notation parser — 99.99% token coverage (`databases/notation.py`)
+- [x] Species-scoped gene identity (`panels/genes.py`)
+- [x] VCF reading with transparent allele-fraction extraction (`variants/`)
+- [x] Annotation: variants × database → calls (`annotate/`)
+- [x] Curated gene panel, independent of database coverage (`panels/panel.py`)
+- [ ] Report output (`report/`)
+- [ ] CLI (`cli.py`)
+- [ ] Worked example: the ERG251 case, end to end, in the README
+
+## 2. Publishing, in order
+
+Do these together once §1 is done, not one at a time.
+
+| # | where | what it gives | notes |
+|---|---|---|---|
+| 1 | **GitHub** (public) | priority, timestamped authorship, outside issues | repo is private/local until §1 lands |
+| 2 | **PyPI** | `pip install mycoamr` | name checked free 2026-12-10 |
+| 3 | **Zenodo** | a DOI per release, so the software is citable | hooks onto GitHub releases; one-time setup |
+| 4 | **Bioconda** | how fungal genomics users actually install | recipe + review; slower |
+| 5 | **JOSS** *(optional)* | peer-reviewed, citable software paper (~1,000 words) | not a research paper; decide later |
+
+### Rules for publishing
+
+- Release as **0.1.0**, not 1.0 — signals the API may still move.
+- **PyPI version numbers are permanent.** A version cannot be re-uploaded even
+  after deletion. Test on TestPyPI first.
+- Do **not** publish before the end-to-end path works. A package that installs
+  and does nothing is worse than no package.
+- FungAMR is CC BY-NC-ND 4.0: **never** ship database content in the
+  distribution, in any transformed form. See `notes/source-findings.md` §1.1.
+
+## 3. R access
+
+The library is Python. R users get it through `reticulate`, which is the
+standard bridge and needs no second implementation:
+
+```r
+library(reticulate)
+mycoamr <- import("mycoamr")
+calls <- mycoamr$annotate_vcf("isolate.vcf", species = "Candida albicans")
+```
+
+A thin R package wrapping this — so the call really is
+`library(mycoamr); annotate_vcf(...)` — is a later, cheap addition worth doing
+once the Python API has stopped moving. Writing it now would mean maintaining
+two interfaces to an API still under design.
+
+Not worth a native R reimplementation: VCF handling, pipeline integration and
+the fungal AMR tool ecosystem are all Python.
+
+## 4. Open questions carried from the sources
+
+From `notes/source-findings.md`:
+
+- Locate the ChroQueTas repository — the Landrylab URL 404s.
+- Resolve the reference-version mismatch in Scott et al.
+  (`A21-s02-m09-r08` vs `-r09`).
+- Check whether Scott et al. 2025 has left preprint status before citing.
+- Curate or deliberately decline: `Fks1`/`Fks2` (real paralogues in
+  *S. cerevisiae*), `Fks1 or Fks2` (curator ambiguity — must not resolve),
+  `Pdr1`/`Pdr3`, `Hap1A`/`Hap1B`, `Fcy2J`/`Fcy2L`.
+- Decide how to represent promoter variants, which are separate FungAMR
+  entries and currently resolve to themselves.
+
+## 5. Deliberately out of scope
+
+- No wet-lab validation.
+- No new database — FungAMR, MARDy, CanDRes and others already exist. This is
+  the missing *importable library*, not another catalogue.
+- No attempt to resolve source disagreement. Where databases conflict, the
+  conflict is reported.

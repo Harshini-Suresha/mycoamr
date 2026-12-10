@@ -1,0 +1,368 @@
+"""Matching called variants against resistance databases.
+
+This is where the package's argument lives, so it is worth stating what the
+matching does and does not claim.
+
+**Gene names are resolved on both sides.** A VCF annotated against a
+*C. albicans* reference may name the gene ``ERG11``; FungAMR may record the
+same gene as ``Cyp51``. Matching the raw strings misses it. Both sides go
+through :mod:`mycoamr.panels.genes`, which is species-scoped so that
+*A. fumigatus* ``Cyp51A`` and ``Cyp51B`` are never conflated.
+
+**Zygosity is attached, never consumed.** A heterozygous match and a
+homozygous match produce the same database hit but are not the same finding.
+FungAMR has no zygosity column — its evidence was largely gathered in
+engineered haploid or homozygous backgrounds — so a heterozygous variant
+matching a resistance record inherits an unstated assumption. That is recorded
+as a caveat on the call rather than resolved, because resolving it would mean
+inventing information the source does not contain.
+
+**A variant with no match is a result.** ERG251 was shown in 2025 to drive
+azole tolerance and has zero rows in FungAMR. A pipeline that reports only
+database hits would have shown nothing for the isolates in that study. Novel
+variants in genes the database knows about are therefore reported explicitly.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from enum import Enum
+
+from mycoamr.model import (
+    Call,
+    Phenotype,
+    ResistanceRecord,
+    Substitution,
+    Zygosity,
+)
+from mycoamr.panels.genes import canonical_gene
+from mycoamr.panels.panel import get_panel
+from mycoamr.variants.vcf import Variant
+
+
+class Caveat(str, Enum):
+    """A reason a match is less certain than it appears.
+
+    Caveats are attached to calls rather than used to filter them. A user who
+    wants only unambiguous calls can filter; a user who never sees the caveat
+    cannot.
+    """
+
+    HETEROZYGOUS_EVIDENCE_GAP = "heterozygous_evidence_gap"
+    HAPLOID_GENOTYPE_CALL = "haploid_genotype_call"
+    ZYGOSITY_UNKNOWN = "zygosity_unknown"
+    AF_NOT_MEASURED = "af_not_measured"
+    POSSIBLE_MINOR_POPULATION = "possible_minor_population"
+    CONFLICTING_EVIDENCE = "conflicting_evidence"
+    FAILED_FILTERS = "failed_filters"
+
+    @property
+    def explanation(self) -> str:
+        return _CAVEAT_TEXT[self]
+
+
+_CAVEAT_TEXT = {
+    Caveat.HETEROZYGOUS_EVIDENCE_GAP: (
+        "Variant is heterozygous, but the matched evidence carries no zygosity "
+        "and was largely gathered in haploid or homozygous backgrounds. The "
+        "phenotype of the heterozygous state is not established by this match."
+    ),
+    Caveat.HAPLOID_GENOTYPE_CALL: (
+        "The caller reported a single allele for a diploid organism. The "
+        "zygosity here was recovered from read depths, but a haploid "
+        "genotype field suggests the whole VCF was produced in haploid "
+        "mode, so other variants in it may have been collapsed."
+    ),
+    Caveat.ZYGOSITY_UNKNOWN: (
+        "Zygosity could not be determined. In a diploid this usually means the "
+        "caller reported a collapsed genotype or no allelic depths."
+    ),
+    Caveat.AF_NOT_MEASURED: (
+        "Allele fraction was inferred from the genotype rather than measured "
+        "from reads, so it reflects the caller's conclusion, not the data."
+    ),
+    Caveat.POSSIBLE_MINOR_POPULATION: (
+        "Allele fraction is too low for a balanced heterozygote but too high "
+        "to dismiss; may be a subclonal or minor population."
+    ),
+    Caveat.CONFLICTING_EVIDENCE: (
+        "Matched records disagree on direction: some report resistance, others "
+        "report no effect. The disagreement is reported, not resolved."
+    ),
+    Caveat.FAILED_FILTERS: "Variant did not pass VCF filters.",
+}
+
+
+@dataclass(frozen=True)
+class AnnotatedCall:
+    """A :class:`Call` with its caveats and provenance.
+
+    Wraps rather than replaces ``Call`` so the core model stays free of
+    matching concerns.
+    """
+
+    call: Call
+    variant: Variant
+    caveats: frozenset[Caveat] = frozenset()
+    canonical_gene: str = ""
+    drugs: frozenset[str] = frozenset()
+
+    @property
+    def zygosity(self) -> Zygosity:
+        return self.call.zygosity
+
+    @property
+    def is_novel(self) -> bool:
+        return self.call.is_novel
+
+    @property
+    def phenotypes(self) -> set[Phenotype]:
+        return self.call.phenotypes
+
+    @property
+    def best_evidence(self) -> ResistanceRecord | None:
+        """The matched record with the strongest resistance evidence.
+
+        Strength 1 is strongest. Returns ``None`` when nothing matched, and
+        ignores sensitivity records: "the strongest evidence" of resistance is
+        not meaningful for a record showing no effect.
+        """
+        resistance = [
+            r for r in self.call.matched if r.confidence.direction == "resistance"
+        ]
+        if not resistance:
+            return None
+        return min(resistance, key=lambda r: r.confidence.strength)
+
+    def explain(self) -> str:
+        """One-paragraph account of the call, suitable for a report."""
+        gene = self.canonical_gene or self.call.gene
+        parts = [f"{gene} {self.call.mutation} ({self.zygosity.value})"]
+        if self.call.allele_fraction is not None:
+            parts.append(
+                f"allele fraction {self.call.allele_fraction:.2f} "
+                f"from {self.variant.af_source.value}"
+            )
+        if self.is_novel:
+            parts.append("not described in the database")
+        else:
+            best = self.best_evidence
+            if best is not None:
+                parts.append(
+                    f"{len(self.call.matched)} record(s); strongest resistance "
+                    f"evidence {best.confidence.score} ({best.confidence.meaning})"
+                )
+            else:
+                parts.append(
+                    f"{len(self.call.matched)} record(s), all reporting no "
+                    f"resistance effect"
+                )
+        for caveat in sorted(self.caveats, key=lambda c: c.value):
+            parts.append(caveat.explanation)
+        return ". ".join(parts) + "."
+
+
+@dataclass
+class AnnotationReport:
+    """What annotation produced, and what it could not."""
+
+    species: str
+    variants_in: int = 0
+    calls_out: int = 0
+    matched: int = 0
+    novel_in_known_gene: int = 0
+    novel_in_panel_gene_absent_from_db: int = 0
+    no_consequence: int = 0
+    gene_not_in_database: int = 0
+    heterozygous: int = 0
+    zygosity_unknown: int = 0
+    caveat_counts: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def interpretable(self) -> int:
+        """Calls that matched or are novel in a gene the database knows."""
+        return self.matched + self.novel_in_known_gene
+
+
+class ResistanceIndex:
+    """A species-filtered, gene-resolved index over resistance records.
+
+    Built once and reused across samples: loading and indexing FungAMR costs
+    far more than annotating a single VCF.
+    """
+
+    def __init__(self, records: list[ResistanceRecord], species: str) -> None:
+        self.species = species
+        self._by_gene_mutation: dict[tuple[str, str], list[ResistanceRecord]] = (
+            defaultdict(list)
+        )
+        self._genes: set[str] = set()
+        self._records = 0
+
+        wanted = species.strip().lower()
+        for rec in records:
+            if rec.species.strip().lower() != wanted:
+                continue
+            gene = canonical_gene(rec.gene, rec.species)
+            self._genes.add(gene)
+            self._by_gene_mutation[(gene, str(rec.mutation))].append(rec)
+            self._records += 1
+
+    def __len__(self) -> int:
+        return self._records
+
+    @property
+    def genes(self) -> frozenset[str]:
+        """Canonical gene names this database describes for the species."""
+        return frozenset(self._genes)
+
+    def knows_gene(self, gene: str) -> bool:
+        return canonical_gene(gene, self.species) in self._genes
+
+    def lookup(
+        self, gene: str, mutation: Substitution | str
+    ) -> tuple[ResistanceRecord, ...]:
+        """Records for a gene and mutation, with the gene name resolved."""
+        resolved = canonical_gene(gene, self.species)
+        return tuple(self._by_gene_mutation.get((resolved, str(mutation)), ()))
+
+
+def _caveats_for(
+    variant: Variant,
+    matched: tuple[ResistanceRecord, ...],
+    zygosity: Zygosity,
+) -> frozenset[Caveat]:
+    out: set[Caveat] = set()
+
+    if not variant.passed_filters:
+        out.add(Caveat.FAILED_FILTERS)
+    if not variant.af_source.is_measured:
+        out.add(Caveat.AF_NOT_MEASURED)
+    if variant.is_possible_minor_population:
+        out.add(Caveat.POSSIBLE_MINOR_POPULATION)
+    if zygosity is Zygosity.UNKNOWN:
+        out.add(Caveat.ZYGOSITY_UNKNOWN)
+    if zygosity is Zygosity.HETEROZYGOUS and matched:
+        out.add(Caveat.HETEROZYGOUS_EVIDENCE_GAP)
+    if variant.genotype and len(re.split(r"[/|]", variant.genotype)) == 1:
+        out.add(Caveat.HAPLOID_GENOTYPE_CALL)
+
+    directions = {r.confidence.direction for r in matched}
+    if len(directions) > 1:
+        out.add(Caveat.CONFLICTING_EVIDENCE)
+
+    return frozenset(out)
+
+
+def annotate(
+    variants: list[Variant],
+    index: ResistanceIndex,
+    genes_of_interest: frozenset[str] | None = None,
+    restrict_to_genes_of_interest: bool = True,
+) -> tuple[list[AnnotatedCall], AnnotationReport]:
+    """Match variants against a resistance index.
+
+    Args:
+        variants: from :func:`mycoamr.variants.vcf.read_vcf`.
+        index: a :class:`ResistanceIndex` for the sample's species.
+        genes_of_interest: canonical gene names worth reporting even when the
+            database has nothing for them. Defaults to the curated panel for
+            the species, union the genes the database knows. Pass an empty set
+            to rely on the database alone.
+        restrict_to_genes_of_interest: when true, variants in genes outside
+            that set are counted but not reported. A whole-genome VCF holds
+            thousands of variants with no bearing on resistance, and reporting
+            them all as "novel" would bury the ones that matter.
+
+    Returns:
+        ``(calls, report)``.
+
+    Note:
+        The default deliberately unions the panel with the database rather than
+        using the database alone. A database-only annotator drops variants in
+        genes it has never heard of — which silently discards *ERG251*, the
+        gene shown in 2025 to drive azole tolerance and absent from FungAMR.
+    """
+    panel = get_panel(index.species)
+    if genes_of_interest is None:
+        panel_names = panel.names() if panel is not None else frozenset()
+        genes_of_interest = frozenset(panel_names | index.genes)
+
+    panel_only = (
+        panel.names() - index.genes if panel is not None else frozenset()
+    )
+
+    report = AnnotationReport(species=index.species, variants_in=len(variants))
+    calls: list[AnnotatedCall] = []
+
+    for variant in variants:
+        consequences = variant.substitutions()
+        if not consequences:
+            report.no_consequence += 1
+            continue
+
+        # One variant may be annotated against several transcripts. Deduplicate
+        # on (resolved gene, substitution) so a single change in a gene with
+        # several transcripts is one call, not several.
+        seen: set[tuple[str, str]] = set()
+
+        for consequence in consequences:
+            substitution = consequence.substitution
+            assert substitution is not None  # guaranteed by substitutions()
+
+            resolved = canonical_gene(consequence.gene, index.species)
+            key = (resolved, str(substitution))
+            if key in seen:
+                continue
+            seen.add(key)
+
+            matched = index.lookup(consequence.gene, substitution)
+            of_interest = resolved.upper() in {g.upper() for g in genes_of_interest}
+
+            if matched:
+                report.matched += 1
+            else:
+                if not of_interest:
+                    report.gene_not_in_database += 1
+                    if restrict_to_genes_of_interest:
+                        continue
+                elif resolved.upper() in {g.upper() for g in panel_only}:
+                    # The case the panel exists for: a gene the literature
+                    # implicates but the database does not describe at all.
+                    report.novel_in_panel_gene_absent_from_db += 1
+                else:
+                    report.novel_in_known_gene += 1
+
+            zygosity = variant.zygosity
+            caveats = _caveats_for(variant, matched, zygosity)
+
+            call = Call(
+                gene=consequence.gene,
+                mutation=substitution,
+                zygosity=zygosity,
+                allele_fraction=variant.allele_fraction,
+                matched=matched,
+            )
+            calls.append(
+                AnnotatedCall(
+                    call=call,
+                    variant=variant,
+                    caveats=caveats,
+                    canonical_gene=resolved,
+                    drugs=frozenset(r.drug for r in matched if r.drug),
+                )
+            )
+
+            if zygosity is Zygosity.HETEROZYGOUS:
+                report.heterozygous += 1
+            elif zygosity is Zygosity.UNKNOWN:
+                report.zygosity_unknown += 1
+            for caveat in caveats:
+                report.caveat_counts[caveat.value] = (
+                    report.caveat_counts.get(caveat.value, 0) + 1
+                )
+
+    report.calls_out = len(calls)
+    return calls, report

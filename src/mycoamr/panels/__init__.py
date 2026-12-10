@@ -1,8 +1,12 @@
 """Gene panels and gene identity.
 
-A gene name in a resistance database is a label, not an identifier. See
-:mod:`mycoamr.panels.genes` for why resolving them needs species-scoped
-curation rather than string matching.
+Two related things live here:
+
+- :mod:`mycoamr.panels.genes` — resolving gene names, which needs
+  species-scoped curation because the same name means different things in
+  different species.
+- :mod:`mycoamr.panels.panel` — which genes are worth looking at, kept
+  independent of what any database happens to contain.
 """
 
 from mycoamr.panels.genes import (
@@ -14,13 +18,33 @@ from mycoamr.panels.genes import (
     explain,
     paralogs_for,
 )
+from mycoamr.panels.panel import (
+    AZOLES,
+    CANDIDA_ALBICANS,
+    ECHINOCANDINS,
+    FLUCYTOSINE,
+    PANELS,
+    POLYENES,
+    Panel,
+    PanelGene,
+    get_panel,
+)
 
 __all__ = [
+    "AZOLES",
+    "CANDIDA_ALBICANS",
+    "ECHINOCANDINS",
+    "FLUCYTOSINE",
     "KNOWN_PARALOGS",
+    "PANELS",
+    "POLYENES",
+    "Panel",
+    "PanelGene",
     "RULES",
     "SynonymRule",
     "are_same_gene",
     "canonical_gene",
     "explain",
+    "get_panel",
     "paralogs_for",
 ]
