@@ -335,7 +335,21 @@ depends on. Steps marked **[ready]** can be started now.
 
 ---
 
-### Step 1 — Finish patient 42, the negative control  **[ready]**
+### Step 1 — Finish patient 42, the negative control  **[DONE]**
+
+**Result: the prediction held.** Patient 42 shows `unbuffered_after` 1 → 1
+and its chr3R tract present in *both* isolates, against patient 9's 0 → 1
+and an acquired tract. See `notes/source-findings.md` §16.
+
+It also caught something that would have corrupted the cohort analysis:
+isolate 3731 has adequate depth over only 78.3% of the genome despite the
+highest mean depth of the four, so its genome-wide LOH total is unusable
+while its locus-level calls are fine. Generate the coverage track for every
+isolate (§7 step 3) and check it before trusting any genome-wide figure.
+
+The original instructions are kept below for reference.
+
+### Step 1 (as originally written) — patient 42, the negative control
 
 **Why first.** It is the single most informative run available. Patient 42's
 MIC does not move (256 → 256) while patient 9's rose 1024-fold. If the two

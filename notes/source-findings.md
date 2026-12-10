@@ -1287,3 +1287,70 @@ Still unquantified: Q350L cannot be claimed as "the mutation Ford found",
 because the paper names no specific substitution in its text (§13.3). The
 claim remains the weaker and still-correct one — a homozygous MRR1 mutation
 inside an acquired chr3R LOH tract, in the isolate whose MIC rose.
+
+## 16. The negative control holds
+
+Patient 42, both isolates at matched depth (97.9x and 88.5x, 7,000,000 read
+pairs each), fluconazole MIC **256 µg/mL in both**. The pre-registered
+prediction was that it should *not* show what patient 9 showed.
+
+### 16.1 The contrast
+
+| | patient 9 (0.125 → 128, 1024-fold) | patient 42 (256 → 256, no change) |
+|---|---|---|
+| chr3R tract over MRR1, CDR1, CDR2 | **acquired** — absent, then present | **shared background** — present in both |
+| chr5L (ERG11, TAC1) | in no tract, either isolate | in no tract, either isolate |
+| resistance matches | 0 → 2 | 2 → 2 |
+| resistance calls gained | 2, both ERG11, one homozygous | **0** |
+| `unbuffered_after` | **0 → 1** | **1 → 1** |
+
+The patient whose MIC rose 1024-fold went from no unbuffered resistance
+mutation to one, and acquired an LOH tract over three resistance genes. The
+patient whose MIC did not move stayed at one and acquired nothing: its chr3R
+tract is present in **both** isolates, so it is inherited background rather
+than an event in the interval.
+
+That is prediction 1 of STRATEGY.md §4a holding on a positive and a negative
+case. It is also coherent as biology: patient 42 is a stably resistant
+lineage, already unbuffered at both time points, which is what an MIC of 256
+at both ends describes.
+
+### 16.2 A mean depth of 97.9x hid a 22% hole
+
+Isolate 3731 reported 281 coverage-uncertain LOH candidates against 3733's
+14. Generating the coverage track explained it: **3731 has adequate depth
+over only 11,180,000 of 14,282,666 bp — 78.3% of the genome** — while the
+other three isolates are all above 99.5%.
+
+Its *mean* depth is the highest of the four. The depth is simply very
+unevenly distributed, so the mean is the wrong summary and would have been
+believed without the coverage check.
+
+Consequences, kept separate because they differ:
+
+- **3731's genome-wide LOH total is not usable.** Of its 4,066,237 bp of
+  called LOH, roughly 3 Mb lies in inadequately covered regions, where
+  absence of heterozygous calls is uninformative. Supplying coverage moved
+  its uncertain count from 281 to 276 rather than to 0, which is the correct
+  behaviour: coverage did not resolve those candidates, it confirmed they
+  are unresolvable.
+- **The locus-level conclusions stand.** All five genes of interest — MRR1,
+  CDR1, CDR2, ERG11, TAC1 — are in adequately covered windows in all four
+  isolates, checked explicitly. So "shared background" for chr3R and "absent
+  in both" for chr5L are not artefacts of missing reads.
+
+This is the clearest case so far for why `--coverage` had to exist. Without
+it, 3731 would have contributed a 4.07 Mb LOH figure to the cohort analysis
+with nothing marking three quarters of it as unmeasured.
+
+### 16.3 What this still is not
+
+**Two patients.** A positive and a negative case, which is a great deal
+better than one, and still not a measured effect. The cohort has ten serial
+series with MIC fold-changes from 1x to 1024x; the rank correlation across
+all ten is the test, and it needs the remaining 38 isolates.
+
+Patient 42's 7 gained calls are all novel, all heterozygous, and all in
+DAL81 — seven in one gene at once, which is more likely a divergent
+haplotype or a mapping artefact in that region than seven independent
+events, and none is a resistance match. Noted, not interpreted.
