@@ -50,6 +50,12 @@ extend-include = ["examples/*.py"]
 line-length = 88
 target-version = "py310"
 
+[tool.ruff.lint.per-file-ignores]
+# Notebook cells are read top to bottom by a person, not imported. Grouped
+# imports and semicolons are idiomatic there and splitting them across lines
+# makes a cell harder to read, not easier.
+"*.ipynb" = ["E401", "E402", "E702", "I001"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ISC", "FLY"]
 ignore = [
