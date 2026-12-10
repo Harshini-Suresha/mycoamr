@@ -287,3 +287,75 @@ carry the same Y132F records. Any coverage or matching logic that treats gene
 names as literals will double-count or miss. A synonym layer is needed before
 annotation; `species_synonyms` exists for species but there is no equivalent
 column for genes.
+
+---
+
+## 5. Gene identity — why string matching fails
+
+Gene names in FungAMR are labels, not identifiers. The same gene appears under
+several names, and — critically — **the same name means different things in
+different species**.
+
+### 5.1 The trap
+
+FungAMR has an `ortho_homolog` column that groups gene names. It is useful but
+it is *not* a synonym map, because it groups synonyms and paralogs together:
+
+| species | names under `ortho_homolog = Cyp51` | relationship |
+|---|---|---|
+| *C. albicans* | Erg11, Erg16, Cyp51, Cyp51A | **synonyms** — one gene |
+| *A. flavus* | Cyp51A, Cyp51B, Cyp51C | **paralogs** — three genes |
+| *A. fumigatus* | Cyp51A, Cyp51B | **paralogs** — two genes |
+| *F. graminearum* | Cyp51A, Cyp51B | **paralogs** — two genes |
+
+Same surface pattern, opposite meaning. Using `ortho_homolog` as a synonym map
+would merge *A. fumigatus* Cyp51A and Cyp51B, which have distinct azole
+resistance profiles — a serious error.
+
+**Co-occurrence within a species does not separate the cases either**, because
+*C. albicans* carries both `Cyp51A` and `Erg11` as synonyms while *A. flavus*
+carries `Cyp51A` and `Cyp51B` as paralogs. Nor does string similarity.
+
+The distinction is biological: budding yeasts carry a single *ERG11*/*CYP51*,
+while many filamentous fungi carry a *CYP51* family. So synonymy must be
+**curated and species-scoped**. `src/mycoamr/panels/genes.py` does this, and
+defaults to merging nothing — an uncurated name keeps its own identity.
+
+### 5.2 Measured effect
+
+26,492 of 40,398 records resolve to a different label:
+
+| from | to | n |
+|---|---|---|
+| Erg11 | ERG11 | 24,999 |
+| Fks1 | FKS1 | 1,316 |
+| Cyp51 | ERG11 | 110 |
+| Cyp51A | ERG11 | 39 |
+| Gsc1 | FKS1 | 19 |
+| Fcy1 | FCY1 | 8 |
+| Erg16 | ERG11 | 1 |
+
+### 5.3 The case that shows why it matters
+
+*C. albicans*, Y132F, fluconazole — the commonest azole resistance
+substitution there is:
+
+- **by raw gene string**: 19 records split into **2 buckets** (Erg11: 14, Cyp51: 5)
+- **by resolved gene**: 19 records in **1 bucket** (ERG11: 19)
+
+Anyone filtering this database on `gene == "ERG11"` silently loses 5 of 19
+records — 26% of the evidence for the single best-known resistance mutation in
+the species. Anyone counting buckets sees two genes where there is one.
+
+Paralog safety was verified on the full file: *A. fumigatus*, *A. flavus* and
+*F. graminearum* all keep their Cyp51 paralogs distinct after resolution.
+
+### 5.4 Still open
+
+- `Fks` groups `Fks1`, `Fks2`, `Fks3`, `Gsc1`, `Fks1 or Fks2`. Only Fks1/Gsc1
+  is curated; *S. cerevisiae* FKS1/FKS2 are genuine paralogs and `Fks1 or Fks2`
+  is an explicit curator ambiguity that must not be resolved to either.
+- `Sdh` groups `SdhB`, `SdhC`, `SdhD` — subunits of one complex but distinct
+  genes. Correctly left unmerged.
+- `Pdr1`/`Pdr3`, `Hap1`/`Hap1A`/`Hap1B`, `Fcy2`/`Fcy2J`/`Fcy2L` need a
+  species-by-species check before any rule is added.
