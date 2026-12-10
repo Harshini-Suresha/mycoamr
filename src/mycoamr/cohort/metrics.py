@@ -1,0 +1,200 @@
+"""Per-isolate metrics for the cohort analysis.
+
+The headline is ``unbuffered``: resistance mutations in this isolate with no
+wild-type copy left. It is computed by the same transition code the package
+documents as the figure to correlate with MIC, with an empty "before"
+sample, so a single isolate is measured on exactly the scale a pair would be.
+
+The coverage rule is enforced here, once. Below the threshold, LOH-derived
+figures are ``None`` (missing), never zero; the locus-level unbuffered count
+is unaffected.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from mycoamr.annotate import AnnotatedCall, ResistanceIndex, annotate
+from mycoamr.model import Zygosity
+from mycoamr.variants import load_coverage, read_vcf, total_covered
+from mycoamr.zygosity import LOHMap, compare, merge_adjacent, scan
+from mycoamr.zygosity import analyse as phase_analyse
+from mycoamr.zygosity.phase import PhaseReport
+
+SPECIES = "Candida albicans"
+#: GCF_000182965.3 is 14,282,666 bp over 8 chromosomes.
+GENOME_BP = 14_282_666
+#: Fixed in ANALYSIS_PLAN.md: below this, genome-wide LOH is not measured.
+MIN_COVERED = 0.95
+
+
+@dataclass(frozen=True)
+class IsolateMetrics:
+    """One isolate's calls, coverage and buffering, with exclusions stated."""
+
+    run: str
+    variants: int
+    heterozygous: int
+    resistance_matches: int
+    unbuffered: int
+    coverage_fraction: float | None = None
+    mean_depth: float | None = None
+    loh_bp: int | None = None
+    loh_tracts: int | None = None
+    loh_usable: bool = False
+    loh_note: str = ""
+    phase_available: bool = False
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class SampleAnalysis:
+    """Everything one isolate contributed, kept for pair comparisons."""
+
+    metrics: IsolateMetrics
+    calls: list[AnnotatedCall]
+    loh_map: LOHMap
+    phase: PhaseReport
+
+
+@dataclass(frozen=True)
+class Coverage:
+    fraction: float | None
+    regions: dict[str, list[tuple[int, int]]] | None
+
+
+def read_coverage(path: Path | str | None, genome_bp: int = GENOME_BP) -> Coverage:
+    """Coverage fraction and regions from the pipeline's BED.
+
+    The notebook emits whole covered windows, so summing BED intervals is the
+    covered fraction. The final short window of each contig is omitted by the
+    producer, which makes the fraction a slight under-estimate — conservative
+    for an exclusion rule.
+    """
+    if path is None:
+        return Coverage(None, None)
+    with Path(path).open(encoding="utf-8") as fh:
+        regions, _ = load_coverage(fh.read().splitlines(), fmt="bed")
+    if not regions:
+        return Coverage(0.0, regions)
+    return Coverage(min(1.0, total_covered(regions) / genome_bp), regions)
+
+
+def resistance_calls(calls: list[AnnotatedCall]) -> list[AnnotatedCall]:
+    """Calls carrying at least one resistance-directed record.
+
+    Matched sensitivity records are not resistance mutations. Counting them
+    as such is the bait failure the truth set exists to catch, so the filter
+    is explicit rather than inherited from "matched".
+    """
+    return [
+        c
+        for c in calls
+        if any(r.confidence.direction == "resistance" for r in c.call.matched)
+    ]
+
+
+def analyse(
+    run: str,
+    vcf_path: Path | str,
+    index: ResistanceIndex,
+    coverage_path: Path | str | None = None,
+    genome_bp: int = GENOME_BP,
+    min_coverage: float = MIN_COVERED,
+    species: str = SPECIES,
+    mean_depth: float | None = None,
+) -> SampleAnalysis:
+    """Read one VCF and compute its cohort metrics.
+
+    A VCF is required; coverage is not. Without coverage the LOH figures are
+    missing and the note says why, because absence of a BED is not absence of
+    LOH.
+    """
+    variants, read_report = read_vcf(vcf_path)
+    covered = read_coverage(coverage_path, genome_bp)
+    coverage_ok = (
+        covered.fraction is not None and covered.fraction >= min_coverage
+    )
+
+    loh_map = LOHMap.unassessed()
+    loh_bp: int | None = None
+    loh_tracts: int | None = None
+    loh_usable = False
+    loh_note = "coverage unavailable: genome-wide LOH not assessed"
+    if covered.fraction is None:
+        pass
+    elif not coverage_ok:
+        loh_note = (
+            f"{covered.fraction:.1%} of the genome covered, below the "
+            f"pre-registered {min_coverage:.0%}; LOH not assessed"
+        )
+    else:
+        report = scan(
+            variants,
+            species,
+            contig_lengths=read_report.contig_lengths or None,
+            covered_regions=covered.regions,
+        )
+        loh_map = LOHMap.from_report(report)
+        loh_usable = report.usable
+        if report.usable:
+            tracts = merge_adjacent(report.candidates, report.window_size)
+            loh_bp = sum(end - start for _, start, end in tracts)
+            loh_tracts = len(tracts)
+            loh_note = report.summary
+        else:
+            loh_note = f"LOH not assessed: {report.refusal}"
+
+    phase = phase_analyse(variants)
+    calls, _ = annotate(variants, index, loh=loh_map)
+    resistant = resistance_calls(calls)
+    transitions = compare([], resistant, loh_after=loh_map, phase_after=phase)
+
+    metrics = IsolateMetrics(
+        run=run,
+        variants=len(variants),
+        heterozygous=sum(
+            1 for v in variants if v.zygosity is Zygosity.HETEROZYGOUS
+        ),
+        resistance_matches=len(resistant),
+        unbuffered=transitions.unbuffered_after,
+        coverage_fraction=covered.fraction,
+        mean_depth=mean_depth,
+        loh_bp=loh_bp,
+        loh_tracts=loh_tracts,
+        loh_usable=loh_usable,
+        loh_note=loh_note,
+        phase_available=not transitions.phase_unavailable,
+        note=(
+            f"{read_report.no_af} variant(s) without a measured allele fraction"
+            if read_report.no_af
+            else ""
+        ),
+    )
+    return SampleAnalysis(
+        metrics=metrics, calls=calls, loh_map=loh_map, phase=phase
+    )
+
+
+def analyse_isolate(
+    run: str,
+    vcf_path: Path | str,
+    index: ResistanceIndex,
+    coverage_path: Path | str | None = None,
+    genome_bp: int = GENOME_BP,
+    min_coverage: float = MIN_COVERED,
+    species: str = SPECIES,
+    mean_depth: float | None = None,
+) -> IsolateMetrics:
+    """The metrics alone, for callers that do not need the calls."""
+    return analyse(
+        run,
+        vcf_path,
+        index,
+        coverage_path=coverage_path,
+        genome_bp=genome_bp,
+        min_coverage=min_coverage,
+        species=species,
+        mean_depth=mean_depth,
+    ).metrics

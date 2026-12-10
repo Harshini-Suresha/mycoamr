@@ -1,0 +1,145 @@
+"""Tests for the pre-registered cohort machinery."""
+
+from pathlib import Path
+
+import pytest
+
+from mycoamr.cohort.manifest import load_manifest, series, singletons
+from mycoamr.cohort.metrics import read_coverage
+from mycoamr.cohort.stats import (
+    benjamini_hochberg,
+    bootstrap_ci,
+    mixed_effects,
+    permutation_p,
+    spearman,
+    wilson_interval,
+)
+
+HEADER = (
+    "run_accession\tisolate\tpatient\tfluconazole_mic_ug_ml\tmic_source\n"
+)
+
+
+def write_manifest(tmp_path: Path, rows: str) -> Path:
+    path = tmp_path / "cohort.tsv"
+    path.write_text(HEADER + rows, encoding="utf-8")
+    return path
+
+
+def test_manifest_requires_columns(tmp_path):
+    path = tmp_path / "bad.tsv"
+    path.write_text("run_accession\tisolate\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing column"):
+        load_manifest(path)
+
+
+def test_manifest_refuses_duplicate_runs(tmp_path):
+    path = write_manifest(
+        tmp_path, "SRR1\t1\tp\t1\tx\nSRR1\t2\tp\t2\tx\n"
+    )
+    with pytest.raises(ValueError, match="duplicate"):
+        load_manifest(path)
+
+
+def test_endpoint_tie_rule_is_mechanical(tmp_path):
+    path = write_manifest(
+        tmp_path,
+        "SRR1\t1\tp\t0.25\tx\n"
+        "SRR2\t2\tp\t4\tx\n"
+        "SRR3\t3\tp\t4\tx\n"
+        "SRR4\t4\tp\t96\tx\n",
+    )
+    cohorts = series(load_manifest(path))
+    assert len(cohorts) == 1
+    member = cohorts[0]
+    assert member.baseline is not None and member.endpoint is not None
+    assert member.baseline.isolate == "1"
+    assert member.endpoint.isolate == "4"
+    assert member.mic_fold_change == 96 / 0.25
+
+
+def test_tie_at_both_ends_uses_isolate_numbers(tmp_path):
+    path = write_manifest(
+        tmp_path,
+        "SRR5\t5\tp\t2\tx\nSRR7\t7\tp\t2\tx\nSRR9\t9\tp\t8\tx\nSRR8\t8\tp\t8\tx\n",
+    )
+    member = series(load_manifest(path))[0]
+    assert member.baseline is not None and member.endpoint is not None
+    assert member.baseline.isolate == "5"
+    assert member.endpoint.isolate == "9"
+
+
+def test_missing_mic_does_not_become_zero(tmp_path):
+    path = write_manifest(
+        tmp_path,
+        "SRR1\t1\tp\t\tx\nSRR2\t2\tp\t4\tx\n",
+    )
+    isolates = load_manifest(path)
+    assert isolates[0].mic is None
+    assert singletons(isolates) == []
+
+
+def test_single_isolate_patient_is_not_a_series(tmp_path):
+    path = write_manifest(
+        tmp_path,
+        "SRR1\t1\tp1\t1\tx\nSRR2\t2\tp1\t2\tx\nSRR3\t3\tp2\t1\tx\n",
+    )
+    isolates = load_manifest(path)
+    assert [s.patient for s in series(isolates)] == ["p1"]
+    assert [i.run for i in singletons(isolates)] == ["SRR3"]
+
+
+def test_coverage_fraction_from_bed(tmp_path):
+    bed = tmp_path / "x.bed"
+    bed.write_text("chr1\t0\t1000\nchr1\t1000\t3000\n", encoding="utf-8")
+    coverage = read_coverage(bed, genome_bp=10_000)
+    assert coverage.fraction == pytest.approx(0.3)
+    assert coverage.regions is not None
+
+
+def test_missing_coverage_is_missing_not_zero():
+    coverage = read_coverage(None)
+    assert coverage.fraction is None
+    assert coverage.regions is None
+
+
+def test_spearman_perfect_and_tied():
+    assert spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert spearman([1, 2, 3, 4], [40, 30, 20, 10]) == pytest.approx(-1.0)
+    tied = spearman([1, 2, 2, 3], [1, 2, 3, 4])
+    assert 0.9 < tied < 1.0
+
+
+def test_spearman_constant_is_nan():
+    assert spearman([1, 1, 1], [1, 2, 3]) != spearman([1, 1, 1], [1, 2, 3])
+
+
+def test_permutation_p_is_never_zero():
+    p = permutation_p([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], permutations=99)
+    assert p is not None
+    assert 0 < p <= 1
+
+
+def test_bootstrap_refuses_degenerate_resamples():
+    assert bootstrap_ci([1, 1, 1], [1, 2, 3], resamples=100) is None
+
+
+def test_benjamini_hochberg_preserves_order_and_none():
+    adjusted = benjamini_hochberg([0.01, 0.04, 0.03, 0.002, None])
+    assert adjusted[0] == pytest.approx(0.02)
+    assert adjusted[1] == pytest.approx(0.04)
+    assert adjusted[2] == pytest.approx(0.04)
+    assert adjusted[3] == pytest.approx(0.008)
+    assert adjusted[4] is None
+
+
+def test_wilson_interval_empty():
+    assert wilson_interval(0, 0) is None
+    low, high = wilson_interval(5, 10)
+    assert 0 < low < 0.5 < high < 1
+
+
+def test_mixed_effects_reports_missing_data():
+    result = mixed_effects([])
+    assert result["available"] is False
+    assert result["reason"]
