@@ -1207,3 +1207,83 @@ ambiguous token.
 Still open: `Pdr1`/`Pdr3` was listed in ROADMAP but no row in the release
 carries that token, so there is nothing to decide. It is dropped from the
 list rather than left standing.
+
+## 15. The paired comparison, with the control
+
+Both isolates of Ford patient 9 rebuilt from raw reads at matched depth
+(7,000,000 read pairs each; 87.5x for 1002, 87.1x for 3795), so the
+comparison measures biology rather than sequencing effort.
+
+- **1002**, the progenitor, fluconazole MIC **0.125 µg/mL**
+- **3795**, the resistant descendant, MIC **128 µg/mL** — a 1024-fold rise
+
+### 15.1 All three pre-registered predictions hold
+
+| prediction | result |
+|---|---|
+| chr3R LOH containing MRR1, CDR1, CDR2 | **acquired** — absent in 1002, present in 3795, all three |
+| a homozygous MRR1 mutation inside it | **MRR1 Q350L, hom_alt, AF 1.00, in tract**, flagged `homozygous_by_loh` |
+| chr5L (ERG11, TAC1) *not* in a tract for this patient | **holds** — absent in both isolates |
+
+§13 could only say the 3795 result matched the paper's prediction. With the
+progenitor it says more: those three loci were **not** in LOH before, so the
+tracts were acquired across the interval in which the MIC rose. That is the
+inference the control exists to license, and it now rests on this data rather
+than on the paper's expectation.
+
+### 15.2 Genome-wide, heterozygosity collapses
+
+| | 1002 (MIC 0.125) | 3795 (MIC 128) |
+|---|---|---|
+| heterozygous variants | 100,243 | 65,145 |
+| homozygous-alt variants | 6,054 | 19,433 |
+| median het per 10 kb | 63 | 26 |
+| LOH tracts | 12 | 33 |
+| LOH total | 916,237 bp | 4,516,237 bp |
+| homozygous by LOH | 0 | 8 |
+| genes with compound heterozygosity | 7 | 2 |
+
+Heterozygosity roughly halves, homozygous-alt calls more than triple, and LOH
+grows 4.9-fold. The fall in compound-heterozygous genes from 7 to 2 is the
+same event seen from the other side: LOH removes the second allele that a
+compound heterozygote requires.
+
+### 15.3 Resistance calls separate cleanly
+
+The susceptible progenitor returns **zero** resistance matches; the resistant
+descendant returns two, both in ERG11 and both gained:
+
+- **ERG11 K143R**, `hom_alt`, AF 1.00 — 59 FungAMR records, 20 for
+  fluconazole, best confidence **+8**
+- **ERG11 F126L**, `het`, AF 0.50 — 14 records, 6 for fluconazole, best
+  confidence **+8**
+
+Neither attribution is ambiguous. This is a cleaner separation than the
+SC5314 run in §11.7, where a susceptible reference strain matched two ERG11
+substitutions and the caveats had to carry the weight.
+
+### 15.4 What this does *not* show, and one result that complicates it
+
+**ERG11 is not inside any detected LOH tract in either isolate, yet K143R is
+homozygous at AF 1.00.** So homozygosity there did not arise by the mechanism
+this package detects. Three explanations fit and the data cannot separate
+them: a focal conversion event shorter than the 10 kb window; mitotic
+recombination too small to register as a tract; or a genuine independent
+second mutation. Reporting it as `homozygous_by_loh` would have been wrong,
+and the tool does not — that flag appears on MRR1 Q350L and not on K143R,
+which is the correct distinction.
+
+It also means the buffering story for this isolate runs through **two**
+routes at once: LOH-driven homozygosity at MRR1 and non-LOH homozygosity at
+ERG11. Both remove a wild-type copy; only one is visible as a tract.
+
+**This is one patient.** It is prediction 1 of §4a in STRATEGY.md confirmed
+for a single clonal pair, which is a worked example and not a measured
+effect. The test that matters is patient 42, whose MIC does not change at
+all (256 → 256): if its zygosity transitions look like patient 9's, the
+thesis is wrong.
+
+Still unquantified: Q350L cannot be claimed as "the mutation Ford found",
+because the paper names no specific substitution in its text (§13.3). The
+claim remains the weaker and still-correct one — a homozygous MRR1 mutation
+inside an acquired chr3R LOH tract, in the isolate whose MIC rose.
