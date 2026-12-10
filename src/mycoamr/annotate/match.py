@@ -56,6 +56,8 @@ class Caveat(str, Enum):
     COMBINATION_INCOMPLETE = "combination_incomplete"
     INTERMEDIATE_AF_IN_HAPLOID = "intermediate_af_in_haploid"
     HOMOZYGOUS_BY_LOH = "homozygous_by_loh"
+    NO_WILD_TYPE_COPY = "no_wild_type_copy"
+    COMPOUND_HET_PHASE_UNKNOWN = "compound_het_phase_unknown"
     IN_LOH_TRACT = "in_loh_tract"
     ZYGOSITY_UNKNOWN = "zygosity_unknown"
     AF_NOT_MEASURED = "af_not_measured"
@@ -73,6 +75,18 @@ _CAVEAT_TEXT = {
         "Variant is heterozygous, but the matched evidence carries no zygosity "
         "and was largely gathered in haploid or homozygous backgrounds. The "
         "phenotype of the heterozygous state is not established by this match."
+    ),
+    Caveat.NO_WILD_TYPE_COPY: (
+        "Another heterozygous variant in this gene lies on the opposite "
+        "haplotype, so no wild-type copy of the gene remains. For a "
+        "loss-of-function mechanism that is equivalent to a homozygous "
+        "genotype, even though every individual call here reads heterozygous."
+    ),
+    Caveat.COMPOUND_HET_PHASE_UNKNOWN: (
+        "This gene carries more than one heterozygous variant and the input "
+        "is unphased, so it cannot be said whether a wild-type copy remains. "
+        "In cis one intact copy remains; in trans none does. Read-backed or "
+        "long-read phasing would settle it."
     ),
     Caveat.HOMOZYGOUS_BY_LOH: (
         "This homozygous variant sits inside a loss-of-heterozygosity tract, "

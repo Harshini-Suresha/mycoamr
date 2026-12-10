@@ -26,6 +26,7 @@ from mycoamr.model import Zygosity
 from mycoamr.zygosity.loh import merge_adjacent
 from mycoamr.variants.vcf import ReadReport
 from mycoamr.zygosity.loh import LOHReport
+from mycoamr.zygosity.phase import PhaseReport
 from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
 
 #: Column order for tabular output. Zygosity and allele fraction come before
@@ -115,6 +116,7 @@ def to_dict(
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
     loh_report: LOHReport | None = None,
+    phase_report: PhaseReport | None = None,
 ) -> dict:
     """Structured result, for programmatic use."""
     out: dict = {
@@ -182,6 +184,20 @@ def to_dict(
                 )
             ],
         }
+    if phase_report is not None:
+        out["compound_heterozygosity"] = {
+            "phased_input": phase_report.phased_input,
+            "genes": [
+                {
+                    "gene": c.gene,
+                    "n_variants": c.n_variants,
+                    "phase": c.phase.value,
+                    "wild_type_copy_remains": c.wild_type_copy_remains,
+                    "functionally_homozygous": c.functionally_homozygous,
+                }
+                for c in phase_report.compound_genes
+            ],
+        }
     return out
 
 
@@ -191,10 +207,14 @@ def to_json(
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
     loh_report: LOHReport | None = None,
+    phase_report: PhaseReport | None = None,
     indent: int = 2,
 ) -> str:
     return json.dumps(
-        to_dict(calls, context, read_report, annotation_report, loh_report),
+        to_dict(
+            calls, context, read_report, annotation_report, loh_report,
+            phase_report,
+        ),
         indent=indent,
     )
 
@@ -204,6 +224,7 @@ def _limitations(
     annotation_report: AnnotationReport | None,
     calls: list[AnnotatedCall],
     loh_report: LOHReport | None = None,
+    phase_report: PhaseReport | None = None,
 ) -> list[str]:
     """Statements about what this result cannot support.
 
@@ -276,6 +297,20 @@ def _limitations(
             f"drive azole tolerance, has no rows in FungAMR at all."
         )
 
+    if phase_report is not None:
+        if phase_report.trans:
+            out.append(
+                f"{len(phase_report.trans)} gene(s) carry heterozygous "
+                f"variants on opposite haplotypes, so no wild-type copy "
+                f"remains despite every call reading heterozygous."
+            )
+        if phase_report.unresolved:
+            out.append(
+                f"{len(phase_report.unresolved)} gene(s) carry more than one "
+                f"heterozygous variant with phase unresolved, so whether a "
+                f"wild-type copy remains is unknown. Phasing would settle it."
+            )
+
     loh_homozygous = [c for c in calls if Caveat.HOMOZYGOUS_BY_LOH in c.caveats]
     if loh_homozygous:
         out.append(
@@ -299,6 +334,7 @@ def to_text(
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
     loh_report: LOHReport | None = None,
+    phase_report: PhaseReport | None = None,
     width: int = 78,
 ) -> str:
     """Human-readable report."""
@@ -349,6 +385,30 @@ def to_text(
             f"  no protein consequence          : {a.no_consequence}",
             f"  systematic ids (unmatchable)    : {a.systematic_ids}",
         ]
+
+    if phase_report is not None and phase_report.compound_genes:
+        lines += ["", thin, "COMPOUND HETEROZYGOSITY", thin]
+        lines.append(f"  {phase_report.summary}")
+        if not phase_report.phased_input:
+            lines.append(
+                "  the input carries no phase at all, so nothing could be "
+                "resolved; a phased VCF would settle these"
+            )
+        elif phase_report.unresolved:
+            lines.append(
+                "  the input is partly phased: the genes above left "
+                "unresolved have at least one variant pair whose phase the "
+                "data does not establish"
+            )
+        for c in phase_report.compound_genes:
+            wt = c.wild_type_copy_remains
+            state = {True: "one wild-type copy remains",
+                     False: "NO wild-type copy remains",
+                     None: "unknown whether a wild-type copy remains"}[wt]
+            lines.append(
+                f"      {c.gene:8} {c.n_variants:>2} het coding variants  "
+                f"{c.phase.value:10} {state}"
+            )
 
     if loh_report is not None:
         lines += ["", thin, "LOSS OF HETEROZYGOSITY", thin]
@@ -428,7 +488,7 @@ def to_text(
         lines.append("")
 
     limitations = _limitations(
-        read_report, annotation_report, calls, loh_report
+        read_report, annotation_report, calls, loh_report, phase_report
     )
     lines += [thin, "WHAT THIS RESULT DOES NOT SHOW", thin]
     for item in limitations:

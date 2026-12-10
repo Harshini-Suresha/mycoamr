@@ -215,9 +215,17 @@ class PhaseReport:
         if self.cis:
             parts.append(f"{len(self.cis)} in cis (one wild-type copy remains)")
         if self.unresolved:
+            # Do not assert the whole input is unphased: a partially phased
+            # VCF leaves some genes unresolved and others settled, and
+            # saying otherwise would be false.
+            why = (
+                "no phase in the input"
+                if not self.phased_input
+                else "phase not resolved for every pair in the gene"
+            )
             parts.append(
-                f"{len(self.unresolved)} unresolved — the input is unphased, "
-                f"so whether a wild-type copy remains is unknown"
+                f"{len(self.unresolved)} unresolved ({why}), so whether a "
+                f"wild-type copy remains is unknown"
             )
         return "; ".join(parts)
 

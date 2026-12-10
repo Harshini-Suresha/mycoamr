@@ -56,6 +56,12 @@ def _load_database(
     return records, fungamr.RELEASE
 
 
+def get_panel_safe(species):
+    from mycoamr.panels import get_panel
+
+    return get_panel(species)
+
+
 def cmd_annotate(args: argparse.Namespace) -> int:
     vcf_path = Path(args.vcf)
     if not vcf_path.exists():
@@ -135,6 +141,32 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         if not args.quiet:
             print(f"LOH: {loh_report.summary}", file=sys.stderr)
 
+    phase_report = None
+    if args.phase:
+        from mycoamr.panels import canonical_gene as _canon
+        from mycoamr.zygosity import analyse as phase_analyse
+
+        panel_for_phase = get_panel_safe(args.species)
+        names = (
+            {g.name for g in panel_for_phase.genes}
+            if panel_for_phase is not None
+            else None
+        )
+        phase_report = phase_analyse(
+            variants,
+            names,
+            lambda n: _canon(n, args.species),
+        )
+        if not args.quiet:
+            print(f"phase: {phase_report.summary}", file=sys.stderr)
+            if phase_report.trans:
+                print(
+                    f"note: {len(phase_report.trans)} gene(s) have no "
+                    f"wild-type copy remaining (variants in trans), despite "
+                    f"every call reading heterozygous.",
+                    file=sys.stderr,
+                )
+
     calls, annotation_report = annotate(
         variants,
         index,
@@ -184,11 +216,13 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         output = to_tsv(calls)
     elif args.format == "json":
         output = to_json(
-            calls, context, read_report, annotation_report, loh_report
+            calls, context, read_report, annotation_report, loh_report,
+            phase_report,
         )
     else:
         output = to_text(
-            calls, context, read_report, annotation_report, loh_report
+            calls, context, read_report, annotation_report, loh_report,
+            phase_report,
         )
 
     if args.output:
@@ -354,6 +388,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--loh-window", type=int, default=None, help="LOH window size in bases"
+    )
+    p.add_argument(
+        "--phase",
+        action="store_true",
+        help=(
+            "report compound heterozygosity: whether a wild-type copy of "
+            "each gene remains. Uses phase from the VCF when present and "
+            "says so when absent"
+        ),
     )
     p.add_argument("-q", "--quiet", action="store_true")
     p.set_defaults(func=cmd_annotate)

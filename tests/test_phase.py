@@ -273,3 +273,18 @@ class TestReportSummary:
             het("ERG11", Substitution("K", 143, "R"), pos=200),
         ])
         assert "unresolved" in report.summary
+        assert "no phase in the input" in report.summary
+
+    def test_partly_phased_input_is_not_called_unphased(self):
+        """Saying "the input is unphased" would be false here."""
+        report = analyse([
+            # resolved pair, phased
+            het("FKS1", Substitution("A", 1, "V"), pos=100, gt="0|1"),
+            het("FKS1", Substitution("A", 2, "V"), pos=200, gt="0|1"),
+            # unresolved pair, unphased, in another gene
+            het("ERG11", Substitution("Y", 132, "F"), pos=300),
+            het("ERG11", Substitution("K", 143, "R"), pos=400),
+        ])
+        assert report.phased_input
+        assert "no phase in the input" not in report.summary
+        assert "not resolved for every pair" in report.summary
