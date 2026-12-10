@@ -1,0 +1,303 @@
+"""Does the pipeline call the resistance it should, and only that?
+
+Truth labels are sparse and deliberately mixed: a susceptible reference
+(SC5314), a susceptible progenitor and its resistant descendant (patient 9),
+and a stably resistant pair whose MIC does not move (patient 42). A tool can
+score well on positives alone by calling everything; the negatives are here
+to make that fail.
+
+A call is counted as *asserted resistance* only when it carries a
+resistance-direction record and neither the conflicting-evidence nor the
+heterozygous-evidence-gap caveat. That is the same standard the package's
+own worked example uses: SC5314's ERG11 polymorphisms are reported, but the
+caveats are what stop them being read as resistance.
+"""
+
+from __future__ import annotations
+
+import csv
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mycoamr.annotate import AnnotatedCall, Caveat
+from mycoamr.cohort.stats import wilson_interval
+
+#: Caveats that demote a resistance match to "reported, not asserted".
+DEMOTING = frozenset(
+    {Caveat.CONFLICTING_EVIDENCE, Caveat.HETEROZYGOUS_EVIDENCE_GAP}
+)
+
+
+@dataclass(frozen=True)
+class TruthRow:
+    run: str
+    patient: str
+    level: str
+    gene: str
+    mutation: str
+    metric: str
+    expected: str
+    source: str = ""
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class CallView:
+    """The fields truth evaluation needs, decoupled from annotation types."""
+
+    gene: str
+    mutation: str
+    asserted_resistance: bool
+    has_resistance_record: bool
+    has_sensitivity_record: bool
+    caveats: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
+class Observed:
+    run: str
+    calls: tuple[CallView, ...] = ()
+    resistance_matches: int = 0
+    unbuffered: int = 0
+
+
+@dataclass
+class TruthReport:
+    rows: int = 0
+    evaluated: int = 0
+    skipped: list[str] = field(default_factory=list)
+    variant_tp: int = 0
+    variant_fp: int = 0
+    variant_fn: int = 0
+    variant_tn: int = 0
+    caveated_baits: int = 0
+    sensitivity_only: int = 0
+    isolate_rows: list[dict[str, Any]] = field(default_factory=list)
+    details: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def precision(self) -> float | None:
+        denominator = self.variant_tp + self.variant_fp
+        return self.variant_tp / denominator if denominator else None
+
+    @property
+    def recall(self) -> float | None:
+        denominator = self.variant_tp + self.variant_fn
+        return self.variant_tp / denominator if denominator else None
+
+    @property
+    def f1(self) -> float | None:
+        p, r = self.precision, self.recall
+        if not p or not r:
+            return None
+        return 2 * p * r / (p + r)
+
+    @property
+    def precision_ci(self) -> tuple[float, float] | None:
+        return wilson_interval(self.variant_tp, self.variant_tp + self.variant_fp)
+
+    @property
+    def recall_ci(self) -> tuple[float, float] | None:
+        return wilson_interval(self.variant_tp, self.variant_tp + self.variant_fn)
+
+
+def load_truth(path: Path | str) -> list[TruthRow]:
+    with Path(path).open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh, delimiter="\t")
+        missing = {"run", "level", "gene", "mutation", "metric", "expected"} - set(
+            reader.fieldnames or []
+        )
+        if missing:
+            raise ValueError(f"truth set is missing column(s): {sorted(missing)}")
+        rows = []
+        for raw in reader:
+            run = (raw.get("run") or "").strip()
+            if not run:
+                continue
+            rows.append(
+                TruthRow(
+                    run=run,
+                    patient=(raw.get("patient") or "").strip(),
+                    level=(raw.get("level") or "").strip(),
+                    gene=(raw.get("gene") or "").strip().upper(),
+                    mutation=(raw.get("mutation") or "").strip().upper(),
+                    metric=(raw.get("metric") or "").strip(),
+                    expected=(raw.get("expected") or "").strip(),
+                    source=(raw.get("source") or "").strip(),
+                    note=(raw.get("note") or "").strip(),
+                )
+            )
+    return rows
+
+
+def _mutation_text(call: AnnotatedCall) -> str:
+    text = str(call.call.mutation).strip().upper()
+    return text[2:] if text.startswith("P.") else text
+
+
+def view(call: AnnotatedCall) -> CallView:
+    resistance = [
+        r for r in call.call.matched if r.confidence.direction == "resistance"
+    ]
+    sensitivity = [
+        r for r in call.call.matched if r.confidence.direction == "sensitivity"
+    ]
+    caveats = frozenset(c.value for c in call.caveats)
+    return CallView(
+        gene=(call.canonical_gene or call.call.gene).upper(),
+        mutation=_mutation_text(call),
+        asserted_resistance=bool(resistance)
+        and not (DEMOTING & call.caveats),
+        has_resistance_record=bool(resistance),
+        has_sensitivity_record=bool(sensitivity),
+        caveats=caveats,
+    )
+
+
+def _truth_int(raw: str) -> int | None:
+    try:
+        return int(float(raw))
+    except ValueError:
+        return None
+
+
+def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport:
+    """Score variant and isolate labels; record every unevaluable row."""
+    report = TruthReport(rows=len(rows))
+    for observed_isolate in observed.values():
+        for call in observed_isolate.calls:
+            if call.has_sensitivity_record and not call.has_resistance_record:
+                report.sensitivity_only += 1
+            if call.has_resistance_record and not call.asserted_resistance:
+                report.caveated_baits += 1
+
+    for row in rows:
+        isolate = observed.get(row.run)
+        if isolate is None:
+            report.skipped.append(row.run)
+            continue
+        report.evaluated += 1
+        if row.level == "variant":
+            expected = _truth_int(row.expected)
+            match = next(
+                (
+                    c
+                    for c in isolate.calls
+                    if c.gene == row.gene and c.mutation == row.mutation
+                ),
+                None,
+            )
+            actual = 1 if match and match.asserted_resistance else 0
+            if expected == 1 and actual == 1:
+                report.variant_tp += 1
+                outcome = "TP"
+            elif expected == 1:
+                report.variant_fn += 1
+                outcome = "FN"
+            elif expected == 0 and actual == 1:
+                report.variant_fp += 1
+                outcome = "FP"
+            else:
+                report.variant_tn += 1
+                outcome = "TN"
+            report.details.append(
+                {
+                    "run": row.run,
+                    "level": row.level,
+                    "locus": f"{row.gene} {row.mutation}",
+                    "expected": expected,
+                    "actual": actual,
+                    "outcome": outcome,
+                    "caveats": sorted(match.caveats) if match else [],
+                }
+            )
+        elif row.level == "isolate":
+            expected = _truth_int(row.expected)
+            observed_value = getattr(isolate, row.metric, None)
+            if expected is None or observed_value is None:
+                report.skipped.append(f"{row.run}:{row.metric}")
+                continue
+            report.isolate_rows.append(
+                {
+                    "run": row.run,
+                    "patient": row.patient,
+                    "metric": row.metric,
+                    "expected": expected,
+                    "actual": observed_value,
+                    "error": int(observed_value) - expected,
+                    "exact": int(observed_value) == expected,
+                }
+            )
+        else:
+            report.skipped.append(f"{row.run}:{row.level}")
+    return report
+
+
+def render_markdown(report: TruthReport) -> str:
+    def fmt_ci(pair: tuple[float, float] | None) -> str:
+        if pair is None:
+            return "—"
+        return f"{pair[0]:.2f}–{pair[1]:.2f}"
+
+    lines = [
+        "# Truth-set evaluation",
+        "",
+        (f"- rows: {report.rows}, evaluated: {report.evaluated}, "
+        f"skipped: {len(report.skipped)}"),
+        (f"- variant TP/FP/FN/TN: {report.variant_tp}/{report.variant_fp}/"
+        f"{report.variant_fn}/{report.variant_tn}"),
+        (f"- precision: {report.precision if report.precision is None else f'{report.precision:.3f}'} "
+        f"(Wilson 95% CI {fmt_ci(report.precision_ci)})"),
+        (f"- recall: {report.recall if report.recall is None else f'{report.recall:.3f}'} "
+        f"(Wilson 95% CI {fmt_ci(report.recall_ci)})"),
+        f"- F1: {report.f1 if report.f1 is None else f'{report.f1:.3f}'}",
+        f"- caveated resistance matches (not asserted): {report.caveated_baits}",
+        f"- sensitivity-only matches: {report.sensitivity_only}",
+        "",
+        "## Variant labels",
+        "",
+        "| run | locus | expected | actual | outcome | caveats |",
+        "|---|---|---:|---:|---|---|",
+    ]
+    for d in report.details:
+        lines.append(
+            f"| {d['run']} | {d['locus']} | {d['expected']} | {d['actual']} | "
+            f"{d['outcome']} | {', '.join(d['caveats']) or '—'} |"
+        )
+    if report.isolate_rows:
+        lines += [
+            "",
+            "## Isolate labels",
+            "",
+            "| run | metric | expected | actual | error | exact |",
+            "|---|---|---:|---:|---:|---|",
+        ]
+        for row in report.isolate_rows:
+            lines.append(
+                f"| {row['run']} | {row['metric']} | {row['expected']} | "
+                f"{row['actual']} | {row['error']} | {row['exact']} |"
+            )
+    if report.skipped:
+        lines += ["", "## Skipped", ""]
+        lines += [f"- {item}" for item in report.skipped]
+    return "\n".join(lines) + "\n"
+
+
+def evaluate_files(
+    truth_path: Path | str, observed: dict[str, Observed]
+) -> TruthReport:
+    return evaluate(load_truth(truth_path), observed)
+
+
+__all__ = [
+    "CallView",
+    "Observed",
+    "TruthReport",
+    "TruthRow",
+    "evaluate",
+    "evaluate_files",
+    "load_truth",
+    "render_markdown",
+    "view",
+]

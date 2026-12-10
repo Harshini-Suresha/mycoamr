@@ -1,0 +1,229 @@
+"""Tests for concordance, simulation and the truth-set evaluator."""
+
+
+import pytest
+
+from mycoamr.annotate import AnnotatedCall, Caveat
+from mycoamr.benchmark.concordance import (
+    Call,
+    Site,
+    concordance,
+    normalise_gt,
+    parse_query,
+)
+from mycoamr.benchmark.simulate import simulate_loh_vcf, simulate_reads
+from mycoamr.benchmark.truth import Observed, TruthRow, evaluate, view
+from mycoamr.model import (
+    Call as ModelCall,
+)
+from mycoamr.model import (
+    Confidence,
+    MutationType,
+    ResistanceRecord,
+    Substitution,
+    Zygosity,
+)
+from mycoamr.variants import AFSource, Variant, read_vcf
+from mycoamr.zygosity import merge_adjacent, scan
+
+
+def variant(pos: int = 1) -> Variant:
+    return Variant(
+        chrom="c",
+        pos=pos,
+        ref="A",
+        alt="T",
+        genotype="0/1",
+        allele_fraction=0.5,
+        af_source=AFSource.FORMAT_AD,
+    )
+
+
+def annotated(
+    mutation: str = "K143R",
+    *,
+    score: int = 8,
+    caveats: frozenset[Caveat] = frozenset(),
+) -> AnnotatedCall:
+    ref, pos, alt = mutation[0], int(mutation[1:-1]), mutation[-1]
+    record = ResistanceRecord(
+        species="Candida albicans",
+        gene="ERG11",
+        drug="fluconazole",
+        mutation=Substitution(ref, pos, alt),
+        mutation_type=MutationType.SNP,
+        confidence=Confidence(score),
+        source_db="test",
+    )
+    return AnnotatedCall(
+        call=ModelCall(
+            gene="ERG11",
+            mutation=Substitution(ref, pos, alt),
+            zygosity=Zygosity.HETEROZYGOUS,
+            allele_fraction=0.5,
+            matched=(record,),
+        ),
+        variant=variant(),
+        caveats=caveats,
+        canonical_gene="ERG11",
+    )
+
+
+def test_normalise_gt_hides_phase_separator():
+    assert normalise_gt("0|1") == normalise_gt("0/1")
+    assert normalise_gt("1/0") == "0/1"
+    assert normalise_gt("./.") == "./."
+
+
+def test_parse_query_reads_ad_fraction():
+    lines = ["c\t10\tA\tT\t0/1\t10,10"]
+    calls = parse_query(lines)
+    assert calls[Site("c", 10, "A", "T")].allele_fraction == pytest.approx(0.5)
+
+
+def test_concordance_separates_missing_from_disagreeing():
+    a = {
+        Site("c", 1, "A", "T"): Call("0/1", 0.5),
+        Site("c", 2, "A", "G"): Call("1/1", 0.95),
+    }
+    b = {
+        Site("c", 1, "A", "T"): Call("0/1", 0.48),
+        Site("c", 3, "A", "C"): Call("0/1", 0.5),
+    }
+    result = concordance(a, b)
+    assert result["shared"] == 1
+    assert result["only_first"] == 1
+    assert result["only_second"] == 1
+    assert result["exact_genotype_rate"] == 1.0
+    assert result["af_spearman"] is None
+
+
+def test_simulated_reads_have_requested_fraction():
+    context = "A" * 200
+    reads = simulate_reads(
+        context, 100, "C", 0.35, depth=100, read_length=200, reverse_half=False
+    )
+    alt = sum(1 for _, sequence, _ in reads if sequence[100] == "C")
+    assert alt == 35
+
+
+def test_allele_fraction_out_of_range_is_refused():
+    with pytest.raises(ValueError):
+        simulate_reads("A" * 200, 100, "C", 1.5, depth=10, read_length=200)
+
+
+def test_planted_loh_tract_is_found(tmp_path):
+    path = tmp_path / "loh.vcf"
+    truth = simulate_loh_vcf(
+        path,
+        contig="SIM",
+        length=2_000_000,
+        tract=(500_000, 1_500_000),
+        het_per_kb=1.0,
+    )
+    assert truth["tract_start"] == 500_000
+    variants, report = read_vcf(path)
+    result = scan(
+        variants,
+        "Candida albicans",
+        contig_lengths=report.contig_lengths,
+        covered_regions={"SIM": [(0, 2_000_000)]},
+    )
+    assert result.usable
+    tracts = merge_adjacent(result.candidates, result.window_size)
+    assert any(start < 1_500_000 and end > 500_000 for _, start, end in tracts)
+
+
+def test_truth_counts_caveated_match_as_true_negative():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K128T",
+            metric="asserted_resistance",
+            expected="0",
+        )
+    ]
+    call = annotated("K128T", caveats=frozenset({Caveat.CONFLICTING_EVIDENCE}))
+    report = evaluate(
+        truth, {"r1": Observed(run="r1", calls=(view(call),))}
+    )
+    assert report.variant_tp == 0
+    assert report.variant_fp == 0
+    assert report.variant_tn == 1
+    assert report.caveated_baits == 1
+
+
+def test_truth_counts_asserted_match_as_true_positive():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K143R",
+            metric="asserted_resistance",
+            expected="1",
+        )
+    ]
+    report = evaluate(
+        truth, {"r1": Observed(run="r1", calls=(view(annotated()),))}
+    )
+    assert report.variant_tp == 1
+    assert report.precision == 1.0
+    assert report.recall == 1.0
+
+
+def test_truth_missing_positive_is_false_negative():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K143R",
+            metric="asserted_resistance",
+            expected="1",
+        )
+    ]
+    report = evaluate(truth, {"r1": Observed(run="r1")})
+    assert report.variant_fn == 1
+
+
+def test_truth_skips_isolate_without_vcf():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K143R",
+            metric="asserted_resistance",
+            expected="1",
+        )
+    ]
+    report = evaluate(truth, {})
+    assert report.evaluated == 0
+    assert report.skipped == ["r1"]
+
+
+def test_truth_isolate_counts_report_signed_error():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="isolate",
+            gene="",
+            mutation="",
+            metric="unbuffered",
+            expected="2",
+        )
+    ]
+    report = evaluate(
+        truth,
+        {"r1": Observed(run="r1", unbuffered=1, resistance_matches=2)},
+    )
+    assert report.isolate_rows[0]["error"] == -1
+    assert report.isolate_rows[0]["exact"] is False

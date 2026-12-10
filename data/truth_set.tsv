@@ -1,0 +1,15 @@
+run	patient	level	gene	mutation	metric	expected	source	note
+SRR1544621	9	variant	ERG11	K143R	asserted_resistance	1	notes/source-findings.md §15.3	hom_alt, AF 1.00; 59 FungAMR records
+SRR1544621	9	variant	ERG11	F126L	asserted_resistance	1	notes/source-findings.md §15.3	het, AF 0.50; 14 FungAMR records
+SRR1542425	9	variant	ERG11	K143R	asserted_resistance	0	notes/source-findings.md §15.3	susceptible progenitor; expected absent
+SRR1542425	9	variant	ERG11	F126L	asserted_resistance	0	notes/source-findings.md §15.3	susceptible progenitor; expected absent
+SRR1635038	SC5314	variant	ERG11	K128T	asserted_resistance	0	notes/source-findings.md §11.7	known SC5314 polymorphism, caveated; susceptible reference
+SRR1635038	SC5314	variant	ERG11	D116E	asserted_resistance	0	notes/source-findings.md §11.7	known SC5314 polymorphism, caveated; susceptible reference
+SRR1542425	9	isolate		resistance_matches	count	0	notes/source-findings.md §15.3	progenitor returns zero resistance matches
+SRR1544621	9	isolate		resistance_matches	count	2	notes/source-findings.md §15.3	both ERG11, both gained
+SRR1542425	9	isolate		unbuffered	count	0	notes/source-findings.md §16.1	unbuffered_after 0
+SRR1544621	9	isolate		unbuffered	count	1	notes/source-findings.md §16.1	unbuffered_after 1
+SRR1544598	42	isolate		resistance_matches	count	2	notes/source-findings.md §16.1	stable resistant lineage
+SRR1544616	42	isolate		resistance_matches	count	2	notes/source-findings.md §16.1	stable resistant lineage
+SRR1544598	42	isolate		unbuffered	count	1	notes/source-findings.md §16.1	unbuffered_after 1
+SRR1544616	42	isolate		unbuffered	count	1	notes/source-findings.md §16.1	unbuffered_after 1
