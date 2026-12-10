@@ -86,6 +86,9 @@ the remaining wild-type copy?** Nothing else does this.
 
 **Measure the buffering thesis, instead of asserting it.**
 
+> **Design settled, 10 December 2026.** The feasibility question in this
+> section has been answered, and the answer changed the design. See §4a.
+
 The whole package rests on the claim that a heterozygous resistance mutation
 is buffered by its wild-type homologue. The literature states this. Nobody
 has measured, across many isolates with recorded MICs, whether heterozygous
@@ -109,6 +112,126 @@ be matched to both, which is the first thing to find out, and it is a
 database question rather than a compute one.
 
 **Do this before components 2 and 3.** It is the claim; they are support.
+
+---
+
+## 4a. The design, now that the data is known
+
+### What the data actually allows
+
+Two routes were sized against the real archives.
+
+**The FungAMR route is too thin.** FungAMR holds 31,300 rows with a numeric
+MIC and 6,031 that also carry a strain identifier, 1,093 of them
+*C. albicans* across 49 papers and 290 distinct strains. Joined against all
+4,729 *C. albicans* WGS runs on ENA, only 30 strains matched — and **1,259
+of the archive's runs are SC5314**, the reference strain, so excluding it the
+route yields roughly 29 isolates and 38 runs. Many of the 49 papers predate
+routine whole-genome sequencing and only ever Sanger-sequenced ERG11. Not a
+cohort.
+
+**The study route works, because the archive carries the paper's own
+labels.** Ford et al. 2015 is PRJNA257929, and each run's `strain` field
+holds the isolate number used in the paper (1002, 3795, …), so runs join to
+published MICs directly. Ford contributes 43 isolates from 11 patients;
+Scott et al. 2026 contributes 101 isolates from 55 patients, 19 of them with
+serial isolates. Together that is about 144 isolates and **roughly 30
+patients with a clonal series and recorded MICs**.
+
+### The design this makes possible, which is better than the original
+
+The original plan was cross-sectional: compare MICs of heterozygous against
+homozygous carriers of the same mutation. That design is confounded by
+strain background, and *C. albicans* strain backgrounds differ enormously in
+baseline susceptibility.
+
+**Use the serial isolates instead.** Within one patient the isolates are
+clonal, so for each consecutive pair ask two questions the library already
+answers:
+
+1. Did a resistance mutation change zygosity — heterozygous to homozygous,
+   whether by loss of heterozygosity or by a second hit?
+2. Did the MIC rise across that same interval?
+
+If buffering is real, the zygosity transitions and the MIC rises should
+coincide. Strain background is held constant **by the design**, not by
+statistical adjustment, because both isolates came from the same patient and
+the same lineage.
+
+This is stronger than the original design on every axis: it controls the
+largest confounder structurally, it uses a paired test rather than a
+between-group comparison, and it asks about a *transition* rather than a
+state, which is what the buffering claim is actually about.
+
+### Why it is novel
+
+Ford et al. report chr3R loss of heterozygosity and a homozygous MRR1
+mutation in a resistant isolate. Scott et al. report aneuploidy, polyploidy
+and LOH distinguishing serial isolates, and a heterozygous ERG251 variant
+driving tolerance. **Neither asks whether the zygosity transition predicts
+the MIC change across a cohort.** That question needs an instrument that
+computes zygosity, LOH and compound-heterozygote phase uniformly over many
+genomes — which is what this library is, and why nobody has asked it.
+
+### What makes it hold either way
+
+- If transitions and MIC rises coincide, the buffering thesis is measured
+  rather than asserted, and the library is the instrument that measured it.
+- If they do not, that is a more interesting result: it would mean zygosity
+  is not the mechanism the field assumes, and the same instrument settles
+  it.
+- If the cohort proves too small for significance, the honest output is a
+  method paper with an effect-size estimate and a power calculation saying
+  what cohort would settle it — which is still a contribution, and is how
+  the next grant gets written.
+
+### The three predictions, registered before looking
+
+Written down now so the analysis cannot be steered afterwards.
+
+1. **Zygosity transition tracks MIC rise.** Among serial pairs, those where
+   a resistance mutation became homozygous show larger MIC increases than
+   those where it did not.
+2. **Trans compound heterozygotes behave like homozygotes.** Two
+   heterozygous mutations in trans leave no wild-type copy, so their MICs
+   should resemble homozygous carriers, not heterozygous ones. This is the
+   library's own novel capability making a falsifiable prediction, and no
+   existing tool can even identify these cases.
+3. **LOH tracts containing resistance genes are enriched** in isolates whose
+   MIC rose, relative to tracts elsewhere in the same genomes — the genome
+   itself providing the internal control.
+
+### The cohort has an internal negative control
+
+Of the five Ford patients whose MICs are transcribed so far, four show the
+MIC rising across the series and one does not:
+
+| patient | isolates | fluconazole MIC (µg/mL) | change |
+|---|---|---|---|
+| 9 | 1002, 3795 | 0.125 → 128 | 1024-fold |
+| 14 | 2440, 580, 2501 | 1.5, 1.5 → 96 | 64-fold |
+| 16 | 3107, 3119, 3120 | 4 → 96, 96 | 24-fold |
+| 59 | 3917, 4617, 4639 | 2 → 64, 128 | 64-fold |
+| **42** | **3731, 3733** | **256 → 256** | **none** |
+
+Patient 42 is the control the design needs, and it comes from the same
+cohort under the same conditions: a clonal series with no MIC change.
+Prediction 1 therefore sharpens into something falsifiable in a single
+figure — patients 9, 14, 16 and 59 should show a resistance mutation
+becoming homozygous, and patient 42 should not. If patient 42 shows the same
+zygosity transitions as the others, the thesis is wrong, and that is worth
+knowing.
+
+Manifest: `data/ford2015_cohort.tsv`, 42 runs with accessions, isolate
+labels and the MICs verified so far.
+
+### Cost
+
+Roughly 150 isolates at about 20 minutes each of download, alignment and
+calling: a few days of wall-clock compute, unattended, no wet lab, no data
+anyone has to grant access to. The analysis itself is a day once the VCFs
+exist. The MICs must be transcribed from the two papers' tables by hand,
+which is the only genuinely manual step.
 
 ---
 
