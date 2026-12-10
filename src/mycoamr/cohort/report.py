@@ -64,18 +64,32 @@ def find_coverage(
     return None
 
 
-def read_depths(path: Path | None) -> dict[str, float]:
-    """Mean depth per run from the pipeline's ``depths.tsv``, if present."""
-    if path is None or not path.exists():
+def read_depths(
+    paths: Path | str | Sequence[Path | str] | None,
+) -> dict[str, float]:
+    """Mean depth per run from one or more ``depths.tsv`` files.
+
+    Later files do not overwrite an existing run: each run belongs to one
+    batch, so a duplicate would be a copy, and the first reading is kept.
+    """
+    if paths is None:
         return {}
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
     out: dict[str, float] = {}
-    with path.open(newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            run = row.get("run", "")
-            try:
-                out[run] = float(row.get("mean_depth", ""))
-            except (TypeError, ValueError):
-                continue
+    for path in paths:
+        path = Path(path)
+        if not path.exists():
+            continue
+        with path.open(newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                run = row.get("run", "")
+                if run in out:
+                    continue
+                try:
+                    out[run] = float(row.get("mean_depth", ""))
+                except (TypeError, ValueError):
+                    continue
     return out
 
 
@@ -210,7 +224,7 @@ def build_report(
     manifest_path: Path | str,
     results: Path | str | Sequence[Path | str],
     index: ResistanceIndex,
-    depths_path: Path | str | None = None,
+    depths_path: Path | str | Sequence[Path | str] | None = None,
     min_coverage: float = MIN_COVERED,
     plan_path: Path | str | None = None,
 ) -> dict[str, Any]:
@@ -219,7 +233,7 @@ def build_report(
     results_dirs = _dirs(results)
     isolates = load_manifest(manifest_path)
     members = series(isolates)
-    depths = read_depths(Path(depths_path) if depths_path else None)
+    depths = read_depths(depths_path)
     analyses, missing = collect(
         results_dirs, isolates, index, depths, min_coverage=min_coverage
     )
@@ -457,7 +471,7 @@ def analysis_from_args(
     results: Path | str | Sequence[Path | str],
     manifest: Path,
     records_path: Path | None = None,
-    depths: Path | None = None,
+    depths: Path | str | Sequence[Path | str] | None = None,
     species: str = SPECIES,
     min_coverage: float = MIN_COVERED,
     plan: Path | None = None,

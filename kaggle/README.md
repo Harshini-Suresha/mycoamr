@@ -49,7 +49,9 @@ python -m mycoamr.cohort --results batch1/vcf --results batch2/vcf \
     --results batch3/vcf --results batch4/vcf --depths batch1/depths.tsv
 ```
 
-`--results` can be repeated; the first directory holding a run's VCF wins.
+`--results` and `--depths` can each be repeated; the first directory holding
+a run's VCF wins. With no `--depths`, each batch's `depths.tsv` is read from
+next to its results directory.
 
 ### Reads come over HTTPS, not FTP
 

@@ -42,8 +42,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--depths",
         type=Path,
+        action="append",
         default=None,
-        help="depths.tsv from the notebook (default: next to --results)",
+        help=(
+            "depths.tsv from the notebook; repeat for each batch "
+            "(default: next to every --results directory)"
+        ),
     )
     parser.add_argument(
         "--out",
@@ -79,8 +83,11 @@ def main(argv: list[str] | None = None) -> int:
         plan = candidate if candidate.exists() else None
     depths = args.depths
     if depths is None:
-        candidate = args.results[0].parent / "depths.tsv"
-        depths = candidate if candidate.exists() else None
+        depths = [
+            result.parent / "depths.tsv"
+            for result in args.results
+            if (result.parent / "depths.tsv").exists()
+        ] or None
 
     try:
         report = analysis_from_args(
