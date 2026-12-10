@@ -7,6 +7,9 @@ Status as of 2026-12-10. Nothing is published; the repository is local only.
 The package must be able to take a VCF and produce an interpretation. Until
 then there is nothing for a user to install.
 
+**This is now done** — the end-to-end path works. What remains before publishing
+is checking, not building: see §1a.
+
 - [x] Data model (`model.py`)
 - [x] Zygosity thresholds, cited and configurable (`zygosity/`)
 - [x] FungAMR adapter — runtime fetch, no vendored copy (`databases/fungamr.py`)
@@ -15,9 +18,26 @@ then there is nothing for a user to install.
 - [x] VCF reading with transparent allele-fraction extraction (`variants/`)
 - [x] Annotation: variants × database → calls (`annotate/`)
 - [x] Curated gene panel, independent of database coverage (`panels/panel.py`)
-- [ ] Report output (`report/`)
-- [ ] CLI (`cli.py`)
-- [ ] Worked example: the ERG251 case, end to end, in the README
+- [x] Report output (`report/`)
+- [x] CLI (`cli.py`)
+- [x] Worked example: the ERG251 case, end to end, in the README
+
+## 1a. Before publishing: checks, not features
+
+The path works. These are the things that should be true before strangers
+install it.
+
+- [ ] Test on a real annotated VCF from a public *C. albicans* dataset, not a
+      hand-written one
+- [ ] Confirm gene names in a real SnpEff-annotated *C. albicans* VCF match
+      what the panel and synonym rules expect
+- [ ] Resolve the Scott et al. preprint status and reference-version mismatch
+- [ ] Decide the `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A/B`, `Fcy2J/L` synonym
+      cases, or document declining them
+- [ ] Add panels for a second species (*C. auris* or *A. fumigatus*) so the
+      design is proven beyond one organism
+- [ ] Type-check and lint clean (`mypy`, `ruff`)
+- [ ] README badge, changelog, contribution note
 
 ## 2. Publishing, in order
 

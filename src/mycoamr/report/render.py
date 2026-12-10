@@ -1,0 +1,356 @@
+"""Rendering results.
+
+A report here is required to say what it does **not** know. That is not
+modesty; it is the package's whole argument. A tool that prints a list of
+resistance mutations and stops has told you its conclusions while hiding the
+assumptions they rest on: which allele-fraction field it read, how many
+genotypes it could not resolve, whether the evidence behind a heterozygous
+call was ever gathered in a heterozygous background.
+
+So every rendering carries three things alongside the calls:
+
+1. **Provenance** — the database release, the zygosity thresholds and their
+   citation, the allele-fraction fields actually used.
+2. **Coverage** — how many variants were interpretable, and how many were not.
+3. **Caveats** — per call, in full, never summarised away.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+from dataclasses import dataclass
+
+from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
+from mycoamr.model import Zygosity
+from mycoamr.variants.vcf import ReadReport
+from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
+
+#: Column order for tabular output. Zygosity and allele fraction come before
+#: the database verdict so they cannot be read past.
+TSV_COLUMNS = (
+    "gene",
+    "gene_as_called",
+    "mutation",
+    "zygosity",
+    "allele_fraction",
+    "af_source",
+    "af_measured",
+    "chrom",
+    "pos",
+    "ref",
+    "alt",
+    "genotype",
+    "filter",
+    "novel",
+    "n_records",
+    "best_confidence",
+    "evidence_direction",
+    "drugs",
+    "caveats",
+)
+
+
+@dataclass(frozen=True)
+class ReportContext:
+    """Everything needed to make a result reproducible."""
+
+    isolate_id: str
+    species: str
+    vcf_path: str
+    database: str = "fungamr"
+    database_release: str = ""
+    thresholds: ZygosityThresholds = DEFAULT
+    declared_ploidy: int = 2
+
+
+def _call_row(call: AnnotatedCall) -> dict[str, str]:
+    best = call.best_evidence
+    directions = sorted({r.confidence.direction for r in call.call.matched})
+    return {
+        "gene": call.canonical_gene or call.call.gene,
+        "gene_as_called": call.call.gene,
+        "mutation": str(call.call.mutation),
+        "zygosity": call.zygosity.value,
+        "allele_fraction": (
+            "" if call.call.allele_fraction is None
+            else f"{call.call.allele_fraction:.4f}"
+        ),
+        "af_source": call.variant.af_source.value,
+        "af_measured": str(call.variant.af_source.is_measured).lower(),
+        "chrom": call.variant.chrom,
+        "pos": str(call.variant.pos),
+        "ref": call.variant.ref,
+        "alt": call.variant.alt,
+        "genotype": call.variant.genotype or "",
+        "filter": call.variant.filter_ or "",
+        "novel": str(call.is_novel).lower(),
+        "n_records": str(len(call.call.matched)),
+        "best_confidence": "" if best is None else str(best.confidence.score),
+        "evidence_direction": ";".join(directions),
+        "drugs": ";".join(sorted(call.drugs)),
+        "caveats": ";".join(sorted(c.value for c in call.caveats)),
+    }
+
+
+def tsv_rows(calls: list[AnnotatedCall]) -> Iterator[str]:
+    """Yield TSV lines, header first."""
+    yield "\t".join(TSV_COLUMNS)
+    for call in calls:
+        row = _call_row(call)
+        yield "\t".join(row[c] for c in TSV_COLUMNS)
+
+
+def to_tsv(calls: list[AnnotatedCall]) -> str:
+    return "\n".join(tsv_rows(calls)) + "\n"
+
+
+def to_dict(
+    calls: list[AnnotatedCall],
+    context: ReportContext,
+    read_report: ReadReport | None = None,
+    annotation_report: AnnotationReport | None = None,
+) -> dict:
+    """Structured result, for programmatic use."""
+    out: dict = {
+        "isolate": context.isolate_id,
+        "species": context.species,
+        "declared_ploidy": context.declared_ploidy,
+        "provenance": {
+            "vcf": context.vcf_path,
+            "database": context.database,
+            "database_release": context.database_release,
+            "zygosity_thresholds": {
+                "hom_ref_max": context.thresholds.hom_ref_max,
+                "het_min": context.thresholds.het_min,
+                "het_max": context.thresholds.het_max,
+                "hom_alt_min": context.thresholds.hom_alt_min,
+                "source": context.thresholds.source,
+            },
+        },
+        "calls": [_call_row(c) for c in calls],
+    }
+    if read_report is not None:
+        out["vcf_summary"] = {
+            "sites": read_report.sites,
+            "variants": read_report.variants,
+            "multiallelic_sites": read_report.multiallelic_sites,
+            "filtered_out": read_report.filtered_out,
+            "allele_fraction_sources": read_report.af_sources,
+            "without_measured_af": read_report.no_af,
+            "measured_af_coverage": round(read_report.af_coverage, 4),
+        }
+    if annotation_report is not None:
+        out["annotation_summary"] = {
+            "variants_in": annotation_report.variants_in,
+            "calls_out": annotation_report.calls_out,
+            "matched": annotation_report.matched,
+            "novel_in_known_gene": annotation_report.novel_in_known_gene,
+            "novel_in_panel_gene_absent_from_db": (
+                annotation_report.novel_in_panel_gene_absent_from_db
+            ),
+            "skipped_gene_not_of_interest": (
+                annotation_report.gene_not_in_database
+            ),
+            "no_protein_consequence": annotation_report.no_consequence,
+            "heterozygous": annotation_report.heterozygous,
+            "zygosity_unknown": annotation_report.zygosity_unknown,
+            "caveats": annotation_report.caveat_counts,
+        }
+    return out
+
+
+def to_json(
+    calls: list[AnnotatedCall],
+    context: ReportContext,
+    read_report: ReadReport | None = None,
+    annotation_report: AnnotationReport | None = None,
+    indent: int = 2,
+) -> str:
+    return json.dumps(
+        to_dict(calls, context, read_report, annotation_report), indent=indent
+    )
+
+
+def _limitations(
+    read_report: ReadReport | None,
+    annotation_report: AnnotationReport | None,
+    calls: list[AnnotatedCall],
+) -> list[str]:
+    """Statements about what this result cannot support.
+
+    Generated from the data, not boilerplate: each line appears only when the
+    thing it describes actually happened.
+    """
+    out: list[str] = []
+
+    if read_report is not None and read_report.variants:
+        if read_report.no_af:
+            pct = 100 * read_report.no_af / read_report.variants
+            out.append(
+                f"{read_report.no_af} of {read_report.variants} variants "
+                f"({pct:.0f}%) had no measured allele fraction. Their zygosity "
+                f"reflects the caller's genotype, not the reads."
+            )
+        if read_report.multiallelic_sites:
+            out.append(
+                f"{read_report.multiallelic_sites} multiallelic site(s) were "
+                f"split into one variant per ALT allele; the alleles were not "
+                f"phased."
+            )
+
+    if annotation_report is not None:
+        if annotation_report.no_consequence:
+            out.append(
+                f"{annotation_report.no_consequence} variant(s) carried no "
+                f"protein consequence annotation and could not be matched. "
+                f"Annotate the VCF with SnpEff or VEP first."
+            )
+        if annotation_report.zygosity_unknown:
+            out.append(
+                f"{annotation_report.zygosity_unknown} call(s) have unknown "
+                f"zygosity. In a diploid this usually means a collapsed "
+                f"genotype or absent allelic depths."
+            )
+
+    het_matched = [
+        c
+        for c in calls
+        if Caveat.HETEROZYGOUS_EVIDENCE_GAP in c.caveats
+    ]
+    if het_matched:
+        out.append(
+            f"{len(het_matched)} heterozygous call(s) matched database records "
+            f"that carry no zygosity. The phenotype of the heterozygous state "
+            f"is not established by those matches."
+        )
+
+    novel_absent = [
+        c for c in calls if c.is_novel and not c.call.matched
+    ]
+    if novel_absent:
+        out.append(
+            f"{len(novel_absent)} variant(s) have no database entry. Absence "
+            f"of evidence is not evidence of absence: ERG251, shown in 2025 to "
+            f"drive azole tolerance, has no rows in FungAMR at all."
+        )
+
+    out.append(
+        "This tool reports genotype and catalogued evidence. It does not "
+        "predict MIC, and does not distinguish resistance from tolerance "
+        "beyond what the source records state."
+    )
+    return out
+
+
+def to_text(
+    calls: list[AnnotatedCall],
+    context: ReportContext,
+    read_report: ReadReport | None = None,
+    annotation_report: AnnotationReport | None = None,
+    width: int = 78,
+) -> str:
+    """Human-readable report."""
+    rule = "=" * width
+    thin = "-" * width
+    lines: list[str] = [
+        rule,
+        f"mycoamr report - {context.isolate_id}",
+        rule,
+        f"species          : {context.species} "
+        f"(declared ploidy {context.declared_ploidy})",
+        f"vcf              : {context.vcf_path}",
+        f"database         : {context.database}"
+        + (f" {context.database_release}" if context.database_release else ""),
+        f"zygosity windows : hom_ref <={context.thresholds.hom_ref_max}, "
+        f"het {context.thresholds.het_min}-{context.thresholds.het_max}, "
+        f"hom_alt >={context.thresholds.hom_alt_min}",
+        f"                   {context.thresholds.source}",
+    ]
+
+    if read_report is not None:
+        lines += [
+            "",
+            thin,
+            "VCF",
+            thin,
+            f"  sites read           : {read_report.sites}",
+            f"  variants             : {read_report.variants}",
+            f"  measured AF coverage : {read_report.af_coverage:.0%}",
+        ]
+        for source, n in sorted(
+            read_report.af_sources.items(), key=lambda kv: -kv[1]
+        ):
+            lines.append(f"      {source:16} {n}")
+
+    if annotation_report is not None:
+        a = annotation_report
+        lines += [
+            "",
+            thin,
+            "ANNOTATION",
+            thin,
+            f"  matched in database             : {a.matched}",
+            f"  novel, gene in database         : {a.novel_in_known_gene}",
+            f"  novel, gene absent from database: "
+            f"{a.novel_in_panel_gene_absent_from_db}",
+            f"  skipped, gene not of interest   : {a.gene_not_in_database}",
+            f"  no protein consequence          : {a.no_consequence}",
+        ]
+
+    by_zygosity: dict[str, int] = {}
+    for call in calls:
+        by_zygosity[call.zygosity.value] = by_zygosity.get(call.zygosity.value, 0) + 1
+    if by_zygosity:
+        lines += ["", thin, "ZYGOSITY", thin]
+        for z in (
+            Zygosity.HETEROZYGOUS,
+            Zygosity.HOMOZYGOUS_ALT,
+            Zygosity.HOMOZYGOUS_REF,
+            Zygosity.UNKNOWN,
+        ):
+            if z.value in by_zygosity:
+                lines.append(f"  {z.value:12} {by_zygosity[z.value]}")
+
+    lines += ["", thin, f"CALLS ({len(calls)})", thin]
+    if not calls:
+        lines.append("  none")
+    for call in calls:
+        tag = "NOVEL" if call.is_novel else "MATCH"
+        af = (
+            "n/a"
+            if call.call.allele_fraction is None
+            else f"{call.call.allele_fraction:.2f}"
+        )
+        gene = call.canonical_gene or call.call.gene
+        header = (
+            f"  [{tag}] {gene} {call.call.mutation}  "
+            f"{call.zygosity.value}  AF={af} ({call.variant.af_source.value})"
+        )
+        lines.append(header)
+        if gene.upper() != call.call.gene.strip().upper():
+            lines.append(f"         called as {call.call.gene}")
+        best = call.best_evidence
+        if best is not None:
+            lines.append(
+                f"         evidence {best.confidence.score}: "
+                f"{best.confidence.meaning}"
+            )
+            if call.drugs:
+                lines.append(f"         drugs: {', '.join(sorted(call.drugs))}")
+        elif call.call.matched:
+            lines.append(
+                f"         {len(call.call.matched)} record(s), none reporting "
+                f"resistance"
+            )
+        for caveat in sorted(call.caveats, key=lambda c: c.value):
+            lines.append(f"         ! {caveat.value}")
+        lines.append("")
+
+    limitations = _limitations(read_report, annotation_report, calls)
+    lines += [thin, "WHAT THIS RESULT DOES NOT SHOW", thin]
+    for item in limitations:
+        lines.append(f"  - {item}")
+    lines.append(rule)
+
+    return "\n".join(lines) + "\n"

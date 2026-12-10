@@ -92,6 +92,77 @@ pip install -e ".[dev]"
 pytest
 ```
 
+No compiler needed: VCF reading is pure Python, so there is no `pysam` build
+step. The cost is no BCF support, which is a fair trade for a library whose
+point is being easy to import.
+
+## Use
+
+```bash
+mycoamr annotate isolate.vcf --species "Candida albicans"
+```
+
+The VCF must already carry protein consequences from SnpEff or VEP; `mycoamr`
+interprets calls, it does not make them.
+
+```python
+from mycoamr.variants import read_vcf
+from mycoamr.databases import fungamr
+from mycoamr.annotate import ResistanceIndex, annotate
+
+variants, read_report = read_vcf("isolate.vcf")
+records, _ = fungamr.load()                      # fetched and cached, not bundled
+index = ResistanceIndex(records, "Candida albicans")
+calls, annotation_report = annotate(variants, index)
+
+for call in calls:
+    print(call.explain())
+```
+
+Other commands: `mycoamr panel`, `mycoamr db`, `mycoamr thresholds`.
+
+### Worked example
+
+An isolate carrying *ERG11* Y132F twice — once homozygous, once heterozygous
+and recorded under the synonym `Cyp51` — plus a heterozygous *ERG251* nonsense
+variant. Abridged from the real output:
+
+```
+  [MATCH] ERG11 Y132F  hom_alt  AF=0.99 (FORMAT/AD)
+         evidence 1: engineered in same susceptible background, effect confirmed
+         ! conflicting_evidence
+
+  [MATCH] ERG11 Y132F  het  AF=0.53 (FORMAT/AD)
+         called as Cyp51
+         evidence 1: engineered in same susceptible background, effect confirmed
+         ! conflicting_evidence
+         ! heterozygous_evidence_gap
+
+  [NOVEL] ERG251 W145*  het  AF=0.51 (FORMAT/AD)
+
+  [NOVEL] FKS1 S638P  hom_alt  AF=1.00 (FORMAT/AD)
+         ! haploid_genotype_call
+```
+
+Four things happened here that a conventional pipeline would not have shown:
+
+1. The second Y132F was **recorded as `Cyp51`** and still matched, because gene
+   names are resolved per species. The report says it was `called as Cyp51`
+   rather than resolving it silently.
+2. The heterozygous match carries **`heterozygous_evidence_gap`**: the matched
+   records have no zygosity and came largely from haploid or homozygous
+   backgrounds, so they do not establish what the heterozygous state does.
+3. **ERG251 is reported at all.** FungAMR has zero *ERG251* rows, so a
+   database-driven annotator drops it — and *ERG251* is the gene shown in 2025
+   to drive azole tolerance. Genes of interest come from a curated panel, not
+   only from the database.
+4. **`haploid_genotype_call`** flags that the caller emitted a single allele for
+   a diploid. Zygosity was recovered from read depths, but the whole VCF was
+   probably produced in haploid mode.
+
+Every report ends with a `WHAT THIS RESULT DOES NOT SHOW` section, generated
+from what actually happened in that run.
+
 ## Licensing
 
 The code is MIT. **The databases are not.** FungAMR is CC BY-NC-ND 4.0 — the
