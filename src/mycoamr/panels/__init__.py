@@ -22,25 +22,33 @@ from mycoamr.panels.genes import (
     parse_systematic_name,
 )
 from mycoamr.panels.panel import (
+    ASPERGILLUS_FUMIGATUS,
     AZOLES,
+    BENZIMIDAZOLES,
     CANDIDA_ALBICANS,
     ECHINOCANDINS,
     FLUCYTOSINE,
     PANELS,
     POLYENES,
+    QOI,
+    SDHI,
     Panel,
     PanelGene,
     get_panel,
 )
 
 __all__ = [
+    "ASPERGILLUS_FUMIGATUS",
     "AZOLES",
+    "BENZIMIDAZOLES",
     "CANDIDA_ALBICANS",
     "ECHINOCANDINS",
     "FLUCYTOSINE",
     "KNOWN_PARALOGS",
     "PANELS",
     "POLYENES",
+    "QOI",
+    "SDHI",
     "Panel",
     "PanelGene",
     "RULES",

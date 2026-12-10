@@ -26,6 +26,15 @@ ECHINOCANDINS = "echinocandin"
 POLYENES = "polyene"
 FLUCYTOSINE = "flucytosine"
 
+#: Agricultural fungicide classes. Not clinical drugs, but they belong in a
+#: resistance panel for environmental moulds: azole-resistant *A. fumigatus*
+#: with TR34/L98H and TR46 is understood to spread through the environment
+#: under selection from agricultural azoles, and FungAMR records benzimidazole,
+#: QoI and SDHI evidence for the same genes.
+BENZIMIDAZOLES = "benzimidazole"
+QOI = "qoi"
+SDHI = "sdhi"
+
 
 @dataclass(frozen=True)
 class PanelGene:
@@ -49,11 +58,24 @@ class PanelGene:
 
 @dataclass(frozen=True)
 class Panel:
-    """A species' genes of interest."""
+    """A species' genes of interest.
+
+    ``ploidy`` is here rather than only on the sample because it changes how a
+    result is read. In an obligate diploid an intermediate allele fraction is
+    a heterozygous genotype. In a haploid it is not a genotype at all: it
+    means a mixed infection, a subpopulation, or a diploid or aneuploid
+    sector. Same number, different meaning, so the organism has to be part of
+    the interpretation.
+    """
 
     species: str
     genes: tuple[PanelGene, ...]
+    ploidy: int = 2
     note: str = ""
+
+    @property
+    def is_haploid(self) -> bool:
+        return self.ploidy == 1
 
     def names(self) -> frozenset[str]:
         return frozenset(g.name for g in self.genes)
@@ -72,6 +94,7 @@ class Panel:
 
 CANDIDA_ALBICANS = Panel(
     species="Candida albicans",
+    ploidy=2,
     note=(
         "Obligately heterozygous diploid; no haploid or homozygous form exists. "
         "Zygosity is therefore part of every result, not an optional extra."
@@ -166,8 +189,94 @@ CANDIDA_ALBICANS = Panel(
 )
 
 
+ASPERGILLUS_FUMIGATUS = Panel(
+    species="Aspergillus fumigatus",
+    ploidy=1,
+    note=(
+        "Haploid. An intermediate allele fraction is therefore NOT "
+        "heterozygosity: it indicates a mixed infection, a subpopulation, or "
+        "a diploid/aneuploid sector. Azole resistance here is also often "
+        "environmental in origin, selected by agricultural azoles, which is "
+        "why fungicide classes appear alongside clinical drugs."
+    ),
+    genes=(
+        PanelGene(
+            name="Cyp51A",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "sterol 14-alpha-demethylase; the azole target. TR34/L98H and "
+                "TR46/Y121F/T289A account for over 90% of resistance, and "
+                "neither the promoter repeat nor the substitution confers "
+                "resistance alone"
+            ),
+            source="FungAMR PMID:32186508 (2,712 records)",
+        ),
+        PanelGene(
+            name="Cyp51B",
+            drug_classes=frozenset({AZOLES}),
+            role="paralogue of Cyp51A; a distinct gene, never merged with it",
+            source="FungAMR PMID:37367544 (45 records)",
+        ),
+        PanelGene(
+            name="Hmg1",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "HMG-CoA reductase; sterol-sensing domain mutations give azole "
+                "resistance. The commonest non-Cyp51A route, which matters "
+                "because 20-50% of azole-resistant clinical isolates have no "
+                "Cyp51A mutation"
+            ),
+            source="FungAMR PMID:38684680 (143 records)",
+        ),
+        PanelGene(
+            name="Hmg2",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="second HMG-CoA reductase",
+            source="FungAMR PMID:34641518 (29 records)",
+        ),
+        PanelGene(
+            name="HapE",
+            drug_classes=frozenset({AZOLES}),
+            role="CCAAT-binding complex subunit; regulates Cyp51A",
+            source="FungAMR PMID:37140376 (5 records)",
+        ),
+        PanelGene(
+            name="Fks1",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role="1,3-beta-glucan synthase; the echinocandin target",
+            source="FungAMR PMID:28923871 (11 records)",
+        ),
+        PanelGene(
+            name="Cox10",
+            drug_classes=frozenset({AZOLES}),
+            role="haem A farnesyltransferase; respiration-linked azole response",
+            source="FungAMR PMID:27799210 (3 records)",
+        ),
+        PanelGene(
+            name="Beta-tubulin",
+            drug_classes=frozenset({BENZIMIDAZOLES}),
+            role="benzimidazole target; agricultural fungicide resistance",
+            source="FungAMR PMID:34152819 (10 records)",
+        ),
+        PanelGene(
+            name="Cytochrome b",
+            drug_classes=frozenset({QOI}),
+            role="QoI / strobilurin target; G143A is the canonical substitution",
+            source="FungAMR PMID:34152819 (10 records)",
+        ),
+        PanelGene(
+            name="SdhB",
+            drug_classes=frozenset({SDHI}),
+            role="succinate dehydrogenase subunit B; SDHI fungicide target",
+            source="FungAMR PMID:34152819 (9 records)",
+        ),
+    ),
+)
+
+
 PANELS: dict[str, Panel] = {
     "candida albicans": CANDIDA_ALBICANS,
+    "aspergillus fumigatus": ASPERGILLUS_FUMIGATUS,
 }
 
 

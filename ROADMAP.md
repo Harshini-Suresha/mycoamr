@@ -46,8 +46,11 @@ install it.
 - [ ] Resolve the Scott et al. preprint status and reference-version mismatch
 - [ ] Decide the `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them
-- [ ] Add panels for a second species (*C. auris* or *A. fumigatus*) so the
-      design is proven beyond one organism
+- [x] Add panels for a second species so the design is proven beyond one
+      organism — *A. fumigatus* added; it exposed two real bugs, see
+      `notes/source-findings.md` §9
+- [ ] Add *C. auris* (1,033 FungAMR records) and *N. glabratus* (2,895) — both
+      have good coverage and neither needs new machinery now
 - [ ] Type-check and lint clean (`mypy`, `ruff`)
 - [ ] README badge, changelog, contribution note
 

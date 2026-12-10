@@ -135,10 +135,35 @@ class StructuralChange:
     chromosome: str | None = None
     copy_number: int | None = None
 
+    def __str__(self) -> str:
+        """The original notation.
+
+        Needed, not cosmetic: records are indexed and compared by
+        ``str(mutation)``, so without this a structural change would be keyed
+        under its dataclass repr and ``TR34`` — the commonest structural token
+        in FungAMR — could never be looked up by name.
+        """
+        return self.raw
+
 
 @dataclass(frozen=True)
 class ResistanceRecord:
-    """One row of a resistance database, normalised across sources."""
+    """One row of a resistance database, normalised across sources.
+
+    ``co_mutations`` is load-bearing. Many resistance phenotypes require a
+    *combination*, and a record describing one must not lend its evidence to
+    any single member. The canonical case is *Aspergillus fumigatus*
+    ``Cyp51A``: the literature is explicit that neither the TR34 promoter
+    tandem repeat nor the L98H substitution confers resistance alone, and
+    FungAMR agrees — ``L98H`` on its own appears 4 times, all at confidence 8,
+    its weakest level, while ``L98H,TR34`` appears 226 times with far stronger
+    evidence.
+
+    Flattening such a row into independent per-mutation records overstates the
+    evidence for each member by orders of magnitude. So each record keeps the
+    other mutations its source row required, and matching checks they are
+    present.
+    """
 
     species: str
     gene: str
@@ -151,6 +176,25 @@ class ResistanceRecord:
     mic: str | None = None
     clinical_outcome: str | None = None
     record_id: str | None = None
+    co_mutations: tuple[str, ...] = ()
+
+    @property
+    def requires_combination(self) -> bool:
+        """True when this record's evidence depends on other mutations."""
+        return bool(self.co_mutations)
+
+    def satisfied_by(self, mutations_present: set[str]) -> bool:
+        """Whether a sample's mutations in this gene satisfy the record.
+
+        Args:
+            mutations_present: string forms of every mutation called in this
+                gene for the sample.
+        """
+        return all(m in mutations_present for m in self.co_mutations)
+
+    def missing_from(self, mutations_present: set[str]) -> tuple[str, ...]:
+        """Co-required mutations the sample does not have."""
+        return tuple(m for m in self.co_mutations if m not in mutations_present)
 
 
 @dataclass(frozen=True)

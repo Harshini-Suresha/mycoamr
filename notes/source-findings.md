@@ -594,3 +594,106 @@ On a VCF annotated with systematic identifiers:
 
 Y132F is the commonest azole resistance substitution in *C. albicans*. Without
 the mapping it is missed entirely.
+
+---
+
+## 9. Second species: two real bugs, found by generalising
+
+*Aspergillus fumigatus* was chosen as the second panel deliberately, not for
+convenience. It stresses three assumptions the design had made:
+
+- it is **haploid**, where the design assumed diploid
+- it has **genuine Cyp51A/Cyp51B paralogues**, exercising the paralogue guard
+- its canonical mechanisms are **promoter tandem repeats in combination with
+  substitutions**, exercising structural notation and combination logic
+
+Two of the three broke.
+
+### 9.1 Structural mutations were unfindable
+
+`StructuralChange` had no `__str__`, and records are indexed by
+`str(mutation)`. So every structural mutation was keyed under its dataclass
+repr. A lookup for `TR34` — the commonest structural token in FungAMR, 445
+rows, and the dominant azole resistance mechanism in this species — returned
+**zero records**.
+
+Silent, total failure for an entire mutation class. Fixed by giving
+`StructuralChange.__str__` the original notation; `TR34` now returns 445.
+
+### 9.2 Combinations were flattened, overstating evidence ~100×
+
+FungAMR records combinations as `multi_single_gene` with comma-separated
+tokens:
+
+| mutation field | rows |
+|---|---|
+| `L98H,TR34` | 226 |
+| `L98H,S297T,F495I,TR34` | 152 |
+| `Y121F,T289A,TR46` | 73 |
+| `L98H,TR` | 21 |
+| `L98H` **alone** | **4, all at confidence 8** |
+
+The literature is explicit that **neither TR34 nor L98H confers resistance
+alone**, and FungAMR agrees: standalone `L98H` carries only 4 records, all at
+confidence 8, its weakest level ("found in a resistant natural isolate, no
+further validation").
+
+The index keyed on `(gene, mutation)`, so `L98H,TR34` became two independent
+entries. A lookup for `L98H` alone returned **463 records, 74 of them at
+strength ≤3** — strong evidence, for a mutation that needs a partner.
+
+**Fix:** `ResistanceRecord.co_mutations` keeps the other mutations its source
+row required. 5,502 of 40,398 records require a combination. Matching now
+computes, per gene, the full set of mutations the sample carries, and splits
+hits into those whose combination is **satisfied** and those **requiring
+partners the sample lacks**. Only satisfied records drive phenotype and
+`best_evidence`.
+
+After the fix, a sample with `L98H` and no `TR34` gets **4 applicable records,
+strongest confidence 8** — exactly reproducing FungAMR's own judgment, with
+459 records flagged as requiring absent partners.
+
+`known_only_in_combination` is a third state, distinct from novel: the
+mutation *is* catalogued, just not on its own. Reporting it as novel would
+hide that; reporting it as a plain match would lend it evidence it has not
+earned.
+
+### 9.3 Ploidy belongs to the panel, because it changes interpretation
+
+In an obligate diploid an intermediate allele fraction is a heterozygous
+genotype. **In a haploid it is not a genotype at all** — it means a mixed
+infection, a subpopulation, or a diploid/aneuploid sector. Same number,
+clinically different question.
+
+So `Panel.ploidy` exists, and the diploid `heterozygous_evidence_gap` caveat
+is replaced by `intermediate_af_in_haploid` for haploid species. Emitting the
+diploid caveat for *A. fumigatus* would have been a true-looking but wrong
+statement.
+
+### 9.4 Citations derive from FungAMR's own PubMed ids
+
+Panel sources are written as `FungAMR PMID:xxxxxxxx (n records)`, taken from
+the most frequent `pubmedid` FungAMR records for that gene. That is
+verifiable and checkable, unlike a recalled citation. Genes and counts:
+
+| gene | records | PMID | classes |
+|---|---|---|---|
+| Cyp51A | 2,712 | 32186508 | azole |
+| Hmg1 | 143 | 38684680 | azole |
+| Cyp51B | 45 | 37367544 | azole |
+| Hmg2 | 29 | 34641518 | azole, polyene |
+| Fks1 | 11 | 28923871 | echinocandin |
+| Beta-tubulin | 10 | 34152819 | benzimidazole |
+| Cytochrome b | 10 | 34152819 | QoI |
+| SdhB | 9 | 34152819 | SDHI |
+| HapE | 5 | 37140376 | azole |
+| Cox10 | 3 | 27799210 | azole |
+
+Agricultural fungicide classes are included because azole-resistant
+*A. fumigatus* is understood to spread environmentally under agricultural
+azole selection, and FungAMR records benzimidazole, QoI and SDHI evidence for
+these same genes.
+
+`Hmg1` matters disproportionately: **20–50% of azole-resistant clinical
+isolates carry no Cyp51A mutation**, so a Cyp51A-only panel would miss a large
+share of resistance.

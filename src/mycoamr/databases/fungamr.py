@@ -157,6 +157,9 @@ def iter_records(
                     gene=group.gene,
                     drug=drug,
                     mutation=mutation,
+                    co_mutations=tuple(
+                        str(m) for m in group.mutations if m is not mutation
+                    ),
                     mutation_type=mut_type,
                     confidence=confidence,
                     source_db="fungamr",
@@ -218,6 +221,9 @@ def load(
                             gene=group.gene,
                             drug=drug,
                             mutation=mutation,
+                            co_mutations=tuple(
+                                str(m) for m in group.mutations if m is not mutation
+                            ),
                             mutation_type=mut_type,
                             confidence=confidence,
                             source_db="fungamr",

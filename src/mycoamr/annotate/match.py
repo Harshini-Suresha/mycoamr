@@ -52,6 +52,8 @@ class Caveat(str, Enum):
 
     HETEROZYGOUS_EVIDENCE_GAP = "heterozygous_evidence_gap"
     HAPLOID_GENOTYPE_CALL = "haploid_genotype_call"
+    COMBINATION_INCOMPLETE = "combination_incomplete"
+    INTERMEDIATE_AF_IN_HAPLOID = "intermediate_af_in_haploid"
     ZYGOSITY_UNKNOWN = "zygosity_unknown"
     AF_NOT_MEASURED = "af_not_measured"
     POSSIBLE_MINOR_POPULATION = "possible_minor_population"
@@ -68,6 +70,18 @@ _CAVEAT_TEXT = {
         "Variant is heterozygous, but the matched evidence carries no zygosity "
         "and was largely gathered in haploid or homozygous backgrounds. The "
         "phenotype of the heterozygous state is not established by this match."
+    ),
+    Caveat.INTERMEDIATE_AF_IN_HAPLOID: (
+        "This species is haploid, so an intermediate allele fraction is not a "
+        "heterozygous genotype. It indicates a mixed infection, a "
+        "subpopulation, or a diploid or aneuploid sector - clinically a "
+        "different question from a heterozygous variant in a diploid."
+    ),
+    Caveat.COMBINATION_INCOMPLETE: (
+        "Database records for this mutation require other mutations that this "
+        "sample does not carry, so their evidence does not apply. The "
+        "canonical case is Aspergillus fumigatus Cyp51A, where neither the "
+        "TR34 promoter repeat nor L98H confers resistance alone."
     ),
     Caveat.HAPLOID_GENOTYPE_CALL: (
         "The caller reported a single allele for a diploid organism. The "
@@ -108,6 +122,7 @@ class AnnotatedCall:
     caveats: frozenset[Caveat] = frozenset()
     canonical_gene: str = ""
     drugs: frozenset[str] = frozenset()
+    requires_more: tuple[ResistanceRecord, ...] = ()
 
     @property
     def zygosity(self) -> Zygosity:
@@ -120,6 +135,24 @@ class AnnotatedCall:
     @property
     def phenotypes(self) -> set[Phenotype]:
         return self.call.phenotypes
+
+    @property
+    def known_only_in_combination(self) -> bool:
+        """True when the mutation is catalogued, but only with partners absent here.
+
+        Distinct from novel: the database does describe this mutation, just
+        not on its own. Reporting it as novel would hide that; reporting it as
+        a plain match would lend it evidence it has not earned.
+        """
+        return not self.call.matched and bool(self.requires_more)
+
+    @property
+    def missing_partners(self) -> frozenset[str]:
+        """Co-required mutations this sample lacks."""
+        out: set[str] = set()
+        for rec in self.requires_more:
+            out.update(rec.co_mutations)
+        return frozenset(out)
 
     @property
     def best_evidence(self) -> ResistanceRecord | None:
@@ -176,6 +209,7 @@ class AnnotationReport:
     novel_in_panel_gene_absent_from_db: int = 0
     systematic_ids: int = 0
     systematic_ids_resolved: int = 0
+    known_only_in_combination: int = 0
     no_consequence: int = 0
     gene_not_in_database: int = 0
     heterozygous: int = 0
@@ -235,6 +269,7 @@ def _caveats_for(
     variant: Variant,
     matched: tuple[ResistanceRecord, ...],
     zygosity: Zygosity,
+    ploidy: int = 2,
 ) -> frozenset[Caveat]:
     out: set[Caveat] = set()
 
@@ -246,8 +281,13 @@ def _caveats_for(
         out.add(Caveat.POSSIBLE_MINOR_POPULATION)
     if zygosity is Zygosity.UNKNOWN:
         out.add(Caveat.ZYGOSITY_UNKNOWN)
-    if zygosity is Zygosity.HETEROZYGOUS and matched:
-        out.add(Caveat.HETEROZYGOUS_EVIDENCE_GAP)
+    if zygosity is Zygosity.HETEROZYGOUS:
+        if ploidy == 1:
+            # Not a genotype in a haploid. Flag it instead of the diploid
+            # evidence-gap caveat, which would be the wrong statement.
+            out.add(Caveat.INTERMEDIATE_AF_IN_HAPLOID)
+        elif matched:
+            out.add(Caveat.HETEROZYGOUS_EVIDENCE_GAP)
     if variant.genotype and len(re.split(r"[/|]", variant.genotype)) == 1:
         out.add(Caveat.HAPLOID_GENOTYPE_CALL)
 
@@ -300,9 +340,25 @@ def annotate(
     panel_only = (
         panel.names() - index.genes if panel is not None else frozenset()
     )
+    ploidy = panel.ploidy if panel is not None else 2
 
     report = AnnotationReport(species=index.species, variants_in=len(variants))
     calls: list[AnnotatedCall] = []
+
+    # First pass: every mutation called per gene. Needed before matching,
+    # because whether a record's evidence applies depends on what else the
+    # sample carries in that gene.
+    mutations_by_gene: dict[str, set[str]] = defaultdict(set)
+    for variant in variants:
+        for consequence in variant.substitutions():
+            gene = consequence.gene
+            if looks_like_systematic_id(gene) and resolver is not None:
+                translated = resolver.gene_name_for(gene)
+                if translated:
+                    gene = translated
+            mutations_by_gene[canonical_gene(gene, index.species)].add(
+                str(consequence.substitution)
+            )
 
     for variant in variants:
         consequences = variant.substitutions()
@@ -332,7 +388,12 @@ def annotate(
                 continue
             seen.add(key)
 
-            matched = index.lookup(gene_as_called, substitution)
+            all_hits = index.lookup(gene_as_called, substitution)
+            present = mutations_by_gene.get(resolved, set())
+            matched = tuple(r for r in all_hits if r.satisfied_by(present))
+            requires_more = tuple(
+                r for r in all_hits if not r.satisfied_by(present)
+            )
             of_interest = resolved.upper() in {g.upper() for g in genes_of_interest}
 
             # An annotator run against the CGD reference emits systematic
@@ -343,6 +404,8 @@ def annotate(
 
             if matched:
                 report.matched += 1
+            elif requires_more:
+                report.known_only_in_combination += 1
             else:
                 if not of_interest:
                     report.gene_not_in_database += 1
@@ -356,7 +419,9 @@ def annotate(
                     report.novel_in_known_gene += 1
 
             zygosity = variant.zygosity
-            caveats = _caveats_for(variant, matched, zygosity)
+            caveats = _caveats_for(variant, matched, zygosity, ploidy)
+            if requires_more:
+                caveats = caveats | {Caveat.COMBINATION_INCOMPLETE}
 
             call = Call(
                 gene=gene_as_called,
@@ -372,6 +437,7 @@ def annotate(
                     caveats=caveats,
                     canonical_gene=resolved,
                     drugs=frozenset(r.drug for r in matched if r.drug),
+                    requires_more=requires_more,
                 )
             )
 
