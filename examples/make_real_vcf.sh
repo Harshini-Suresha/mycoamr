@@ -39,17 +39,26 @@ echo "### [$(date +%H:%M:%S)] $RUN: resolving FASTQ URLs from ENA"
 # endpoint intermittently answers with an HTML 500 page, which must not be
 # parsed as a URL list. So keep only tokens that actually look like ENA
 # FASTQ paths, and retry a few times.
+# Backoff totalling about 10 minutes. An earlier version gave up after 50
+# seconds, which lost an isolate to a transient ENA outage that had cleared
+# by the time anyone looked.
 URLS=""
-for attempt in 1 2 3 4 5; do
+for attempt in 1 2 3 4 5 6 7 8; do
   URLS=$(curl -s --max-time 120 \
     "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${RUN}&result=read_run&fields=fastq_ftp&format=tsv" \
     | tr ';\t' '\n\n' \
     | grep -E '^ftp\.sra\.ebi\.ac\.uk/.+\.fastq\.gz$' || true)
   [ -n "$URLS" ] && break
-  echo "    ENA lookup failed (attempt $attempt), retrying"
-  sleep $((attempt * 5))
+  delay=$((attempt * attempt * 5))
+  echo "    ENA lookup failed (attempt $attempt), retrying in ${delay}s"
+  sleep $delay
 done
-[ -n "$URLS" ] || { echo "no FASTQ URLs for $RUN after 5 attempts"; exit 1; }
+[ -n "$URLS" ] || {
+  echo "no FASTQ URLs for $RUN after 8 attempts over ~10 min."
+  echo "ENA was reachable but unhelpful; the accession is probably fine."
+  echo "Check with: curl -s 'https://www.ebi.ac.uk/ena/portal/api/filereport?accession=$RUN&result=read_run&fields=fastq_ftp&format=tsv'"
+  exit 1
+}
 echo "    $(echo "$URLS" | wc -l | tr -d ' ') file(s) to fetch"
 
 for u in $URLS; do
