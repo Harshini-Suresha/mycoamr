@@ -216,3 +216,74 @@ must not be flagged as an event.
    silently equivalent to "nothing found".
 8. **Record reference genome version in provenance** — version mismatches
    happen even in good papers.
+
+---
+
+## 4. Notation structure — worked out from the data
+
+The `mutation` field has no published format, but it is fully recoverable.
+Verified against all 35,792 rows.
+
+`mutation_composition` declares the shape:
+
+| value | n | meaning |
+|---|---|---|
+| `single` | 33,365 | one mutation, one gene |
+| `multi_single_gene` | 1,713 | several mutations, same gene |
+| `multi_multi_gene` | 714 | several mutations, different genes |
+
+**The separators are hierarchical:**
+
+- `|` separates **gene groups**; the gene column is a comma-separated list
+  positionally aligned with them
+- `,` separates **mutations within one gene**
+
+So `Bsc5,Cbp1,Erg3,Erg4,Fks1` with `F447L|A531K,K536A|Q308X|S412X|S638P`
+means Cbp1 carries two substitutions and the others one each.
+
+This holds exactly: all 714 pipe-containing rows have a multi-gene name field;
+none of the 1,713 comma-only rows does.
+
+### 4.1 Parser coverage achieved
+
+| | count |
+|---|---|
+| rows parsed | 35,792 / 35,792 |
+| substitutions extracted | 38,562 |
+| structural changes typed | 1,832 |
+| unparsed | **5** (2 distinct) |
+
+99.99% of tokens. The two remaining are genuine one-offs
+(`−672_−43:7x126bp`, `3Lfs`) and not worth over-fitting to.
+
+### 4.2 Things that would have been missed
+
+- **TR34 / TR46** are the single commonest structural tokens (445 and 79 rows).
+  These are the *Aspergillus fumigatus* CYP51A promoter tandem repeats —
+  TR34/L98H and TR46/Y121F are the dominant azole resistance mechanisms in that
+  species. A parser that skipped unrecognised tokens would drop the most
+  clinically important structural class in the database.
+- **Stop codons use two notations**: `W145*` and `Y325X`.
+- **Synonymous changes are recorded** (`G89G`) and must not be silently dropped.
+- **A Unicode minus sign (U+2212)** appears in `−672_−43:7x126bp`. Patterns
+  anchored on an ASCII hyphen miss it silently.
+- **`Multiple` and `Unknown`** are honest dead ends, not parse failures. They
+  get `kind="uninformative"` to distinguish "nothing to parse" from
+  "failed to parse".
+
+### 4.3 Load results on the real file
+
+- 35,791 of 35,792 rows load; the single skip is a `nan` confidence score
+- 40,398 normalised records (multi-gene rows expand)
+- **22,532 sensitivity vs 17,866 resistance** — confirming the database is
+  majority negative evidence
+- Strongest-evidence *C. albicans* resistance records are `Erg11 Y132F` and
+  `Cyp51 Y132F` for the azoles, which is the expected canonical answer
+
+### 4.4 Gene synonyms are a real problem
+
+`Erg11` and `Cyp51` appear as separate gene names for the same gene, and
+carry the same Y132F records. Any coverage or matching logic that treats gene
+names as literals will double-count or miss. A synonym layer is needed before
+annotation; `species_synonyms` exists for species but there is no equivalent
+column for genes.
