@@ -33,8 +33,23 @@ dataset is not attached.
 5. **Save Version** when it finishes.
 6. Repeat for `BATCH = 2` and `BATCH = 3`.
 
-Publishing each batch's output as a Kaggle Dataset and attaching it to the
-next run is the tidiest way to accumulate all three in one place.
+The batches are also running as separate kernels, so they do not have to wait
+for one another:
+
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-batch-2>
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-batch-3>
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-bams>
+  (`BATCH = 4`; the four truth-set isolates, run to retain their BAMs)
+
+Each output is a separate directory, so download them and point the analysis
+at all of them:
+
+```bash
+python -m mycoamr.cohort --results batch1/vcf --results batch2/vcf \
+    --results batch3/vcf --results batch4/vcf --depths batch1/depths.tsv
+```
+
+`--results` can be repeated; the first directory holding a run's VCF wins.
 
 ### Reads come over HTTPS, not FTP
 
@@ -93,8 +108,10 @@ python -m mycoamr.cli annotate <run>.csq.vcf.gz \
 ## What it deliberately does not produce
 
 **Phase.** Read-backed phasing needs the BAM, which is deleted to stay within
-the disk cap. So `unbuffered_after` computed from these VCFs is a **lower
-bound**: two heterozygous mutations in trans leave no wild-type copy while
+the disk cap, except for the four isolates in `KEEP_BAMS`. Those BAMs are in
+`/kaggle/working/bam`; run `examples/orthogonal_validation.py` and
+`examples/readbacked_phase.py` on them locally. For every other isolate,
+`unbuffered_after` computed from these VCFs is a **lower bound**: two heterozygous mutations in trans leave no wild-type copy while
 every genotype still reads heterozygous, and that case stays invisible.
 
 This is the honest ceiling on prediction 2 in `STRATEGY.md` §4a. To get
