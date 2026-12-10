@@ -76,9 +76,11 @@ series are few and MICs are on a doubling scale with ties.
    coverage rule.
 4. Heterozygous-call density (per covered Mb) change vs MIC fold change.
 
-Benjamini–Hochberg across the 10 series is applied to each endpoint's
-series-level tests; the primary is also reported unadjusted. All results,
-including nulls, are reported.
+Benjamini–Hochberg is applied across the four secondary endpoints; the
+primary is reported unadjusted. (A series contributes one pair, so there is
+no within-series test to correct across; see Deviations.) A sensitivity
+analysis repeats the primary after excluding any series whose baseline or
+endpoint fails the coverage rule. All results, including nulls, are reported.
 
 ## Mixed-effects model (secondary)
 
@@ -132,5 +134,12 @@ cohort are skipped and counted, not silently dropped.
 
 ## Deviations
 
-None yet. Any change to thresholds, exclusions or endpoints is recorded
-here with date and reason after this file is committed.
+- **2026-12-10, before results.** The first draft said BH would be applied
+  across the 10 series. That is not computable: each series contributes one
+  baseline-endpoint pair and has no within-series p-value. BH is applied
+  across the four secondary endpoints instead; the primary is reported with
+  its permutation p and bootstrap CI. This was corrected before any cohort
+  VCF existed.
+
+Any further change to thresholds, exclusions or endpoints is recorded here
+with its date and reason.
