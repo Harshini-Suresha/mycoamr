@@ -1131,3 +1131,79 @@ fired on exactly the gene the paper names.
 Consistent with LOH removing heterozygosity, and the median heterozygous
 density per 10 kb fell from 53 to 26. Suggestive, not established: these are
 different strains, and the control is needed.
+
+## 14. The gene tokens that name more than one gene, or none
+
+ROADMAP deferred a decision on `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A`/`Hap1B`
+and `Fcy2J`/`Fcy2L`. The decision was deferred because the tokens look
+alike. Reading the rows shows they are four different things, and the
+punctuation does not tell them apart.
+
+### 14.1 What the rows say
+
+All 16 rows carrying a slash or " or " are *N. glabratus*, except one
+*C. albicans* row.
+
+| token | n | mutation | what it is |
+|---|---|---|---|
+| `Fks1 or Fks2` | 4 | S629P, conf 8 | the source could not say which paralogue |
+| `Fcy2J`, `Fcy2L` | 5 | I384F, E342X, W291X, Q396X, E238_V277dup | distinct genes, distinct mutations |
+| `Hxt4/6/7`, `Hxt6/7` | 4 | Deletion | several genes deleted together |
+| `Hap1A`, `Hap1B` | 2 | Deletion | distinct genes, opposite phenotypes |
+| `Chr3/Chr5/Chr7` | 1 | Trisomy | not a gene |
+
+The decisions follow from the rows, not from the token shape:
+
+- **`Fks1 or Fks2` is a disjunction.** FungAMR's own note reads "FKS may be
+  FKS1 or FKS2." Echinocandin resistance is reported against "FKS" in much
+  of the literature and the two are genuine paralogues, so the attribution
+  cannot be recovered. Indexing under neither loses a confidence-8 record;
+  indexing under one invents a fact. It is indexed under both, flagged.
+- **`Hxt4/6/7` is a conjunction**, a combined knockout. Reading the slash as
+  "or" would assert that deleting Hxt4 alone confers the phenotype, which
+  the study does not show. The same punctuation, the opposite meaning.
+- **`Hap1A` and `Hap1B` are distinct genes**, settled by their notes:
+  deleting one "did not change sensitivity", the other "led to increased
+  sensitivity". Two haplotypes of one gene could not carry separately
+  reported opposite phenotypes. Not haplotype suffixes, as assumed.
+- **`Fcy2J` and `Fcy2L` are distinct genes**, each with its own mutations.
+  All negative-direction confidence.
+- **`Chr3/Chr5/Chr7` is not a gene.** The note says "No candidate genes,
+  whole genome sequencing done."
+
+### 14.2 The chromosome rule had to be anchored, not a substring
+
+Scoping the last case revealed it is not one row but **273**. FungAMR records
+aneuploidy and segmental duplication against the chromosome: `Chr1`–`Chr9`,
+`ChrR`, and `ChrV`/`ChrIV` in Roman numerals, singly and in comma- or
+slash-separated lists, with mutations reading `Trisomy`, `Chr5x1`, `Chr1x2`,
+`Segmental duplication`. A first rule required a *list*, so every
+single-chromosome row would have been indexed as a gene.
+
+A substring test for "chr" is worse, and this is the important part:
+**`Cytochrome b` contains it.** That is a real gene, the QoI target, carrying
+G143A (45 records) and F129L (13) — the best-attested resistance mutation in
+the mould literature. A substring rule would have silently discarded it. The
+rule is anchored to the whole token, and `Chs1` and `Cytochrome b` are
+tested to survive it.
+
+Excluded per species: *C. albicans* 92, *A. fumigatus* 12, *C. auris* 5,
+*N. glabratus* 0, and **_C. neoformans_ 106 against 105 gene records** —
+more than half that species' content is chromosome-level. That is not a
+parsing artefact: aneuploidy, particularly Chr1 disomy carrying ERG11 and
+AFR1, is a principal route to azole resistance in *C. neoformans*. The
+library annotates point mutations and says so; it does not model aneuploidy,
+and these rows are counted and reported rather than silently dropped.
+
+### 14.3 Why the ambiguity flag is not simply "this token was vague"
+
+`Fks1 S629P` holds 112 records, only 4 of them from the ambiguous token;
+`Fks2 S629P` holds 4, all of them, and none at all before the expansion. A
+flag that fired on membership alone would caveat a well-attested Fks1 match
+because one further paper was vague about which paralogue it sequenced. It
+fires only when **every** record for a gene and mutation came from an
+ambiguous token.
+
+Still open: `Pdr1`/`Pdr3` was listed in ROADMAP but no row in the release
+carries that token, so there is nothing to decide. It is dropped from the
+list rather than left standing.

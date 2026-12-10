@@ -48,7 +48,7 @@ install it.
 - [ ] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to the
       4.3 MB feature table
 - [ ] Resolve the Scott et al. preprint status and reference-version mismatch
-- [ ] Decide the `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A/B`, `Fcy2J/L` synonym
+- [x] Decide the `Fks1`/`Fks2`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them
 - [x] Add panels for a second species so the design is proven beyond one
       organism — *A. fumigatus* added; it exposed two real bugs, see

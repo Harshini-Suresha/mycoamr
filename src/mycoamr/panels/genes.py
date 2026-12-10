@@ -274,3 +274,108 @@ def explain(name: str, species: str) -> str:
         if name.strip().lower() in r.aliases and r.applies_to(species)
     )
     return f"{name!r} -> {resolved!r} in {species}: {rule.note}"
+
+
+#: Gene tokens in FungAMR that name more than one candidate gene because the
+#: source could not tell which carried the mutation. These are disjunctions:
+#: the mutation is in one of these genes, not in all of them.
+#:
+#: Only one such token in the release carries a matchable substitution, and
+#: FungAMR's own curators documented the reason: against *Nakaseomyces
+#: glabratus* ``Fks1 or Fks2`` S629P (anidulafungin, confidence 8) the note
+#: reads "FKS may be FKS1 or FKS2." Echinocandin resistance is reported
+#: against "FKS" in much of the older literature, and Fks1 and Fks2 are
+#: genuine paralogues in this species, so the attribution cannot be recovered
+#: from the paper. Indexing it under neither gene loses a high-confidence
+#: record; indexing it under one invents a fact. It is indexed under both and
+#: flagged.
+AMBIGUOUS_ATTRIBUTION: dict[str, tuple[str, ...]] = {
+    "fks1 or fks2": ("Fks1", "Fks2"),
+    "fks1/fks2": ("Fks1", "Fks2"),
+}
+
+#: Tokens that name several genes deleted *together* in one construct. These
+#: are conjunctions, and the distinction from
+#: :data:`AMBIGUOUS_ATTRIBUTION` matters: ``Hxt4/6/7`` with mutation
+#: "Deletion" (Galocha 2022) is a combined knockout of three hexose
+#: transporters, so the phenotype belongs to the set and cannot be
+#: attributed to any one of them. Reading the slash as "or" here would
+#: assert that deleting Hxt4 alone confers the phenotype, which the study
+#: does not show.
+COMBINED_DELETION: dict[str, tuple[str, ...]] = {
+    "hxt4/6/7": ("Hxt4", "Hxt6", "Hxt7"),
+    "hxt6/7": ("Hxt6", "Hxt7"),
+}
+
+#: Whole-token pattern for a chromosome designation in a gene column.
+#:
+#: FungAMR records aneuploidy and segmental duplication against the
+#: chromosome rather than a gene: 273 rows carry a chromosome-like token, and
+#: the mutations read ``Trisomy``, ``Chr5x1``, ``Chr1x2``, ``Segmental
+#: duplication``. The curators' note on ``Chr3/Chr5/Chr7`` says "No candidate
+#: genes, whole genome sequencing done." None of these belongs in a gene
+#: index.
+#:
+#: The pattern is anchored to the whole token, and deliberately so. A
+#: substring test for "chr" sweeps up **Cytochrome b**, which is a real gene
+#: -- the QoI target, carrying G143A (45 records) and F129L (13) -- and
+#: discarding it would throw away the best-attested resistance mutation in
+#: the mould literature. Arabic and Roman numbering are both in use
+#: (``Chr5``, ``ChrV``, ``ChrIV``), as is ``ChrR`` for the *C. albicans* R
+#: chromosome, and lists appear joined by a comma, a slash or " or ".
+_CHROMOSOME_PART = re.compile(
+    r"""^
+    (?:chr|chromosome)        # the designation
+    \s*
+    (?:[0-9]+|[ivxl]+|r)?     # arabic, roman, or R; or nothing at all
+    (?:\s*\[[^\]]*\])?      # an optional bracketed detail
+    $""",
+    re.VERBOSE,
+)
+
+
+def ambiguous_attribution(name: str) -> tuple[str, ...] | None:
+    """The candidate genes a disjunctive token could refer to.
+
+    >>> ambiguous_attribution("Fks1 or Fks2")
+    ('Fks1', 'Fks2')
+    >>> ambiguous_attribution("Fks1") is None
+    True
+    """
+    return AMBIGUOUS_ATTRIBUTION.get((name or "").strip().lower())
+
+
+def combined_deletion(name: str) -> tuple[str, ...] | None:
+    """The genes a conjunctive deletion token names.
+
+    >>> combined_deletion("Hxt4/6/7")
+    ('Hxt4', 'Hxt6', 'Hxt7')
+    """
+    return COMBINED_DELETION.get((name or "").strip().lower())
+
+
+def is_aneuploidy_record(name: str) -> bool:
+    """Whether a token names chromosomes rather than a gene.
+
+    >>> is_aneuploidy_record("Chr3/Chr5/Chr7")
+    True
+    >>> is_aneuploidy_record("Chr1,Chr4")
+    True
+    >>> is_aneuploidy_record("ChrR")
+    True
+    >>> is_aneuploidy_record("ERG11")
+    False
+    >>> is_aneuploidy_record("Cytochrome b")
+    False
+    """
+    token = (name or "").strip().lower()
+    if not token:
+        return False
+    parts = [
+        p.strip()
+        for p in token.replace(" or ", "/").replace(",", "/").split("/")
+        if p.strip()
+    ]
+    return bool(parts) and all(
+        _CHROMOSOME_PART.match(p) for p in parts
+    )

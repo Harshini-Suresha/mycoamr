@@ -38,7 +38,12 @@ from mycoamr.model import (
     Substitution,
     Zygosity,
 )
-from mycoamr.panels.genes import canonical_gene, looks_like_systematic_id
+from mycoamr.panels.genes import (
+    ambiguous_attribution,
+    canonical_gene,
+    is_aneuploidy_record,
+    looks_like_systematic_id,
+)
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
 from mycoamr.zygosity.loh import LOHMap
@@ -77,6 +82,7 @@ class Caveat(str, Enum):
     POSSIBLE_MINOR_POPULATION = "possible_minor_population"
     CONFLICTING_EVIDENCE = "conflicting_evidence"
     FAILED_FILTERS = "failed_filters"
+    AMBIGUOUS_GENE_ATTRIBUTION = "ambiguous_gene_attribution"
 
     @property
     def explanation(self) -> str:
@@ -146,6 +152,13 @@ _CAVEAT_TEXT = {
         "report no effect. The disagreement is reported, not resolved."
     ),
     Caveat.FAILED_FILTERS: "Variant did not pass VCF filters.",
+    Caveat.AMBIGUOUS_GENE_ATTRIBUTION: (
+        "The source could not say which gene carried this mutation. It named "
+        "several candidates, and this record is indexed under each of them, "
+        "so the match is to one of the genes the source named rather than to "
+        "an attribution it made. Echinocandin resistance reported against "
+        "'FKS' in a species with Fks1 and Fks2 paralogues is the usual case."
+    ),
 }
 
 
@@ -279,14 +292,57 @@ class ResistanceIndex:
         self._genes: set[str] = set()
         self._records = 0
 
+        #: Keys that gained a record from a token naming more than one
+        #: candidate gene, and keys that a source attributed directly. Both
+        #: are needed: Fks1 S629P holds 112 records of which only 4 come from
+        #: an ambiguous token, so the match does not rest on the ambiguity.
+        #: Fks2 S629P holds 4, all of them ambiguous, and without the
+        #: expansion it would hold none.
+        self._ambiguous: set[tuple[str, str]] = set()
+        self._direct: set[tuple[str, str]] = set()
+        #: Records dropped because the token was not a gene name.
+        self.aneuploidy_records = 0
+
         wanted = species.strip().lower()
         for rec in records:
             if rec.species.strip().lower() != wanted:
                 continue
+            # A chromosome list with a Trisomy mutation is an aneuploidy
+            # observation, not a gene record, and must not enter a gene index.
+            if is_aneuploidy_record(rec.gene):
+                self.aneuploidy_records += 1
+                continue
+            # A disjunctive token is indexed under every candidate, because
+            # dropping it loses the record and picking one invents a fact.
+            # The ambiguity travels with it as a caveat.
+            candidates = ambiguous_attribution(rec.gene)
+            if candidates:
+                for cand in candidates:
+                    gene = canonical_gene(cand, rec.species)
+                    self._genes.add(gene)
+                    key = (gene, str(rec.mutation))
+                    self._by_gene_mutation[key].append(rec)
+                    self._ambiguous.add(key)
+                self._records += 1
+                continue
             gene = canonical_gene(rec.gene, rec.species)
             self._genes.add(gene)
-            self._by_gene_mutation[(gene, str(rec.mutation))].append(rec)
+            key = (gene, str(rec.mutation))
+            self._by_gene_mutation[key].append(rec)
+            self._direct.add(key)
             self._records += 1
+
+    def attribution_is_ambiguous(self, gene: str, mutation: object) -> bool:
+        """Whether a match rests on an attribution the source did not make.
+
+        True only when every record for this gene and mutation came from a
+        token naming several candidate genes. One direct attribution from any
+        source is enough to make the match stand on its own, so a
+        well-attested mutation is not flagged merely because one further
+        paper was vague about which paralogue it had sequenced.
+        """
+        key = (canonical_gene(gene, self.species), str(mutation))
+        return key in self._ambiguous and key not in self._direct
 
     def __len__(self) -> int:
         return self._records
@@ -313,6 +369,7 @@ def _caveats_for(
     zygosity: Zygosity,
     ploidy: int = 2,
     in_loh: bool = False,
+    ambiguous_gene: bool = False,
 ) -> frozenset[Caveat]:
     out: set[Caveat] = set()
 
@@ -343,6 +400,9 @@ def _caveats_for(
     directions = {r.confidence.direction for r in matched}
     if len(directions) > 1:
         out.add(Caveat.CONFLICTING_EVIDENCE)
+
+    if ambiguous_gene:
+        out.add(Caveat.AMBIGUOUS_GENE_ATTRIBUTION)
 
     return frozenset(out)
 
@@ -475,7 +535,13 @@ def annotate(
             zygosity = variant.zygosity
             in_loh = loh.contains(variant.chrom, variant.pos)
             caveats = _caveats_for(
-                variant, matched, zygosity, ploidy, in_loh
+                variant,
+                matched,
+                zygosity,
+                ploidy,
+                in_loh,
+                ambiguous_gene=bool(matched)
+                and index.attribution_is_ambiguous(resolved, substitution),
             )
             if requires_more:
                 caveats = caveats | {Caveat.COMBINATION_INCOMPLETE}
