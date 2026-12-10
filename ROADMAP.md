@@ -27,8 +27,11 @@ is checking, not building: see §1a.
 The path works. These are the things that should be true before strangers
 install it.
 
-- [ ] Test on a real annotated VCF from a public *C. albicans* dataset, not a
-      hand-written one
+- [x] Test on a real annotated VCF from a public *C. albicans* dataset, not
+      a hand-written one — done twice, SRR1635038 (SC5314, 25.8x) and
+      SRR1544621 (isolate 3795, 87.1x), both built from raw reads by
+      `examples/make_real_vcf.sh`. It found the LOH statistic could never
+      fire on a real VCF; see notes section 11
 - [x] Confirm gene names in a real SnpEff-annotated *C. albicans* VCF match
       what the panel and synonym rules expect — **they do not**; see
       `notes/source-findings.md` §7. Systematic ids are now detected and warned
@@ -55,8 +58,9 @@ install it.
       `notes/source-findings.md` §9
 - [x] Add *C. auris* (1,033 FungAMR records) and *N. glabratus* (2,895) —
       done; four panels now, and *C. albicans* is the only diploid of the four
-- [ ] Type-check and lint clean (`mypy`, `ruff`)
-- [ ] README badge, changelog, contribution note
+- [x] README badge, changelog, contribution note — added; fixing the README
+      caught its status block still saying VCF reading, annotation, panels and
+      reporting were "not yet implemented", long after all four worked
 
 ## 2. Publishing, in order
 

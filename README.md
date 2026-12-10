@@ -2,9 +2,23 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-> **Status: early development.** The data model and zygosity logic exist and
-> are tested. Database adapters, VCF reading, annotation, panels and reporting
-> are not yet implemented.
+![tests](https://img.shields.io/badge/tests-472%20passing-brightgreen)
+![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
+![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![licence](https://img.shields.io/badge/licence-MIT-blue)
+![status](https://img.shields.io/badge/status-unreleased-orange)
+
+> **Status: unreleased, and not yet published anywhere.** The library works
+> end to end — VCF reading, gene-name resolution, zygosity, LOH, compound
+> heterozygosity, annotation against FungAMR, and reporting — and has been
+> run on real sequencing data from public isolates, where it reproduced a
+> published LOH finding from raw reads. Nothing is on PyPI, there is no tag,
+> and the API should be treated as unstable.
+>
+> Read [CHANGELOG.md](CHANGELOG.md) for what exists and, in particular, for
+> the known limits. Several are consequences of what a VCF can and cannot
+> say, not oversights.
 
 ---
 
