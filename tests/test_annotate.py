@@ -1,6 +1,5 @@
 """Tests for annotation, panels, and the caveats attached to calls."""
 
-import pytest
 
 from mycoamr.annotate import Caveat, ResistanceIndex, annotate
 from mycoamr.model import (

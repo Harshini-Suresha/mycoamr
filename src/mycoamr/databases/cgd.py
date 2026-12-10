@@ -147,7 +147,7 @@ def fetch(release: str = RELEASE, force: bool = False) -> Path:
         else f"{BASE_URL}/C_albicans_SC5314_version_{release}"
         f"_chromosomal_feature.tab"
     )
-    with urllib.request.urlopen(url) as resp, dest.open("wb") as fh:  # noqa: S310
+    with urllib.request.urlopen(url) as resp, dest.open("wb") as fh:
         fh.write(resp.read())
     return dest
 

@@ -23,9 +23,8 @@ from dataclasses import dataclass
 
 from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
 from mycoamr.model import Zygosity
-from mycoamr.zygosity.loh import merge_adjacent
 from mycoamr.variants.vcf import ReadReport
-from mycoamr.zygosity.loh import LOHReport
+from mycoamr.zygosity.loh import LOHReport, merge_adjacent
 from mycoamr.zygosity.phase import PhaseReport
 from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
 
@@ -344,14 +343,18 @@ def to_text(
         rule,
         f"mycoamr report - {context.isolate_id}",
         rule,
-        f"species          : {context.species} "
-        f"(declared ploidy {context.declared_ploidy})",
+        (
+            f"species          : {context.species} "
+            f"(declared ploidy {context.declared_ploidy})"
+        ),
         f"vcf              : {context.vcf_path}",
         f"database         : {context.database}"
         + (f" {context.database_release}" if context.database_release else ""),
-        f"zygosity windows : hom_ref <={context.thresholds.hom_ref_max}, "
-        f"het {context.thresholds.het_min}-{context.thresholds.het_max}, "
-        f"hom_alt >={context.thresholds.hom_alt_min}",
+        (
+            f"zygosity windows : hom_ref <={context.thresholds.hom_ref_max}, "
+            f"het {context.thresholds.het_min}-{context.thresholds.het_max}, "
+            f"hom_alt >={context.thresholds.hom_alt_min}"
+        ),
         f"                   {context.thresholds.source}",
     ]
 
@@ -379,8 +382,10 @@ def to_text(
             thin,
             f"  matched in database             : {a.matched}",
             f"  novel, gene in database         : {a.novel_in_known_gene}",
-            f"  novel, gene absent from database: "
-            f"{a.novel_in_panel_gene_absent_from_db}",
+            (
+                f"  novel, gene absent from database: "
+                f"{a.novel_in_panel_gene_absent_from_db}"
+            ),
             f"  skipped, gene not of interest   : {a.gene_not_in_database}",
             f"  no protein consequence          : {a.no_consequence}",
             f"  systematic ids (unmatchable)    : {a.systematic_ids}",

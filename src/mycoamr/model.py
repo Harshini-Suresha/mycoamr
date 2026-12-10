@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Literal
+from typing import ClassVar, Literal
 
 
 class Zygosity(str, Enum):
@@ -70,7 +70,7 @@ class Confidence:
 
     score: int
 
-    _MEANINGS = {
+    _MEANINGS: ClassVar[dict[int, str]] = {
         1: "engineered in same susceptible background, effect confirmed",
         2: "expressed in another species, possibly non-endogenous expression",
         3: "quantified by bulk competition assay (e.g. DMS)",

@@ -2,7 +2,6 @@
 
 import pytest
 
-from mycoamr.model import Zygosity
 from mycoamr.panels import (
     CANDIDA_ALBICANS,
     CANDIDOZYMA_AURIS,
@@ -323,7 +322,10 @@ class TestLOHLinkedToCalls:
     def _call_in_tract(self, pos):
         from mycoamr.annotate import ResistanceIndex, annotate
         from mycoamr.model import (
-            Confidence, MutationType, ResistanceRecord, Substitution,
+            Confidence,
+            MutationType,
+            ResistanceRecord,
+            Substitution,
         )
         from mycoamr.variants.consequence import Consequence
         from mycoamr.zygosity import LOHMap
@@ -373,7 +375,10 @@ class TestLOHLinkedToCalls:
         """An unassessed map must not silently imply absence."""
         from mycoamr.annotate import ResistanceIndex, annotate
         from mycoamr.model import (
-            Confidence, MutationType, ResistanceRecord, Substitution,
+            Confidence,
+            MutationType,
+            ResistanceRecord,
+            Substitution,
         )
         from mycoamr.variants.consequence import Consequence
 
@@ -581,6 +586,10 @@ class TestContigLengths:
         assert report.caveat == ""
 
     def test_windows_cover_the_whole_contig(self):
+        """A short final window must still be enumerated, and clipped."""
         report = scan(genome(), "Candida albicans", {"chr1": 95_000})
         assert report.windows_total == 10
-        assert report.candidates == [] or True
+        # the last window is 5 kb, not 10 kb, and must stop at the contig end
+        last = report.candidates[-1].window if report.candidates else None
+        if last is not None:
+            assert last.end <= 95_000

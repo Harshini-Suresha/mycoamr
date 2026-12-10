@@ -168,8 +168,10 @@ class CompoundHet:
             if c.substitution is not None and c.gene
         )
         out = [
-            f"{self.gene}: {self.n_variants} heterozygous coding variants "
-            f"({subs}) — {self.phase.value}",
+            (
+                f"{self.gene}: {self.n_variants} heterozygous coding "
+                f"variants ({subs}) — {self.phase.value}"
+            ),
             f"  {self.phase.meaning}",
         ]
         if self.annotator_assumed_phase:

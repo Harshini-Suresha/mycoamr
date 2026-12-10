@@ -7,7 +7,6 @@ combination with substitutions. Each of those stressed a different assumption,
 and two of them broke.
 """
 
-import pytest
 
 from mycoamr.annotate import Caveat, ResistanceIndex, annotate
 from mycoamr.model import (
@@ -16,7 +15,6 @@ from mycoamr.model import (
     ResistanceRecord,
     StructuralChange,
     Substitution,
-    Zygosity,
 )
 from mycoamr.panels import (
     ASPERGILLUS_FUMIGATUS,

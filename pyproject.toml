@@ -46,5 +46,24 @@ packages = ["src/mycoamr"]
 line-length = 88
 target-version = "py310"
 
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ISC", "FLY"]
+ignore = [
+    # Tests unpack a two-tuple and assert on one half. When the pair is
+    # (value, provenance), naming the unused half documents what was
+    # returned better than an underscore does.
+    "RUF059",
+    # An explicit "\t".join(...) of a 30-column database header is easier to
+    # read and to diff than one very long f-string.
+    "FLY002",
+    # Line length is the formatter's job.
+    "E501",
+    # FungAMR contains a genuine Unicode MINUS SIGN in one promoter token
+    # (-672_-43:7x126bp). The character is data, quoted verbatim in the
+    # parser's docstring and its test; "correcting" it would make both wrong.
+    "RUF001",
+    "RUF002",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

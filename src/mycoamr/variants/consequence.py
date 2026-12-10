@@ -266,7 +266,9 @@ def parse_bcsq(value: str) -> tuple[Consequence, ...]:
             # A pointer to another record, not an annotation of its own.
             continue
         parts = entry.split("|")
-        rec = dict(zip(BCSQ_FIELDS, parts))
+        # strict=False: bcftools omits trailing fields for consequences
+        # that have no amino-acid change, e.g. an intron variant.
+        rec = dict(zip(BCSQ_FIELDS, parts, strict=False))
         raw = rec.get("consequence", "").strip()
         compound = raw.startswith("*")
         term = raw.lstrip("*")
@@ -300,7 +302,9 @@ def parse_csq(value: str, field_order: tuple[str, ...]) -> tuple[Consequence, ..
     out: list[Consequence] = []
     for entry in value.split(","):
         parts = entry.split("|")
-        rec = dict(zip(lowered, parts))
+        # strict=False: the header-declared field order and the record
+        # can legitimately differ in length across VEP versions.
+        rec = dict(zip(lowered, parts, strict=False))
         hgvs_p = rec.get("hgvsp") or rec.get("hgvs_p") or None
         if hgvs_p and ":" in hgvs_p:
             hgvs_p = hgvs_p.split(":", 1)[1]

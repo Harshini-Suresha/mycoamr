@@ -1053,3 +1053,81 @@ a result about *C. albicans* rather than about the alignment design.
 - The library deliberately does not phase. It consumes phase and says plainly
   when there is none. Producing phase needs reads, which is an alignment-stage
   job, so it lives in `examples/`.
+
+---
+
+## 13. Reproducing a published finding from raw reads
+
+### 13.1 The test, fixed before the data was run
+
+Ford et al. 2015 (eLife, doi:10.7554/eLife.00662) reports for **patient 9**:
+
+- recurrent LOH on the **right arm of chromosome 3**, a region it says
+  contains CDR1, CDR2 and MRR1
+- "the presence of a homozygous mutation in **MRR1** ... together with
+  chromosome 3R LOH"
+- chr5L LOH (containing ERG11 and TAC1) is recurrent in patients **1, 14, 15
+  and 43** — explicitly *not* patient 9
+
+Isolate `3795` (SRA `SRR1544621`) has fluconazole **MIC 128 µg/mL**. The
+reference coordinates place the genes independently of the paper:
+
+```
+MRR1  NC_032091.1 (chr3, 1,799,298 bp)  1,329,263  -> right arm
+CDR1  NC_032091.1                       1,146,045  -> right arm
+CDR2  NC_032091.1                       1,047,887  -> right arm
+ERG11 NC_032093.1 (chr5, 1,190,845 bp)    148,115  -> left arm
+TAC1  NC_032093.1                         416,400
+```
+
+### 13.2 What mycoamr found, from reads alone
+
+87× depth, 88,266 variants, 65,145 heterozygous, 19,433 homozygous.
+
+```
+chr3 right-arm LOH: 630,000 bp in 3 tracts
+  1,040,000-1,400,000 (360,000 bp)   <- MRR1, CDR1, CDR2
+
+[NOVEL] MRR1 Q350L   hom_alt  AF=1.00  IN-LOH
+        ! homozygous_by_loh
+[NOVEL] MRR1 S757P   het      AF=0.51  IN-LOH
+        ! in_loh_tract
+
+MRR1   IN LOH     CDR1  IN LOH     CDR2  IN LOH
+ERG11  no         TAC1  no
+```
+
+Both positive predictions hold, and **the negative control holds too**:
+ERG11 and TAC1 are outside any LOH tract, which is what the paper implies for
+this patient. Present where the paper says present, absent where it says
+absent.
+
+The `homozygous_by_loh` caveat — built from reasoning, not from this data —
+fired on exactly the gene the paper names.
+
+### 13.3 What this is not
+
+- The paper names **no specific amino-acid substitution** in its text, so
+  `Q350L` cannot be claimed as "the same mutation". The claim that matches is
+  the weaker and still meaningful one: *a homozygous MRR1 mutation inside a
+  chr3R LOH tract*.
+- The genome-wide LOH figure (4.52 Mb, 33 tracts) is **not** comparable to
+  the paper's, which used a different method (500 bp windows, two-isolate
+  heterozygosity contrast) and reported per-event tracts.
+- **The susceptible control (isolate 1002, MIC 0.125) had not finished when
+  this was written.** Until it has, strain background cannot be fully
+  separated from acquired LOH: 1002 and 3795 are the same patient and clonal,
+  which is why the pair was chosen, but the comparison is the part that makes
+  the inference sound. The 3795 result stands on the paper's prediction; the
+  control is what would make it stand on this data alone.
+
+### 13.4 Compound heterozygosity dropped in the resistant isolate
+
+| | compound-het panel genes |
+|---|---|
+| SC5314 (susceptible reference) | 6 — ERG11, ERG251, FCY1, FCY2, FKS1, TAC1 |
+| 3795 (MIC 128) | 2 — FCY2, TAC1 |
+
+Consistent with LOH removing heterozygosity, and the median heterozygous
+density per 10 kb fell from 53 to 26. Suggestive, not established: these are
+different strains, and the control is needed.

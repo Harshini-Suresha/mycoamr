@@ -13,8 +13,7 @@ from mycoamr.model import (
     Substitution,
 )
 from mycoamr.report import TSV_COLUMNS, ReportContext, to_dict, to_json, to_text, to_tsv
-from mycoamr.variants import AFSource, Variant, read_vcf
-from mycoamr.variants.consequence import Consequence
+from mycoamr.variants import read_vcf
 
 SPECIES = "Candida albicans"
 

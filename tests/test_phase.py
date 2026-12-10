@@ -8,7 +8,7 @@ arises in a diploid.
 
 import pytest
 
-from mycoamr.model import Substitution, Zygosity
+from mycoamr.model import Substitution
 from mycoamr.variants import AFSource, Variant
 from mycoamr.variants.consequence import Consequence
 from mycoamr.zygosity import (

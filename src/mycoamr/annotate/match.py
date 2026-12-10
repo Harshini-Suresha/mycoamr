@@ -38,9 +38,9 @@ from mycoamr.model import (
     Zygosity,
 )
 from mycoamr.panels.genes import canonical_gene, looks_like_systematic_id
-from mycoamr.zygosity.loh import LOHMap
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
+from mycoamr.zygosity.loh import LOHMap
 
 
 class Caveat(str, Enum):
