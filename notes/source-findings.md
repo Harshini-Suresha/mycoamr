@@ -955,3 +955,101 @@ caveats are load-bearing, not decoration.
   zygosity, naming, LOH and caveat machinery, but not a true positive
   resistance call on a real resistant sample.
 - The LOH tracts have not been checked against published SC5314 LOH maps.
+
+---
+
+## 12. Compound heterozygosity: does a wild-type copy remain?
+
+### 12.1 The idea
+
+Two heterozygous mutations in one gene are not one fact. They are two very
+different facts, and which holds depends on phase:
+
+- **cis** — both on the same haplotype. The other haplotype is intact, so one
+  wild-type copy of the gene remains. Buffered.
+- **trans** — one on each haplotype. **No haplotype is wild-type.** For a
+  loss-of-function mechanism this is functionally equivalent to a homozygous
+  genotype, while every individual call still reads "heterozygous".
+
+No antifungal resistance tool found in this project's survey makes this
+distinction. It only arises in a diploid, which is why it does not exist for
+*A. fumigatus* or *C. auris* — the same reason the rest of this package has a
+gap to fill.
+
+### 12.2 It is not a hypothetical
+
+On the real SC5314 VCF, six panel genes carry more than one heterozygous
+coding variant:
+
+| gene | heterozygous coding variants |
+|---|---|
+| TAC1 | **10** |
+| FCY2 | 6 |
+| ERG11 | 2 (K128T, D116E) |
+| ERG251 | 2 |
+| FCY1 | 2 |
+| FKS1 | 2 |
+
+Every one was unresolved, because `bcftools call` emitted **83,817 unphased
+`0/1` genotypes and not a single phased one**.
+
+### 12.3 bcftools csq assumes a phase it does not have
+
+`bcftools csq -p a` builds haplotypes "regardless of phase". On unphased
+input its compound (`*`-prefixed) consequences therefore rest on an arbitrary
+haplotype assignment. `analyse()` flags that rather than trusting it.
+
+### 12.4 Resolving phase from the reads
+
+`examples/readbacked_phase.py` measures phase directly: for two heterozygous
+positions, `samtools mpileup --output-QNAME` gives the base each read carries
+at each position, and the reads say whether the two alternate alleles travel
+together. 13 pairs resolved:
+
+```
+gene     pair             dist   cis  trans  reads  verdict
+ERG11    149319/149354      35    13      0     13  cis
+FCY1     112282/112428     146    11      0     11  cis
+FKS1     506006/506151     145     6      0      6  cis
+TAC1     417020/417030      10    23      0     23  cis
+TAC1     418726/418729       3    18      0     18  cis
+...
+```
+
+Feeding the phased VCF back through the library turns "unknown" into an
+answer for ERG11, FCY1 and FKS1:
+
+```
+UNPHASED:  6 genes compound, 6 unresolved
+PHASED:    6 genes compound, 3 in cis (one wild-type copy remains),
+                             3 unresolved
+```
+
+ERG251, FCY2 and TAC1 stay unresolved because at least one pair in each is
+too far apart for a 100 bp read to span, and a gene is only resolved when
+every pair is. That conservatism is deliberate.
+
+### 12.5 The caveat that limits this result
+
+**In this sample, cis was the trivial expectation.** SC5314 reads were
+aligned to the SC5314 reference, and that reference *is* haplotype A. Every
+variant therefore sits on haplotype B by construction, so cis is what the
+experimental design forces, not what biology chose.
+
+So the all-cis result validates that the **method works** — it does not
+demonstrate a biological finding. Detecting *trans* requires a strain
+diverged from the reference, where variants arise on both haplotypes relative
+to it. A clinical isolate from a different patient is the proper test, which
+is what the Ford et al. patient-9 pair provides.
+
+This is recorded because it would be easy, and wrong, to present 13/13 cis as
+a result about *C. albicans* rather than about the alignment design.
+
+### 12.6 Limits
+
+- Range is bounded by read length, not fragment length: pairs 319 bp apart
+  returned zero shared reads. Long reads or a dedicated phaser (WhatsHap,
+  HapCUT2) would extend it.
+- The library deliberately does not phase. It consumes phase and says plainly
+  when there is none. Producing phase needs reads, which is an alignment-stage
+  job, so it lives in `examples/`.

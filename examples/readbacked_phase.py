@@ -1,0 +1,168 @@
+"""Read-backed phasing of variant pairs, using samtools mpileup read names.
+
+For two heterozygous positions close enough to share reads, the reads
+themselves say whether the two alternate alleles travel together (cis) or
+apart (trans). This is the measurement the VCF lacks.
+
+Produces a phased VCF that mycoamr can then read, so the library stays
+pure-Python and does the interpretation while this does the measurement.
+"""
+
+import re
+import subprocess
+import sys
+from collections import defaultdict
+
+MAX_DISTANCE = 2000
+
+
+def pileup_reads(bam, ref, chrom, pos):
+    """Return {read_name: base} at a 1-based position."""
+    out = subprocess.run(
+        [
+            "samtools", "mpileup", "-f", ref, "-r", f"{chrom}:{pos}-{pos}",
+            "--output-QNAME", "-Q", "20", "-q", "20", "-A", bam,
+        ],
+        capture_output=True, text=True,
+    )
+    if out.returncode != 0 or not out.stdout.strip():
+        return {}
+    f = out.stdout.rstrip("\n").split("\t")
+    if len(f) < 7:
+        return {}
+    refbase, bases, names = f[2].upper(), f[4], f[6].split(",")
+    # strip pileup markup, keeping one symbol per read in order
+    calls = []
+    i = 0
+    while i < len(bases):
+        c = bases[i]
+        if c == "^":
+            i += 2
+            continue
+        if c == "$":
+            i += 1
+            continue
+        if c in "+-":
+            m = re.match(r"[+-](\d+)", bases[i:])
+            if m:
+                i += 1 + len(m.group(1)) + int(m.group(1))
+                continue
+        if c in ".,":
+            calls.append(refbase)
+        elif c.upper() in "ACGTN":
+            calls.append(c.upper())
+        elif c in "*#":
+            calls.append("-")
+        i += 1
+    if len(calls) != len(names):
+        return {}
+    return dict(zip(names, calls))
+
+
+def phase_pair(bam, ref, chrom, pos_a, alt_a, pos_b, alt_b):
+    """Count read support for each haplotype combination."""
+    a = pileup_reads(bam, ref, chrom, pos_a)
+    b = pileup_reads(bam, ref, chrom, pos_b)
+    shared = set(a) & set(b)
+    counts = defaultdict(int)
+    for name in shared:
+        ba, bb = a[name], b[name]
+        if ba == "-" or bb == "-":
+            continue
+        counts[(ba == alt_a.upper(), bb == alt_b.upper())] += 1
+    return counts, len(shared)
+
+
+def classify(counts, min_reads=5):
+    cis = counts[(True, True)] + counts[(False, False)]
+    trans = counts[(True, False)] + counts[(False, True)]
+    total = cis + trans
+    if total < min_reads:
+        return "insufficient", cis, trans, total
+    frac = max(cis, trans) / total
+    if frac < 0.8:
+        return "ambiguous", cis, trans, total
+    return ("cis" if cis > trans else "trans"), cis, trans, total
+
+
+def main():
+    bam, ref, vcf_in, vcf_out, target_genes = (
+        sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4],
+        set(sys.argv[5].split(",")),
+    )
+    sys.path.insert(0, "/Users/harshinisuresha/Desktop/new and unique/mycoamr/src")
+    from mycoamr.model import Zygosity
+    from mycoamr.panels import canonical_gene
+    from mycoamr.variants import read_vcf
+
+    variants, _ = read_vcf(vcf_in)
+    by_gene = defaultdict(list)
+    for v in variants:
+        if v.zygosity is not Zygosity.HETEROZYGOUS:
+            continue
+        for c in v.consequences:
+            if c.substitution is None or not c.gene:
+                continue
+            g = canonical_gene(c.gene, "Candida albicans")
+            if g in target_genes:
+                by_gene[g].append(v)
+                break
+
+    print(f"{'gene':8} {'pair':28} {'dist':>6} {'cis':>5} {'trans':>6} {'reads':>6}  verdict")
+    print("-" * 78)
+    decisions = {}
+    for gene, group in sorted(by_gene.items()):
+        group.sort(key=lambda v: v.pos)
+        for i in range(len(group) - 1):
+            a, b = group[i], group[i + 1]
+            if a.chrom != b.chrom or b.pos - a.pos > MAX_DISTANCE:
+                continue
+            counts, shared = phase_pair(
+                bam, ref, a.chrom, a.pos, a.alt, b.pos, b.alt
+            )
+            verdict, cis, trans, total = classify(counts)
+            label = f"{a.pos}/{b.pos}"
+            print(
+                f"{gene:8} {label:28} {b.pos-a.pos:>6} {cis:>5} {trans:>6} "
+                f"{total:>6}  {verdict}"
+            )
+            if verdict in ("cis", "trans"):
+                decisions[(a.chrom, a.pos, b.pos)] = verdict
+
+    # write a phased VCF: assign haplotypes gene by gene from the decisions
+    hap = {}
+    for gene, group in sorted(by_gene.items()):
+        group.sort(key=lambda v: v.pos)
+        if not group:
+            continue
+        hap[(group[0].chrom, group[0].pos)] = 0
+        for i in range(len(group) - 1):
+            a, b = group[i], group[i + 1]
+            key = (a.chrom, a.pos, b.pos)
+            prev = hap.get((a.chrom, a.pos))
+            if key in decisions and prev is not None:
+                hap[(b.chrom, b.pos)] = (
+                    prev if decisions[key] == "cis" else 1 - prev
+                )
+
+    written = 0
+    with open(vcf_in) as fi, open(vcf_out, "w") as fo:
+        for line in fi:
+            if line.startswith("#"):
+                fo.write(line)
+                continue
+            f = line.rstrip("\n").split("\t")
+            key = (f[0], int(f[1]))
+            if key in hap:
+                gt_fields = f[9].split(":")
+                if gt_fields[0] in ("0/1", "1/0"):
+                    gt_fields[0] = "1|0" if hap[key] == 0 else "0|1"
+                    f[9] = ":".join(gt_fields)
+                    written += 1
+            fo.write("\t".join(f) + "\n")
+    print("-" * 78)
+    print(f"phased {written} genotypes -> {vcf_out}")
+
+
+if __name__ == "__main__":
+    main()
