@@ -15,6 +15,23 @@ unstable.
 
 ### Added
 
+- `ANALYSIS_PLAN.md` — a pre-registration for the Ford 2015 cohort analysis,
+  committed before the cohort results existed. It fixes the endpoints, the
+  95% coverage exclusion, the statistical tests and the sensitivity analyses,
+  and its SHA-256 is written into every report.
+- `mycoamr.cohort` — series endpoints under a mechanical tie rule, the
+  coverage gate for genome-wide LOH, Spearman with bootstrap and permutation,
+  Benjamini-Hochberg correction, and an optional mixed-effects model.
+  `python -m mycoamr.cohort` writes Markdown and JSON, and names missing VCFs
+  rather than imputing them.
+- `mycoamr.benchmark` — truth-set scoring, caller concordance, and synthetic
+  read/LOH simulation. The truth set includes susceptible negatives, and a
+  resistance match demoted by a conflicting-evidence or
+  heterozygous-evidence-gap caveat is not counted as asserted resistance.
+- `examples/evaluate_truth_set.py`, `examples/orthogonal_validation.py` and
+  `examples/synthetic_calibration.py` expose those checks as runnable steps.
+- The cohort notebook keeps BAMs for four truth-set isolates (`KEEP_BAMS`),
+  so read-backed phasing and orthogonal calling can be run on them.
 - `mycoamr.variants.coverage` — covered regions from `samtools depth`,
   `mosdepth` or BED output, so an LOH candidate holding no variants can be
   told apart from a region no read mapped to. On real data this was better

@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-494%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-520%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -127,11 +127,39 @@ only variant sites and 97.9% of them were heterozygous. An LOH tract is the
 
 Reproduce with `examples/make_real_vcf.sh` and `examples/validate_real_vcf.py`.
 
+## Pre-registered cohort analysis
+
+The buffering question — does losing the wild-type copy of a resistance gene
+track fluconazole MIC? — is written down in
+[`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) **before** the cohort finishes. The
+plan fixes the endpoints, the 95% genome-coverage rule, the Spearman test with
+bootstrap and permutation, the mixed-effects model, and the multiple-testing
+correction. `python -m mycoamr.cohort --results <dir>` executes it and records
+the plan's SHA-256 in the output, so a later edit cannot pass as the original.
+
+Validation is separate from analysis and deliberately adversarial:
+
+- `data/truth_set.tsv` labels a susceptible reference, a susceptible
+  progenitor and its resistant descendant, and a stably resistant pair;
+  `examples/evaluate_truth_set.py` reports precision/recall and the false
+  positives on the negatives.
+- `examples/orthogonal_validation.py` re-calls one BAM with FreeBayes and GATK
+  and reports genotype concordance, rather than trusting one caller.
+- `examples/synthetic_calibration.py` plants a known LOH tract and simulates
+  reads at known allele fractions and depths, so the detection limits are
+  measured rather than assumed.
+
+Read-backed phasing remains a lower bound until the four retained BAMs are
+phased locally; the notebook's `KEEP_BAMS` list is what makes that possible.
+
 ## Install
 
 ```bash
 pip install -e ".[dev]"
 pytest
+
+# optional: only the mixed-effects model needs this
+pip install -e ".[stats]"
 ```
 
 No compiler needed: VCF reading is pure Python, so there is no `pysam` build
