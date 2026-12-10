@@ -2,6 +2,7 @@
 
 from mycoamr.zygosity.loh import (
     DEFAULT_DEPLETION_RATIO,
+    DEFAULT_MIN_CONSECUTIVE,
     DEFAULT_WINDOW,
     LOHCandidate,
     LOHMap,
@@ -22,6 +23,7 @@ from mycoamr.zygosity.thresholds import (
 __all__ = [
     "DEFAULT",
     "DEFAULT_DEPLETION_RATIO",
+    "DEFAULT_MIN_CONSECUTIVE",
     "DEFAULT_WINDOW",
     "LOHCandidate",
     "LOHMap",

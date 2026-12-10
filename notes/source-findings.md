@@ -822,3 +822,136 @@ Every VCF used to develop and test this has been written by hand or
 generated. **The tool has never seen real sequencing data.** That is now the
 largest single risk to the design, larger than any remaining feature gap, and
 the next thing that should happen.
+
+---
+
+## 11. First contact with real sequencing data
+
+Until now every VCF the package had seen was one I wrote. This section records
+what happened when it met real data, including a design bug that only real
+data could expose.
+
+### 11.1 The pipeline
+
+Public SRA run `SRR1635038` (*C. albicans* SC5314 derivative YJB12893), 0.41
+Gbase, aligned to the NCBI SC5314 reference `GCF_000182965.3` (14,282,666 bp,
+8 chromosomes, 6,245 genes).
+
+```
+bwa mem -> samtools sort -> bcftools mpileup/call -> bcftools filter -> bcftools csq
+```
+
+91.29% of reads mapped, **25.8x mean depth**, 85,217 raw variant lines →
+79,677 PASS → 37,756 carrying consequences. Reproducible with
+`examples/make_real_vcf.sh`.
+
+### 11.2 What worked first time
+
+| check | result |
+|---|---|
+| allele fraction measured | **85,326 / 85,326 (100%)**, all `FORMAT/AD` |
+| multi-allelic handling | 109 lines split to 109 extra alleles, one variant per ALT |
+| heterozygous SNP density | **1 per 171 bp** (literature: ~1 per 267 bp) |
+| median het per 10 kb | **53** — the `DEFAULT_WINDOW` docstring estimated 37 |
+| contig lengths | parsed from `##contig`, summing to exactly 14,282,666 bp |
+
+### 11.3 Gene naming, vindicated on real data
+
+The NCBI reference — the one most people align to — **does not use the name
+FKS1**. It calls the echinocandin target `GSC1`, and it calls FCY1 `FCA1`.
+FungAMR uses FKS1 and FCY1. Both resolved:
+
+```
+  GSC1    16 variants  -> FKS1
+  FCA1     6 variants  -> FCY1
+```
+
+Without species-scoped synonym resolution, a VCF annotated against the
+standard reference would have matched **zero** echinocandin or flucytosine
+records. This was built from reasoning about FungAMR's gene column; real data
+confirms it was not a hypothetical.
+
+`ERG251` carried 3 variants and surfaced as novel, which is the behaviour the
+curated panel exists for.
+
+### 11.4 The bug: the LOH statistic was wrong
+
+`scan()` compared the **fraction** of variant sites in a window that were
+heterozygous. On real data:
+
+```
+  het       83,507  (97.9%)
+  hom_alt      814  ( 1.0%)
+```
+
+A VCF contains **only variant sites**. Homozygous-reference positions are not
+written to it at all. So het/(het+hom) sits at 1.0 in nearly every window,
+the genome-wide median came out at **1.000**, and **no window could ever be
+flagged**. The scan reported "0 LOH candidates" on a genome that has LOH.
+
+Worse, the implementation built its windows *from the variants present*, so
+the 116 windows holding no variants were never constructed — and those are
+exactly what an LOH tract produces.
+
+**An LOH tract is not homozygous calls. It is the absence of heterozygous
+calls.**
+
+The fix: count heterozygous sites per window of genome, enumerate every
+window from the contig lengths, and compare against the genome-wide median.
+On the same sample that gives a median of 53 het per 10 kb and finds
+**2,708,120 bp (19.0% of the genome)** in depleted tracts, the largest
+530 kb on chromosome 3 with a further 330 kb adjacent.
+
+Also added: `min_consecutive` (default 3), because LOH comes as tracts and an
+isolated depleted window is noise — this took 317 depleted windows down to 14
+tracts of 50 kb or more.
+
+### 11.5 Why the tests did not catch it
+
+The synthetic fixture seeded its "LOH" region with **homozygous variants**,
+which is not what a VCF contains. The fixture encoded the same misconception
+as the code, so the test suite passed — 318 tests, including seven
+specifically about LOH.
+
+This is the clearest example in the project of a test that cannot be trusted
+because it shares an assumption with the code it tests. The fixture now
+models a tract as the absence of heterozygous calls, and
+`TestTheStatisticRealDataCorrected` pins the behaviour.
+
+### 11.6 A limit that cannot be fixed, only stated
+
+From a VCF alone, a window with no heterozygous calls is indistinguishable
+from a window with no read coverage. An unmappable region, a deletion and a
+genuine LOH tract all look identical. On the real sample **98 of 272
+candidate windows held no variants at all**.
+
+The scan now flags `coverage_uncertain` per candidate and says so in its
+summary, and accepts `covered_regions` to resolve it. The telomeric
+candidates (chromosome 5 and 7 at coordinate 0) are the likely artefacts, and
+they are flagged rather than silently reported as LOH.
+
+### 11.7 ERG11 in a susceptible strain
+
+SC5314 is the fluconazole-**susceptible** reference. Two ERG11 substitutions
+matched FungAMR with a resistance direction:
+
+```
+  [MATCH] ERG11 K128T  het  AF=0.35   confidence 8 (resistance)
+  [MATCH] ERG11 D116E   het  AF=0.50   confidence 3 (resistance)
+```
+
+Both are known SC5314 polymorphisms, not resistance drivers. Both were
+flagged `conflicting_evidence` and `heterozygous_evidence_gap` — so the
+signed-confidence model and the zygosity caveat did the work they exist for,
+rather than the tool reporting a susceptible reference strain as resistant.
+This is the single most useful real-data result in the project: it shows the
+caveats are load-bearing, not decoration.
+
+### 11.8 Still outstanding
+
+- `bcftools csq` support (`BCSQ`) was added for this work. It is
+  haplotype-aware, which is the right annotator for an obligate heterozygote.
+- A **resistant** clinical isolate has not yet been run. SC5314 validates the
+  zygosity, naming, LOH and caveat machinery, but not a true positive
+  resistance call on a real resistant sample.
+- The LOH tracts have not been checked against published SC5314 LOH maps.

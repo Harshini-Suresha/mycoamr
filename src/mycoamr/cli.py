@@ -127,6 +127,7 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         loh_report = loh_scan(
             variants,
             args.species,
+            contig_lengths=read_report.contig_lengths or None,
             ploidy=panel.ploidy if panel is not None else 2,
             window_size=args.loh_window or DEFAULT_WINDOW,
         )

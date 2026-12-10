@@ -10,6 +10,8 @@ from mycoamr.variants.consequence import (
     AA3_TO_AA1,
     Consequence,
     parse_ann,
+    parse_bcsq,
+    parse_bcsq_amino_acid,
     parse_csq,
     parse_hgvs_protein,
 )
@@ -32,6 +34,8 @@ __all__ = [
     "extract_allele_fraction",
     "iter_vcf",
     "parse_ann",
+    "parse_bcsq",
+    "parse_bcsq_amino_acid",
     "parse_csq",
     "parse_hgvs_protein",
     "read_vcf",

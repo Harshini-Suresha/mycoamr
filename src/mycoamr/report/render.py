@@ -168,8 +168,13 @@ def to_dict(
             "usable": loh_report.usable,
             "refusal": loh_report.refusal,
             "window_size": loh_report.window_size,
-            "windows_informative": loh_report.windows_informative,
-            "genome_median_het_fraction": loh_report.genome_median_het_fraction,
+            
+            "genome_median_het": loh_report.genome_median_het,
+            "windows_total": loh_report.windows_total,
+            "windows_empty": loh_report.windows_empty,
+            "coverage_checked": loh_report.coverage_checked,
+            "uncertain_candidates": loh_report.uncertain_candidates,
+            "caveat": loh_report.caveat,
             "tracts": [
                 {"chrom": c, "start": s_, "end": e}
                 for c, s_, e in merge_adjacent(
@@ -351,13 +356,21 @@ def to_text(
             lines.append(f"  not assessed: {loh_report.refusal}")
         else:
             lines.append(
-                f"  genome median heterozygous fraction: "
-                f"{loh_report.genome_median_het_fraction:.3f}"
+                f"  genome median: {loh_report.genome_median_het:.0f} "
+                f"heterozygous sites per {loh_report.window_size} bp"
             )
             lines.append(
-                f"  informative windows ({loh_report.window_size} bp): "
-                f"{loh_report.windows_informative}"
+                f"  windows: {loh_report.windows_total} "
+                f"({loh_report.windows_empty} hold no variants)"
             )
+            if loh_report.caveat:
+                lines.append(f"  caveat: {loh_report.caveat}")
+            if not loh_report.coverage_checked and loh_report.uncertain_candidates:
+                lines.append(
+                    f"  {loh_report.uncertain_candidates} candidate window(s) "
+                    f"hold no variants at all: from a VCF alone, LOH and "
+                    f"absent read coverage cannot be told apart"
+                )
             tracts = merge_adjacent(loh_report.candidates, loh_report.window_size)
             lines.append(f"  tracts: {len(tracts)}")
             for chrom, start, end in tracts[:20]:

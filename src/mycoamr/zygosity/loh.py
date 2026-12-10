@@ -7,25 +7,30 @@ which is why haploid species adapt faster under the same substitution. LOH
 removes that buffer, so the same allele can mean something different before
 and after.
 
-**Why this does not use CGD's haplotype variations file.** That file was the
-obvious candidate and was checked first. It is not fit for this purpose:
+**The statistic, and why the obvious one is wrong.** A first implementation
+here compared the *fraction* of variant sites in a window that were
+heterozygous. Real data showed that cannot work. A VCF contains only variant
+sites: homozygous-reference positions are absent from the file. In a real
+*C. albicans* VCF 97.9% of variant sites were heterozygous, so that fraction
+sat at 1.0 in almost every window and no window was ever depleted.
 
-- every variation is listed twice (2,578 distinct rows presented as 5,156)
-- the ``Hap A Seq`` and ``Hap B Seq`` columns are **empty throughout**
-- the ``Affected Features`` column is **empty throughout**
-- density is one marker per ~5.7 kb, against a real heterozygous SNP roughly
-  every 267 bp in *C. albicans* — under 5% coverage
+An LOH tract does not appear as homozygous calls. It appears as the **absence
+of heterozygous calls**. So the statistic is heterozygous sites *per window of
+genome*, compared against the genome-wide median — and the windows that matter
+most are the ones containing no variants at all, which a variant-driven
+implementation never even constructs. On the same real sample this found 14
+depleted tracts of 50 kb or more, the largest 530 kb.
 
-A reference marker panel that sparse, with no alleles, cannot support
-window-level LOH calling. So LOH is computed from the sample's own
-heterozygosity density instead, which is also how Scott et al. approached it,
-and is the reason :data:`mycoamr.zygosity.SCOTT_2025_COUNTING` exists as a
-separate, narrower window from the variant-calling one.
+That also means :func:`scan` needs contig lengths, to enumerate windows that
+hold no variants. :class:`mycoamr.variants.vcf.ReadReport` collects them from
+the VCF's own ``##contig`` header lines.
 
-**What this cannot do.** LOH is a statement about genomic regions, so it needs
-genome-wide variants. A VCF filtered to resistance genes cannot support it,
-and :func:`scan` refuses rather than returning a confident-looking result from
-too few markers.
+**What this cannot do.** From a VCF alone, a window with no heterozygous calls
+is indistinguishable from a window with no read coverage: an unmappable
+region, a deletion, and a genuine LOH tract all look the same. This module
+flags the uncertainty on every candidate rather than resolving it, because a
+VCF does not contain the information needed to resolve it. Supply
+``covered_regions`` to rule the ambiguity out.
 """
 
 from __future__ import annotations
@@ -37,22 +42,29 @@ from statistics import median
 from mycoamr.model import Zygosity
 from mycoamr.zygosity.thresholds import SCOTT_2025_COUNTING, ZygosityThresholds
 
-#: Default window size in bases. 10 kb gives roughly 37 heterozygous sites per
-#: window at the *C. albicans* background rate of one per ~267 bp, enough for
-#: a density estimate without smoothing away short tracts.
+#: Default window size in bases. On a real *C. albicans* sample this gave a
+#: median of 57 heterozygous sites per window — enough for a density estimate
+#: without smoothing away short tracts.
 DEFAULT_WINDOW = 10_000
 
-#: A window is an LOH candidate when its heterozygous density falls to this
-#: fraction of the genome-wide median or below. Explicit and overridable, for
-#: the same reason the zygosity windows are: it is an analytical choice, not a
-#: constant of nature.
+#: A window is depleted when its heterozygous count falls to this fraction of
+#: the genome-wide median or below. Explicit and overridable, for the same
+#: reason the zygosity windows are: an analytical choice, not a constant.
 DEFAULT_DEPLETION_RATIO = 0.2
 
-#: Minimum variants in a window before its density is trusted.
-DEFAULT_MIN_MARKERS = 10
+#: Depleted windows must come in runs of at least this many to be reported.
+#: LOH occurs as tracts, so an isolated depleted window is far more likely to
+#: be noise or a coverage gap. On real data this took 317 depleted windows
+#: down to 14 tracts.
+DEFAULT_MIN_CONSECUTIVE = 3
 
-#: Minimum windows with enough markers before a genome-wide median is trusted.
+#: Minimum windows in the genome before a median is trusted.
 DEFAULT_MIN_WINDOWS = 20
+
+#: The genome-wide median heterozygous count must reach this for depletion to
+#: mean anything. Below it, the sample is not measurably heterozygous and
+#: "depleted" would be indistinguishable from "sparse".
+DEFAULT_MIN_MEDIAN_HET = 5
 
 
 @dataclass(frozen=True)
@@ -67,13 +79,31 @@ class Window:
     unknown: int
 
     @property
+    def variants(self) -> int:
+        return self.heterozygous + self.homozygous + self.unknown
+
+    @property
     def informative(self) -> int:
-        """Variants whose zygosity is known, so usable for a density."""
+        """Variants whose zygosity is known."""
         return self.heterozygous + self.homozygous
 
     @property
+    def is_empty(self) -> bool:
+        """No variants at all.
+
+        Not evidence of LOH on its own: it is equally consistent with no read
+        coverage. See the module docstring.
+        """
+        return self.variants == 0
+
+    @property
     def het_fraction(self) -> float | None:
-        """Heterozygous share of informative variants, or ``None`` if empty."""
+        """Heterozygous share of informative variants.
+
+        Reported because it is sometimes informative, but **not** used for
+        calling: in a variant-only file it is near 1.0 almost everywhere. See
+        the module docstring.
+        """
         if self.informative == 0:
             return None
         return self.heterozygous / self.informative
@@ -81,21 +111,23 @@ class Window:
 
 @dataclass(frozen=True)
 class LOHCandidate:
-    """A window whose heterozygosity is depleted relative to the genome."""
+    """A window whose heterozygous density is depleted relative to the genome."""
 
     window: Window
-    genome_median_het_fraction: float
+    genome_median_het: float
     depletion_ratio: float
+    coverage_uncertain: bool = False
 
     @property
-    def observed(self) -> float:
-        return self.window.het_fraction or 0.0
+    def observed(self) -> int:
+        return self.window.heterozygous
 
     def __str__(self) -> str:
+        note = " (coverage unconfirmed)" if self.coverage_uncertain else ""
         return (
             f"{self.window.chrom}:{self.window.start}-{self.window.end} "
-            f"het fraction {self.observed:.3f} vs genome median "
-            f"{self.genome_median_het_fraction:.3f}"
+            f"{self.observed} het vs genome median "
+            f"{self.genome_median_het:.0f}{note}"
         )
 
 
@@ -114,53 +146,113 @@ class LOHReport:
     window_size: int
     usable: bool = False
     refusal: str = ""
+    caveat: str = ""
     variants_considered: int = 0
     windows_total: int = 0
-    windows_informative: int = 0
-    genome_median_het_fraction: float | None = None
+    windows_empty: int = 0
+    genome_median_het: float | None = None
     candidates: list[LOHCandidate] = field(default_factory=list)
+    coverage_checked: bool = False
+
+    @property
+    def uncertain_candidates(self) -> int:
+        return sum(1 for c in self.candidates if c.coverage_uncertain)
 
     @property
     def summary(self) -> str:
         if not self.usable:
             return f"LOH not assessed: {self.refusal}"
-        n = len(self.candidates)
-        return (
-            f"{n} LOH candidate window(s) of {self.windows_informative} "
-            f"informative, genome median heterozygous fraction "
-            f"{self.genome_median_het_fraction:.3f}"
+        out = (
+            f"{len(self.candidates)} depleted window(s) of "
+            f"{self.windows_total}, genome median "
+            f"{self.genome_median_het:.0f} heterozygous sites per "
+            f"{self.window_size} bp"
         )
+        if not self.coverage_checked and self.uncertain_candidates:
+            out += (
+                f"; {self.uncertain_candidates} hold no variants at all, so "
+                f"LOH and absent coverage cannot be told apart"
+            )
+        return out
 
 
 def _window_key(pos: int, window_size: int) -> int:
     return (pos // window_size) * window_size
 
 
+def _is_covered(
+    covered: dict[str, list[tuple[int, int]]] | None,
+    chrom: str,
+    start: int,
+    end: int,
+) -> bool:
+    if covered is None:
+        return False
+    for c_start, c_end in covered.get(chrom, ()):
+        if c_start <= start and c_end >= end:
+            return True
+    return False
+
+
+def _runs_of_at_least(flags: list[bool], chroms: list[str], n: int) -> list[bool]:
+    """Keep only flags that sit in a run of ``n`` or more, within a contig."""
+    keep = [False] * len(flags)
+    i = 0
+    while i < len(flags):
+        if not flags[i]:
+            i += 1
+            continue
+        j = i
+        while (
+            j + 1 < len(flags)
+            and flags[j + 1]
+            and chroms[j + 1] == chroms[i]
+        ):
+            j += 1
+        if j - i + 1 >= n:
+            for k in range(i, j + 1):
+                keep[k] = True
+        i = j + 1
+    return keep
+
+
 def scan(
     variants: list,
     species: str,
+    contig_lengths: dict[str, int] | None = None,
     ploidy: int = 2,
     window_size: int = DEFAULT_WINDOW,
     thresholds: ZygosityThresholds = SCOTT_2025_COUNTING,
     depletion_ratio: float = DEFAULT_DEPLETION_RATIO,
-    min_markers: int = DEFAULT_MIN_MARKERS,
+    min_consecutive: int = DEFAULT_MIN_CONSECUTIVE,
     min_windows: int = DEFAULT_MIN_WINDOWS,
+    min_median_het: float = DEFAULT_MIN_MEDIAN_HET,
+    covered_regions: dict[str, list[tuple[int, int]]] | None = None,
 ) -> LOHReport:
-    """Scan for loss-of-heterozygosity windows.
+    """Scan for loss-of-heterozygosity tracts.
 
     Args:
         variants: :class:`mycoamr.variants.vcf.Variant` objects, **genome-wide**.
         species: for the report.
+        contig_lengths: chromosome lengths, from
+            :attr:`mycoamr.variants.vcf.ReadReport.contig_lengths`. Needed in
+            practice: without them the windows holding no variants — the ones
+            an LOH tract actually produces — cannot be enumerated. Omitting
+            them falls back to the last variant seen per contig, which
+            truncates each chromosome, so the report says so in ``caveat``.
         ploidy: LOH is only meaningful above 1.
         window_size: bases per window.
         thresholds: zygosity windows. Defaults to
             :data:`SCOTT_2025_COUNTING`, the narrower pair that paper used for
-            counting heterozygous positions rather than calling variants — the
-            right choice here, and the reason both presets exist.
-        depletion_ratio: a window is a candidate at or below this fraction of
-            the genome-wide median heterozygous fraction.
-        min_markers: minimum informative variants for a window to count.
-        min_windows: minimum informative windows before a median is trusted.
+            counting heterozygous positions rather than calling variants.
+        depletion_ratio: depleted at or below this fraction of the median.
+        min_consecutive: depleted windows must run at least this long.
+        min_windows: minimum windows before a median is trusted.
+        min_median_het: minimum genome-wide median for depletion to mean
+            anything.
+        covered_regions: per-contig ``(start, end)`` spans known to have read
+            coverage. Supplying them resolves the LOH-versus-no-coverage
+            ambiguity; omitting them leaves it flagged.
 
     Returns:
         An :class:`LOHReport`. Check ``usable`` before reading ``candidates``.
@@ -170,6 +262,7 @@ def scan(
         ploidy=ploidy,
         window_size=window_size,
         variants_considered=len(variants),
+        coverage_checked=covered_regions is not None,
     )
 
     if ploidy < 2:
@@ -185,69 +278,98 @@ def scan(
 
     # Re-classify with the counting thresholds rather than reusing whatever
     # the variant carries, so the statistic is internally consistent.
-    buckets: dict[tuple[str, int], list[Zygosity]] = defaultdict(list)
+    counts: dict[tuple[str, int], list[int]] = defaultdict(lambda: [0, 0, 0])
+    seen_max: dict[str, int] = {}
     for variant in variants:
         if variant.af_source.is_measured:
             zygosity = thresholds.classify(variant.allele_fraction)
         else:
             zygosity = variant.zygosity
-        buckets[(variant.chrom, _window_key(variant.pos, window_size))].append(
-            zygosity
+        key = (variant.chrom, _window_key(variant.pos, window_size))
+        if zygosity is Zygosity.HETEROZYGOUS:
+            counts[key][0] += 1
+        elif zygosity in (Zygosity.HOMOZYGOUS_ALT, Zygosity.HOMOZYGOUS_REF):
+            counts[key][1] += 1
+        else:
+            counts[key][2] += 1
+        seen_max[variant.chrom] = max(
+            seen_max.get(variant.chrom, 0), variant.pos
         )
 
+    truncated = contig_lengths is None
+    lengths = dict(contig_lengths) if contig_lengths else seen_max
+
+    # Enumerate EVERY window, including those holding no variants. Those are
+    # exactly what an LOH tract looks like in a variant-only file.
     windows: list[Window] = []
-    for (chrom, start), calls in sorted(buckets.items()):
-        windows.append(
-            Window(
-                chrom=chrom,
-                start=start,
-                end=start + window_size,
-                heterozygous=sum(1 for z in calls if z is Zygosity.HETEROZYGOUS),
-                homozygous=sum(
-                    1
-                    for z in calls
-                    if z in (Zygosity.HOMOZYGOUS_ALT, Zygosity.HOMOZYGOUS_REF)
-                ),
-                unknown=sum(1 for z in calls if z is Zygosity.UNKNOWN),
+    for chrom in sorted(lengths):
+        length = lengths[chrom]
+        for start in range(0, max(length, 1), window_size):
+            het, hom, unk = counts.get((chrom, start), (0, 0, 0))
+            windows.append(
+                Window(
+                    chrom=chrom,
+                    start=start,
+                    end=min(start + window_size, length),
+                    heterozygous=het,
+                    homozygous=hom,
+                    unknown=unk,
+                )
             )
-        )
 
     report.windows_total = len(windows)
-    informative = [w for w in windows if w.informative >= min_markers]
-    report.windows_informative = len(informative)
+    report.windows_empty = sum(1 for w in windows if w.is_empty)
 
-    if len(informative) < min_windows:
+    if len(windows) < min_windows:
         report.refusal = (
-            f"only {len(informative)} window(s) have at least {min_markers} "
-            f"informative variants, below the {min_windows} needed for a "
-            f"genome-wide baseline. LOH needs genome-wide variants; a VCF "
-            f"restricted to resistance genes cannot support it"
+            f"only {len(windows)} window(s) of {window_size} bp, below the "
+            f"{min_windows} needed for a genome-wide baseline. LOH needs "
+            f"genome-wide variants; a VCF restricted to resistance genes "
+            f"cannot support it"
         )
         return report
 
-    fractions = [w.het_fraction for w in informative if w.het_fraction is not None]
-    baseline = median(fractions)
-    report.genome_median_het_fraction = baseline
+    baseline = median(w.heterozygous for w in windows)
+    report.genome_median_het = baseline
 
-    if baseline == 0.0:
+    if baseline < min_median_het:
         report.refusal = (
-            "the genome-wide median heterozygous fraction is zero. Either "
-            "this is not a heterozygous diploid, or the VCF was produced in "
-            "haploid mode and its genotypes were collapsed"
+            f"the genome-wide median is {baseline:.0f} heterozygous site(s) "
+            f"per {window_size} bp, below the {min_median_het:.0f} needed. "
+            f"Either this is not a heterozygous diploid, the VCF was produced "
+            f"in haploid mode, or it is not genome-wide"
         )
         return report
 
     cutoff = baseline * depletion_ratio
+
+    # LOH occurs as tracts, so require a run. An isolated depleted window is
+    # far more likely noise or a coverage gap.
+    depleted = [w.heterozygous <= cutoff for w in windows]
+    keep = _runs_of_at_least(
+        depleted, [w.chrom for w in windows], min_consecutive
+    )
+
     report.candidates = [
         LOHCandidate(
             window=w,
-            genome_median_het_fraction=baseline,
+            genome_median_het=baseline,
             depletion_ratio=depletion_ratio,
+            coverage_uncertain=(
+                w.is_empty
+                and not _is_covered(covered_regions, w.chrom, w.start, w.end)
+            ),
         )
-        for w in informative
-        if (w.het_fraction or 0.0) <= cutoff
+        for w, k in zip(windows, keep)
+        if k
     ]
     report.usable = True
+    if truncated:
+        report.caveat = (
+            "contig lengths were not supplied, so each chromosome was "
+            "truncated at its last variant and trailing windows were not "
+            "examined"
+        )
     return report
 
 
@@ -257,10 +379,10 @@ class LOHMap:
     The point of carrying LOH through to individual calls: a **homozygous**
     resistance variant inside an LOH tract most likely became homozygous by
     losing the other haplotype, not by mutating twice independently. In
-    *C. albicans* that is a documented route to azole resistance, and it is
-    mechanistically different from two independent hits — which matters,
-    because LOH removes the buffering that made the heterozygous state
-    survivable in the first place.
+    *C. albicans* that is a documented route to azole resistance — hyperactive
+    TAC1 alleles arise through LOH at the TAC1 locus — and it is
+    mechanistically different from two independent hits, because LOH removes
+    the buffering that made the heterozygous state survivable.
 
     An empty map answers ``False`` to everything, so code can hold one
     unconditionally without special-casing "LOH was not assessed". Callers
@@ -330,9 +452,7 @@ def merge_adjacent(
     """
     if not candidates:
         return []
-    ordered = sorted(
-        candidates, key=lambda c: (c.window.chrom, c.window.start)
-    )
+    ordered = sorted(candidates, key=lambda c: (c.window.chrom, c.window.start))
     tracts: list[tuple[str, int, int]] = []
     chrom = ordered[0].window.chrom
     start = ordered[0].window.start

@@ -165,6 +165,130 @@ def parse_ann(value: str) -> tuple[Consequence, ...]:
     return tuple(out)
 
 
+#: ``bcftools csq`` subfield order. Unlike VEP's, this one is fixed.
+BCSQ_FIELDS = (
+    "consequence",
+    "gene",
+    "transcript",
+    "biotype",
+    "strand",
+    "amino_acid_change",
+    "dna_change",
+)
+
+#: bcftools uses shorter consequence names than SnpEff and VEP. Mapping them
+#: to the Sequence Ontology spellings keeps one vocabulary in the rest of the
+#: package, so :data:`PROTEIN_ALTERING` does not need three variants of every
+#: term.
+BCSQ_TO_SO = {
+    "missense": "missense_variant",
+    "synonymous": "synonymous_variant",
+    "stop_gained": "stop_gained",
+    "stop_lost": "stop_lost",
+    "stop_retained": "stop_retained_variant",
+    "start_lost": "start_lost",
+    "frameshift": "frameshift_variant",
+    "inframe_deletion": "inframe_deletion",
+    "inframe_insertion": "inframe_insertion",
+    "inframe_altering": "protein_altering_variant",
+    "splice_acceptor": "splice_acceptor_variant",
+    "splice_donor": "splice_donor_variant",
+    "splice_region": "splice_region_variant",
+    "intron": "intron_variant",
+    "non_coding": "non_coding_transcript_variant",
+    "coding_sequence": "coding_sequence_variant",
+    "5_prime_utr": "5_prime_UTR_variant",
+    "3_prime_utr": "3_prime_UTR_variant",
+    "intergenic": "intergenic_variant",
+    "feature_elongation": "feature_elongation",
+}
+
+#: ``132Y>132F``. bcftools repeats the position on both sides.
+_BCSQ_AA = re.compile(r"^(\d+)([A-Za-z*]+)>(\d+)([A-Za-z*]+)$")
+
+
+def parse_bcsq_amino_acid(change: str | None) -> Substitution | None:
+    """Convert a ``bcftools csq`` amino-acid change to a :class:`Substitution`.
+
+    bcftools writes ``132Y>132F`` rather than HGVS, and repeats the position
+    on both sides of the arrow.
+
+    Returns ``None`` for anything that is not a single-residue substitution,
+    including the multi-residue forms indels produce, rather than inventing a
+    substitution that was not called.
+
+    >>> parse_bcsq_amino_acid("132Y>132F")
+    Substitution(ref_aa='Y', position=132, alt_aa='F')
+    >>> parse_bcsq_amino_acid("98L>98H")
+    Substitution(ref_aa='L', position=98, alt_aa='H')
+    >>> parse_bcsq_amino_acid("45Q>45*")
+    Substitution(ref_aa='Q', position=45, alt_aa='*')
+    >>> parse_bcsq_amino_acid("132YF>132Y") is None
+    True
+    """
+    if not change:
+        return None
+    m = _BCSQ_AA.match(change.strip())
+    if m is None:
+        return None
+    ref_aa, alt_aa = m.group(2), m.group(4)
+    if len(ref_aa) != 1 or len(alt_aa) != 1:
+        # A multi-residue change. Protein-level matching against a
+        # substitution table is not the right comparison for it.
+        return None
+    return Substitution(
+        ref_aa=ref_aa.upper(), position=int(m.group(1)), alt_aa=alt_aa.upper()
+    )
+
+
+def parse_bcsq(value: str) -> tuple[Consequence, ...]:
+    """Parse a ``bcftools csq`` ``BCSQ`` INFO value.
+
+    Worth supporting alongside SnpEff and VEP for a reason specific to this
+    package: ``bcftools csq`` is haplotype-aware, so in a diploid it reports
+    the consequence of the two haplotypes as they actually are rather than
+    treating each variant independently. That is the right behaviour for an
+    obligate heterozygote, and it is also the annotator most likely to be
+    already installed next to a VCF.
+
+    Two bcftools-specific markers are handled:
+
+    - a ``@`` record points at another position's annotation rather than
+      carrying one, so it is skipped
+    - a leading ``*`` means the consequence depends on another variant in the
+      same codon. That is kept, because it is true and the caller should see
+      it, but it is stripped from the term used for matching.
+    """
+    out: list[Consequence] = []
+    for entry in value.split(","):
+        entry = entry.strip()
+        if not entry or entry.startswith("@"):
+            # A pointer to another record, not an annotation of its own.
+            continue
+        parts = entry.split("|")
+        rec = dict(zip(BCSQ_FIELDS, parts))
+        raw = rec.get("consequence", "").strip()
+        compound = raw.startswith("*")
+        term = raw.lstrip("*")
+        # bcftools can join terms with '&', same as SnpEff.
+        annotation = "&".join(
+            BCSQ_TO_SO.get(t, t) for t in term.split("&") if t
+        )
+        aa_change = rec.get("amino_acid_change") or None
+        out.append(
+            Consequence(
+                gene=rec.get("gene", "").strip(),
+                annotation=annotation,
+                hgvs_p=aa_change,
+                hgvs_c=rec.get("dna_change") or None,
+                transcript=rec.get("transcript") or None,
+                impact="COMPOUND" if compound else None,
+                substitution=parse_bcsq_amino_acid(aa_change),
+            )
+        )
+    return tuple(out)
+
+
 def parse_csq(value: str, field_order: tuple[str, ...]) -> tuple[Consequence, ...]:
     """Parse a VEP ``CSQ`` INFO value.
 

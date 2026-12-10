@@ -36,7 +36,12 @@ from pathlib import Path
 from typing import IO
 
 from mycoamr.model import Zygosity
-from mycoamr.variants.consequence import Consequence, parse_ann, parse_csq
+from mycoamr.variants.consequence import (
+    Consequence,
+    parse_ann,
+    parse_bcsq,
+    parse_csq,
+)
 from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
 
 
@@ -133,6 +138,7 @@ class ReadReport:
     af_sources: dict[str, int] = field(default_factory=dict)
     no_af: int = 0
     annotated: int = 0
+    contig_lengths: dict[str, int] = field(default_factory=dict)
 
     @property
     def af_coverage(self) -> float:
@@ -273,6 +279,11 @@ def _open(path: Path) -> IO[str]:
     return path.open("r", encoding="utf-8")
 
 
+#: ``##contig=<ID=chr1,length=12345>``. Needed by LOH scanning, which must
+#: enumerate windows that contain no variants at all -- those are exactly
+#: what a loss-of-heterozygosity tract looks like in a VCF.
+_CONTIG = re.compile(r"ID=([^,>]+).*?length=(\d+)")
+
 _CSQ_FORMAT = re.compile(r'Format:\s*([^">]+)')
 
 
@@ -310,6 +321,10 @@ def read_vcf(
                 continue
 
             if line.startswith("##"):
+                if line.startswith("##contig="):
+                    m = _CONTIG.search(line)
+                    if m is not None:
+                        report.contig_lengths[m.group(1)] = int(m.group(2))
                 if "ID=CSQ" in line:
                     m = _CSQ_FORMAT.search(line)
                     if m is not None:
@@ -352,6 +367,8 @@ def read_vcf(
                 consequences = parse_ann(info["ANN"])
             elif "CSQ" in info and csq_fields:
                 consequences = parse_csq(info["CSQ"], csq_fields)
+            elif "BCSQ" in info:
+                consequences = parse_bcsq(info["BCSQ"])
 
             fmt: dict[str, str] = {}
             if sample_index is not None and len(cols) > 9 + sample_index:
