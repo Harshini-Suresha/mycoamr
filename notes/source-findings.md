@@ -791,3 +791,34 @@ Verified on a synthetic genome-wide VCF with a seeded tract at
 `chr3:100000-200000`: recovered exactly, with no false positives on the same
 genome without a tract. Adjacent candidate windows merge into tracts, since
 LOH occurs as tracts rather than isolated windows.
+
+### 10.6 LOH wired through to calls
+
+`LOHMap` lets an individual call be tested against the tracts. This is the
+point of computing LOH at all: a **homozygous** resistance variant inside an
+LOH tract most likely became homozygous by losing the other haplotype, not by
+mutating twice independently. In *C. albicans* that is a documented route to
+azole resistance, and it is mechanistically different from two independent
+hits — it is the event that removes the buffering the heterozygous state had.
+
+Caveats: `homozygous_by_loh` for a homozygous call in a tract,
+`in_loh_tract` otherwise. `LOHMap.unassessed()` keeps "LOH was not assessed"
+distinct from "no LOH found", so an un-scanned run cannot imply absence.
+
+Demonstrated end to end: a genome-wide VCF with a seeded tract at
+`chr3:100000-200000` and a homozygous ERG11 Y132F at `chr3:150000` yields
+
+```
+  [MATCH] ERG11 Y132F  hom_alt  AF=0.99 (FORMAT/AD)
+         evidence 1: engineered in same susceptible background, effect confirmed
+         ! homozygous_by_loh
+```
+
+with the tract listed and the mechanism stated in the limitations section.
+
+### 10.7 Still synthetic
+
+Every VCF used to develop and test this has been written by hand or
+generated. **The tool has never seen real sequencing data.** That is now the
+largest single risk to the design, larger than any remaining feature gap, and
+the next thing that should happen.

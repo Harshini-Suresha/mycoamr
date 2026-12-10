@@ -116,12 +116,39 @@ def cmd_annotate(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
 
+    loh_report = None
+    loh_map = None
+    if args.loh:
+        from mycoamr.panels import get_panel
+        from mycoamr.zygosity import DEFAULT_WINDOW, LOHMap
+        from mycoamr.zygosity import scan as loh_scan
+
+        panel = get_panel(args.species)
+        loh_report = loh_scan(
+            variants,
+            args.species,
+            ploidy=panel.ploidy if panel is not None else 2,
+            window_size=args.loh_window or DEFAULT_WINDOW,
+        )
+        loh_map = LOHMap.from_report(loh_report)
+        if not args.quiet:
+            print(f"LOH: {loh_report.summary}", file=sys.stderr)
+
     calls, annotation_report = annotate(
         variants,
         index,
         restrict_to_genes_of_interest=not args.all_genes,
         resolver=resolver,
+        loh=loh_map,
     )
+
+    if annotation_report.homozygous_by_loh and not args.quiet:
+        print(
+            f"note: {annotation_report.homozygous_by_loh} homozygous call(s) "
+            f"fall in an LOH tract, so they likely became homozygous by "
+            f"losing a haplotype rather than by two independent mutations.",
+            file=sys.stderr,
+        )
 
     if annotation_report.systematic_ids_resolved and not args.quiet:
         print(
@@ -155,9 +182,13 @@ def cmd_annotate(args: argparse.Namespace) -> int:
     if args.format == "tsv":
         output = to_tsv(calls)
     elif args.format == "json":
-        output = to_json(calls, context, read_report, annotation_report)
+        output = to_json(
+            calls, context, read_report, annotation_report, loh_report
+        )
     else:
-        output = to_text(calls, context, read_report, annotation_report)
+        output = to_text(
+            calls, context, read_report, annotation_report, loh_report
+        )
 
     if args.output:
         Path(args.output).write_text(output, encoding="utf-8")
@@ -311,6 +342,17 @@ def build_parser() -> argparse.ArgumentParser:
             "resolve systematic identifiers (C5_00660C_A, orf19.922) via CGD. "
             "Pass a local feature table, or no value to fetch and cache it."
         ),
+    )
+    p.add_argument(
+        "--loh",
+        action="store_true",
+        help=(
+            "scan for loss-of-heterozygosity tracts. Needs a genome-wide VCF; "
+            "refuses on a resistance-gene VCF rather than guessing."
+        ),
+    )
+    p.add_argument(
+        "--loh-window", type=int, default=None, help="LOH window size in bases"
     )
     p.add_argument("-q", "--quiet", action="store_true")
     p.set_defaults(func=cmd_annotate)

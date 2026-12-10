@@ -23,7 +23,9 @@ from dataclasses import dataclass
 
 from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
 from mycoamr.model import Zygosity
+from mycoamr.zygosity.loh import merge_adjacent
 from mycoamr.variants.vcf import ReadReport
+from mycoamr.zygosity.loh import LOHReport
 from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
 
 #: Column order for tabular output. Zygosity and allele fraction come before
@@ -42,6 +44,7 @@ TSV_COLUMNS = (
     "alt",
     "genotype",
     "filter",
+    "in_loh_tract",
     "novel",
     "n_records",
     "best_confidence",
@@ -84,6 +87,7 @@ def _call_row(call: AnnotatedCall) -> dict[str, str]:
         "alt": call.variant.alt,
         "genotype": call.variant.genotype or "",
         "filter": call.variant.filter_ or "",
+        "in_loh_tract": str(call.call.in_known_loh_region).lower(),
         "novel": str(call.is_novel).lower(),
         "n_records": str(len(call.call.matched)),
         "best_confidence": "" if best is None else str(best.confidence.score),
@@ -110,6 +114,7 @@ def to_dict(
     context: ReportContext,
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
+    loh_report: LOHReport | None = None,
 ) -> dict:
     """Structured result, for programmatic use."""
     out: dict = {
@@ -158,6 +163,20 @@ def to_dict(
             "zygosity_unknown": annotation_report.zygosity_unknown,
             "caveats": annotation_report.caveat_counts,
         }
+    if loh_report is not None:
+        out["loh"] = {
+            "usable": loh_report.usable,
+            "refusal": loh_report.refusal,
+            "window_size": loh_report.window_size,
+            "windows_informative": loh_report.windows_informative,
+            "genome_median_het_fraction": loh_report.genome_median_het_fraction,
+            "tracts": [
+                {"chrom": c, "start": s_, "end": e}
+                for c, s_, e in merge_adjacent(
+                    loh_report.candidates, loh_report.window_size
+                )
+            ],
+        }
     return out
 
 
@@ -166,10 +185,12 @@ def to_json(
     context: ReportContext,
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
+    loh_report: LOHReport | None = None,
     indent: int = 2,
 ) -> str:
     return json.dumps(
-        to_dict(calls, context, read_report, annotation_report), indent=indent
+        to_dict(calls, context, read_report, annotation_report, loh_report),
+        indent=indent,
     )
 
 
@@ -177,6 +198,7 @@ def _limitations(
     read_report: ReadReport | None,
     annotation_report: AnnotationReport | None,
     calls: list[AnnotatedCall],
+    loh_report: LOHReport | None = None,
 ) -> list[str]:
     """Statements about what this result cannot support.
 
@@ -218,6 +240,8 @@ def _limitations(
                 f"protein consequence annotation and could not be matched. "
                 f"Annotate the VCF with SnpEff or VEP first."
             )
+        if loh_report is not None and not loh_report.usable:
+            out.append(f"LOH was not assessed: {loh_report.refusal}.")
         if annotation_report.zygosity_unknown:
             out.append(
                 f"{annotation_report.zygosity_unknown} call(s) have unknown "
@@ -247,6 +271,15 @@ def _limitations(
             f"drive azole tolerance, has no rows in FungAMR at all."
         )
 
+    loh_homozygous = [c for c in calls if Caveat.HOMOZYGOUS_BY_LOH in c.caveats]
+    if loh_homozygous:
+        out.append(
+            f"{len(loh_homozygous)} homozygous call(s) sit in a "
+            f"loss-of-heterozygosity tract, so they most likely became "
+            f"homozygous by losing a haplotype rather than by two independent "
+            f"mutations."
+        )
+
     out.append(
         "This tool reports genotype and catalogued evidence. It does not "
         "predict MIC, and does not distinguish resistance from tolerance "
@@ -260,6 +293,7 @@ def to_text(
     context: ReportContext,
     read_report: ReadReport | None = None,
     annotation_report: AnnotationReport | None = None,
+    loh_report: LOHReport | None = None,
     width: int = 78,
 ) -> str:
     """Human-readable report."""
@@ -311,6 +345,26 @@ def to_text(
             f"  systematic ids (unmatchable)    : {a.systematic_ids}",
         ]
 
+    if loh_report is not None:
+        lines += ["", thin, "LOSS OF HETEROZYGOSITY", thin]
+        if not loh_report.usable:
+            lines.append(f"  not assessed: {loh_report.refusal}")
+        else:
+            lines.append(
+                f"  genome median heterozygous fraction: "
+                f"{loh_report.genome_median_het_fraction:.3f}"
+            )
+            lines.append(
+                f"  informative windows ({loh_report.window_size} bp): "
+                f"{loh_report.windows_informative}"
+            )
+            tracts = merge_adjacent(loh_report.candidates, loh_report.window_size)
+            lines.append(f"  tracts: {len(tracts)}")
+            for chrom, start, end in tracts[:20]:
+                lines.append(f"      {chrom}:{start}-{end}  ({end - start:,} bp)")
+            if len(tracts) > 20:
+                lines.append(f"      ... and {len(tracts) - 20} more")
+
     by_zygosity: dict[str, int] = {}
     for call in calls:
         by_zygosity[call.zygosity.value] = by_zygosity.get(call.zygosity.value, 0) + 1
@@ -360,7 +414,9 @@ def to_text(
             lines.append(f"         ! {caveat.value}")
         lines.append("")
 
-    limitations = _limitations(read_report, annotation_report, calls)
+    limitations = _limitations(
+        read_report, annotation_report, calls, loh_report
+    )
     lines += [thin, "WHAT THIS RESULT DOES NOT SHOW", thin]
     for item in limitations:
         lines.append(f"  - {item}")

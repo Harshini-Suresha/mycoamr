@@ -251,6 +251,75 @@ def scan(
     return report
 
 
+class LOHMap:
+    """Tracts a position can be tested against.
+
+    The point of carrying LOH through to individual calls: a **homozygous**
+    resistance variant inside an LOH tract most likely became homozygous by
+    losing the other haplotype, not by mutating twice independently. In
+    *C. albicans* that is a documented route to azole resistance, and it is
+    mechanistically different from two independent hits — which matters,
+    because LOH removes the buffering that made the heterozygous state
+    survivable in the first place.
+
+    An empty map answers ``False`` to everything, so code can hold one
+    unconditionally without special-casing "LOH was not assessed". Callers
+    that need to tell those apart should check :attr:`assessed`.
+    """
+
+    def __init__(
+        self,
+        tracts: list[tuple[str, int, int]] | None = None,
+        assessed: bool = True,
+    ) -> None:
+        self._by_chrom: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        for chrom, start, end in tracts or []:
+            self._by_chrom[chrom].append((start, end))
+        for spans in self._by_chrom.values():
+            spans.sort()
+        self.assessed = assessed
+
+    @classmethod
+    def from_report(cls, report: LOHReport) -> LOHMap:
+        """Build from a scan, preserving whether the scan was usable."""
+        if not report.usable:
+            return cls([], assessed=False)
+        return cls(merge_adjacent(report.candidates, report.window_size))
+
+    @classmethod
+    def unassessed(cls) -> LOHMap:
+        """A map that answers False and knows it was never assessed."""
+        return cls([], assessed=False)
+
+    def __len__(self) -> int:
+        return sum(len(v) for v in self._by_chrom.values())
+
+    def __bool__(self) -> bool:
+        return len(self) > 0
+
+    def contains(self, chrom: str, pos: int) -> bool:
+        """Whether a position falls inside a tract."""
+        for start, end in self._by_chrom.get(chrom, ()):
+            if start <= pos < end:
+                return True
+            if start > pos:
+                break
+        return False
+
+    def tract_for(self, chrom: str, pos: int) -> tuple[str, int, int] | None:
+        for start, end in self._by_chrom.get(chrom, ()):
+            if start <= pos < end:
+                return (chrom, start, end)
+        return None
+
+    def tracts(self) -> list[tuple[str, int, int]]:
+        return [
+            (chrom, start, end)
+            for chrom, spans in sorted(self._by_chrom.items())
+            for start, end in spans
+        ]
+
+
 def merge_adjacent(
     candidates: list[LOHCandidate], window_size: int = DEFAULT_WINDOW
 ) -> list[tuple[str, int, int]]:

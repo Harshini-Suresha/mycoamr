@@ -241,3 +241,181 @@ class TestPanelContent:
 
     def test_auris_note_records_why_haploidy_matters(self):
         assert "buffered" in CANDIDOZYMA_AURIS.note
+
+
+class TestLOHMap:
+    """Carrying LOH through to individual calls."""
+
+    def test_contains(self):
+        from mycoamr.zygosity import LOHMap
+
+        m = LOHMap([("chr3", 100_000, 200_000)])
+        assert m.contains("chr3", 150_000)
+        assert not m.contains("chr3", 250_000)
+        assert not m.contains("chr1", 150_000)
+
+    def test_half_open_interval(self):
+        from mycoamr.zygosity import LOHMap
+
+        m = LOHMap([("chr1", 100, 200)])
+        assert m.contains("chr1", 100)
+        assert not m.contains("chr1", 200)
+
+    def test_empty_map_answers_false(self):
+        from mycoamr.zygosity import LOHMap
+
+        m = LOHMap([])
+        assert not m.contains("chr1", 1)
+        assert not m
+
+    def test_unassessed_is_distinct_from_empty(self):
+        """"LOH not assessed" and "no LOH found" are different facts."""
+        from mycoamr.zygosity import LOHMap
+
+        assert LOHMap([]).assessed
+        assert not LOHMap.unassessed().assessed
+
+    def test_from_report_preserves_refusal(self):
+        from mycoamr.zygosity import LOHMap
+
+        report = scan([], "Candida albicans", ploidy=2)
+        m = LOHMap.from_report(report)
+        assert not m.assessed
+
+    def test_from_report_carries_tracts(self):
+        from mycoamr.zygosity import LOHMap
+
+        report = scan(
+            genome(loh_region=("chr3", 100_000, 200_000)),
+            "Candida albicans", ploidy=2,
+        )
+        m = LOHMap.from_report(report)
+        assert m.assessed
+        assert m.contains("chr3", 150_000)
+
+    def test_tract_for_names_the_tract(self):
+        from mycoamr.zygosity import LOHMap
+
+        m = LOHMap([("chr3", 100_000, 200_000)])
+        assert m.tract_for("chr3", 150_000) == ("chr3", 100_000, 200_000)
+        assert m.tract_for("chr3", 1) is None
+
+
+class TestLOHLinkedToCalls:
+    """The finding the whole chain exists to produce."""
+
+    def _call_in_tract(self, pos):
+        from mycoamr.annotate import ResistanceIndex, annotate
+        from mycoamr.model import (
+            Confidence, MutationType, ResistanceRecord, Substitution,
+        )
+        from mycoamr.variants.consequence import Consequence
+        from mycoamr.zygosity import LOHMap
+
+        sub = Substitution("Y", 132, "F")
+        v = Variant(
+            chrom="chr3", pos=pos, ref="A", alt="T", genotype="1/1",
+            allele_fraction=0.99, af_source=AFSource.FORMAT_AD, filter_="PASS",
+            consequences=(
+                Consequence("ERG11", "missense_variant", substitution=sub),
+            ),
+        )
+        rec = ResistanceRecord(
+            species="Candida albicans", gene="Erg11", drug="Fluconazole",
+            mutation=sub, mutation_type=MutationType.SNP,
+            confidence=Confidence(1), source_db="test",
+        )
+        index = ResistanceIndex([rec], "Candida albicans")
+        return annotate(
+            [v], index, loh=LOHMap([("chr3", 100_000, 200_000)])
+        )
+
+    def test_homozygous_in_tract_is_flagged_as_loh_derived(self):
+        from mycoamr.annotate import Caveat
+
+        (call,), report = self._call_in_tract(150_000)
+        assert call.call.in_known_loh_region
+        assert Caveat.HOMOZYGOUS_BY_LOH in call.caveats
+        assert report.homozygous_by_loh == 1
+
+    def test_outside_a_tract_is_not_flagged(self):
+        from mycoamr.annotate import Caveat
+
+        (call,), report = self._call_in_tract(500_000)
+        assert not call.call.in_known_loh_region
+        assert Caveat.HOMOZYGOUS_BY_LOH not in call.caveats
+        assert report.homozygous_by_loh == 0
+
+    def test_the_caveat_explains_the_mechanism(self):
+        from mycoamr.annotate import Caveat
+
+        text = Caveat.HOMOZYGOUS_BY_LOH.explanation
+        assert "losing the other haplotype" in text
+        assert "buffering" in text
+
+    def test_annotation_without_loh_flags_nothing(self):
+        """An unassessed map must not silently imply absence."""
+        from mycoamr.annotate import ResistanceIndex, annotate
+        from mycoamr.model import (
+            Confidence, MutationType, ResistanceRecord, Substitution,
+        )
+        from mycoamr.variants.consequence import Consequence
+
+        sub = Substitution("Y", 132, "F")
+        v = Variant(
+            chrom="chr3", pos=150_000, ref="A", alt="T", genotype="1/1",
+            allele_fraction=0.99, af_source=AFSource.FORMAT_AD, filter_="PASS",
+            consequences=(
+                Consequence("ERG11", "missense_variant", substitution=sub),
+            ),
+        )
+        rec = ResistanceRecord(
+            species="Candida albicans", gene="Erg11", drug="Fluconazole",
+            mutation=sub, mutation_type=MutationType.SNP,
+            confidence=Confidence(1), source_db="test",
+        )
+        calls, report = annotate(
+            [v], ResistanceIndex([rec], "Candida albicans")
+        )
+        assert report.in_loh_tract == 0
+        assert not calls[0].call.in_known_loh_region
+
+
+class TestLOHInReports:
+    def test_text_report_states_a_refusal(self):
+        from mycoamr.report import ReportContext, to_text
+
+        report = scan([], "Candida albicans", ploidy=2)
+        text = to_text([], ReportContext("ISO", "Candida albicans", "x.vcf"),
+                       None, None, report)
+        assert "LOSS OF HETEROZYGOSITY" in text
+        assert "not assessed" in text
+
+    def test_text_report_lists_tracts(self):
+        from mycoamr.report import ReportContext, to_text
+
+        report = scan(
+            genome(loh_region=("chr3", 100_000, 200_000)),
+            "Candida albicans", ploidy=2,
+        )
+        text = to_text([], ReportContext("ISO", "Candida albicans", "x.vcf"),
+                       None, None, report)
+        assert "chr3:100000-200000" in text
+
+    def test_json_carries_tracts_and_usability(self):
+        from mycoamr.report import ReportContext, to_dict
+
+        report = scan(
+            genome(loh_region=("chr3", 100_000, 200_000)),
+            "Candida albicans", ploidy=2,
+        )
+        data = to_dict([], ReportContext("ISO", "Candida albicans", "x.vcf"),
+                       None, None, report)
+        assert data["loh"]["usable"] is True
+        assert data["loh"]["tracts"][0]["chrom"] == "chr3"
+
+    def test_tsv_has_an_loh_column_before_the_verdict(self):
+        from mycoamr.report import TSV_COLUMNS
+
+        assert "in_loh_tract" in TSV_COLUMNS
+        assert TSV_COLUMNS.index("in_loh_tract") < TSV_COLUMNS.index("novel")

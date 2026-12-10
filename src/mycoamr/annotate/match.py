@@ -38,6 +38,7 @@ from mycoamr.model import (
     Zygosity,
 )
 from mycoamr.panels.genes import canonical_gene, looks_like_systematic_id
+from mycoamr.zygosity.loh import LOHMap
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
 
@@ -54,6 +55,8 @@ class Caveat(str, Enum):
     HAPLOID_GENOTYPE_CALL = "haploid_genotype_call"
     COMBINATION_INCOMPLETE = "combination_incomplete"
     INTERMEDIATE_AF_IN_HAPLOID = "intermediate_af_in_haploid"
+    HOMOZYGOUS_BY_LOH = "homozygous_by_loh"
+    IN_LOH_TRACT = "in_loh_tract"
     ZYGOSITY_UNKNOWN = "zygosity_unknown"
     AF_NOT_MEASURED = "af_not_measured"
     POSSIBLE_MINOR_POPULATION = "possible_minor_population"
@@ -70,6 +73,16 @@ _CAVEAT_TEXT = {
         "Variant is heterozygous, but the matched evidence carries no zygosity "
         "and was largely gathered in haploid or homozygous backgrounds. The "
         "phenotype of the heterozygous state is not established by this match."
+    ),
+    Caveat.HOMOZYGOUS_BY_LOH: (
+        "This homozygous variant sits inside a loss-of-heterozygosity tract, "
+        "so it most likely became homozygous by losing the other haplotype "
+        "rather than by mutating twice. In C. albicans that is a documented "
+        "route to azole resistance, and it is the event that removes the "
+        "buffering the heterozygous state had."
+    ),
+    Caveat.IN_LOH_TRACT: (
+        "This variant sits inside a loss-of-heterozygosity tract."
     ),
     Caveat.INTERMEDIATE_AF_IN_HAPLOID: (
         "This species is haploid, so an intermediate allele fraction is not a "
@@ -210,6 +223,8 @@ class AnnotationReport:
     systematic_ids: int = 0
     systematic_ids_resolved: int = 0
     known_only_in_combination: int = 0
+    in_loh_tract: int = 0
+    homozygous_by_loh: int = 0
     no_consequence: int = 0
     gene_not_in_database: int = 0
     heterozygous: int = 0
@@ -270,6 +285,7 @@ def _caveats_for(
     matched: tuple[ResistanceRecord, ...],
     zygosity: Zygosity,
     ploidy: int = 2,
+    in_loh: bool = False,
 ) -> frozenset[Caveat]:
     out: set[Caveat] = set()
 
@@ -291,6 +307,12 @@ def _caveats_for(
     if variant.genotype and len(re.split(r"[/|]", variant.genotype)) == 1:
         out.add(Caveat.HAPLOID_GENOTYPE_CALL)
 
+    if in_loh:
+        if zygosity is Zygosity.HOMOZYGOUS_ALT:
+            out.add(Caveat.HOMOZYGOUS_BY_LOH)
+        else:
+            out.add(Caveat.IN_LOH_TRACT)
+
     directions = {r.confidence.direction for r in matched}
     if len(directions) > 1:
         out.add(Caveat.CONFLICTING_EVIDENCE)
@@ -304,12 +326,16 @@ def annotate(
     genes_of_interest: frozenset[str] | None = None,
     restrict_to_genes_of_interest: bool = True,
     resolver: object | None = None,
+    loh: LOHMap | None = None,
 ) -> tuple[list[AnnotatedCall], AnnotationReport]:
     """Match variants against a resistance index.
 
     Args:
         variants: from :func:`mycoamr.variants.vcf.read_vcf`.
         index: a :class:`ResistanceIndex` for the sample's species.
+        loh: tracts from :func:`mycoamr.zygosity.loh.scan`. A homozygous
+            call inside a tract is flagged as homozygous-by-LOH, which is a
+            different mechanism from two independent hits.
         resolver: an optional :class:`mycoamr.databases.cgd.GeneResolver`.
             Without one, systematic identifiers (``C5_00660C_A``,
             ``orf19.922``) cannot match and are only counted and warned
@@ -341,6 +367,7 @@ def annotate(
         panel.names() - index.genes if panel is not None else frozenset()
     )
     ploidy = panel.ploidy if panel is not None else 2
+    loh = loh if loh is not None else LOHMap.unassessed()
 
     report = AnnotationReport(species=index.species, variants_in=len(variants))
     calls: list[AnnotatedCall] = []
@@ -419,7 +446,10 @@ def annotate(
                     report.novel_in_known_gene += 1
 
             zygosity = variant.zygosity
-            caveats = _caveats_for(variant, matched, zygosity, ploidy)
+            in_loh = loh.contains(variant.chrom, variant.pos)
+            caveats = _caveats_for(
+                variant, matched, zygosity, ploidy, in_loh
+            )
             if requires_more:
                 caveats = caveats | {Caveat.COMBINATION_INCOMPLETE}
 
@@ -429,6 +459,7 @@ def annotate(
                 zygosity=zygosity,
                 allele_fraction=variant.allele_fraction,
                 matched=matched,
+                in_known_loh_region=in_loh,
             )
             calls.append(
                 AnnotatedCall(
@@ -440,6 +471,11 @@ def annotate(
                     requires_more=requires_more,
                 )
             )
+
+            if in_loh:
+                report.in_loh_tract += 1
+                if zygosity is Zygosity.HOMOZYGOUS_ALT:
+                    report.homozygous_by_loh += 1
 
             if zygosity is Zygosity.HETEROZYGOUS:
                 report.heterozygous += 1
