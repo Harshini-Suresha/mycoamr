@@ -12,7 +12,9 @@ from mycoamr.panels import (
     are_same_gene,
     canonical_gene,
     explain,
+    looks_like_systematic_id,
     paralogs_for,
+    parse_systematic_name,
 )
 
 
@@ -125,3 +127,51 @@ class TestExplain:
 
     def test_explains_an_unknown(self):
         assert "no curated synonym rule" in explain("Tac1", "Candida albicans")
+
+
+class TestSystematicIdentifiers:
+    """An annotator run against the CGD reference emits these, not gene names.
+
+    Assembly 22 is the phased diploid C. albicans assembly and CGD's default
+    since 2014. A VCF annotated against it carries C5_00660C_A where the
+    panels say ERG11, so every match fails. Detecting that is the difference
+    between a loud warning and a clean-looking empty result.
+    """
+
+    @pytest.mark.parametrize(
+        "name,scheme,locus,haplotype",
+        [
+            ("C5_00660C_A", "assembly22", "C5_00660C", "A"),
+            ("C5_00660C_B", "assembly22", "C5_00660C", "B"),
+            ("C5_00660C", "assembly22", "C5_00660C", None),
+            ("CR_01234W_A", "assembly22", "CR_01234W", "A"),
+            ("orf19.922", "orf19", "ORF19.922", None),
+            ("CaO19.8538", "orf19", "CAO19.8538", None),
+            ("CAWG_04460", "wgs_tag", "CAWG_04460", None),
+        ],
+    )
+    def test_recognises_real_identifiers(self, name, scheme, locus, haplotype):
+        """Every identifier here is a genuine ERG11 alias."""
+        parsed = parse_systematic_name(name)
+        assert parsed is not None
+        assert parsed.scheme == scheme
+        assert parsed.locus == locus
+        assert parsed.haplotype == haplotype
+
+    def test_haplotype_suffix_is_separated_from_the_locus(self):
+        """_A and _B are haplotypes of one locus, not two genes."""
+        a = parse_systematic_name("C5_00660C_A")
+        b = parse_systematic_name("C5_00660C_B")
+        assert a.locus == b.locus
+        assert {a.haplotype, b.haplotype} == {"A", "B"}
+
+    @pytest.mark.parametrize(
+        "name", ["ERG11", "ERG251", "Cyp51A", "Fks1", "Gsc1", "Beta-tubulin"]
+    )
+    def test_gene_names_are_not_systematic(self, name):
+        assert parse_systematic_name(name) is None
+        assert not looks_like_systematic_id(name)
+
+    def test_systematic_names_are_not_silently_resolved(self):
+        """They pass through unchanged; detection is what flags them."""
+        assert canonical_gene("C5_00660C_A", "Candida albicans") == "C5_00660C_A"

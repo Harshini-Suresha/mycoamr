@@ -37,7 +37,7 @@ from mycoamr.model import (
     Substitution,
     Zygosity,
 )
-from mycoamr.panels.genes import canonical_gene
+from mycoamr.panels.genes import canonical_gene, looks_like_systematic_id
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
 
@@ -174,6 +174,7 @@ class AnnotationReport:
     matched: int = 0
     novel_in_known_gene: int = 0
     novel_in_panel_gene_absent_from_db: int = 0
+    systematic_ids: int = 0
     no_consequence: int = 0
     gene_not_in_database: int = 0
     heterozygous: int = 0
@@ -320,6 +321,12 @@ def annotate(
 
             matched = index.lookup(consequence.gene, substitution)
             of_interest = resolved.upper() in {g.upper() for g in genes_of_interest}
+
+            # An annotator run against the CGD reference emits systematic
+            # feature names, not gene names. Counted so the report can say so
+            # loudly: otherwise every match fails and the run looks clean.
+            if looks_like_systematic_id(consequence.gene):
+                report.systematic_ids += 1
 
             if matched:
                 report.matched += 1

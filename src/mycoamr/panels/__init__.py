@@ -13,10 +13,13 @@ from mycoamr.panels.genes import (
     KNOWN_PARALOGS,
     RULES,
     SynonymRule,
+    SystematicName,
     are_same_gene,
     canonical_gene,
     explain,
+    looks_like_systematic_id,
     paralogs_for,
+    parse_systematic_name,
 )
 from mycoamr.panels.panel import (
     AZOLES,
@@ -42,9 +45,12 @@ __all__ = [
     "PanelGene",
     "RULES",
     "SynonymRule",
+    "SystematicName",
     "are_same_gene",
     "canonical_gene",
     "explain",
     "get_panel",
+    "looks_like_systematic_id",
     "paralogs_for",
+    "parse_systematic_name",
 ]

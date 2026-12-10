@@ -101,6 +101,15 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         restrict_to_genes_of_interest=not args.all_genes,
     )
 
+    if annotation_report.systematic_ids and not args.quiet:
+        print(
+            f"warning: {annotation_report.systematic_ids} variant(s) carry "
+            f"systematic feature ids (e.g. C5_00660C_A) instead of gene names. "
+            f"Those cannot match and the result understates the sample. "
+            f"Re-annotate with gene names.",
+            file=sys.stderr,
+        )
+
     context = ReportContext(
         isolate_id=args.isolate or vcf_path.stem,
         species=args.species,

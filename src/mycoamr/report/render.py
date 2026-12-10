@@ -153,6 +153,7 @@ def to_dict(
                 annotation_report.gene_not_in_database
             ),
             "no_protein_consequence": annotation_report.no_consequence,
+            "systematic_ids_unmatchable": annotation_report.systematic_ids,
             "heterozygous": annotation_report.heterozygous,
             "zygosity_unknown": annotation_report.zygosity_unknown,
             "caveats": annotation_report.caveat_counts,
@@ -200,6 +201,17 @@ def _limitations(
             )
 
     if annotation_report is not None:
+        if annotation_report.systematic_ids:
+            out.append(
+                f"WARNING: {annotation_report.systematic_ids} variant(s) were "
+                f"annotated with systematic feature identifiers (e.g. "
+                f"C5_00660C_A, orf19.922) rather than gene names. Assembly 22 "
+                f"is CGD's phased diploid reference, and an annotator run "
+                f"against it emits those names. This package matches on gene "
+                f"names, so those variants CANNOT MATCH and the result above "
+                f"understates what is in the sample. Re-annotate with gene "
+                f"names, or supply a CGD identifier mapping."
+            )
         if annotation_report.no_consequence:
             out.append(
                 f"{annotation_report.no_consequence} variant(s) carried no "
@@ -296,6 +308,7 @@ def to_text(
             f"{a.novel_in_panel_gene_absent_from_db}",
             f"  skipped, gene not of interest   : {a.gene_not_in_database}",
             f"  no protein consequence          : {a.no_consequence}",
+            f"  systematic ids (unmatchable)    : {a.systematic_ids}",
         ]
 
     by_zygosity: dict[str, int] = {}

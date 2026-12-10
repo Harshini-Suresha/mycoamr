@@ -265,3 +265,25 @@ class TestCli:
         with pytest.raises(SystemExit):
             main(["--help"])
         assert "CC BY-NC-ND" in capsys.readouterr().out
+
+
+class TestSystematicIdReporting:
+    def test_report_warns_loudly(self, context):
+        from mycoamr.annotate import AnnotationReport
+
+        ar = AnnotationReport(species=SPECIES, systematic_ids=7)
+        text = to_text([], context, None, ar)
+        assert "WARNING" in text
+        assert "CANNOT MATCH" in text
+        assert "C5_00660C_A" in text
+
+    def test_no_warning_when_none_present(self, vcf_file, context):
+        calls, rr, ar = _calls_and_reports(vcf_file)
+        assert ar.systematic_ids == 0
+        assert "CANNOT MATCH" not in to_text(calls, context, rr, ar)
+
+    def test_json_carries_the_count(self, context):
+        from mycoamr.annotate import AnnotationReport
+
+        data = to_dict([], context, None, AnnotationReport(SPECIES, systematic_ids=3))
+        assert data["annotation_summary"]["systematic_ids_unmatchable"] == 3

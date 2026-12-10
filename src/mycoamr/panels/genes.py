@@ -31,6 +31,7 @@ manufacture agreement between records that describe different genes.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 #: Species in which the ergosterol 14-alpha-demethylase is single-copy, so all
@@ -118,6 +119,78 @@ KNOWN_PARALOGS: dict[str, tuple[str, ...]] = {
     "aspergillus flavus": ("Cyp51A", "Cyp51B", "Cyp51C"),
     "fusarium graminearum": ("Cyp51A", "Cyp51B"),
 }
+
+
+#: Assembly 22 systematic feature name, e.g. ``C5_00660C_A``, ``C1_04520W_B``.
+#: Assembly 22 is the phased diploid *C. albicans* assembly and CGD's default
+#: since 2014, so each locus has per-haplotype features. The trailing ``_A`` /
+#: ``_B`` is the haplotype, not part of the locus.
+_A22_SYSTEMATIC = re.compile(r"^(C(?:\d+|R)_\d+[CW])(?:_([AB]))?$", re.IGNORECASE)
+
+#: Legacy ``orf19`` / ``orf6`` names, e.g. ``orf19.922``, ``CaO19.8538``.
+_ORF_NAME = re.compile(r"^(?:Ca)?(?:orf|O)(\d+)\.(\d+)$", re.IGNORECASE)
+
+#: Whole-genome-shotgun locus tags, e.g. ``CAWG_04460``.
+_WGS_TAG = re.compile(r"^CAWG_\d+$", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class SystematicName:
+    """A parsed systematic identifier.
+
+    Args:
+        locus: the identifier without any haplotype suffix.
+        haplotype: ``"A"`` or ``"B"`` for Assembly 22 features, else ``None``.
+        scheme: which naming scheme it belongs to.
+    """
+
+    locus: str
+    haplotype: str | None
+    scheme: str
+
+    def __str__(self) -> str:
+        return self.locus if self.haplotype is None else f"{self.locus}_{self.haplotype}"
+
+
+def parse_systematic_name(name: str) -> SystematicName | None:
+    """Recognise a systematic identifier, or return ``None`` for a gene name.
+
+    This matters because an annotator run against the CGD reference emits
+    systematic names, not common ones. A VCF annotated against Assembly 22
+    carries ``C5_00660C_A`` where this package's panels say ``ERG11`` — so
+    every match silently fails and the tool looks like it worked.
+
+    >>> parse_systematic_name("C5_00660C_A")
+    SystematicName(locus='C5_00660C', haplotype='A', scheme='assembly22')
+    >>> parse_systematic_name("orf19.922").scheme
+    'orf19'
+    >>> parse_systematic_name("ERG11") is None
+    True
+    """
+    name = (name or "").strip()
+    if not name:
+        return None
+
+    m = _A22_SYSTEMATIC.match(name)
+    if m is not None:
+        haplotype = m.group(2).upper() if m.group(2) else None
+        return SystematicName(
+            locus=m.group(1).upper(), haplotype=haplotype, scheme="assembly22"
+        )
+
+    m = _ORF_NAME.match(name)
+    if m is not None:
+        return SystematicName(locus=name.upper(), haplotype=None, scheme="orf19")
+
+    if _WGS_TAG.match(name):
+        return SystematicName(locus=name.upper(), haplotype=None, scheme="wgs_tag")
+
+    return None
+
+
+def looks_like_systematic_id(name: str) -> bool:
+    """Whether a gene name is a systematic identifier rather than a gene name."""
+    return parse_systematic_name(name) is not None
 
 
 def _is_feature(name: str) -> bool:

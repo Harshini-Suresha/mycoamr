@@ -273,3 +273,32 @@ class TestReportHonesty:
         calls, report = annotate(variants, idx)
         assert report.calls_out == len(calls)
         assert report.interpretable + report.novel_in_panel_gene_absent_from_db >= 2
+
+
+class TestSystematicIdWarning:
+    """Fail loudly, not silently."""
+
+    def _systematic_variant(self):
+        return variant(gene="C5_00660C_A", sub=Substitution("Y", 132, "F"))
+
+    def test_systematic_ids_are_counted(self):
+        idx = ResistanceIndex([record()], SPECIES)
+        _, report = annotate(
+            [self._systematic_variant()], idx,
+            restrict_to_genes_of_interest=False,
+        )
+        assert report.systematic_ids == 1
+
+    def test_they_do_not_match(self):
+        """The point of the warning: these cannot match, so the result lies."""
+        idx = ResistanceIndex([record()], SPECIES)
+        calls, _ = annotate(
+            [self._systematic_variant()], idx,
+            restrict_to_genes_of_interest=False,
+        )
+        assert all(c.is_novel for c in calls)
+
+    def test_gene_names_do_not_trigger_the_warning(self):
+        idx = ResistanceIndex([record()], SPECIES)
+        _, report = annotate([variant()], idx)
+        assert report.systematic_ids == 0

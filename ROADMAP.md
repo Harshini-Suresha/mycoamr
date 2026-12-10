@@ -29,8 +29,15 @@ install it.
 
 - [ ] Test on a real annotated VCF from a public *C. albicans* dataset, not a
       hand-written one
-- [ ] Confirm gene names in a real SnpEff-annotated *C. albicans* VCF match
-      what the panel and synonym rules expect
+- [x] Confirm gene names in a real SnpEff-annotated *C. albicans* VCF match
+      what the panel and synonym rules expect — **they do not**; see
+      `notes/source-findings.md` §7. Systematic ids are now detected and warned
+      about loudly
+- [ ] Fetch CGD's identifier mapping file so systematic ids (`C5_00660C_A`,
+      `orf19.922`) resolve to gene names instead of only warning. Must come
+      from CGD, not be hand-written
+- [ ] Verify the Assembly 22 `_A`/`_B` haplotype convention against a real CGD
+      GFF before relying on it
 - [ ] Resolve the Scott et al. preprint status and reference-version mismatch
 - [ ] Decide the `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them

@@ -419,3 +419,68 @@ uses bare one-letter (`Y132F`, `W145*`). Compared as strings these never
 match, on any variant — a tool would report zero hits and look like it had
 worked. `variants/consequence.py` translates, including `Ter` → `*`, and
 refuses to produce a substitution for a frameshift rather than inventing one.
+
+---
+
+## 7. The gene-naming failure that would have broken it on real data
+
+Checked before any publishing: do the panel's gene names match what an
+annotator actually emits for *C. albicans*?
+
+**No, and the mismatch is silent.** BioGRID's alias list for *C. albicans*
+ERG11 includes:
+
+```
+ERG11, CYP51, ERG16, C5_00660C, C5_00660C_A, C5_00660C_B,
+orf19.922, orf19.8538, CaO19.922, CaO19.8538, CaO6.1245,
+orf6.98, orf6.2866, CAWG_04460, IPF8427.2, P45014DM, L1A1, CA1387
+```
+
+Three naming schemes are in play:
+
+| scheme | example | where it comes from |
+|---|---|---|
+| gene name | `ERG11` | literature, FungAMR, this package's panels |
+| Assembly 22 systematic | `C5_00660C_A` | **CGD's default reference since 2014** |
+| legacy ORF | `orf19.922`, `CaO19.8538` | pre-2014 assemblies, still widespread |
+| WGS locus tag | `CAWG_04460` | NCBI WGS submissions |
+
+A VCF annotated against the CGD reference carries `C5_00660C_A` where the
+panel says `ERG11`. Matching on gene names then fails on **every variant**,
+and the tool reports a clean empty result — the exact silent-failure mode this
+package exists to prevent, reproduced inside it.
+
+### 7.1 Assembly 22 is phased and diploid, so names carry a haplotype
+
+Assembly 22 is the first chromosome-level **phased diploid** assembly of
+*C. albicans* and CGD's default since 2014; NCBI's reference is haplotype A of
+it, and the A and B copies have separate accessions. So systematic features
+carry a `_A` / `_B` suffix naming the haplotype. For a zygosity-aware tool
+that is not cosmetic: `C5_00660C_A` and `C5_00660C_B` are two haplotypes of
+**one locus**, not two genes, and a tool that treats them as separate genes
+splits every heterozygous variant in two.
+
+`parse_systematic_name()` separates locus from haplotype for exactly this
+reason.
+
+### 7.2 What was done, and what deliberately was not
+
+Done: detect all three systematic schemes, separate the Assembly 22 haplotype
+suffix from the locus, count such variants during annotation, and **warn
+loudly** in the report, the JSON summary and on stderr that those variants
+cannot match and the result understates the sample.
+
+Not done, deliberately: **no systematic-ID-to-gene-name lookup table.** The
+one mapping seen here (`ERG11` = `C5_00660C` = `orf19.922`) comes from a
+third-party aggregator, and the search that produced it said as much. Writing
+a table of such mappings from memory would be fabricating exactly the kind of
+authoritative-looking data this package refuses to invent. The table must come
+from CGD's own identifier mapping file, fetched like FungAMR is. Until then
+the honest behaviour is to detect and warn, not to guess.
+
+### 7.3 Remaining doubt
+
+The `_A` / `_B` haplotype convention is strongly corroborated — a phased
+diploid assembly, separate A/B accessions, and `_A`/`_B` suffixed aliases in a
+real alias list — but CGD's own documentation of the convention was not read
+directly. Confirm against a CGD GFF before relying on it in anger.
