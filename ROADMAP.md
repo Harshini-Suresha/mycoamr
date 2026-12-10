@@ -50,7 +50,12 @@ install it.
       heterozygosity density instead; see `notes/source-findings.md` §10.4
 - [ ] Consider `ORF19_Assembly22_mapping.tab` as a lighter alternative to the
       4.3 MB feature table
-- [ ] Resolve the Scott et al. preprint status and reference-version mismatch
+- [x] Resolve the Scott et al. preprint status — the preprint (bioRxiv
+      2025.10.27.684856) was peer-reviewed and published as *Microb Genom*
+      2026;12(2), doi:10.1099/mgen.0.001659. Citations updated; the preprint
+      doi is kept alongside because the threshold values were read from its
+      Methods and the published text has not been re-checked against them
+- [ ] Resolve the reference-version mismatch (`A21-s02-m09-r08`/`r09`)
 - [x] Decide the `Fks1`/`Fks2`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them
 - [x] Add panels for a second species so the design is proven beyond one

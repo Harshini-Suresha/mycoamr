@@ -150,7 +150,10 @@ class TestText:
         calls, rr, ar = _calls_and_reports(vcf_file)
         text = to_text(calls, context, rr, ar)
         assert "FungAMR_070425" in text
-        assert "Scott et al. 2025" in text
+        assert "Scott et al." in text
+        # The peer-reviewed doi, not the preprint's: the preprint was
+        # published as Microb Genom 2026;12(2) while this was being written.
+        assert "10.1099/mgen.0.001659" in text
         assert "FORMAT/AD" in text
 
     def test_always_states_limitations(self, vcf_file, context):

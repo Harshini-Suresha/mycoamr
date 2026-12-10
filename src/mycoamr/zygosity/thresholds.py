@@ -77,13 +77,23 @@ class ZygosityThresholds:
         return self.hom_ref_max < allele_fraction < self.het_min
 
 
-#: Variant-calling window from Scott et al. 2025 (bioRxiv 2025.10.27.684856).
-#: het 0.15-0.85, hom_alt > 0.98.
+#: Variant-calling window from Scott et al.: het 0.15-0.85, hom_alt > 0.98.
+#:
+#: The preprint these were read from (bioRxiv 2025.10.27.684856) has since
+#: been peer-reviewed and published as Microb Genom 2026;12(2),
+#: doi:10.1099/mgen.0.001659. The published version is cited here, with the
+#: preprint doi kept alongside it because the values were taken from the
+#: preprint's Methods and the published text has not been re-checked against
+#: them.
 SCOTT_2025_CALLING = ZygosityThresholds(
     het_min=0.15,
     het_max=0.85,
     hom_alt_min=0.98,
-    source="Scott et al. 2025, bioRxiv 2025.10.27.684856 (variant calling)",
+    source=(
+        "Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 "
+        "(variant calling); values read from preprint bioRxiv "
+        "2025.10.27.684856"
+    ),
 )
 
 #: Genome-wide heterozygosity-counting window from the same paper: 0.25-0.75.
@@ -92,7 +102,11 @@ SCOTT_2025_COUNTING = ZygosityThresholds(
     het_min=0.25,
     het_max=0.75,
     hom_alt_min=0.98,
-    source="Scott et al. 2025, bioRxiv 2025.10.27.684856 (heterozygosity counting)",
+    source=(
+        "Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 "
+        "(heterozygosity counting); values read from preprint bioRxiv "
+        "2025.10.27.684856"
+    ),
 )
 
 #: What you get if you do not choose. Documented, cited, and overridable.
