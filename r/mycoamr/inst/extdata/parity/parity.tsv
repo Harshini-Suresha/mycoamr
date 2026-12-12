@@ -1,0 +1,2 @@
+species	gene or protein name	drug	mutation	confidence score	mutation_type	mutation_composition	ID
+Candida albicans	ERG11	Fluconazole	Y132F	1	SNPs	single	parity-fixture-1
