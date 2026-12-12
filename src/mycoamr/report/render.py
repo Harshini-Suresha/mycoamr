@@ -24,8 +24,13 @@ from dataclasses import dataclass
 from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
 from mycoamr.model import Zygosity
 from mycoamr.variants.vcf import ReadReport
-from mycoamr.zygosity.loh import LOHReport, merge_adjacent
+from mycoamr.zygosity.loh import LOHMap, LOHReport, merge_adjacent
 from mycoamr.zygosity.phase import PhaseReport
+from mycoamr.zygosity.proximity import (
+    LocusProximity,
+    locus_proximity,
+    rank_proximities,
+)
 from mycoamr.zygosity.thresholds import DEFAULT, ZygosityThresholds
 
 #: Column order for tabular output. Zygosity and allele fraction come before
@@ -65,6 +70,7 @@ class ReportContext:
     database_release: str = ""
     thresholds: ZygosityThresholds = DEFAULT
     declared_ploidy: int = 2
+    coverage_path: str | None = None
 
 
 def _call_row(call: AnnotatedCall) -> dict[str, str]:
@@ -109,6 +115,43 @@ def to_tsv(calls: list[AnnotatedCall]) -> str:
     return "\n".join(tsv_rows(calls)) + "\n"
 
 
+def _exposures(
+    calls: list[AnnotatedCall],
+    read_report: ReadReport | None,
+    loh_map: LOHMap | None,
+) -> list[tuple[AnnotatedCall, LocusProximity]]:
+    """Pair each call with its position relative to the isolate's LOH tracts.
+
+    Empty when LOH was not assessed, when no tracts were found, or when there
+    are no calls: exposure is meaningless without something to be exposed to.
+    Ranked most- to least-exposed, using the same ordering as
+    :func:`~mycoamr.zygosity.proximity.rank_proximities`.
+    """
+    if loh_map is None or not loh_map.assessed or not loh_map or not calls:
+        return []
+    genome_bp = (
+        sum(read_report.contig_lengths.values())
+        if read_report is not None and read_report.contig_lengths
+        else None
+    )
+    pairs = [
+        (
+            call,
+            locus_proximity(
+                call.variant.chrom,
+                call.variant.pos,
+                loh_map,
+                genome_bp=genome_bp,
+            ),
+        )
+        for call in calls
+    ]
+    order = {
+        id(p): i for i, p in enumerate(rank_proximities([p for _, p in pairs]))
+    }
+    return sorted(pairs, key=lambda pair: order[id(pair[1])])
+
+
 def to_dict(
     calls: list[AnnotatedCall],
     context: ReportContext,
@@ -116,6 +159,7 @@ def to_dict(
     annotation_report: AnnotationReport | None = None,
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
+    loh_map: LOHMap | None = None,
 ) -> dict:
     """Structured result, for programmatic use."""
     out: dict = {
@@ -136,6 +180,8 @@ def to_dict(
         },
         "calls": [_call_row(c) for c in calls],
     }
+    if context.coverage_path is not None:
+        out["provenance"]["coverage"] = context.coverage_path
     if read_report is not None:
         out["vcf_summary"] = {
             "sites": read_report.sites,
@@ -197,6 +243,31 @@ def to_dict(
                 for c in phase_report.compound_genes
             ],
         }
+    exposures = _exposures(calls, read_report, loh_map)
+    if exposures:
+        out["loh_exposure"] = [
+            {
+                "gene": call.canonical_gene or call.call.gene,
+                "chrom": call.variant.chrom,
+                "pos": call.variant.pos,
+                "zygosity": call.zygosity.value,
+                "inside_tract": prox.inside_tract,
+                "distance_bp": prox.distance_bp,
+                "local_loh_bp": prox.local_loh_bp,
+                "local_rate": (
+                    None
+                    if prox.local_rate is None
+                    else round(prox.local_rate, 6)
+                ),
+                "enrichment": (
+                    None
+                    if prox.enrichment is None
+                    else round(prox.enrichment, 4)
+                ),
+                "state": prox.state,
+            }
+            for call, prox in exposures
+        ]
     return out
 
 
@@ -208,11 +279,12 @@ def to_json(
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
     indent: int = 2,
+    loh_map: LOHMap | None = None,
 ) -> str:
     return json.dumps(
         to_dict(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report,
+            phase_report, loh_map,
         ),
         indent=indent,
     )
@@ -224,6 +296,7 @@ def _limitations(
     calls: list[AnnotatedCall],
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
+    loh_map: LOHMap | None = None,
 ) -> list[str]:
     """Statements about what this result cannot support.
 
@@ -310,6 +383,14 @@ def _limitations(
                 f"wild-type copy remains is unknown. Phasing would settle it."
             )
 
+    if loh_map is not None and loh_map.assessed and len(loh_map) and calls:
+        out.append(
+            "The LOH exposure section places each call relative to the tracts "
+            "this isolate already carries. A tract boundary can be stable; "
+            "this VCF does not establish that any boundary will move over a "
+            "locus."
+        )
+
     loh_homozygous = [c for c in calls if Caveat.HOMOZYGOUS_BY_LOH in c.caveats]
     if loh_homozygous:
         out.append(
@@ -335,6 +416,7 @@ def to_text(
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
     width: int = 78,
+    loh_map: LOHMap | None = None,
 ) -> str:
     """Human-readable report."""
     rule = "=" * width
@@ -443,6 +525,23 @@ def to_text(
             if len(tracts) > 20:
                 lines.append(f"      ... and {len(tracts) - 20} more")
 
+    exposures = _exposures(calls, read_report, loh_map)
+    if exposures:
+        lines += ["", thin, "LOH EXPOSURE", thin]
+        lines.append(
+            "  descriptive, not a probability: a tract boundary can be stable,"
+        )
+        lines.append(
+            "  and this VCF does not establish that any boundary will move"
+        )
+        for call, prox in exposures[:10]:
+            gene = call.canonical_gene or call.call.gene or "?"
+            lines.append(
+                f"      {gene:8} {call.zygosity.value:12} {prox.summary()}"
+            )
+        if len(exposures) > 10:
+            lines.append(f"      ... and {len(exposures) - 10} more")
+
     by_zygosity: dict[str, int] = {}
     for call in calls:
         by_zygosity[call.zygosity.value] = by_zygosity.get(call.zygosity.value, 0) + 1
@@ -493,7 +592,8 @@ def to_text(
         lines.append("")
 
     limitations = _limitations(
-        read_report, annotation_report, calls, loh_report, phase_report
+        read_report, annotation_report, calls, loh_report, phase_report,
+        loh_map,
     )
     lines += [thin, "WHAT THIS RESULT DOES NOT SHOW", thin]
     for item in limitations:

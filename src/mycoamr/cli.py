@@ -230,6 +230,7 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         database="fungamr",
         database_release=release,
         thresholds=thresholds,
+        coverage_path=args.coverage,
     )
 
     if args.format == "tsv":
@@ -237,12 +238,12 @@ def cmd_annotate(args: argparse.Namespace) -> int:
     elif args.format == "json":
         output = to_json(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report,
+            phase_report, loh_map=loh_map,
         )
     else:
         output = to_text(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report,
+            phase_report, loh_map=loh_map,
         )
 
     if args.output:

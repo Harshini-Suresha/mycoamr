@@ -1,0 +1,146 @@
+{
+  "annotation_summary": {
+    "calls_out": 2,
+    "caveats": {
+      "heterozygous_evidence_gap": 1
+    },
+    "heterozygous": 2,
+    "matched": 1,
+    "no_protein_consequence": 83,
+    "novel_in_known_gene": 1,
+    "novel_in_panel_gene_absent_from_db": 0,
+    "skipped_gene_not_of_interest": 0,
+    "systematic_ids_unmatchable": 0,
+    "variants_in": 85,
+    "zygosity_unknown": 0
+  },
+  "calls": [
+    {
+      "af_measured": "true",
+      "af_source": "FORMAT/AD",
+      "allele_fraction": "0.5000",
+      "alt": "T",
+      "best_confidence": "1",
+      "caveats": "heterozygous_evidence_gap",
+      "chrom": "chrSynthetic",
+      "drugs": "Fluconazole",
+      "evidence_direction": "resistance",
+      "filter": "PASS",
+      "gene": "ERG11",
+      "gene_as_called": "ERG11",
+      "genotype": "0|1",
+      "in_loh_tract": "false",
+      "mutation": "Y132F",
+      "n_records": "1",
+      "novel": "false",
+      "pos": "10",
+      "ref": "A",
+      "zygosity": "het"
+    },
+    {
+      "af_measured": "true",
+      "af_source": "FORMAT/AD",
+      "allele_fraction": "0.5000",
+      "alt": "T",
+      "best_confidence": "",
+      "caveats": "",
+      "chrom": "chrSynthetic",
+      "drugs": "",
+      "evidence_direction": "",
+      "filter": "PASS",
+      "gene": "ERG11",
+      "gene_as_called": "ERG11",
+      "genotype": "0|1",
+      "in_loh_tract": "false",
+      "mutation": "K142R",
+      "n_records": "0",
+      "novel": "true",
+      "pos": "20",
+      "ref": "C",
+      "zygosity": "het"
+    }
+  ],
+  "compound_heterozygosity": {
+    "genes": [
+      {
+        "functionally_homozygous": false,
+        "gene": "ERG11",
+        "n_variants": 2,
+        "phase": "cis",
+        "wild_type_copy_remains": true
+      }
+    ],
+    "phased_input": true
+  },
+  "declared_ploidy": 2,
+  "isolate": "PARITY",
+  "loh": {
+    "caveat": "",
+    "coverage_checked": true,
+    "genome_median_het": 5.0,
+    "refusal": "",
+    "tracts": [
+      {
+        "chrom": "chrSynthetic",
+        "end": 2000,
+        "start": 1700
+      }
+    ],
+    "uncertain_candidates": 0,
+    "usable": true,
+    "window_size": 100,
+    "windows_empty": 3,
+    "windows_total": 20
+  },
+  "loh_exposure": [
+    {
+      "chrom": "chrSynthetic",
+      "distance_bp": 1680,
+      "enrichment": 0.004,
+      "gene": "ERG11",
+      "inside_tract": false,
+      "local_loh_bp": 300,
+      "local_rate": 0.0006,
+      "pos": 20,
+      "state": "1,680 bp from the nearest tract edge",
+      "zygosity": "het"
+    },
+    {
+      "chrom": "chrSynthetic",
+      "distance_bp": 1690,
+      "enrichment": 0.004,
+      "gene": "ERG11",
+      "inside_tract": false,
+      "local_loh_bp": 300,
+      "local_rate": 0.0006,
+      "pos": 10,
+      "state": "1,690 bp from the nearest tract edge",
+      "zygosity": "het"
+    }
+  ],
+  "provenance": {
+    "coverage": "<COVERAGE>",
+    "database": "parity-fixture",
+    "database_release": "sha256:21e508373d961aeba7181c35d7c2c91651dab9b75b185e58c6dbe3762a91f481",
+    "vcf": "<VCF>",
+    "zygosity_thresholds": {
+      "het_max": 0.85,
+      "het_min": 0.15,
+      "hom_alt_min": 0.98,
+      "hom_ref_max": 0.05,
+      "source": "Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 (variant calling); values read from preprint bioRxiv 2025.10.27.684856"
+    }
+  },
+  "species": "Candida albicans",
+  "vcf_summary": {
+    "allele_fraction_sources": {
+      "FORMAT/AD": 85
+    },
+    "filtered_out": 0,
+    "measured_af_coverage": 1.0,
+    "multiallelic_sites": 0,
+    "sites": 85,
+    "variants": 85,
+    "without_measured_af": 0
+  }
+}

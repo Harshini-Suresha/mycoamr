@@ -1,6 +1,6 @@
 """Score the cohort VCFs against the labelled truth set.
 
-    python evaluate_truth_set.py RESULTS_DIR [--truth data/truth_set.tsv]
+    python evaluate_truth_set.py RESULTS_DIR [RESULTS_DIR ...]
 
 Prints precision/recall for variant-level labels and the exact-match table for
 isolate-level counts. Isolates whose VCF is absent are counted as skipped, so
@@ -10,6 +10,7 @@ a partial batch cannot be mistaken for a clean evaluation.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -22,7 +23,12 @@ from mycoamr.databases import fungamr
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("results", type=Path)
+    parser.add_argument(
+        "results",
+        nargs="+",
+        type=Path,
+        help="one or more directories containing per-run VCFs",
+    )
     parser.add_argument("--truth", type=Path, default=Path("data/truth_set.tsv"))
     parser.add_argument("--records", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=Path("truth_report.md"))
@@ -31,14 +37,16 @@ def main() -> int:
 
     records, _ = fungamr.load(args.records)
     index = ResistanceIndex(records, SPECIES)
-    depths = read_depths(args.results.parent / "depths.tsv")
+    depths = read_depths([results.parent / "depths.tsv" for results in args.results])
 
     observed = {}
-    for run in {
+    source_vcfs = {}
+    truth_runs = sorted({
         line.split("\t")[0]
         for line in args.truth.read_text().splitlines()[1:]
         if line.strip()
-    }:
+    })
+    for run in truth_runs:
         vcf = find_vcf(args.results, run)
         if vcf is None:
             continue
@@ -55,10 +63,17 @@ def main() -> int:
             resistance_matches=analysis.metrics.resistance_matches,
             unbuffered=analysis.metrics.unbuffered,
         )
+        source_vcfs[run] = vcf.as_posix()
 
     report = evaluate_files(args.truth, observed)
     args.out.write_text(render_markdown(report), encoding="utf-8")
     payload = {
+        "provenance": {
+            "truth_file": args.truth.as_posix(),
+            "truth_sha256": hashlib.sha256(args.truth.read_bytes()).hexdigest(),
+            "results_directories": [path.as_posix() for path in args.results],
+            "source_vcfs": source_vcfs,
+        },
         "rows": report.rows,
         "evaluated": report.evaluated,
         "skipped": report.skipped,

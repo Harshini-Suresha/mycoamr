@@ -205,6 +205,85 @@ def test_truth_counts_asserted_match_as_true_positive():
     assert report.recall == 1.0
 
 
+def _with_drugs(*records: ResistanceRecord) -> AnnotatedCall:
+    return AnnotatedCall(
+        call=ModelCall(
+            gene="ERG11",
+            mutation=Substitution("K", 143, "R"),
+            zygosity=Zygosity.HETEROZYGOUS,
+            allele_fraction=0.5,
+            matched=records,
+        ),
+        variant=variant(),
+        caveats=frozenset({Caveat.CONFLICTING_EVIDENCE}),
+        canonical_gene="ERG11",
+    )
+
+
+def _record(drug: str, score: int) -> ResistanceRecord:
+    return ResistanceRecord(
+        species="Candida albicans",
+        gene="ERG11",
+        drug=drug,
+        mutation=Substitution("K", 143, "R"),
+        mutation_type=MutationType.SNP,
+        confidence=Confidence(score),
+        source_db="test",
+    )
+
+
+def test_drug_scoped_assertion_ignores_conflict_for_other_drugs():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K143R",
+            metric="asserted_resistance",
+            expected="1",
+            drug="Fluconazole",
+        )
+    ]
+    call = _with_drugs(_record("fluconazole", 8), _record("itraconazole", -8))
+    report = evaluate(
+        truth, {"r1": Observed(run="r1", calls=(view(call),))}
+    )
+    assert report.variant_tp == 1
+    assert report.variant_fn == 0
+
+
+def test_drug_scoped_assertion_respects_conflict_for_the_named_drug():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="variant",
+            gene="ERG11",
+            mutation="K143R",
+            metric="asserted_resistance",
+            expected="1",
+            drug="Fluconazole",
+        )
+    ]
+    call = _with_drugs(_record("fluconazole", 8), _record("fluconazole", -8))
+    report = evaluate(
+        truth, {"r1": Observed(run="r1", calls=(view(call),))}
+    )
+    assert report.variant_fn == 1
+
+
+def test_truth_file_isolate_rows_name_a_real_metric():
+    from pathlib import Path
+
+    from mycoamr.benchmark.truth import load_truth
+
+    path = Path(__file__).parents[1] / "data" / "truth_set.tsv"
+    for row in load_truth(path):
+        if row.level == "isolate":
+            assert row.metric in {"resistance_matches", "unbuffered"}
+
+
 def test_truth_missing_positive_is_false_negative():
     truth = [
         TruthRow(

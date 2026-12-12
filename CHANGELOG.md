@@ -15,6 +15,13 @@ unstable.
 
 ### Added
 
+- `examples/phase_recovery.py` — scores a read-backed phased VCF gene by
+  gene against its unphased input: which compound-heterozygous genes became
+  cis, which stayed unresolved because one pair lies beyond the fragment
+  reach, and how many genotypes were phased. Run on the four retained Ford
+  BAMs it resolved 3 of 7 compound genes in patient 9's progenitor, 2 of 4
+  in each patient-42 isolate, and none in the resistant 3795; every resolved
+  pair was cis, so no wild-type copy was lost by phase in these genes.
 - `ANALYSIS_PLAN.md` — a pre-registration for the Ford 2015 cohort analysis,
   committed before the cohort results existed. It fixes the endpoints, the
   95% coverage exclusion, the statistical tests and the sensitivity analyses,
@@ -25,6 +32,11 @@ unstable.
   `python -m mycoamr.cohort` writes Markdown and JSON, accepts several
   `--results` directories so batches combine, and names missing VCFs rather
   than imputing them.
+- `mycoamr.cohort.enrichment` — prediction 3's internal control: whether
+  resistance loci fall in LOH more often than chromosome-matched random
+  positions in the same genomes, with a one-sided permutation test. The
+  v1.1 extension in `ANALYSIS_PLAN.md` records it before fixed-pipeline
+  results; it is reported separately and is not part of the BH family.
 - `mycoamr.benchmark` — truth-set scoring, caller concordance, and synthetic
   read/LOH simulation. The truth set includes susceptible negatives, and a
   resistance match whose database records conflict on direction is not
@@ -34,6 +46,15 @@ unstable.
   `examples/synthetic_calibration.py` expose those checks as runnable steps.
 - The cohort notebook keeps BAMs for four truth-set isolates (`KEEP_BAMS`),
   so read-backed phasing and orthogonal calling can be run on them.
+- `kaggle/repair/` — a standalone kernel for the five batch-1 isolates whose
+  ENA downloads failed, so the cohort reaches its full 42 isolates without
+  re-running the twelve that already succeeded. Its output combines with
+  batch 1 in `python -m mycoamr.cohort`.
+- `kaggle/repair2/` — the four isolates still missing after that run (one
+  from each batch). It re-downloads a mate whose gzip check fails instead of
+  failing the isolate, and keeps `SRR1542425`'s BAM for the patient-9
+  comparison and orthogonal calling. Recovering these restores the patient 9
+  and patient 30 series.
 - `mycoamr.variants.coverage` — covered regions from `samtools depth`,
   `mosdepth` or BED output, so an LOH candidate holding no variants can be
   told apart from a region no read mapped to. On real data this was better
@@ -45,6 +66,18 @@ unstable.
 - `mycoamr.zygosity.loh` — loss-of-heterozygosity scanning by window, with
   explicit refusals for a haploid species, too few windows, or a genome-wide
   heterozygosity rate too low to be informative.
+- `mycoamr.zygosity.hmm` — a coverage-aware hidden Markov model over the
+  same windows. It separates a zero-count window that was sequenced from one
+  that was not, which the counting scan cannot do from a VCF alone, and
+  reports model-averaged LOH bp with an expected false-call length or an
+  explicit refusal. Reported in the cohort analysis as a labelled,
+  non-pre-registered sensitivity.
+- `mycoamr.zygosity.proximity` — LOH proximity scoring. For each resistance
+  call it reports whether the locus is inside a tract, the distance to the
+  nearest tract edge on the same chromosome, the local LOH density and its
+  fold enrichment over the genome. `--loh` reports expose this as an
+  `LOH EXPOSURE` section (JSON: `loh_exposure`); the text states plainly
+  that the order is descriptive and not a probability of unbuffering.
 - Disjunctive gene tokens (`Fks1 or Fks2`) are indexed under every candidate
   gene and flagged, recovering a confidence-8 record that was reachable
   under neither name. Chromosome-level aneuploidy rows are counted and kept
@@ -58,6 +91,11 @@ unstable.
 
 ### Fixed
 
+- `examples/readbacked_phase.py` completed every phasing measurement and
+  then crashed while writing its output: the cohort VCFs are bgzipped, and
+  the rewrite opened the input as text. It now decompresses by suffix, so a
+  gzipped input produces the phased VCF instead of a traceback and an empty
+  file. This is why the four retained BAMs had never produced phase.
 - The LOH statistic could never fire on a real VCF. It compared the
   *fraction* of variant sites in a window that were heterozygous, but a VCF
   holds only variant sites, so on a real *C. albicans* sample 97.9% of them
@@ -68,6 +106,23 @@ unstable.
   calls — the same misconception the code held.
 - A chromosome's final, short window could never be marked covered, because
   it was judged against the full window size.
+- The LOH HMM crashed with `IndexError` when a `##contig` line declared a
+  zero-length contig: an empty window list was still iterated. Zero-length
+  contigs are now skipped, with a test.
+- The Kaggle cohort pipeline capped reads by taking the first 7M pairs with
+  `gunzip | head`. Part of the ENA FASTQs are coordinate-sorted, BAM-derived
+  files, so that kept a genomic prefix rather than a sample: 14 of 38
+  isolates fell below the 95% coverage gate, with gaps that always began at
+  position 0 of Chr7 and ChrR. The pipeline now counts the pairs and keeps a
+  uniform ~7M-pair sample across the whole file, using the same Park-Miller
+  stream for both mates, and retries corrupt ENA payloads. On SRR1544598
+  this moved coverage from 78.3% to 99.80% of bases at >=10x. All cohort
+  VCFs need the rerun; the repair kernels are superseded.
+- The Kaggle cohort notebook looked for the reference dataset only at the old
+  `/kaggle/input/<slug>` mount. Kaggle moved mounts to
+  `/kaggle/input/datasets/<owner>/<slug>`, so the lookup silently fell back
+  to an NCBI URL that was briefly returning 404. The notebook now checks both
+  layouts and prints which path supplied the reference.
 - Coverage format detection was unsound as first written: a depth file
   covering the start of a contig reads `chr1 1 30`, and 30 > 1, so it looked
   exactly like a BED interval.

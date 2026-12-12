@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from mycoamr.annotate import ResistanceIndex
+from mycoamr.cohort.enrichment import enrichment
 from mycoamr.cohort.manifest import Isolate, Series, load_manifest, series
 from mycoamr.cohort.metrics import (
     GENOME_BP,
@@ -163,6 +164,15 @@ def _series_row(member: Series, analyses: dict[str, SampleAnalysis]) -> dict[str
                 if bm.loh_bp is not None and em.loh_bp is not None
                 else "LOH missing (coverage rule)"
             ),
+            "baseline_loh_hmm_bp": bm.loh_bp_hmm,
+            "endpoint_loh_hmm_bp": em.loh_bp_hmm,
+            "loh_hmm_delta_bp": (
+                em.loh_bp_hmm - bm.loh_bp_hmm
+                if bm.loh_bp_hmm is not None and em.loh_bp_hmm is not None
+                else None
+            ),
+            "loh_hmm_usable": bm.loh_hmm_usable and em.loh_hmm_usable,
+            "endpoint_loh_hmm_false_bp": em.loh_hmm_expected_false_bp,
             "baseline_coverage": bm.coverage_fraction,
             "endpoint_coverage": em.coverage_fraction,
             "buffer_losses": compare(
@@ -283,6 +293,14 @@ def build_report(
         and (r.get("endpoint_coverage") or 0) >= min_coverage
     ]
     secondary = {name: _correlate(pairs) for name, pairs in secondary_pairs.items()}
+    hmm_delta = {
+        row["patient"]: row["loh_hmm_delta_bp"]
+        for row in complete
+        if row.get("loh_hmm_delta_bp") is not None
+    }
+    hmm_usable = [
+        row["patient"] for row in complete if row.get("loh_hmm_usable")
+    ]
     adjusted = benjamini_hochberg(
         [stats["p"] for stats in secondary.values()]
     )
@@ -328,7 +346,20 @@ def build_report(
         "secondary": secondary,
         "sensitivity": {
             "primary_excluding_low_coverage": _correlate(sensitivity_pairs),
+            "loh_hmm": {
+                "label": "not pre-registered",
+                "note": (
+                    "The coverage-aware HMM separates windows that were "
+                    "sequenced from windows that merely held no heterozygous "
+                    "calls. These values are reported beside the counting scan "
+                    "as descriptive context; no hypothesis test is run on them "
+                    "and no registered endpoint is substituted."
+                ),
+                "series_with_delta": hmm_delta,
+                "series_usable_both_ends": hmm_usable,
+            },
         },
+        "prediction3": enrichment(analyses, isolates),
         "mixed_model": mixed_effects(model_rows),
         "note": (
             "BH is applied across the four secondary endpoints, not across "
@@ -422,6 +453,66 @@ def render_markdown(report: dict[str, Any]) -> str:
         (f"- n = {sensitivity['n']}, rho = {_fmt(sensitivity['rho'])}, "
         f"p = {_fmt(sensitivity['p'], 4)}, CI = {sensitivity['ci'] or '—'}"),
     ]
+
+    hmm = report["sensitivity"].get("loh_hmm")
+    if hmm is not None:
+        lines += [
+            "",
+            "## Sensitivity: coverage-aware HMM LOH (not pre-registered)",
+            "",
+            (f"- series with both endpoints assessed: "
+            f"{len(hmm['series_with_delta'])}"),
+            (f"- series usable at both ends: "
+            f"{len(hmm['series_usable_both_ends'])}"),
+        ]
+        for patient, delta in hmm["series_with_delta"].items():
+            lines.append(f"- {patient}: ΔLOH (HMM) = {_fmt(delta)} bp")
+        lines += ["", f"_{hmm['note']}_"]
+
+    prediction3 = report.get("prediction3", {})
+    lines += [
+        "",
+        "## Prediction 3: LOH at resistance loci (pre-registered extension)",
+        "",
+    ]
+    if not prediction3.get("available"):
+        lines.append(
+            f"Not testable: {prediction3.get('reason') or 'no assayable loci'}"
+        )
+    else:
+        lines += [
+            (f"- Assayable isolates: {prediction3['isolates_with_loci']}; "
+            f"resistance loci: {prediction3['loci']}"),
+            (f"- Loci in LOH: {prediction3['observed']}; "
+            f"matched-null expected: {_fmt(prediction3['expected'])}; "
+            f"ratio: {_fmt(prediction3['ratio'])}"),
+            (f"- One-sided permutation p = {_fmt(prediction3['p'], 4)} "
+            f"({prediction3['permutations']:,} permutations, "
+            f"seed {prediction3['seed']})"),
+        ]
+        if prediction3.get("skipped"):
+            lines.append(
+                f"- Loci skipped (no covered bases): {prediction3['skipped']}"
+            )
+        if prediction3.get("note"):
+            lines.append(f"- {prediction3['note']}")
+        lines += [
+            "",
+            "| run | patient | loci | in LOH | expected | ratio | skipped |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for row in prediction3["rows"]:
+            lines.append(
+                f"| {row['run']} | {row['patient']} | {row['loci']} | "
+                f"{row['in_loh']} | {_fmt(row['expected'])} | "
+                f"{_fmt(row['ratio'])} | {row['skipped']} |"
+            )
+        lines += [
+            "",
+            (f"_Null: {prediction3['null']}. "
+            f"Limitation: {prediction3['limitation']}. "
+            "Not part of the BH family; one pre-specified test._"),
+        ]
 
     model = report["mixed_model"]
     lines += ["", "## Mixed-effects model", ""]

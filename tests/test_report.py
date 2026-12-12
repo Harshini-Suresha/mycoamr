@@ -14,6 +14,7 @@ from mycoamr.model import (
 )
 from mycoamr.report import TSV_COLUMNS, ReportContext, to_dict, to_json, to_text, to_tsv
 from mycoamr.variants import read_vcf
+from mycoamr.zygosity import LOHMap
 
 SPECIES = "Candida albicans"
 
@@ -97,6 +98,73 @@ def context():
         isolate_id="ISO", species=SPECIES, vcf_path="iso.vcf",
         database_release="FungAMR_070425",
     )
+
+
+class TestLohExposure:
+    def test_exposure_appears_only_with_an_assessed_map(self, vcf_file, context):
+        calls, read_report, annotation_report = _calls_and_reports(vcf_file)
+        assert (
+            "loh_exposure"
+            not in to_dict(calls, context, read_report, annotation_report)
+        )
+        out = to_dict(
+            calls,
+            context,
+            read_report,
+            annotation_report,
+            loh_map=LOHMap([("chr5", 0, 500)]),
+        )
+        assert [row["gene"] for row in out["loh_exposure"]] == ["ERG11", "ERG251"]
+
+    def test_most_exposed_locus_ranks_first(self, vcf_file, context):
+        calls, read_report, annotation_report = _calls_and_reports(vcf_file)
+        loh_map = LOHMap([("chr4", 2000, 2100), ("chr5", 0, 500)])
+        out = to_dict(
+            calls, context, read_report, annotation_report, loh_map=loh_map
+        )
+        first, second = out["loh_exposure"]
+        assert first["gene"] == "ERG251"
+        assert first["inside_tract"] is True
+        assert second["gene"] == "ERG11"
+        assert second["distance_bp"] == 500
+
+    def test_text_section_states_the_limit(self, vcf_file, context):
+        calls, read_report, annotation_report = _calls_and_reports(vcf_file)
+        text = to_text(
+            calls,
+            context,
+            read_report,
+            annotation_report,
+            loh_map=LOHMap([("chr5", 0, 500)]),
+        )
+        assert "LOH EXPOSURE" in text
+        assert "descriptive, not a probability" in text
+        assert "does not establish that any boundary will move" in text
+
+    def test_json_carries_the_section(self, vcf_file, context):
+        calls, read_report, annotation_report = _calls_and_reports(vcf_file)
+        payload = json.loads(
+            to_json(
+                calls,
+                context,
+                read_report,
+                annotation_report,
+                loh_map=LOHMap([("chr5", 0, 500)]),
+            )
+        )
+        assert payload["loh_exposure"][0]["chrom"] == "chr5"
+        assert payload["loh_exposure"][0]["state"].startswith("500 bp")
+
+    def test_unassessed_map_does_not_render_a_section(self, vcf_file, context):
+        calls, read_report, annotation_report = _calls_and_reports(vcf_file)
+        out = to_dict(
+            calls,
+            context,
+            read_report,
+            annotation_report,
+            loh_map=LOHMap.unassessed(),
+        )
+        assert "loh_exposure" not in out
 
 
 class TestTsv:

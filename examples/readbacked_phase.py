@@ -8,12 +8,53 @@ Produces a phased VCF that mycoamr can then read, so the library stays
 pure-Python and does the interpretation while this does the measurement.
 """
 
+import gzip
 import re
 import subprocess
 import sys
 from collections import defaultdict
+from pathlib import Path
+from typing import IO
 
 MAX_DISTANCE = 2000
+
+
+def open_text(path: str | Path) -> IO[str]:
+    """Open a VCF for reading, transparently handling gzip.
+
+    The cohort's VCFs are bgzipped, and reading one as text raises
+    UnicodeDecodeError at the first compressed byte -- after all the phasing
+    work has already been done. Decompressing by suffix keeps the rewrite
+    independent of the caller's file naming.
+    """
+    path = Path(path)
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", encoding="utf-8")
+    return path.open("r", encoding="utf-8")
+
+
+def write_phased_vcf(vcf_in, vcf_out, hap) -> int:
+    """Rewrite the input VCF with the resolved pairs' genotypes phased.
+
+    Only genotypes the reads actually resolved are touched; every other line
+    passes through byte for byte. Returns the number of genotypes rewritten.
+    """
+    written = 0
+    with open_text(vcf_in) as fi, open(vcf_out, "w", encoding="utf-8") as fo:
+        for line in fi:
+            if line.startswith("#"):
+                fo.write(line)
+                continue
+            f = line.rstrip("\n").split("\t")
+            key = (f[0], int(f[1]))
+            if key in hap:
+                gt_fields = f[9].split(":")
+                if gt_fields[0] in ("0/1", "1/0"):
+                    gt_fields[0] = "1|0" if hap[key] == 0 else "0|1"
+                    f[9] = ":".join(gt_fields)
+                    written += 1
+            fo.write("\t".join(f) + "\n")
+    return written
 
 
 def insert_size_stats(bam, sample=200_000):
@@ -232,21 +273,7 @@ def main():
                     prev if decisions[key] == "cis" else 1 - prev
                 )
 
-    written = 0
-    with open(vcf_in) as fi, open(vcf_out, "w") as fo:
-        for line in fi:
-            if line.startswith("#"):
-                fo.write(line)
-                continue
-            f = line.rstrip("\n").split("\t")
-            key = (f[0], int(f[1]))
-            if key in hap:
-                gt_fields = f[9].split(":")
-                if gt_fields[0] in ("0/1", "1/0"):
-                    gt_fields[0] = "1|0" if hap[key] == 0 else "0|1"
-                    f[9] = ":".join(gt_fields)
-                    written += 1
-            fo.write("\t".join(f) + "\n")
+    written = write_phased_vcf(vcf_in, vcf_out, hap)
     print("-" * 78)
     print(f"phased {written} genotypes -> {vcf_out}")
 

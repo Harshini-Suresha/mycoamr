@@ -1,0 +1,21 @@
+Package: mycoamr
+Type: Package
+Title: Fungal Antimicrobial Resistance Variant Annotation
+Version: 0.1.0
+Authors@R: person("Harshini", "Suresha", role = c("aut", "cre"),
+                  email = "harshinisuresha7@gmail.com")
+Author: Harshini Suresha [aut, cre]
+Maintainer: Harshini Suresha <harshinisuresha7@gmail.com>
+Description: An R interface to the Python mycoamr library for fungal
+    antimicrobial resistance variant annotation, zygosity reporting, and
+    structured provenance, with optional genome-wide loss-of-heterozygosity
+    scanning and compound-heterozygosity analysis. Declared ploidy is recorded
+    as metadata and does not override genotype or allele-fraction evidence.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports:
+    reticulate (>= 1.34)
+Suggests:
+    jsonlite,
+    testthat (>= 3.0.0)
+RoxygenNote: 7.3.2

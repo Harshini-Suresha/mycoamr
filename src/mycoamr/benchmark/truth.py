@@ -12,6 +12,16 @@ same standard the package's own worked example uses: SC5314's ERG11
 polymorphisms are reported, but the database's own conflicting evidence is
 what stops them being read as resistance. A heterozygous-evidence gap is
 reported but does not erase an otherwise asserted call.
+
+A truth row may name the drug it asserts against. The conflict is then
+scoped to that drug: resistance records for fluconazole are not undermined
+by no-effect records for itraconazole, because one substitution can matter
+for one azole and not another. Rows without a drug keep the locus-wide
+standard, where any conflicting direction demotes the call. Scoring the
+cohort's fluconazole MIC series therefore requires the drug column; using
+the locus-wide standard would score a mutation that confers fluconazole
+resistance as a miss merely because the same substitution has a negative
+itraconazole record.
 """
 
 from __future__ import annotations
@@ -44,6 +54,7 @@ class TruthRow:
     expected: str
     source: str = ""
     note: str = ""
+    drug: str = ""
 
 
 @dataclass(frozen=True)
@@ -56,6 +67,20 @@ class CallView:
     has_resistance_record: bool
     has_sensitivity_record: bool
     caveats: frozenset[str] = frozenset()
+    resistance_drugs: frozenset[str] = frozenset()
+    sensitivity_drugs: frozenset[str] = frozenset()
+
+    def asserts(self, drug: str = "") -> bool:
+        """Whether the call asserts resistance, optionally for one drug.
+
+        Without a drug this is the locus-wide verdict. With one, only that
+        drug's records are consulted, so a negative record for a different
+        azole does not erase a resistance record for the drug in question.
+        """
+        name = drug.strip().lower()
+        if not name:
+            return self.asserted_resistance
+        return name in self.resistance_drugs and name not in self.sensitivity_drugs
 
 
 @dataclass(frozen=True)
@@ -130,6 +155,7 @@ def load_truth(path: Path | str) -> list[TruthRow]:
                     expected=(raw.get("expected") or "").strip(),
                     source=(raw.get("source") or "").strip(),
                     note=(raw.get("note") or "").strip(),
+                    drug=(raw.get("drug") or "").strip(),
                 )
             )
     return rows
@@ -156,6 +182,8 @@ def view(call: AnnotatedCall) -> CallView:
         has_resistance_record=bool(resistance),
         has_sensitivity_record=bool(sensitivity),
         caveats=caveats,
+        resistance_drugs=frozenset(r.drug.strip().lower() for r in resistance),
+        sensitivity_drugs=frozenset(r.drug.strip().lower() for r in sensitivity),
     )
 
 
@@ -192,7 +220,7 @@ def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport
                 ),
                 None,
             )
-            actual = 1 if match and match.asserted_resistance else 0
+            actual = 1 if match and match.asserts(row.drug) else 0
             if expected == 1 and actual == 1:
                 report.variant_tp += 1
                 outcome = "TP"
@@ -214,6 +242,7 @@ def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport
                     "actual": actual,
                     "outcome": outcome,
                     "caveats": sorted(match.caveats) if match else [],
+                    "drug": row.drug,
                 }
             )
         elif row.level == "isolate":
@@ -261,12 +290,13 @@ def render_markdown(report: TruthReport) -> str:
         "",
         "## Variant labels",
         "",
-        "| run | locus | expected | actual | outcome | caveats |",
-        "|---|---|---:|---:|---|---|",
+        "| run | locus | drug | expected | actual | outcome | caveats |",
+        "|---|---|---|---:|---:|---|---|",
     ]
     for d in report.details:
         lines.append(
-            f"| {d['run']} | {d['locus']} | {d['expected']} | {d['actual']} | "
+            f"| {d['run']} | {d['locus']} | {d.get('drug') or '—'} | "
+            f"{d['expected']} | {d['actual']} | "
             f"{d['outcome']} | {', '.join(d['caveats']) or '—'} |"
         )
     if report.isolate_rows:

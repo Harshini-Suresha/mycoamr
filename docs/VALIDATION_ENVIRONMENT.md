@@ -1,0 +1,53 @@
+# Validation environment
+
+The local release checks were run on macOS 27.2.1 (Apple Silicon) with:
+
+- Python 3.13.2
+- `mycoamr` 0.1.0
+- pandas 3.1.2 and platformdirs 4.14.10
+- pytest 9.2.0, pytest-cov 7.1.0, Ruff 0.17.6, mypy 2.4.1
+- build 1.6.1 and Twine 7.0.0
+- R 4.6.2, reticulate 1.47.0, testthat 3.3.2 and jsonlite 2.0.0
+
+`requirements-validation.txt` records the exact Python environment snapshot.
+It is for reproducing this Python 3.13.2 validation environment; the supported
+Python 3.10–3.12 CI matrix installs from `pyproject.toml` instead.
+
+From the repository root, recreate and run the Python checks with:
+
+```bash
+python3.13 -m venv .venv-validation
+source .venv-validation/bin/activate
+python -m pip install -r requirements-validation.txt
+python -m pip install --no-deps .
+pytest -q
+ruff check .
+mypy src
+python -m build --wheel --sdist
+twine check dist/*
+python -m pip check
+```
+
+For R, install the source package into a clean R library after installing the
+Python project into the Python environment that reticulate will use:
+
+```bash
+R CMD build r/mycoamr
+RETICULATE_PYTHON=/absolute/path/to/python \
+  R CMD check --no-manual mycoamr_0.1.0.tar.gz
+```
+
+The check runs the same shared fixtures for annotation, LOH with coverage, and
+compound-heterozygosity phase output.
+
+## Latest local verification
+
+- Fresh Python 3.13 environment: package install succeeded; **599 tests passed**.
+- Wheel and sdist built; `twine check` and `pip check` passed.
+- Ruff and mypy passed on the working environment.
+- R 4.6.2 source-package build and `R CMD check --no-manual`: **Status: OK**.
+- Installed R package matched the shared annotation, LOH and phase golden
+  outputs using the installed Python package.
+
+These are local macOS checks. The hosted Linux/macOS CI matrix for Python
+3.10–3.12 has not yet run, and the package remains version `0.1.0`.

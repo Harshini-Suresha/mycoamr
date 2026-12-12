@@ -5,8 +5,12 @@ from pathlib import Path
 import pytest
 
 from mycoamr.cohort.manifest import load_manifest, series, singletons
-from mycoamr.cohort.metrics import read_coverage
-from mycoamr.cohort.report import find_vcf
+from mycoamr.cohort.metrics import (
+    IsolateMetrics,
+    SampleAnalysis,
+    read_coverage,
+)
+from mycoamr.cohort.report import _series_row, find_vcf
 from mycoamr.cohort.stats import (
     benjamini_hochberg,
     bootstrap_ci,
@@ -15,6 +19,7 @@ from mycoamr.cohort.stats import (
     spearman,
     wilson_interval,
 )
+from mycoamr.zygosity import LOHMap, PhaseReport
 
 HEADER = (
     "run_accession\tisolate\tpatient\tfluconazole_mic_ug_ml\tmic_source\n"
@@ -152,3 +157,53 @@ def test_mixed_effects_reports_missing_data():
     result = mixed_effects([])
     assert result["available"] is False
     assert result["reason"]
+
+
+def _analysis(run: str, loh_hmm_bp: float | None) -> SampleAnalysis:
+    metrics = IsolateMetrics(
+        run=run,
+        variants=10,
+        heterozygous=5,
+        resistance_matches=0,
+        unbuffered=0,
+        coverage_fraction=1.0,
+        loh_bp=1_000,
+        loh_tracts=1,
+        loh_usable=True,
+        loh_bp_hmm=loh_hmm_bp,
+        loh_hmm_usable=loh_hmm_bp is not None,
+        loh_hmm_expected_false_bp=0.5 if loh_hmm_bp is not None else None,
+    )
+    return SampleAnalysis(
+        metrics=metrics, calls=[], loh_map=LOHMap([]), phase=PhaseReport()
+    )
+
+
+def test_series_row_carries_the_hmm_sensitivity(tmp_path):
+    path = write_manifest(
+        tmp_path, "SRR1\t1\tp\t0.25\tx\nSRR2\t2\tp\t4\tx\n"
+    )
+    member = series(load_manifest(path))[0]
+    row = _series_row(
+        member,
+        {"SRR1": _analysis("SRR1", 900.0), "SRR2": _analysis("SRR2", 1_500.0)},
+    )
+    assert row["baseline_loh_hmm_bp"] == 900.0
+    assert row["endpoint_loh_hmm_bp"] == 1_500.0
+    assert row["loh_hmm_delta_bp"] == 600.0
+    assert row["loh_hmm_usable"] is True
+    assert row["endpoint_loh_hmm_false_bp"] == 0.5
+
+
+def test_series_row_leaves_the_hmm_delta_null_when_unusable(tmp_path):
+    path = write_manifest(
+        tmp_path, "SRR1\t1\tp\t0.25\tx\nSRR2\t2\tp\t4\tx\n"
+    )
+    member = series(load_manifest(path))[0]
+    row = _series_row(
+        member,
+        {"SRR1": _analysis("SRR1", 900.0), "SRR2": _analysis("SRR2", None)},
+    )
+    assert row["endpoint_loh_hmm_bp"] is None
+    assert row["loh_hmm_delta_bp"] is None
+    assert row["loh_hmm_usable"] is False

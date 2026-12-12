@@ -1,0 +1,4 @@
+export(annotate_vcf)
+export(mycoamr_python_version)
+importFrom(reticulate,import)
+importFrom(reticulate,py_to_r)

@@ -12,7 +12,7 @@ is unaffected.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from mycoamr.annotate import AnnotatedCall, ResistanceIndex, annotate
@@ -20,6 +20,7 @@ from mycoamr.model import Zygosity
 from mycoamr.variants import load_coverage, read_vcf, total_covered
 from mycoamr.zygosity import LOHMap, compare, merge_adjacent, scan
 from mycoamr.zygosity import analyse as phase_analyse
+from mycoamr.zygosity.hmm import scan_hmm
 from mycoamr.zygosity.phase import PhaseReport
 
 SPECIES = "Candida albicans"
@@ -44,6 +45,11 @@ class IsolateMetrics:
     loh_tracts: int | None = None
     loh_usable: bool = False
     loh_note: str = ""
+    #: Model-averaged LOH bp from the HMM sensitivity analysis.
+    loh_bp_hmm: float | None = None
+    loh_hmm_usable: bool = False
+    loh_hmm_note: str = ""
+    loh_hmm_expected_false_bp: float | None = None
     phase_available: bool = False
     note: str = ""
 
@@ -56,6 +62,8 @@ class SampleAnalysis:
     calls: list[AnnotatedCall]
     loh_map: LOHMap
     phase: PhaseReport
+    covered_regions: dict[str, list[tuple[int, int]]] | None = None
+    contig_lengths: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -122,6 +130,10 @@ def analyse(
     loh_tracts: int | None = None
     loh_usable = False
     loh_note = "coverage unavailable: genome-wide LOH not assessed"
+    loh_bp_hmm: float | None = None
+    loh_hmm_usable = False
+    loh_hmm_note = loh_note
+    loh_hmm_false: float | None = None
     if covered.fraction is None:
         pass
     elif not coverage_ok:
@@ -129,6 +141,7 @@ def analyse(
             f"{covered.fraction:.1%} of the genome covered, below the "
             f"pre-registered {min_coverage:.0%}; LOH not assessed"
         )
+        loh_hmm_note = loh_note
     else:
         report = scan(
             variants,
@@ -145,6 +158,18 @@ def analyse(
             loh_note = report.summary
         else:
             loh_note = f"LOH not assessed: {report.refusal}"
+
+        hmm = scan_hmm(
+            variants,
+            species,
+            contig_lengths=read_report.contig_lengths or None,
+            covered_regions=covered.regions,
+        )
+        loh_hmm_usable = hmm.usable
+        loh_hmm_note = hmm.summary
+        if hmm.usable:
+            loh_bp_hmm = hmm.expected_loh_bp
+            loh_hmm_false = hmm.expected_false_bp
 
     phase = phase_analyse(variants)
     calls, _ = annotate(variants, index, loh=loh_map)
@@ -165,6 +190,10 @@ def analyse(
         loh_tracts=loh_tracts,
         loh_usable=loh_usable,
         loh_note=loh_note,
+        loh_bp_hmm=loh_bp_hmm,
+        loh_hmm_usable=loh_hmm_usable,
+        loh_hmm_note=loh_hmm_note,
+        loh_hmm_expected_false_bp=loh_hmm_false,
         phase_available=not transitions.phase_unavailable,
         note=(
             f"{read_report.no_af} variant(s) without a measured allele fraction"
@@ -173,7 +202,12 @@ def analyse(
         ),
     )
     return SampleAnalysis(
-        metrics=metrics, calls=calls, loh_map=loh_map, phase=phase
+        metrics=metrics,
+        calls=calls,
+        loh_map=loh_map,
+        phase=phase,
+        covered_regions=covered.regions,
+        contig_lengths=read_report.contig_lengths or {},
     )
 
 

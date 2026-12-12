@@ -2,19 +2,19 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-523%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-584%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-unreleased-orange)
 
-> **Status: unreleased, and not yet published anywhere.** The library works
+> **Status: preparing the v1.0.0 release.** The library works
 > end to end — VCF reading, gene-name resolution, zygosity, LOH, compound
 > heterozygosity, annotation against FungAMR, and reporting — and has been
 > run on real sequencing data from public isolates, where it reproduced a
-> published LOH finding from raw reads. Nothing is on PyPI, there is no tag,
-> and the API should be treated as unstable.
+> published LOH finding from raw reads. Public release and journal submission
+> remain in progress; the API should be treated as pre-release.
 >
 > Read [CHANGELOG.md](CHANGELOG.md) for what exists and, in particular, for
 > the known limits, and [STRATEGY.md](STRATEGY.md) for what is still missing
@@ -42,7 +42,14 @@ homozygous form**. Clinical isolates carry a heterozygous SNP roughly every 267
 bases. Calling it as haploid is not a simplification; it is wrong by
 construction.
 
-And the zygosity state itself carries the phenotype. A **heterozygous** ERG251
+The zygosity state determines opposite phenotypic consequences.
+A **heterozygous** ERG251 nonsense variant has been associated with azole
+tolerance in clinical bloodstream isolates, while **homozygous** ERG251 loss
+of function has been associated with impaired biofilm formation, decreased
+virulence and decreased fitness without drug. These opposing consequences
+highlight why zygosity must be preserved end-to-end, never silently
+collapsed. In a serial cohort context, the direction of association between
+zygosity and phenotype is a measurable — not yet proved — relationship.
 nonsense variant drives azole tolerance in a clinical bloodstream isolate,
 while **homozygous** ERG251 loss of function causes impaired biofilm formation
 and reduced virulence. Collapsing het to hom does not lose precision — it can
@@ -51,22 +58,27 @@ invert the meaning of the call.
 ## What it does
 
 `mycoamr` starts where variant calling ends and stops before clinical
-interpretation. It is a layer, not a pipeline.
+interpretation. It is a layer, not a pipeline. The convenience API annotates
+one VCF; LOH scanning and phasing are separate analysis steps and are not
+silently implied by this function.
 
 ```python
 import mycoamr as ma
 
-db     = ma.databases.load("fungamr")
-sample = ma.read_vcf("isolate_120.vcf", species="Candida albicans", ploidy=2)
-calls  = ma.annotate(sample, db)
-
-calls.heterozygous()   # the subset other tools collapse, drop or never see
-calls.novel()          # variants no database describes — a real result
-calls.provenance()     # audit trail, for ISO verification
+result = ma.annotate_vcf(
+    "isolate_120.vcf",
+    species="Candida albicans",
+    declared_ploidy=2,
+)
+result["calls"]        # calls, zygosity, allele fraction and caveats
+result["provenance"]   # database release and zygosity thresholds
 ```
 
-Each step is independently callable and testable. That modularity is not
-aesthetic: ISO-standard verification by clinical laboratories requires it.
+`declared_ploidy` is provenance only; it does not override VCF genotypes or
+measured allele fractions. The API does not perform alignment, variant
+calling. Set `loh=True` with an optional BED/depth coverage file to add
+genome-wide LOH scanning, and `phase=True` to assess compound heterozygosity.
+The R API exposes the same options and output structure.
 
 ## Design decisions
 
@@ -112,7 +124,8 @@ bwa mem -> samtools sort -> bcftools mpileup/call -> bcftools csq -> mycoamr
 On *C. albicans* SC5314 (`SRR1635038`, 25.8x, 85,326 variants):
 
 - allele fraction measured for **100%** of variants from `FORMAT/AD`
-- heterozygous density **1 per 171 bp** against a literature figure of ~267
+- heterozygous density ~1 per 267 bp (approximately 1 per 171 bp in this isolate),
+consistent with literature estimates of ~1 per 267 bases for C. albicans
 - the NCBI reference calls the echinocandin target **`GSC1`**, not FKS1, and
   calls FCY1 `FCA1`; both resolved, so 22 variants that would otherwise have
   matched nothing were matched
@@ -138,20 +151,32 @@ correction. `python -m mycoamr.cohort --results <dir>` (repeat `--results` to
 combine batches) executes it and records
 the plan's SHA-256 in the output, so a later edit cannot pass as the original.
 
+Version 1.1 adds prediction 3's internal control: resistance loci inside LOH
+tracts versus chromosome-matched positions in the same genomes
+(`mycoamr.cohort.enrichment`). It is one pre-specified one-sided test,
+reported separately and **not** part of the BH family.
+
 Validation is separate from analysis and deliberately adversarial:
 
 - `data/truth_set.tsv` labels a susceptible reference, a susceptible
   progenitor and its resistant descendant, and a stably resistant pair;
   `examples/evaluate_truth_set.py` reports precision/recall and the false
   positives on the negatives.
-- `examples/orthogonal_validation.py` re-calls one BAM with FreeBayes and GATK
-  and reports genotype concordance, rather than trusting one caller.
+- `examples/orthogonal_validation.py` re-calls one BAM with an orthogonal
+  caller (FreeBayes, optionally GATK) and reports genotype concordance,
+  rather than trusting one caller.
 - `examples/synthetic_calibration.py` plants a known LOH tract and simulates
   reads at known allele fractions and depths, so the detection limits are
   measured rather than assumed.
 
-Read-backed phasing remains a lower bound until the four retained BAMs are
-phased locally; the notebook's `KEEP_BAMS` list is what makes that possible.
+Read-backed phasing has now been run on the four retained BAMs. It resolved
+3 of 7 compound-heterozygous genes in patient 9's progenitor (1002), 2 of 4
+in each patient-42 isolate, and none in the resistant 3795; every resolved
+pair was cis, so no wild-type copy was lost by phase in these genes. Genes
+with a pair beyond the ~300 bp fragment reach stay unresolved and are
+reported as such, not guessed. `examples/phase_recovery.py` prints the
+before/after table. `data/validation/README.md` lists every artifact and
+what it does not show.
 
 ## Install
 
@@ -191,6 +216,19 @@ for call in calls:
 ```
 
 Other commands: `mycoamr panel`, `mycoamr db`, `mycoamr thresholds`.
+
+With `--loh` (and optionally `--coverage`), the report adds an `LOH EXPOSURE`
+section: each resistance call is ranked by how close it sits to the isolate's
+own LOH tracts, with the local LOH density and its enrichment over the genome.
+
+```bash
+mycoamr annotate isolate.vcf --species "Candida albicans" --loh \
+    --coverage isolate.cov.bed
+```
+
+The distance is descriptive, not a probability: a tract boundary can be
+stable, and the report says so. `--phase` adds cis/trans resolution for
+compound heterozygotes.
 
 ### Worked example
 
@@ -233,6 +271,44 @@ Four things happened here that a conventional pipeline would not have shown:
 
 Every report ends with a `WHAT THIS RESULT DOES NOT SHOW` section, generated
 from what actually happened in that run.
+
+## R interface
+
+The R package uses the same Python implementation as the CLI and Python API:
+
+From the repository root, install the Python package into the environment R
+will use:
+
+```bash
+python -m pip install .
+```
+
+Then configure R to use that Python and install the local R package:
+
+```r
+install.packages("reticulate")
+reticulate::use_python("/absolute/path/to/python", required = TRUE)
+install.packages("r/mycoamr", repos = NULL, type = "source")
+
+library(mycoamr)
+calls <- annotate_vcf(
+  "isolate.vcf",
+  species = "Candida albicans",
+  declared_ploidy = 2,
+  phase = TRUE,
+  loh = TRUE,
+  coverage_path = "isolate.coverage.bed",
+  coverage_format = "bed"
+)
+str(calls)
+```
+
+The source package is in [`r/mycoamr`](r/mycoamr).
+The shared Python/R golden-output tests run from the same fixture set. The R
+package exposes the same optional LOH, coverage and phase analyses as Python.
+LOH requires a genome-wide VCF; coverage is recommended to distinguish LOH
+from regions without mapped reads. Unphased compound variants remain
+unresolved rather than being guessed.
 
 ## Licensing
 

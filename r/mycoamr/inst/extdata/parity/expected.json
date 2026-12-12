@@ -1,0 +1,67 @@
+{
+  "annotation_summary": {
+    "calls_out": 1,
+    "caveats": {
+      "heterozygous_evidence_gap": 1
+    },
+    "heterozygous": 1,
+    "matched": 1,
+    "no_protein_consequence": 0,
+    "novel_in_known_gene": 0,
+    "novel_in_panel_gene_absent_from_db": 0,
+    "skipped_gene_not_of_interest": 0,
+    "systematic_ids_unmatchable": 0,
+    "variants_in": 1,
+    "zygosity_unknown": 0
+  },
+  "calls": [
+    {
+      "af_measured": "true",
+      "af_source": "FORMAT/AD",
+      "allele_fraction": "0.5000",
+      "alt": "T",
+      "best_confidence": "1",
+      "caveats": "heterozygous_evidence_gap",
+      "chrom": "chr5",
+      "drugs": "Fluconazole",
+      "evidence_direction": "resistance",
+      "filter": "PASS",
+      "gene": "ERG11",
+      "gene_as_called": "ERG11",
+      "genotype": "0/1",
+      "in_loh_tract": "false",
+      "mutation": "Y132F",
+      "n_records": "1",
+      "novel": "false",
+      "pos": "1000",
+      "ref": "A",
+      "zygosity": "het"
+    }
+  ],
+  "declared_ploidy": 2,
+  "isolate": "PARITY",
+  "provenance": {
+    "database": "parity-fixture",
+    "database_release": "sha256:21e508373d961aeba7181c35d7c2c91651dab9b75b185e58c6dbe3762a91f481",
+    "vcf": "<VCF>",
+    "zygosity_thresholds": {
+      "het_max": 0.85,
+      "het_min": 0.15,
+      "hom_alt_min": 0.98,
+      "hom_ref_max": 0.05,
+      "source": "Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 (variant calling); values read from preprint bioRxiv 2025.10.27.684856"
+    }
+  },
+  "species": "Candida albicans",
+  "vcf_summary": {
+    "allele_fraction_sources": {
+      "FORMAT/AD": 1
+    },
+    "filtered_out": 0,
+    "measured_af_coverage": 1.0,
+    "multiallelic_sites": 0,
+    "sites": 1,
+    "variants": 1,
+    "without_measured_af": 0
+  }
+}
