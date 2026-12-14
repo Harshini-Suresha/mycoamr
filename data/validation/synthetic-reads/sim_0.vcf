@@ -1,0 +1,38 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##bcftoolsVersion=1.25+htslib-1.25
+##bcftoolsCommand=mpileup -f data/reference/calb.fa -a AD,DP -q 20 -Q 20 -Ou data/validation/synthetic-reads/sim_0.bam
+##reference=file://data/reference/calb.fa
+##contig=<ID=NC_032089.1,length=3188341>
+##contig=<ID=NC_032090.1,length=2231883>
+##contig=<ID=NC_032091.1,length=1799298>
+##contig=<ID=NC_032092.1,length=1603259>
+##contig=<ID=NC_032093.1,length=1190845>
+##contig=<ID=NC_032094.1,length=1033292>
+##contig=<ID=NC_032095.1,length=949511>
+##contig=<ID=NC_032096.1,length=2286237>
+##ALT=<ID=*,Description="Represents allele(s) other than observed.">
+##INFO=<ID=INDEL,Number=0,Type=Flag,Description="Indicates that the variant is an INDEL.">
+##INFO=<ID=IDV,Number=1,Type=Integer,Description="Maximum number of raw reads supporting an indel">
+##INFO=<ID=IMF,Number=1,Type=Float,Description="Maximum fraction of raw reads supporting an indel">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Raw read depth">
+##INFO=<ID=VDB,Number=1,Type=Float,Description="Variant Distance Bias for filtering splice-site artefacts in RNA-seq data (bigger is better)",Version="3">
+##INFO=<ID=RPBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Read Position Bias (closer to 0 is better)">
+##INFO=<ID=MQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality Bias (closer to 0 is better)">
+##INFO=<ID=BQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Base Quality Bias (closer to 0 is better)">
+##INFO=<ID=MQSBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality vs Strand Bias (closer to 0 is better)">
+##INFO=<ID=SCBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Soft-Clip Length Bias (closer to 0 is better)">
+##INFO=<ID=SGB,Number=1,Type=Float,Description="Segregation based metric, http://samtools.github.io/bcftools/rd-SegBias.pdf">
+##INFO=<ID=MQ0F,Number=1,Type=Float,Description="Fraction of MQ0 reads (smaller is better)">
+##FORMAT=<ID=PL,Number=G,Type=Integer,Description="List of Phred-scaled genotype likelihoods">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Number of high-quality bases">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths (high-quality bases)">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Allele count in genotypes for each ALT allele, in the same order as listed">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+##INFO=<ID=DP4,Number=4,Type=Integer,Description="Number of high-quality ref-forward , ref-reverse, alt-forward and alt-reverse bases">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="Average mapping quality">
+##bcftools_callVersion=1.25+htslib-1.25
+##bcftools_callCommand=call -mv -Ov -o data/validation/synthetic-reads/sim_0.vcf; Date=Sat Dec 12 00:34:05 2026
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	data/validation/synthetic-reads/sim_0.bam
+NC_032089.1	501	.	T	A	228.21	.	DP=100;VDB=0.901741;SGB=-0.693147;RPBZ=-0.253101;MQBZ=0;MQSBZ=0;BQBZ=0;SCBZ=0;MQ0F=0;AC=2;AN=2;DP4=3,2,47,48;MQ=60	GT:PL:DP:AD	1/1:255,117,0:100:5,95

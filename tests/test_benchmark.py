@@ -154,6 +154,8 @@ def test_truth_counts_caveated_match_as_true_negative():
     assert report.variant_fp == 0
     assert report.variant_tn == 1
     assert report.caveated_baits == 1
+    assert report.baseline_fp == 1
+    assert report.baseline_tn == 0
 
 
 def test_sensitivity_only_record_is_never_asserted_resistance():
@@ -271,6 +273,7 @@ def test_drug_scoped_assertion_respects_conflict_for_the_named_drug():
         truth, {"r1": Observed(run="r1", calls=(view(call),))}
     )
     assert report.variant_fn == 1
+    assert report.baseline_tp == 1
 
 
 def test_truth_file_isolate_rows_name_a_real_metric():

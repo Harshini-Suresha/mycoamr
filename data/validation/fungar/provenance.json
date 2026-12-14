@@ -1,0 +1,66 @@
+{
+  "comparison_date": "2026-12-13",
+  "tool": {
+    "name": "FUNGAR",
+    "version": "2.0.3",
+    "repository": "https://github.com/resgen-br/fungar",
+    "commit": "863be4ddb258bec60bcc919915c85088b883e32a"
+  },
+  "mycoamr": {
+    "version": "0.1.0",
+    "fungamr_release": "FungAMR_070425"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "diamond": "2.1.24",
+    "pandas": "3.1.2",
+    "samtools": "1.25"
+  },
+  "database": {
+    "species": "Candida_albicans",
+    "protein_db": "Candida_albicans_db.dmnd",
+    "protein_db_sha256": "9d4806554feb74b0548e862a8c9bcd4ddac425aabed647ba4a28046699e075ba",
+    "mutations_csv": "Candida_albicans_gene_mutations.csv",
+    "mutations_csv_sha256": "f9a1444de812979ccb2e3633e9ec1a0ba9cabe98ae0902038f95e12c634743e0",
+    "mutation_rows": 23453
+  },
+  "parameters": {
+    "min_support": 3,
+    "genetic_code": 12,
+    "min_orf": 20,
+    "min_query_cover": 10,
+    "min_pident": 95,
+    "require_both_mates": true,
+    "threads": 8
+  },
+  "input": {
+    "source": "data/batch4/bam",
+    "accessions": [
+      "SRR1544621",
+      "SRR1542425",
+      "SRR1544598",
+      "SRR1544616"
+    ],
+    "layout": "paired-end",
+    "read_length_bp": 101,
+    "bam_reads": {
+      "SRR1544621": 13901062,
+      "SRR1542425": 13993680,
+      "SRR1544598": 13998504,
+      "SRR1544616": 13996510
+    },
+    "conversion": "samtools collate -@ 8 -O -u BAM | samtools fastq -@ 8 -f 1 -F 0x900 -1 R1.fastq.gz -2 R2.fastq.gz -0 /dev/null -s /dev/null -",
+    "conversion_note": "BAMs are coordinate-sorted; collating before fastq prevents the singleton loss seen when fastq is run directly on a coordinate-sorted BAM."
+  },
+  "commands": {
+    "template": "fungar -id {accession} -sp Candida_albicans -1 {accession}_R1.fastq.gz -2 {accession}_R2.fastq.gz -o {accession} -d database -c 8 --min-support 3 -code 12",
+    "sensitivity_code1": "fungar -id SRR1544621 -sp Candida_albicans -1 SRR1544621_R1.fastq.gz -2 SRR1544621_R2.fastq.gz -o SRR1544621_code1 -d database -c 8 --min-support 3 -code 1"
+  },
+  "notes": [
+    "Genetic code 12 is the Candida albicans nuclear code (CTG = Ser), recommended by CGD rather than FUNGAR's default code 1.",
+    "The runs used no explicit -orf or --min-query-cover flags. The v2.0.3 script sets MIN_ORF=20 and MIN_QUERY_COVER=10 internally, and the generated HTML reports those effective values, although --help states defaults of 10 and 20 respectively.",
+    "FUNGAR passes -orf directly to DIAMOND --min-orf, whose unit is amino acids, while the README labels -orf in nucleotides.",
+    "The code-1 sensitivity run recovered the same substitutions for SRR1544621 as the primary code-12 run: six raw database entries, five after collapsing the Cyp51 and Erg11 K143R synonyms.",
+    "ChroQueTas was not run because it requires assemblies or proteomes; the retained inputs are reads and BAMs."
+  ]
+}

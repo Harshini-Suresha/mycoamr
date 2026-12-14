@@ -1,0 +1,111 @@
+{
+  "generated": "2026-12-14T21:02:30+00:00",
+  "protocol": {
+    "path": "data/validation/atlas_negative_controls_protocol.md",
+    "sha256": "198fde24cc21306cc1b77f52dc90608c5fbfad1fe2ac16a0fa2ea061ebfc5548"
+  },
+  "inputs": {
+    "atlas": "atlas_windows.tsv.gz",
+    "atlas_sha256": "4b1cc3abee4443783ad7194cb71625eae056eb154ec018c23fbe1d1983c1b8d0",
+    "gff": "data/reference/calb.gff",
+    "gff_sha256": "18c30038a4bac1aec2af44c6889aaf538e8e783dc40a4e9e24b678850e72abac"
+  },
+  "parameters": {
+    "min_recurrent_runs": 5,
+    "min_assessed_runs": 3,
+    "min_loh_runs": 2,
+    "min_het_runs": 2,
+    "permutations": 10000,
+    "seed": 20261214
+  },
+  "window_universe": {
+    "runs": 42,
+    "windows": 1432,
+    "polymorphic_windows": 814
+  },
+  "recurrence_permutation": {
+    "observed": 814,
+    "null_mean": 1366.9478,
+    "null_median": 1367.0,
+    "null_q95": 1379,
+    "null_min": 1337,
+    "null_max": 1392,
+    "fold_over_null_mean": 0.5954872600109529,
+    "p": 0.00019998000199980003,
+    "p_upper": 1.0,
+    "p_lower": 9.999000099990002e-05,
+    "two_sided": true,
+    "permutations": 10000,
+    "seed": 20261214
+  },
+  "panel_enrichment": {
+    "panel_genes": [
+      "CDR1",
+      "CDR2",
+      "ERG11",
+      "ERG251",
+      "ERG3",
+      "ERG6",
+      "FCY1",
+      "FCY2",
+      "FKS1",
+      "FUR1",
+      "MDR1",
+      "MRR1",
+      "TAC1",
+      "UPC2"
+    ],
+    "panel_genes_in_annotation": [
+      "CDR1",
+      "CDR2",
+      "ERG11",
+      "ERG251",
+      "ERG3",
+      "ERG6",
+      "FCY1",
+      "FCY2",
+      "FKS1",
+      "FUR1",
+      "MDR1",
+      "MRR1",
+      "TAC1",
+      "UPC2"
+    ],
+    "panel_windows": 19,
+    "non_panel_recurrent_windows": 1413,
+    "panel_loh_rate": 0.12437185929648241,
+    "non_panel_loh_rate": 0.10602397330245862,
+    "observed_rate_delta": 0.018347885994023788,
+    "null_mean_rate_delta": 0.021684066898546406,
+    "p_rate_delta": 0.5396460353964604,
+    "p_rate_delta_holm": 1.0,
+    "panel_polymorphic_windows": 12,
+    "null_mean_polymorphic": 11.8125,
+    "p_polymorphic": 0.5722427757224278,
+    "p_polymorphic_holm": 1.0,
+    "matching": {
+      "exact": 19,
+      "adjacent_runs": 0,
+      "same_contig": 0,
+      "skipped": 0
+    },
+    "permutations": 10000,
+    "seed": 20261215,
+    "panel_gene_hits": {
+      "CDR1": 2,
+      "CDR2": 2,
+      "ERG11": 1,
+      "ERG251": 1,
+      "ERG3": 1,
+      "ERG6": 1,
+      "FCY1": 1,
+      "FCY2": 1,
+      "FKS1": 2,
+      "FUR1": 1,
+      "MDR1": 1,
+      "MRR1": 2,
+      "TAC1": 1,
+      "UPC2": 2
+    }
+  }
+}

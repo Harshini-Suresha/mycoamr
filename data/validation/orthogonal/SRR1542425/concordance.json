@@ -1,0 +1,25 @@
+{
+  "bam": "data/batch4/bam/SRR1542425.bam",
+  "reference": "data/reference/calb.fa",
+  "primary": "data/batch4/vcf/SRR1542425.csq.vcf.gz",
+  "callers": [
+    "freebayes"
+  ],
+  "comparisons": {
+    "primary_vs_freebayes": {
+      "sites_first": 108233,
+      "sites_second": 117586,
+      "shared": 72492,
+      "only_first": 35741,
+      "only_second": 45094,
+      "exact_genotype_shared": 72380,
+      "exact_genotype_rate": 0.9984550019312476,
+      "allele_level_shared": 72380,
+      "allele_level_rate": 0.9984550019312476,
+      "heterozygous_first": 100898,
+      "heterozygous_second": 90597,
+      "af_pairs": 72492,
+      "af_spearman": 0.9251949379070427
+    }
+  }
+}

@@ -1,0 +1,35 @@
+==============================================================================
+PAIRED ISOLATE COMPARISON
+==============================================================================
+
+                                                580                     2501
+------------------------------------------------------------------------------
+  variants                                  165,102                  161,114
+  heterozygous                              105,487                   98,391
+  homozygous alt                             53,138                   56,115
+  median het / 10 kb                             66                       60
+  LOH tracts                                     17                       24
+  LOH bp                                  1,786,237                2,416,237
+  coverage-uncertain                              0                        0
+  resistance matches                              1                        1
+  homozygous by LOH                               1                        5
+  compound-het genes                              4                        3
+
+==============================================================================
+IS EACH LOCUS INSIDE AN LOH TRACT?
+==============================================================================
+  gene   contig           position             580          2501   acquired?
+  MRR1   NC_032091.1       1329263           False          True   ACQUIRED   (arm R)
+  CDR1   NC_032091.1       1146045           False         False   absent in both   (arm R)
+  CDR2   NC_032091.1       1047887           False         False   absent in both   (arm R)
+  ERG11  NC_032093.1        148115           False          True   ACQUIRED   (arm L)
+  TAC1   NC_032093.1        416400           False         False   absent in both   (arm L)
+
+==============================================================================
+CALLS GAINED IN THE LATER ISOLATE
+==============================================================================
+  [NOVEL] CDR1     D1104N     het      AF=0.33
+  [NOVEL] CDR1     G521S      hom_alt  AF=1.00
+  [NOVEL] RLM1     Q494R      het      AF=0.17
+  [NOVEL] RLM1     Q504L      het      AF=0.24
+==============================================================================

@@ -1,0 +1,91 @@
+[{"stream_name":"stderr","time":15.262301544,"data":"0.01s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":15.262391984,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":15.262399667,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":15.262404121,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":16.409911978,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":16.410132954,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":16.41014183,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":16.410146499,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.237912739,"data":"repair: 5 isolates\n"}
+,{"stream_name":"stdout","time":18.23809605,"data":"SRR1548198 SRR1548201 SRR1548205 SRR1548207 SRR1548333\n"}
+,{"stream_name":"stdout","time":46.614183972,"data":"\r\n"}
+,{"stream_name":"stdout","time":46.614232421,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":46.614245615,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":46.765899919,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":46.882520331,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":47.779215121,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":63.292137462,"data":"indexed in 16s\n"}
+,{"stream_name":"stdout","time":63.292188352,"data":"8 contigs\n"}
+,{"stream_name":"stdout","time":63.473010008,"data":"[1/5] SRR1548198\n"}
+,{"stream_name":"stdout","time":1994.987871696,"data":"  SRR1548198: depth 89.81x, 104855 variants, 46272 annotated, 1424 covered windows, 32.2 min\n"}
+,{"stream_name":"stdout","time":1994.988012439,"data":"[2/5] SRR1548201\n"}
+,{"stream_name":"stdout","time":3349.592790015,"data":"  SRR1548201: depth 97.89x, 90274 variants, 40419 annotated, 1235 covered windows, 22.6 min\n"}
+,{"stream_name":"stdout","time":3349.592885221,"data":"[3/5] SRR1548205\n"}
+,{"stream_name":"stdout","time":4587.208881386,"data":"  SRR1548205: depth 91.33x, 103046 variants, 45706 annotated, 1424 covered windows, 20.6 min\n"}
+,{"stream_name":"stdout","time":4587.209007266,"data":"[4/5] SRR1548207\n"}
+,{"stream_name":"stdout","time":4864.601039383,"data":"  FAILED: failed: gzip -t /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":4864.601090459,"data":"\n"}
+,{"stream_name":"stdout","time":4864.601097662,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--crc error\n"}
+,{"stream_name":"stdout","time":4864.601104614,"data":"\n"}
+,{"stream_name":"stdout","time":4864.601110833,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--length error\n"}
+,{"stream_name":"stdout","time":4864.601117266,"data":"\n"}
+,{"stream_name":"stdout","time":4864.601123424,"data":"[5/5] SRR1548333\n"}
+,{"stream_name":"stderr","time":4864.747003322,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4864.747045886,"data":"  File \"/tmp/ipykernel_16/317192742.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4864.747052421,"data":"    rec = process(run)\n"}
+,{"stream_name":"stderr","time":4864.747135008,"data":"RuntimeError: failed: gzip -t /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":4864.747139929,"data":"\n"}
+,{"stream_name":"stderr","time":4864.747143418,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--crc error\n"}
+,{"stream_name":"stderr","time":4864.747146886,"data":"\n"}
+,{"stream_name":"stderr","time":4864.747150049,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--length error\n"}
+,{"stream_name":"stderr","time":4864.747153418,"data":"\n"}
+,{"stream_name":"stderr","time":4864.747156548,"data":"\n"}
+,{"stream_name":"stderr","time":4864.747159798,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4864.74716319,"data":"  File \"/tmp/ipykernel_16/317192742.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4864.747166776,"data":"    rec = process(run)\n"}
+,{"stream_name":"stderr","time":4864.74717312,"data":"RuntimeError: failed: gzip -t /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":4864.747176513,"data":"\n"}
+,{"stream_name":"stderr","time":4864.74717964,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--crc error\n"}
+,{"stream_name":"stderr","time":4864.747183129,"data":"\n"}
+,{"stream_name":"stderr","time":4864.747186252,"data":"gzip: /kaggle/temp/SRR1548207/SRR1548207_1.fastq.gz.part: invalid compressed data--length error\n"}
+,{"stream_name":"stderr","time":4864.747189659,"data":"\n"}
+,{"stream_name":"stdout","time":6720.423752968,"data":"  SRR1548333: depth 88.26x, 104712 variants, 46311 annotated, 1424 covered windows, 30.9 min\n"}
+,{"stream_name":"stdout","time":6720.423893514,"data":"\n"}
+,{"stream_name":"stdout","time":6720.423906609,"data":"done: 4 logged, 1 failed\n"}
+,{"stream_name":"stdout","time":6720.423913987,"data":"failed: SRR1548207\n"}
+,{"stream_name":"stdout","time":6720.565728642,"data":"run             mean depth  genome covered   variants\n"}
+,{"stream_name":"stdout","time":6720.565959628,"data":"SRR1548201           97.89          86.5%      90274  \u003c-- genome-wide LOH NOT usable\n"}
+,{"stream_name":"stdout","time":6720.565968518,"data":"SRR1548198           89.81          99.7%     104855\n"}
+,{"stream_name":"stdout","time":6720.565973597,"data":"SRR1548205           91.33          99.7%     103046\n"}
+,{"stream_name":"stdout","time":6720.565978605,"data":"SRR1548333           88.26          99.7%     104712\n"}
+,{"stream_name":"stdout","time":6720.565983567,"data":"\n"}
+,{"stream_name":"stdout","time":6720.565988431,"data":"4 isolate(s) logged\n"}
+,{"stream_name":"stdout","time":6720.565994873,"data":"  below 95% genome covered: SRR1548201\n"}
+,{"stream_name":"stdout","time":6720.566001219,"data":"  below 40x mean depth:        none\n"}
+,{"stream_name":"stdout","time":6720.56600646,"data":"\n"}
+,{"stream_name":"stdout","time":6720.566011476,"data":"--------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":6720.566016579,"data":"Coverage, not mean depth, is the figure that matters here.\n"}
+,{"stream_name":"stdout","time":6720.566021751,"data":"\n"}
+,{"stream_name":"stdout","time":6720.566026621,"data":"Ford isolate 3731 reported the HIGHEST mean depth of its group, 97.9x, while\n"}
+,{"stream_name":"stdout","time":6720.566031708,"data":"having adequate depth over only 78.3% of the genome. Its depth was simply\n"}
+,{"stream_name":"stdout","time":6720.56603694,"data":"very unevenly distributed. Had the mean been trusted, it would have\n"}
+,{"stream_name":"stdout","time":6720.566060262,"data":"contributed a 4.07 Mb loss-of-heterozygosity figure to the cohort with about\n"}
+,{"stream_name":"stdout","time":6720.566071476,"data":"3 Mb of that lying where absence of heterozygous calls means nothing.\n"}
+,{"stream_name":"stdout","time":6720.566075091,"data":"\n"}
+,{"stream_name":"stdout","time":6720.566077829,"data":"For each isolate flagged above:\n"}
+,{"stream_name":"stdout","time":6720.566080608,"data":"  - do NOT use its genome-wide LOH total;\n"}
+,{"stream_name":"stdout","time":6720.566083462,"data":"  - its calls at specific loci may still be fine. Check that the locus sits\n"}
+,{"stream_name":"stdout","time":6720.566086357,"data":"    inside a covered window in its .cov.bed before relying on it, the way\n"}
+,{"stream_name":"stdout","time":6720.566089176,"data":"    MRR1, CDR1, CDR2, ERG11 and TAC1 were each checked for patient 42.\n"}
+,{"stream_name":"stdout","time":6720.566092096,"data":"--------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":6720.733835854,"data":"20M\t/kaggle/working/vcf\r\n"}
+,{"stream_name":"stdout","time":6720.8781084,"data":"8\r\n"}
+,{"stream_name":"stderr","time":6727.242487583,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6727.242531315,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6727.65546054,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6727.655585281,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6728.891744493,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":6729.009166336,"data":"[NbConvertApp] Writing 35356 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":6732.734072366,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6733.666393951,"data":"[NbConvertApp] Writing 352977 bytes to __results__.html\n"}
+]

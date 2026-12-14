@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FUNGAR Report — SRR1548194</title>
+<meta name="description" content="FUNGAR antifungal resistance report for sample SRR1548194 (Candida albicans)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --surface2:  #21262d;
+    --border:    #30363d;
+    --text:      #e6edf3;
+    --text-muted:#7d8590;
+    --accent:    #3fb950;
+    --accent2:   #58a6ff;
+    --header-h:  64px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.6;
+  }
+  /* ---- header ---- */
+  header{
+    position:sticky;top:0;z-index:100;
+    height:var(--header-h);
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 2rem;
+  }
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+  .logo .mushroom{font-size:1.4rem}
+  .logo .ver{font-size:.7rem;font-weight:500;color:var(--accent);background:rgba(63,185,80,.12);padding:2px 7px;border-radius:20px;border:1px solid rgba(63,185,80,.3)}
+  .header-meta{font-size:.8rem;color:var(--text-muted)}
+  .btn-print{
+    cursor:pointer;background:transparent;border:1px solid var(--border);
+    color:var(--text-muted);padding:6px 14px;border-radius:8px;font-size:.8rem;
+    transition:all .2s;
+  }
+  .btn-print:hover{border-color:var(--accent2);color:var(--accent2)}
+
+  /* ---- layout ---- */
+  main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+  /* ---- hero ---- */
+  .hero{
+    background:linear-gradient(135deg,rgba(63,185,80,.06) 0%,rgba(88,166,255,.06) 100%);
+    border:1px solid var(--border);border-radius:16px;
+    padding:2rem 2.5rem;margin-bottom:2rem;
+  }
+  .hero h1{font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+  .hero h1 em{font-style:normal;color:var(--accent2)}
+  .hero .subtitle{color:var(--text-muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+  .hero .subtitle span{display:flex;align-items:center;gap:.35rem}
+  .hero .subtitle .icon{color:var(--accent)}
+
+  /* ---- stat cards ---- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.25rem 1.5rem;transition:border-color .2s;
+  }
+  .card:hover{border-color:var(--accent2)}
+  .card .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:.4rem}
+  .card .value{font-size:2rem;font-weight:700;line-height:1.1}
+  .card .sub{font-size:.75rem;color:var(--text-muted);margin-top:.3rem}
+
+  /* ---- sections ---- */
+  section{margin-bottom:2.5rem}
+  .section-title{
+    font-size:1.05rem;font-weight:600;margin-bottom:1rem;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .section-title .icon{color:var(--accent)}
+
+  /* ---- tables ---- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  thead{background:var(--surface2)}
+  th{padding:.75rem 1rem;text-align:left;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);white-space:nowrap}
+  td{padding:.7rem 1rem;border-top:1px solid var(--border);vertical-align:middle}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:var(--surface2);padding:2px 5px;border-radius:4px;color:var(--accent2)}
+  .empty-row{text-align:center;padding:2rem!important;color:var(--text-muted)}
+
+  /* ---- support bar ---- */
+  .support-bar-wrap{display:flex;align-items:center;gap:.5rem}
+  .support-bar{display:inline-block;height:8px;border-radius:4px;min-width:4px;transition:width .4s}
+  .support-num{font-weight:600;font-size:.85rem;white-space:nowrap}
+
+  /* ---- badges ---- */
+  .drug-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.72rem;font-weight:600;white-space:nowrap}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.72rem;font-weight:600}
+  .badge-clinical   {background:rgba(34,197,94,.15); color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+  .badge-agri       {background:rgba(234,179,8,.15);  color:#eab308;border:1px solid rgba(234,179,8,.3)}
+  .badge-both       {background:rgba(99,102,241,.15); color:#818cf8;border:1px solid rgba(99,102,241,.3)}
+  .badge-unknown    {background:rgba(107,114,128,.15);color:#9ca3af;border:1px solid rgba(107,114,128,.3)}
+
+  /* ---- chart ---- */
+  .chart-wrap{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.5rem;position:relative;height:320px;
+  }
+
+  /* ---- legend ---- */
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.78rem;color:var(--text-muted);margin-bottom:1rem}
+  .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.25rem;vertical-align:middle}
+
+  /* ---- params box ---- */
+  .params-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.25rem 1.5rem;font-size:.82rem;color:var(--text-muted);
+    display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+  }
+  .params-box span{display:flex;flex-direction:column;gap:.1rem}
+  .params-box strong{color:var(--text);font-size:.88rem}
+
+  /* ---- warnings box ---- */
+  .warning-box{
+    background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.3);border-radius:12px;
+    padding:1rem 1.25rem;font-size:.85rem;
+  }
+  .warning-box h4{color:#eab308;margin-bottom:.4rem;font-size:.88rem}
+  .warning-box ul{padding-left:1.2rem;color:var(--text-muted);line-height:1.8}
+
+  /* ---- footer ---- */
+  footer{
+    text-align:center;padding:1.5rem;border-top:1px solid var(--border);
+    color:var(--text-muted);font-size:.78rem;
+  }
+  footer a{color:var(--accent2);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  /* ---- details/summary ---- */
+  details summary{cursor:pointer;user-select:none;color:var(--accent2);font-size:.85rem;margin-bottom:.75rem}
+  details summary:hover{text-decoration:underline}
+
+  /* ---- print ---- */
+  @media print{
+    header{position:relative;background:#fff;color:#000;border-bottom:1px solid #ddd}
+    body{background:#fff;color:#000}
+    .btn-print{display:none}
+    .card,.hero,.chart-wrap,.table-wrap,.params-box{border:1px solid #ccc!important;background:#f9f9f9!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="mushroom">🍄</span>
+    <span>FUNGAR</span>
+    <span class="ver">v2.0.3</span>
+  </div>
+  <div class="header-meta">Report generated 2026-12-13 19:24</div>
+  <button class="btn-print" onclick="window.print()">🖨 Print / PDF</button>
+</header>
+
+<main>
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>🔬 Sample: <em>SRR1548194</em></h1>
+    <div class="subtitle">
+      <span><span class="icon">🍄</span><em>Candida albicans</em></span>
+      <span><span class="icon">📅</span>2026-12-13 19:24</span>
+      <span><span class="icon">⏱</span>Pipeline runtime: 100s</span>
+    </div>
+  </div>
+
+  <!-- stat cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="label">Mutations Detected</div>
+      <div class="value" style="color:var(--accent)">17</div>
+      <div class="sub">above min-support threshold</div>
+    </div>
+    <div class="card">
+      <div class="label">Genes Affected</div>
+      <div class="value" style="color:var(--accent2)">2</div>
+      <div class="sub">unique target genes</div>
+    </div>
+    <div class="card">
+      <div class="label">Supporting Pairs</div>
+      <div class="value">465</div>
+      <div class="sub">unique sequence fragments</div>
+    </div>
+    <div class="card">
+      <div class="label">Supporting Reads</div>
+      <div class="value">557</div>
+      <div class="sub">individual aligned mates</div>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <section>
+    <div class="section-title"><span class="icon">📊</span> Resistance Mutation Summary</div>
+    <div class="legend"><span class="legend-dot" style="background:#f97316"></span>Azole &nbsp; <span class="legend-dot" style="background:#06b6d4"></span>Echinocandin &nbsp; <span class="legend-dot" style="background:#ec4899"></span>Polyene &nbsp; <span class="legend-dot" style="background:#84cc16"></span>QoI Fungicide &nbsp; <span class="legend-dot" style="background:#a855f7"></span>SDHI &nbsp; <span class="legend-dot" style="background:#6b7280"></span>Other</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gene</th>
+            <th>Mutation</th>
+            <th>Position</th>
+            <th>Drug Class</th>
+            <th>Fungicide(s)</th>
+            <th>Source</th>
+            <th>Species</th>
+            <th>Read Support (Pairs / Reads)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td>341</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Brefeldin A</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#6b7280"></span><span class="support-num">45 pairs / 50 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td>341</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Fluconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">45 pairs / 50 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td>341</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Cerulenin</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#6b7280"></span><span class="support-num">45 pairs / 50 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td>140</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Fluconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">39 pairs / 49 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td>140</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Ketoconazole</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">39 pairs / 49 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td>140</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Posaconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">39 pairs / 49 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td>140</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Voriconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">39 pairs / 49 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td>140</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Itraconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">39 pairs / 49 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.E1020Q</code></td>
+              <td>1020</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Cerulenin</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#6b7280"></span><span class="support-num">23 pairs / 31 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.E1020Q</code></td>
+              <td>1020</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Brefeldin A</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#6b7280"></span><span class="support-num">23 pairs / 31 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.E1020Q</code></td>
+              <td>1020</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Fluconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,100px);background:#f97316"></span><span class="support-num">23 pairs / 31 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td>248</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Fluconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,72px);background:#f97316"></span><span class="support-num">18 pairs / 18 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td>248</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Cerulenin</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,72px);background:#6b7280"></span><span class="support-num">18 pairs / 18 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td>248</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Brefeldin A</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,72px);background:#6b7280"></span><span class="support-num">18 pairs / 18 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td>171</td>
+              <td><span class="drug-badge" style="background:rgba(249,115,22,0.12);color:#f97316;border:1px solid #f9731633">Azole</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Fluconazole</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,20px);background:#f97316"></span><span class="support-num">4 pairs / 5 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td>171</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Cerulenin</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,20px);background:#6b7280"></span><span class="support-num">4 pairs / 5 reads</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td>171</td>
+              <td><span class="drug-badge" style="background:rgba(107,114,128,0.12);color:#6b7280;border:1px solid #6b728033">Other</span></td>
+              <td style="max-width:220px;word-break:break-word;font-size:0.78rem">Brefeldin A</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td><span class="support-bar-wrap"><span class="support-bar" style="width:min(100%,20px);background:#6b7280"></span><span class="support-num">4 pairs / 5 reads</span></span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chart -->
+  
+  <section>
+    <div class="section-title"><span class="icon">📈</span> Supporting Pairs per Mutation</div>
+    <div class="chart-wrap">
+      <canvas id="supportChart"></canvas>
+    </div>
+  </section>
+  
+
+  <!-- Caveats -->
+  <section>
+    <div class="section-title"><span class="icon">⚠️</span> Interpretation Notes</div>
+    <div class="warning-box">
+      <h4>Important caveats</h4>
+      <ul>
+        <li>Mutations are classified as <strong>computationally detected</strong> based on short-read alignment. Biological confirmation (e.g. culture-based MIC, whole-gene sequencing) is required before clinical use.</li>
+        <li>Reads where the diagnostic residue falls <strong>outside the aligned region</strong> are not counted — check raw results for partial alignments.</li>
+        <li>Hits from <strong>closely related species</strong> sharing conserved protein regions may generate false positives. Verify the Subject Accession in the detailed results below.</li>
+        <li>Multiple ORFs and frameshifts within a single read are handled by DIAMOND; see the FUNGAR log for details.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Detailed results (collapsible) -->
+  <section>
+    <details>
+      <summary>▶ Show raw per-read alignments (up to 200 rows)</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Read ID</th>
+              <th>Gene</th>
+              <th>Mutation</th>
+              <th>Subject Accession</th>
+              <th>Strand</th>
+              <th>Source</th>
+              <th>Species</th>
+              <th>Alignment file</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.572849</td>
+              <td><strong>Erg3</strong></td>
+              <td><code>p.Y190X</code></td>
+              <td style="font-size:0.78rem">Q59VG6</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.1057463</td>
+              <td><strong>Upc2</strong></td>
+              <td><code>p.A643T</code></td>
+              <td style="font-size:0.78rem">Q59QC7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.1057463</td>
+              <td><strong>Upc2</strong></td>
+              <td><code>p.A643T</code></td>
+              <td style="font-size:0.78rem">Q59QC7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.1057463</td>
+              <td><strong>Upc2</strong></td>
+              <td><code>p.A643T</code></td>
+              <td style="font-size:0.78rem">Q59QC7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.1057463</td>
+              <td><strong>Upc2</strong></td>
+              <td><code>p.A643T</code></td>
+              <td style="font-size:0.78rem">Q59QC7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.1057463</td>
+              <td><strong>Upc2</strong></td>
+              <td><code>p.A643T</code></td>
+              <td style="font-size:0.78rem">Q59QC7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414552</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414552</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414552</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414552</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414552</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414553</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414553</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414553</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414553</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414553</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414554</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414554</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414554</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414554</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414554</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414563</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414563</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414563</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414563</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414563</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414564</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414564</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414564</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414564</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414564</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414565</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414565</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414565</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414565</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414565</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414566</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414566</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414566</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414566</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414566</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414576</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414576</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414576</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414576</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414576</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414577</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414577</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414577</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414577</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414577</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414580</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414580</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414580</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414580</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414580</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414583</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414583</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414583</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414583</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414583</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414584</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414584</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414584</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414584</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414584</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414585</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414585</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414585</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414585</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414585</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414588</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414588</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414588</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414588</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414588</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414591</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414591</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414591</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414591</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414591</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414595</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414595</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414595</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414595</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414595</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414601</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414601</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414601</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414601</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414601</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414609</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414609</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414609</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414609</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414609</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414611</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414611</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414611</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414611</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414611</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414613</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414613</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414613</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414613</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414613</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414623</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414623</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414623</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414623</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414623</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414653</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414653</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414653</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414653</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414653</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414691</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414691</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414691</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414691</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3414691</td>
+              <td><strong>Cap1</strong></td>
+              <td><code>p.M140I</code></td>
+              <td style="font-size:0.78rem">Q5AJU7</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888092</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888092</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888092</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888106</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888106</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888106</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.S171P</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888196</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888196</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888196</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888197</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888197</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888197</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888240</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888240</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888240</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888245</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888245</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888245</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888251</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888251</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888251</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888261</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888261</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888261</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888263</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888263</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888263</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888287</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888287</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888287</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888293</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888293</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888293</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888309</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888309</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888309</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.L248V</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888342</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888342</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888342</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888346</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888346</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888346</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888359</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888359</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888359</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888364</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888364</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888364</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888365</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888365</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888365</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888367</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888367</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888367</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888369</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888369</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888369</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888371</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888371</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888371</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888375</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888375</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888375</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>forward</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888378</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888378</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888378</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888381</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888381</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888381</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888383</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888383</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-unknown">Unknown</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.78rem;word-break:break-all">SRR1548194.3888383</td>
+              <td><strong>Mrr1</strong></td>
+              <td><code>p.V341E</code></td>
+              <td style="font-size:0.78rem">Q5A4G2</td>
+              <td>reverse</td>
+              <td><span class="badge badge-clinical">Clinical</span></td>
+              <td style="font-size:0.78rem"><em>Candida albicans</em></td>
+              <td style="font-size:0.78rem">SRR1548194_R1.aln</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- Parameters -->
+  <section>
+    <div class="section-title"><span class="icon">⚙️</span> Run Parameters</div>
+    <div class="params-box">
+      <span><span>Sample</span><strong>SRR1548194</strong></span>
+      <span><span>Species</span><strong>Candida albicans</strong></span>
+      <span><span>FUNGAR version</span><strong>v2.0.3</strong></span>
+      <span><span>Runtime</span><strong>100s</strong></span>
+      <span><span>Parameters</span><strong>threads=6, min-orf=20, genetic-code=12, min-query-cover=10, min-pident=95, min-support=3</strong></span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Generated by <a href="https://github.com/resgen-br/fungar" target="_blank">FUNGAR v2.0.3</a> &mdash;
+    antiFUNGAl gene Resistance detection &mdash;
+    Universidade Federal do Rio Grande do Sul
+  </p>
+</footer>
+
+
+<script>
+const ctx = document.getElementById('supportChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ["Mrr1 p.V341E", "Mrr1 p.V341E", "Mrr1 p.V341E", "Cap1 p.M140I", "Cap1 p.M140I", "Cap1 p.M140I", "Cap1 p.M140I", "Cap1 p.M140I", "Mrr1 p.E1020Q", "Mrr1 p.E1020Q", "Mrr1 p.E1020Q", "Mrr1 p.L248V", "Mrr1 p.L248V", "Mrr1 p.L248V", "Mrr1 p.S171P", "Mrr1 p.S171P", "Mrr1 p.S171P"],
+    datasets: [{
+      label: 'Read Support',
+      data: [45, 45, 45, 39, 39, 39, 39, 39, 23, 23, 23, 18, 18, 18, 4, 4, 4],
+      backgroundColor: ["#6b7280", "#f97316", "#6b7280", "#f97316", "#f97316", "#f97316", "#f97316", "#f97316", "#6b7280", "#6b7280", "#f97316", "#f97316", "#6b7280", "#6b7280", "#f97316", "#6b7280", "#6b7280"].map(c => c + '99'),
+      borderColor: ["#6b7280", "#f97316", "#6b7280", "#f97316", "#f97316", "#f97316", "#f97316", "#f97316", "#6b7280", "#6b7280", "#f97316", "#f97316", "#6b7280", "#6b7280", "#f97316", "#6b7280", "#6b7280"],
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#161b22',
+        borderColor: '#30363d',
+        borderWidth: 1,
+        titleColor: '#e6edf3',
+        bodyColor: '#7d8590',
+        callbacks: {
+          label: ctx => ' ' + ctx.parsed.y + ' supporting reads',
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: '#7d8590', font: { size: 11, family: 'JetBrains Mono' } },
+        grid: { color: '#21262d' }
+      },
+      y: {
+        beginAtZero: true,
+        ticks: { color: '#7d8590', stepSize: 1 },
+        grid: { color: '#21262d' },
+        title: { display: true, text: 'Supporting Reads', color: '#7d8590' }
+      }
+    }
+  }
+});
+</script>
+
+
+</body>
+</html>

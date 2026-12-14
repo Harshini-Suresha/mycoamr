@@ -1,0 +1,135 @@
+{
+  "comparison_date": "2026-12-13",
+  "purpose": "Extend the four-isolate FUNGAR/mycoamr comparison with two additional pre-specified serial pairs from Ford et al. 2015.",
+  "selection": {
+    "rule": "Choose two additional patients with at least one VCF-linked susceptible isolate (MIC <= 2 ug/mL) and one VCF-linked resistant isolate (MIC >= 8 ug/mL) available as paired SRA runs, excluding isolates already in the original four-isolate comparison.",
+    "patients": {
+      "1": {
+        "susceptible": "SRR1548194",
+        "resistant": "SRR1554083",
+        "mics": {
+          "SRR1548194": 0.25,
+          "SRR1554083": 96
+        }
+      },
+      "14": {
+        "susceptible": "SRR1554184",
+        "resistant": "SRR1554289",
+        "mics": {
+          "SRR1554184": 1.5,
+          "SRR1554289": 96
+        }
+      }
+    },
+    "excluded": "Isolates with blank MIC, MIC 4 (S-DD), or no local VCF were not selected. No genotype information was used to select the pairs."
+  },
+  "tool": {
+    "name": "FUNGAR",
+    "version": "2.0.3",
+    "repository": "https://github.com/resgen-br/fungar",
+    "commit": "863be4ddb258bec60bcc919915c85088b883e32a"
+  },
+  "mycoamr": {
+    "version": "0.1.0",
+    "fungamr_release": "FungAMR_070425"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "diamond": "2.1.24",
+    "pandas": "3.1.2",
+    "samtools": "1.25"
+  },
+  "database": {
+    "species": "Candida_albicans",
+    "protein_db": "Candida_albicans_db.dmnd",
+    "protein_db_sha256": "9d4806554feb74b0548e862a8c9bcd4ddac425aabed647ba4a28046699e075ba",
+    "mutations_csv": "Candida_albicans_gene_mutations.csv",
+    "mutations_csv_sha256": "f9a1444de812979ccb2e3633e9ec1a0ba9cabe98ae0902038f95e12c634743e0",
+    "mutation_rows": 23453
+  },
+  "parameters": {
+    "min_support": 3,
+    "genetic_code": 12,
+    "min_orf": 20,
+    "min_query_cover": 10,
+    "min_pident": 95,
+    "require_both_mates": true,
+    "threads": 6
+  },
+  "input": {
+    "source": "NCBI SRA via prefetch and fasterq-dump, processed one isolate at a time",
+    "layout": "paired-end",
+    "read_length_bp": 101,
+    "accessions": {
+      "SRR1548194": {
+        "spots": 10545273,
+        "reads": 21090546,
+        "base_count": 2130145146,
+        "vcf": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
+        "summary": "data/validation/fungar_expansion/SRR1548194/SRR1548194_summary.csv",
+        "summary_sha256": "2969a2ecfdbe8c9604efbe9f28c9b19e958f0505a2833746a8e1c8ccf46223a9",
+        "results_sha256": "2852118254470eaa5672f5c659d6077474f619643736ee7882b46cb1abc206f7",
+        "wall_clock_s": 100
+      },
+      "SRR1554083": {
+        "spots": 8030780,
+        "reads": 16061560,
+        "base_count": 1622217560,
+        "vcf": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
+        "summary": "data/validation/fungar_expansion/SRR1554083/SRR1554083_summary.csv",
+        "summary_sha256": "22fae7be7f4f5dd355fc2fdd96fbade7d5f03411f69d4265349dc4c02de8cb91",
+        "results_sha256": "77df581bf6ee223b6625d773092079f126e52adfb8f369abcae734b3559987a4",
+        "wall_clock_s": 75
+      },
+      "SRR1554184": {
+        "spots": 7355902,
+        "reads": 14711804,
+        "base_count": 1485892204,
+        "vcf": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
+        "summary": "data/validation/fungar_expansion/SRR1554184/SRR1554184_summary.csv",
+        "summary_sha256": "a076a4c40b12bbf728315a9a12ac85e26969b27936bb66bb555d4ce23137236f",
+        "results_sha256": "8f2fe277831eabc97320a01c144e4902c7eafdc99ca97ae587cc59c73266b7b2",
+        "wall_clock_s": 67
+      },
+      "SRR1554289": {
+        "spots": 8740137,
+        "reads": 17480274,
+        "base_count": 1765507674,
+        "vcf": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
+        "summary": "data/validation/fungar_expansion/SRR1554289/SRR1554289_summary.csv",
+        "summary_sha256": "7ae1779079b306cd4de1fd2a94d83b466e4bd1b98bfb4864278ffa293df6ee2d",
+        "results_sha256": "5c076065b01fedcfc0b42eed3bb6f8d05a4051a86d8a8698ec9696c0189d4bbc",
+        "wall_clock_s": 81
+      }
+    },
+    "download_note": "The SRR1554289 prefetch transfer was interrupted once and resumed from byte 110189372; the completed .sra passed prefetch validation."
+  },
+  "commands": {
+    "download": "prefetch --max-size 20G --output-directory sra SRR_ACCESSION && fasterq-dump --split-files --skip-technical --threads 6 --outdir reads sra/SRR_ACCESSION/SRR_ACCESSION.sra",
+    "template": "PATH=/opt/anaconda3/envs/fungar_env/bin:$PATH /usr/bin/timeout 1200 fungar -id SRR_ACCESSION -sp Candida_albicans -1 SRR_ACCESSION_1.fastq -2 SRR_ACCESSION_2.fastq -o data/validation/fungar_expansion/SRR_ACCESSION -c 6 -code 12 --min-support 3"
+  },
+  "checks": {
+    "exit_codes": {
+      "SRR1548194": 0,
+      "SRR1554083": 0,
+      "SRR1554184": 0,
+      "SRR1554289": 0
+    },
+    "empty_input": false,
+    "summary_rows": {
+      "SRR1548194": 18,
+      "SRR1554083": 39,
+      "SRR1554184": 18,
+      "SRR1554289": 15
+    },
+    "comparison": "data/validation/fungar_expansion/comparison.json",
+    "comparison_md": "data/validation/fungar_expansion/comparison.md"
+  },
+  "notes": [
+    "The effective FUNGAR defaults are MIN_ORF=20 and MIN_QUERY_COVER=10, although --help states 10 and 20 respectively; the generated reports show the effective values.",
+    "FUNGAR can emit a gene field containing more than one candidate gene (for example 'Cdr1, Erg11_P10613'). Those ambiguous rows are skipped in the locus comparison; the resolved single-gene row is retained when present.",
+    "MRR1 position 171 remains a known reference discrepancy: FUNGAR reports S171P, mycoamr reports L171P. It is not counted as two independent variants.",
+    "No variant-level truth labels exist for these four isolates; the comparison is descriptive and is not an accuracy estimate.",
+    "ChroQueTas was not run because it requires an assembled genome, proteome or annotation and cannot consume these reads. See notes/chroqueta-scope.md."
+  ]
+}

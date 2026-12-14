@@ -88,6 +88,19 @@ def main() -> int:
             "precision_ci": report.precision_ci,
             "recall_ci": report.recall_ci,
         },
+        "database_match_ablation": {
+            "description": (
+                "Drug-matched resistance record without conflicting-evidence "
+                "handling; internal ablation, not an external tool comparison."
+            ),
+            "tp": report.baseline_tp,
+            "fp": report.baseline_fp,
+            "fn": report.baseline_fn,
+            "tn": report.baseline_tn,
+            "precision": report.baseline_precision,
+            "recall": report.baseline_recall,
+            "f1": report.baseline_f1,
+        },
         "caveated_baits": report.caveated_baits,
         "sensitivity_only": report.sensitivity_only,
         "isolate": report.isolate_rows,

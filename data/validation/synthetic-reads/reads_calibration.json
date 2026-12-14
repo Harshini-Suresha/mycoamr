@@ -1,0 +1,226 @@
+[
+  {
+    "expected_af": 0.05,
+    "depth": 10,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.05,
+    "depth": 30,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.05,
+    "depth": 60,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.05,
+    "depth": 100,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.1,
+    "depth": 10,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.1,
+    "depth": 30,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.1,
+    "depth": 60,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.1,
+    "depth": 100,
+    "called": false,
+    "observed_af": null,
+    "zygosity": null
+  },
+  {
+    "expected_af": 0.2,
+    "depth": 10,
+    "called": true,
+    "observed_af": 0.2,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.2,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.2,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.2,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.2,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.2,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.2,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.35,
+    "depth": 10,
+    "called": true,
+    "observed_af": 0.4,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.35,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.3333333333333333,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.35,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.35,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.35,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.35,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.5,
+    "depth": 10,
+    "called": true,
+    "observed_af": 0.5,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.5,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.5,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.5,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.5,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.5,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.5,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.65,
+    "depth": 10,
+    "called": true,
+    "observed_af": 0.6,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.65,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.6666666666666666,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.65,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.65,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.65,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.65,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.8,
+    "depth": 10,
+    "called": true,
+    "observed_af": 0.8,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.8,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.8,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.8,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.8,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.8,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.8,
+    "zygosity": "het"
+  },
+  {
+    "expected_af": 0.95,
+    "depth": 10,
+    "called": true,
+    "observed_af": 1.0,
+    "zygosity": "hom_alt"
+  },
+  {
+    "expected_af": 0.95,
+    "depth": 30,
+    "called": true,
+    "observed_af": 0.9333333333333333,
+    "zygosity": "unknown"
+  },
+  {
+    "expected_af": 0.95,
+    "depth": 60,
+    "called": true,
+    "observed_af": 0.95,
+    "zygosity": "unknown"
+  },
+  {
+    "expected_af": 0.95,
+    "depth": 100,
+    "called": true,
+    "observed_af": 0.95,
+    "zygosity": "unknown"
+  }
+]

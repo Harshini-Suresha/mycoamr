@@ -1,4 +1,4 @@
-# Running the cohort on Kaggle
+# Running mycoamr on Kaggle
 
 `ford_cohort_calling.ipynb` builds consequence-annotated VCFs for the Ford
 2015 cohort, for `STRATEGY.md` §7 step 2.
@@ -21,9 +21,12 @@ The pushed kernel is
 <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-calling>.
 Its metadata attaches the private dataset
 `harshinisuresha/calb-sc5314-reference`, which pins the reference FASTA and
-GFF. NCBI served this path as a 404 for 24 minutes during its 2026-12-10
-republish and killed a run; the notebook falls back to NCBI only if the
-dataset is not attached.
+GFF. Kaggle now mounts datasets under
+`/kaggle/input/datasets/<owner>/<slug>`, while older runs mounted them at
+`/kaggle/input/<slug>`; the notebook checks both layouts and prints which
+path supplied the reference. If neither exists it falls back to NCBI —
+which served this path as a 404 for 24 minutes during its 2026-12-10
+republish and killed a run. Prefer the dataset.
 
 1. Upload the notebook to Kaggle, or create a notebook and paste it in.
 2. **Settings → Internet → On.** Reads come from ENA; without internet the
@@ -40,18 +43,24 @@ for one another:
 - <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-batch-3>
 - <https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-bams>
   (`BATCH = 4`; the four truth-set isolates, run to retain their BAMs)
+The repair kernels are historical and predate the 2026-12-11 subsampling
+fix; do not use their VCFs. The batch reruns now include every isolate —
+the four holes the repairs filled — because the main pipeline retries corrupt
+ENA payloads itself. The [repair](https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-repair)
+and [repair-2](https://www.kaggle.com/code/harshinisuresha/mycoamr-ford-2015-cohort-repair-2)
+kernels are kept as provenance.
 
 Each output is a separate directory, so download them and point the analysis
-at all of them:
+at all four:
 
 ```bash
 python -m mycoamr.cohort --results batch1/vcf --results batch2/vcf \
-    --results batch3/vcf --results batch4/vcf --depths batch1/depths.tsv
+    --results batch3/vcf --results batch4/vcf
 ```
 
 `--results` and `--depths` can each be repeated; the first directory holding
-a run's VCF wins. With no `--depths`, each batch's `depths.tsv` is read from
-next to its results directory.
+a run's VCF wins. With no `--depths`, every batch's `depths.tsv` is read from
+next to its results directory, so no batch's depth summary is dropped.
 
 ### Reads come over HTTPS, not FTP
 
@@ -67,7 +76,22 @@ The bucket is the accession's last digit, zero-padded to three. Both mates
 are HEAD-checked, and the portal API is only a fallback for runs submitted
 under non-standard names. Downloads go to a `.part` file and must pass
 `gzip -t` before they are renamed, so a truncated read cannot enter the
-pipeline.
+pipeline; a corrupt payload is retried instead of failing the isolate.
+
+### Subsample, do not truncate
+
+Part of this cohort's ENA FASTQs are BAM-derived and coordinate-sorted. The
+first 7M pairs of such a file are a genomic prefix, not a sample: Chr1-6
+appear and Chr7/ChrR do not. The original `gunzip | head` cap therefore
+dropped the end of the assembly, at a breakpoint that moved with each run's
+read count; 14 isolates failed the 95% coverage gate as a result.
+
+The notebook now counts the pairs and keeps a uniform ~7M-pair sample across
+the whole file, using the same deterministic Park-Miller stream for both
+mates. A 40,000-read prefix of SRR1544598 put 34,967 reads on the first
+100 kb of Chr1. After the fix, 65% sampling gave 99.80% of bases at >=10x on
+that isolate (every contig >=99.55%), with all 6,999,252 pairs still matched
+by name. See `notes/kaggle-coordinate-sorted-fastq.md`.
 
 ## Why the batches
 
@@ -120,3 +144,80 @@ This is the honest ceiling on prediction 2 in `STRATEGY.md` §4a. To get
 phase, either re-run specific isolates locally keeping the BAM, or insert
 `examples/readbacked_phase.py` into the notebook before the cleanup step —
 roughly an hour more per batch for the panel genes.
+
+## LOH-prone atlas pilot
+
+Two further kernels scan public *C. albicans* genomes for recurrent
+loss-of-heterozygosity windows, the resource in `STRATEGY.md` §3.3. They are
+deliberately separate from the Ford cohort: different question, no
+consequence annotation, and a 3M-pair cap instead of 7M.
+
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-loh-prone-atlas-pilot-a>
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-loh-prone-atlas-pilot-b>
+
+Kernel `a` and kernel `b` are disjoint: 45 runs each, one run per study,
+frozen from 2,449 eligible ENA runs (paired WGS, 0.4–3.0 GB, not
+`PRJNA257929`, not SC5314). Studies were drawn with seed 20261212; within a
+study the smallest eligible run was taken. Together they cover 90 studies,
+which limits the clonal bias that many isolates from one outbreak would
+introduce.
+
+Each run is uniformly subsampled to 3M pairs, aligned to SC5314, and reduced
+to per-10-kb windows: covered bases, heterozygous sites, homozygous-alt
+sites. A window is assessable when at least 80% of its bases reach 10x, and
+is called LOH-like when assessable with zero heterozygous calls. Runs below
+90% genome coverage are excluded from the cross-run aggregate but keep their
+per-run tables.
+
+ENA path resolution is slightly broader here than in the cohort notebook:
+ERR accessions use a last-three-digits bucket, modern SRR/DRR use the last
+digit padded to three, and legacy SRR runs have no bucket at all. The three
+layouts are probed with short HEAD requests; the portal API is the fallback.
+
+### Continuation kernels (2026-12-14)
+
+The first saved versions of kernels A and B stopped at the 12-hour session
+cap before aggregating: A logged 40/45 runs, B logged 30/45. Most missing
+runs were `no FASTQ URLs` resolution failures, not absent data — every one is
+paired and resolvable from ENA now. Two continuation kernels complete the
+frozen assignments without changing the partition:
+
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-loh-prone-atlas-a-continuation>
+  — the five missing kernel-A runs (`SRR27336629`, `SRR27696301`,
+  `SRR848046`, `SRR852112`, `SRR9192551`)
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-loh-prone-atlas-b-continuation>
+  — the fifteen missing kernel-B runs, including the two retryable ENA
+  failures (`SRR393522`, `SRR538780`)
+
+They run the same pipeline with one change: `ena_fastq_urls` queries the
+portal API first and retries with backoff, keeping deterministic path probing
+as the fallback. Each continuation session writes per-run tables and a
+`run_qc.tsv`; the aggregate cells are ignored because the merge below is
+authoritative across both sessions.
+
+Outputs per kernel:
+
+- `run_qc.tsv` — depth, coverage, het and LOH counts per run
+- `windows/<run>.windows.tsv` — the reusable per-run window table
+- `atlas_windows.tsv.gz` — combined window table for usable runs
+- `atlas_recurrent_windows.tsv` — recurrence, genes, and a resistance-panel flag
+- `atlas_summary.md`, `atlas_top_windows.md`
+
+Download each continuation's outputs into `data/atlas_a2` and `data/atlas_b2`,
+then merge both sessions per partition and across A and B with
+`examples/merge_atlas.py`:
+
+```bash
+python examples/merge_atlas.py \
+    --partition A=data/atlas_a --partition A=data/atlas_a2 \
+    --partition B=data/atlas_b --partition B=data/atlas_b2 \
+    --gff data/reference/calb.gff --out-dir data/atlas_merged
+```
+
+This writes `atlas_A.windows.tsv.gz`/`run_qc_A.tsv` and the B equivalents for
+the fixed-split script, plus the combined `atlas_windows.tsv.gz`,
+`atlas_recurrent_windows.tsv` and `atlas_summary.md`. The combined recurrent
+table aggregates on `(contig, start, end)` with `n_runs >= 5`; runs below the
+90% coverage gate stay in the QC manifest but not in any atlas table. Zero
+heterozygosity at window resolution is not phased LOH: a recurrent window is
+a candidate for read-backed or assembly validation, not a finished LOH call.

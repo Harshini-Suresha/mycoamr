@@ -1,0 +1,212 @@
+{
+  "provenance": {
+    "truth_file": "data/truth_set.tsv",
+    "truth_sha256": "5c355b427aadfda39e4f646c1516d9385c7430f4b21ccac38e94c5786009af34",
+    "results_directories": [
+      "data/batch4/vcf",
+      "data/validation/sc5314/align"
+    ],
+    "source_vcfs": {
+      "SRR1542425": "data/batch4/vcf/SRR1542425.csq.vcf.gz",
+      "SRR1544598": "data/batch4/vcf/SRR1544598.csq.vcf.gz",
+      "SRR1544616": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
+      "SRR1544621": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
+      "SRR1635038": "data/validation/sc5314/align/SRR1635038.csq.vcf"
+    }
+  },
+  "rows": 14,
+  "evaluated": 14,
+  "skipped": [],
+  "variant": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_ci": [
+      0.34238022750665303,
+      1.0
+    ],
+    "recall_ci": [
+      0.34238022750665303,
+      1.0
+    ]
+  },
+  "database_match_ablation": {
+    "description": "Drug-matched resistance record without conflicting-evidence handling; internal ablation, not an external tool comparison.",
+    "tp": 2,
+    "fp": 2,
+    "fn": 0,
+    "tn": 2,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
+  },
+  "caveated_baits": 8,
+  "sensitivity_only": 0,
+  "isolate": [
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    }
+  ],
+  "details": [
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1635038",
+      "level": "variant",
+      "locus": "ERG11 K128T",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 1,
+      "baseline_outcome": "FP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1635038",
+      "level": "variant",
+      "locus": "ERG11 D116E",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 1,
+      "baseline_outcome": "FP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+fragment length: median 170 bp, 90th percentile 304 bp.
+Two heterozygous sites can be phased from these reads only if one fragment spans both,
+so pairs much further apart than 304 bp are beyond reach -- a property of the library, not a failure of the method.
+
+5 pair(s) had too few shared reads:
+  NC_032091.1:704271-705631  1360 bp apart, beyond the 304 bp fragment reach
+  NC_032093.1:416542-416861  319 bp apart, beyond the 304 bp fragment reach
+  NC_032093.1:417030-418159  1129 bp apart, beyond the 304 bp fragment reach
+  NC_032093.1:418159-418726  567 bp apart, beyond the 304 bp fragment reach
+  NC_032093.1:418750-419036  286 bp apart, within the 304 bp fragment reach
+gene     pair                           dist   cis  trans  reads  verdict
+------------------------------------------------------------------------------
+FCY1     112282/112428                   146     6      0      6  cis
+FCY2     704149/704214                    65    20      0     20  cis
+FCY2     704214/704220                     6    51      0     51  cis
+FCY2     704220/704244                    24    46      0     46  cis
+FCY2     704244/704271                    27    43      0     43  cis
+FCY2     704271/705631                  1360     0      0      0  insufficient
+FKS1     506006/506151                   145    14      0     14  cis
+TAC1     416524/416542                    18    85      0     85  cis
+TAC1     416542/416861                   319     0      0      0  insufficient
+TAC1     416861/417020                   159    18      0     18  cis
+TAC1     417020/417030                    10    63      0     63  cis
+TAC1     417030/418159                  1129     0      0      0  insufficient
+TAC1     418159/418726                   567     0      0      0  insufficient
+TAC1     418726/418729                     3    80      0     80  cis
+TAC1     418729/418750                    21    66      0     66  cis
+TAC1     418750/419036                   286     3      0      3  insufficient
+------------------------------------------------------------------------------
+phased 14 genotypes -> data/validation/phased/SRR1544616.phased.vcf

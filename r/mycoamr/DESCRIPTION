@@ -14,7 +14,7 @@ Description: An R interface to the Python mycoamr library for fungal
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
-    reticulate (>= 1.34)
+    reticulate (>= 1.41)
 Suggests:
     jsonlite,
     testthat (>= 3.0.0)

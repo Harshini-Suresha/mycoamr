@@ -9,3 +9,8 @@ test_that("Python bridge reports the package version", {
   expect_false(is.null(module))
   expect_equal(mycoamr_python_version(), "0.1.0")
 })
+
+test_that("the matching Python package version is declared", {
+  requirements <- reticulate::py_require()
+  expect_true("mycoamr==0.1.0" %in% requirements$packages)
+})

@@ -1,0 +1,14 @@
+{
+ "run": "DRR1269534",
+ "study": "PRJDB45586",
+ "read_pairs": 6336062,
+ "kept_pct": 47.34,
+ "mean_depth": 60.77,
+ "windows": 1427,
+ "genome_coverage": 0.9971,
+ "genome_bp_covered": 14241485,
+ "het_sites": 88705,
+ "hom_sites": 12529,
+ "loh_windows": 114,
+ "minutes": 29.6
+}

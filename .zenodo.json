@@ -1,0 +1,20 @@
+{
+  "title": "mycoamr: ploidy-aware fungal antimicrobial resistance annotation",
+  "upload_type": "software",
+  "description": "An importable Python and R library for ploidy-aware fungal antimicrobial-resistance annotation, zygosity interpretation, LOH assessment and provenance-carrying reports.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Suresha, Harshini",
+      "affiliation": "King's College London"
+    }
+  ],
+  "keywords": [
+    "bioinformatics",
+    "fungal genomics",
+    "antimicrobial resistance",
+    "loss of heterozygosity",
+    "Candida albicans"
+  ],
+  "version": "0.1.0"
+}

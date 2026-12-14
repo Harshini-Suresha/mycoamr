@@ -1,0 +1,17 @@
+### fetching C. albicans SC5314 reference (GCF_000182965.3)
+### [00:35:15] SRR1635038: resolving FASTQ URLs from ENA
+    2 file(s) to fetch
+    SRR1635038_1.fastq.gz 113M
+    SRR1635038_2.fastq.gz 129M
+### [00:39:01] indexing reference
+### [00:39:07] aligning
+[bam_sort_core] merging from 0 files and 2 in-memory blocks...
+    mapped: 3735380 + 0 mapped (91.29% : N/A)
+    depth:  25.8x over 14282666 bp
+### [00:40:07] calling variants (diploid)
+    raw variants: 85217
+### [00:41:08] filtering
+    PASS: 79677
+### [00:41:09] consequence annotation (bcftools csq)
+    annotated: 37756 records carry BCSQ
+### [00:41:10] DONE -> /Users/harshinisuresha/Desktop/new and unique/mycoamr/data/validation/sc5314/align/SRR1635038.csq.vcf

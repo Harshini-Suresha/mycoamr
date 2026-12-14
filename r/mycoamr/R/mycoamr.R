@@ -1,3 +1,8 @@
+.onLoad <- function(libname, pkgname) {
+  version <- utils::packageVersion(pkgname)
+  reticulate::py_require(sprintf("mycoamr==%s", version))
+}
+
 mycoamr_module <- function() {
   reticulate::import("mycoamr", delay_load = TRUE)
 }

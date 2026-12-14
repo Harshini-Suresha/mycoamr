@@ -1,0 +1,468 @@
+{
+  "generated_utc": "2026-12-13T19:04:42+00:00",
+  "species": "Candida albicans",
+  "note": "Case studies are illustrative, not accuracy estimates. Patient 42 is a no-MIC-change control. The trans example is constructed because no natural trans pair was resolved in the four BAMs.",
+  "pairs": {
+    "patient9": {
+      "early": "1002",
+      "late": "3795",
+      "mic_early": 0.125,
+      "mic_late": 128.0,
+      "summary": "2 resistance mutation(s) compared; 0 -> 1 unbuffered; 0 lost a buffer; 1 acquired already unbuffered; 2 not comparable",
+      "caveat": "",
+      "unbuffered_before": 0,
+      "unbuffered_after": 1,
+      "buffer_losses": 0,
+      "acquired_unbuffered": 1,
+      "transitions": [
+        {
+          "gene": "ERG11",
+          "mutation": "F126L",
+          "zygosity_before": null,
+          "zygosity_after": "het",
+          "buffered_before": null,
+          "buffered_after": true,
+          "change": "not_comparable",
+          "mechanism": "",
+          "in_loh_before": false,
+          "in_loh_after": false,
+          "phase_before": null,
+          "phase_after": null
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "K143R",
+          "zygosity_before": null,
+          "zygosity_after": "hom_alt",
+          "buffered_before": null,
+          "buffered_after": false,
+          "change": "not_comparable",
+          "mechanism": "",
+          "in_loh_before": false,
+          "in_loh_after": false,
+          "phase_before": null,
+          "phase_after": null
+        }
+      ],
+      "early_calls": [],
+      "late_calls": [
+        {
+          "gene": "MRR1",
+          "mutation": "Q350L",
+          "zygosity": "hom_alt",
+          "allele_fraction": 1.0,
+          "genotype": "1/1",
+          "in_loh": true,
+          "matched": false,
+          "caveats": [
+            "homozygous_by_loh"
+          ]
+        },
+        {
+          "gene": "MRR1",
+          "mutation": "S757P",
+          "zygosity": "het",
+          "allele_fraction": 0.5081967213114754,
+          "genotype": "0/1",
+          "in_loh": true,
+          "matched": false,
+          "caveats": [
+            "in_loh_tract"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "K143R",
+          "zygosity": "hom_alt",
+          "allele_fraction": 1.0,
+          "genotype": "1/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "F126L",
+          "zygosity": "het",
+          "allele_fraction": 0.5,
+          "genotype": "0/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence",
+            "heterozygous_evidence_gap"
+          ]
+        }
+      ],
+      "early_loci": {
+        "MRR1": {
+          "in_loh": false,
+          "arm": "R"
+        },
+        "CDR1": {
+          "in_loh": false,
+          "arm": "R"
+        },
+        "CDR2": {
+          "in_loh": false,
+          "arm": "R"
+        },
+        "ERG11": {
+          "in_loh": false,
+          "arm": "L"
+        },
+        "TAC1": {
+          "in_loh": false,
+          "arm": "L"
+        }
+      },
+      "late_loci": {
+        "MRR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR2": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "ERG11": {
+          "in_loh": false,
+          "arm": "L"
+        },
+        "TAC1": {
+          "in_loh": false,
+          "arm": "L"
+        }
+      },
+      "early_phase": {
+        "phased_input": true,
+        "genotypes_phased": 18,
+        "genes": [
+          {
+            "gene": "CDR1",
+            "n_variants": 3,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "CDR2",
+            "n_variants": 10,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "FCY1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "FCY2",
+            "n_variants": 6,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "FKS1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "MRR1",
+            "n_variants": 5,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "TAC1",
+            "n_variants": 10,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          }
+        ]
+      },
+      "late_phase": {
+        "phased_input": true,
+        "genotypes_phased": 10,
+        "genes": [
+          {
+            "gene": "FCY2",
+            "n_variants": 6,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "TAC1",
+            "n_variants": 10,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          }
+        ]
+      }
+    },
+    "patient42": {
+      "early": "3731",
+      "late": "3733",
+      "mic_early": 256.0,
+      "mic_late": 256.0,
+      "summary": "2 resistance mutation(s) compared; 1 -> 1 unbuffered; 0 lost a buffer",
+      "caveat": "",
+      "unbuffered_before": 1,
+      "unbuffered_after": 1,
+      "buffer_losses": 0,
+      "acquired_unbuffered": 0,
+      "transitions": [
+        {
+          "gene": "ERG11",
+          "mutation": "F126L",
+          "zygosity_before": "het",
+          "zygosity_after": "het",
+          "buffered_before": true,
+          "buffered_after": true,
+          "change": "unchanged",
+          "mechanism": "",
+          "in_loh_before": false,
+          "in_loh_after": false,
+          "phase_before": null,
+          "phase_after": null
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "K143R",
+          "zygosity_before": "hom_alt",
+          "zygosity_after": "hom_alt",
+          "buffered_before": false,
+          "buffered_after": false,
+          "change": "unchanged",
+          "mechanism": "",
+          "in_loh_before": false,
+          "in_loh_after": false,
+          "phase_before": null,
+          "phase_after": null
+        }
+      ],
+      "early_calls": [
+        {
+          "gene": "MRR1",
+          "mutation": "Q350L",
+          "zygosity": "hom_alt",
+          "allele_fraction": 1.0,
+          "genotype": "1/1",
+          "in_loh": true,
+          "matched": false,
+          "caveats": [
+            "homozygous_by_loh"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "K143R",
+          "zygosity": "hom_alt",
+          "allele_fraction": 1.0,
+          "genotype": "1/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "F126L",
+          "zygosity": "het",
+          "allele_fraction": 0.33707865168539325,
+          "genotype": "0/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence",
+            "heterozygous_evidence_gap"
+          ]
+        }
+      ],
+      "late_calls": [
+        {
+          "gene": "MRR1",
+          "mutation": "Q350L",
+          "zygosity": "hom_alt",
+          "allele_fraction": 1.0,
+          "genotype": "1/1",
+          "in_loh": true,
+          "matched": false,
+          "caveats": [
+            "homozygous_by_loh"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "K143R",
+          "zygosity": "hom_alt",
+          "allele_fraction": 0.9891304347826086,
+          "genotype": "1/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence"
+          ]
+        },
+        {
+          "gene": "ERG11",
+          "mutation": "F126L",
+          "zygosity": "het",
+          "allele_fraction": 0.36470588235294116,
+          "genotype": "0/1",
+          "in_loh": false,
+          "matched": true,
+          "caveats": [
+            "combination_incomplete",
+            "conflicting_evidence",
+            "heterozygous_evidence_gap"
+          ]
+        }
+      ],
+      "early_loci": {
+        "MRR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR2": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "ERG11": {
+          "in_loh": false,
+          "arm": "L"
+        },
+        "TAC1": {
+          "in_loh": false,
+          "arm": "L"
+        }
+      },
+      "late_loci": {
+        "MRR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR1": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "CDR2": {
+          "in_loh": true,
+          "arm": "R"
+        },
+        "ERG11": {
+          "in_loh": false,
+          "arm": "L"
+        },
+        "TAC1": {
+          "in_loh": false,
+          "arm": "L"
+        }
+      },
+      "early_phase": {
+        "phased_input": true,
+        "genotypes_phased": 14,
+        "genes": [
+          {
+            "gene": "FCY1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "FCY2",
+            "n_variants": 6,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "FKS1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "TAC1",
+            "n_variants": 10,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          }
+        ]
+      },
+      "late_phase": {
+        "phased_input": true,
+        "genotypes_phased": 14,
+        "genes": [
+          {
+            "gene": "FCY1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "FCY2",
+            "n_variants": 6,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          },
+          {
+            "gene": "FKS1",
+            "n_variants": 2,
+            "phase": "cis",
+            "wild_type_copy_remains": true
+          },
+          {
+            "gene": "TAC1",
+            "n_variants": 10,
+            "phase": "unresolved",
+            "wild_type_copy_remains": null
+          }
+        ]
+      }
+    }
+  },
+  "synthetic_trans": {
+    "description": "Constructed control: identical het->het variant lists, but the second isolate puts the two ERG11 variants in trans. VCF, FUNGAR and ChroQueTas see no change; mycoamr reports one buffer lost.",
+    "variants_before": [
+      "ERG11 Y132F het"
+    ],
+    "variants_after": [
+      "ERG11 Y132F het"
+    ],
+    "phase_before": "cis",
+    "phase_after": "trans",
+    "buffer_losses": 1,
+    "summary": "1 resistance mutation(s) compared; 0 -> 1 unbuffered; 1 lost a buffer",
+    "transition": {
+      "gene": "ERG11",
+      "mutation": "Y132F",
+      "zygosity_before": "het",
+      "zygosity_after": "het",
+      "buffered_before": true,
+      "buffered_after": false,
+      "change": "lost",
+      "mechanism": "second mutation in trans; no wild-type copy remains",
+      "in_loh_before": false,
+      "in_loh_after": false,
+      "phase_before": "cis",
+      "phase_after": "trans"
+    }
+  }
+}

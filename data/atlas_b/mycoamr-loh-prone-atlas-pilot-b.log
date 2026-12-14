@@ -1,0 +1,209 @@
+[{"stream_name":"stderr","time":10.625621102,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.625745422,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.625752534,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.62575683,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.449172652,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.44923834,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.449246038,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.449249312,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.813453888,"data":"kernel B: 45 runs from 45 studies\n"}
+,{"stream_name":"stdout","time":31.656424628,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.656467215,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":31.656472307,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":31.789806417,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":31.902480465,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":33.031702597,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":46.342122579,"data":"indexed in 14s\n"}
+,{"stream_name":"stdout","time":46.342160972,"data":"8 contigs, 14,282,666 bp\n"}
+,{"stream_name":"stdout","time":46.541745577,"data":"[1/45] DRR1269534 (PRJDB45586)\n"}
+,{"stream_name":"stdout","time":1058.281311573,"data":"  DRR1269534: 6,336,062 pairs, keeping 47.34%\n"}
+,{"stream_name":"stdout","time":1820.178161995,"data":"  DRR1269534: 60.8x, 1427 windows, 99.7% covered, 88705 het, 114 LOH windows, 29.6 min\n"}
+,{"stream_name":"stdout","time":1820.178203732,"data":"[2/45] ERR10175008 (PRJEB55985)\n"}
+,{"stream_name":"stdout","time":2315.836163526,"data":"  ERR10175008: 3,063,806 pairs, keeping 97.91%\n"}
+,{"stream_name":"stdout","time":3278.404376536,"data":"  ERR10175008: 60.1x, 1420 windows, 99.2% covered, 83137 het, 90 LOH windows, 24.3 min\n"}
+,{"stream_name":"stdout","time":3278.404417118,"data":"[3/45] ERR10659280 (PRJEB58197)\n"}
+,{"stream_name":"stdout","time":3581.575879929,"data":"  ERR10659280: 2,910,153 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":4316.459831775,"data":"  ERR10659280: 57.0x, 1432 windows, 100.0% covered, 85064 het, 175 LOH windows, 17.3 min\n"}
+,{"stream_name":"stdout","time":4316.459865854,"data":"[4/45] ERR10670997 (PRJEB58302)\n"}
+,{"stream_name":"stdout","time":4910.41358926,"data":"  ERR10670997: 5,077,022 pairs, keeping 59.08%\n"}
+,{"stream_name":"stdout","time":5640.066332585,"data":"  ERR10670997: 60.2x, 1432 windows, 100.0% covered, 83778 het, 176 LOH windows, 22.1 min\n"}
+,{"stream_name":"stdout","time":5640.066374111,"data":"[5/45] ERR10671159 (PRJEB58307)\n"}
+,{"stream_name":"stdout","time":6185.73756914,"data":"  ERR10671159: 4,114,992 pairs, keeping 72.90%\n"}
+,{"stream_name":"stdout","time":6946.513939379,"data":"  ERR10671159: 59.3x, 1431 windows, 99.9% covered, 84719 het, 200 LOH windows, 21.8 min\n"}
+,{"stream_name":"stdout","time":6946.514032461,"data":"[6/45] ERR1147006 (PRJEB11905)\n"}
+,{"stream_name":"stdout","time":7262.046422219,"data":"  ERR1147006: 2,344,123 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":7709.969015827,"data":"  ERR1147006: 29.3x, 1430 windows, 99.9% covered, 61682 het, 432 LOH windows, 12.7 min\n"}
+,{"stream_name":"stdout","time":7709.96905193,"data":"[7/45] ERR14647385 (PRJEB86013)\n"}
+,{"stream_name":"stdout","time":8043.08510762,"data":"  ERR14647385: 3,251,884 pairs, keeping 92.25%\n"}
+,{"stream_name":"stdout","time":8775.192640228,"data":"  ERR14647385: 59.8x, 1432 windows, 100.0% covered, 86255 het, 197 LOH windows, 17.8 min\n"}
+,{"stream_name":"stdout","time":8775.192680513,"data":"[8/45] ERR18079536 (PRJEB128936)\n"}
+,{"stream_name":"stdout","time":9347.873142896,"data":"  ERR18079536: 9,177,282 pairs, keeping 32.68%\n"}
+,{"stream_name":"stdout","time":10162.636727252,"data":"  ERR18079536: 59.0x, 1424 windows, 99.5% covered, 93291 het, 60 LOH windows, 23.1 min\n"}
+,{"stream_name":"stdout","time":10162.636776329,"data":"[9/45] ERR257698 (PRJEB1755)\n"}
+,{"stream_name":"stdout","time":11098.052232908,"data":"  ERR257698: 6,141,944 pairs, keeping 48.84%\n"}
+,{"stream_name":"stdout","time":11936.473789367,"data":"  ERR257698: 57.1x, 1432 windows, 100.0% covered, 76743 het, 302 LOH windows, 29.6 min\n"}
+,{"stream_name":"stdout","time":11936.473864576,"data":"[10/45] ERR6565669 (PRJEB46537)\n"}
+,{"stream_name":"stdout","time":12455.035166816,"data":"  ERR6565669: 6,252,719 pairs, keeping 47.97%\n"}
+,{"stream_name":"stdout","time":13311.266311104,"data":"  ERR6565669: 59.2x, 1432 windows, 100.0% covered, 77483 het, 314 LOH windows, 22.9 min\n"}
+,{"stream_name":"stdout","time":13311.26640899,"data":"[11/45] SRR11860681 (PRJNA635460)\n"}
+,{"stream_name":"stdout","time":13606.395340912,"data":"  SRR11860681: 2,314,019 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":14282.717642131,"data":"  SRR11860681: 45.2x, 1430 windows, 99.9% covered, 73643 het, 312 LOH windows, 16.2 min\n"}
+,{"stream_name":"stdout","time":14282.717687068,"data":"[12/45] SRR12539677 (PRJNA659611)\n"}
+,{"stream_name":"stdout","time":14612.85501667,"data":"  SRR12539677: 2,573,527 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":15285.393884267,"data":"  SRR12539677: 50.1x, 1281 windows, 89.4% covered, 56417 het, 332 LOH windows, 16.7 min\n"}
+,{"stream_name":"stdout","time":15285.393929319,"data":"[13/45] SRR13275707 (PRJNA686496)\n"}
+,{"stream_name":"stdout","time":15668.507330942,"data":"  SRR13275707: 5,651,676 pairs, keeping 53.08%\n"}
+,{"stream_name":"stdout","time":16211.985200312,"data":"  SRR13275707: 60.0x, 1431 windows, 99.9% covered, 69685 het, 330 LOH windows, 15.4 min\n"}
+,{"stream_name":"stdout","time":16211.985266527,"data":"[14/45] SRR13441295 (PRJNA692229)\n"}
+,{"stream_name":"stdout","time":17565.846731629,"data":"  SRR13441295: 6,941,089 pairs, keeping 43.22%\n"}
+,{"stream_name":"stdout","time":19259.528168478,"data":"  SRR13441295: 81.8x, 1421 windows, 99.3% covered, 115151 het, 33 LOH windows, 50.8 min\n"}
+,{"stream_name":"stdout","time":19259.528372788,"data":"[15/45] SRR18717088 (PRJNA825548)\n"}
+,{"stream_name":"stdout","time":19589.245382677,"data":"  SRR18717088: 2,059,774 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":20256.504475661,"data":"  SRR18717088: 53.3x, 1431 windows, 99.9% covered, 84140 het, 214 LOH windows, 16.6 min\n"}
+,{"stream_name":"stdout","time":20256.504573545,"data":"[16/45] SRR19392827 (PRJNA842202)\n"}
+,{"stream_name":"stdout","time":21167.921844566,"data":"  SRR19392827: 8,126,949 pairs, keeping 36.91%\n"}
+,{"stream_name":"stdout","time":21965.794968998,"data":"  SRR19392827: 60.0x, 1431 windows, 99.9% covered, 72315 het, 297 LOH windows, 28.5 min\n"}
+,{"stream_name":"stdout","time":21965.795129567,"data":"[17/45] SRR21225652 (PRJNA741683)\n"}
+,{"stream_name":"stdout","time":22001.745971375,"data":"  FAILED: no FASTQ URLs for SRR21225652\n"}
+,{"stream_name":"stdout","time":22001.746005244,"data":"[18/45] SRR24760452 (PRJNA977487)\n"}
+,{"stream_name":"stderr","time":22001.753921526,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22001.753956985,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22001.753964058,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22001.753968955,"data":"RuntimeError: no FASTQ URLs for SRR21225652\n"}
+,{"stream_name":"stderr","time":22001.753973894,"data":"\n"}
+,{"stream_name":"stderr","time":22001.753978669,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22001.753983599,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22001.75398896,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22001.753993998,"data":"RuntimeError: no FASTQ URLs for SRR21225652\n"}
+,{"stream_name":"stdout","time":22035.614975273,"data":"  FAILED: no FASTQ URLs for SRR24760452\n"}
+,{"stream_name":"stdout","time":22035.615061986,"data":"[19/45] SRR29246735 (PRJNA1118730)\n"}
+,{"stream_name":"stderr","time":22035.616276995,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22035.616298872,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22035.616305188,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22035.616310456,"data":"RuntimeError: no FASTQ URLs for SRR24760452\n"}
+,{"stream_name":"stderr","time":22035.616315605,"data":"\n"}
+,{"stream_name":"stderr","time":22035.616320499,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22035.6163254,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22035.616330848,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22035.616335678,"data":"RuntimeError: no FASTQ URLs for SRR24760452\n"}
+,{"stream_name":"stdout","time":22127.944089911,"data":"  FAILED: no FASTQ URLs for SRR29246735\n"}
+,{"stream_name":"stdout","time":22127.944136056,"data":"[20/45] SRR30295357 (PRJNA1122128)\n"}
+,{"stream_name":"stderr","time":22127.945546806,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22127.945575784,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22127.945583833,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22127.94559085,"data":"RuntimeError: no FASTQ URLs for SRR29246735\n"}
+,{"stream_name":"stderr","time":22127.945597452,"data":"\n"}
+,{"stream_name":"stderr","time":22127.945603981,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22127.945610688,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22127.945617588,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22127.945623849,"data":"RuntimeError: no FASTQ URLs for SRR29246735\n"}
+,{"stream_name":"stdout","time":22274.851206848,"data":"  FAILED: no FASTQ URLs for SRR30295357\n"}
+,{"stream_name":"stdout","time":22274.851272435,"data":"[21/45] SRR317500 (PRJNA67739)\n"}
+,{"stream_name":"stderr","time":22274.852470032,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22274.852493732,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22274.852516176,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22274.852521016,"data":"RuntimeError: no FASTQ URLs for SRR30295357\n"}
+,{"stream_name":"stderr","time":22274.852525056,"data":"\n"}
+,{"stream_name":"stderr","time":22274.852527539,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22274.852529965,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22274.852532772,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22274.852535258,"data":"RuntimeError: no FASTQ URLs for SRR30295357\n"}
+,{"stream_name":"stdout","time":22428.330106351,"data":"  FAILED: no FASTQ URLs for SRR317500\n"}
+,{"stream_name":"stdout","time":22428.330145662,"data":"[22/45] SRR31914812 (PRJNA1204910)\n"}
+,{"stream_name":"stderr","time":22428.331462193,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22428.33150127,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22428.331508877,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22428.331524383,"data":"RuntimeError: no FASTQ URLs for SRR317500\n"}
+,{"stream_name":"stderr","time":22428.331529822,"data":"\n"}
+,{"stream_name":"stderr","time":22428.33153452,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22428.331539494,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":22428.331544923,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":22428.33155031,"data":"RuntimeError: no FASTQ URLs for SRR317500\n"}
+,{"stream_name":"stdout","time":23550.770065486,"data":"  SRR31914812: 8,749,811 pairs, keeping 34.28%\n"}
+,{"stream_name":"stdout","time":24154.012821278,"data":"  SRR31914812: 38.2x, 1432 windows, 100.0% covered, 73789 het, 286 LOH windows, 28.8 min\n"}
+,{"stream_name":"stdout","time":24154.0128692,"data":"[23/45] SRR326077 (PRJNA67741)\n"}
+,{"stream_name":"stdout","time":24301.88302898,"data":"  FAILED: no FASTQ URLs for SRR326077\n"}
+,{"stream_name":"stdout","time":24301.883075387,"data":"[24/45] SRR326092 (PRJNA67729)\n"}
+,{"stream_name":"stderr","time":24301.884710792,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24301.884752328,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":24301.884759689,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":24301.884764293,"data":"RuntimeError: no FASTQ URLs for SRR326077\n"}
+,{"stream_name":"stderr","time":24301.884769321,"data":"\n"}
+,{"stream_name":"stderr","time":24301.884773989,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24301.884778926,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":24301.884783789,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":24301.884788529,"data":"RuntimeError: no FASTQ URLs for SRR326077\n"}
+,{"stream_name":"stdout","time":25096.118062922,"data":"  SRR326092: 4,716,798 pairs, keeping 63.60%\n"}
+,{"stream_name":"stdout","time":25703.848329354,"data":"  SRR326092: 34.4x, 1400 windows, 97.8% covered, 84340 het, 40 LOH windows, 23.4 min\n"}
+,{"stream_name":"stdout","time":25703.848373357,"data":"[25/45] SRR326106 (PRJNA67723)\n"}
+,{"stream_name":"stdout","time":26418.41982564,"data":"  SRR326106: 4,139,023 pairs, keeping 72.48%\n"}
+,{"stream_name":"stdout","time":27036.522723024,"data":"  SRR326106: 36.4x, 1427 windows, 99.7% covered, 91947 het, 84 LOH windows, 22.2 min\n"}
+,{"stream_name":"stdout","time":27036.52282573,"data":"[26/45] SRR326111 (PRJNA67777)\n"}
+,{"stream_name":"stdout","time":27709.940920428,"data":"  SRR326111: 4,146,438 pairs, keeping 72.35%\n"}
+,{"stream_name":"stdout","time":28317.450023564,"data":"  SRR326111: 33.6x, 1423 windows, 99.4% covered, 81932 het, 50 LOH windows, 21.3 min\n"}
+,{"stream_name":"stdout","time":28317.450075377,"data":"[27/45] SRR326124 (PRJNA67767)\n"}
+,{"stream_name":"stdout","time":29102.582169205,"data":"  SRR326124: 5,361,140 pairs, keeping 55.95%\n"}
+,{"stream_name":"stdout","time":29708.954956512,"data":"  SRR326124: 34.8x, 1426 windows, 99.6% covered, 83800 het, 41 LOH windows, 23.2 min\n"}
+,{"stream_name":"stdout","time":29708.955005788,"data":"[28/45] SRR33420399 (PRJNA1147312)\n"}
+,{"stream_name":"stdout","time":30413.466417463,"data":"  SRR33420399: 4,335,105 pairs, keeping 69.20%\n"}
+,{"stream_name":"stdout","time":31310.771672739,"data":"  SRR33420399: 56.2x, 1414 windows, 98.9% covered, 80370 het, 96 LOH windows, 26.7 min\n"}
+,{"stream_name":"stdout","time":31310.771779133,"data":"[29/45] SRR33964677 (PRJNA1264048)\n"}
+,{"stream_name":"stdout","time":31402.687844239,"data":"  FAILED: no FASTQ URLs for SRR33964677\n"}
+,{"stream_name":"stdout","time":31402.687894897,"data":"[30/45] SRR34702968 (PRJNA1295941)\n"}
+,{"stream_name":"stderr","time":31402.691323743,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":31402.691349755,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":31402.691354945,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":31402.691358868,"data":"RuntimeError: no FASTQ URLs for SRR33964677\n"}
+,{"stream_name":"stderr","time":31402.691362123,"data":"\n"}
+,{"stream_name":"stderr","time":31402.691365221,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":31402.6913687,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":31402.691372167,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":31402.691375322,"data":"RuntimeError: no FASTQ URLs for SRR33964677\n"}
+,{"stream_name":"stdout","time":31783.316453396,"data":"  SRR34702968: 3,351,861 pairs, keeping 89.50%\n"}
+,{"stream_name":"stdout","time":32339.069342484,"data":"  SRR34702968: 38.6x, 1423 windows, 99.4% covered, 63805 het, 283 LOH windows, 15.6 min\n"}
+,{"stream_name":"stdout","time":32339.069389316,"data":"[31/45] SRR34703003 (PRJNA1295951)\n"}
+,{"stream_name":"stdout","time":32810.147894002,"data":"  SRR34703003: 4,215,152 pairs, keeping 71.17%\n"}
+,{"stream_name":"stdout","time":33694.252653494,"data":"  SRR34703003: 58.1x, 1394 windows, 97.5% covered, 77086 het, 39 LOH windows, 22.6 min\n"}
+,{"stream_name":"stdout","time":33694.252781091,"data":"[32/45] SRR34795931 (PRJNA1299409)\n"}
+,{"stream_name":"stdout","time":34136.75253869,"data":"  SRR34795931: 3,180,725 pairs, keeping 94.31%\n"}
+,{"stream_name":"stdout","time":34916.868878803,"data":"  SRR34795931: 57.4x, 1432 windows, 100.0% covered, 78502 het, 256 LOH windows, 20.4 min\n"}
+,{"stream_name":"stdout","time":34916.868926149,"data":"[33/45] SRR3622461 (PRJNA324272)\n"}
+,{"stream_name":"stdout","time":35405.178998203,"data":"  SRR3622461: 5,966,956 pairs, keeping 50.27%\n"}
+,{"stream_name":"stdout","time":35951.95906449,"data":"  SRR3622461: 29.5x, 999 windows, 69.7% covered, 36851 het, 242 LOH windows, 17.2 min\n"}
+,{"stream_name":"stdout","time":35951.959107701,"data":"[34/45] SRR36446044 (PRJNA1381273)\n"}
+,{"stream_name":"stdout","time":37294.541005728,"data":"  SRR36446044: 11,318,886 pairs, keeping 26.50%\n"}
+,{"stream_name":"stdout","time":38380.914746605,"data":"  SRR36446044: 5.3x, 0 windows, 0.0% covered, 0 het, 0 LOH windows, 40.5 min\n"}
+,{"stream_name":"stdout","time":38380.914789636,"data":"[35/45] SRR393522 (PRJNA75223)\n"}
+,{"stream_name":"stdout","time":38413.561758673,"data":"  FAILED: no FASTQ URLs for SRR393522\n"}
+,{"stream_name":"stdout","time":38413.561797851,"data":"[36/45] SRR538774 (PRJNA165021)\n"}
+,{"stream_name":"stderr","time":38413.565110221,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":38413.565141856,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":38413.565149069,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":38413.565153276,"data":"RuntimeError: no FASTQ URLs for SRR393522\n"}
+,{"stream_name":"stderr","time":38413.565156467,"data":"\n"}
+,{"stream_name":"stderr","time":38413.565163816,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":38413.56516695,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":38413.565170394,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":38413.565173686,"data":"RuntimeError: no FASTQ URLs for SRR393522\n"}
+,{"stream_name":"stdout","time":38944.351858976,"data":"  SRR538774: 11,763,826 pairs, keeping 25.50%\n"}
+,{"stream_name":"stdout","time":39637.25803634,"data":"  SRR538774: 34.9x, 1426 windows, 99.6% covered, 76704 het, 101 LOH windows, 20.4 min\n"}
+,{"stream_name":"stdout","time":39637.258176243,"data":"[37/45] SRR538780 (PRJNA165027)\n"}
+,{"stream_name":"stdout","time":39663.664363805,"data":"  FAILED: no FASTQ URLs for SRR538780\n"}
+,{"stream_name":"stdout","time":39663.664413248,"data":"[38/45] SRR538786 (PRJNA165039)\n"}
+,{"stream_name":"stderr","time":39663.665505423,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":39663.66553401,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":39663.66554115,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":39663.665545928,"data":"RuntimeError: no FASTQ URLs for SRR538780\n"}
+,{"stream_name":"stderr","time":39663.665550742,"data":"\n"}
+,{"stream_name":"stderr","time":39663.665555772,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":39663.665560736,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":39663.665566013,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":39663.665570859,"data":"RuntimeError: no FASTQ URLs for SRR538780\n"}
+,{"stream_name":"stdout","time":40219.669457804,"data":"  SRR538786: 11,383,159 pairs, keeping 26.35%\n"}
+,{"stream_name":"stdout","time":40948.531942066,"data":"  SRR538786: 35.5x, 1426 windows, 99.6% covered, 74959 het, 151 LOH windows, 21.4 min\n"}
+,{"stream_name":"stdout","time":40948.532232674,"data":"[39/45] SRR543724 (PRJNA75247)\n"}
+,{"stream_name":"stdout","time":41342.298177358,"data":"  SRR543724: 10,627,645 pairs, keeping 28.22%\n"}
+,{"stream_name":"stdout","time":42222.702206647,"data":"  SRR543724: 36.0x, 1426 windows, 99.6% covered, 84854 het, 56 LOH windows, 21.2 min\n"}
+,{"stream_name":"stdout","time":42222.702391567,"data":"[40/45] SRR543727 (PRJNA75241)\n"}
+,{"stream_name":"stdout","time":42577.531985546,"data":"  SRR543727: 12,188,337 pairs, keeping 24.61%\n"}
+]

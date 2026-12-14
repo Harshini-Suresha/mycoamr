@@ -82,6 +82,13 @@ class CallView:
             return self.asserted_resistance
         return name in self.resistance_drugs and name not in self.sensitivity_drugs
 
+    def resistance_record_match(self, drug: str = "") -> bool:
+        """Return a simple database-match baseline without conflict handling."""
+        name = drug.strip().lower()
+        if not name:
+            return self.has_resistance_record
+        return name in self.resistance_drugs
+
 
 @dataclass(frozen=True)
 class Observed:
@@ -100,6 +107,10 @@ class TruthReport:
     variant_fp: int = 0
     variant_fn: int = 0
     variant_tn: int = 0
+    baseline_tp: int = 0
+    baseline_fp: int = 0
+    baseline_fn: int = 0
+    baseline_tn: int = 0
     caveated_baits: int = 0
     sensitivity_only: int = 0
     isolate_rows: list[dict[str, Any]] = field(default_factory=list)
@@ -129,6 +140,23 @@ class TruthReport:
     @property
     def recall_ci(self) -> tuple[float, float] | None:
         return wilson_interval(self.variant_tp, self.variant_tp + self.variant_fn)
+
+    @property
+    def baseline_precision(self) -> float | None:
+        denominator = self.baseline_tp + self.baseline_fp
+        return self.baseline_tp / denominator if denominator else None
+
+    @property
+    def baseline_recall(self) -> float | None:
+        denominator = self.baseline_tp + self.baseline_fn
+        return self.baseline_tp / denominator if denominator else None
+
+    @property
+    def baseline_f1(self) -> float | None:
+        precision, recall = self.baseline_precision, self.baseline_recall
+        if not precision or not recall:
+            return None
+        return 2 * precision * recall / (precision + recall)
 
 
 def load_truth(path: Path | str) -> list[TruthRow]:
@@ -221,6 +249,9 @@ def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport
                 None,
             )
             actual = 1 if match and match.asserts(row.drug) else 0
+            baseline_actual = (
+                1 if match and match.resistance_record_match(row.drug) else 0
+            )
             if expected == 1 and actual == 1:
                 report.variant_tp += 1
                 outcome = "TP"
@@ -233,6 +264,18 @@ def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport
             else:
                 report.variant_tn += 1
                 outcome = "TN"
+            if expected == 1 and baseline_actual == 1:
+                report.baseline_tp += 1
+                baseline_outcome = "TP"
+            elif expected == 1:
+                report.baseline_fn += 1
+                baseline_outcome = "FN"
+            elif expected == 0 and baseline_actual == 1:
+                report.baseline_fp += 1
+                baseline_outcome = "FP"
+            else:
+                report.baseline_tn += 1
+                baseline_outcome = "TN"
             report.details.append(
                 {
                     "run": row.run,
@@ -241,6 +284,8 @@ def evaluate(rows: list[TruthRow], observed: dict[str, Observed]) -> TruthReport
                     "expected": expected,
                     "actual": actual,
                     "outcome": outcome,
+                    "baseline_actual": baseline_actual,
+                    "baseline_outcome": baseline_outcome,
                     "caveats": sorted(match.caveats) if match else [],
                     "drug": row.drug,
                 }
@@ -273,6 +318,9 @@ def render_markdown(report: TruthReport) -> str:
             return "—"
         return f"{pair[0]:.2f}–{pair[1]:.2f}"
 
+    def fmt_metric(value: float | None) -> str:
+        return "—" if value is None else f"{value:.3f}"
+
     lines = [
         "# Truth-set evaluation",
         "",
@@ -288,16 +336,46 @@ def render_markdown(report: TruthReport) -> str:
         f"- caveated resistance matches (not asserted): {report.caveated_baits}",
         f"- sensitivity-only matches: {report.sensitivity_only}",
         "",
+        "## Database-match ablation",
+        "",
+        (
+            "The baseline asserts a variant when a resistance-direction record "
+            "matches the drug, without applying mycoamr's conflicting-evidence "
+            "handling. This is an internal ablation on the same calls and truth "
+            "labels, not a comparison with another software tool."
+        ),
+        "",
+        "| method | TP | FP | FN | TN | precision | recall | F1 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        (
+            f"| mycoamr | {report.variant_tp} | {report.variant_fp} | "
+            f"{report.variant_fn} | {report.variant_tn} | "
+            f"{fmt_metric(report.precision)} | {fmt_metric(report.recall)} | "
+            f"{fmt_metric(report.f1)} |"
+        ),
+        (
+            f"| drug-matched record, conflicts ignored | {report.baseline_tp} | "
+            f"{report.baseline_fp} | {report.baseline_fn} | "
+            f"{report.baseline_tn} | {fmt_metric(report.baseline_precision)} | "
+            f"{fmt_metric(report.baseline_recall)} | "
+            f"{fmt_metric(report.baseline_f1)} |"
+        ),
+        "",
         "## Variant labels",
         "",
-        "| run | locus | drug | expected | actual | outcome | caveats |",
-        "|---|---|---|---:|---:|---|---|",
+        (
+            "| run | locus | drug | expected | mycoamr | outcome | "
+            "database match | outcome | caveats |"
+        ),
+        "|---|---|---|---:|---:|---|---:|---|---|",
     ]
     for d in report.details:
         lines.append(
             f"| {d['run']} | {d['locus']} | {d.get('drug') or '—'} | "
             f"{d['expected']} | {d['actual']} | "
-            f"{d['outcome']} | {', '.join(d['caveats']) or '—'} |"
+            f"{d['outcome']} | {d['baseline_actual']} "
+            f"({d['baseline_outcome']}) | "
+            f"{', '.join(d['caveats']) or '—'} |"
         )
     if report.isolate_rows:
         lines += [

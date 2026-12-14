@@ -1,0 +1,11 @@
+FUNGAR v2.0.3 runtime summary
+Sample:            SRR1554184
+Species:           Candida_albicans
+Pipeline wall time: 67s
+---
+=== SRR1554184_R1.time ===
+wall_clock_s: 33
+peak_rss_kb: N/A
+=== SRR1554184_R2.time ===
+wall_clock_s: 32
+peak_rss_kb: N/A

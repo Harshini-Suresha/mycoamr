@@ -47,6 +47,9 @@ Issues = "https://github.com/Harshini-Suresha/mycoamr/issues"
 [tool.hatch.build.targets.wheel]
 packages = ["src/mycoamr"]
 
+[tool.hatch.build.targets.sdist]
+only-include = ["src/mycoamr", "tests", "pyproject.toml", "README.md", "LICENSE"]
+
 [tool.ruff]
 # examples/ is committed code that people are meant to run, so it is
 # linted on the same terms as the library. It was not, and carried 24
@@ -82,6 +85,7 @@ ignore = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "src"]
 
 [tool.mypy]
 ignore_missing_imports = true

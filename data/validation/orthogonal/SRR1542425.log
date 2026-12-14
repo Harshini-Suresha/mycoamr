@@ -1,0 +1,8 @@
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+$ /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' data/batch4/vcf/SRR1542425.csq.vcf.gz > data/validation/orthogonal/SRR1542425/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 data/batch4/bam/SRR1542425.bam > data/validation/orthogonal/SRR1542425/freebayes.vcf
+$ /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' data/validation/orthogonal/SRR1542425/freebayes.vcf > data/validation/orthogonal/SRR1542425/freebayes.tsv
+wrote data/validation/orthogonal/SRR1542425/concordance.json and data/validation/orthogonal/SRR1542425/concordance.md

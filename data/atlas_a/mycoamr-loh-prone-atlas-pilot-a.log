@@ -1,0 +1,162 @@
+[{"stream_name":"stderr","time":12.896708226,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.896760837,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.896766155,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.896769607,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.826465138,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.826500605,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.826506903,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.826512438,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.432618662,"data":"kernel A: 45 runs from 45 studies\n"}
+,{"stream_name":"stdout","time":38.11390737,"data":"\r\n"}
+,{"stream_name":"stdout","time":38.113943093,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":38.113949486,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":38.255525237,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":38.369028477,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":39.298783893,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":49.254367087,"data":"indexed in 10s\n"}
+,{"stream_name":"stdout","time":49.254402066,"data":"8 contigs, 14,282,666 bp\n"}
+,{"stream_name":"stdout","time":49.455211464,"data":"[1/45] ERR10180445 (PRJEB56023)\n"}
+,{"stream_name":"stdout","time":368.853313251,"data":"  ERR10180445: 3,468,634 pairs, keeping 86.48%\n"}
+,{"stream_name":"stdout","time":1545.275389544,"data":"  ERR10180445: 60.5x, 1420 windows, 99.2% covered, 82542 het, 74 LOH windows, 24.9 min\n"}
+,{"stream_name":"stdout","time":1545.275476499,"data":"[2/45] ERR10226908 (PRJEB56179)\n"}
+,{"stream_name":"stdout","time":1677.942987903,"data":"  ERR10226908: 5,571,558 pairs, keeping 53.84%\n"}
+,{"stream_name":"stdout","time":2238.175089042,"data":"  ERR10226908: 29.9x, 1368 windows, 95.5% covered, 67733 het, 216 LOH windows, 11.5 min\n"}
+,{"stream_name":"stdout","time":2238.175185112,"data":"[3/45] ERR10430872 (PRJEB57089)\n"}
+,{"stream_name":"stdout","time":2666.844718261,"data":"  ERR10430872: 12,289,646 pairs, keeping 24.41%\n"}
+,{"stream_name":"stdout","time":3486.888509808,"data":"  ERR10430872: 61.6x, 892 windows, 62.2% covered, 37520 het, 158 LOH windows, 20.8 min\n"}
+,{"stream_name":"stdout","time":3486.888552252,"data":"[4/45] ERR12723997 (PRJEB73588)\n"}
+,{"stream_name":"stdout","time":3706.810784264,"data":"  ERR12723997: 3,328,787 pairs, keeping 90.12%\n"}
+,{"stream_name":"stdout","time":4590.077081828,"data":"  ERR12723997: 59.8x, 1432 windows, 100.0% covered, 85259 het, 178 LOH windows, 18.4 min\n"}
+,{"stream_name":"stdout","time":4590.07711998,"data":"[5/45] ERR14839482 (PRJEB88226)\n"}
+,{"stream_name":"stdout","time":5165.968041973,"data":"  ERR14839482: 10,981,630 pairs, keeping 27.31%\n"}
+,{"stream_name":"stdout","time":6066.657686971,"data":"  ERR14839482: 53.0x, 1428 windows, 99.7% covered, 98902 het, 81 LOH windows, 24.6 min\n"}
+,{"stream_name":"stdout","time":6066.657806646,"data":"[6/45] ERR263535 (PRJEB1831)\n"}
+,{"stream_name":"stdout","time":6159.176979001,"data":"  ERR263535: 1,921,043 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":6832.626317809,"data":"  ERR263535: 37.2x, 950 windows, 66.3% covered, 57316 het, 34 LOH windows, 12.8 min\n"}
+,{"stream_name":"stdout","time":6832.626357516,"data":"[7/45] ERR2708447 (PRJEB27862)\n"}
+,{"stream_name":"stdout","time":6951.329097378,"data":"  ERR2708447: 1,560,778 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":8124.791761324,"data":"  ERR2708447: 44.4x, 1338 windows, 93.4% covered, 82005 het, 28 LOH windows, 21.5 min\n"}
+,{"stream_name":"stdout","time":8124.791800491,"data":"[8/45] ERR570064 (PRJEB2977)\n"}
+,{"stream_name":"stdout","time":8308.081755955,"data":"  ERR570064: 4,066,529 pairs, keeping 73.77%\n"}
+,{"stream_name":"stdout","time":8717.978240204,"data":"  ERR570064: 2.1x, 0 windows, 0.0% covered, 0 het, 0 LOH windows, 9.9 min\n"}
+,{"stream_name":"stdout","time":8717.978282187,"data":"[9/45] SRR12994860 (PRJNA674870)\n"}
+,{"stream_name":"stdout","time":9032.819462175,"data":"  SRR12994860: 5,780,112 pairs, keeping 51.90%\n"}
+,{"stream_name":"stdout","time":9943.665492687,"data":"  SRR12994860: 58.2x, 1430 windows, 99.9% covered, 72277 het, 302 LOH windows, 20.4 min\n"}
+,{"stream_name":"stdout","time":9943.665540302,"data":"[10/45] SRR16959077 (PRJNA776301)\n"}
+,{"stream_name":"stdout","time":10094.331629426,"data":"  SRR16959077: 3,778,042 pairs, keeping 79.40%\n"}
+,{"stream_name":"stdout","time":10962.963477618,"data":"  SRR16959077: 56.2x, 1417 windows, 99.0% covered, 74952 het, 127 LOH windows, 17.0 min\n"}
+,{"stream_name":"stdout","time":10962.963520795,"data":"[11/45] SRR19792883 (PRJNA851971)\n"}
+,{"stream_name":"stdout","time":11243.761176876,"data":"  SRR19792883: 5,607,396 pairs, keeping 53.50%\n"}
+,{"stream_name":"stdout","time":12139.193009158,"data":"  SRR19792883: 56.4x, 1432 windows, 100.0% covered, 84839 het, 224 LOH windows, 19.6 min\n"}
+,{"stream_name":"stdout","time":12139.193053844,"data":"[12/45] SRR22538153 (PRJNA781758)\n"}
+,{"stream_name":"stdout","time":12349.374739223,"data":"  SRR22538153: 1,836,950 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":13420.425430654,"data":"  SRR22538153: 54.0x, 1432 windows, 100.0% covered, 76588 het, 299 LOH windows, 21.3 min\n"}
+,{"stream_name":"stdout","time":13420.425481658,"data":"[13/45] SRR22908978 (PRJNA889397)\n"}
+,{"stream_name":"stdout","time":14059.910708551,"data":"  SRR22908978: 18,217,723 pairs, keeping 16.46%\n"}
+,{"stream_name":"stdout","time":15087.065532404,"data":"  SRR22908978: 60.0x, 1425 windows, 99.6% covered, 92006 het, 85 LOH windows, 27.8 min\n"}
+,{"stream_name":"stdout","time":15087.065660127,"data":"[14/45] SRR24605262 (PRJNA973218)\n"}
+,{"stream_name":"stdout","time":15182.220270496,"data":"  SRR24605262: 2,918,114 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":16071.149907606,"data":"  SRR24605262: 53.5x, 1432 windows, 100.0% covered, 77344 het, 271 LOH windows, 16.4 min\n"}
+,{"stream_name":"stdout","time":16071.150070414,"data":"[15/45] SRR27336629 (PRJNA1056337)\n"}
+,{"stream_name":"stdout","time":16097.853947754,"data":"  FAILED: no FASTQ URLs for SRR27336629\n"}
+,{"stream_name":"stdout","time":16097.85403281,"data":"[16/45] SRR27696301 (PRJNA1068093)\n"}
+,{"stream_name":"stderr","time":16097.859037681,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":16097.859076083,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":16097.859083866,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":16097.859089856,"data":"RuntimeError: no FASTQ URLs for SRR27336629\n"}
+,{"stream_name":"stderr","time":16097.859094116,"data":"\n"}
+,{"stream_name":"stderr","time":16097.859141319,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":16097.859145336,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":16097.859148681,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":16097.859151639,"data":"RuntimeError: no FASTQ URLs for SRR27336629\n"}
+,{"stream_name":"stdout","time":16124.199394094,"data":"  FAILED: no FASTQ URLs for SRR27696301\n"}
+,{"stream_name":"stdout","time":16124.199431779,"data":"[17/45] SRR27719076 (PRJNA1068683)\n"}
+,{"stream_name":"stderr","time":16124.200661057,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":16124.200695453,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":16124.200702849,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":16124.200708149,"data":"RuntimeError: no FASTQ URLs for SRR27696301\n"}
+,{"stream_name":"stderr","time":16124.200713248,"data":"\n"}
+,{"stream_name":"stderr","time":16124.200718421,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":16124.200723539,"data":"  File \"/tmp/ipykernel_16/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":16124.200729201,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":16124.200734918,"data":"RuntimeError: no FASTQ URLs for SRR27696301\n"}
+,{"stream_name":"stdout","time":16279.703301176,"data":"  SRR27719076: 2,781,644 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":17166.30941882,"data":"  SRR27719076: 53.9x, 1427 windows, 99.7% covered, 62109 het, 249 LOH windows, 17.4 min\n"}
+,{"stream_name":"stdout","time":17166.309469688,"data":"[18/45] SRR30328801 (PRJNA592373)\n"}
+,{"stream_name":"stdout","time":17288.476928991,"data":"  SRR30328801: 2,781,627 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":18355.432164394,"data":"  SRR30328801: 53.8x, 1405 windows, 98.1% covered, 102078 het, 41 LOH windows, 19.8 min\n"}
+,{"stream_name":"stdout","time":18355.432214573,"data":"[19/45] SRR317501 (PRJNA67751)\n"}
+,{"stream_name":"stdout","time":18490.415918687,"data":"  SRR317501: 3,250,963 pairs, keeping 92.28%\n"}
+,{"stream_name":"stdout","time":19210.381798077,"data":"  SRR317501: 31.9x, 1415 windows, 98.8% covered, 72640 het, 37 LOH windows, 14.2 min\n"}
+,{"stream_name":"stdout","time":19210.381844319,"data":"[20/45] SRR31914808 (PRJNA1204374)\n"}
+,{"stream_name":"stdout","time":19433.647998232,"data":"  SRR31914808: 7,109,424 pairs, keeping 42.19%\n"}
+,{"stream_name":"stdout","time":20814.213529033,"data":"  SRR31914808: 38.4x, 1432 windows, 100.0% covered, 62615 het, 352 LOH windows, 26.7 min\n"}
+,{"stream_name":"stdout","time":20814.213600253,"data":"[21/45] SRR326091 (PRJNA67715)\n"}
+,{"stream_name":"stdout","time":21043.647542015,"data":"  SRR326091: 5,815,077 pairs, keeping 51.59%\n"}
+,{"stream_name":"stdout","time":21768.431267737,"data":"  SRR326091: 34.9x, 1425 windows, 99.5% covered, 90540 het, 38 LOH windows, 15.9 min\n"}
+,{"stream_name":"stdout","time":21768.431365521,"data":"[22/45] SRR326095 (PRJNA67759)\n"}
+,{"stream_name":"stdout","time":22002.046976526,"data":"  SRR326095: 4,778,356 pairs, keeping 62.78%\n"}
+,{"stream_name":"stdout","time":22732.679715398,"data":"  SRR326095: 34.9x, 1427 windows, 99.7% covered, 101072 het, 42 LOH windows, 16.1 min\n"}
+,{"stream_name":"stdout","time":22732.67980207,"data":"[23/45] SRR326115 (PRJNA67757)\n"}
+,{"stream_name":"stdout","time":22905.732713574,"data":"  SRR326115: 4,428,569 pairs, keeping 67.74%\n"}
+,{"stream_name":"stdout","time":23643.148777066,"data":"  SRR326115: 35.4x, 1427 windows, 99.7% covered, 97959 het, 30 LOH windows, 15.2 min\n"}
+,{"stream_name":"stdout","time":23643.148992654,"data":"[24/45] SRR326125 (PRJNA67765)\n"}
+,{"stream_name":"stdout","time":23818.106380333,"data":"  SRR326125: 4,679,673 pairs, keeping 64.10%\n"}
+,{"stream_name":"stdout","time":24559.303089547,"data":"  SRR326125: 34.5x, 1427 windows, 99.7% covered, 98661 het, 44 LOH windows, 15.3 min\n"}
+,{"stream_name":"stdout","time":24559.303166374,"data":"[25/45] SRR326126 (PRJNA67719)\n"}
+,{"stream_name":"stdout","time":24746.980501305,"data":"  SRR326126: 4,353,552 pairs, keeping 68.90%\n"}
+,{"stream_name":"stdout","time":25472.624217842,"data":"  SRR326126: 34.9x, 1427 windows, 99.7% covered, 95137 het, 33 LOH windows, 15.2 min\n"}
+,{"stream_name":"stdout","time":25472.624268467,"data":"[26/45] SRR326143 (PRJNA67721)\n"}
+,{"stream_name":"stdout","time":25662.032748438,"data":"  SRR326143: 4,870,234 pairs, keeping 61.59%\n"}
+,{"stream_name":"stdout","time":26388.09164968,"data":"  SRR326143: 35.2x, 1424 windows, 99.5% covered, 88252 het, 17 LOH windows, 15.3 min\n"}
+,{"stream_name":"stdout","time":26388.091744929,"data":"[27/45] SRR326150 (PRJNA67711)\n"}
+,{"stream_name":"stdout","time":26600.663237401,"data":"  SRR326150: 4,093,145 pairs, keeping 73.29%\n"}
+,{"stream_name":"stdout","time":27336.216564197,"data":"  SRR326150: 36.0x, 1425 windows, 99.5% covered, 93502 het, 39 LOH windows, 15.8 min\n"}
+,{"stream_name":"stdout","time":27336.216642048,"data":"[28/45] SRR34371565 (PRJNA1286762)\n"}
+,{"stream_name":"stdout","time":27507.073808526,"data":"  SRR34371565: 3,409,023 pairs, keeping 88.00%\n"}
+,{"stream_name":"stdout","time":28417.926315848,"data":"  SRR34371565: 61.0x, 1431 windows, 99.9% covered, 78900 het, 147 LOH windows, 18.0 min\n"}
+,{"stream_name":"stdout","time":28417.926495551,"data":"[29/45] SRR35566963 (PRJNA269675)\n"}
+,{"stream_name":"stdout","time":28638.967508091,"data":"  SRR35566963: 1,719,481 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":29307.334261822,"data":"  SRR35566963: 33.7x, 1420 windows, 99.3% covered, 91551 het, 73 LOH windows, 14.8 min\n"}
+,{"stream_name":"stdout","time":29307.334310694,"data":"[30/45] SRR35658626 (PRJNA991137)\n"}
+,{"stream_name":"stdout","time":29446.420364732,"data":"  SRR35658626: 2,554,536 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":30296.545241669,"data":"  SRR35658626: 49.4x, 1425 windows, 99.6% covered, 74056 het, 192 LOH windows, 16.5 min\n"}
+,{"stream_name":"stdout","time":30296.545346088,"data":"[31/45] SRR35899097 (PRJNA1342354)\n"}
+,{"stream_name":"stdout","time":30638.278459255,"data":"  SRR35899097: 7,795,126 pairs, keeping 38.48%\n"}
+,{"stream_name":"stdout","time":31718.507412556,"data":"  SRR35899097: 60.5x, 1416 windows, 99.1% covered, 93653 het, 19 LOH windows, 23.7 min\n"}
+,{"stream_name":"stdout","time":31718.507471535,"data":"[32/45] SRR392814 (PRJNA75219)\n"}
+,{"stream_name":"stdout","time":31899.788630421,"data":"  SRR392814: 11,321,740 pairs, keeping 26.49%\n"}
+,{"stream_name":"stdout","time":32384.086059591,"data":"  SRR392814: 37.7x, 1373 windows, 96.0% covered, 52296 het, 166 LOH windows, 11.1 min\n"}
+,{"stream_name":"stdout","time":32384.086236466,"data":"[33/45] SRR393521 (PRJNA75211)\n"}
+,{"stream_name":"stdout","time":32505.212525535,"data":"  SRR393521: 11,688,313 pairs, keeping 25.66%\n"}
+,{"stream_name":"stdout","time":32985.719929462,"data":"  SRR393521: 37.8x, 1424 windows, 99.5% covered, 63917 het, 144 LOH windows, 10.0 min\n"}
+,{"stream_name":"stdout","time":32985.719979876,"data":"[34/45] SRR5083827 (PRJNA356375)\n"}
+,{"stream_name":"stdout","time":33110.276235657,"data":"  SRR5083827: 6,626,139 pairs, keeping 45.27%\n"}
+,{"stream_name":"stdout","time":33573.094636325,"data":"  SRR5083827: 30.0x, 1423 windows, 99.5% covered, 3524 het, 837 LOH windows, 9.8 min\n"}
+,{"stream_name":"stdout","time":33573.094680394,"data":"[35/45] SRR538773 (PRJNA165031)\n"}
+,{"stream_name":"stdout","time":33731.29918731,"data":"  SRR538773: 10,563,431 pairs, keeping 28.39%\n"}
+,{"stream_name":"stdout","time":34576.395205702,"data":"  SRR538773: 35.2x, 1426 windows, 99.6% covered, 64383 het, 188 LOH windows, 16.7 min\n"}
+,{"stream_name":"stdout","time":34576.395259973,"data":"[36/45] SRR538781 (PRJNA165025)\n"}
+,{"stream_name":"stdout","time":34719.084622016,"data":"  SRR538781: 10,591,219 pairs, keeping 28.32%\n"}
+,{"stream_name":"stdout","time":35549.729490993,"data":"  SRR538781: 36.3x, 1425 windows, 99.5% covered, 50083 het, 282 LOH windows, 16.2 min\n"}
+,{"stream_name":"stdout","time":35549.729702903,"data":"[37/45] SRR543725 (PRJNA75221)\n"}
+,{"stream_name":"stdout","time":35741.210533434,"data":"  SRR543725: 10,290,374 pairs, keeping 29.15%\n"}
+,{"stream_name":"stdout","time":36750.806679233,"data":"  SRR543725: 37.2x, 1425 windows, 99.6% covered, 64804 het, 180 LOH windows, 20.0 min\n"}
+,{"stream_name":"stdout","time":36750.806777744,"data":"[38/45] SRR543729 (PRJNA75229)\n"}
+,{"stream_name":"stdout","time":36883.782546678,"data":"  SRR543729: 9,965,584 pairs, keeping 30.10%\n"}
+,{"stream_name":"stdout","time":37890.586001944,"data":"  SRR543729: 37.1x, 1422 windows, 99.4% covered, 90905 het, 40 LOH windows, 19.0 min\n"}
+,{"stream_name":"stdout","time":37890.586051786,"data":"[39/45] SRR629743 (PRJNA165035)\n"}
+,{"stream_name":"stdout","time":38051.086659533,"data":"  SRR629743: 11,019,036 pairs, keeping 27.22%\n"}
+,{"stream_name":"stdout","time":38913.030712399,"data":"  SRR629743: 35.0x, 1418 windows, 99.1% covered, 76197 het, 72 LOH windows, 17.0 min\n"}
+,{"stream_name":"stdout","time":38913.030761241,"data":"[40/45] SRR630037 (PRJNA75209)\n"}
+,{"stream_name":"stdout","time":39030.82983445,"data":"  SRR630037: 10,255,269 pairs, keeping 29.25%\n"}
+,{"stream_name":"stdout","time":40102.172145668,"data":"  SRR630037: 37.9x, 1418 windows, 99.0% covered, 60795 het, 210 LOH windows, 19.8 min\n"}
+,{"stream_name":"stdout","time":40102.172196002,"data":"[41/45] SRR6348608 (PRJNA421185)\n"}
+,{"stream_name":"stdout","time":40261.886199801,"data":"  SRR6348608: 1,685,004 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":41263.13711917,"data":"  SRR6348608: 50.6x, 1425 windows, 99.5% covered, 72789 het, 311 LOH windows, 19.3 min\n"}
+,{"stream_name":"stdout","time":41263.137320378,"data":"[42/45] SRR8324560 (PRJNA510147)\n"}
+,{"stream_name":"stdout","time":41458.497317796,"data":"  SRR8324560: 1,521,902 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":42346.153951646,"data":"  SRR8324560: 44.0x, 1323 windows, 92.4% covered, 75292 het, 80 LOH windows, 18.0 min\n"}
+,{"stream_name":"stdout","time":42346.154178105,"data":"[43/45] SRR848046 (PRJNA200311)\n"}
+,{"stream_name":"stdout","time":42761.257714109,"data":"  SRR848046: 17,694,111 pairs, keeping 16.95%\n"}
+]

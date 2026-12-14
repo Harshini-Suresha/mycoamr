@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":9.798897072,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.79902127,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.79902827,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.799033133,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.677183516,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.677222531,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.677229079,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.677234366,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.084739761,"data":"repair 2: 4 isolates\n"}
+,{"stream_name":"stdout","time":12.084776731,"data":"SRR1548207 SRR1554308 SRR1542425 SRR1544076\n"}
+,{"stream_name":"stdout","time":31.109344061,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.109384926,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":31.109391519,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":31.239051307,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":31.352488986,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":32.24311038,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":43.695482651,"data":"indexed in 12s\n"}
+,{"stream_name":"stdout","time":43.695521482,"data":"8 contigs\n"}
+,{"stream_name":"stdout","time":43.88698254,"data":"[1/4] SRR1548207\n"}
+,{"stream_name":"stdout","time":1605.942206727,"data":"  SRR1548207: depth 97.99x, 85909 variants, 38326 annotated, 1178 covered windows, 26.0 min\n"}
+,{"stream_name":"stdout","time":1605.942294017,"data":"[2/4] SRR1554308\n"}
+,{"stream_name":"stdout","time":3043.208865563,"data":"  SRR1554308: depth 91.06x, 146783 variants, 64429 annotated, 1419 covered windows, 24.0 min\n"}
+,{"stream_name":"stdout","time":3043.20900533,"data":"[3/4] SRR1542425\n"}
+,{"stream_name":"stdout","time":5419.200636797,"data":"  SRR1542425: depth 87.50x, 108397 variants, 48184 annotated, 1424 covered windows, 39.6 min\n"}
+,{"stream_name":"stdout","time":5419.200861769,"data":"[4/4] SRR1544076\n"}
+,{"stream_name":"stdout","time":7470.153748718,"data":"  SRR1544076: depth 89.25x, 87210 variants, 37526 annotated, 1419 covered windows, 34.2 min\n"}
+,{"stream_name":"stdout","time":7470.153952876,"data":"\n"}
+,{"stream_name":"stdout","time":7470.153959957,"data":"done: 4 logged, 0 failed\n"}
+,{"stream_name":"stdout","time":7470.243262469,"data":"run             mean depth  genome covered   variants\n"}
+,{"stream_name":"stdout","time":7470.243299644,"data":"SRR1548207           97.99          82.5%      85909  \u003c-- genome-wide LOH NOT usable\n"}
+,{"stream_name":"stdout","time":7470.243307297,"data":"SRR1554308           91.06          99.4%     146783\n"}
+,{"stream_name":"stdout","time":7470.243311277,"data":"SRR1544076           89.25          99.4%      87210\n"}
+,{"stream_name":"stdout","time":7470.243314938,"data":"SRR1542425           87.50          99.7%     108397\n"}
+,{"stream_name":"stdout","time":7470.243318605,"data":"\n"}
+,{"stream_name":"stdout","time":7470.243322269,"data":"4 isolate(s) logged\n"}
+,{"stream_name":"stdout","time":7470.243343309,"data":"  below 95% genome covered: SRR1548207\n"}
+,{"stream_name":"stdout","time":7470.243346609,"data":"  below 40x mean depth:        none\n"}
+,{"stream_name":"stdout","time":7470.24335016,"data":"\n"}
+,{"stream_name":"stdout","time":7470.243353128,"data":"--------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":7470.243356353,"data":"Coverage, not mean depth, is the figure that matters here.\n"}
+,{"stream_name":"stdout","time":7470.243359387,"data":"\n"}
+,{"stream_name":"stdout","time":7470.243362197,"data":"Ford isolate 3731 reported the HIGHEST mean depth of its group, 97.9x, while\n"}
+,{"stream_name":"stdout","time":7470.243366347,"data":"having adequate depth over only 78.3% of the genome. Its depth was simply\n"}
+,{"stream_name":"stdout","time":7470.243372054,"data":"very unevenly distributed. Had the mean been trusted, it would have\n"}
+,{"stream_name":"stdout","time":7470.243375252,"data":"contributed a 4.07 Mb loss-of-heterozygosity figure to the cohort with about\n"}
+,{"stream_name":"stdout","time":7470.243378289,"data":"3 Mb of that lying where absence of heterozygous calls means nothing.\n"}
+,{"stream_name":"stdout","time":7470.243381335,"data":"\n"}
+,{"stream_name":"stdout","time":7470.243384185,"data":"For each isolate flagged above:\n"}
+,{"stream_name":"stdout","time":7470.243387127,"data":"  - do NOT use its genome-wide LOH total;\n"}
+,{"stream_name":"stdout","time":7470.243390054,"data":"  - its calls at specific loci may still be fine. Check that the locus sits\n"}
+,{"stream_name":"stdout","time":7470.243393024,"data":"    inside a covered window in its .cov.bed before relying on it, the way\n"}
+,{"stream_name":"stdout","time":7470.243396019,"data":"    MRR1, CDR1, CDR2, ERG11 and TAC1 were each checked for patient 42.\n"}
+,{"stream_name":"stdout","time":7470.243428612,"data":"--------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":7470.243433915,"data":"20M\t/kaggle/working/vcf\r\n"}
+,{"stream_name":"stdout","time":7470.359515912,"data":"8\r\n"}
+,{"stream_name":"stderr","time":7475.459063437,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7475.459106485,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7475.707507966,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7475.70753946,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7476.747785587,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":7476.859498316,"data":"[NbConvertApp] Writing 36233 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":7480.380826965,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7481.242251136,"data":"[NbConvertApp] Writing 356341 bytes to __results__.html\n"}
+]

@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":12.680010858,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.68014327,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.680184464,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.680196845,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.664786226,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.66482647,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.664833462,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.664838117,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.564435868,"data":"batch 2: 13 isolates\n"}
+,{"stream_name":"stdout","time":15.564486095,"data":"SRR1553997 SRR1554083 SRR1554088 SRR1542419 SRR1544065 SRR1554178 SRR1554292 SRR1554184 SRR1554289 SRR1554174 SRR1554177 SRR1554304 SRR1544076\n"}
+,{"stream_name":"stdout","time":45.162421218,"data":"\r\n"}
+,{"stream_name":"stdout","time":45.162466789,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":45.162472141,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":45.294623813,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":45.408607106,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":47.037774606,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":62.290395157,"data":"indexed in 15s\n"}
+,{"stream_name":"stdout","time":62.290437977,"data":"8 contigs\n"}
+,{"stream_name":"stdout","time":62.480289335,"data":"[1/13] SRR1553997\n"}
+,{"stream_name":"stdout","time":3779.52185483,"data":"  SRR1553997: 11,035,259 pairs, keeping 63.43%\n"}
+,{"stream_name":"stdout","time":4786.428849726,"data":"  SRR1553997: depth 88.80x, 102169 variants, 45430 annotated, 1424 covered windows, 78.7 min\n"}
+,{"stream_name":"stdout","time":4786.429027791,"data":"[2/13] SRR1554083\n"}
+,{"stream_name":"stdout","time":6761.234979641,"data":"  SRR1554083: 8,030,780 pairs, keeping 87.16%\n"}
+,{"stream_name":"stdout","time":7768.288389973,"data":"  SRR1554083: depth 88.30x, 102218 variants, 45302 annotated, 1424 covered windows, 49.7 min\n"}
+,{"stream_name":"stdout","time":7768.288575335,"data":"[3/13] SRR1554088\n"}
+,{"stream_name":"stdout","time":9522.922905066,"data":"  SRR1554088: 9,158,559 pairs, keeping 76.43%\n"}
+,{"stream_name":"stdout","time":10897.964838006,"data":"  SRR1554088: depth 88.90x, 103169 variants, 45567 annotated, 1424 covered windows, 52.2 min\n"}
+,{"stream_name":"stdout","time":10897.96500193,"data":"[4/13] SRR1542419\n"}
+,{"stream_name":"stdout","time":12569.152310134,"data":"  SRR1542419: 8,708,794 pairs, keeping 80.37%\n"}
+,{"stream_name":"stdout","time":13616.061234023,"data":"  SRR1542419: depth 89.61x, 99947 variants, 44658 annotated, 1422 covered windows, 45.3 min\n"}
+,{"stream_name":"stdout","time":13616.061472259,"data":"[5/13] SRR1544065\n"}
+,{"stream_name":"stdout","time":15204.319552512,"data":"  SRR1544065: 9,007,121 pairs, keeping 77.71%\n"}
+,{"stream_name":"stdout","time":16231.994636848,"data":"  SRR1544065: depth 89.10x, 98414 variants, 43870 annotated, 1422 covered windows, 43.6 min\n"}
+,{"stream_name":"stdout","time":16231.994842018,"data":"[6/13] SRR1554178\n"}
+,{"stream_name":"stdout","time":27902.169721389,"data":"  SRR1554178: 26,419,644 pairs, keeping 26.49%\n"}
+,{"stream_name":"stdout","time":28842.351337833,"data":"  SRR1554178: depth 90.28x, 154195 variants, 68309 annotated, 1419 covered windows, 210.2 min\n"}
+,{"stream_name":"stdout","time":28842.351406489,"data":"[7/13] SRR1554292\n"}
+,{"stream_name":"stdout","time":30428.86602352,"data":"  SRR1554292: 7,723,441 pairs, keeping 90.63%\n"}
+,{"stream_name":"stdout","time":31345.752365293,"data":"  SRR1554292: depth 86.34x, 158521 variants, 70256 annotated, 1420 covered windows, 41.7 min\n"}
+,{"stream_name":"stdout","time":31345.752412945,"data":"[8/13] SRR1554184\n"}
+,{"stream_name":"stdout","time":32260.424941173,"data":"  SRR1554184: 7,355,902 pairs, keeping 95.16%\n"}
+,{"stream_name":"stdout","time":33505.563852275,"data":"  SRR1554184: depth 87.12x, 163214 variants, 72158 annotated, 1420 covered windows, 36.0 min\n"}
+,{"stream_name":"stdout","time":33505.564189752,"data":"[9/13] SRR1554289\n"}
+,{"stream_name":"stdout","time":34840.678100962,"data":"  SRR1554289: 8,740,137 pairs, keeping 80.09%\n"}
+,{"stream_name":"stdout","time":36085.568230048,"data":"  SRR1554289: depth 89.42x, 159393 variants, 70594 annotated, 1420 covered windows, 43.0 min\n"}
+,{"stream_name":"stdout","time":36085.568284411,"data":"[10/13] SRR1554174\n"}
+,{"stream_name":"stdout","time":37372.293158376,"data":"  SRR1554174: 10,295,522 pairs, keeping 67.99%\n"}
+,{"stream_name":"stdout","time":38311.568112363,"data":"  SRR1554174: depth 91.59x, 154021 variants, 68140 annotated, 1419 covered windows, 37.1 min\n"}
+,{"stream_name":"stdout","time":38311.568199136,"data":"[11/13] SRR1554177\n"}
+,{"stream_name":"stdout","time":39176.082536877,"data":"  SRR1554177: 10,108,863 pairs, keeping 69.24%\n"}
+,{"stream_name":"stdout","time":40101.251418729,"data":"  SRR1554177: depth 91.19x, 148834 variants, 65650 annotated, 1418 covered windows, 29.8 min\n"}
+,{"stream_name":"stdout","time":40101.251507747,"data":"[12/13] SRR1554304\n"}
+,{"stream_name":"stdout","time":41990.315648872,"data":"  SRR1554304: 7,163,688 pairs, keeping 97.71%\n"}
+]

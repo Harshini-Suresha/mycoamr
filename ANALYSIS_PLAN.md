@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.0, 2026-12-10.
+**Version:** 1.1, 2026-12-11.
 
 ## Question
 
@@ -82,6 +82,53 @@ no within-series test to correct across; see Deviations.) A sensitivity
 analysis repeats the primary after excluding any series whose baseline or
 endpoint fails the coverage rule. All results, including nulls, are reported.
 
+## Pre-registered extension, v1.1 (prediction 3)
+
+Added 2026-12-11, while the fixed-pipeline cohort calling was still running
+and before any fixed-pipeline cohort VCF was analysed. The superseded repair
+VCFs were not used for this endpoint. This extension does not change the
+primary endpoint, the four secondary endpoints, their BH family, the coverage
+rule, or any threshold.
+
+**Question.** Are resistance-matching loci inside LOH tracts more often than
+matched loci elsewhere in the same genome? This is prediction 3's internal
+control: total LOH can rise because a genome is unstable generally, whereas
+preferential LOH at resistance loci would be a distinct observation.
+
+**Locus.** A unique `(chromosome, position)` carrying at least one
+resistance-direction match, as defined by
+`mycoamr.cohort.metrics.resistance_calls`. Sensitivity records are excluded.
+Multiple resistance records at one variant count once. Variant-level, not
+gene-span.
+
+**Assayable sample.** An isolate enters only if its LOH map is assessed under
+the 95% coverage rule. A locus enters only if its chromosome has covered
+bases and the position lies in a covered region; otherwise it is counted as
+skipped.
+
+**Null.** For each assayable locus, one matched position on the same
+chromosome, uniform over that chromosome's covered bases. Equivalently, the
+position is in LOH with probability `p = covered LOH bp / covered bp` on that
+chromosome. The number of loci per isolate and their chromosome assignment
+are preserved.
+
+**Statistic and test.** `K` = total observed assayable loci in LOH. `K*` is
+the same sum from B = 10,000 matched draws with seed 20261211. One-sided
+p = `(1 + #{K* >= K}) / (1 + B)`. The enrichment ratio is `K / mean(K*)`.
+Report `K`, the matched-null expectation, the ratio, the p-value, per-isolate
+observed/expected/skipped counts, and the number of assayable isolates.
+
+This is one pre-specified test and is **not** part of the BH family. No
+series-level enrichment test is added: the MIC association remains the
+primary and secondary analysis.
+
+**Limitations, stated with the result.** The null does not match local gene
+density, GC or heterozygosity, and the locus is variant-level rather than
+gene-span. Power is low when few resistance loci are present. LOH is the
+counting scan, not the coverage-aware HMM. A null result would not refute
+buffering: LOH can remove a wild-type allele without covering the resistance
+variant itself.
+
 ## Mixed-effects model (secondary)
 
 Isolate-level model:
@@ -140,6 +187,21 @@ cohort are skipped and counted, not silently dropped.
   across the four secondary endpoints instead; the primary is reported with
   its permutation p and bootstrap CI. This was corrected before any cohort
   VCF existed.
+
+- **2026-12-10, before results.** The report also renders a coverage-aware
+  HMM LOH sensitivity (`mycoamr.zygosity.hmm`) beside the primary counting
+  scan, labelled not pre-registered. It is descriptive context only: no
+  registered endpoint, exclusion, test or correction is changed, and no
+  hypothesis test is run on the HMM values. Rationale: the counting scan
+  cannot tell a sequenced zero-variant window from an unsequenced one, and
+  reporting both makes that limitation visible instead of hidden.
+
+- **2026-12-11, before fixed-pipeline results.** Added the v1.1 prediction-3
+  extension: a within-genome, chromosome-matched test of LOH enrichment at
+  resistance loci, with its own one-sided permutation p and no change to the
+  primary, secondary, BH family, coverage rule or thresholds. The four fixed
+  batch kernels were still running; the superseded repair VCFs were not used
+  for this endpoint.
 
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.

@@ -36,13 +36,14 @@ def main() -> int:
         for path in atlas_qc
     )
     cohort = load_json(
-        ROOT / "data" / "validation" / "cohort_recovered_batch1.json"
+        ROOT / "data" / "validation" / "cohort_recovered_batches_1_to_3.json"
     )
     truth = load_json(ROOT / "data" / "validation" / "truth_report_complete.json")
     atlas_holdout = load_json(
         ROOT / "data" / "validation" / "atlas_holdout_pilot.json"
     )
     truth_variant = truth.get("variant", {})
+    truth_baseline = truth.get("database_match_ablation", {})
     orthogonal_runs = list(
         (ROOT / "data" / "validation" / "orthogonal").glob("*/concordance.json")
     )
@@ -84,12 +85,15 @@ def main() -> int:
         "truth_variant_tp_fp_fn_tn": [
             truth_variant.get(key) for key in ("tp", "fp", "fn", "tn")
         ],
+        "truth_database_ablation_tp_fp_fn_tn": [
+            truth_baseline.get(key) for key in ("tp", "fp", "fn", "tn")
+        ],
         "orthogonal_validation_runs": len(orthogonal_runs),
         "orthogonal_validation": exists("examples/orthogonal_validation.py"),
         "synthetic_calibration": exists("examples/synthetic_calibration.py"),
         "truth_set": exists("data/truth_set.tsv"),
         "cohort_preregistration": exists("ANALYSIS_PLAN.md"),
-        "kaggle_output_status": "not checked remotely; only local artifacts counted",
+        "kaggle_output_status": "remote state is not queried by this local report",
     }
 
     out = {"phase1": phase1, "phase2": phase2, "phase3": phase3}

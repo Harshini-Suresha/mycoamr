@@ -13,3 +13,21 @@ htmlcov/
 .cache/
 *.csv
 *.tsv
+
+# local alignment/read intermediates; keep summaries and reports only
+data/batch4/bam/
+data/validation/kaggle_batch*/vcf/
+data/validation/kaggle_repair*/vcf/
+data/validation/phased/*.vcf
+data/validation/sc5314/align/
+data/validation/sc5314/reads/
+data/validation/sc5314/ref/
+data/validation/orthogonal/*/*.vcf
+
+# derived reference indexes (regenerate from calb.fa)
+data/reference/calb.fa.amb
+data/reference/calb.fa.ann
+data/reference/calb.fa.bwt
+data/reference/calb.fa.fai
+data/reference/calb.fa.pac
+data/reference/calb.fa.sa

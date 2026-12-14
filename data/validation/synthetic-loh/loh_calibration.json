@@ -1,0 +1,74 @@
+[
+  {
+    "tract_mb": 2,
+    "het_per_kb": 0.5,
+    "markers": 6192,
+    "usable": true,
+    "refusal": "",
+    "tracts": 2,
+    "called_bp": 1990000,
+    "overlap_bp": 1990000,
+    "detected": true,
+    "false_positive_bp": 0
+  },
+  {
+    "tract_mb": 2,
+    "het_per_kb": 1.0,
+    "markers": 12304,
+    "usable": true,
+    "refusal": "",
+    "tracts": 1,
+    "called_bp": 2000000,
+    "overlap_bp": 2000000,
+    "detected": true,
+    "false_positive_bp": 0
+  },
+  {
+    "tract_mb": 2,
+    "het_per_kb": 2.0,
+    "markers": 24708,
+    "usable": true,
+    "refusal": "",
+    "tracts": 1,
+    "called_bp": 2000000,
+    "overlap_bp": 2000000,
+    "detected": true,
+    "false_positive_bp": 0
+  },
+  {
+    "tract_mb": 5,
+    "het_per_kb": 0.5,
+    "markers": 4699,
+    "usable": false,
+    "refusal": "the genome-wide median is 4 heterozygous site(s) per 10000 bp, below the 5 needed. Either this is not a heterozygous diploid, the VCF was produced in haploid mode, or it is not genome-wide",
+    "tracts": 0,
+    "called_bp": 0,
+    "overlap_bp": 0,
+    "detected": false,
+    "false_positive_bp": 0
+  },
+  {
+    "tract_mb": 5,
+    "het_per_kb": 1.0,
+    "markers": 9379,
+    "usable": true,
+    "refusal": "",
+    "tracts": 4,
+    "called_bp": 4950000,
+    "overlap_bp": 4950000,
+    "detected": true,
+    "false_positive_bp": 0
+  },
+  {
+    "tract_mb": 5,
+    "het_per_kb": 2.0,
+    "markers": 18785,
+    "usable": true,
+    "refusal": "",
+    "tracts": 2,
+    "called_bp": 4990000,
+    "overlap_bp": 4990000,
+    "detected": true,
+    "false_positive_bp": 0
+  }
+]

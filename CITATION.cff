@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use mycoamr, please cite the software."
+title: "mycoamr: ploidy-aware fungal antimicrobial resistance annotation"
+type: software
+authors:
+  - family-names: Suresha
+    given-names: Harshini
+    affiliation: "King's College London"
+repository-code: "https://github.com/Harshini-Suresha/mycoamr"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-12"
+keywords:
+  - fungal genomics
+  - antimicrobial resistance
+  - loss of heterozygosity
+  - Candida albicans

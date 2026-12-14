@@ -1,0 +1,307 @@
+# Validation artifacts
+
+Outputs from running the library and its example scripts on real and
+simulated data. The scripts live in `examples/` and `kaggle/`; this README
+says what each directory contains and what it does **not** show.
+
+These outputs use the input files named by the commands below. The phasing
+and original read-backed checks use the four retained BAMs under
+`data/batch4/`; those BAMs and the reference are alignment-stage
+intermediates, not inputs to the library. The FUNGAR expansion additionally
+used public SRA reads, which were deleted after summaries and hashes were
+written and are not retained.
+
+## `truth_report_complete.md`, `truth_report_complete.json`
+
+`examples/evaluate_truth_set.py` was run with `data/batch4/vcf` and
+`data/validation/sc5314/align` as results directories. The evaluator accepts
+multiple directories, so this run includes the SC5314 susceptible reference as
+well as the cohort VCFs. The earlier `truth_report.md` and `.json` are retained
+as historical outputs from the single-directory run. The complete JSON records
+the truth-set SHA-256 and source VCFs.
+
+Result: all 14 labels evaluated, none skipped; variant TP/FP/FN/TN are
+2/0/0/4. Precision and recall are both 1.00, with Wilson 95% CIs of
+0.34-1.00. This is a small truth set (six variant labels), not a precise
+performance estimate. Eight resistance matches were caveated rather than
+asserted, reflecting conflicting or incomplete evidence.
+
+The evaluator now also reports an internal database-match ablation: it
+matches the same variant and drug but ignores mycoamr's conflicting-evidence
+handling. On these six labels, the ablation has 2 TP, 2 FP, 0 FN and 2 TN;
+mycoamr has 2 TP, 0 FP, 0 FN and 4 TN. Both susceptible SC5314 bait calls
+become false positives under the ablation. This small, paired result supports
+the value of conflict handling only; it is not an external-tool benchmark and
+does not establish general performance.
+
+## `orthogonal/`
+
+`examples/orthogonal_validation.py` re-called each retained BAM with
+FreeBayes and reported genotype concordance against the bcftools call. One
+caller is not evidence; two partly independent callers disagreeing is a
+finding. These runs are FreeBayes-only because GATK is not installed here;
+the script supports GATK through `--callers`. Requires `freebayes` and
+`bcftools`.
+
+`examples/summarize_orthogonal.py` aggregates the four existing comparisons:
+272,093 shared sites, 99.765% weighted exact-genotype agreement on shared
+sites, and mean per-isolate allele-fraction Spearman rho 0.945. There are also
+134,053 bcftools-only and 177,076 FreeBayes-only sites. This is caller
+concordance, not a direct comparison of mycoamr's resistance or LOH
+interpretation; the broader method/baseline comparison remains open.
+
+## `fungar/`
+
+`examples/compare_fungar.py` compares saved FUNGAR v2.0.3 output with mycoamr
+on the four retained isolates. FUNGAR was run on paired FASTQs extracted from
+the BAMs with `samtools collate | samtools fastq`, using genetic code 12,
+`--min-support 3`, the committed database and the effective settings recorded
+in `fungar/provenance.json`. Raw FUNGAR summaries are under
+`fungar/summaries/`; `fungar/comparison.md` and `.json` hold the comparison.
+
+Both tools call ERG11 K143R and F126L in the resistant isolate SRR1544621 and
+neither calls them in the susceptible progenitor SRR1542425: on the four
+evaluable variant labels, each tool scores 2 TP, 0 FP, 0 FN and 2 TN. The two
+other resistant isolates (SRR1544598, SRR1544616) are concordant at both ERG11
+loci but have no variant-level truth labels. FUNGAR also reports CAP1 M140I,
+MRR2 V451A and the MRR1 Q350L, E1020Q, L248V and V341E substitutions;
+mycoamr reports the same, plus zygosity, allele fraction and database caveats
+that FUNGAR does not produce. The MRR1 position 171 call differs in the
+reference amino acid (FUNGAR S171P, mycoamr L171P), which is a
+database/reference discrepancy at the same codon rather than two variants.
+
+This is a four-isolate, locus-level concordance check, not an estimate of
+precision or recall, and it cannot test zygosity, phase or LOH. The code-1
+sensitivity run recovered the same FUNGAR loci. See the report's Limits
+section before citing these numbers.
+
+## `fungar_expansion/`
+
+This extends the FUNGAR comparison to eight isolates from four patients by
+adding two pre-specified serial pairs: patient 1 (SRR1548194 MIC 0.25 vs
+SRR1554083 MIC 96) and patient 14 (SRR1554184 MIC 1.5 vs SRR1554289 MIC 96).
+The added paired FASTQs were downloaded from SRA one isolate at a time and run
+with the same FUNGAR v2.0.3 settings as the original comparison. See
+`fungar_expansion/README.md`, `comparison.md`, `comparison.json` and
+`provenance.json`.
+
+The comparison is descriptive. It adds ERG11 R467K (patient 1) and V437I
+(patient 14) to the shared-locus set and shows the same zygosity/LOH pattern
+in mycoamr: R467K is acquired as a homozygous call in an acquired LOH tract;
+V437I is heterozygous in the susceptible isolate and homozygous in the
+resistant isolate. FUNGAR reports the same substitutions but not their
+zygosity, allele fraction or LOH state. No variant-level truth labels exist
+for the four added isolates, so nothing here is an accuracy estimate.
+
+## `capability_cases.md`, `capability_cases.json`
+
+`examples/capability_cases.py` documents the states that a single-isolate
+mutation list, FUNGAR or an assembly-based caller cannot express: allele
+fraction and retained wild-type copy, LOH exposure, cis/trans phase, and
+acquired versus shared background. It uses patient 9 (1002→3795, MIC
+0.125→128) and patient 42 (3731→3733, MIC 256→256) plus a constructed
+cis→trans control. The patient cases are illustrative, not accuracy
+estimates; no natural trans pair was resolved in the four BAMs.
+
+## External-tool comparisons
+
+FUNGAR (short-read input) and ChroQueTas (genome/proteome input) are relevant
+but solve different tasks from mycoamr's downstream VCF interpretation.
+Compare mutation detection only on matched samples, shared supported loci and
+the same FungAMR release where possible. Keep genotype/phase/LOH evaluation
+separate and score it against independent truth; do not claim those tools
+fail to provide an output they were not designed to produce.
+
+The FUNGAR mutation-detection comparison is now eight isolates from four
+patients (`fungar/` plus `fungar_expansion/`). ChroQueTas is still not run:
+it requires an assembled genome, proteome or annotation and cannot consume
+these reads. Its absence is an input incompatibility, not a failed or
+negative result; the scope decision and upstream limitations are recorded in
+`notes/chroqueta-scope.md`. The comparison still does not support a general
+performance claim.
+
+## `synthetic-reads/`, `synthetic-loh/`
+
+`examples/synthetic_calibration.py` plants reads at known allele fractions
+and depths, and a known LOH tract, so the detection limits are measured
+rather than assumed. These are simulations, not evidence about any isolate.
+
+## `phased/`
+
+`examples/readbacked_phase.py` phases heterozygous pairs from the reads
+(`samtools mpileup --output-QNAME`), then `examples/phase_recovery.py`
+scores what changed. Per isolate:
+
+- `<run>.phased.vcf` — the rewrite, only for pairs the reads resolved
+- `<run>.log` — every pair, its distance, cis/trans support, and the
+  fragment reach
+- `<run>.recovery.md` — compound genes before/after and genotypes phased
+- `<run>.report.txt`, `<run>.phased.report.txt` — end-to-end CLI reports
+  (`--loh --coverage --phase`) showing the `COMPOUND HETEROZYGOSITY` and
+  `LOH EXPOSURE` sections on unphased versus phased input
+
+Result: 18, 14, 14 and 10 genotypes phased in 1002, 3731, 3733 and 3795. All
+resolved pairs were cis; no gene resolved to trans. Genes with a pair beyond
+the ~300 bp fragment reach stay unresolved. See `notes/source-findings.md`
+§12.6.
+
+## `compare_patient9*.log`, `compare_patient42_phased.log`
+
+`examples/compare_isolate_pair.py` on the 1002→3795 (1024-fold MIC rise) and
+3731→3733 (no MIC change) pairs. The phased rerun reproduces the earlier
+zygosity and LOH conclusions: patient 9 gains a chr3R tract and an unbuffered
+MRR1 mutation; patient 42's tract is shared background and no resistance
+call is gained.
+
+## `cohort_recovered_batches_1_to_3.md`, `.json`
+
+VCF/BED outputs were downloaded from the private batch-1, batch-2, batch-3 and
+repair kernels to `kaggle_batch1/`, `kaggle_batch2/`, `kaggle_batch3/`,
+`kaggle_repair1/`, and `kaggle_repair2/`. Batch 3 completed all 12 runs;
+batch 1 supplied 12/13 VCFs and batch 2 supplied 11 VCFs before cancellation.
+Repair 2 supplied `SRR1544076`; a later repair supplied `SRR1554082` and
+`SRR1554304`, completing the 42-isolate manifest.
+
+Combined with the four local batch-4 VCFs, the latest report analyzes 42/42
+isolates. Ten patient series have complete endpoints. The primary association
+is rho=0.464, p=0.180, 95% CI -0.168 to 0.887; this remains a pilot estimate.
+The earlier `cohort_smoke*.{md,json}` and
+`cohort_recovered_batch1.{md,json}` reports are retained as intermediate
+outputs.
+
+The report was regenerated in the rebuilt Python 3.13 environment after
+installing the optional stats models, so the pre-registered mixed-effects
+model is now fitted instead of recorded as unavailable: 37 isolates from 10
+patients, converged, random-intercept variance 0.127. The log2 MIC coefficient
+is 0.120 per doubling (95% CI 0.063 to 0.178, p=4.3e-5); the timepoint
+coefficient is 0.019 (95% CI -0.030 to 0.068, p=0.449). The model is secondary
+and does not change the primary test. Regenerate with `python -m mycoamr.cohort`
+and the six result directories listed above.
+
+## Cohort primary-endpoint design sensitivity
+
+The post hoc [design-sensitivity report](./cohort_power_sensitivity.md) estimates
+an 80%-power effect around mean sample Spearman rho=0.753 for the ten complete
+series, compared with observed rho=0.464. This conditional estimate uses a
+Gaussian copula, fixed empirical endpoint margins (preserving their ties), and
+a two-sided permutation test at alpha=0.05. It is not observed power, does not
+change the pre-registered endpoint or test, and should not be generalized beyond
+these modeling assumptions. The result indicates that this small cohort has
+limited sensitivity to more moderate associations; the null primary test does
+not rule them out. Reproduce it with
+[`cohort_power_sensitivity.py`](../../examples/cohort_power_sensitivity.py);
+the machine-readable output is
+[`cohort_power_sensitivity.json`](./cohort_power_sensitivity.json).
+
+## LOH atlas completeness
+
+The repository-root `windows/` directory contains the original 45-run pilot;
+42 of those runs meet the pre-specified 90% genome-coverage threshold. The
+fixed A/B kernels' saved sessions are under `data/atlas_a/` (40 QC runs, 37
+usable) and `data/atlas_b/` (30 QC runs, 27 usable). Both sessions stopped at
+the 12-hour cap before aggregating; most missing runs failed ENA URL
+resolution. Continuation kernels for the 20 remaining assigned runs were
+started on 2026-12-14, so the complete 90-run atlas is not yet local.
+
+`examples/heldout_atlas_validation.py` applied a deterministic, post hoc
+study-level split to the 42 available studies: 598 discovery candidates, of
+which 453 met the pilot's stricter five-assessed-study rule in the 13 held-out
+studies (75.8%). The atlas notebook's recurrence rule has a three-study floor
+plus at least two LOH and two heterozygous observations. This pilot is
+exploratory, not preregistered or external validation.
+
+## Atlas negative controls
+
+The window-level controls for the atlas claims were frozen before any kernel-B
+continuation output was read; the rule is in
+[`atlas_negative_controls_protocol.md`](./atlas_negative_controls_protocol.md)
+and its SHA-256 is recorded in the result JSON. They are independent of the
+cohort locus test below.
+
+1. **Recurrence label permutation.** Within each run, LOH labels are permuted
+   among that run's assessed windows, fixing every run's LOH count. On the
+   42-run pilot, 814 windows met the polymorphic rule, against a null mean of
+   1,367. The two-sided permutation p is 0.002 (lower tail 0.001): LOH labels
+   are more spatially concentrated than random placement, not more diffuse.
+2. **Resistance-panel window enrichment.** Recurrent panel windows are
+   compared with chromosome- and `n_runs`-matched non-panel windows. On the
+   pilot, 19 recurrent windows overlapped the 14-gene panel. Their weighted
+   LOH rate was 12.4% versus 10.6% for matched windows (matched-null p = 0.52,
+   Holm 1.0), and 12 were polymorphic versus a null mean of 11.7 (p = 0.56,
+   Holm 1.0). The atlas therefore reports panel-window overlap descriptively
+   and makes **no window-level enrichment claim**. The cohort-level
+   matched-position test for resistance-direction variant calls is separate
+   and positive (Prediction 3: 19/47 loci in LOH, ratio 1.84, p = 0.0007).
+
+The pilot result is in
+[`atlas_negative_controls.md`](./atlas_negative_controls.md) and
+[`atlas_negative_controls.json`](./atlas_negative_controls.json). Re-run the
+same script unchanged on the frozen discovery partition once the 90-run atlas
+is merged:
+
+```bash
+python examples/atlas_negative_controls.py \
+    --atlas data/atlas_merged/atlas_A.windows.tsv.gz \
+    --gff data/reference/calb.gff \
+    --out data/validation/atlas_negative_controls_A.md \
+    --json data/validation/atlas_negative_controls_A.json
+```
+
+Partition B is not used by either control.
+
+## Locked A/B atlas replication
+
+The two notebooks contain frozen, disjoint sets of 45 runs, one per study,
+selected from the eligible ENA runs with seed `20261212`. Kernel A is the
+discovery set; kernel B is the held-out validation set. This split was chosen
+before examining B outputs. The protocol is now fixed in
+`examples/heldout_atlas_validation.py`; it was not prospectively preregistered.
+
+The final analysis must wait until both kernels finish and both QC manifests
+contain all 45 assigned runs. The script checks that each atlas contains
+exactly the runs at or above the 90% genome-coverage gate in its QC manifest,
+that both QC manifests match the frozen, notebook-derived run/study manifest
+in `atlas_partition_manifest.tsv`, that each partition has one run per study,
+and that A and B have no overlap. It then selects candidates from A only and
+applies the same rule to B:
+windows must be assessable in at least 80% of bases, with at least three
+assessed studies and at least two LOH and two heterozygous observations. The
+two-observation requirements mean a qualifying window has at least four
+assessed studies in practice. B will not be used to adjust thresholds or
+select candidates.
+
+After downloading the original and continuation sessions into
+`data/atlas_a`, `data/atlas_a2`, `data/atlas_b` and `data/atlas_b2`, build
+the per-partition atlas tables with the documented merge rule:
+
+```bash
+python examples/merge_atlas.py \
+    --partition A=data/atlas_a --partition A=data/atlas_a2 \
+    --partition B=data/atlas_b --partition B=data/atlas_b2 \
+    --gff data/reference/calb.gff --out-dir data/atlas_merged
+```
+
+Then run the fixed split against those outputs:
+
+```bash
+python examples/heldout_atlas_validation.py \
+    --atlas data/atlas_merged/atlas_A.windows.tsv.gz \
+    --discovery-qc data/atlas_merged/run_qc_A.tsv \
+    --validation-atlas data/atlas_merged/atlas_B.windows.tsv.gz \
+    --validation-qc data/atlas_merged/run_qc_B.tsv \
+    --partition-manifest data/validation/atlas_partition_manifest.tsv \
+    --out data/validation/atlas_holdout_ab.md \
+    --json data/validation/atlas_holdout_ab.json
+```
+
+The report records hashes for both atlas tables and QC manifests, excluded
+runs, study sets, and descriptive replication fraction. Windows are spatially
+correlated, so that fraction will not be presented with a naive binomial
+confidence interval. This is held-out replication within this sampled cohort,
+not independent population-level validation.
+
+## `sc5314/`
+
+The real-data build of *C. albicans* SC5314 (`SRR1635038`) described in the
+main README. `sc5314-build.log` records the run: 25.8x mean depth, 85,217 raw
+variant calls, 79,677 PASS, and 37,756 records carrying a consequence.

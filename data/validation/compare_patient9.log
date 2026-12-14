@@ -1,0 +1,36 @@
+==============================================================================
+PAIRED ISOLATE COMPARISON
+==============================================================================
+
+                                               1002                     3795
+------------------------------------------------------------------------------
+  variants                                  108,499                   88,283
+  heterozygous                              100,185                   65,158
+  homozygous alt                              6,012                   19,434
+  median het / 10 kb                             63                       26
+  LOH tracts                                     13                       33
+  LOH bp                                    956,237                4,526,237
+  coverage-uncertain                             10                       30
+  resistance matches                              0                        2
+  homozygous by LOH                               0                        8
+  compound-het genes                              7                        2
+
+==============================================================================
+IS EACH LOCUS INSIDE AN LOH TRACT?
+==============================================================================
+  gene   contig           position            1002          3795   acquired?
+  MRR1   NC_032091.1       1329263           False          True   ACQUIRED   (arm R)
+  CDR1   NC_032091.1       1146045           False          True   ACQUIRED   (arm R)
+  CDR2   NC_032091.1       1047887           False          True   ACQUIRED   (arm R)
+  ERG11  NC_032093.1        148115           False         False   absent in both   (arm L)
+  TAC1   NC_032093.1        416400           False         False   absent in both   (arm L)
+
+==============================================================================
+CALLS GAINED IN THE LATER ISOLATE
+==============================================================================
+  [MATCH] ERG11    F126L      het      AF=0.50
+  [MATCH] ERG11    K143R      hom_alt  AF=1.00
+  [NOVEL] MRR1     Q350L      hom_alt  AF=1.00  IN-LOH
+          ! homozygous_by_loh
+  [NOVEL] MRR1     S757P      het      AF=0.51  IN-LOH
+==============================================================================

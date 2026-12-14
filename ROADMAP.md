@@ -1,6 +1,9 @@
 # Roadmap
 
-Status as of 2026-12-10. Nothing is published; the repository is local only.
+Status as of 2026-12-13. The library works locally; validation, package
+release preparation and publication work remain. The primary target is an
+Oxford *Bioinformatics* paper. No submission or public release is planned
+until the required work is complete and approved.
 
 ## 1. Before anything is published
 
@@ -43,6 +46,10 @@ install it.
 - [x] Verify the Assembly 22 `_A`/`_B` haplotype convention — confirmed from
       CGD's own feature table; 6,694 of 6,699 `_B` features have no gene name,
       which the resolver now handles
+- [x] Coverage-aware LOH HMM and proximity scoring — added; the HMM
+      separates sequenced zero-variant windows from unsequenced ones, and the
+      report ranks calls by distance to existing tracts (`LOH EXPOSURE`). See
+      `STRATEGY.md` §3
 - [x] LOH scanning — done, but **not** from
       `C_albicans_SC5314_haplotype_variations.tab`: that file lists every
       variation twice, has empty allele and feature columns, and covers under
@@ -58,7 +65,13 @@ install it.
       2026;12(2), doi:10.1099/mgen.0.001659. Citations updated; the preprint
       doi is kept alongside because the threshold values were read from its
       Methods and the published text has not been re-checked against them
-- [ ] Resolve the reference-version mismatch (`A21-s02-m09-r08`/`r09`)
+- [x] Resolve the reference-version mismatch (`A21-s02-m09-r08`/`r09`) —
+      confirmed in the published Methods as an intra-paper mismatch (r08 for
+      alignment and the repetitive-region GFF, r09 for the SnpEff database);
+      both are superseded by r12. This project does not lift their
+      coordinates: it uses one RefSeq SC5314 A22 reference consistently and
+      compares at gene/protein level only. See `notes/source-findings.md`
+      §2.3.
 - [x] Decide the `Fks1`/`Fks2`, `Hap1A/B`, `Fcy2J/L` synonym
       cases, or document declining them
 - [x] Add panels for a second species so the design is proven beyond one
@@ -72,19 +85,23 @@ install it.
 
 ## 2. Publishing, in order
 
-Do these together once §1 is done, not one at a time.
+The release and manuscript requirements are one preparation programme, not
+separate lists. Complete the three phases below before submission.
 
 | # | where | what it gives | notes |
 |---|---|---|---|
-| 1 | **GitHub** (public) | priority, timestamped authorship, outside issues | repo is private/local until §1 lands |
-| 2 | **PyPI** | `pip install mycoamr` | name checked free 2026-12-10 |
-| 3 | **Zenodo** | a DOI per release, so the software is citable | hooks onto GitHub releases; one-time setup |
-| 4 | **Bioconda** | how fungal genomics users actually install | recipe + review; slower |
-| 5 | **JOSS** *(optional)* | peer-reviewed, citable software paper (~1,000 words) | not a research paper; decide later |
+| 1 | **GitHub** (public) | stable source and issue tracking | repository is currently private/local |
+| 2 | **PyPI** | `pip install mycoamr` | test installation before release |
+| 3 | **R distribution** | installable R interface | CRAN, r-universe or another stable source |
+| 4 | **Zenodo** | DOI for the exact source and test data | archive a tagged release |
+| 5 | **Bioconda** (optional) | a common genomics package channel | recipe and review; not a submission blocker |
+| 6 | **Bioinformatics (Oxford)** | the primary journal submission | check article type and KCL Read and Publish eligibility |
 
 ### Rules for publishing
 
-- Release as **0.1.0**, not 1.0 — signals the API may still move.
+- An early public release may use **0.1.0** while the API is moving. The
+  publication-readiness milestone is **v1.0.0**, after the Python API, R
+  interface and documented validation are stable.
 - **PyPI version numbers are permanent.** A version cannot be re-uploaded even
   after deletion. Test on TestPyPI first.
 - Do **not** publish before the end-to-end path works. A package that installs
@@ -92,43 +109,210 @@ Do these together once §1 is done, not one at a time.
 - FungAMR is CC BY-NC-ND 4.0: **never** ship database content in the
   distribution, in any transformed form. See `notes/source-findings.md` §1.1.
 
-## 3. R access
+## 3. Release phases
 
-The library is Python. R users get it through `reticulate`, which is the
-standard bridge and needs no second implementation:
+### Phase 1 — complete the Python library release
+
+- [ ] Make the repository public and add a complete contributor/release setup.
+- [ ] Publish a stable `v1.0.0` release, not an indefinite development build.
+- [ ] Publish the package on PyPI and verify `pip install mycoamr` in a clean
+      Python environment.
+- [ ] Create a Zenodo DOI for the release and link GitHub releases to Zenodo.
+- [ ] Preserve the MIT licence and ensure third-party licence obligations are
+      documented.
+- [x] Complete API and CLI documentation, including all public entry points.
+- [x] Configure clean-environment installation jobs for Linux and macOS.
+- [x] Configure the CI matrix for supported Python versions, tests, mypy and
+      ruff.
+- [x] Verify hosted CI on Linux/macOS and Python 3.10–3.12 on the private
+      `copilot/ci-validation-2026-12-12` branch; all six Python jobs and the
+      R package job pass.
+- [x] Include example fixtures and worked end-to-end commands in the source.
+- [x] Test every reproducibility command from the repository README. Bare
+      `pytest` now works from a checkout (`pythonpath` is configured), and the
+      CLI, Python API, wheel/sdist install, and R `R CMD check` commands were
+      re-run on 2026-12-14.
+- [x] Record exact dependency versions and software versions used in validation.
+
+The current source builds Python `0.1.0` wheel and sdist distributions. A
+fresh-environment install passed with 599 tests before the four held-out and
+power-sensitivity checks were added; the current tree has 614 passing tests.
+Wheel/sdist builds, Twine, `pip check`, Ruff, mypy, R package check and
+Python/R golden-output comparison also pass locally. Hosted CI passes on the private verification branch. The
+API remains pre-release because scientific validation is incomplete. No public
+release, PyPI upload or Zenodo DOI creation has been performed.
+
+Phase 1 is complete when an unaffiliated user can install the package, run
+the public examples, reproduce the test suite, and reproduce the documented
+validation without access to the author's local workspace.
+
+### Phase 2 — complete and validate the R interface
+
+The R deliverable must be a proper package, not an undocumented
+`reticulate` convenience wrapper.
+
+- [x] Create a `mycoamr` R package for CRAN or r-universe distribution.
+- [x] Provide native R documentation, examples, reference pages and package
+      checks.
+- [x] Define the interface contract shared with Python: species, thresholds,
+      filtering, declared-ploidy metadata, annotation, LOH/coverage, phase,
+      reports and provenance.
+- [x] Use a reticulate bridge or an equivalent supported integration when it
+      avoids duplicating the core implementation.
+- [x] Provide explicit environment setup for the Python backend and useful
+      diagnostics for missing or mismatched installations.
+- [x] Add an R/Python golden-output fixture for the shared `annotate_vcf`
+      operation.
+- [x] Add a cross-language parity test that compares calls, reports and
+      JSON-equivalent structures.
+- [x] Test package installation in a clean R environment and document supported
+      R/Python version combinations.
+- [x] Publish a companion R reference manual and worked R notebook or vignette.
+
+The R source package now builds and passes `R CMD check --no-manual`
+with status `OK`.
+
+Do not claim R support until the package passes clean-install and cross-language
+parity checks. Native R reimplementation is unnecessary if a fully tested,
+version-pinned bridge gives the same API and same outputs.
+
+### Phase 3 — complete scientific validation
+
+Complete the atlas and analytical evidence before journal submission:
+
+Current local evidence is still pilot-scale: the saved kernel-A and kernel-B
+sessions logged 70/90 runs (40/45 and 30/45) and 64 meet the 90% genome-coverage
+threshold before both sessions stopped at the 12-hour cap; most missing runs
+were ENA URL-resolution failures. Continuation kernels for the 20 missing runs
+were started on 2026-12-14, and the complete 90-run result is not yet local.
+The cohort analysis has all 42/42 isolates. Ten patient series have complete
+endpoints; the primary association is rho=0.464, p=0.180, 95% CI
+[-0.168, 0.887]. The truth-set run evaluates all 14 labels with no skips; its
+six variant labels yield 2/0/0/4 TP/FP/FN/TN and wide Wilson confidence
+intervals (0.34-1.00).
+An exploratory 29/13 study-level split of the 42-run atlas found 453/598
+polymorphic-window candidates in the held-out studies, using a stricter
+five-assessed-study threshold than the atlas rule. This post hoc pilot does
+not complete the 90-run atlas, cohort, or comparative-validation requirements
+below. The frozen A/B split is now designated discovery/held-out validation;
+the protocol and input-integrity checks are documented in
+`data/validation/README.md` and implemented in
+`examples/heldout_atlas_validation.py`. It was locked before B results were
+inspected, but was not prospectively preregistered.
+
+- [ ] Merge the 90-run LOH atlas and replace pilot language with final results.
+- [ ] Expand beyond the 90-run pilot where feasible. The exact population,
+      study-selection rule and sampling rule are now written down in
+      `data/validation/ANALYSIS_DEVIATIONS.md`: 2,449 eligible ENA runs,
+      90 studies drawn with seed `20261212`, smallest eligible run per study,
+      45 disjoint runs per partition, one run per study.
+- [x] Establish independent negative controls for resistance-gene and
+      recurrent-window claims. The protocol was frozen before B continuation
+      outputs were read and the pilot result is in
+      `data/validation/atlas_negative_controls.{md,json}` and the rule in
+      `atlas_negative_controls_protocol.md`. The label permutation rejects
+      exchangeability in the concentration direction (p = 0.002); the
+      window-level panel test finds no enrichment (p = 0.52, Holm 1.0), so the
+      atlas reports panel overlap descriptively. The separate cohort
+      matched-position test is positive (Prediction 3). The same unchanged
+      controls must be re-run on the frozen A partition once the 90-run atlas
+      is merged.
+- [ ] Complete orthogonal-caller validation across isolates spanning the
+      heterozygosity range.
+- [x] Run the synthetic LOH calibration grid for known tract lengths and
+      heterozygosity densities, and the read calibration grid across allele
+      fractions and depths. Five of six planted LOH tracts were detected with
+      zero listed false-positive bp; the 5 Mb / 0.5 het-per-kb case was
+      correctly refused as unusable.
+- [x] Evaluate and checksum the truth-set evaluation, with precision, recall,
+      false positives and confidence intervals. The complete result is in
+      `data/validation/truth_report_complete.{md,json}`; the small number of
+      variant labels limits the precision of its performance estimates.
+- [x] Compare with FUNGAR for short-read mutation detection on shared
+      supported loci and report incompatible inputs rather than imputing
+      scores. The comparison now covers eight isolates from four patients
+      (`data/validation/fungar/`, `data/validation/fungar_expansion/`) and
+      the database-match conflict-handling ablation is in the truth report.
+      It remains a descriptive locus-concordance check, not an accuracy
+      estimate, and does not test zygosity, phase or LOH.
+- [x] Document the ChroQueTas input incompatibility: it requires an assembled
+      genome/proteome and cannot consume these reads. The scope decision,
+      upstream limitations and reviewer minimum protocol are in
+      `notes/chroqueta-scope.md`; this is not a negative tool evaluation.
+- [x] Demonstrate the recurrent-window rule on a study-level held-out split
+      for the 42-study pilot; this is exploratory and post hoc.
+- [ ] Run the fixed kernel-A discovery/kernel-B held-out analysis after both
+      complete QC manifests and atlas tables are available; report it as
+      held-out replication, not external population validation.
+- [ ] Report effect sizes and confidence intervals for biological associations.
+- [x] Report a model-conditional, post hoc minimum detectable effect for the
+      null cohort analysis; it is not observed power and does not change the
+      pre-registered endpoint or test.
+- [x] State every analysis deviation and preregistration change before release.
+      `data/validation/ANALYSIS_DEVIATIONS.md` collects the dated deviations,
+      the exact atlas population/selection rule, and the difference between
+      pre-registered rules and post hoc decisions.
+- [ ] Archive both the atlas tables and the code that produces each result.
+
+The manuscript must explicitly identify what existing tools fail to do:
+zygosity-preserving fungal AMR annotation, phase-aware buffering, coverage-aware
+LOH interpretation, or the specific capability being measured. Then it must
+show a reproduction or benchmark that proves the claimed improvement.
+
+## 5. R access
+
+Python remains the core implementation. A native R package will expose the
+same user-facing operations rather than requiring R users to learn Python:
 
 ```r
-library(reticulate)
-mycoamr <- import("mycoamr")
-calls <- mycoamr$annotate_vcf("isolate.vcf", species = "Candida albicans")
+library(mycoamr)
+calls <- annotate_vcf(
+  "isolate.vcf",
+  species = "Candida albicans",
+  declared_ploidy = 2
+)
 ```
 
-A thin R package wrapping this — so the call really is
-`library(mycoamr); annotate_vcf(...)` — is a later, cheap addition worth doing
-once the Python API has stopped moving. Writing it now would mean maintaining
-two interfaces to an API still under design.
+`declared_ploidy` is provenance only; genotype and measured allele fraction
+drive interpretation. Both language interfaces support VCF annotation,
+optional LOH scanning with coverage input, and phase-aware compound
+heterozygosity analysis. Publishing only a thin, unvalidated bridge is not a
+deliverable.
 
-Not worth a native R reimplementation: VCF handling, pipeline integration and
-the fungal AMR tool ecosystem are all Python.
+## 6. Source questions and their resolution
 
-## 4. Open questions carried from the sources
+From `notes/source-findings.md`; no source question is left undecided.
 
-From `notes/source-findings.md`:
+- **Comparators.** Benchmark ChroQueTas and FUNGAR only on overlapping
+  mutation-detection tasks. Neither is a direct comparator for mycoamr's
+  full genotype, phase or LOH outputs. FUNGAR mutation detection has been
+  compared on eight isolates (`data/validation/fungar/`,
+  `data/validation/fungar_expansion/`); ChroQueTas cannot consume read
+  inputs and is scoped out in `notes/chroqueta-scope.md`.
+- **Scott et al. reference versions.** The published Methods confirm an
+  intra-paper mismatch: alignment and the repetitive-region GFF use
+  `A21-s02-m09-r08`, the SnpEff database uses `A21-s02-m09-r09`, and both
+  are superseded by `r12`. Resolved by not lifting their coordinates: this
+  project uses one RefSeq SC5314 A22 reference for alignment, calling and
+  annotation, records it in provenance, and compares at gene/protein level
+  only. No positional concordance with Scott et al. is claimed.
+- **Paralogues and ambiguous tokens.** Decided, not curated into one symbol:
+  `Fks1`/`Gsc1` canonicalise together; `Fks2` stays distinct; the
+  disjunctive `Fks1 or Fks2` is preserved and labelled ambiguous (a direct
+  Fks1 record clears the label for that locus); `Pdr1`/`Pdr3`,
+  `Hap1A`/`Hap1B` and `Fcy2J`/`Fcy2L` remain distinct genes. See
+  `notes/source-findings.md` §14 and `notes/database-edge-cases.md`.
+- **Promoter variants.** FungAMR's 36 promoter records (PbCyp51, Mfs1,
+  Cyp51 and Cyp51A promoters; no *C. albicans* rows) are kept separate from
+  coding genes. A coding substitution cannot inherit a promoter record, and
+  promoter insertions are not inferred from coding VCF calls; they are
+  reported as not assessed. See `notes/database-edge-cases.md`.
 
-- Locate the ChroQueTas repository — the Landrylab URL 404s.
-- Resolve the reference-version mismatch in Scott et al.
-  (`A21-s02-m09-r08` vs `-r09`).
-- Check whether Scott et al. 2025 has left preprint status before citing.
-- Curate or deliberately decline: `Fks1`/`Fks2` (real paralogues in
-  *S. cerevisiae*), `Fks1 or Fks2` (curator ambiguity — must not resolve),
-  `Pdr1`/`Pdr3`, `Hap1A`/`Hap1B`, `Fcy2J`/`Fcy2L`.
-- Decide how to represent promoter variants, which are separate FungAMR
-  entries and currently resolve to themselves.
-
-## 5. Deliberately out of scope
+## 7. Deliberately out of scope
 
 - No wet-lab validation.
-- No new database — FungAMR, MARDy, CanDRes and others already exist. This is
-  the missing *importable library*, not another catalogue.
+- No new database — FungAMR, MARDy, CanDRes and others already exist. The
+  proposed contribution is a VCF-centric ploidy-aware interpretation layer,
+  not another catalogue; comparative evidence is still required.
 - No attempt to resolve source disagreement. Where databases conflict, the
   conflict is reported.

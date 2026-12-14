@@ -1,0 +1,84 @@
+[{"stream_name":"stderr","time":9.908258886,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.908304995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.908310473,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.908314139,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.693469491,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.693505212,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.693510235,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.69351423,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.113455996,"data":"batch 3: 12 isolates\n"}
+,{"stream_name":"stdout","time":12.113488039,"data":"SRR1554297 SRR1554302 SRR1554300 SRR1554310 SRR1554308 SRR1542939 SRR1554287 SRR1554296 SRR1544628 SRR1544681 SRR1544691 SRR1554307\n"}
+,{"stream_name":"stdout","time":36.017016053,"data":"\r\n"}
+,{"stream_name":"stdout","time":36.017051524,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":36.017056756,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":36.14948668,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":36.26666562,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":37.92290312,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":49.263600446,"data":"indexed in 12s\n"}
+,{"stream_name":"stdout","time":49.263650189,"data":"8 contigs\n"}
+,{"stream_name":"stdout","time":49.454989639,"data":"[1/12] SRR1554297\n"}
+,{"stream_name":"stdout","time":2898.752108152,"data":"  SRR1554297: 9,180,633 pairs, keeping 76.24%\n"}
+,{"stream_name":"stdout","time":4034.851345694,"data":"  SRR1554297: depth 90.93x, 155600 variants, 68895 annotated, 1418 covered windows, 66.4 min\n"}
+,{"stream_name":"stdout","time":4034.851475742,"data":"[2/12] SRR1554302\n"}
+,{"stream_name":"stdout","time":8315.083041329,"data":"  SRR1554302: 9,721,008 pairs, keeping 72.00%\n"}
+,{"stream_name":"stdout","time":9776.522863837,"data":"  SRR1554302: depth 91.71x, 143738 variants, 63440 annotated, 1417 covered windows, 95.7 min\n"}
+,{"stream_name":"stdout","time":9776.52294963,"data":"[3/12] SRR1554300\n"}
+,{"stream_name":"stdout","time":12180.280250967,"data":"  SRR1554300: 8,307,731 pairs, keeping 84.25%\n"}
+,{"stream_name":"stdout","time":13266.726032183,"data":"  SRR1554300: depth 87.51x, 152962 variants, 67669 annotated, 1418 covered windows, 58.2 min\n"}
+,{"stream_name":"stdout","time":13266.726170317,"data":"[4/12] SRR1554310\n"}
+,{"stream_name":"stdout","time":15408.141642394,"data":"  SRR1554310: 8,233,262 pairs, keeping 85.02%\n"}
+,{"stream_name":"stdout","time":16833.987901531,"data":"  SRR1554310: depth 89.47x, 135487 variants, 58682 annotated, 1417 covered windows, 59.5 min\n"}
+,{"stream_name":"stdout","time":16833.987943513,"data":"[5/12] SRR1554308\n"}
+,{"stream_name":"stdout","time":18445.885848042,"data":"  SRR1554308: 7,814,037 pairs, keeping 89.58%\n"}
+,{"stream_name":"stdout","time":19558.265960624,"data":"  SRR1554308: depth 88.00x, 148059 variants, 64890 annotated, 1419 covered windows, 45.4 min\n"}
+,{"stream_name":"stdout","time":19558.266103434,"data":"[6/12] SRR1542939\n"}
+,{"stream_name":"stdout","time":22255.141094474,"data":"  SRR1542939: 11,036,281 pairs, keeping 63.42%\n"}
+,{"stream_name":"stdout","time":23281.904952846,"data":"  SRR1542939: depth 89.51x, 95127 variants, 41740 annotated, 1423 covered windows, 62.1 min\n"}
+,{"stream_name":"stdout","time":23281.904998636,"data":"[7/12] SRR1554287\n"}
+,{"stream_name":"stdout","time":25603.745238381,"data":"  SRR1554287: 9,772,765 pairs, keeping 71.62%\n"}
+,{"stream_name":"stdout","time":27068.164523407,"data":"  SRR1554287: depth 87.67x, 160474 variants, 70992 annotated, 1419 covered windows, 63.1 min\n"}
+,{"stream_name":"stdout","time":27068.164571181,"data":"[8/12] SRR1554296\n"}
+,{"stream_name":"stdout","time":28543.477610359,"data":"  SRR1554296: 8,650,020 pairs, keeping 80.92%\n"}
+,{"stream_name":"stdout","time":29657.234597241,"data":"  SRR1554296: depth 88.25x, 163081 variants, 72367 annotated, 1418 covered windows, 43.2 min\n"}
+,{"stream_name":"stdout","time":29657.234809752,"data":"[9/12] SRR1544628\n"}
+,{"stream_name":"stdout","time":31427.494998162,"data":"  SRR1544628: 10,774,852 pairs, keeping 64.96%\n"}
+,{"stream_name":"stdout","time":32453.841869563,"data":"  SRR1544628: depth 86.36x, 91844 variants, 39933 annotated, 1422 covered windows, 46.6 min\n"}
+,{"stream_name":"stdout","time":32453.841919635,"data":"[10/12] SRR1544681\n"}
+,{"stream_name":"stdout","time":34502.648251204,"data":"  SRR1544681: 7,621,452 pairs, keeping 91.84%\n"}
+,{"stream_name":"stdout","time":35542.288901468,"data":"  SRR1544681: depth 89.84x, 89593 variants, 39017 annotated, 1421 covered windows, 51.5 min\n"}
+,{"stream_name":"stdout","time":35542.28899174,"data":"[11/12] SRR1544691\n"}
+,{"stream_name":"stdout","time":37409.502971729,"data":"  SRR1544691: 12,734,095 pairs, keeping 54.97%\n"}
+,{"stream_name":"stdout","time":38480.479437937,"data":"  SRR1544691: depth 87.42x, 86211 variants, 37487 annotated, 1421 covered windows, 49.0 min\n"}
+,{"stream_name":"stdout","time":38480.479603299,"data":"[12/12] SRR1554307\n"}
+,{"stream_name":"stdout","time":40552.306267691,"data":"  SRR1554307: 10,059,368 pairs, keeping 69.58%\n"}
+,{"stream_name":"stdout","time":41641.677280127,"data":"  SRR1554307: depth 88.00x, 152271 variants, 67347 annotated, 1415 covered windows, 52.7 min\n"}
+,{"stream_name":"stdout","time":41641.677409795,"data":"\n"}
+,{"stream_name":"stdout","time":41641.677417686,"data":"done: 12 logged, 0 failed\n"}
+,{"stream_name":"stdout","time":41641.811587199,"data":"run             mean depth  genome covered   variants\n"}
+,{"stream_name":"stdout","time":41641.811628616,"data":"SRR1554307           88.00          99.1%     152271\n"}
+,{"stream_name":"stdout","time":41641.811634228,"data":"SRR1554302           91.71          99.2%     143738\n"}
+,{"stream_name":"stdout","time":41641.811640126,"data":"SRR1554310           89.47          99.2%     135487\n"}
+,{"stream_name":"stdout","time":41641.811644729,"data":"SRR1554297           90.93          99.3%     155600\n"}
+,{"stream_name":"stdout","time":41641.811648371,"data":"SRR1554300           87.51          99.3%     152962\n"}
+,{"stream_name":"stdout","time":41641.81165125,"data":"SRR1554296           88.25          99.3%     163081\n"}
+,{"stream_name":"stdout","time":41641.811654066,"data":"SRR1554308           88.00          99.4%     148059\n"}
+,{"stream_name":"stdout","time":41641.811658419,"data":"SRR1554287           87.67          99.4%     160474\n"}
+,{"stream_name":"stdout","time":41641.811662734,"data":"SRR1544681           89.84          99.5%      89593\n"}
+,{"stream_name":"stdout","time":41641.811665658,"data":"SRR1544691           87.42          99.5%      86211\n"}
+,{"stream_name":"stdout","time":41641.811681132,"data":"SRR1544628           86.36          99.6%      91844\n"}
+,{"stream_name":"stdout","time":41641.811683713,"data":"SRR1542939           89.51          99.6%      95127\n"}
+,{"stream_name":"stdout","time":41641.811686126,"data":"\n"}
+,{"stream_name":"stdout","time":41641.81168846,"data":"12 isolate(s) logged\n"}
+,{"stream_name":"stdout","time":41641.811690818,"data":"  below 95% genome covered: none\n"}
+,{"stream_name":"stdout","time":41641.811693138,"data":"  below 40x mean depth:        none\n"}
+,{"stream_name":"stdout","time":41641.84336216,"data":"71M\t/kaggle/working/vcf\r\n"}
+,{"stream_name":"stdout","time":41641.965263721,"data":"24\r\n"}
+,{"stream_name":"stderr","time":41647.004809081,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41647.004846735,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41647.338861506,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41647.338891133,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":41648.427557809,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":41648.523869863,"data":"[NbConvertApp] Writing 39491 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":41651.483912587,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41652.614439758,"data":"[NbConvertApp] Writing 362587 bytes to __results__.html\n"}
+]

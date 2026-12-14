@@ -1,0 +1,19 @@
+========================================
+🍄 Running FUNGAR v2.0.3
+Sample:       SRR1548194
+Species:      Candida_albicans
+Threads:      6
+Database:     /var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/opencode/fungar/database
+Min support:  3
+Require mates:true
+========================================
+⏳ Aligning R1...
+⏳ Aligning R2...
+✅ Mutations detected: 17 (filtered out by --min-support 3: 353)
+⏱  Total pipeline wall time: 100s
+📄 Generating HTML report...
+✅ HTML report written to: data/validation/fungar_expansion/SRR1548194/SRR1548194_report.html
+✅ FUNGAR analysis completed successfully.
+   Results: data/validation/fungar_expansion/SRR1548194/SRR1548194_results.csv
+   Summary: data/validation/fungar_expansion/SRR1548194/SRR1548194_summary.csv
+   Report:  data/validation/fungar_expansion/SRR1548194/SRR1548194_report.html

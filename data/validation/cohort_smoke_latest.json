@@ -1,0 +1,447 @@
+{
+  "generated": "2026-12-12T23:05:07+00:00",
+  "plan_sha256": "827ab8eab80d89921ae9c512257caecf89db8dd5984efe1fc95c9f5e354f5014",
+  "manifest": "data/ford2015_cohort.tsv",
+  "results": [
+    "data/batch4/vcf"
+  ],
+  "min_coverage": 0.95,
+  "genome_bp": 14282666,
+  "isolates_expected": 42,
+  "isolates_analysed": 4,
+  "missing": [
+    {
+      "run": "SRR1548194",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548196",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548199",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548200",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548320",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548198",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548201",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548207",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548333",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548209",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1548205",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554081",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554082",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1553997",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554083",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554088",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1542419",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1544065",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554178",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554292",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554184",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554289",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554174",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554177",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554304",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1544076",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554297",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554302",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554300",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554310",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554308",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1542939",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554287",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554296",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1544628",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1544681",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1544691",
+      "reason": "no VCF in results"
+    },
+    {
+      "run": "SRR1554307",
+      "reason": "no VCF in results"
+    }
+  ],
+  "series": [
+    {
+      "patient": "1",
+      "baseline_run": "SRR1548194",
+      "baseline_isolate": "1",
+      "baseline_mic": 0.25,
+      "endpoint_run": "SRR1554088",
+      "endpoint_isolate": "17",
+      "endpoint_mic": 96.0,
+      "mic_fold_change": 384.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "14",
+      "baseline_run": "SRR1554184",
+      "baseline_isolate": "580",
+      "baseline_mic": 1.5,
+      "endpoint_run": "SRR1554289",
+      "endpoint_isolate": "2501",
+      "endpoint_mic": 96.0,
+      "mic_fold_change": 64.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "15",
+      "baseline_run": "SRR1554174",
+      "baseline_isolate": "945",
+      "baseline_mic": 4.0,
+      "endpoint_run": "SRR1554177",
+      "endpoint_isolate": "1619",
+      "endpoint_mic": 64.0,
+      "mic_fold_change": 16.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "16",
+      "baseline_run": "SRR1554297",
+      "baseline_isolate": "3107",
+      "baseline_mic": 4.0,
+      "endpoint_run": "SRR1554302",
+      "endpoint_isolate": "3120",
+      "endpoint_mic": 96.0,
+      "mic_fold_change": 24.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "30",
+      "baseline_run": "SRR1554310",
+      "baseline_isolate": "5106",
+      "baseline_mic": 0.5,
+      "endpoint_run": "SRR1554308",
+      "endpoint_isolate": "5108",
+      "endpoint_mic": 0.75,
+      "mic_fold_change": 1.5,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "42",
+      "baseline_run": "SRR1544598",
+      "baseline_isolate": "3731",
+      "baseline_mic": 256.0,
+      "endpoint_run": "SRR1544616",
+      "endpoint_isolate": "3733",
+      "endpoint_mic": 256.0,
+      "mic_fold_change": 1.0,
+      "complete": true,
+      "baseline_unbuffered": 1,
+      "endpoint_unbuffered": 1,
+      "unbuffered_delta": 0,
+      "baseline_loh_bp": 1676237,
+      "endpoint_loh_bp": 1626237,
+      "loh_delta_bp": -50000,
+      "loh_exclusion": "",
+      "baseline_loh_hmm_bp": 2604235.291963691,
+      "endpoint_loh_hmm_bp": 2657560.403036386,
+      "loh_hmm_delta_bp": 53325.11107269488,
+      "loh_hmm_usable": true,
+      "endpoint_loh_hmm_false_bp": 5968.353383995767,
+      "baseline_coverage": 0.9970127425790115,
+      "endpoint_coverage": 0.9970127425790115,
+      "buffer_losses": 0,
+      "baseline_het_per_mb": 6608.356741573034,
+      "endpoint_het_per_mb": 6769.803370786517,
+      "het_density_delta": 161.446629213483
+    },
+    {
+      "patient": "43",
+      "baseline_run": "SRR1554287",
+      "baseline_isolate": "1649",
+      "baseline_mic": 0.125,
+      "endpoint_run": "SRR1554296",
+      "endpoint_isolate": "3034",
+      "endpoint_mic": 0.75,
+      "mic_fold_change": 6.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "59",
+      "baseline_run": "SRR1544628",
+      "baseline_isolate": "3917",
+      "baseline_mic": 2.0,
+      "endpoint_run": "SRR1544691",
+      "endpoint_isolate": "4639",
+      "endpoint_mic": 128.0,
+      "mic_fold_change": 64.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "7",
+      "baseline_run": "SRR1542419",
+      "baseline_isolate": "412",
+      "baseline_mic": 0.25,
+      "endpoint_run": "SRR1544065",
+      "endpoint_isolate": "2307",
+      "endpoint_mic": 0.75,
+      "mic_fold_change": 3.0,
+      "complete": false,
+      "exclusion": "baseline or endpoint VCF missing"
+    },
+    {
+      "patient": "9",
+      "baseline_run": "SRR1542425",
+      "baseline_isolate": "1002",
+      "baseline_mic": 0.125,
+      "endpoint_run": "SRR1544621",
+      "endpoint_isolate": "3795",
+      "endpoint_mic": 128.0,
+      "mic_fold_change": 1024.0,
+      "complete": true,
+      "baseline_unbuffered": 0,
+      "endpoint_unbuffered": 1,
+      "unbuffered_delta": 1,
+      "baseline_loh_bp": 956237,
+      "endpoint_loh_bp": 4526237,
+      "loh_delta_bp": 3570000,
+      "loh_exclusion": "",
+      "baseline_loh_hmm_bp": 2158026.4117811155,
+      "endpoint_loh_hmm_bp": 6024280.197486059,
+      "loh_hmm_delta_bp": 3866253.7857049434,
+      "loh_hmm_usable": true,
+      "endpoint_loh_hmm_false_bp": 4374.810863827045,
+      "baseline_coverage": 0.9970127425790115,
+      "endpoint_coverage": 0.996312593181133,
+      "buffer_losses": 0,
+      "baseline_het_per_mb": 7035.463483146067,
+      "endpoint_het_per_mb": 4578.917779339424,
+      "het_density_delta": -2456.5457038066434
+    }
+  ],
+  "primary": {
+    "endpoint": "unbuffered_delta vs log2(MIC fold change)",
+    "n": 2,
+    "rho": null,
+    "p": null,
+    "ci": null,
+    "note": "fewer than 3 pairs; no test"
+  },
+  "secondary": {
+    "endpoint_unbuffered_vs_log2_mic": {
+      "n": 4,
+      "rho": 0.816496580927726,
+      "p": 0.24877512248775122,
+      "ci": [
+        0.816496580927726,
+        1.0
+      ],
+      "note": "",
+      "p_bh": 0.24877512248775122
+    },
+    "buffer_losses_vs_log2_fold": {
+      "n": 2,
+      "rho": null,
+      "p": null,
+      "ci": null,
+      "note": "fewer than 3 pairs; no test",
+      "p_bh": null
+    },
+    "loh_bp_vs_log2_fold": {
+      "n": 2,
+      "rho": null,
+      "p": null,
+      "ci": null,
+      "note": "fewer than 3 pairs; no test",
+      "p_bh": null
+    },
+    "het_density_vs_log2_fold": {
+      "n": 2,
+      "rho": null,
+      "p": null,
+      "ci": null,
+      "note": "fewer than 3 pairs; no test",
+      "p_bh": null
+    }
+  },
+  "sensitivity": {
+    "primary_excluding_low_coverage": {
+      "n": 2,
+      "rho": null,
+      "p": null,
+      "ci": null,
+      "note": "fewer than 3 pairs; no test"
+    },
+    "loh_hmm": {
+      "label": "not pre-registered",
+      "note": "The coverage-aware HMM separates windows that were sequenced from windows that merely held no heterozygous calls. These values are reported beside the counting scan as descriptive context; no hypothesis test is run on them and no registered endpoint is substituted.",
+      "series_with_delta": {
+        "42": 53325.11107269488,
+        "9": 3866253.7857049434
+      },
+      "series_usable_both_ends": [
+        "42",
+        "9"
+      ]
+    }
+  },
+  "prediction3": {
+    "available": true,
+    "reason": "",
+    "seed": 20261211,
+    "permutations": 10000,
+    "isolates_with_loci": 3,
+    "loci": 6,
+    "observed": 0,
+    "expected": 0.8907563025210083,
+    "ratio": 0.0,
+    "p": 1.0,
+    "skipped": 0,
+    "rows": [
+      {
+        "run": "SRR1542425",
+        "patient": "9",
+        "loci": 0,
+        "in_loh": 0,
+        "expected": 0,
+        "ratio": null,
+        "skipped": 0
+      },
+      {
+        "run": "SRR1544598",
+        "patient": "42",
+        "loci": 2,
+        "in_loh": 0,
+        "expected": 0.2857142857142857,
+        "ratio": 0.0,
+        "skipped": 0
+      },
+      {
+        "run": "SRR1544616",
+        "patient": "42",
+        "loci": 2,
+        "in_loh": 0,
+        "expected": 0.33613445378151263,
+        "ratio": 0.0,
+        "skipped": 0
+      },
+      {
+        "run": "SRR1544621",
+        "patient": "9",
+        "loci": 2,
+        "in_loh": 0,
+        "expected": 0.2689075630252101,
+        "ratio": 0.0,
+        "skipped": 0
+      }
+    ],
+    "note": "",
+    "null": "one matched random position per locus, same chromosome, uniform over covered bases; identical loci per isolate preserved",
+    "limitation": "not matched for local gene density, GC or heterozygosity; variant-level, counting scan LOH"
+  },
+  "mixed_model": {
+    "available": false,
+    "reason": "statsmodels is not installed (pip install mycoamr[stats])"
+  },
+  "note": "BH is applied across the four secondary endpoints, not across series; one pair per series has no within-series test."
+}

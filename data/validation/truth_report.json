@@ -1,0 +1,150 @@
+{
+  "rows": 14,
+  "evaluated": 12,
+  "skipped": [
+    "SRR1635038",
+    "SRR1635038"
+  ],
+  "variant": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_ci": [
+      0.34238022750665303,
+      1.0
+    ],
+    "recall_ci": [
+      0.34238022750665303,
+      1.0
+    ]
+  },
+  "caveated_baits": 6,
+  "sensitivity_only": 0,
+  "isolate": [
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    }
+  ],
+  "details": [
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+fragment length: median 162 bp, 90th percentile 288 bp.
+Two heterozygous sites can be phased from these reads only if one fragment spans both,
+so pairs much further apart than 288 bp are beyond reach -- a property of the library, not a failure of the method.
+
+13 pair(s) had too few shared reads:
+  NC_032091.1:1048061-1048421  360 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1048421-1049202  781 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1049202-1049744  542 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1049934-1051800  1866 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1051897-1052304  407 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:704271-705631  1360 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1329341-1329774  433 bp apart, beyond the 288 bp fragment reach
+  NC_032091.1:1329774-1330004  230 bp apart, within the 288 bp fragment reach
+  NC_032091.1:1330004-1330284  280 bp apart, within the 288 bp fragment reach
+  NC_032093.1:416542-416861  319 bp apart, beyond the 288 bp fragment reach
+  NC_032093.1:417030-418159  1129 bp apart, beyond the 288 bp fragment reach
+  NC_032093.1:418159-418726  567 bp apart, beyond the 288 bp fragment reach
+  NC_032093.1:418750-419036  286 bp apart, within the 288 bp fragment reach
+gene     pair                           dist   cis  trans  reads  verdict
+------------------------------------------------------------------------------
+CDR1     1147209/1147235                  26    47      0     47  cis
+CDR1     1147235/1147324                  89    19      0     19  cis
+CDR2     1048061/1048421                 360     1      0      1  insufficient
+CDR2     1048421/1049202                 781     0      0      0  insufficient
+CDR2     1049202/1049744                 542     0      0      0  insufficient
+CDR2     1049744/1049934                 190     6      0      6  cis
+CDR2     1049934/1051800                1866     0      0      0  insufficient
+CDR2     1051800/1051897                  97     9      0      9  cis
+CDR2     1051897/1052304                 407     0      0      0  insufficient
+CDR2     1052304/1052306                   2    55      0     55  cis
+CDR2     1052306/1052375                  69    32      0     32  cis
+FCY1     112282/112428                   146     9      0      9  cis
+FCY2     704149/704214                    65    33      0     33  cis
+FCY2     704214/704220                     6    58      0     58  cis
+FCY2     704220/704244                    24    48      1     49  cis
+FCY2     704244/704271                    27    45      0     45  cis
+FCY2     704271/705631                  1360     0      0      0  insufficient
+FKS1     506006/506151                   145     8      0      8  cis
+MRR1     1329341/1329774                 433     1      0      1  insufficient
+MRR1     1329774/1330004                 230     0      0      0  insufficient
+MRR1     1330004/1330284                 280     0      0      0  insufficient
+TAC1     416524/416542                    18    71      0     71  cis
+TAC1     416542/416861                   319     1      0      1  insufficient
+TAC1     416861/417020                   159    10      0     10  cis
+TAC1     417020/417030                    10    53      0     53  cis
+TAC1     417030/418159                  1129     0      0      0  insufficient
+TAC1     418159/418726                   567     0      0      0  insufficient
+TAC1     418726/418729                     3    56      0     56  cis
+TAC1     418729/418750                    21    47      0     47  cis
+TAC1     418750/419036                   286     2      0      2  insufficient
+------------------------------------------------------------------------------
+phased 18 genotypes -> data/validation/phased/SRR1542425.phased.vcf

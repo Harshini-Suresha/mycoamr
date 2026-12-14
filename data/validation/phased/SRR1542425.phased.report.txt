@@ -1,0 +1,265 @@
+==============================================================================
+mycoamr report - 1002
+==============================================================================
+species          : Candida albicans (declared ploidy 2)
+vcf              : data/validation/phased/SRR1542425.phased.vcf
+database         : fungamr FungAMR_070425
+zygosity windows : hom_ref <=0.05, het 0.15-0.85, hom_alt >=0.98
+                   Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 (variant calling); values read from preprint bioRxiv 2025.10.27.684856
+
+------------------------------------------------------------------------------
+VCF
+------------------------------------------------------------------------------
+  sites read           : 108233
+  variants             : 108499
+  measured AF coverage : 100%
+      FORMAT/AD        108499
+
+------------------------------------------------------------------------------
+ANNOTATION
+------------------------------------------------------------------------------
+  matched in database             : 0
+  novel, gene in database         : 39
+  novel, gene absent from database: 41
+  skipped, gene not of interest   : 15811
+  no protein consequence          : 92631
+  systematic ids (unmatchable)    : 0
+
+------------------------------------------------------------------------------
+COMPOUND HETEROZYGOSITY
+------------------------------------------------------------------------------
+  7 gene(s) with compound heterozygosity; 3 in cis (one wild-type copy remains); 4 unresolved (phase not resolved for every pair in the gene), so whether a wild-type copy remains is unknown
+  the input is partly phased: the genes above left unresolved have at least one variant pair whose phase the data does not establish
+      CDR1      3 het coding variants  cis        one wild-type copy remains
+      CDR2     10 het coding variants  unresolved unknown whether a wild-type copy remains
+      FCY1      2 het coding variants  cis        one wild-type copy remains
+      FCY2      6 het coding variants  unresolved unknown whether a wild-type copy remains
+      FKS1      2 het coding variants  cis        one wild-type copy remains
+      MRR1      5 het coding variants  unresolved unknown whether a wild-type copy remains
+      TAC1     10 het coding variants  unresolved unknown whether a wild-type copy remains
+
+------------------------------------------------------------------------------
+LOSS OF HETEROZYGOSITY
+------------------------------------------------------------------------------
+  genome median: 63 heterozygous sites per 10000 bp
+  windows: 1432 (10 hold no variants)
+  tracts: 13
+      NC_032089.1:50000-90000  (40,000 bp)
+      NC_032090.1:270000-300000  (30,000 bp)
+      NC_032091.1:260000-290000  (30,000 bp)
+      NC_032091.1:1360000-1410000  (50,000 bp)
+      NC_032091.1:1420000-1460000  (40,000 bp)
+      NC_032092.1:380000-410000  (30,000 bp)
+      NC_032093.1:260000-290000  (30,000 bp)
+      NC_032093.1:770000-820000  (50,000 bp)
+      NC_032093.1:1060000-1180000  (120,000 bp)
+      NC_032095.1:420000-450000  (30,000 bp)
+      NC_032095.1:730000-760000  (30,000 bp)
+      NC_032095.1:860000-940000  (80,000 bp)
+      NC_032096.1:1890000-2286237  (396,237 bp)
+
+------------------------------------------------------------------------------
+LOH EXPOSURE
+------------------------------------------------------------------------------
+  descriptive, not a probability: a tract boundary can be stable,
+  and this VCF does not establish that any boundary will move
+      MRR1     het          27,680 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      MRR1     het          29,716 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      MRR1     het          29,996 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      MRR1     het          30,226 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      MRR1     het          30,659 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      CMP1     hom_alt      37,177 bp from the nearest tract edge; local LOH 6.38% within ±500,000 bp (1.0x genome)
+      ERG251   het          61,935 bp from the nearest tract edge; local LOH 3.67% within ±500,000 bp (0.5x genome)
+      ERG251   hom_alt      62,823 bp from the nearest tract edge; local LOH 3.67% within ±500,000 bp (0.5x genome)
+      ERG2     het          65,144 bp from the nearest tract edge; local LOH 6.11% within ±500,000 bp (0.9x genome)
+      CRZ1     het          65,215 bp from the nearest tract edge; local LOH 9.00% within ±500,000 bp (1.3x genome)
+      ... and 70 more
+
+------------------------------------------------------------------------------
+ZYGOSITY
+------------------------------------------------------------------------------
+  het          77
+  hom_alt      2
+  unknown      1
+
+------------------------------------------------------------------------------
+CALLS (80)
+------------------------------------------------------------------------------
+  [NOVEL] CMP1 S482A  hom_alt  AF=1.00 (FORMAT/AD)
+
+  [NOVEL] ERG2 L48P  het  AF=0.63 (FORMAT/AD)
+
+  [NOVEL] SWI4 K87R  het  AF=0.46 (FORMAT/AD)
+
+  [NOVEL] SWI4 A125V  het  AF=0.66 (FORMAT/AD)
+
+  [NOVEL] SWI4 R187G  het  AF=0.55 (FORMAT/AD)
+
+  [NOVEL] SWI4 A410S  het  AF=0.60 (FORMAT/AD)
+
+  [NOVEL] SWI4 E689D  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] FKS1 T1886S  het  AF=0.61 (FORMAT/AD)
+         called as GSC1
+
+  [NOVEL] FKS1 P1838A  het  AF=0.66 (FORMAT/AD)
+         called as GSC1
+
+  [NOVEL] PDR16 A41T  het  AF=0.52 (FORMAT/AD)
+
+  [NOVEL] PDR16 K78N  het  AF=0.52 (FORMAT/AD)
+
+  [NOVEL] PDR16 R98Q  het  AF=0.58 (FORMAT/AD)
+
+  [NOVEL] PDR16 T368S  het  AF=0.45 (FORMAT/AD)
+
+  [NOVEL] MKK2 L417F  het  AF=0.49 (FORMAT/AD)
+
+  [NOVEL] MKK2 H69Q  het  AF=0.73 (FORMAT/AD)
+
+  [NOVEL] RTA3 G40D  het  AF=0.41 (FORMAT/AD)
+
+  [NOVEL] RTA3 A135V  het  AF=0.39 (FORMAT/AD)
+
+  [NOVEL] RTA2 N244S  het  AF=0.47 (FORMAT/AD)
+
+  [NOVEL] ALG7 A198V  het  AF=0.52 (FORMAT/AD)
+
+  [NOVEL] ERG6 V222I  het  AF=0.41 (FORMAT/AD)
+
+  [NOVEL] CAP1 M140I  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] FCY2 T2K  het  AF=0.49 (FORMAT/AD)
+
+  [NOVEL] FCY2 I24V  het  AF=0.41 (FORMAT/AD)
+
+  [NOVEL] FCY2 L26I  het  AF=0.41 (FORMAT/AD)
+
+  [NOVEL] FCY2 D34H  het  AF=0.43 (FORMAT/AD)
+
+  [NOVEL] FCY2 S43P  het  AF=0.49 (FORMAT/AD)
+
+  [NOVEL] FCY2 N496S  het  AF=0.48 (FORMAT/AD)
+
+  [NOVEL] CDR2 A59T  het  AF=0.48 (FORMAT/AD)
+
+  [NOVEL] CDR2 E179K  het  AF=0.35 (FORMAT/AD)
+
+  [NOVEL] CDR2 Y425F  unknown  AF=0.14 (FORMAT/AD)
+         ! failed_filters
+         ! possible_minor_population
+         ! zygosity_unknown
+
+  [NOVEL] CDR2 F439Y  het  AF=0.24 (FORMAT/AD)
+
+  [NOVEL] CDR2 A620T  het  AF=0.58 (FORMAT/AD)
+
+  [NOVEL] CDR2 R683K  het  AF=0.48 (FORMAT/AD)
+
+  [NOVEL] CDR2 P1305L  het  AF=0.57 (FORMAT/AD)
+
+  [NOVEL] CDR2 L1337F  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] CDR2 G1473A  het  AF=0.46 (FORMAT/AD)
+
+  [NOVEL] CDR2 I1474V  het  AF=0.49 (FORMAT/AD)
+
+  [NOVEL] CDR2 M1497L  het  AF=0.55 (FORMAT/AD)
+
+  [NOVEL] CDR1 T389S  het  AF=0.16 (FORMAT/AD)
+
+  [NOVEL] CDR1 K397N  het  AF=0.20 (FORMAT/AD)
+
+  [NOVEL] CDR1 Y427F  het  AF=0.29 (FORMAT/AD)
+
+  [NOVEL] CRZ1 A307G  het  AF=0.42 (FORMAT/AD)
+
+  [NOVEL] CRZ1 H97Q  het  AF=0.53 (FORMAT/AD)
+
+  [NOVEL] CRZ1 V56A  het  AF=0.53 (FORMAT/AD)
+
+  [NOVEL] CRZ1 L41F  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] MRR1 V27I  het  AF=0.42 (FORMAT/AD)
+
+  [NOVEL] MRR1 L171P  het  AF=0.45 (FORMAT/AD)
+
+  [NOVEL] MRR1 L248V  het  AF=0.55 (FORMAT/AD)
+
+  [NOVEL] MRR1 V341E  het  AF=0.50 (FORMAT/AD)
+
+  [NOVEL] MRR1 E1020Q  het  AF=0.33 (FORMAT/AD)
+
+  [NOVEL] MRR2 V451A  het  AF=0.52 (FORMAT/AD)
+
+  [NOVEL] RLM1 A291G  het  AF=0.42 (FORMAT/AD)
+
+  [NOVEL] RLM1 A408V  het  AF=0.51 (FORMAT/AD)
+
+  [NOVEL] RLM1 I530T  het  AF=0.48 (FORMAT/AD)
+
+  [NOVEL] ERG251 R310Q  hom_alt  AF=1.00 (FORMAT/AD)
+
+  [NOVEL] ERG251 S14N  het  AF=0.55 (FORMAT/AD)
+
+  [NOVEL] TAC1 L941P  het  AF=0.49 (FORMAT/AD)
+
+  [NOVEL] TAC1 S935L  het  AF=0.51 (FORMAT/AD)
+
+  [NOVEL] TAC1 E829Q  het  AF=0.45 (FORMAT/AD)
+
+  [NOVEL] TAC1 D776N  het  AF=0.47 (FORMAT/AD)
+
+  [NOVEL] TAC1 N772K  het  AF=0.50 (FORMAT/AD)
+
+  [NOVEL] TAC1 N396S  het  AF=0.38 (FORMAT/AD)
+
+  [NOVEL] TAC1 V207A  het  AF=0.36 (FORMAT/AD)
+
+  [NOVEL] TAC1 R206H  het  AF=0.35 (FORMAT/AD)
+
+  [NOVEL] TAC1 S199N  het  AF=0.45 (FORMAT/AD)
+
+  [NOVEL] TAC1 F104V  het  AF=0.39 (FORMAT/AD)
+
+  [NOVEL] FCY1 V11I  het  AF=0.51 (FORMAT/AD)
+         called as FCA1
+
+  [NOVEL] FCY1 D36G  het  AF=0.51 (FORMAT/AD)
+         called as FCA1
+
+  [NOVEL] MDR1 V325I  het  AF=0.58 (FORMAT/AD)
+
+  [NOVEL] FLO8 P554Q  het  AF=0.55 (FORMAT/AD)
+
+  [NOVEL] FLO8 P344S  het  AF=0.44 (FORMAT/AD)
+
+  [NOVEL] FLO8 A312T  het  AF=0.48 (FORMAT/AD)
+
+  [NOVEL] DAL81 L50S  het  AF=0.46 (FORMAT/AD)
+
+  [NOVEL] DAL81 T103P  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] DAL81 N266T  het  AF=0.57 (FORMAT/AD)
+
+  [NOVEL] DAL81 L279S  het  AF=0.54 (FORMAT/AD)
+
+  [NOVEL] DAL81 S438G  het  AF=0.57 (FORMAT/AD)
+
+  [NOVEL] DAL81 N565I  het  AF=0.44 (FORMAT/AD)
+
+  [NOVEL] DAL81 I796A  het  AF=0.18 (FORMAT/AD)
+
+  [NOVEL] DAL81 S867P  het  AF=0.36 (FORMAT/AD)
+
+------------------------------------------------------------------------------
+WHAT THIS RESULT DOES NOT SHOW
+------------------------------------------------------------------------------
+  - 266 multiallelic site(s) were split into one variant per ALT allele; the alleles were not phased.
+  - 92631 variant(s) carried no protein consequence annotation and could not be matched. Annotate the VCF with SnpEff or VEP first.
+  - 1 call(s) have unknown zygosity. In a diploid this usually means a collapsed genotype or absent allelic depths.
+  - 80 variant(s) have no database entry. Absence of evidence is not evidence of absence: ERG251, shown in 2025 to drive azole tolerance, has no rows in FungAMR at all.
+  - 4 gene(s) carry more than one heterozygous variant with phase unresolved, so whether a wild-type copy remains is unknown. Phasing would settle it.
+  - The LOH exposure section places each call relative to the tracts this isolate already carries. A tract boundary can be stable; this VCF does not establish that any boundary will move over a locus.
+  - This tool reports genotype and catalogued evidence. It does not predict MIC, and does not distinguish resistance from tolerance beyond what the source records state.
+==============================================================================

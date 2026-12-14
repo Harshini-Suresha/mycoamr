@@ -1,0 +1,5712 @@
+{
+  "generated_utc": "2026-12-13T20:41:17+00:00",
+  "species": "Candida albicans",
+  "settings": {
+    "fungar_version": "2.0.3",
+    "min_support": 3,
+    "genetic_code": 12,
+    "effective_min_orf": 20,
+    "effective_min_query_cover": 10,
+    "min_pident": 95,
+    "require_both_mates": true,
+    "threads": 6
+  },
+  "samples": {
+    "SRR1542425": {
+      "patient": 9,
+      "isolate": "1002",
+      "mic": 0.125,
+      "phenotype": "susceptible",
+      "vcf": "data/batch4/vcf/SRR1542425.csq.vcf.gz",
+      "fungar": "data/validation/fungar/summaries/SRR1542425_summary.csv",
+      "cohort": "original",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 49,
+            "support_pairs": 39,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "MRR1 E1020Q": {
+            "support_reads": 20,
+            "support_pairs": 15,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 L248V": {
+            "support_reads": 10,
+            "support_pairs": 10,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 S171P": {
+            "support_reads": 5,
+            "support_pairs": 5,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 V341E": {
+            "support_reads": 35,
+            "support_pairs": 29,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 37,
+            "support_pairs": 32,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5192307692307693,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5421686746987951,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 K397N": {
+            "zygosity": "het",
+            "allele_fraction": 0.2,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 T389S": {
+            "zygosity": "het",
+            "allele_fraction": 0.16393442622950818,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 Y427F": {
+            "zygosity": "het",
+            "allele_fraction": 0.2898550724637681,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A59T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A620T": {
+            "zygosity": "het",
+            "allele_fraction": 0.582089552238806,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E179K": {
+            "zygosity": "het",
+            "allele_fraction": 0.3541666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 F439Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.24242424242424243,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G1473A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4576271186440678,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 I1474V": {
+            "zygosity": "het",
+            "allele_fraction": 0.49122807017543857,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 L1337F": {
+            "zygosity": "het",
+            "allele_fraction": 0.5416666666666666,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 M1497L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5535714285714286,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 P1305L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5660377358490566,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R683K": {
+            "zygosity": "het",
+            "allele_fraction": 0.48333333333333334,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 Y425F": {
+            "zygosity": "unknown",
+            "allele_fraction": 0.14285714285714285,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters",
+              "possible_minor_population",
+              "zygosity_unknown"
+            ]
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 A307G": {
+            "zygosity": "het",
+            "allele_fraction": 0.4222222222222222,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 H97Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5272727272727272,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 L41F": {
+            "zygosity": "het",
+            "allele_fraction": 0.5409836065573771,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 V56A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5254237288135594,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 I796A": {
+            "zygosity": "het",
+            "allele_fraction": 0.18181818181818182,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5423728813559322,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.46153846153846156,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5737704918032787,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4444444444444444,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5692307692307692,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.3620689655172414,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5394736842105263,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.6268656716417911,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5517241379310345,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG6 V222I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4050632911392405,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 D36G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5066666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 V11I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5135135135135135,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "het",
+            "allele_fraction": 0.43333333333333335,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4098360655737705,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4098360655737705,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "het",
+            "allele_fraction": 0.484375,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4918032786885246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "het",
+            "allele_fraction": 0.49230769230769234,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "het",
+            "allele_fraction": 0.6551724137931034,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 T1886S": {
+            "zygosity": "het",
+            "allele_fraction": 0.6122448979591837,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4805194805194805,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P344S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4411764705882353,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P554Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.55,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5757575757575758,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.7288135593220338,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.4868421052631579,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 E1020Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.3333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L171P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4489795918367347,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L248V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5476190476190477,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V27I": {
+            "zygosity": "het",
+            "allele_fraction": 0.41935483870967744,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V341E": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5223880597014925,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5178571428571429,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5166666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5777777777777777,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "het",
+            "allele_fraction": 0.45454545454545453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "het",
+            "allele_fraction": 0.41509433962264153,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5087719298245614,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.48214285714285715,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 N244S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4727272727272727,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 A135V": {
+            "zygosity": "het",
+            "allele_fraction": 0.39285714285714285,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "het",
+            "allele_fraction": 0.4098360655737705,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6551724137931034,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "het",
+            "allele_fraction": 0.6,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "het",
+            "allele_fraction": 0.5396825396825397,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "het",
+            "allele_fraction": 0.46296296296296297,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "het",
+            "allele_fraction": 0.55,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.46875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.4482758620689655,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.390625,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.49382716049382713,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.38181818181818183,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.3508771929824561,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.45454545454545453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5119047619047619,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.3620689655172414,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "MRR1 E1020Q",
+          "MRR1 L248V",
+          "MRR1 V341E",
+          "MRR2 V451A"
+        ],
+        "fungar_only": [
+          "MRR1 S171P"
+        ],
+        "mycoamr_only_in_fungar_genes": [
+          "MRR1 L171P",
+          "MRR1 V27I"
+        ],
+        "counts": {
+          "fungar_loci": 6,
+          "mycoamr_substitutions": 80,
+          "shared": 5,
+          "fungar_only": 1,
+          "mycoamr_only": 75
+        }
+      }
+    },
+    "SRR1544621": {
+      "patient": 9,
+      "isolate": "3795",
+      "mic": 128.0,
+      "phenotype": "resistant",
+      "vcf": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
+      "fungar": "data/validation/fungar/summaries/SRR1544621_summary.csv",
+      "cohort": "original",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 33,
+            "support_pairs": 26,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 F126L": {
+            "support_reads": 11,
+            "support_pairs": 11,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "ERG11 K143R": {
+            "support_reads": 56,
+            "support_pairs": 48,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cyp51_P10613",
+              "Erg11_P10613"
+            ]
+          },
+          "MRR1 Q350L": {
+            "support_reads": 73,
+            "support_pairs": 60,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 56,
+            "support_pairs": 51,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5806451612903226,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5185185185185185,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9848484848484849,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 I796A": {
+            "zygosity": "het",
+            "allele_fraction": 0.16666666666666666,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.56,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5555555555555556,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.6,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.6,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.47058823529411764,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.6521739130434783,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 F126L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 8,
+            "resistance_drugs": [
+              "Fluconazole"
+            ],
+            "sensitivity_drugs": [
+              "Clotrimazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence",
+              "heterozygous_evidence_gap"
+            ]
+          },
+          "ERG11 K143R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 40,
+            "resistance_drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.2777777777777778,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG6 V222I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5352112676056338,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "het",
+            "allele_fraction": 0.42105263157894735,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4727272727272727,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.46153846153846156,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4838709677419355,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "het",
+            "allele_fraction": 0.48148148148148145,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 T1886S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.45161290322580644,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.5384615384615384,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 Q350L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 S757P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5081967213114754,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "unknown",
+            "allele_fraction": 0.9538461538461539,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "zygosity_unknown"
+            ]
+          },
+          "PDR16 R98Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "het",
+            "allele_fraction": 0.22388059701492538,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "het",
+            "allele_fraction": 0.17543859649122806,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.7894736842105263,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 N244S": {
+            "zygosity": "het",
+            "allele_fraction": 0.46296296296296297,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 A135V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5070422535211268,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "het",
+            "allele_fraction": 0.5333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.49206349206349204,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.53125,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.38235294117647056,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5428571428571428,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4838709677419355,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.43548387096774194,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.4931506849315068,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5483870967741935,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4426229508196721,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 F126L",
+          "ERG11 K143R",
+          "MRR1 Q350L",
+          "MRR2 V451A"
+        ],
+        "fungar_only": [],
+        "mycoamr_only_in_fungar_genes": [
+          "MRR1 S757P"
+        ],
+        "counts": {
+          "fungar_loci": 5,
+          "mycoamr_substitutions": 55,
+          "shared": 5,
+          "fungar_only": 0,
+          "mycoamr_only": 50
+        }
+      }
+    },
+    "SRR1544598": {
+      "patient": 42,
+      "isolate": "3731",
+      "mic": 256.0,
+      "phenotype": "resistant",
+      "vcf": "data/batch4/vcf/SRR1544598.csq.vcf.gz",
+      "fungar": "data/validation/fungar/summaries/SRR1544598_summary.csv",
+      "cohort": "original",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 47,
+            "support_pairs": 41,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 F126L": {
+            "support_reads": 25,
+            "support_pairs": 20,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "ERG11 K143R": {
+            "support_reads": 76,
+            "support_pairs": 62,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cyp51_P10613",
+              "Erg11_P10613"
+            ]
+          },
+          "MRR1 Q350L": {
+            "support_reads": 69,
+            "support_pairs": 59,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 62,
+            "support_pairs": 56,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5942028985507246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.6865671641791045,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 I796A": {
+            "zygosity": "het",
+            "allele_fraction": 0.18181818181818182,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5294117647058824,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.49122807017543857,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4852941176470588,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.42592592592592593,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5882352941176471,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.578125,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4084507042253521,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 F126L": {
+            "zygosity": "het",
+            "allele_fraction": 0.33707865168539325,
+            "matched": 8,
+            "resistance_drugs": [
+              "Fluconazole"
+            ],
+            "sensitivity_drugs": [
+              "Clotrimazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence",
+              "heterozygous_evidence_gap"
+            ]
+          },
+          "ERG11 K143R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 40,
+            "resistance_drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.7962962962962963,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.6301369863013698,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG6 V222I": {
+            "zygosity": "het",
+            "allele_fraction": 0.8181818181818182,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 D36G": {
+            "zygosity": "het",
+            "allele_fraction": 0.3559322033898305,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 V11I": {
+            "zygosity": "het",
+            "allele_fraction": 0.47540983606557374,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "het",
+            "allele_fraction": 0.18333333333333332,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.17543859649122806,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.1694915254237288,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "het",
+            "allele_fraction": 0.25396825396825395,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.19696969696969696,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "het",
+            "allele_fraction": 0.24561403508771928,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "het",
+            "allele_fraction": 0.8478260869565217,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 T1886S": {
+            "zygosity": "het",
+            "allele_fraction": 0.7678571428571429,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "het",
+            "allele_fraction": 0.532258064516129,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P344S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5531914893617021,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P554Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.45588235294117646,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5517241379310345,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.39622641509433965,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.4,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 Q350L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "het",
+            "allele_fraction": 0.8148148148148148,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.7878787878787878,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.803030303030303,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "het",
+            "allele_fraction": 0.8148148148148148,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5555555555555556,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5844155844155844,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.47058823529411764,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 N244S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 A135V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5409836065573771,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "het",
+            "allele_fraction": 0.47540983606557374,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "het",
+            "allele_fraction": 0.7678571428571429,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "het",
+            "allele_fraction": 0.7424242424242424,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "het",
+            "allele_fraction": 0.7843137254901961,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "het",
+            "allele_fraction": 0.7407407407407407,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "het",
+            "allele_fraction": 0.746268656716418,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.4875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6483516483516484,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5051546391752577,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5977011494252874,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5113636363636364,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.5866666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.6593406593406593,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.48484848484848486,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.6133333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 F126L",
+          "ERG11 K143R",
+          "MRR1 Q350L",
+          "MRR2 V451A"
+        ],
+        "fungar_only": [],
+        "mycoamr_only_in_fungar_genes": [],
+        "counts": {
+          "fungar_loci": 5,
+          "mycoamr_substitutions": 60,
+          "shared": 5,
+          "fungar_only": 0,
+          "mycoamr_only": 55
+        }
+      }
+    },
+    "SRR1544616": {
+      "patient": 42,
+      "isolate": "3733",
+      "mic": 256.0,
+      "phenotype": "resistant",
+      "vcf": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
+      "fungar": "data/validation/fungar/summaries/SRR1544616_summary.csv",
+      "cohort": "original",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 39,
+            "support_pairs": 32,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 F126L": {
+            "support_reads": 9,
+            "support_pairs": 9,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "ERG11 K143R": {
+            "support_reads": 77,
+            "support_pairs": 65,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cyp51_P10613",
+              "Erg11_P10613"
+            ]
+          },
+          "MRR1 Q350L": {
+            "support_reads": 52,
+            "support_pairs": 42,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 71,
+            "support_pairs": 59,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.40425531914893614,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5384615384615384,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 I796A": {
+            "zygosity": "het",
+            "allele_fraction": 0.20689655172413793,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4647887323943662,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4745762711864407,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.48,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5671641791044776,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5441176470588235,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5714285714285714,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5555555555555556,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 F126L": {
+            "zygosity": "het",
+            "allele_fraction": 0.36470588235294116,
+            "matched": 8,
+            "resistance_drugs": [
+              "Fluconazole"
+            ],
+            "sensitivity_drugs": [
+              "Clotrimazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence",
+              "heterozygous_evidence_gap"
+            ]
+          },
+          "ERG11 K143R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9891304347826086,
+            "matched": 40,
+            "resistance_drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4492753623188406,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.44776119402985076,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG6 V222I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 D36G": {
+            "zygosity": "het",
+            "allele_fraction": 0.421875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 V11I": {
+            "zygosity": "het",
+            "allele_fraction": 0.54,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "het",
+            "allele_fraction": 0.49122807017543857,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4909090909090909,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.46551724137931033,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "het",
+            "allele_fraction": 0.49019607843137253,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5671641791044776,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5576923076923077,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4915254237288136,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 T1886S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5660377358490566,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5285714285714286,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P344S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4406779661016949,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P554Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5370370370370371,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5263157894736842,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.58,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.5079365079365079,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 Q350L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4528301886792453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.4727272727272727,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5384615384615384,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "het",
+            "allele_fraction": 0.49056603773584906,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "het",
+            "allele_fraction": 0.43103448275862066,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "het",
+            "allele_fraction": 0.46296296296296297,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4444444444444444,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 N244S": {
+            "zygosity": "het",
+            "allele_fraction": 0.47692307692307695,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 A135V": {
+            "zygosity": "het",
+            "allele_fraction": 0.625,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "het",
+            "allele_fraction": 0.574468085106383,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "het",
+            "allele_fraction": 0.453125,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "het",
+            "allele_fraction": 0.39215686274509803,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "het",
+            "allele_fraction": 0.36065573770491804,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "het",
+            "allele_fraction": 0.5454545454545454,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "het",
+            "allele_fraction": 0.4727272727272727,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.7571428571428571,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.7362637362637363,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6265060240963856,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.62,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.6947368421052632,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.7297297297297297,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.55,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5955056179775281,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.6153846153846154,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5432098765432098,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 F126L",
+          "ERG11 K143R",
+          "MRR1 Q350L",
+          "MRR2 V451A"
+        ],
+        "fungar_only": [],
+        "mycoamr_only_in_fungar_genes": [],
+        "counts": {
+          "fungar_loci": 5,
+          "mycoamr_substitutions": 60,
+          "shared": 5,
+          "fungar_only": 0,
+          "mycoamr_only": 55
+        }
+      }
+    },
+    "SRR1548194": {
+      "patient": 1,
+      "isolate": "1",
+      "mic": 0.25,
+      "phenotype": "susceptible",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
+      "fungar": "data/validation/fungar_expansion/SRR1548194/SRR1548194_summary.csv",
+      "cohort": "expansion",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 49,
+            "support_pairs": 39,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "MRR1 E1020Q": {
+            "support_reads": 31,
+            "support_pairs": 23,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 L248V": {
+            "support_reads": 18,
+            "support_pairs": 18,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 S171P": {
+            "support_reads": 5,
+            "support_pairs": 4,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 V341E": {
+            "support_reads": 50,
+            "support_pairs": 45,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6438356164383562,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4528301886792453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 K397N": {
+            "zygosity": "het",
+            "allele_fraction": 0.19480519480519481,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 T389S": {
+            "zygosity": "unknown",
+            "allele_fraction": 0.14084507042253522,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "possible_minor_population",
+              "zygosity_unknown"
+            ]
+          },
+          "CDR1 Y427F": {
+            "zygosity": "het",
+            "allele_fraction": 0.4305555555555556,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A59T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A620T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4482758620689655,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E179K": {
+            "zygosity": "het",
+            "allele_fraction": 0.42424242424242425,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 F439Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.1875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G1473A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 I1474V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 L1337F": {
+            "zygosity": "het",
+            "allele_fraction": 0.56,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 M1497L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5932203389830508,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 P1305L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5306122448979592,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R683K": {
+            "zygosity": "het",
+            "allele_fraction": 0.4222222222222222,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 Y425F": {
+            "zygosity": "het",
+            "allele_fraction": 0.19230769230769232,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 G347R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 A307G": {
+            "zygosity": "het",
+            "allele_fraction": 0.6976744186046512,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 H97Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.47692307692307695,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 L41F": {
+            "zygosity": "het",
+            "allele_fraction": 0.49019607843137253,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 V56A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5230769230769231,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5569620253164557,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.46551724137931033,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5205479452054794,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5409836065573771,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.6122448979591837,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.4492753623188406,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.44680851063829785,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 D36G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9852941176470589,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 V11I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9866666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 I732V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4411764705882353,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "het",
+            "allele_fraction": 0.45454545454545453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P344S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4603174603174603,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P480S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5797101449275363,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P554Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.44,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5423728813559322,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5223880597014925,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.509090909090909,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 E1020Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.35,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L171P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L248V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5531914893617021,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V27I": {
+            "zygosity": "het",
+            "allele_fraction": 0.38333333333333336,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V341E": {
+            "zygosity": "het",
+            "allele_fraction": 0.59375,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5272727272727272,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5094339622641509,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.42857142857142855,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "het",
+            "allele_fraction": 0.49019607843137253,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "het",
+            "allele_fraction": 0.627906976744186,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5714285714285714,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "het",
+            "allele_fraction": 0.5454545454545454,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "het",
+            "allele_fraction": 0.5098039215686274,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5230769230769231,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.3793103448275862,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.375,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6052631578947368,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4657534246575342,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.43103448275862066,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.45454545454545453,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.2923076923076923,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.41333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.45714285714285713,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.2878787878787879,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "MRR1 E1020Q",
+          "MRR1 L248V",
+          "MRR1 V341E"
+        ],
+        "fungar_only": [
+          "MRR1 S171P"
+        ],
+        "mycoamr_only_in_fungar_genes": [
+          "MRR1 L171P",
+          "MRR1 V27I"
+        ],
+        "counts": {
+          "fungar_loci": 5,
+          "mycoamr_substitutions": 74,
+          "shared": 4,
+          "fungar_only": 1,
+          "mycoamr_only": 70
+        }
+      }
+    },
+    "SRR1554083": {
+      "patient": 1,
+      "isolate": "16",
+      "mic": 96.0,
+      "phenotype": "resistant",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
+      "fungar": "data/validation/fungar_expansion/SRR1554083/SRR1554083_summary.csv",
+      "cohort": "expansion",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 46,
+            "support_pairs": 37,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 L238F": {
+            "support_reads": 3,
+            "support_pairs": 3,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "ERG11 R467K": {
+            "support_reads": 54,
+            "support_pairs": 41,
+            "drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cyp51A_P10613",
+              "Erg11_P10613",
+              "Erg16_P10613"
+            ]
+          },
+          "MRR1 E1020Q": {
+            "support_reads": 58,
+            "support_pairs": 44,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 L248V": {
+            "support_reads": 43,
+            "support_pairs": 39,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 S171P": {
+            "support_reads": 9,
+            "support_pairs": 8,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR1 V341E": {
+            "support_reads": 58,
+            "support_pairs": 48,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "UPC2 A643V": {
+            "support_reads": 30,
+            "support_pairs": 25,
+            "drugs": [
+              "Amphotericin B",
+              "Fluconazole",
+              "Itraconazole",
+              "Terbinafine",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Upc2_Q59QC7"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5172413793103449,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5441176470588235,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 K397N": {
+            "zygosity": "het",
+            "allele_fraction": 0.35,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 T389S": {
+            "zygosity": "het",
+            "allele_fraction": 0.28378378378378377,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 Y427F": {
+            "zygosity": "het",
+            "allele_fraction": 0.48598130841121495,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A59T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A620T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E179K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9833333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 F439Y": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G1473A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 I1474V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 L1337F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 M1497L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 N371K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters"
+            ]
+          },
+          "CDR2 P1305L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R683K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 Y425F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters"
+            ]
+          },
+          "CMP1 G347R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 A307G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 H97Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 L41F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 V56A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "het",
+            "allele_fraction": 0.3673469387755102,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5490196078431373,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "het",
+            "allele_fraction": 0.4230769230769231,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4918032786885246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.4927536231884058,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4918032786885246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5342465753424658,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 R467K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 10,
+            "resistance_drugs": [
+              "Clotrimazole",
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "combination_incomplete"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4852941176470588,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 S14N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5694444444444444,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 D36G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY1 V11I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 D34H": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 T2K": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 P1838A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5396825396825397,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "het",
+            "allele_fraction": 0.48484848484848486,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P344S": {
+            "zygosity": "het",
+            "allele_fraction": 0.45614035087719296,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P480S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5471698113207547,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 P554Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5443037974683544,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5138888888888888,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "het",
+            "allele_fraction": 0.5573770491803278,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 E1020Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 G947S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L171P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 L248V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V27I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 V341E": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.39655172413793105,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 T368S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A408V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A125V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5111111111111111,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 A410S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5660377358490566,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 E689D": {
+            "zygosity": "het",
+            "allele_fraction": 0.47058823529411764,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "het",
+            "allele_fraction": 0.4745762711864407,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "het",
+            "allele_fraction": 0.4642857142857143,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 A736V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4807692307692308,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5573770491803278,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.46875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5970149253731343,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "het",
+            "allele_fraction": 0.47692307692307695,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N772K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5517241379310345,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.49056603773584906,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "het",
+            "allele_fraction": 0.6111111111111112,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S935L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4716981132075472,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "UPC2 A643V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 R467K",
+          "MRR1 E1020Q",
+          "MRR1 L248V",
+          "MRR1 V341E",
+          "UPC2 A643V"
+        ],
+        "fungar_only": [
+          "ERG11 L238F",
+          "MRR1 S171P"
+        ],
+        "mycoamr_only_in_fungar_genes": [
+          "MRR1 G947S",
+          "MRR1 L171P",
+          "MRR1 V27I"
+        ],
+        "counts": {
+          "fungar_loci": 8,
+          "mycoamr_substitutions": 78,
+          "shared": 6,
+          "fungar_only": 2,
+          "mycoamr_only": 72
+        }
+      }
+    },
+    "SRR1554184": {
+      "patient": 14,
+      "isolate": "580",
+      "mic": 1.5,
+      "phenotype": "susceptible",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
+      "fungar": "data/validation/fungar_expansion/SRR1554184/SRR1554184_summary.csv",
+      "cohort": "expansion",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 24,
+            "support_pairs": 20,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 V437I": {
+            "support_reads": 22,
+            "support_pairs": 19,
+            "drugs": [
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "MRR1 E1020Q": {
+            "support_reads": 23,
+            "support_pairs": 18,
+            "drugs": [
+              "Brefeldin A",
+              "Cerulenin",
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr1_Q5A4G2"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 87,
+            "support_pairs": 70,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          },
+          "UPC2 I142S": {
+            "support_reads": 30,
+            "support_pairs": 25,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Upc2_Q59QC7"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5957446808510638,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 I365V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4603174603174603,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 L388Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 P424S": {
+            "zygosity": "het",
+            "allele_fraction": 0.45901639344262296,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 V412I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5757575757575758,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4107142857142857,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 I916V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5909090909090909,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 T842S": {
+            "zygosity": "het",
+            "allele_fraction": 0.1794871794871795,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 Y427F": {
+            "zygosity": "het",
+            "allele_fraction": 0.24193548387096775,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A59T": {
+            "zygosity": "het",
+            "allele_fraction": 0.47368421052631576,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 D1102N": {
+            "zygosity": "het",
+            "allele_fraction": 0.2835820895522388,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E179K": {
+            "zygosity": "het",
+            "allele_fraction": 0.4126984126984127,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E445Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.7333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 F439Y": {
+            "zygosity": "unknown",
+            "allele_fraction": 0.14814814814814814,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters",
+              "possible_minor_population",
+              "zygosity_unknown"
+            ]
+          },
+          "CDR2 G1473A": {
+            "zygosity": "het",
+            "allele_fraction": 0.40540540540540543,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G397D": {
+            "zygosity": "het",
+            "allele_fraction": 0.6829268292682927,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G466R": {
+            "zygosity": "het",
+            "allele_fraction": 0.23255813953488372,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 I1474V": {
+            "zygosity": "het",
+            "allele_fraction": 0.42105263157894735,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 L1337F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 M1497L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 N1161D": {
+            "zygosity": "het",
+            "allele_fraction": 0.47368421052631576,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R1144K": {
+            "zygosity": "het",
+            "allele_fraction": 0.49206349206349204,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R470C": {
+            "zygosity": "het",
+            "allele_fraction": 0.7380952380952381,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R683K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5652173913043478,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 S484A": {
+            "zygosity": "het",
+            "allele_fraction": 0.3488372093023256,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 T348V": {
+            "zygosity": "het",
+            "allele_fraction": 0.17647058823529413,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 T840S": {
+            "zygosity": "het",
+            "allele_fraction": 0.3076923076923077,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 V121I": {
+            "zygosity": "het",
+            "allele_fraction": 0.44642857142857145,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 H97Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9838709677419355,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 H80Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 H81Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9827586206896551,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4482758620689655,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S437N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5517241379310345,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5689655172413793,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T189I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5625,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 V437I": {
+            "zygosity": "het",
+            "allele_fraction": 0.32786885245901637,
+            "matched": 18,
+            "resistance_drugs": [
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence",
+              "heterozygous_evidence_gap"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.4461538461538462,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4117647058823529,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4057971014492754,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 Q13K": {
+            "zygosity": "het",
+            "allele_fraction": 0.5076923076923077,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 G24E": {
+            "zygosity": "het",
+            "allele_fraction": 0.625,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 H108Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 D80G": {
+            "zygosity": "het",
+            "allele_fraction": 0.4666666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKC1 C505Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.5,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 I109V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5362318840579711,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR1 E1020Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.4117647058823529,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 I48V": {
+            "zygosity": "het",
+            "allele_fraction": 0.49295774647887325,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5573770491803278,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9824561403508771,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 F553L": {
+            "zygosity": "het",
+            "allele_fraction": 0.45161290322580644,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 G242S": {
+            "zygosity": "het",
+            "allele_fraction": 0.578125,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5094339622641509,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 Q192L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5102040816326531,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 T419I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5151515151515151,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 V590I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5076923076923077,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RNR1 E785D": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RNR1 Q471R": {
+            "zygosity": "het",
+            "allele_fraction": 0.47058823529411764,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 I446M": {
+            "zygosity": "het",
+            "allele_fraction": 0.42105263157894735,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 F305L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 K429N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5423728813559322,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 T25I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5740740740740741,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 T307A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4246575342465753,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 V8A": {
+            "zygosity": "het",
+            "allele_fraction": 0.6491228070175439,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 C908Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.4461538461538462,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 F104V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5384615384615384,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L464F": {
+            "zygosity": "het",
+            "allele_fraction": 0.49230769230769234,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N896S": {
+            "zygosity": "het",
+            "allele_fraction": 0.5428571428571428,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 R206H": {
+            "zygosity": "het",
+            "allele_fraction": 0.421875,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 T225P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5396825396825397,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 V207A": {
+            "zygosity": "het",
+            "allele_fraction": 0.417910447761194,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "UPC2 I142S": {
+            "zygosity": "het",
+            "allele_fraction": 0.4307692307692308,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 V437I",
+          "MRR1 E1020Q",
+          "MRR2 V451A",
+          "UPC2 I142S"
+        ],
+        "fungar_only": [],
+        "mycoamr_only_in_fungar_genes": [],
+        "counts": {
+          "fungar_loci": 5,
+          "mycoamr_substitutions": 95,
+          "shared": 5,
+          "fungar_only": 0,
+          "mycoamr_only": 90
+        }
+      }
+    },
+    "SRR1554289": {
+      "patient": 14,
+      "isolate": "2501",
+      "mic": 96.0,
+      "phenotype": "resistant",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
+      "fungar": "data/validation/fungar_expansion/SRR1554289/SRR1554289_summary.csv",
+      "cohort": "expansion",
+      "comparison": {
+        "fungar": {
+          "CAP1 M140I": {
+            "support_reads": 47,
+            "support_pairs": 39,
+            "drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Cap1_Q5AJU7"
+            ]
+          },
+          "ERG11 V437I": {
+            "support_reads": 75,
+            "support_pairs": 57,
+            "drugs": [
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Ketoconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "database_genes": [
+              "Erg11_P10613"
+            ]
+          },
+          "MRR2 V451A": {
+            "support_reads": 83,
+            "support_pairs": 63,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Mrr2_Q59MJ1"
+            ]
+          },
+          "UPC2 I142S": {
+            "support_reads": 40,
+            "support_pairs": 31,
+            "drugs": [
+              "Fluconazole"
+            ],
+            "database_genes": [
+              "Upc2_Q59QC7"
+            ]
+          }
+        },
+        "mycoamr": {
+          "ALG7 A198V": {
+            "zygosity": "het",
+            "allele_fraction": 0.36538461538461536,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 I365V": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 L388Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "AUR1 P424S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CAP1 M140I": {
+            "zygosity": "het",
+            "allele_fraction": 0.6268656716417911,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 D1104N": {
+            "zygosity": "het",
+            "allele_fraction": 0.3333333333333333,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters"
+            ]
+          },
+          "CDR1 G521S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 I916V": {
+            "zygosity": "het",
+            "allele_fraction": 0.54,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR1 Y427F": {
+            "zygosity": "het",
+            "allele_fraction": 0.19402985074626866,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 A59T": {
+            "zygosity": "het",
+            "allele_fraction": 0.5294117647058824,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 D1102N": {
+            "zygosity": "het",
+            "allele_fraction": 0.24691358024691357,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E179K": {
+            "zygosity": "het",
+            "allele_fraction": 0.4027777777777778,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 E445Q": {
+            "zygosity": "het",
+            "allele_fraction": 0.803921568627451,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 F439Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.16279069767441862,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters"
+            ]
+          },
+          "CDR2 G1473A": {
+            "zygosity": "het",
+            "allele_fraction": 0.4423076923076923,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G397D": {
+            "zygosity": "het",
+            "allele_fraction": 0.6481481481481481,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 G466R": {
+            "zygosity": "het",
+            "allele_fraction": 0.19607843137254902,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 I1474V": {
+            "zygosity": "het",
+            "allele_fraction": 0.42,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 L1337F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 M1497L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 N1161D": {
+            "zygosity": "het",
+            "allele_fraction": 0.32727272727272727,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R1144K": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R470C": {
+            "zygosity": "het",
+            "allele_fraction": 0.76,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 R683K": {
+            "zygosity": "het",
+            "allele_fraction": 0.42028985507246375,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 S484A": {
+            "zygosity": "het",
+            "allele_fraction": 0.3709677419354839,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CDR2 V121I": {
+            "zygosity": "het",
+            "allele_fraction": 0.46153846153846156,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CMP1 S482A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "CRZ1 H97Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 H80Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 H81Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L279S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 L50S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N266T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 N565I": {
+            "zygosity": "het",
+            "allele_fraction": 0.48333333333333334,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S437N": {
+            "zygosity": "het",
+            "allele_fraction": 0.53125,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S438G": {
+            "zygosity": "het",
+            "allele_fraction": 0.515625,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 S867P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9830508474576272,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T103P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "DAL81 T189I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4666666666666667,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG11 V437I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 18,
+            "resistance_drugs": [
+              "Fluconazole",
+              "Isavuconazole",
+              "Itraconazole",
+              "Posaconazole",
+              "Voriconazole"
+            ],
+            "sensitivity_drugs": [
+              "Fluconazole",
+              "Itraconazole",
+              "Voriconazole"
+            ],
+            "caveats": [
+              "combination_incomplete",
+              "conflicting_evidence"
+            ]
+          },
+          "ERG2 L48P": {
+            "zygosity": "het",
+            "allele_fraction": 0.40816326530612246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "ERG251 R310Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 I24V": {
+            "zygosity": "het",
+            "allele_fraction": 0.4222222222222222,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 L26I": {
+            "zygosity": "het",
+            "allele_fraction": 0.4444444444444444,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 N496S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 Q13K": {
+            "zygosity": "het",
+            "allele_fraction": 0.4883720930232558,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FCY2 S43P": {
+            "zygosity": "het",
+            "allele_fraction": 0.5102040816326531,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FKS1 G24E": {
+            "zygosity": "het",
+            "allele_fraction": 0.4782608695652174,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 A312T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "FLO8 H108Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 D80G": {
+            "zygosity": "het",
+            "allele_fraction": 0.5416666666666666,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MDR1 V325I": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKC1 C505Y": {
+            "zygosity": "het",
+            "allele_fraction": 0.48214285714285715,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 H69Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 I109V": {
+            "zygosity": "het",
+            "allele_fraction": 0.5862068965517241,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MKK2 L417F": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "MRR2 V451A": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 A41T": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 I48V": {
+            "zygosity": "het",
+            "allele_fraction": 0.6031746031746031,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 K78N": {
+            "zygosity": "het",
+            "allele_fraction": 0.5070422535211268,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "PDR16 R98Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 A291G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 F553L": {
+            "zygosity": "het",
+            "allele_fraction": 0.5421686746987951,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 G242S": {
+            "zygosity": "het",
+            "allele_fraction": 0.40540540540540543,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 I530T": {
+            "zygosity": "het",
+            "allele_fraction": 0.6585365853658537,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 Q192L": {
+            "zygosity": "het",
+            "allele_fraction": 0.35135135135135137,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 Q494R": {
+            "zygosity": "het",
+            "allele_fraction": 0.16666666666666666,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": [
+              "failed_filters"
+            ]
+          },
+          "RLM1 Q504L": {
+            "zygosity": "het",
+            "allele_fraction": 0.24,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 T419I": {
+            "zygosity": "het",
+            "allele_fraction": 0.40816326530612246,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RLM1 V590I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5443037974683544,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RNR1 E785D": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 0.9868421052631579,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RNR1 Q471R": {
+            "zygosity": "het",
+            "allele_fraction": 0.45588235294117646,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA2 I446M": {
+            "zygosity": "het",
+            "allele_fraction": 0.48214285714285715,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 F305L": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 G40D": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 K429N": {
+            "zygosity": "het",
+            "allele_fraction": 0.6363636363636364,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 T25I": {
+            "zygosity": "het",
+            "allele_fraction": 0.5510204081632653,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 T307A": {
+            "zygosity": "het",
+            "allele_fraction": 0.5616438356164384,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "RTA3 V8A": {
+            "zygosity": "het",
+            "allele_fraction": 0.525,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 K87R": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "SWI4 R187G": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 C908Y": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 D776N": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 E829Q": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 L941P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 N396S": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 S199N": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "TAC1 T225P": {
+            "zygosity": "hom_alt",
+            "allele_fraction": 1.0,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          },
+          "UPC2 I142S": {
+            "zygosity": "het",
+            "allele_fraction": 0.576271186440678,
+            "matched": 0,
+            "resistance_drugs": [],
+            "sensitivity_drugs": [],
+            "caveats": []
+          }
+        },
+        "shared": [
+          "CAP1 M140I",
+          "ERG11 V437I",
+          "MRR2 V451A",
+          "UPC2 I142S"
+        ],
+        "fungar_only": [],
+        "mycoamr_only_in_fungar_genes": [],
+        "counts": {
+          "fungar_loci": 4,
+          "mycoamr_substitutions": 89,
+          "shared": 4,
+          "fungar_only": 0,
+          "mycoamr_only": 85
+        }
+      }
+    }
+  },
+  "note": "Descriptive locus concordance, not accuracy. No variant-level truth labels exist for the four expansion isolates."
+}

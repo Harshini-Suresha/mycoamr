@@ -1,0 +1,17 @@
+{
+  "id": "harshinisuresha/mycoamr-ford-2015-cohort-repair",
+  "title": "mycoamr - Ford 2015 cohort repair",
+  "code_file": "ford_cohort_repair.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "harshinisuresha/calb-sc5314-reference"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,637 @@
+{
+  "input_report": "data/validation/cohort_recovered_batches_1_to_3.json",
+  "input_sha256": "11a0cb084a704fa5e5d83b6219ea1efe3f44fe63f4154cbcd9c9c7284c402cc9",
+  "analysis_plan_sha256": "827ab8eab80d89921ae9c512257caecf89db8dd5984efe1fc95c9f5e354f5014",
+  "n": 10,
+  "observed_spearman": 0.46372475716366934,
+  "observed_permutation_p": 0.17998200179982002,
+  "observed_bootstrap_ci_95": [
+    -0.16788513371506436,
+    0.8866586276648859
+  ],
+  "alpha_two_sided": 0.05,
+  "target_power": 0.8,
+  "critical_absolute_spearman": 0.6451822708364094,
+  "null_permutations": 200000,
+  "null_seed": 20261213,
+  "simulation_seed": 20261214,
+  "alternative_model": "Gaussian copula with the empirical unbuffered-delta and MIC-fold margins fixed; empirical ties are preserved.",
+  "mde": {
+    "latent_gaussian_correlation": 0.8929799999999999,
+    "mean_sample_spearman": 0.7531915291290241,
+    "power": 0.80393,
+    "power_ci_95": [
+      0.8014576213597849,
+      0.8063790288456004
+    ],
+    "simulations": 100000
+  },
+  "power_curve": [
+    {
+      "latent_gaussian_correlation": 0.0,
+      "mean_sample_spearman": -0.0038410523255326366,
+      "power": 0.0483,
+      "power_ci_95": [
+        0.04645519367532788,
+        0.05021420847053472
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.019799999999999998,
+      "mean_sample_spearman": 0.016326538982974977,
+      "power": 0.04904,
+      "power_ci_95": [
+        0.047181535765396236,
+        0.05096775268202062
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.039599999999999996,
+      "mean_sample_spearman": 0.031306259975578954,
+      "power": 0.05034,
+      "power_ci_95": [
+        0.048457828966295975,
+        0.0522912597406081
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.059399999999999994,
+      "mean_sample_spearman": 0.044101434123022774,
+      "power": 0.05072,
+      "power_ci_95": [
+        0.0488309667534551,
+        0.052678063567760634
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.07919999999999999,
+      "mean_sample_spearman": 0.06242400575639789,
+      "power": 0.05102,
+      "power_ci_95": [
+        0.049125570376872006,
+        0.05298341385037924
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.09899999999999999,
+      "mean_sample_spearman": 0.07642022702489563,
+      "power": 0.05164,
+      "power_ci_95": [
+        0.04973447632029451,
+        0.05361441264609679
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.11879999999999999,
+      "mean_sample_spearman": 0.09159693022956433,
+      "power": 0.0546,
+      "power_ci_95": [
+        0.05264255970980539,
+        0.05662587446280298
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.1386,
+      "mean_sample_spearman": 0.10727707722494507,
+      "power": 0.05852,
+      "power_ci_95": [
+        0.056496305663348,
+        0.06061152621479107
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.15839999999999999,
+      "mean_sample_spearman": 0.12432521225395865,
+      "power": 0.06226,
+      "power_ci_95": [
+        0.06017552633473976,
+        0.0644117309053087
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.17819999999999997,
+      "mean_sample_spearman": 0.13998439082553724,
+      "power": 0.06344,
+      "power_ci_95": [
+        0.06133680968056807,
+        0.06561026625655339
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.19799999999999998,
+      "mean_sample_spearman": 0.15498165271112957,
+      "power": 0.06928,
+      "power_ci_95": [
+        0.0670871779896465,
+        0.07153900065163296
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.2178,
+      "mean_sample_spearman": 0.1692157849419982,
+      "power": 0.07448,
+      "power_ci_95": [
+        0.07221123234288782,
+        0.07681414733634054
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.23759999999999998,
+      "mean_sample_spearman": 0.1856909174667252,
+      "power": 0.07854,
+      "power_ci_95": [
+        0.07621423004354413,
+        0.08093052583069815
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.25739999999999996,
+      "mean_sample_spearman": 0.20017465458862366,
+      "power": 0.0839,
+      "power_ci_95": [
+        0.08150179757416323,
+        0.08636213475458024
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.2772,
+      "mean_sample_spearman": 0.21769195810021114,
+      "power": 0.09212,
+      "power_ci_95": [
+        0.08961637662618005,
+        0.09468629272793647
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.297,
+      "mean_sample_spearman": 0.23448827042413883,
+      "power": 0.09808,
+      "power_ci_95": [
+        0.09550381633922703,
+        0.1007179372814617
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.31679999999999997,
+      "mean_sample_spearman": 0.24789636772887724,
+      "power": 0.10352,
+      "power_ci_95": [
+        0.10088017709274025,
+        0.10622074069072576
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.33659999999999995,
+      "mean_sample_spearman": 0.2666054438663753,
+      "power": 0.11292,
+      "power_ci_95": [
+        0.11017553407894323,
+        0.11572393942696887
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.35639999999999994,
+      "mean_sample_spearman": 0.2800996326803784,
+      "power": 0.11954,
+      "power_ci_95": [
+        0.11672554775710535,
+        0.12241290860865704
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.3762,
+      "mean_sample_spearman": 0.29700965837954113,
+      "power": 0.13038,
+      "power_ci_95": [
+        0.1274569364205674,
+        0.1333598544166115
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.39599999999999996,
+      "mean_sample_spearman": 0.31107785779512903,
+      "power": 0.13898,
+      "power_ci_95": [
+        0.13597560801230255,
+        0.14203986146456107
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.41579999999999995,
+      "mean_sample_spearman": 0.3282328511377498,
+      "power": 0.15148,
+      "power_ci_95": [
+        0.14836430647426466,
+        0.15464924242074538
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.4356,
+      "mean_sample_spearman": 0.34347608876409863,
+      "power": 0.16288,
+      "power_ci_95": [
+        0.1596693059656992,
+        0.1661424913586603
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.45539999999999997,
+      "mean_sample_spearman": 0.3623442426552498,
+      "power": 0.17676,
+      "power_ci_95": [
+        0.17344123777618312,
+        0.18012842693408612
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.47519999999999996,
+      "mean_sample_spearman": 0.3752958735033714,
+      "power": 0.18818,
+      "power_ci_95": [
+        0.18477806334174304,
+        0.19162984672494468
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.49499999999999994,
+      "mean_sample_spearman": 0.39414285735126076,
+      "power": 0.20538,
+      "power_ci_95": [
+        0.20186173010589792,
+        0.2089435372401593
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.5147999999999999,
+      "mean_sample_spearman": 0.4080634713223948,
+      "power": 0.21834,
+      "power_ci_95": [
+        0.21474062776471037,
+        0.22198264832208098
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.5346,
+      "mean_sample_spearman": 0.4237299081945202,
+      "power": 0.23534,
+      "power_ci_95": [
+        0.23164211309576196,
+        0.23907855099970846
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.5544,
+      "mean_sample_spearman": 0.44286117548049697,
+      "power": 0.25314,
+      "power_ci_95": [
+        0.24934785207194066,
+        0.2569700771149701
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.5741999999999999,
+      "mean_sample_spearman": 0.45891250390106825,
+      "power": 0.27402,
+      "power_ci_95": [
+        0.27012801418101084,
+        0.27794670686597167
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.594,
+      "mean_sample_spearman": 0.47396541275752024,
+      "power": 0.29166,
+      "power_ci_95": [
+        0.28769209800627027,
+        0.2956599127156003
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.6137999999999999,
+      "mean_sample_spearman": 0.49436345510839225,
+      "power": 0.31648,
+      "power_ci_95": [
+        0.31241750187708217,
+        0.32057069533745985
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.6335999999999999,
+      "mean_sample_spearman": 0.5112267050929192,
+      "power": 0.33798,
+      "power_ci_95": [
+        0.3338464457479849,
+        0.34213844806576893
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.6534,
+      "mean_sample_spearman": 0.5272421452496753,
+      "power": 0.36402,
+      "power_ci_95": [
+        0.3598131697870242,
+        0.3682477230706122
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.6731999999999999,
+      "mean_sample_spearman": 0.5439201069507965,
+      "power": 0.38804,
+      "power_ci_95": [
+        0.38377742921280156,
+        0.39231977305474486
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.693,
+      "mean_sample_spearman": 0.5610537286306958,
+      "power": 0.41744,
+      "power_ci_95": [
+        0.4131240492114583,
+        0.4217686358475684
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.7127999999999999,
+      "mean_sample_spearman": 0.5804426655860878,
+      "power": 0.4498,
+      "power_ci_95": [
+        0.4454435542813515,
+        0.45416415877537253
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.7325999999999999,
+      "mean_sample_spearman": 0.5981738873443494,
+      "power": 0.48124,
+      "power_ci_95": [
+        0.476862082391441,
+        0.48562080001780483
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.7524,
+      "mean_sample_spearman": 0.615540379500129,
+      "power": 0.51326,
+      "power_ci_95": [
+        0.5088780782290406,
+        0.5176398844177291
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.7721999999999999,
+      "mean_sample_spearman": 0.6335173753796871,
+      "power": 0.54846,
+      "power_ci_95": [
+        0.5440944629802021,
+        0.5528180913080677
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.7919999999999999,
+      "mean_sample_spearman": 0.6517984134043773,
+      "power": 0.58606,
+      "power_ci_95": [
+        0.5817363428145795,
+        0.5903704343634747
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8118,
+      "mean_sample_spearman": 0.6709758515466107,
+      "power": 0.62552,
+      "power_ci_95": [
+        0.6212682420965961,
+        0.6297524721886624
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8315999999999999,
+      "mean_sample_spearman": 0.6903573285819959,
+      "power": 0.66544,
+      "power_ci_95": [
+        0.6612916771236419,
+        0.669562903591409
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8513999999999999,
+      "mean_sample_spearman": 0.7100990995917518,
+      "power": 0.70782,
+      "power_ci_95": [
+        0.703818041444205,
+        0.7117900277301294
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8712,
+      "mean_sample_spearman": 0.7304991581372199,
+      "power": 0.75606,
+      "power_ci_95": [
+        0.7522761348120883,
+        0.7598045224527563
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8909999999999999,
+      "mean_sample_spearman": 0.7511322887780281,
+      "power": 0.79854,
+      "power_ci_95": [
+        0.795001473721555,
+        0.8020326566379185
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.8929799999999999,
+      "mean_sample_spearman": 0.7531915291290241,
+      "power": 0.80393,
+      "power_ci_95": [
+        0.8014576213597849,
+        0.8063790288456004
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.8949599999999999,
+      "mean_sample_spearman": 0.7557641934339844,
+      "power": 0.80955,
+      "power_ci_95": [
+        0.8071044640338556,
+        0.8119717544081442
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.89694,
+      "mean_sample_spearman": 0.7575225167414732,
+      "power": 0.81319,
+      "power_ci_95": [
+        0.8107622793484042,
+        0.8155936594461362
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.8989199999999999,
+      "mean_sample_spearman": 0.7601821798432663,
+      "power": 0.8204,
+      "power_ci_95": [
+        0.8180085987057281,
+        0.8227667861717288
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.9008999999999999,
+      "mean_sample_spearman": 0.762264505622391,
+      "power": 0.82301,
+      "power_ci_95": [
+        0.8206320938557282,
+        0.825363090505281
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.9028799999999999,
+      "mean_sample_spearman": 0.7633924656893266,
+      "power": 0.82555,
+      "power_ci_95": [
+        0.8231854093223091,
+        0.8278895799000882
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.9048599999999999,
+      "mean_sample_spearman": 0.766464037347157,
+      "power": 0.83276,
+      "power_ci_95": [
+        0.8304342136249337,
+        0.8350602216803799
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.90684,
+      "mean_sample_spearman": 0.768464606435399,
+      "power": 0.83592,
+      "power_ci_95": [
+        0.8336117046368031,
+        0.8382024878976392
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.90882,
+      "mean_sample_spearman": 0.7703316026316318,
+      "power": 0.83994,
+      "power_ci_95": [
+        0.8376543970255559,
+        0.8421994866674614
+      ],
+      "simulations": 100000
+    },
+    {
+      "latent_gaussian_correlation": 0.9107999999999999,
+      "mean_sample_spearman": 0.7736844334356551,
+      "power": 0.84622,
+      "power_ci_95": [
+        0.8430314642966468,
+        0.8493553401954042
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.9305999999999999,
+      "mean_sample_spearman": 0.7954516735369177,
+      "power": 0.89114,
+      "power_ci_95": [
+        0.8883798432211256,
+        0.8938400594679763
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.9503999999999999,
+      "mean_sample_spearman": 0.8193766450952089,
+      "power": 0.93298,
+      "power_ci_95": [
+        0.9307547661050944,
+        0.935138708012427
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.9702,
+      "mean_sample_spearman": 0.8457922218383882,
+      "power": 0.97126,
+      "power_ci_95": [
+        0.9697589561573284,
+        0.9726886363703243
+      ],
+      "simulations": 50000
+    },
+    {
+      "latent_gaussian_correlation": 0.99,
+      "mean_sample_spearman": 0.8769123870527228,
+      "power": 0.99558,
+      "power_ci_95": [
+        0.9949592551966383,
+        0.9961246006469601
+      ],
+      "simulations": 50000
+    }
+  ],
+  "limitations": [
+    "Post hoc design sensitivity, not observed power or a preregistered analysis.",
+    "The Gaussian-copula dependence model is an assumption.",
+    "The empirical margins are conditioned on the observed ten series.",
+    "Permutation and power probabilities are Monte Carlo estimates."
+  ]
+}

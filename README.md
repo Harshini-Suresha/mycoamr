@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-584%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-614%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -25,17 +25,25 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
 ## Why
 
-Every existing fungal AMR tool is a command-line pipeline, a workflow, or a web
-portal. None is an importable library, and most handle diploidy badly:
+Fungal AMR already has substantial software and database resources. mycoamr is
+not the first fungal AMR tool; its proposed contribution is a different
+analysis layer that must be evaluated against the relevant alternatives.
 
-| Tool | Form | Heterozygosity |
+| Resource/tool | Input and primary task | Relationship to mycoamr |
 |---|---|---|
-| ChroQueTas | shell script | limited — needs assemblies |
-| FUNGAR | CLI | — |
-| TheiaEuk | WDL workflow | haploid calling only |
-| MycoSNP-NF | Nextflow | haplotype-aware |
-| Pathogenwatch | GUI + CLI | cannot detect heterozygous variants |
-| FunResDB | web portal | unable to handle heterozygosity |
+| [FungAMR](https://arpcard.csu.mcmaster.ca/fungamrhome) | Curated fungal AMR mutation database | Evidence source used by mycoamr, not a substitute for interpreting a sample VCF |
+| [ChroQueTas](https://github.com/nmquijada/ChroQueTas) | Genome/proteome screening against FungAMR | Assembly/proteome-only input; read-based comparison is out of scope and documented in `notes/chroqueta-scope.md` |
+| [FUNGAR](https://doi.org/10.1186/s12859-026-06636-4) | Short-read screening using translated alignments and FungAMR | Read-level mutation detection; compare only overlapping supported mutation calls |
+| [MARDy 2.0](https://academic.oup.com/bioinformatics/article/42/10/btag786/8943593) | Web platform for exploring antifungal-resistance data | Resource exploration and sequence/structure analysis, rather than the same VCF interpretation task |
+| mycoamr | Consequence-annotated VCFs, with optional coverage and phase inputs | A Python library and R interface for structured variant interpretation, preserving genotype/allele-fraction evidence, provenance, uncertainty, and optional LOH/compound-heterozygosity context |
+
+These systems do not all solve the same task, so a single headline accuracy
+comparison would be misleading. Compare mutation detection only on shared
+inputs and supported loci, and separately test whether mycoamr's genotype,
+phase, evidence-conflict, and LOH outputs improve interpretation against
+labelled truth. The current FUNGAR comparison is a four-isolate, locus-level
+concordance check (both tools agree on the four evaluable labelled ERG11
+rows), not a general performance benchmark; the truth-set ablation is internal.
 
 *Candida albicans* — 68% of FungAMR's entries — **has no known haploid or
 homozygous form**. Clinical isolates carry a heterozygous SNP roughly every 267
@@ -50,10 +58,6 @@ virulence and decreased fitness without drug. These opposing consequences
 highlight why zygosity must be preserved end-to-end, never silently
 collapsed. In a serial cohort context, the direction of association between
 zygosity and phenotype is a measurable — not yet proved — relationship.
-nonsense variant drives azole tolerance in a clinical bloodstream isolate,
-while **homozygous** ERG251 loss of function causes impaired biofilm formation
-and reduced virulence. Collapsing het to hom does not lose precision — it can
-invert the meaning of the call.
 
 ## What it does
 
@@ -162,6 +166,19 @@ Validation is separate from analysis and deliberately adversarial:
   progenitor and its resistant descendant, and a stably resistant pair;
   `examples/evaluate_truth_set.py` reports precision/recall and the false
   positives on the negatives.
+- `examples/compare_fungar.py` intersects saved FUNGAR v2.0.3 calls with
+  mycoamr's on four retained isolates; `examples/compare_fungar_expansion.py`
+  extends this to eight isolates from four patients. Both tools call the
+  labelled ERG11 K143R and F126L alleles in the truth-set isolates and
+  concord at the added ERG11 R467K/V437I loci; this is mutation-presence
+  concordance only, because FUNGAR does not output zygosity, allele fraction
+  or LOH.
+- `data/validation/capability_cases.md` documents what a mutation list,
+  FUNGAR or an assembly-based caller cannot express: allele fraction and
+  retained wild-type copy, LOH exposure, cis/trans phase, and acquired versus
+  shared background. `notes/database-edge-cases.md` records the FungAMR
+  decisions for ERG251, promoter, structural/CNV, aneuploidy and paralogue
+  ambiguity.
 - `examples/orthogonal_validation.py` re-calls one BAM with an orthogonal
   caller (FreeBayes, optionally GATK) and reports genotype concordance,
   rather than trusting one caller.
@@ -321,7 +338,8 @@ a derived copy. See [`LICENSE`](LICENSE).
 
 - Bédard et al. 2025, *Nature Microbiology* — FungAMR.
   doi:10.1038/s41564-025-02084-7
-- Scott et al. 2025, bioRxiv 2025.10.27.684856 — serial bloodstream isolates,
-  ERG251 tolerance. **Preprint; check status before citing.**
-- *Microbial Genomics* 2026;12(5):001710 — review of fungal AMR databases and
-  tools.
+- Scott et al. 2026, *Microbial Genomics* 12(2):001659 — serial bloodstream
+  isolates, ERG251 tolerance. doi:10.1099/mgen.0.001659. Preprint:
+  bioRxiv 2025.10.27.684856 (threshold values were read from the preprint).
+- Gador-Whyte et al. 2026, *Microbial Genomics* 12(5):001710 — review of fungal
+  resistance databases and bioinformatic tools. doi:10.1099/mgen.0.001710

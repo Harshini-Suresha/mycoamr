@@ -138,8 +138,10 @@ report "no resistance mutations found".
 
 ## 2. Scott et al. 2025 — serial bloodstream isolates
 
-bioRxiv 10.1101/2025.10.27.684856, posted 27 Oct 2025. **Still a preprint** —
-check status before citing.
+Published as *Microbial Genomics* 2026;12(2):001659,
+doi:10.1099/mgen.0.001659 (26 Feb 2026). Preprint: bioRxiv
+10.1101/2025.10.27.684856, posted 27 Oct 2025. The values below were read from
+the preprint; the published text has not yet been re-checked against them.
 
 - **101 *C. albicans* bloodstream isolates from 55 patients**, serial isolates
   from 19 patients. WGS in NCBI SRA **PRJNA1068683**.
@@ -181,9 +183,16 @@ counting. Other groups use others. **Hard-coding a threshold would bake in one
 lab's convention**, so these are parameters with documented defaults.
 
 Genome-wide heterozygosity across isolates: **0.3–0.65%** (mean 0.45%).
-Reference: SC5314 A21. Note a possible reference-version mismatch in their
-pipeline (alignment to `A21-s02-m09-r08`, SnpEff database built from `-r09`) —
-worth checking, and an argument for recording reference version in provenance.
+Reference: SC5314 A21. The published Methods confirm an intra-paper
+reference-version mismatch, so it is not a preprint typo: reads were aligned
+to `A21-s02-m09-r08`, the repetitive-region GFF filter used r08, and the
+SnpEff database was built manually from `A21-s02-m09-r09`. Both are superseded
+by the current A21 release (`r12`). Resolution for this project: we do not
+lift their coordinates. We use one reference consistently for alignment,
+calling and annotation (the RefSeq SC5314 A22 assembly,
+GCF_000182965.3 / `data/reference/calb.fa` + `calb.gff`), record it in
+provenance, and compare only at gene/protein/HGVS level. No positional
+concordance with Scott et al. is claimed.
 
 ### 2.4 LOH detection
 
@@ -1026,8 +1035,8 @@ PHASED:    6 genes compound, 3 in cis (one wild-type copy remains),
 ```
 
 ERG251, FCY2 and TAC1 stay unresolved because at least one pair in each is
-too far apart for a 100 bp read to span, and a gene is only resolved when
-every pair is. That conservatism is deliberate.
+too far apart for a fragment to span, and a gene is only resolved when every
+pair is. That conservatism is deliberate.
 
 ### 12.5 The caveat that limits this result
 
@@ -1045,11 +1054,32 @@ is what the Ford et al. patient-9 pair provides.
 This is recorded because it would be easy, and wrong, to present 13/13 cis as
 a result about *C. albicans* rather than about the alignment design.
 
-### 12.6 Limits
+### 12.6 The proper test: four clinical isolates
 
-- Range is bounded by read length, not fragment length: pairs 319 bp apart
-  returned zero shared reads. Long reads or a dedicated phaser (WhatsHap,
-  HapCUT2) would extend it.
+The same measurement was run on the four Ford isolates whose BAMs were
+retained (`data/validation/phased/`). Unlike SC5314 these are clinical
+isolates diverged from the reference, so cis is not forced by the alignment
+design. All four phased cleanly:
+
+| isolate | genotypes phased | compound genes | cis | unresolved |
+|---|---|---:|---:|---:|
+| 1002 (SRR1542425) | 18 | 7 | CDR1, FCY1, FKS1 | CDR2, FCY2, MRR1, TAC1 |
+| 3731 (SRR1544598) | 14 | 4 | FCY1, FKS1 | FCY2, TAC1 |
+| 3733 (SRR1544616) | 14 | 4 | FCY1, FKS1 | FCY2, TAC1 |
+| 3795 (SRR1544621) | 10 | 2 | — | FCY2, TAC1 |
+
+**No resolved pair was trans**, so read-backed phase removed no wild-type
+copy in these genes. Every unresolved gene has at least one pair beyond the
+~300 bp fragment reach, which is the honest ceiling rather than a failure.
+`examples/phase_recovery.py` reproduces the before/after table.
+
+### 12.7 Limits
+
+- Range is bounded by the **fragment** length, not the read length: both
+  mates of a fragment carry one read name, so a pair is linked across the
+  whole insert. The cohort's 90th-percentile insert is 288-323 bp, and pairs
+  319 bp apart returned 0-3 shared reads. Long reads or a dedicated phaser
+  (WhatsHap, HapCUT2) would extend it.
 - The library deliberately does not phase. It consumes phase and says plainly
   when there is none. Producing phase needs reads, which is an alignment-stage
   job, so it lives in `examples/`.
@@ -1134,10 +1164,10 @@ different strains, and the control is needed.
 
 ## 14. The gene tokens that name more than one gene, or none
 
-ROADMAP deferred a decision on `Fks1`/`Fks2`, `Pdr1`/`Pdr3`, `Hap1A`/`Hap1B`
-and `Fcy2J`/`Fcy2L`. The decision was deferred because the tokens look
-alike. Reading the rows shows they are four different things, and the
-punctuation does not tell them apart.
+ROADMAP originally deferred a decision on `Fks1`/`Fks2`, `Pdr1`/`Pdr3`,
+`Hap1A`/`Hap1B` and `Fcy2J`/`Fcy2L`; the decisions below resolve them. The
+tokens look alike, and the punctuation does not tell them apart. Reading the
+rows shows they are four different things.
 
 ### 14.1 What the rows say
 
@@ -1354,3 +1384,128 @@ Patient 42's 7 gained calls are all novel, all heterozygous, and all in
 DAL81 — seven in one gene at once, which is more likely a divergent
 haplotype or a mapping artefact in that region than seven independent
 events, and none is a resistance match. Noted, not interpreted.
+
+## 17. Prior-art search: the novelty claim narrows
+
+The documented search is complete: 24 queries through Europe PMC, PubMed and
+OpenAlex, 358 unique query records from top-25 results, plus citation chains
+for Ford 2015 (359 citing works, top 200 retrieved), Scott 2026 (5),
+Gador-Whyte 2026 (2) and Selmecki 2006 (820, top 200). Search date was
+2026-12-13. Query q05 ("in trans") returned 13,769 Europe PMC hits and was
+discarded as non-specific; q19-q24 are the refined replacements.
+
+Ford et al. 2015 (`doi:10.7554/eLife.00662`) is the direct precursor: 43
+isolates from 11 patients, MIC-linked serial sampling, and an explicit link
+between LOH and acquired fluconazole resistance. It reports persistent chr3R
+LOH in patients 1, 9, 14, 16, 42 and 59, chr5L LOH in patients 1, 14, 15 and
+43, and a homozygous MRR1 mutation with persistent chr3R LOH in patient 9.
+It used single-colony isolates and did not resolve per-variant allele
+fraction or phase.
+
+Scott et al. 2026 (`doi:10.1099/mgen.0.001659`) is the closest modern study:
+101 bloodstream isolates from 55 patients, 19 serial sets, extensive LOH,
+aneuploidy and CNV, and heterozygous ERG251 W145* as a driver of azole
+tolerance. All isolates were fluconazole-susceptible by EUCAST MIC, so MIC
+changes could not be tested; chromosome-level heterozygosity was compared
+against supra-MIC tolerance (SMG), not MIC.
+
+The defensible statement is therefore narrow: prior work established that
+LOH can accompany acquired azole resistance and that heterozygosity can
+modulate tolerance without changing MIC, but no direct prior test was found
+for per-variant, read-backed zygosity and cis/trans phase transitions scored
+against MIC changes. This is not proof that nobody has tested it, and no
+priority claim is made.
+
+## 18. Capability cases: states a mutation list cannot express
+
+`data/validation/capability_cases.md` and `.json` make the distinguishing
+states concrete on the two retained patient pairs. Patient 9 (1002, MIC
+0.125 -> 3795, MIC 128) goes from zero unbuffered resistance mutations to one:
+ERG11 F126L is absent and then heterozygous at AF 0.50 (buffered); ERG11
+K143R is absent and then homozygous alternate (unbuffered). The MRR1/CDR1/CDR2
+chr3R tract is absent and then present, while the ERG11/TAC1 chr5L tract is
+absent in both.
+
+Patient 42 (3731 -> 3733, MIC 256 both) shares the same ERG11 F126L/K143R
+states and the same chr3R LOH background in both isolates. It gains no
+resistance calls and remains at one unbuffered mutation. The contrast is
+illustrative, not a causal test.
+
+Read-backed phasing resolved 18, 14, 14 and 10 genotypes in 1002, 3731, 3733
+and 3795. Every resolved pair was cis; no natural trans compound
+heterozygote was found. The synthetic cis-to-trans control in
+`tests/test_transitions.py::TestPhaseMakesTransVisible` is the only trans
+demonstration and reports `buffer_losses=1` from identical variant lists.
+Heterozygosity alone therefore does not settle buffering; phase can change
+the interpretation while VCF, FUNGAR and ChroQueTas outputs remain unchanged.
+
+## 19. FUNGAR expansion and the ChroQueTas scope-out
+
+FUNGAR was extended from four to eight isolates from four patients, adding
+patient 1 (SRR1548194 MIC 0.25 -> SRR1554083 MIC 96) and patient 14
+(SRR1554184 MIC 1.5 -> SRR1554289 MIC 96). Selection was the first two
+eligible patients in table order after excluding used isolates, blank MICs,
+MIC 4 and patients without both VCF-linked extremes; no genotype information
+was used. Settings remained v2.0.3, code 12, `--min-support 3`, effective
+ORF 20 aa, 10% query cover, 95% identity and both mates, with 6 threads.
+
+The runs took 100, 75, 67 and 81 seconds and produced 17, 38, 17 and 14
+mutations. Across all eight isolates the shared loci include ERG11 K143R,
+F126L, R467K and V437I; CAP1 M140I; MRR1 L248V, V341E, Q350L and E1020Q; MRR2
+V451A; and UPC2 A643V/I142S. Patient 1 gains ERG11 R467K as a homozygous call
+inside an acquired LOH tract; patient 14's ERG11 V437I goes from heterozygous
+to homozygous as the locus enters LOH. FUNGAR reports the same substitutions
+but not zygosity, allele fraction, LOH or phase.
+
+The comparison is descriptive. There are no variant-level truth labels for
+the four added isolates, and raw substitution counts are not comparable
+because mycoamr covers all annotated genes while FUNGAR covers its database.
+The MRR1 S171P/L171P difference is a reference/database discrepancy at one
+codon; mycoamr-only MRR1 V27I/S757P/G947S and FUNGAR-only ERG11 L238F (3
+reads) are review items.
+
+FUNGAR can emit comma-separated gene fields such as
+`Cdr1, Erg11_P10613`. The comparison now skips ambiguous multi-gene rows and
+retains the resolved single-gene row when present, avoiding a double-counted
+ERG11 V437I. The original four-isolate comparison was rerun after this change
+and its truth scores were unchanged.
+
+ChroQueTas was not run. v1.0.1 accepts a genome/proteome or GenBank input,
+not FASTQ/BAM, and requires assemblies that this cohort does not have. It
+screens 8,285 of 35,792 FungAMR mutations in 57 of 95 species, is coding-only,
+and cannot represent CNV, aneuploidy, allele fraction, zygosity or phase.
+`notes/chroqueta-scope.md` records this as an input incompatibility, not a
+negative tool result. It also lists the minimum protocol a reviewer would
+need to make the comparison fair.
+
+## 20. FungAMR edge-case decisions
+
+The edge-case audit is recorded in `notes/database-edge-cases.md`. The loader
+reads 35,791 of 35,792 rows (one unparseable confidence) into 40,398 records
+across 95 species. The decisions are:
+
+- ERG251 has zero database records. Calls remain novel panel-only variants,
+  with zygosity, but cannot be called resistant from FungAMR.
+- Promoter records are 36 rows, all indels, and none are C. albicans:
+  `PbCyp51 promoter` 15, `Mfs1 promoter` 8, `Cyp51 promoter` 7 and
+  `Cyp51A promoter` 6. They stay separate from coding genes; the read-based
+  path does not infer them and does not claim they were assessed.
+- Structural records (898 CNVs, 1,548 tandem repeats, 642 indels, 478
+  loss-of-function, 51 other) are retained with their raw notation but are
+  not matched by the substitution path. No CNV/aneuploidy caller is run.
+- Chromosome/aneuploidy rows total 244, of which 92 are C. albicans; they are
+  excluded from the gene index via `is_aneuploidy_record`. LOH is computed
+  separately: FungAMR has no LOH term, and LOH must not be relabelled as CNV.
+- `Fks1 or Fks2` has 4 ambiguous records (S629P, anidulafungin,
+  *Nakaseomyces glabratus*), while direct Fks1 S629P has 108. The disjunctive
+  token stays indexed under both genes with `AMBIGUOUS_GENE_ATTRIBUTION`;
+  direct evidence clears the caveat. Pdr1 (1,352 records) and Pdr3 (34) stay
+  distinct; no rule merges them.
+- Combination rows total 5,502. The matcher requires partners and otherwise
+  retains `COMBINATION_INCOMPLETE`; it does not flatten a combination into
+  independent evidence.
+- Confidence directions are kept separate (22,532 sensitivity, 17,866
+  resistance) and conflicts stay visible as `CONFLICTING_EVIDENCE`.
+- Stop codons use `X` in 514 records and `*` in none; 151 records are
+  synonymous. Current calls are unaffected, but a future stop-gained match
+  must try both spellings without rewriting provenance.

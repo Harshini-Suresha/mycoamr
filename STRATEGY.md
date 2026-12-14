@@ -4,7 +4,7 @@ A standing record of where `mycoamr` is and what is actually load-bearing
 from here. ROADMAP.md is the engineering checklist; this is the argument for
 why the work matters and what is still missing from that argument.
 
-Last updated 10 December 2026.
+Last updated 13 December 2026.
 
 ---
 
@@ -12,7 +12,7 @@ Last updated 10 December 2026.
 
 **Built and verified**
 
-- A working library: 472 tests, `mypy` and `ruff` clean, four species panels
+- A working library: 603 tests, `mypy` and `ruff` clean, four species panels
   (*C. albicans*, *A. fumigatus*, *C. auris*, *N. glabratus*), 40,398
   FungAMR records indexed, CGD identifier resolution, SnpEff/VEP/bcftools
   annotation formats.
@@ -29,38 +29,44 @@ Last updated 10 December 2026.
 
 **Not done**
 
-- **Nothing is published.** No GitHub repository, no PyPI release, no DOI,
-  no users. The `[project.urls]` entry points at a repository that does not
-  exist.
-- Two of the three novel components are unbuilt (see §3).
-- Validated on two isolates, which is enough to show the method works and
-  not enough to support a claim about biology.
+- **No public software release or DOI is verified.** The source remains
+  unreleased; do not make a public-release or priority claim yet.
+- The planned 90-run LOH atlas is incomplete: 45 runs have local QC/window
+  outputs and 42 meet the coverage threshold. The two rerun kernels have not
+  yet had their outputs merged locally.
+- Validated end to end on four isolates with retained BAMs, plus
+  orthogonal-caller, truth-set and synthetic checks. That is enough to show
+  the method works and not enough to support a claim about biology.
 
 ---
 
 ## 2. The honest gap
 
-The library is careful engineering of known biology. "First importable
-Python package for fungal AMR" is true, and it is a **packaging** claim, not
-a scientific one. A reviewer can agree with it and still ask what was
-discovered.
+The library is careful engineering of known biology, and fungal AMR
+resources/pipelines already exist. A claim that mycoamr is the first
+importable fungal AMR package is not established; it needs a systematic
+software search and comparison. The narrower potential contribution is a
+VCF-centric library that preserves genotype, allele-fraction, phase and LOH
+context, but its advantage also needs to be measured.
 
 Two separate things would change that, and they need different work:
 
 | Goal | What it needs | Why |
 |---|---|---|
-| **Novel** — a defensible first | A measured result nobody has published | A tool is infrastructure; a finding is a contribution |
-| **Strong CV** — credit that is hers | Published, used, citable | Stars, issues from strangers, a DOI to cite |
+| **Novel software contribution** | A prior-art review, fair comparisons, and measured advantage | Existing fungal AMR software makes broad “first” claims unsafe |
+| **Strong evidence** | Independent truth, external validation and uncertainty estimates | Passing tests and a small cohort do not establish general performance |
 
-Neither substitutes for the other. The second is cheap and nothing has been
-done on it. The first is the real work.
+Both are needed: a reproducible public package does not prove a scientific
+advantage, and a promising result is difficult to evaluate without usable,
+versioned software.
 
 ---
 
-## 3. The novel claim: three components
+## 3. Candidate contribution: three components
 
-The unifying question the library is built to answer is **how protected is
-the remaining wild-type copy?** Nothing else does this.
+One proposed contribution is making **wild-type-allele buffering** explicit
+in variant interpretation. Whether existing tools already provide equivalent
+outputs must be checked in the planned comparisons.
 
 1. **Cis/trans compound heterozygosity — DONE.** Two heterozygous
    mutations in one gene are buffered if they sit in cis (one intact copy
@@ -68,36 +74,43 @@ the remaining wild-type copy?** Nothing else does this.
    every call reads "heterozygous". The library resolves this from phase and
    says plainly when phase is absent.
 
-2. **LOH proximity scoring — NOT BUILT.** A heterozygous resistance
+2. **LOH proximity scoring — DONE.** A heterozygous resistance
    mutation sitting just inside, or just outside, an LOH tract boundary is
    not equally at risk of becoming homozygous. Distance to the nearest tract
-   edge, and the local LOH rate, are computable from what the library
-   already has. No tool reports this.
+   edge and the local LOH rate are computed in
+   `mycoamr.zygosity.proximity`, and every `--loh` report now carries an
+   `LOH EXPOSURE` section (JSON: `loh_exposure`) ranking the calls by
+   exposure. The output is deliberately descriptive — a boundary can be
+   stable — and the text says so. Whether this adds capability beyond existing
+   tools has not yet been established. The ranking gives
+   prediction 1 in §4a a per-locus order to test: do the most exposed loci
+   transition first?
 
-3. **An LOH-prone atlas — NOT BUILT.** 3,317 public *C. albicans* WGS runs
+3. **An LOH-prone atlas — IN PROGRESS.** 3,317 public *C. albicans* WGS runs
    exist on ENA; 2,031 are paired and in a workable size band, across 508
-   studies. Scanning them all would produce a map of which genomic regions
-   lose heterozygosity recurrently, and therefore which resistance genes are
-   most exposed. **This is the component that is a resource nobody has.**
+   studies. The current planned atlas has 90 runs; 45 have local output and 42
+   meet the coverage threshold. A larger run count alone does not establish a
+   unique resource or biological generalizability.
 
 ---
 
-## 4. The single strongest addition
+## 4. Possible scientific application (not yet a novelty claim)
 
 **Measure the buffering thesis, instead of asserting it.**
 
 > **Design settled, 10 December 2026.** The feasibility question in this
 > section has been answered, and the answer changed the design. See §4a.
 
-The whole package rests on the claim that a heterozygous resistance mutation
-is buffered by its wild-type homologue. The literature states this. Nobody
-has measured, across many isolates with recorded MICs, whether heterozygous
-resistance mutations are actually associated with lower MIC than the same
-mutations homozygous.
+The biological hypothesis is that a heterozygous resistance mutation may be
+buffered by its wild-type homologue. Whether this exact association has
+already been tested across serial isolates with MICs needs a systematic
+literature review. The current Ford cohort is too small to settle it: its
+pre-registered primary estimate is rho=0.464, p=0.180, with a wide 95% CI
+(-0.168, 0.887).
 
 That is:
 
-- a first, and a narrow, checkable one;
+- a narrow, checkable hypothesis, not yet a defensible priority claim;
 - exactly what this library computes, so the library becomes the instrument
   of a finding rather than a convenience;
 - answerable from public data, with no wet lab;
@@ -158,32 +171,30 @@ coincide. Strain background is held constant **by the design**, not by
 statistical adjustment, because both isolates came from the same patient and
 the same lineage.
 
-This is stronger than the original design on every axis: it controls the
-largest confounder structurally, it uses a paired test rather than a
-between-group comparison, and it asks about a *transition* rather than a
-state, which is what the buffering claim is actually about.
+This paired design controls patient background better than a cross-sectional
+comparison, but it does not remove all confounding or make the small cohort
+well-powered. The result should be treated as an estimate that needs
+independent replication.
 
-### Why it is novel
+### Prior-art status
 
 Ford et al. report chr3R loss of heterozygosity and a homozygous MRR1
 mutation in a resistant isolate. Scott et al. report aneuploidy, polyploidy
-and LOH distinguishing serial isolates, and a heterozygous ERG251 variant
-driving tolerance. **Neither asks whether the zygosity transition predicts
-the MIC change across a cohort.** That question needs an instrument that
-computes zygosity, LOH and compound-heterozygote phase uniformly over many
-genomes — which is what this library is, and why nobody has asked it.
+and LOH among serial isolates, and a heterozygous ERG251 variant associated
+with tolerance. These studies motivate a focused literature search; they do
+not prove that no one has tested zygosity transitions against MIC changes.
+The documented search is complete (`notes/prior-art-search.md`) but is not a
+systematic review. Do not claim priority; report the bounded gap and the
+input-incompatibility limitations of the external comparisons.
 
 ### What makes it hold either way
 
-- If transitions and MIC rises coincide, the buffering thesis is measured
-  rather than asserted, and the library is the instrument that measured it.
-- If they do not, that is a more interesting result: it would mean zygosity
-  is not the mechanism the field assumes, and the same instrument settles
-  it.
-- If the cohort proves too small for significance, the honest output is a
-  method paper with an effect-size estimate and a power calculation saying
-  what cohort would settle it — which is still a contribution, and is how
-  the next grant gets written.
+- If transitions and MIC rises coincide, report the association with its
+  uncertainty and seek an independent replication before interpreting it.
+- If they do not, report the null estimate and its precision; a small,
+  underpowered cohort cannot settle the biological hypothesis.
+- If the cohort remains too small, keep it as a bounded validation example
+  rather than treating it as the paper's main scientific result.
 
 ### The three predictions, registered before looking
 
@@ -199,7 +210,8 @@ Written down now so the analysis cannot be steered afterwards.
    existing tool can even identify these cases.
 3. **LOH tracts containing resistance genes are enriched** in isolates whose
    MIC rose, relative to tracts elsewhere in the same genomes — the genome
-   itself providing the internal control.
+   itself providing the internal control. Implemented as
+   `mycoamr.cohort.enrichment` and recorded in `ANALYSIS_PLAN.md` v1.1.
 
 ### The cohort has an internal negative control
 
@@ -288,23 +300,50 @@ quantity that is zero for the clearest case in the dataset.
 Both figures are kept and reported separately, because which route dominates
 is itself a result.
 
-## 5. Publishing, which costs nothing
+## 5. Publishing plan
 
-All free. None done. In order:
+The primary formal target is **Bioinformatics (Oxford)**. The publication
+should present `mycoamr` as the central software contribution, with the
+LOH atlas and serial-isolate application as validation and a demonstrated use
+case rather than an unrelated ML result.
 
-1. **GitHub repository** — public, so the URL in `pyproject.toml` resolves.
-2. **Zenodo DOI** — one switch once GitHub exists; makes it citable.
-3. **PyPI release** — makes `pip install mycoamr` real. The thing that
-   converts "I wrote a library" into "people can use it".
-4. **Bioconda recipe** — how this field actually installs software.
-5. **A thin R wrapper** via `reticulate` — roughly doubles the audience in
-   clinical mycology, which skews R.
-6. **JOSS** — a short software paper, reviewed on the code rather than on
-   novelty. Citable, and not "another paper" in the sense of a results
-   paper.
+### Phase 1 — Python library release
 
-Items 1–3 are an afternoon and are the difference between a private folder
-and a package with users.
+Public GitHub, a stable `v1.0.0`, PyPI installation, a Zenodo DOI, MIT
+licensing, complete API documentation, clean-environment installation,
+supported-version CI, public example datasets and fully reproducible commands
+are release prerequisites.
+
+### Phase 2 — R interface
+
+Add a real R package, CRAN/r-universe distribution or both, native R
+documentation, a supported reticulate integration or shared implementation,
+explicit environment setup, R/Python golden-output fixtures and an automated
+cross-language parity suite. The R package must not be described as complete
+until it passes a clean install and produces the same structured results as
+Python.
+
+### Phase 3 — scientific validation
+
+Complete the 90-run atlas, expand it if feasible, add independent negative
+controls, orthogonal-caller checks, synthetic LOH calibration, stronger
+truth-set scoring, fair shared-task comparisons with FUNGAR where inputs
+align, a documented ChroQueTas input-incompatibility scope-out, held-out
+study validation, recurrence replication, effect sizes and uncertainty. Do
+not score tools on outputs they do not produce.
+
+The Oxford manuscript must identify exactly what established tools do not
+support and demonstrate the advantage. KCL's Read and Publish agreement may
+cover the open-access charge; eligibility must be confirmed with KCL Open
+Research and by Oxford's institutional-payment system.
+
+Publication milestones:
+
+1. **Public source and package distributions** — make the Python core and
+   R interface installable, versioned and reproducible.
+2. **Archived release** — archive the exact source and test data with a DOI.
+3. **Bioinformatics (Oxford)** — submit only after comparative and
+   independent validation support the software's stated contribution.
 
 ---
 
@@ -429,7 +468,19 @@ well; keep it gzipped if space is tight, and note the depth file is large
 
 ---
 
-### Step 4 — Phase each isolate, so trans compound heterozygotes are visible
+### Step 4 — Phase each isolate, so trans compound heterozygotes are visible  **[DONE for four isolates]**
+
+**Result.** Read-backed phasing was run on the four retained BAMs. All four
+produced phased VCFs, but the honest ceiling is the fragment length: pairs
+more than roughly 300 bp apart cannot share a fragment. Genes resolved to
+cis were CDR1, FCY1 and FKS1 in patient 9's progenitor, and FCY1 and FKS1 in
+each patient-42 isolate; none were resolved in the resistant 3795. **No
+resolved pair was trans**, so phase removed no wild-type copy in these
+genes, and prediction 2 stays untested rather than refuted. The remaining
+genes are unresolved because at least one pair is beyond reach, not because
+of a method failure. `examples/phase_recovery.py` reproduces the table, and
+the per-isolate logs are in `data/validation/phased/`. The original
+instructions are kept below for reference.
 
 **Why.** `unbuffered_after` is currently a **lower bound**, and the library
 says so in `TransitionReport.caveat`. Two heterozygous mutations in trans
@@ -544,13 +595,12 @@ and the repository is private until you choose otherwise.
    DOI. Do this *before* PyPI so the DOI can be cited in the release.
 3. `python -m build && python -m twine upload dist/*` for PyPI. Reserve the
    name first if that is a worry.
-4. A Bioconda recipe, which is how this field actually installs software.
-5. A thin R wrapper over `reticulate`, which roughly doubles the audience in
-   clinical mycology.
-6. JOSS, which reviews the software rather than the novelty, so it is
-   citable without being a results paper.
+4. Publish the R interface with a clean install path and the same versioned
+   API outputs as the Python package.
+5. Submit to **Bioinformatics (Oxford)** only after comparative and
+   independent validation support the software's stated contribution.
 
-**Before step 8:** re-read `CHANGELOG.md`'s Known limits and check each one
+**Before release:** re-read `CHANGELOG.md`'s Known limits and check each one
 is still accurate. Publishing a stale limitation is worse than publishing
 none.
 
@@ -558,7 +608,7 @@ none.
 
 ### What is already done
 
-- The library, 494 tests, `mypy` and `ruff` clean.
+- The library, 603 tests, `mypy` and `ruff` clean.
 - `mycoamr.zygosity.compare`, which produces `unbuffered_after` — the
   quantity step 5 correlates. Built, tested, and already corrected once by
   real data: see §4b.
