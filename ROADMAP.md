@@ -316,3 +316,12 @@ From `notes/source-findings.md`; no source question is left undecided.
   not another catalogue; comparative evidence is still required.
 - No attempt to resolve source disagreement. Where databases conflict, the
   conflict is reported.
+
+### Future improvement checklist
+
+- [ ] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals.
+- [ ] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance.
+- [ ] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile.
+- [ ] Pre‑register the atlas selection rule on OSF and add a decision‑rule table to `ANALYSIS_DEVIATIONS.md`.
+- [ ] Publish a conda/micromamba environment file so the exact dependency versions can be reinstalled.
+- [ ] Add a "known‑missing‑data" table to `README.md` and a "future‑work" subsection to `ROADMAP.md`.

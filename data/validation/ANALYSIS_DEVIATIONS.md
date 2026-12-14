@@ -89,3 +89,10 @@ atlas.
 - The GATK comparison is a caller-concordance check, not an accuracy
   estimate against a truth haplotype map, and it does not test LOH or
   zygosity interpretation.
+
+## Decision rules
+
+- **ENA URL resolution failure:** Run stays assigned and reported as missing; no silent substitution (recorded in atlas partition rule).
+- **GATK orthogonal validation:** GATK jobs running; orthogonal summary will be generated after job completion; deviation entry pending.
+- **Negative‑control permutation increase:** Per‑mutation p‑value resolution improved from 0.001 to 0.0001; deviation logged.
+- **Mixed‑effects model random‑slope:** Code option added; not yet fitted.

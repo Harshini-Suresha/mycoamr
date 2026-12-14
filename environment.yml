@@ -1,0 +1,17 @@
+name: mycoamr-env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+    - mycoamr==0.1.0
+    - pytest>=8.0
+    - ruff>=0.17
+    - mypy>=1.8
+    - statsmodels>=0.15
+    - scipy>=1.10
+    - patsy>=0.5
+    - build>=1.6
+    - twine>=7.0
