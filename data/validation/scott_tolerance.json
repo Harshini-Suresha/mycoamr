@@ -1,0 +1,55 @@
+{
+  "primary": {
+    "exposure": "genome_heterozygosity_pct",
+    "n_isolates": 87,
+    "n_cases": 44,
+    "rho_isolate": -0.07748855812943982,
+    "rho_case": -0.2237439173994338,
+    "permutation_p": 0.13928607139286073,
+    "cluster_ci": [
+      -0.4125021020209496,
+      0.22941754538449322
+    ]
+  },
+  "secondary": [
+    {
+      "exposure": "chr1_heterozygosity_pct",
+      "n_isolates": 87,
+      "n_cases": 44,
+      "rho_isolate": -0.24709566912690917,
+      "rho_case": -0.40229893159433827,
+      "permutation_p": 0.006399360063993601,
+      "cluster_ci": [
+        -0.5488490114851512,
+        0.060385808862018005
+      ],
+      "bh": 0.019198080191980802
+    },
+    {
+      "exposure": "chr3_heterozygosity_pct",
+      "n_isolates": 87,
+      "n_cases": 44,
+      "rho_isolate": -0.19771746354206887,
+      "rho_case": -0.17777311245386973,
+      "permutation_p": 0.24757524247575244,
+      "cluster_ci": [
+        -0.4699493265022968,
+        0.12778217118972005
+      ],
+      "bh": 0.37136286371362864
+    },
+    {
+      "exposure": "chr4_heterozygosity_pct",
+      "n_isolates": 87,
+      "n_cases": 44,
+      "rho_isolate": 0.2622699389944715,
+      "rho_case": 0.075127011805877,
+      "permutation_p": 0.6233376662333766,
+      "cluster_ci": [
+        -0.0689804539580546,
+        0.5148651264733587
+      ],
+      "bh": 0.6233376662333766
+    }
+  ]
+}

@@ -417,3 +417,56 @@ predates it, so scott-call-3 is expected to fail the same way unless
 cancelled and re-pushed. Cancelling it is a judgement call (it would
 free a CPU slot for the patched push); it was not done here.
 `queue_all.py` will re-push scott-call-3 only once it reaches ERROR.
+
+## coste-group-a COMPLETE, 2026-12-15 — and the resumable fetch worked
+
+All 5 runs finished at 69-116x: DSY731, DSY732, DSY735, DSY347 and
+**SRR33615100 (DSY348), which the first Coste kernel lost to the
+un-resumable fetch**. That is the fix working on the exact run that failed.
+
+### It does NOT extend the buffering evidence
+
+Group B now has the susceptible baseline it never had, and the result is not
+what was hoped for:
+
+| strain | role | ERG11 148488 (S405F) |
+|---|---|---|
+| DSY347 | susceptible baseline | **reference -- carries no S405F at all** |
+| DSY348 | resistant | **1/1 homozygous**, 0 ref / 65 alt, AF 1.00 |
+
+That is a **presence/absence** contrast, not a zygosity one. Group C is
+different in kind because DSY2321 carries S405F *heterozygously* and is
+still susceptible, which is what makes it buffering evidence rather than
+ordinary genotype-phenotype agreement. Group B shows only that the resistant
+strain has the mutation and the susceptible one does not, which no one
+disputes and which a zygosity-blind tool gets right.
+
+Group A (DSY731, DSY732, DSY735) is reference at 148488 throughout, so it
+carries a different mechanism and contributes nothing here either.
+
+**Group C remains the only within-locus zygosity series in this cohort.**
+The earlier expectation that a baseline would turn group B into a second one
+was wrong, and is corrected here rather than quietly dropped.
+
+### What it does give
+
+DSY348 homozygous S405F at allele fraction 1.00 independently reproduces the
+genotype Coste et al. reported in 2007 for group B, from raw reads, through
+this pipeline. That is a validation of the calling, not evidence for the
+thesis, and should be reported as such.
+
+### A registered replication is available, but is not registered yet
+
+Several variants in this set are observed at both zygosities across isolates
+with phenotypes -- ERG11 148508T>G and 149354A>T, TAC1 416524A>G and
+416542G>A among them. That is the v1.5 matched-substitution design, and the
+data for it is now sitting in the repository.
+
+**It has deliberately not been run.** The v1.5 registration names the 26
+PRJNA689765/664290/613282 isolates as its test set and excludes Coste group
+C as hypothesis-generating. Running the same test on Coste data now would be
+an unregistered post-hoc analysis on a set whose genotypes have already been
+inspected -- including, in this very note, which variants are heterozygous
+in which isolate. A Coste replication needs its own registration written
+before any association is computed, and the honest version of that
+registration has to say the genotypes were already seen.
