@@ -146,12 +146,26 @@ def wilson_interval(
     return (max(0.0, centre - margin), min(1.0, centre + margin))
 
 
-def mixed_effects(rows: Sequence[dict[str, object]]) -> dict[str, object]:
+def mixed_effects(
+    rows: Sequence[dict[str, object]],
+    *,
+    random_slope: bool = False,
+    n_bootstrap: int = 0,
+    bootstrap_seed: int = 20261215,
+) -> dict[str, object]:
     """Fit ``outcome ~ log2(MIC) + timepoint + (1 | patient)``.
 
     statsmodels is optional. When it is absent the result says so rather than
     silently substituting a different model; the pre-registration names the
     model, not an intention to fit whatever is installed.
+
+    With ``random_slope=True`` a second model adding a per-patient random
+    slope on timepoint (``(1 + timepoint | patient)``) is fit alongside and
+    reported under ``random_slope``; the intercept-only fit remains the
+    primary result, and a failed slope fit is reported as such rather than
+    replacing it. With ``n_bootstrap > 0``, a cluster bootstrap (patients
+    resampled with replacement, all their isolates carried together) gives
+    a percentile interval for the log2(MIC) coefficient under ``bootstrap``.
     """
     try:
         import statsmodels.formula.api as smf  # type: ignore[import-not-found]
@@ -176,35 +190,110 @@ def mixed_effects(rows: Sequence[dict[str, object]]) -> dict[str, object]:
                 f"{frame['patient'].nunique()} patient(s); at least 4 and 2 needed"
             ),
         }
-    try:
+    def _fit(slope: bool, data):
         model = smf.mixedlm(
             "unbuffered ~ log2_mic + timepoint",
-            frame,
-            groups=frame["patient"],
+            data,
+            groups=data["patient"],
+            re_formula="~timepoint" if slope else None,
         )
-        fit = model.fit(reml=False)
+        return model.fit(reml=False)
+
+    def _summarise(fit) -> dict[str, object]:
+        conf = fit.conf_int()
+        coefficients = {}
+        for name in fit.params.index:
+            coefficients[str(name)] = {
+                "estimate": float(fit.params[name]),
+                "se": float(fit.bse[name]),
+                "p": float(fit.pvalues[name]),
+                "ci_low": float(conf.loc[name, 0]),
+                "ci_high": float(conf.loc[name, 1]),
+            }
+        cov_re = fit.cov_re
+        slope_variance = None
+        if "timepoint" in cov_re.index:
+            slope_variance = float(cov_re.loc["timepoint", "timepoint"])
+        return {
+            "available": True,
+            "converged": bool(getattr(fit, "converged", False)),
+            "loglik": float(fit.llf),
+            "random_intercept_variance": float(cov_re.iloc[0, 0]),
+            "random_slope_variance": slope_variance,
+            "coefficients": coefficients,
+        }
+
+    try:
+        fit = _fit(False, frame)
     except Exception as exc:
         return {"available": False, "reason": f"fit failed: {type(exc).__name__}: {exc}"}
 
-    conf = fit.conf_int()
-    coefficients = {}
-    for name in fit.params.index:
-        coefficients[str(name)] = {
-            "estimate": float(fit.params[name]),
-            "se": float(fit.bse[name]),
-            "p": float(fit.pvalues[name]),
-            "ci_low": float(conf.loc[name, 0]),
-            "ci_high": float(conf.loc[name, 1]),
-        }
-    return {
+    result: dict[str, object] = {
         "available": True,
         "n_isolates": len(frame),
         "n_patients": int(frame["patient"].nunique()),
         "converged": bool(getattr(fit, "converged", False)),
+        "loglik": float(fit.llf),
         "random_intercept_variance": float(fit.cov_re.iloc[0, 0]),
-        "coefficients": coefficients,
+        "coefficients": _summarise(fit)["coefficients"],
         "note": (
             "timepoint is MIC order within patient; no collection dates are "
             "in the manifest, so it is not an independent time axis"
         ),
     }
+
+    if random_slope:
+        try:
+            result["random_slope"] = _summarise(_fit(True, frame))
+        except Exception as exc:
+            result["random_slope"] = {
+                "available": False,
+                "reason": f"fit failed: {type(exc).__name__}: {exc}",
+            }
+
+    if n_bootstrap > 0:
+        rng = random.Random(bootstrap_seed)
+        patients = sorted(frame["patient"].unique())
+        by_patient = {
+            patient: frame[frame["patient"] == patient] for patient in patients
+        }
+        estimates: list[float] = []
+        failures = 0
+        for _ in range(n_bootstrap):
+            sampled = [rng.choice(patients) for _ in patients]
+            parts = []
+            for new_id, patient in enumerate(sampled):
+                part = by_patient[patient].copy()
+                part["patient"] = new_id
+                parts.append(part)
+            resampled = pd.concat(parts, ignore_index=True)
+            try:
+                boot_fit = _fit(False, resampled)
+                estimates.append(float(boot_fit.params["log2_mic"]))
+            except Exception:
+                failures += 1
+        estimates.sort()
+        if estimates:
+            def _pct(q: float) -> float:
+                index = min(len(estimates) - 1, max(0, int(q * len(estimates))))
+                return estimates[index]
+
+            result["bootstrap"] = {
+                "n_requested": n_bootstrap,
+                "n_successful": len(estimates),
+                "n_failed": failures,
+                "seed": bootstrap_seed,
+                "unit": "patient (cluster bootstrap)",
+                "log2_mic_ci_low": _pct(0.025),
+                "log2_mic_ci_high": _pct(0.975),
+                "log2_mic_median": _pct(0.5),
+            }
+        else:
+            result["bootstrap"] = {
+                "n_requested": n_bootstrap,
+                "n_successful": 0,
+                "n_failed": failures,
+                "seed": bootstrap_seed,
+                "unit": "patient (cluster bootstrap)",
+            }
+    return result

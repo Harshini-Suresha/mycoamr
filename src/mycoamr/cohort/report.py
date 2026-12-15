@@ -400,7 +400,9 @@ def build_report(
             },
         },
         "prediction3": enrichment(analyses, isolates),
-        "mixed_model": mixed_effects(model_rows),
+        "mixed_model": mixed_effects(
+            model_rows, random_slope=True, n_bootstrap=1000
+        ),
         "note": (
             "BH is applied across the four secondary endpoints, not across "
             "series; one pair per series has no within-series test."
@@ -591,6 +593,30 @@ def render_markdown(report: dict[str, Any]) -> str:
                 f"| {term} | {_fmt(coef['estimate'])} | {_fmt(coef['se'])} | "
                 f"({_fmt(coef['ci_low'])}, {_fmt(coef['ci_high'])}) | "
                 f"{_fmt(coef['p'], 4)} |"
+            )
+        slope = model.get("random_slope")
+        if slope is not None:
+            if slope.get("available"):
+                lines.append(
+                    f"\nRandom slope on timepoint (per patient): converged "
+                    f"{slope['converged']}, log-likelihood "
+                    f"{_fmt(slope.get('loglik'))} vs intercept-only "
+                    f"{_fmt(model.get('loglik'))}; random slope variance "
+                    f"{_fmt(slope.get('random_slope_variance'))}."
+                )
+            else:
+                lines.append(
+                    f"\nRandom-slope model not fitted: {slope.get('reason')}"
+                )
+        bootstrap = model.get("bootstrap")
+        if bootstrap is not None and bootstrap.get("n_successful"):
+            lines.append(
+                f"\nCluster bootstrap ({bootstrap['unit']}, "
+                f"{bootstrap['n_successful']}/{bootstrap['n_requested']} "
+                f"fits, seed {bootstrap['seed']}): log2(MIC) estimate "
+                f"median {_fmt(bootstrap.get('log2_mic_median'))}, "
+                f"95% CI ({_fmt(bootstrap.get('log2_mic_ci_low'))}, "
+                f"{_fmt(bootstrap.get('log2_mic_ci_high'))})."
             )
         lines.append(f"\n{model['note']}")
 

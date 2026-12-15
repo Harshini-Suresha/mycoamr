@@ -159,6 +159,40 @@ def test_mixed_effects_reports_missing_data():
     assert result["reason"]
 
 
+def _slope_rows():
+    import random
+
+    rng = random.Random(7)
+    rows = []
+    for patient in range(8):
+        patient_slope = rng.uniform(-0.2, 0.6)
+        for timepoint in range(4):
+            log2_mic = timepoint * 1.5
+            rows.append(
+                {
+                    "patient": f"P{patient}",
+                    "unbuffered": max(
+                        0.0, patient_slope * timepoint + 0.3 * log2_mic + rng.gauss(0, 0.2)
+                    ),
+                    "log2_mic": log2_mic,
+                    "timepoint": timepoint,
+                }
+            )
+    return rows
+
+
+def test_mixed_effects_random_slope_and_bootstrap():
+    result = mixed_effects(_slope_rows(), random_slope=True, n_bootstrap=25)
+    assert result["available"] is True
+    slope = result["random_slope"]
+    assert slope["available"] is True
+    assert slope["random_slope_variance"] is not None
+    assert "loglik" in slope
+    bootstrap = result["bootstrap"]
+    assert bootstrap["n_successful"] == 25
+    assert bootstrap["log2_mic_ci_low"] <= bootstrap["log2_mic_median"] <= bootstrap["log2_mic_ci_high"]
+
+
 def _analysis(run: str, loh_hmm_bp: float | None) -> SampleAnalysis:
     metrics = IsolateMetrics(
         run=run,
