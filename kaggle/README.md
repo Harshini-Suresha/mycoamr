@@ -193,7 +193,14 @@ They run the same pipeline with one change: `ena_fastq_urls` queries the
 portal API first and retries with backoff, keeping deterministic path probing
 as the fallback. Each continuation session writes per-run tables and a
 `run_qc.tsv`; the aggregate cells are ignored because the merge below is
-authoritative across both sessions.
+authoritative across both sessions. Both continuation kernels completed on
+2026-12-14 (`COMPLETE`), and their outputs are downloaded locally:
+`data/atlas_a2/` (5 runs) and `data/atlas_b2/` (15 runs), exactly the
+manifest gaps of the original sessions. The local equivalent runner,
+`examples/run_atlas_continuation.py`, counts these directories in its
+`--missing-only` check so integrated runs are never re-run; its own outputs
+under `data/atlas_continuation/` are a duplicate local recovery path and are
+not merged when the Kaggle outputs are present.
 
 Outputs per kernel:
 
@@ -216,8 +223,35 @@ python examples/merge_atlas.py \
 
 This writes `atlas_A.windows.tsv.gz`/`run_qc_A.tsv` and the B equivalents for
 the fixed-split script, plus the combined `atlas_windows.tsv.gz`,
-`atlas_recurrent_windows.tsv` and `atlas_summary.md`. The combined recurrent
+`atlas_recurrent_windows.tsv` and `atlas_summary.md`. On the complete
+90-run atlas this gives 90 logged runs, 81 usable (A: 42/45, B: 39/45),
+115,103 merged window rows and 1,432 recurrent windows; the frozen
+held-out script then replicates 590 of 814 A-discovery candidates in B
+(72.5%, `data/validation/atlas_holdout_ab.md`). The combined recurrent
 table aggregates on `(contig, start, end)` with `n_runs >= 5`; runs below the
 90% coverage gate stay in the QC manifest but not in any atlas table. Zero
 heterozygosity at window resolution is not phased LOH: a recurrent window is
 a candidate for read-backed or assembly validation, not a finished LOH call.
+
+## Scott serial calling kernels
+
+Three kernels under `scott_call_1/`, `scott_call_2/` and `scott_call_3/`
+call the Scott replication-protocol runs (7M-pair cap, bwa → bcftools →
+csq plus a 10 kb coverage BED), split 12/12/11 across batches:
+
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-scott-call-1>
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-scott-call-2>
+- <https://www.kaggle.com/code/harshinisuresha/mycoamr-scott-call-3>
+
+The 2026-12-15 v4 pushes errored on the first run of each batch: ENA's
+FASTQ host refused connections (`curl rc=7`), and once a truncated file
+existed the cap step died on `set -o pipefail` under `/bin/sh` (dash
+rejects it). v5 fixes both: pipelines run under bash explicitly, the
+`gunzip | head` cap keeps pipefail off (head SIGPIPEs gunzip, as in
+`examples/make_real_vcf.sh`) and instead validates `gzip -t` plus an exact
+expected line count, ENA resolution retries the portal API then probes
+deterministic paths, downloads are gzip-validated `.part` retries, and
+failures are isolated per run (recorded in `scott_failures.tsv`, batch
+continues; the kernel still errors if any run failed). Runs whose
+`<run>.csq.vcf` and `<run>.cov.bed` already exist are skipped, so a
+re-push resumes instead of restarting.

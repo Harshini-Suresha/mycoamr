@@ -27,20 +27,37 @@ def load_json(path: pathlib.Path) -> dict:
     return value if isinstance(value, dict) else {}
 
 
+def _atlas_qc_rows() -> list[dict]:
+    """Rows of the merged 90-run atlas QC manifests (A and B partitions)."""
+    rows: list[dict] = []
+    for label in ("A", "B"):
+        path = ROOT / "data" / "atlas_merged" / f"run_qc_{label}.tsv"
+        if not path.exists():
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        header = lines[0].split("\t") if lines else []
+        for line in lines[1:]:
+            if line.strip():
+                rows.append(dict(zip(header, line.split("\t"), strict=False)))
+    return rows
+
+
 def main() -> int:
-    atlas_dir = ROOT / "windows"
-    atlas_qc = sorted(atlas_dir.glob("*.qc.json"))
-    atlas_tables = sorted(atlas_dir.glob("*.windows.tsv"))
+    # The complete 90-run atlas lives in data/atlas_merged/ (run_qc_A/B);
+    # the repository-root windows/ directory is the superseded 45-run pilot.
+    atlas_dir = ROOT / "data" / "atlas_merged"
+    atlas_qc = _atlas_qc_rows()
+    atlas_tables = sorted(atlas_dir.glob("atlas_?.windows.tsv.gz"))
     atlas_coverage_qualified = sum(
-        load_json(path).get("genome_coverage", 0) >= ATLAS_MIN_COVERAGE
-        for path in atlas_qc
+        float(row.get("genome_coverage", 0) or 0) >= ATLAS_MIN_COVERAGE
+        for row in atlas_qc
     )
     cohort = load_json(
         ROOT / "data" / "validation" / "cohort_recovered_batches_1_to_3.json"
     )
     truth = load_json(ROOT / "data" / "validation" / "truth_report_complete.json")
     atlas_holdout = load_json(
-        ROOT / "data" / "validation" / "atlas_holdout_pilot.json"
+        ROOT / "data" / "validation" / "atlas_holdout_ab.json"
     )
     truth_variant = truth.get("variant", {})
     truth_baseline = truth.get("database_match_ablation", {})

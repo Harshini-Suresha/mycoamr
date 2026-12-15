@@ -65,6 +65,21 @@ def sh(cmd: str) -> str:
     return result.stdout
 
 
+def gzip_ok(path: pathlib.Path) -> bool:
+    """True iff ``path`` is a complete gzip stream (footer present).
+
+    A power loss / killed process mid-write leaves a truncated
+    ``.cap.fastq.gz`` behind; existence alone must never be treated
+    as completion on resume (this bit partition B, SRR538780 mate 2,
+    on 2026-12-15).
+    """
+    try:
+        sh(f"gzip -t {path}")
+    except RuntimeError:
+        return False
+    return True
+
+
 def fetch_fastq(url: str, dest: pathlib.Path, attempts: int = 6) -> None:
     """Download a mate, retrying corrupt payloads (gzip CRC check)."""
     for i in range(attempts):
@@ -144,9 +159,14 @@ class AtlasRunner:
     ) -> dict:
         win_out = out_dir / f"{run}.windows.tsv"
         qc_out = out_dir / f"{run}.qc.json"
-        if win_out.exists() and qc_out.exists():
-            print(f"  {run}: already done, skipping", flush=True)
-            return json.loads(qc_out.read_text(encoding="utf-8"))
+        if win_out.exists() and qc_out.exists() and win_out.stat().st_size > 0:
+            try:
+                qc = json.loads(qc_out.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass  # truncated QC from a killed run: fall through and redo
+            else:
+                print(f"  {run}: already done, skipping", flush=True)
+                return qc
 
         d = tmp_root / run
         d.mkdir(parents=True, exist_ok=True)
@@ -154,8 +174,9 @@ class AtlasRunner:
         try:
             for url in ena_fastq_urls(run):
                 dest = d / os.path.basename(url)
-                if dest.exists() and dest.stat().st_size > 0:
+                if dest.exists() and dest.stat().st_size > 0 and gzip_ok(dest):
                     continue
+                dest.unlink(missing_ok=True)
                 fetch_fastq(url, dest)
 
             r1 = d / f"{run}_1.fastq.gz"
@@ -173,8 +194,9 @@ class AtlasRunner:
             for mate in (1, 2):
                 src = d / f"{run}_{mate}.fastq.gz"
                 dst = d / f"{run}_{mate}.cap.fastq.gz"
-                if dst.exists():
+                if dst.exists() and gzip_ok(dst):
                     continue
+                dst.unlink(missing_ok=True)
                 sh(
                     f"gzip -dc {src} | awk -v t={keep} -v seed=42 "
                     f"'NR%4==1 {{seed=(seed*48271)%2147483647; "
@@ -327,7 +349,11 @@ def main() -> int:
     manifest = load_manifest(args.manifest)
     selected = [r for r in args.runs]
     if args.missing_only or not selected:
+        # Kaggle continuation outputs (atlas_a2/atlas_b2) are canonical once
+        # downloaded; counting only atlas_a/atlas_b here would re-run the
+        # 20 continuation runs this script exists to recover.
         have = present_runs(pathlib.Path("data/atlas_a")) | present_runs(pathlib.Path("data/atlas_b"))
+        have |= present_runs(pathlib.Path("data/atlas_a2")) | present_runs(pathlib.Path("data/atlas_b2"))
         have |= present_runs(args.out_root / args.partition)
         selected = [
             run for run, (part, _study) in sorted(manifest.items())

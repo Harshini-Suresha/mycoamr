@@ -221,15 +221,17 @@ The repository-root `windows/` directory contains the original 45-run pilot;
 fixed A/B kernels' saved sessions are under `data/atlas_a/` (40 QC runs, 37
 usable) and `data/atlas_b/` (30 QC runs, 27 usable). Both sessions stopped at
 the 12-hour cap before aggregating; most missing runs failed ENA URL
-resolution. Continuation kernels for the 20 remaining assigned runs were
-started on 2026-12-14 and were still `RUNNING` when checked on 2026-12-15
-(`kaggle kernels status harshinisuresha/mycoamr-loh-prone-atlas-{a,b}-continuation`),
-so the complete 90-run atlas is not yet local. An interim merge of the
-downloaded partitions is under `data/atlas_merged_partial/` (70 logged,
-64 usable, 90,894 window rows, 1,432 recurrent windows at n_runs >= 5);
-the held-out script correctly refuses it (expects 45 QC runs per
-partition) until the continuation outputs are downloaded into
-`data/atlas_a2/` and `data/atlas_b2/`.
+resolution. The continuation kernels for the 20 remaining assigned runs
+completed on 2026-12-14, and their outputs are downloaded: `data/atlas_a2/`
+(5 runs, exactly the kernel-A manifest gap) and `data/atlas_b2/` (15 runs,
+exactly the kernel-B manifest gap), so both partitions are complete at
+45/45 runs. The merged 90-run atlas under `data/atlas_merged/` has 90 logged
+runs, 81 usable at >= 90% genome coverage (A: 42 usable, 3 excluded; B: 39
+usable, 6 excluded), 115,103 window rows and 1,432 recurrent windows at
+n_runs >= 5. The earlier interim merge under `data/atlas_merged_partial/`
+(70 logged, 64 usable) is superseded by `data/atlas_merged/`; the held-out
+script correctly refuses the partial merge (expects 45 QC runs per
+partition).
 
 `examples/heldout_atlas_validation.py` applied a deterministic, post hoc
 study-level split to the 42 available studies: 598 discovery candidates, of
@@ -285,8 +287,8 @@ discovery set; kernel B is the held-out validation set. This split was chosen
 before examining B outputs. The protocol is now fixed in
 `examples/heldout_atlas_validation.py`; it was not prospectively preregistered.
 
-The final analysis must wait until both kernels finish and both QC manifests
-contain all 45 assigned runs. The script checks that each atlas contains
+Both kernels have finished and both QC manifests contain all 45 assigned
+runs, and the frozen analysis has been run (see below). The script checks that each atlas contains
 exactly the runs at or above the 90% genome-coverage gate in its QC manifest,
 that both QC manifests match the frozen, notebook-derived run/study manifest
 in `atlas_partition_manifest.tsv`, that each partition has one run per study,
@@ -327,6 +329,14 @@ runs, study sets, and descriptive replication fraction. Windows are spatially
 correlated, so that fraction will not be presented with a naive binomial
 confidence interval. This is held-out replication within this sampled cohort,
 not independent population-level validation.
+
+Result on the complete 90-run atlas (`atlas_holdout_ab.md`): 814 polymorphic
+candidates selected in discovery partition A (42 usable studies), of which
+590 (72.5%) meet the same rule in held-out partition B (39 usable studies).
+The frozen A-partition negative controls were also re-run unchanged on the
+merged A atlas (`atlas_negative_controls_A.md`): same 814 polymorphic windows
+as the pilot, permutation p = 0.002 (lower tail), and no resistance-panel
+enrichment (matched-null p = 0.52, Holm 1.0).
 
 ## `sc5314/`
 

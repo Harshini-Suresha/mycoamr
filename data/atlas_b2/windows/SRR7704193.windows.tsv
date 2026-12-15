@@ -1,0 +1,2 @@
+run	study	contig	start	end	covered_bp	het	hom	loh
+SRR7704193	PRJNA486232	NC_032095.1	790000	800000	9356	0	5	1

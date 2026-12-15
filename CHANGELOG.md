@@ -15,6 +15,18 @@ unstable (pre-release).
 
 ### Added
 
+- Complete 90-run LOH atlas (2026-12-15): the
+  Kaggle atlas continuation kernels completed; outputs are integrated as
+  `data/atlas_a2/` (5 runs) and `data/atlas_b2/` (15 runs), exactly the
+  frozen-manifest gaps of the original A/B sessions, giving 45/45 runs per
+  partition. `examples/merge_atlas.py` now builds `data/atlas_merged/`
+  (90 logged, 81 usable at the 90% gate, 115,103 window rows, 1,432
+  recurrent windows), and the frozen held-out analysis
+  (`data/validation/atlas_holdout_ab.{md,json}`) replicates 590 of 814
+  A-discovery candidates in B (72.5%); the A-partition negative controls
+  were re-run unchanged (`atlas_negative_controls_A.*`).
+  `examples/run_atlas_continuation.py --missing-only` now counts
+  `atlas_a2`/`atlas_b2` so integrated runs are not re-run locally.
 - All-timepoints sensitivity for the Ford cohort (2026-12-15, post hoc,
   not pre-registered): Δunbuffered vs Δlog2 MIC over every consecutive
   pair in MIC-rank order, reported as
@@ -167,6 +179,29 @@ unstable (pre-release).
 
 ### Fixed
 
+- Scott serial Kaggle kernels (`kaggle/scott_call_{1,2,3}`, re-pushed at
+  v5 on 2026-12-15): their v4 runs died on the first run of each batch --
+  ENA's FASTQ host refused connections (`curl rc=7`, leaving truncated
+  files) and the cap step used `set -o pipefail` under `/bin/sh`, which
+  dash rejects. Pipelines now run under bash explicitly; the
+  `gunzip | head` cap keeps pipefail off (head SIGPIPEs gunzip) and
+  instead validates `gzip -t` plus an exact expected line count; ENA
+  resolution retries the portal API with deterministic-path fallback;
+  downloads are gzip-validated `.part` retries; and failures are isolated
+  per run (`scott_failures.tsv`) with resume-skip for completed runs.
+- DeepVariant batch4 orthogonal-calling kernel
+  (`kaggle/deepvariant_batch4`, re-pushed at v9 on 2026-12-15): the
+  previous version resolved FASTQs through a single unretried portal-API
+  call that returned no URLs, then died on `files[0]`; it also
+  re-indexed the read-only dataset reference on every run. It now uses
+  the same hardened ENA fetch as the Scott kernels (portal retries,
+  deterministic-path fallback, gzip-validated `.part` downloads), copies
+  and indexes the reference once, isolates failures per run
+  (`deepvariant_failures.tsv`), skips completed calls, and deletes
+  FASTQs/BAMs per isolate to stay within the working-disk cap.
+- `examples/release_readiness.py` now reports against the merged 90-run
+  atlas (`data/atlas_merged/`, 81 coverage-qualified runs) and the frozen
+  A/B held-out result instead of the superseded 45-run pilot files.
 - `examples/readbacked_phase.py` completed every phasing measurement and
   then crashed while writing its output: the cohort VCFs are bgzipped, and
   the rewrite opened the input as text. It now decompresses by suffix, so a

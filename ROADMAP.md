@@ -180,11 +180,15 @@ version-pinned bridge gives the same API and same outputs.
 
 Complete the atlas and analytical evidence before journal submission:
 
-Current local evidence is still pilot-scale: the saved kernel-A and kernel-B
-sessions logged 70/90 runs (40/45 and 30/45) and 64 meet the 90% genome-coverage
-threshold before both sessions stopped at the 12-hour cap; most missing runs
-were ENA URL-resolution failures. Continuation kernels for the 20 missing runs
-were started on 2026-12-14, and the complete 90-run result is not yet local.
+The saved kernel-A and kernel-B sessions logged 70/90 runs (40/45 and 30/45)
+and 64 meet the 90% genome-coverage threshold before both sessions stopped at
+the 12-hour cap; most missing runs were ENA URL-resolution failures. The
+continuation kernels for the 20 missing runs completed on 2026-12-14; their
+outputs are downloaded (`data/atlas_a2/`, 5 runs; `data/atlas_b2/`, 15 runs),
+the merged 90-run atlas is built under `data/atlas_merged/` (90 logged, 81
+usable), and the frozen A/B held-out analysis has run: 590 of 814 discovery
+candidates (72.5%) meet the same rule in held-out B
+(`data/validation/atlas_holdout_ab.md`).
 The cohort analysis has all 42/42 isolates. Ten patient series have complete
 endpoints; the primary association is rho=0.464, p=0.180, 95% CI
 [-0.168, 0.887]. The truth-set run evaluates all 14 labels with no skips; its
@@ -241,9 +245,11 @@ inspected, but was not prospectively preregistered.
       `notes/chroqueta-scope.md`; this is not a negative tool evaluation.
 - [x] Demonstrate the recurrent-window rule on a study-level held-out split
       for the 42-study pilot; this is exploratory and post hoc.
-- [ ] Run the fixed kernel-A discovery/kernel-B held-out analysis after both
+- [x] Run the fixed kernel-A discovery/kernel-B held-out analysis after both
       complete QC manifests and atlas tables are available; report it as
-      held-out replication, not external population validation.
+      held-out replication, not external population validation. Done
+      2026-12-15 on the merged 90-run atlas: 590 of 814 A-discovery
+      candidates replicate in B (72.5%, `data/validation/atlas_holdout_ab.md`).
 - [ ] Report effect sizes and confidence intervals for biological associations.
 - [x] Report a model-conditional, post hoc minimum detectable effect for the
       null cohort analysis; it is not observed power and does not change the
