@@ -3,6 +3,7 @@
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
     BufferingEstimate,
     BufferingPartner,
     BufferingSummary,
@@ -12,6 +13,7 @@ from mycoamr.zygosity.buffering import (
     joint_genotype_posterior,
     p_no_wild_type_copy,
     p_trans_given_phase,
+    p_trans_unresolved_at,
     partner_from_phase,
     summarise_buffering,
 )
@@ -97,6 +99,7 @@ __all__ = [
     "DEFAULT_PRIORS",
     "DEFAULT_P_TRANS_UNRESOLVED",
     "DEFAULT_RESIDUAL_RATE",
+    "DEFAULT_TRANS_SWITCH_Q",
     "DEFAULT_SUBCLONAL_PRIOR",
     "DEFAULT_SUBCLONAL_THETA",
     "DEFAULT_WINDOW",
@@ -138,6 +141,7 @@ __all__ = [
     "merge_adjacent",
     "p_no_wild_type_copy",
     "p_trans_given_phase",
+    "p_trans_unresolved_at",
     "partner_from_phase",
     "phase_of",
     "posterior_for_variant",

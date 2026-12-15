@@ -199,8 +199,17 @@ def analyse(
     # the LOH prior where the HMM ran and was usable; elsewhere (coverage
     # rule, refusal) the estimate is genotype-only and says so. Partners
     # are drawn from every annotated call in the gene, matched or novel.
+    # Unresolved partners use the measured het-step trans model
+    # (ANALYSIS_PLAN.md v1.3), counted from this isolate's own het sites:
+    # the hard ``unbuffered`` count above is untouched by it.
+    het_positions: dict[str, list[int]] = {}
+    for variant in variants:
+        if variant.zygosity is Zygosity.HETEROZYGOUS:
+            het_positions.setdefault(variant.chrom, []).append(variant.pos)
+    for positions in het_positions.values():
+        positions.sort()
     buffering = buffering_estimates(
-        resistant, hmm_report, partner_calls=calls
+        resistant, hmm_report, partner_calls=calls, het_positions=het_positions
     )
     buffering_summary = summarise_buffering(buffering)
 

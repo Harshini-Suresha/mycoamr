@@ -49,6 +49,7 @@ from mycoamr.variants.vcf import Variant
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
     buffering_estimates,
 )
 from mycoamr.zygosity.hmm import HMMReport
@@ -470,6 +471,8 @@ def annotate(
     buffering: bool = False,
     buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET,
     buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
+    buffering_trans_q: float | None = DEFAULT_TRANS_SWITCH_Q,
+    buffering_trans_block_bp: float | None = None,
 ) -> tuple[list[AnnotatedCall], AnnotationReport]:
     """Match variants against a resistance index.
 
@@ -517,9 +520,14 @@ def annotate(
             and LOH posteriors are attached as above. Partners are
             every annotated call in the same gene, matched or novel.
         buffering_loh_residual_het / buffering_p_trans_unresolved:
-            the two stated assumptions of that joint; see
+            the stated assumptions of that joint; see
             :data:`mycoamr.zygosity.DEFAULT_LOH_RESIDUAL_HET` and
-            :data:`mycoamr.zygosity.DEFAULT_P_TRANS_UNRESOLVED`.
+            :data:`mycoamr.zygosity.DEFAULT_P_TRANS_UNRESOLVED` (now the
+            asymptote). ``buffering_trans_q`` /
+            ``buffering_trans_block_bp`` are the measured block-switch
+            model for unresolved partners, counted from this VCF's own
+            heterozygous sites; ``buffering_trans_q=None`` restores the
+            flat asymptote.
 
     Returns:
         ``(calls, report)``.
@@ -558,6 +566,20 @@ def annotate(
             raise ValueError(
                 "buffering_p_trans_unresolved must be in [0, 1], got "
                 f"{buffering_p_trans_unresolved}"
+            )
+        if buffering_trans_q is not None and not (
+            0.0 <= buffering_trans_q <= 0.5
+        ):
+            raise ValueError(
+                "buffering_trans_q must be in [0, 0.5] or None, got "
+                f"{buffering_trans_q}"
+            )
+        if buffering_trans_block_bp is not None and not (
+            buffering_trans_block_bp > 0
+        ):
+            raise ValueError(
+                "buffering_trans_block_bp must be positive or None, got "
+                f"{buffering_trans_block_bp}"
             )
     if zygosity_posterior or buffering:
         normalised_priors = validate_posterior_parameters(
@@ -716,6 +738,12 @@ def annotate(
         # which only exist once every call has been built. The joint
         # itself lives in mycoamr.zygosity.buffering; here it is attached
         # to the calls so every rendering carries it.
+        het_positions: dict[str, list[int]] = defaultdict(list)
+        for variant in variants:
+            if variant.zygosity is Zygosity.HETEROZYGOUS:
+                het_positions[variant.chrom].append(variant.pos)
+        for positions in het_positions.values():
+            positions.sort()
         estimates = buffering_estimates(
             calls,
             loh_hmm_report,
@@ -725,6 +753,9 @@ def annotate(
             concentration=posterior_concentration,
             loh_residual_het=buffering_loh_residual_het,
             p_trans_unresolved=buffering_p_trans_unresolved,
+            trans_q=buffering_trans_q,
+            trans_block_bp=buffering_trans_block_bp,
+            het_positions=dict(het_positions),
             ploidy=ploidy,
         )
         for i, (annotated, estimate) in enumerate(

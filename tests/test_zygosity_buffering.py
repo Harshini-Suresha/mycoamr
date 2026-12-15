@@ -324,6 +324,111 @@ class TestBufferingEstimatesForCalls:
         assert estimates[1].probability is None
 
 
+class TestMeasuredTransModel:
+    """Distance/step-aware unresolved-trans prior (v1.3 measured model)."""
+
+    def test_p_trans_unresolved_at_limits(self):
+        from mycoamr.zygosity.buffering import (
+            DEFAULT_TRANS_SWITCH_Q,
+            p_trans_unresolved_at,
+        )
+
+        # No separation information: the flat asymptote, as before.
+        assert p_trans_unresolved_at() == pytest.approx(0.5)
+        assert p_trans_unresolved_at(35) == pytest.approx(0.5)
+        # Adjacent het sites (one step): q, not 0.5.
+        assert p_trans_unresolved_at(35, 1) == pytest.approx(
+            DEFAULT_TRANS_SWITCH_Q, abs=1e-12
+        )
+        # Monotone in steps, approaching the asymptote from below.
+        probs = [p_trans_unresolved_at(500, k) for k in (1, 2, 4, 8, 16, 64)]
+        assert probs == sorted(probs)
+        assert probs[-1] < 0.5
+        assert probs[-1] > 0.45
+
+    def test_p_trans_unresolved_at_rejects_bad_parameters(self):
+        from mycoamr.zygosity.buffering import p_trans_unresolved_at
+
+        with pytest.raises(ValueError, match="trans_q"):
+            p_trans_unresolved_at(35, 1, q=0.9)
+        with pytest.raises(ValueError, match="trans_block_bp"):
+            p_trans_unresolved_at(35, 1, block_bp=0)
+        with pytest.raises(ValueError, match="steps"):
+            p_trans_unresolved_at(35, -1)
+        with pytest.raises(ValueError, match="het_steps"):
+            BufferingPartner(
+                het_probability=1.0, p_trans_given_het=0.5, het_steps=-1
+            )
+
+    def test_adjacent_unphased_partner_is_measured_not_half(self):
+        from mycoamr.zygosity.buffering import DEFAULT_TRANS_SWITCH_Q
+
+        calls = [
+            fake_call(100, "0/1"),
+            fake_call(200, "0/1", mutation="K143R"),
+        ]
+        estimates = buffering_estimates(
+            calls, loh=0.0, het_positions={"chr1": [100, 200]}
+        )
+        for e in estimates:
+            assert e.probability == pytest.approx(
+                DEFAULT_TRANS_SWITCH_Q, abs=0.01
+            )
+            (partner,) = e.partners
+            assert partner.het_steps == 1
+            assert partner.distance_bp == 100
+
+    def test_intervening_het_sites_raise_the_trans_probability(self):
+        calls = [
+            fake_call(100, "0/1"),
+            fake_call(200, "0/1", mutation="K143R"),
+        ]
+        many_between = {"chr1": list(range(100, 201, 10))}
+        estimates = buffering_estimates(
+            calls, loh=0.0, het_positions=many_between
+        )
+        assert estimates[0].partners[0].het_steps == 10
+        assert 0.15 < estimates[0].probability < 0.35
+
+    def test_flat_prior_restored_by_trans_q_none(self):
+        calls = [
+            fake_call(100, "0/1"),
+            fake_call(200, "0/1", mutation="K143R"),
+        ]
+        estimates = buffering_estimates(
+            calls,
+            loh=0.0,
+            het_positions={"chr1": [100, 200]},
+            trans_q=None,
+        )
+        assert all(
+            e.probability == pytest.approx(0.5, abs=1e-2) for e in estimates
+        )
+
+    def test_bad_model_parameters_refused_even_without_partners(self):
+        with pytest.raises(ValueError, match="trans_q"):
+            buffering_estimates([], trans_q=0.9)
+
+    def test_annotate_unphased_pair_uses_measured_model(self):
+        index = ResistanceIndex([record()], SPECIES)
+        variants = [
+            measured_variant(gt="0/1", pos=100),
+            measured_variant(gt="0/1", pos=200),
+        ]
+        variants[1] = Variant(
+            chrom="chr1", pos=200, ref="A", alt="T", genotype="0/1",
+            allele_fraction=0.5, af_source=AFSource.FORMAT_AD, depth=100,
+            filter_="PASS", ref_depth=50, alt_depth=50,
+            counts_source=AFSource.FORMAT_AD,
+            consequences=(Consequence(
+                gene="ERG11", annotation="missense_variant",
+                substitution=Substitution("K", 143, "R")),),
+        )
+        calls, _ = annotate(variants, index, buffering=True)
+        assert len(calls) == 2
+        assert all(0.0 < c.p_no_wild_type_copy < 0.1 for c in calls)
+
+
 class TestSummarise:
     def test_expected_count_is_the_sum(self):
         estimates = [p_no_wild_type_copy(post(0, 100)),

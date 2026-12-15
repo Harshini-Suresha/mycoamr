@@ -27,6 +27,7 @@ from mycoamr.variants.vcf import ReadReport
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
 )
 from mycoamr.zygosity.hmm import (
     DEFAULT_MEAN_TRACT,
@@ -112,6 +113,8 @@ class ReportContext:
     buffering: bool = False
     buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET
     buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED
+    buffering_trans_q: float | None = DEFAULT_TRANS_SWITCH_Q
+    buffering_trans_block_bp: float | None = None
 
     def __post_init__(self) -> None:
         if self.buffering:
@@ -124,6 +127,20 @@ class ReportContext:
                 raise ValueError(
                     "buffering_p_trans_unresolved must be in [0, 1], got "
                     f"{self.buffering_p_trans_unresolved}"
+                )
+            if self.buffering_trans_q is not None and not (
+                0.0 <= self.buffering_trans_q <= 0.5
+            ):
+                raise ValueError(
+                    "buffering_trans_q must be in [0, 0.5] or None, got "
+                    f"{self.buffering_trans_q}"
+                )
+            if self.buffering_trans_block_bp is not None and not (
+                self.buffering_trans_block_bp > 0
+            ):
+                raise ValueError(
+                    "buffering_trans_block_bp must be positive or None, got "
+                    f"{self.buffering_trans_block_bp}"
                 )
             # Buffering consumes both posteriors; validate their
             # parameters exactly as their own switches would.
@@ -379,6 +396,15 @@ def to_dict(
             ),
             "loh_residual_het": context.buffering_loh_residual_het,
             "p_trans_unresolved": context.buffering_p_trans_unresolved,
+            "p_trans_unresolved_asymptote": context.buffering_p_trans_unresolved,
+            "trans_model": (
+                "flat"
+                if context.buffering_trans_q is None
+                and context.buffering_trans_block_bp is None
+                else "block_switch"
+            ),
+            "trans_q_per_het_step": context.buffering_trans_q,
+            "trans_block_bp": context.buffering_trans_block_bp,
         }
     if read_report is not None:
         out["vcf_summary"] = {
@@ -731,10 +757,20 @@ def to_text(
             f"{context.loh_hmm_posterior_threshold}"
         )
     if context.buffering:
+        trans_desc = (
+            f"trans-if-unphased {context.buffering_p_trans_unresolved} (flat)"
+            if context.buffering_trans_q is None
+            and context.buffering_trans_block_bp is None
+            else (
+                f"trans-if-unphased modelled by het-site steps "
+                f"(q={context.buffering_trans_q}/step, "
+                f"asymptote {context.buffering_p_trans_unresolved})"
+            )
+        )
         lines.append(
             "buffering           : P(no wild-type copy) per call; "
             f"LOH residual het {context.buffering_loh_residual_het}, "
-            f"trans-if-unphased {context.buffering_p_trans_unresolved}"
+            f"{trans_desc}"
         )
 
     if read_report is not None:

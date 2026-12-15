@@ -7,15 +7,19 @@ can land a few ulp above 1.0, and buffering validates probabilities
 strictly, so a real locus could crash the joint computation.
 """
 
+import random
+
 import pytest
 
 from mycoamr.benchmark.buffering_calibration import (
     density_ratio_residual_het,
+    fit_trans_switch_models,
     posterior_weighted_het_fraction,
     sensitivity_range,
     synthetic_loh_calibration,
     synthetic_trans_calibration,
     trans_fraction,
+    trans_probability_model,
     wilson_interval,
 )
 from mycoamr.zygosity.buffering import (
@@ -107,6 +111,41 @@ class TestHmmPosteriorBounds:
         )
         assert joint is not None
         assert sum(joint.as_tuple()) == pytest.approx(1.0)
+
+
+class TestTransSwitchFit:
+    def test_recovers_simulated_step_and_block_parameters(self):
+        rng = random.Random(7)
+        records = []
+        for steps in range(1, 9):
+            for dist in (50, 150, 300, 550):
+                p = trans_probability_model(dist, steps, q=0.04, block_bp=3000)
+                n = 2000
+                trans = sum(1 for _ in range(n) if rng.random() < p)
+                records.append(
+                    {
+                        "distance_bp": dist,
+                        "steps": steps,
+                        "cis": n - trans,
+                        "trans": trans,
+                        "ambiguous": 10,
+                        "insufficient": 20,
+                    }
+                )
+        fit = fit_trans_switch_models(records)
+        both = fit["models"]["both"]
+        assert both["q_per_step"] == pytest.approx(0.04, abs=0.01)
+        assert both["block_bp"] == pytest.approx(3000, rel=0.5)
+        # The structured models must beat the flat one on structured data.
+        assert both["aic"] < fit["models"]["flat"]["aic"]
+        assert fit["n_resolved_pairs"] == 64000
+        assert fit["n_ambiguous_pairs"] == 320
+
+    def test_no_resolved_pairs_is_refused(self):
+        with pytest.raises(ValueError, match="no resolved"):
+            fit_trans_switch_models(
+                [{"distance_bp": 10, "steps": 1, "cis": 0, "trans": 0}]
+            )
 
 
 def test_defaults_are_the_calibrated_values():

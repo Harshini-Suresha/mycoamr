@@ -16,6 +16,7 @@ from mycoamr.model import (
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
 )
 from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
 from mycoamr.zygosity.hmm import (
@@ -72,6 +73,8 @@ def annotate_vcf(
     buffering: bool = False,
     buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET,
     buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
+    buffering_trans_q: float | None = DEFAULT_TRANS_SWITCH_Q,
+    buffering_trans_block_bp: float | None = None,
 ) -> dict:
     """Analyze one VCF and return one structured, provenance-carrying result.
 
@@ -195,6 +198,20 @@ def annotate_vcf(
                 "buffering_p_trans_unresolved must be in [0, 1], got "
                 f"{buffering_p_trans_unresolved}"
             )
+        if buffering_trans_q is not None and not (
+            0.0 <= buffering_trans_q <= 0.5
+        ):
+            raise ValueError(
+                "buffering_trans_q must be in [0, 0.5] or None, got "
+                f"{buffering_trans_q}"
+            )
+        if buffering_trans_block_bp is not None and not (
+            buffering_trans_block_bp > 0
+        ):
+            raise ValueError(
+                "buffering_trans_block_bp must be positive or None, got "
+                f"{buffering_trans_block_bp}"
+            )
     else:
         if buffering_loh_residual_het != DEFAULT_LOH_RESIDUAL_HET:
             raise ValueError(
@@ -204,6 +221,10 @@ def annotate_vcf(
             raise ValueError(
                 "buffering_p_trans_unresolved requires buffering=True"
             )
+        if buffering_trans_q != DEFAULT_TRANS_SWITCH_Q:
+            raise ValueError("buffering_trans_q requires buffering=True")
+        if buffering_trans_block_bp is not None:
+            raise ValueError("buffering_trans_block_bp requires buffering=True")
 
     normalised_priors = DEFAULT_PRIORS
     if zygosity_posterior or buffering:
@@ -354,6 +375,8 @@ def annotate_vcf(
         buffering=buffering,
         buffering_loh_residual_het=buffering_loh_residual_het,
         buffering_p_trans_unresolved=buffering_p_trans_unresolved,
+        buffering_trans_q=buffering_trans_q,
+        buffering_trans_block_bp=buffering_trans_block_bp,
     )
     context = ReportContext(
         isolate_id=isolate or sample or read_report.sample or Path(vcf_path).stem,
@@ -378,6 +401,8 @@ def annotate_vcf(
         buffering=buffering,
         buffering_loh_residual_het=buffering_loh_residual_het,
         buffering_p_trans_unresolved=buffering_p_trans_unresolved,
+        buffering_trans_q=buffering_trans_q,
+        buffering_trans_block_bp=buffering_trans_block_bp,
     )
     return json.loads(
         json.dumps(

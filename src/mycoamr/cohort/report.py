@@ -595,7 +595,7 @@ def build_report(
         "sensitivity": {
             "primary_excluding_low_coverage": _correlate(sensitivity_pairs),
             "buffering_probabilistic": {
-                "label": "not pre-registered (ANALYSIS_PLAN.md v1.2)",
+                "label": "not pre-registered (ANALYSIS_PLAN.md v1.2, v1.3)",
                 "endpoint": (
                     "expected_unbuffered_delta vs log2(MIC fold change)"
                 ),
@@ -604,9 +604,12 @@ def build_report(
                 "note": (
                     "Per-variant P(no wild-type copy) from "
                     "mycoamr.zygosity.buffering, summed per isolate. "
-                    "Reported beside the pre-registered hard unbuffered "
-                    "count; it does not replace the primary endpoint and "
-                    "is not part of the BH family."
+                    "Unresolved same-gene partners use the measured "
+                    "het-step block-switch trans model (v1.3; flat 0.5 "
+                    "asymptote at large separation), not the flat 0.5 of "
+                    "v1.2. Reported beside the pre-registered hard "
+                    "unbuffered count; it does not replace the primary "
+                    "endpoint and is not part of the BH family."
                 ),
             },
             "consecutive_pairs": _consecutive_sensitivity(members, analyses),

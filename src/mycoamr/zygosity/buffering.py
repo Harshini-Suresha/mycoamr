@@ -43,10 +43,15 @@ evidence behaviour the posterior module exists to provide.
 
 **Phase** enters the same probability calculus rather than as a verdict.
 Phase is usually absent, and "unresolved" is not evidence for cis. For an
-unresolved partner the trans probability defaults to
-:data:`DEFAULT_P_TRANS_UNRESOLVED` (0.5: with no linkage information, a
-second heterozygous mutation is on either haplotype with equal prior
-probability) and the estimate says so in its caveats. Resolved cis
+unresolved partner the trans probability is modelled, not flat:
+:data:`p_trans_unresolved_at` puts a reference-matching block switch
+between the two sites with probability ``q`` per intervening
+heterozygous-site step (:data:`DEFAULT_TRANS_SWITCH_Q`, measured —
+see below), so adjacent het sites are usually cis and the probability
+rises toward the independence asymptote
+:data:`DEFAULT_P_TRANS_UNRESOLVED` (0.5) as steps accumulate. Where no
+het-site positions are supplied to count steps from, the flat asymptote
+is used and the estimate says so in its caveats. Resolved cis
 contributes 0, resolved trans contributes the partner's full heterozygous
 probability. A partner's heterozygous probability is itself the
 LOH-updated one, so a partner inside a confident tract contributes almost
@@ -79,7 +84,8 @@ second copy to buffer with and the question does not arise.
 from __future__ import annotations
 
 import math
-from collections.abc import Iterable
+from bisect import bisect_left, bisect_right
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Protocol
 
@@ -106,19 +112,36 @@ from mycoamr.zygosity.posterior import (
 #: the default value.
 DEFAULT_LOH_RESIDUAL_HET = 0.02
 
-#: P(trans | both heterozygous, phase unresolved). With no linkage
-#: information a second mutation lands on either haplotype equally often a
-#: priori. Measured bound from read-backed phased pairs (≤500 bp):
-#: 53 cis / 0 trans, Wilson 95% CI [0, 0.068] — but short-range pairs
-#: are cis-dominated structurally (het alt alleles share the
-#: non-reference haplotype within a reference-matching block), while
-#: unresolved pairs are longer-range, where block switches accumulate
-#: toward the independence value this prior encodes. Sensitivity is
-#: load-bearing exactly where it applies: median |ΔP(no WT)| = 0.5
-#: between this prior and either extreme for het-het pairs, which is
-#: why estimates carrying it emit a caveat. See
-#: ``data/validation/buffering_calibration.md``.
+#: Asymptote of P(trans | both heterozygous, phase unresolved): with
+#: no linkage information and no shared block, a second mutation lands
+#: on either haplotype equally often a priori. It is the large-separation
+#: limit of :func:`p_trans_unresolved_at`, and the flat value used when
+#: no het-site positions are supplied to count steps from. Measured
+#: bound from read-backed phased panel pairs (≤500 bp): 53 cis / 0 trans,
+#: Wilson 95% CI [0, 0.068]. Sensitivity is load-bearing exactly where
+#: it applies: median |ΔP(no WT)| = 0.5 between this prior and either
+#: extreme for het-het pairs, which is why estimates carrying it emit a
+#: caveat. See ``data/validation/buffering_calibration.md``.
 DEFAULT_P_TRANS_UNRESOLVED = 0.5
+
+#: Per-step block-switch probability in :func:`p_trans_unresolved_at`:
+#: P(the reference-matching haplotype switches) per heterozygous-site
+#: interval, so a pair ``k`` het-site steps apart is trans with
+#: probability ``0.5 * (1 - (1 - 2q)**k)`` (times an optional per-bp
+#: survival factor). Measured genome-wide by read-backed phasing of
+#: adjacent het pairs in the four BAM-retained isolates
+#: (``examples/measure_trans_prior.py``; counts in
+#: ``data/validation/trans_prior/``): the step-only fit on same-coding-
+#: gene pairs — the population buffering applies it to — gives
+#: q = 0.0271 over 46,641 resolved pairs (trans fraction 0.041 at
+#: steps=1 rising to 0.15 at steps=8); the genome-wide fit is
+#: q = 0.0375 over 872,382 pairs. A per-bp switch component fitted
+#: jointly is weak within the ≤600 bp short-read reach (same-gene
+#: both-model q = 0.024, block ≈ 13 kb; ΔAIC ≈ 6) and is off by default
+#: here because it extrapolates strongly beyond the measured range —
+#: long reads (``docs/LONGREAD_VALIDATION_PLAN.md``) are the measurement
+#: that can turn it on.
+DEFAULT_TRANS_SWITCH_Q = 0.0271
 
 
 class _LOHProbabilities(Protocol):
@@ -252,23 +275,84 @@ def p_trans_given_phase(
     return _validate_probability("p_trans_unresolved", p_trans_unresolved)
 
 
+def p_trans_unresolved_at(
+    distance_bp: int | float | None = None,
+    steps: int | None = None,
+    *,
+    asymptote: float = DEFAULT_P_TRANS_UNRESOLVED,
+    q: float = DEFAULT_TRANS_SWITCH_Q,
+    block_bp: float | None = None,
+) -> float:
+    """P(trans | both heterozygous, phase unresolved) at a separation.
+
+    Reference-matching block-switch model: the pair is trans iff an odd
+    number of switches falls between the sites. Switches survive
+    independently per het-site step (factor ``1 - 2q`` per step) and,
+    when ``block_bp`` is given, per base pair (Poisson factor
+    ``exp(-2d/block_bp)``), so
+
+        P(trans) = asymptote * (1 - (1 - 2q)**steps * exp(-2d/block_bp))
+
+    ``steps`` is the number of heterozygous-site intervals between the
+    variants (1 = adjacent het sites, i.e. no het site between them);
+    ``distance_bp`` alone only enters through the optional per-bp term.
+    With neither steps nor a per-bp block supplied this is the flat
+    ``asymptote`` — the pre-measurement behaviour, kept for callers that
+    cannot count steps. Adjacent sites (steps=1, no per-bp term) give
+    ``asymptote * 2q`` ≈ 0.027 at the defaults, against 0.5 flat.
+    """
+    asym = _validate_probability("p_trans_unresolved", asymptote)
+    switch_q = _validate_probability("trans_q", q)
+    if switch_q > 0.5:
+        raise ValueError(f"trans_q must be in [0, 0.5], got {q!r}")
+    if block_bp is not None and (
+        isinstance(block_bp, bool)
+        or not isinstance(block_bp, (int, float))
+        or not math.isfinite(block_bp)
+        or block_bp <= 0
+    ):
+        raise ValueError(f"trans_block_bp must be positive, got {block_bp!r}")
+    if steps is not None and steps < 0:
+        raise ValueError(f"steps must be >= 0, got {steps!r}")
+    if distance_bp is not None and distance_bp < 0:
+        raise ValueError(f"distance_bp must be >= 0, got {distance_bp!r}")
+    if steps is None and block_bp is None:
+        return asym
+    survival = 1.0
+    if steps is not None:
+        survival *= (1.0 - 2.0 * switch_q) ** steps
+    if block_bp is not None:
+        survival *= math.exp(
+            -2.0 * float(distance_bp or 0) / float(block_bp)
+        )
+    return asym * (1.0 - survival)
+
+
 @dataclass(frozen=True)
 class BufferingPartner:
     """One other variant in the same gene that could remove the wild-type copy.
 
     ``het_probability`` is the partner's LOH-updated P(heterozygous);
     ``p_trans_given_het`` is P(on the opposite haplotype | heterozygous),
-    from :func:`p_trans_given_phase`. Their product is the probability
-    this partner alone leaves no wild-type copy.
+    from :func:`p_trans_given_phase` or :func:`p_trans_unresolved_at`.
+    Their product is the probability this partner alone leaves no
+    wild-type copy. ``distance_bp``/``het_steps`` record the separation
+    the modelled probability came from, when there was one.
     """
 
     het_probability: float
     p_trans_given_het: float
     phase: Phase | None = None
+    distance_bp: int | None = None
+    het_steps: int | None = None
 
     def __post_init__(self) -> None:
         _validate_probability("het_probability", self.het_probability)
         _validate_probability("p_trans_given_het", self.p_trans_given_het)
+        if self.distance_bp is not None and self.distance_bp < 0:
+            raise ValueError(f"distance_bp must be >= 0, got {self.distance_bp!r}")
+        if self.het_steps is not None and self.het_steps < 0:
+            raise ValueError(f"het_steps must be >= 0, got {self.het_steps!r}")
 
     @property
     def removes_wild_type_probability(self) -> float:
@@ -280,17 +364,41 @@ def partner_from_phase(
     phase: Phase | None,
     *,
     p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
+    distance_bp: int | None = None,
+    het_steps: int | None = None,
+    trans_q: float | None = DEFAULT_TRANS_SWITCH_Q,
+    trans_block_bp: float | None = None,
 ) -> BufferingPartner:
-    """Build a partner from a phase classification (None = phase unknown)."""
-    p_trans = (
-        p_trans_given_phase(Phase.UNRESOLVED, p_trans_unresolved=p_trans_unresolved)
-        if phase is None
-        else p_trans_given_phase(phase, p_trans_unresolved=p_trans_unresolved)
-    )
+    """Build a partner from a phase classification (None = phase unknown).
+
+    Resolved cis/trans ignore the separation arguments. Unresolved
+    phase uses :func:`p_trans_unresolved_at` with ``p_trans_unresolved``
+    as the asymptote: pass ``het_steps`` (from the isolate's het-site
+    positions) for the measured model, or nothing for the flat prior.
+    ``trans_q=None`` selects the flat prior explicitly (the measured
+    model switched off), whatever separation was supplied.
+    """
+    if phase is None or phase in (Phase.UNRESOLVED, Phase.DIFFERENT_PHASE_SETS):
+        if trans_q is None and trans_block_bp is None:
+            p_trans = _validate_probability(
+                "p_trans_unresolved", p_trans_unresolved
+            )
+        else:
+            p_trans = p_trans_unresolved_at(
+                distance_bp,
+                het_steps if trans_q is not None else None,
+                asymptote=p_trans_unresolved,
+                q=trans_q if trans_q is not None else 0.0,
+                block_bp=trans_block_bp,
+            )
+    else:
+        p_trans = p_trans_given_phase(phase, p_trans_unresolved=p_trans_unresolved)
     return BufferingPartner(
         het_probability=het_probability,
         p_trans_given_het=p_trans,
         phase=phase,
+        distance_bp=distance_bp,
+        het_steps=het_steps,
     )
 
 
@@ -438,8 +546,9 @@ def p_no_wild_type_copy(
     if partners and any(p.phase in (Phase.UNRESOLVED, Phase.DIFFERENT_PHASE_SETS, None) for p in partners):
         caveats.append(
             "phase unresolved for at least one partner variant; its trans "
-            "probability is the assumed prior, so the estimate sits between "
-            "the cis and trans extremes"
+            "probability is modelled from het-site steps/distance where "
+            "supplied (flat asymptote otherwise), so the estimate sits "
+            "between the cis and trans extremes"
         )
     probability = joint.hom_alt + trans_component
     return BufferingEstimate(
@@ -528,6 +637,9 @@ def buffering_estimates(
     concentration: float = DEFAULT_CONCENTRATION,
     loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET,
     p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
+    trans_q: float | None = DEFAULT_TRANS_SWITCH_Q,
+    trans_block_bp: float | None = None,
+    het_positions: Mapping[str, Sequence[int]] | None = None,
     ploidy: int = 2,
 ) -> list[BufferingEstimate]:
     """P(no wild-type copy) for each call, gene-aware.
@@ -545,8 +657,18 @@ def buffering_estimates(
             property of the gene, not of the database.
         priors, error_rate, concentration, loh_residual_het, ploidy: as in
             :func:`estimate_for_variant`.
-        p_trans_unresolved: trans probability assumed where phase is
-            unresolved or in different phase sets.
+        p_trans_unresolved: asymptote of the trans probability where
+            phase is unresolved or in different phase sets.
+        trans_q / trans_block_bp: block-switch model parameters for
+            that probability (see :func:`p_trans_unresolved_at`);
+            ``trans_q=None`` (with no block) restores the flat asymptote.
+        het_positions: sorted heterozygous-site positions per
+            chromosome for this isolate (all het sites in the VCF, not
+            only annotated calls). When supplied, an unresolved
+            partner's steps are counted from it — the number of het
+            sites strictly between focal and partner, plus one — and
+            the measured model replaces the flat asymptote. When
+            ``None``, unresolved partners ride on the flat asymptote.
 
     Partner phase is taken pairwise from the VCF genotypes via
     :func:`mycoamr.zygosity.phase.phase_of`; partners whose own genotype
@@ -554,6 +676,17 @@ def buffering_estimates(
     estimate's caveats, because silently dropping them would read as
     evidence they are homozygous.
     """
+    # Fail fast on model parameters, even if no partner ends up needing them.
+    if trans_q is not None or trans_block_bp is not None:
+        p_trans_unresolved_at(
+            None,
+            1,
+            asymptote=p_trans_unresolved,
+            q=trans_q if trans_q is not None else 0.0,
+            block_bp=trans_block_bp,
+        )
+    else:
+        _validate_probability("p_trans_unresolved", p_trans_unresolved)
     targets = list(calls)
     pool = list(partner_calls) if partner_calls is not None else targets
 
@@ -606,11 +739,31 @@ def buffering_estimates(
                 getattr(variant, "genotype", None),
                 getattr(other_variant, "genotype", None),
             )
+            distance_bp: int | None = None
+            het_steps: int | None = None
+            if str(getattr(variant, "chrom", "")) == str(
+                getattr(other_variant, "chrom", "")
+            ):
+                focal_pos = int(getattr(variant, "pos", 0) or 0)
+                other_pos = int(getattr(other_variant, "pos", 0) or 0)
+                distance_bp = abs(other_pos - focal_pos)
+                if het_positions is not None:
+                    positions = het_positions.get(str(getattr(variant, "chrom", "")))
+                    if positions:
+                        lo, hi = min(focal_pos, other_pos), max(focal_pos, other_pos)
+                        between = bisect_left(positions, hi) - bisect_right(
+                            positions, lo
+                        )
+                        het_steps = max(0, between) + 1
             partners.append(
                 partner_from_phase(
                     joint_other.het,
                     phase,
                     p_trans_unresolved=p_trans_unresolved,
+                    distance_bp=distance_bp,
+                    het_steps=het_steps,
+                    trans_q=trans_q,
+                    trans_block_bp=trans_block_bp,
                 )
             )
         estimate = p_no_wild_type_copy(
@@ -640,6 +793,7 @@ def buffering_estimates(
 __all__ = [
     "DEFAULT_LOH_RESIDUAL_HET",
     "DEFAULT_P_TRANS_UNRESOLVED",
+    "DEFAULT_TRANS_SWITCH_Q",
     "BufferingEstimate",
     "BufferingPartner",
     "BufferingSummary",
@@ -649,6 +803,7 @@ __all__ = [
     "joint_genotype_posterior",
     "p_no_wild_type_copy",
     "p_trans_given_phase",
+    "p_trans_unresolved_at",
     "partner_from_phase",
     "summarise_buffering",
 ]

@@ -28,6 +28,7 @@ from mycoamr.variants import read_vcf
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
 )
 from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
 from mycoamr.zygosity.hmm import (
@@ -266,6 +267,10 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         buffering=args.buffering,
         buffering_loh_residual_het=args.buffering_loh_residual_het,
         buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
+        buffering_trans_q=(
+            None if args.no_buffering_trans_model else args.buffering_trans_q
+        ),
+        buffering_trans_block_bp=args.buffering_trans_block_bp,
     )
 
     if (want_zygosity_posterior or want_loh_posterior) and not args.quiet:
@@ -337,6 +342,10 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         buffering=args.buffering,
         buffering_loh_residual_het=args.buffering_loh_residual_het,
         buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
+        buffering_trans_q=(
+            None if args.no_buffering_trans_model else args.buffering_trans_q
+        ),
+        buffering_trans_block_bp=args.buffering_trans_block_bp,
     )
 
     if args.format == "tsv":
@@ -594,8 +603,36 @@ def build_parser() -> argparse.ArgumentParser:
         type=float,
         default=DEFAULT_P_TRANS_UNRESOLVED,
         help=(
-            "trans probability assumed for an unphased same-gene "
+            "asymptote of the trans probability for an unphased same-gene "
             f"partner (default: {DEFAULT_P_TRANS_UNRESOLVED})"
+        ),
+    )
+    p.add_argument(
+        "--buffering-trans-q",
+        type=float,
+        default=DEFAULT_TRANS_SWITCH_Q,
+        help=(
+            "measured block-switch probability per het-site step for "
+            "unphased partners (default: "
+            f"{DEFAULT_TRANS_SWITCH_Q}; see --no-buffering-trans-model "
+            "for the flat asymptote)"
+        ),
+    )
+    p.add_argument(
+        "--buffering-trans-block-bp",
+        type=float,
+        default=None,
+        help=(
+            "optional per-bp block-switch mean length for unphased "
+            "partners (default: none, per-step term only)"
+        ),
+    )
+    p.add_argument(
+        "--no-buffering-trans-model",
+        action="store_true",
+        help=(
+            "use the flat trans asymptote for unphased partners instead "
+            "of the measured het-step model"
         ),
     )
     p.add_argument(
