@@ -2,11 +2,14 @@
 
 **Article type:** Original Paper (recommended; Application Note is the
 fallback if length must be cut to ~2,600 words / 1 figure).
-**Status:** complete except `[PENDING]` items gated on the DeepVariant
-Kaggle kernel v9 (currently running, no result yet), availability/author
-items, and the Scott per-variant SMG protocol execution. Do not submit
-until those are filled and the release checklist
-(`docs/RELEASE_CHECKLIST.md`) is executed at the author's direction.
+**Status:** complete except `[PENDING]` items gated on DeepVariant (the
+Kaggle kernel errored on all four isolates and must be re-run),
+availability/author items, and the Scott per-variant SMG protocol
+execution. The LOH atlas's highest-LOH windows also carry an unresolved
+mapping-artefact caveat (see Results) that should be settled before the
+atlas is presented as a finding. Do not submit until those are filled and
+the release checklist (`docs/RELEASE_CHECKLIST.md`) is executed at the
+author's direction.
 
 Author: Harshini Suresha [affiliation/contact email to be added]
 Running title: mycoamr
@@ -107,8 +110,10 @@ phased pairs.
 - **Orthogonal callers:** four retained-BAM isolates (batch4) called
   with bcftools (primary), FreeBayes genome-wide, GATK 4.6.2.0 and
   FreeBayes in panel intervals (5 isolates incl. SC5314), and
-  DeepVariant `[PENDING: Kaggle kernel v9 currently running on Kaggle,
-  no result yet]`.
+  DeepVariant `[PENDING: the Kaggle kernel failed on all four isolates --
+  two to truncated downloads (curl exit 18, partial transfer) and two to
+  run_deepvariant itself erroring after the BAM was built. No DeepVariant
+  result exists; re-run required before this claim can be made]`.
 - **LOH atlas:** frozen disjoint kernel-A (discovery) / kernel-B
   (held-out) partitions, 45 studies each, seed 20261212, selected
   before B outputs were examined. Recurrence rule: windows assessable
@@ -139,6 +144,22 @@ phased pairs.
   heterozygosity replication reproduces the published Chr1 correlation
   (Pearson r = −0.251 vs published −0.25), verifying transcription.
   Per-variant SMG analysis is `[PENDING: protocol execution]`.
+
+**Caveat on the highest-LOH windows.** All nine recurrent windows at ≥70%
+LOH fall on NC_032096.1 between 1.90 and 2.23 Mb, the distal arm carrying
+the rDNA repeat array, and 27 of the 37 windows at ≥50% are on the same
+contig. Median heterozygous density in those windows is 0.021/kb against
+5.088/kb across recurrent windows generally. A genuine tract removes
+heterozygosity in the isolates carrying it while others retain it;
+heterozygous calls being near-absent in every one of 81 isolates is more
+consistent with reads not being uniquely placeable in a repeat array, which
+the counting scan reads as universal LOH. The ≥90% coverage rule does not
+exclude these windows, because read depth is adequate there while
+mappability is not — depth and mappability are distinct properties and only
+the first is tested. These windows are reported for transparency and should
+be treated as a mapping-artefact control, not as the atlas's leading
+finding, until a mapping-quality filter or an explicit repeat mask is
+applied.
 
 ## Results
 
@@ -199,8 +220,39 @@ Spearman 0.88–1.00. Agreement is computed on shared sites only;
 caller-only sites are neither agreement nor error. These are
 caller-concordance figures, not accuracy against truth: neither
 caller is a reference standard, so no precision or recall is
-derived from them. `[PENDING: DeepVariant — Kaggle kernel v9 currently
-running on Kaggle, no result yet]`
+derived from them. `[PENDING: DeepVariant — the kernel errored on all
+four isolates, two on truncated downloads and two inside run_deepvariant,
+so no DeepVariant comparison exists yet]`
+
+### Zygosity at a single locus
+
+Coste et al. 2007 group C provides a within-locus control: three isolates
+from one patient series that all carry *ERG11* S405F at
+NC_032093.1:148488, differing only in zygosity.
+
+| strain | genotype | allele depths | allele fraction | fluconazole MIC |
+|---|---|---|---:|---:|
+| DSY2321 | 0/1 | 38 ref, 42 alt | 0.52 | 0.25 |
+| DSY2322 | 1/1 | 2 ref, 88 alt | 0.98 | 16 |
+| DSY2323 | 1/1 | 0 ref, 114 alt | 1.00 | 32 |
+
+The substitution, the locus and the genetic background are held constant,
+so neither variant burden nor strain background can account for the 64- to
+128-fold MIC difference; only the surviving wild-type copy differs.
+DSY2323 was annotated `homozygous_by_loh`, naming the mechanism, and
+DSY2321 carried `conflicting_evidence` and `heterozygous_evidence_gap`. A
+hard-call annotator reports S405F present in all three and is therefore
+wrong about the phenotype in one; this is the information loss quantified
+in aggregate in Figure 2, shown at a single locus with a measured MIC
+attached.
+
+Three isolates illustrate the mechanism rather than measure its
+frequency, and group C was not used to fit any threshold. Group B could not
+contribute: the isolate deposited as DSY289 is reference at 148488 and
+carries *ERG11* G464S, G450E, G129A and D116E, which is inconsistent with
+the homozygous S405F and Y132H reported for DSY289 in 2007, so the material
+sequenced under that name is not the isolate described and its labels are
+excluded as unverifiable rather than scored.
 
 ### Ford cohort (Figure 3)
 Primary endpoint (pre-registered hard count): ρ = 0.464,
@@ -331,12 +383,19 @@ are therefore the accuracy and information-loss benchmarks,
 respectively. GATK/FreeBayes concordance is
 caller agreement on shared sites, not accuracy against truth, and
 no accuracy figure is derived from it. The labelled variant truth
-subset is 14 evaluable locus–isolate combinations (7 TP / 0 FP /
-1 FN / 6 TN; precision 1.00, Wilson 95% CI 0.65–1.00 on n=7; recall
-0.875, CI 0.53–0.98 on n=8; the FN is ERG11 V437I in a resistant
-isolate where FungAMR's fluconazole records conflict), with 7
-further published labels pending VCFs (Scott *ERG251* W145\* and
-six Coste et al. 2007 *ERG11* loci). Intervals on single-digit
+subset is now 17 evaluable locus–isolate combinations after the Coste
+*ERG11* VCFs were called (9 TP / 1 FP / 3 FN / 4 TN; precision 0.900,
+Wilson 95% CI 0.60–0.98 on n=10; recall 0.750, CI 0.47–0.91 on n=12;
+F1 0.818). Two of the three FNs are the unverifiable DSY289 labels
+described above and one is *ERG11* V437I in a resistant isolate where
+FungAMR's fluconazole records conflict; the FP is DSY2321, which does
+carry S405F heterozygously and is phenotypically susceptible. An internal
+ablation that asserts any drug-matched resistance record while ignoring
+conflicting evidence scores precision 0.833, recall 0.833, F1 0.833 on the
+same calls and labels: the conflicting-evidence handling buys precision at
+a cost in recall that is close to F1-neutral here, and is reported as
+measured rather than as a net gain. Two published labels remain pending a
+VCF (Scott *ERG251* W145\* and Coste DSY348). Intervals on single-digit
 denominators remain wide and are reported with their counts.
 
 ## Acknowledgements / Funding / Competing interests
