@@ -13,6 +13,7 @@ from mycoamr.benchmark.concordance import (
 )
 from mycoamr.benchmark.simulate import simulate_loh_vcf, simulate_reads
 from mycoamr.benchmark.truth import (
+    CallView,
     Observed,
     TruthReport,
     TruthRow,
@@ -428,3 +429,85 @@ def test_truth_loh_chromosome_metric_and_unassessed_skip():
     )
     assert report.isolate_rows[0]["exact"] is True
     assert report.skipped == ["r2:loh_chr5"]
+
+class TestZygosityResolvesDatabaseConflict:
+    """A same-drug conflict in the database is broken on zygosity.
+
+    Only a conflict where one drug carries both directions reaches this. A
+    resistance record for fluconazole and a sensitivity record for miconazole
+    is not a conflict about fluconazole and never did demote the call.
+    """
+
+    @staticmethod
+    def _view(caveats: frozenset[str]) -> CallView:
+        return CallView(
+            gene="ERG11",
+            mutation="V437I",
+            asserted_resistance=False,
+            has_resistance_record=True,
+            has_sensitivity_record=True,
+            caveats=caveats,
+            resistance_drugs=frozenset({"fluconazole"}),
+            sensitivity_drugs=frozenset({"fluconazole"}),
+        )
+
+    def test_homozygous_by_loh_asserts(self):
+        """No wild-type copy remains, so the variant cannot be buffered."""
+        view = self._view(frozenset({"conflicting_evidence", "homozygous_by_loh"}))
+        assert view.asserts("Fluconazole") is True
+
+    def test_heterozygous_does_not_assert(self):
+        """A wild-type copy remains, which is the buffering case."""
+        view = self._view(
+            frozenset({"conflicting_evidence", "heterozygous_evidence_gap"})
+        )
+        assert view.asserts("Fluconazole") is False
+
+    def test_unknown_zygosity_stays_conservative(self):
+        """Nothing is known about buffering, so the conflict is not resolved."""
+        view = self._view(frozenset({"conflicting_evidence", "zygosity_unknown"}))
+        assert view.asserts("Fluconazole") is False
+
+    def test_unknown_wins_over_homozygous_when_both_present(self):
+        """An explicit unknown is not overridden by a homozygous flag."""
+        view = self._view(
+            frozenset({"zygosity_unknown", "homozygous_by_loh"})
+        )
+        assert view.asserts("Fluconazole") is False
+
+    def test_no_zygosity_information_stays_conservative(self):
+        view = self._view(frozenset({"conflicting_evidence"}))
+        assert view.asserts("Fluconazole") is False
+
+    def test_zygosity_is_not_consulted_without_a_conflict(self):
+        """Heterozygous is not a reason to refuse an unconflicted record.
+
+        Guards the rule against widening into a general zygosity filter: the
+        truth set contains heterozygous ERG11 F126L calls that are genuine
+        true positives because fluconazole carries no sensitivity record
+        there.
+        """
+        view = CallView(
+            gene="ERG11",
+            mutation="F126L",
+            asserted_resistance=True,
+            has_resistance_record=True,
+            has_sensitivity_record=False,
+            caveats=frozenset({"heterozygous_evidence_gap"}),
+            resistance_drugs=frozenset({"fluconazole"}),
+            sensitivity_drugs=frozenset(),
+        )
+        assert view.asserts("Fluconazole") is True
+
+    def test_other_drug_sensitivity_is_not_a_conflict(self):
+        view = CallView(
+            gene="ERG11",
+            mutation="V437I",
+            asserted_resistance=False,
+            has_resistance_record=True,
+            has_sensitivity_record=True,
+            caveats=frozenset({"heterozygous_evidence_gap"}),
+            resistance_drugs=frozenset({"fluconazole"}),
+            sensitivity_drugs=frozenset({"miconazole"}),
+        )
+        assert view.asserts("Fluconazole") is True

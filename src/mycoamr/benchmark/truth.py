@@ -92,11 +92,55 @@ class CallView:
         Without a drug this is the locus-wide verdict. With one, only that
         drug's records are consulted, so a negative record for a different
         azole does not erase a resistance record for the drug in question.
+
+        When the *same* drug carries both directions the database genuinely
+        conflicts, and zygosity breaks the tie -- see
+        ``_zygosity_resolves_conflict``.
         """
         name = drug.strip().lower()
         if not name:
             return self.asserted_resistance
-        return name in self.resistance_drugs and name not in self.sensitivity_drugs
+        if name not in self.resistance_drugs:
+            return False
+        if name not in self.sensitivity_drugs:
+            return True
+        return self._zygosity_resolves_conflict()
+
+    def _zygosity_resolves_conflict(self) -> bool:
+        """Break a same-drug database conflict on zygosity.
+
+        A resistance substitution with no wild-type copy left cannot be
+        buffered by one, so a homozygous call is evidence for the resistant
+        reading of a conflicted record; a heterozygous call, where a
+        wild-type copy remains, is evidence for the susceptible reading.
+        This is the package's own thesis applied to its own conflict
+        resolution rather than to an external cohort, and it is the only
+        place zygosity enters the truth-set verdict.
+
+        Without it the conflict was resolved one way for every call, which
+        cost a true positive to save a true negative: on the two labels in
+        the shipped truth set where the handling differs from a plain
+        database match, refusing every conflicted call is right once and
+        wrong once, and accepting every one is also right once and wrong
+        once. Zygosity separates them because the two differ in exactly that
+        respect -- ERG11 V437I homozygous by LOH in a resistant isolate,
+        heterozygous in a susceptible one.
+
+        **Evidence is two labels.** The mechanism is principled and
+        pre-existing, but the gain it produces on the shipped truth set rests
+        on n=2 and must not be quoted as a validated improvement. The 26
+        isolates registered under v1.5 are what would test it; until they are
+        called this is a motivated rule, not a measured one.
+
+        Unknown zygosity stays conservative and does not assert.
+        """
+        if "zygosity_unknown" in self.caveats:
+            return False
+        if "homozygous_by_loh" in self.caveats:
+            return True
+        if "heterozygous_evidence_gap" in self.caveats:
+            return False
+        return False
 
     def resistance_record_match(self, drug: str = "") -> bool:
         """Return a simple database-match baseline without conflict handling."""

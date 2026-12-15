@@ -35,7 +35,7 @@ analysis layer that must be evaluated against the relevant alternatives.
 | [ChroQueTas](https://github.com/nmquijada/ChroQueTas) | Genome/proteome screening against FungAMR | Assembly/proteome-only input; read-based comparison is out of scope and documented in `notes/chroqueta-scope.md` |
 | [FUNGAR](https://doi.org/10.1186/s12859-026-06636-4) | Short-read screening using translated alignments and FungAMR | Read-level mutation detection; compare only overlapping supported mutation calls |
 | [MARDy 2.0](https://academic.oup.com/bioinformatics/article/42/10/btag786/8943593) | Web platform for exploring antifungal-resistance data | Resource exploration and sequence/structure analysis, rather than the same VCF interpretation task |
-| mycoamr | Consequence-annotated VCFs, with optional coverage and phase inputs | A Python library and R interface for structured variant interpretation, preserving genotype/allele-fraction evidence, provenance, uncertainty, and optional LOH/compound-heterozygosity context |
+| mycoamr | Consequence-annotated VCFs, with optional coverage and phase inputs | A Python library, with an R interface to its annotation entry point, for structured variant interpretation, preserving genotype/allele-fraction evidence, provenance, uncertainty, and optional LOH/compound-heterozygosity context |
 
 These systems do not all solve the same task, so a single headline accuracy
 comparison would be misleading. Compare mutation detection only on shared
@@ -302,7 +302,17 @@ from what actually happened in that run.
 
 ## R interface
 
-The R package uses the same Python implementation as the CLI and Python API:
+The R package wraps the same Python implementation as the CLI and Python API
+through reticulate. **It is a thin interface, not a parallel implementation:**
+it exports two functions, `annotate_vcf()` and `mycoamr_python_version()`, so
+R users reach the annotation entry point and nothing deeper. Anything beyond
+annotation — the cohort statistics, the LOH scan, the benchmark harness — is
+Python-only and is called from R, if at all, through reticulate directly.
+
+What the R layer does guarantee is agreement: its testthat suite includes a
+cross-language parity check that annotates the same VCF through both paths
+and compares the results, and CI runs it, so the two cannot drift apart
+silently.
 
 From the repository root, install the Python package into the environment R
 will use:

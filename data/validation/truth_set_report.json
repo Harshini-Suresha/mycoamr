@@ -1,0 +1,722 @@
+{
+  "provenance": {
+    "truth_file": "data/truth_set.tsv",
+    "truth_sha256": "856c16a79a4df9ae05330d8d192cddeb866d31942b5db800fdca643c6ceccb5c",
+    "results_directories": [
+      "data/coste2007/vcf",
+      "data/validation/kaggle_batch1/vcf",
+      "data/validation/kaggle_batch2/vcf",
+      "data/validation/kaggle_batch3/vcf",
+      "data/validation/kaggle_repair1/vcf",
+      "data/validation/kaggle_repair2/vcf",
+      "data/batch4/vcf"
+    ],
+    "source_vcfs": {
+      "SRR1542425": "data/validation/kaggle_repair2/vcf/SRR1542425.csq.vcf.gz",
+      "SRR1544065": "data/validation/kaggle_batch2/vcf/SRR1544065.csq.vcf.gz",
+      "SRR1544598": "data/batch4/vcf/SRR1544598.csq.vcf.gz",
+      "SRR1544616": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
+      "SRR1544621": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
+      "SRR1544691": "data/validation/kaggle_batch3/vcf/SRR1544691.csq.vcf.gz",
+      "SRR1548194": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
+      "SRR1548198": "data/validation/kaggle_batch1/vcf/SRR1548198.csq.vcf.gz",
+      "SRR1548199": "data/validation/kaggle_batch1/vcf/SRR1548199.csq.vcf.gz",
+      "SRR1548200": "data/validation/kaggle_batch1/vcf/SRR1548200.csq.vcf.gz",
+      "SRR1548201": "data/validation/kaggle_batch1/vcf/SRR1548201.csq.vcf.gz",
+      "SRR1548205": "data/validation/kaggle_batch1/vcf/SRR1548205.csq.vcf.gz",
+      "SRR1548207": "data/validation/kaggle_batch1/vcf/SRR1548207.csq.vcf.gz",
+      "SRR1548209": "data/validation/kaggle_batch1/vcf/SRR1548209.csq.vcf.gz",
+      "SRR1548320": "data/validation/kaggle_batch1/vcf/SRR1548320.csq.vcf.gz",
+      "SRR1548333": "data/validation/kaggle_batch1/vcf/SRR1548333.csq.vcf.gz",
+      "SRR1553997": "data/validation/kaggle_batch2/vcf/SRR1553997.csq.vcf.gz",
+      "SRR1554081": "data/validation/kaggle_batch1/vcf/SRR1554081.csq.vcf.gz",
+      "SRR1554082": "data/validation/kaggle_repair2/vcf/SRR1554082.csq.vcf.gz",
+      "SRR1554083": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
+      "SRR1554088": "data/validation/kaggle_batch2/vcf/SRR1554088.csq.vcf.gz",
+      "SRR1554177": "data/validation/kaggle_batch2/vcf/SRR1554177.csq.vcf.gz",
+      "SRR1554184": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
+      "SRR1554289": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
+      "SRR1554292": "data/validation/kaggle_batch2/vcf/SRR1554292.csq.vcf.gz",
+      "SRR1554296": "data/validation/kaggle_batch3/vcf/SRR1554296.csq.vcf.gz",
+      "SRR1554300": "data/validation/kaggle_batch3/vcf/SRR1554300.csq.vcf.gz",
+      "SRR1554302": "data/validation/kaggle_batch3/vcf/SRR1554302.csq.vcf.gz",
+      "SRR1554308": "data/validation/kaggle_batch3/vcf/SRR1554308.csq.vcf.gz",
+      "SRR33614964": "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
+      "SRR33614966": "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
+      "SRR33614967": "data/coste2007/vcf/SRR33614967.csq.vcf.gz",
+      "SRR33615171": "data/coste2007/vcf/SRR33615171.csq.vcf.gz"
+    }
+  },
+  "rows": 63,
+  "evaluated": 59,
+  "skipped": [
+    "SRR1635038",
+    "SRR1635038",
+    "SRR33436583",
+    "SRR33615100"
+  ],
+  "variant": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 2,
+    "tn": 4,
+    "precision": 0.9090909090909091,
+    "recall": 0.8333333333333334,
+    "f1": 0.8695652173913043,
+    "precision_ci": [
+      0.6226415635484043,
+      0.9837678271141151
+    ],
+    "recall_ci": [
+      0.5519691377470266,
+      0.9530348578161463
+    ],
+    "precision_n": 11,
+    "recall_n": 12,
+    "variant_evaluated": 17,
+    "small_n": false
+  },
+  "database_match_ablation": {
+    "description": "Drug-matched resistance record without conflicting-evidence handling; internal ablation, not an external tool comparison.",
+    "tp": 10,
+    "fp": 2,
+    "fn": 2,
+    "tn": 3,
+    "precision": 0.8333333333333334,
+    "recall": 0.8333333333333334,
+    "f1": 0.8333333333333334
+  },
+  "caveated_baits": 30,
+  "sensitivity_only": 0,
+  "isolate": [
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1542425",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 0,
+      "actual": 0,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "resistance_matches",
+      "expected": 2,
+      "actual": 2,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "unbuffered",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548198",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548199",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548201",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548200",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548205",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548207",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548209",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548320",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1548333",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1553997",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1553997",
+      "patient": "1",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554081",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554081",
+      "patient": "1",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554082",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554082",
+      "patient": "1",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554083",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554083",
+      "patient": "1",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554088",
+      "patient": "1",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554088",
+      "patient": "1",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544065",
+      "patient": "7",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544621",
+      "patient": "9",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554292",
+      "patient": "14",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554289",
+      "patient": "14",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554289",
+      "patient": "14",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554177",
+      "patient": "15",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554300",
+      "patient": "16",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554302",
+      "patient": "16",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554302",
+      "patient": "16",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554308",
+      "patient": "30",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544598",
+      "patient": "42",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544616",
+      "patient": "42",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1554296",
+      "patient": "43",
+      "metric": "loh_chr5",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    },
+    {
+      "run": "SRR1544691",
+      "patient": "59",
+      "metric": "loh_chr3",
+      "expected": 1,
+      "actual": 1,
+      "error": 0,
+      "exact": true
+    }
+  ],
+  "details": [
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544621",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1542425",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544598",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544598",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544616",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544616",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1548194",
+      "level": "variant",
+      "locus": "ERG11 R467K",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554083",
+      "level": "variant",
+      "locus": "ERG11 R467K",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "homozygous_by_loh"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554184",
+      "level": "variant",
+      "locus": "ERG11 V437I",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 1,
+      "baseline_outcome": "FP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554289",
+      "level": "variant",
+      "locus": "ERG11 V437I",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "homozygous_by_loh"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33615171",
+      "level": "variant",
+      "locus": "ERG11 S405F",
+      "expected": 1,
+      "actual": 0,
+      "outcome": "FN",
+      "baseline_actual": 0,
+      "baseline_outcome": "FN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33615171",
+      "level": "variant",
+      "locus": "ERG11 Y132H",
+      "expected": 1,
+      "actual": 0,
+      "outcome": "FN",
+      "baseline_actual": 0,
+      "baseline_outcome": "FN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33614967",
+      "level": "variant",
+      "locus": "ERG11 S405F",
+      "expected": 0,
+      "actual": 1,
+      "outcome": "FP",
+      "baseline_actual": 1,
+      "baseline_outcome": "FP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33614966",
+      "level": "variant",
+      "locus": "ERG11 S405F",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "in_loh_tract",
+        "zygosity_unknown"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33614964",
+      "level": "variant",
+      "locus": "ERG11 S405F",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "homozygous_by_loh"
+      ],
+      "drug": "Fluconazole"
+    }
+  ]
+}

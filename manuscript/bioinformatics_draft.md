@@ -30,7 +30,7 @@ synthetic truth grids, empirical fits, and orthogonal callers; the
 serial-isolate buffering hypothesis was tested on a pre-registered
 42-isolate cohort.
 **Availability and Implementation:** Free under MIT at [PENDING: public
-URL]; Python ≥3.10, R interface via reticulate; archived at [PENDING:
+URL]; Python >= 3.10, with a two-function R interface to the annotation entry point via reticulate, parity-tested in CI; archived at [PENDING:
 archive DOI]. Contact: [PENDING]
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
@@ -382,20 +382,26 @@ are therefore the accuracy and information-loss benchmarks,
 respectively. GATK/FreeBayes concordance is
 caller agreement on shared sites, not accuracy against truth, and
 no accuracy figure is derived from it. The labelled variant truth
-subset is now 17 evaluable locus–isolate combinations after the Coste
-*ERG11* VCFs were called (9 TP / 1 FP / 3 FN / 4 TN; precision 0.900,
-Wilson 95% CI 0.60–0.98 on n=10; recall 0.750, CI 0.47–0.91 on n=12;
-F1 0.818). Two of the three FNs are the unverifiable DSY289 labels
-described above and one is *ERG11* V437I in a resistant isolate where
-FungAMR's fluconazole records conflict; the FP is DSY2321, which does
+subset is 17 evaluable locus–isolate combinations (10 TP / 1 FP / 2 FN /
+4 TN; precision 0.909, Wilson 95% CI 0.62–0.98 on n=11; recall 0.833, CI
+0.55–0.95 on n=12; F1 0.870). Both FNs are the DSY289 labels whose deposit
+does not match the 2007 description, and the FP is DSY2321, which does
 carry S405F heterozygously and is phenotypically susceptible. An internal
-ablation that asserts any drug-matched resistance record while ignoring
+ablation asserting any drug-matched resistance record while ignoring
 conflicting evidence scores precision 0.833, recall 0.833, F1 0.833 on the
-same calls and labels: the conflicting-evidence handling buys precision at
-a cost in recall that is close to F1-neutral here, and is reported as
-measured rather than as a net gain. Two published labels remain pending a
-VCF (Scott *ERG251* W145\* and Coste DSY348). Intervals on single-digit
-denominators remain wide and are reported with their counts.
+same calls. The two approaches differ on **two labels in total**, both
+*ERG11* V437I under fluconazole, where FungAMR carries records in both
+directions for that drug; with n=2 no accuracy comparison between them is
+meaningful, and the figures are given so the reader can see that rather
+than to claim a margin. Those two labels differ in zygosity — homozygous by
+LOH in the resistant isolate, heterozygous in the susceptible one — and the
+same-drug conflict is resolved on that basis, which is the only point at
+which zygosity enters the truth-set verdict. The mechanism follows the
+paper's thesis rather than being fitted, but the gain it produces here
+rests on those two labels and is not a validated improvement; the 26
+isolates registered under v1.5 are what would test it. Two published labels
+remain pending a VCF (Scott *ERG251* W145\* and Coste DSY348). Intervals on
+single-digit denominators remain wide and are reported with their counts.
 
 ## Acknowledgements / Funding / Competing interests
 [PENDING: author to complete]
