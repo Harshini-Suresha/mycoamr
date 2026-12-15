@@ -1,7 +1,9 @@
 {
   "defaults": {
     "loh_residual_het": 0.02,
-    "p_trans_unresolved": 0.5
+    "p_trans_unresolved": 0.5,
+    "trans_switch_q": 0.0271,
+    "trans_block_bp": null
   },
   "empirical_residual_het": {
     "per_isolate": {
@@ -78,6 +80,261 @@
     "fraction": 0.0,
     "wilson_lo": 0.0,
     "wilson_hi": 0.06758430445307662
+  },
+  "measured_trans_prior": {
+    "available": true,
+    "files": [
+      "SRR1542425.json",
+      "SRR1544598.json",
+      "SRR1544616.json",
+      "SRR1544621.json"
+    ],
+    "per_isolate": {
+      "SRR1542425": {
+        "file": "SRR1542425.json",
+        "n_het_sites": 100185,
+        "max_distance": 600,
+        "max_steps": 8,
+        "genomewide": {
+          "n_resolved_pairs": 239659,
+          "n_ambiguous_pairs": 46252,
+          "n_insufficient_pairs": 272277
+        },
+        "same_gene_coding": {
+          "n_resolved_pairs": 12799,
+          "n_ambiguous_pairs": 628,
+          "n_insufficient_pairs": 9546
+        }
+      },
+      "SRR1544598": {
+        "file": "SRR1544598.json",
+        "n_het_sites": 94103,
+        "max_distance": 600,
+        "max_steps": 8,
+        "genomewide": {
+          "n_resolved_pairs": 233580,
+          "n_ambiguous_pairs": 41895,
+          "n_insufficient_pairs": 243376
+        },
+        "same_gene_coding": {
+          "n_resolved_pairs": 12346,
+          "n_ambiguous_pairs": 605,
+          "n_insufficient_pairs": 8513
+        }
+      },
+      "SRR1544616": {
+        "file": "SRR1544616.json",
+        "n_het_sites": 96402,
+        "max_distance": 600,
+        "max_steps": 8,
+        "genomewide": {
+          "n_resolved_pairs": 240674,
+          "n_ambiguous_pairs": 45896,
+          "n_insufficient_pairs": 251361
+        },
+        "same_gene_coding": {
+          "n_resolved_pairs": 13002,
+          "n_ambiguous_pairs": 657,
+          "n_insufficient_pairs": 8688
+        }
+      },
+      "SRR1544621": {
+        "file": "SRR1544621.json",
+        "n_het_sites": 65158,
+        "max_distance": 600,
+        "max_steps": 8,
+        "genomewide": {
+          "n_resolved_pairs": 158469,
+          "n_ambiguous_pairs": 30980,
+          "n_insufficient_pairs": 160325
+        },
+        "same_gene_coding": {
+          "n_resolved_pairs": 8494,
+          "n_ambiguous_pairs": 453,
+          "n_insufficient_pairs": 5454
+        }
+      }
+    },
+    "genomewide": {
+      "n_resolved_pairs": 872382,
+      "n_ambiguous_pairs": 165023,
+      "n_insufficient_pairs": 927339,
+      "models": {
+        "flat": {
+          "p_trans": 0.10093284822474557,
+          "loglik": -285380.42994609225,
+          "aic": 570762.8598921845,
+          "n_params": 1
+        },
+        "step": {
+          "q_per_step": 0.0375126390625,
+          "loglik": -280186.466278,
+          "aic": 560374.932556,
+          "n_params": 1
+        },
+        "bp": {
+          "block_bp": 727.5130164698143,
+          "loglik": -307629.72203471017,
+          "aic": 615261.4440694203,
+          "n_params": 1
+        },
+        "both": {
+          "q_per_step": 0.032999968750000004,
+          "block_bp": 9437.870542383276,
+          "loglik": -280296.3772164138,
+          "aic": 560596.7544328276,
+          "n_params": 2
+        }
+      },
+      "by_steps": [
+        {
+          "steps": 1,
+          "cis": 230568,
+          "trans": 14217,
+          "n_resolved": 244785,
+          "trans_fraction": 0.058079539187450215
+        },
+        {
+          "steps": 2,
+          "cis": 172983,
+          "trans": 15463,
+          "n_resolved": 188446,
+          "trans_fraction": 0.08205533680736125
+        },
+        {
+          "steps": 3,
+          "cis": 125504,
+          "trans": 14290,
+          "n_resolved": 139794,
+          "trans_fraction": 0.10222184070847104
+        },
+        {
+          "steps": 4,
+          "cis": 89861,
+          "trans": 12353,
+          "n_resolved": 102214,
+          "trans_fraction": 0.12085428610562154
+        },
+        {
+          "steps": 5,
+          "cis": 63774,
+          "trans": 10372,
+          "n_resolved": 74146,
+          "trans_fraction": 0.1398861705284169
+        },
+        {
+          "steps": 6,
+          "cis": 45384,
+          "trans": 8515,
+          "n_resolved": 53899,
+          "trans_fraction": 0.1579806675448524
+        },
+        {
+          "steps": 7,
+          "cis": 32603,
+          "trans": 7016,
+          "n_resolved": 39619,
+          "trans_fraction": 0.17708675130619148
+        },
+        {
+          "steps": 8,
+          "cis": 23653,
+          "trans": 5826,
+          "n_resolved": 29479,
+          "trans_fraction": 0.19763221276162693
+        }
+      ]
+    },
+    "same_gene_coding": {
+      "n_resolved_pairs": 46641,
+      "n_ambiguous_pairs": 2343,
+      "n_insufficient_pairs": 32201,
+      "models": {
+        "flat": {
+          "p_trans": 0.07077464033790012,
+          "loglik": -11923.21697885438,
+          "aic": 23848.43395770876,
+          "n_params": 1
+        },
+        "step": {
+          "q_per_step": 0.027095579765625002,
+          "loglik": -11702.557835572816,
+          "aic": 23407.11567114563,
+          "n_params": 1
+        },
+        "bp": {
+          "block_bp": 1045.9895839277956,
+          "loglik": -12989.896902393799,
+          "aic": 25981.793804787598,
+          "n_params": 1
+        },
+        "both": {
+          "q_per_step": 0.024157,
+          "block_bp": 13107.54688829493,
+          "loglik": -11698.281019647926,
+          "aic": 23400.56203929585,
+          "n_params": 2
+        }
+      },
+      "by_steps": [
+        {
+          "steps": 1,
+          "cis": 14345,
+          "trans": 643,
+          "n_resolved": 14988,
+          "trans_fraction": 0.04290098745663197
+        },
+        {
+          "steps": 2,
+          "cis": 10068,
+          "trans": 583,
+          "n_resolved": 10651,
+          "trans_fraction": 0.05473664444653084
+        },
+        {
+          "steps": 3,
+          "cis": 6487,
+          "trans": 518,
+          "n_resolved": 7005,
+          "trans_fraction": 0.07394718058529622
+        },
+        {
+          "steps": 4,
+          "cis": 4460,
+          "trans": 435,
+          "n_resolved": 4895,
+          "trans_fraction": 0.0888661899897855
+        },
+        {
+          "steps": 5,
+          "cis": 3044,
+          "trans": 358,
+          "n_resolved": 3402,
+          "trans_fraction": 0.10523221634332745
+        },
+        {
+          "steps": 6,
+          "cis": 2189,
+          "trans": 325,
+          "n_resolved": 2514,
+          "trans_fraction": 0.12927605409705648
+        },
+        {
+          "steps": 7,
+          "cis": 1593,
+          "trans": 250,
+          "n_resolved": 1843,
+          "trans_fraction": 0.13564839934888767
+        },
+        {
+          "steps": 8,
+          "cis": 1154,
+          "trans": 189,
+          "n_resolved": 1343,
+          "trans_fraction": 0.14072970960536113
+        }
+      ]
+    }
   },
   "synthetic_loh": {
     "eps_true=0.0": {
@@ -327,6 +584,12 @@
         "median_abs_delta": 0.49993309067145764,
         "max_abs_delta": 0.49999621568738883
       }
+    },
+    "trans_measured_vs_flat": {
+      "n": 590.0,
+      "mean_abs_delta": 0.22196914866832232,
+      "median_abs_delta": 0.21674416570955785,
+      "max_abs_delta": 0.4728960012884576
     }
   }
 }

@@ -27,6 +27,34 @@ unstable (pre-release).
   were re-run unchanged (`atlas_negative_controls_A.*`).
   `examples/run_atlas_continuation.py --missing-only` now counts
   `atlas_a2`/`atlas_b2` so integrated runs are not re-run locally.
+- Measured het-step trans prior for unresolved buffering partners
+  (2026-12-15, v1.3 sensitivity; ANALYSIS_PLAN.md v1.3, timing
+  disclosed there): unresolved same-gene partners no longer ride on
+  the flat 0.5 of v1.2 when het-site steps can be counted from the
+  isolate's own het sites. `p_trans_unresolved_at` now prices the
+  reference-matching block-switch model measured genome-wide by
+  read-backed phasing in the four BAM-retained isolates
+  (`examples/measure_trans_prior.py`, counts in
+  `data/validation/trans_prior/`): step-only same-gene fit
+  q = 0.0271 per het-site step over 46,641 resolved pairs (genome-wide
+  q = 0.0375 over 872,382), shipped as `DEFAULT_TRANS_SWITCH_Q` with
+  the 0.5 asymptote retained at large separation and the per-bp block
+  off (weak within the ≤600 bp short-read reach). Flat 0.5 is recovered
+  explicitly with `trans_q=None` (CLI `--no-buffering-trans-model`) or
+  when no het positions are supplied. `examples/calibrate_buffering_priors.py`
+  now loads the trans_prior JSONs (`--trans-prior-dir`) and
+  `data/validation/buffering_calibration.{md,json}` are regenerated
+  with the pooled fits (and flat-vs-measured sensitivity on real
+  panel sites: median |ΔP(no WT)| 0.217, n = 590). The regenerated
+  cohort sensitivity is v1.3 (rho 0.596 vs 0.590 flat; series 15
+  Δexpected 1.287 vs −0.249); the pre-registered hard primary count is
+  unchanged.
+- Long-read validation status update (2026-12-15):
+  `docs/LONGREAD_VALIDATION_PLAN.md` now records that
+  `examples/measure_trans_prior.py` works on any BAM (short- or
+  long-read) and has been run on the four short-read isolates, while
+  the ONT/SC5314 execution itself is still pending (minimap2 not yet
+  in the environment, reads not yet downloaded).
 - All-timepoints sensitivity for the Ford cohort (2026-12-15, post hoc,
   not pre-registered): Δunbuffered vs Δlog2 MIC over every consecutive
   pair in MIC-rank order, reported as
@@ -270,6 +298,12 @@ not exist:
 - Buffering priors are calibrated, with bounds, in
   `data/validation/buffering_calibration.md`: residual-het default 0.02
   vs pooled density-ratio estimate 0.074 (negligible sensitivity on real
-  panel variants); unresolved-trans prior 0.5 vs resolved short-range
-  fraction 0/53 (Wilson [0, 0.068]) — load-bearing for het-het pairs and
-  caveated per estimate.
+  panel variants); unresolved trans now uses the measured het-step
+  model (q = 0.0271/step, same-gene fit over 46,641 resolved pairs,
+  0.5 flat asymptote at large separation; flat recovery via
+  `trans_q=None`) instead of the flat 0.5 alone, against the resolved
+  short-range panel bound 0/53 (Wilson [0, 0.068]). The measured-vs-flat
+  difference is load-bearing for het-het pairs (median |ΔP(no WT)|
+  0.217 on partnered panel sites) and caveated per estimate; the fit
+  covers only the ≤600 bp / ≤8-step short-read reach, with long-read
+  execution still pending (`docs/LONGREAD_VALIDATION_PLAN.md`).

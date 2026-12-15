@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15T01:07:47+00:00",
-  "plan_sha256": "b78e63abbf229c5f8bd53b0b4d888c89557e19e3cc66e02e425fdbc51cea1bc7",
+  "generated": "2026-12-15T10:37:33+00:00",
+  "plan_sha256": "785164a3ee081392a5428456e1739a26f7d2ed3c3656b1e59c7b46874ebf6ff3",
   "manifest": "data/ford2015_cohort.tsv",
   "results": [
     "data/batch4/vcf",
@@ -97,9 +97,9 @@
       "baseline_unbuffered": 0,
       "endpoint_unbuffered": 2,
       "unbuffered_delta": 2,
-      "baseline_expected_unbuffered": 2.249904635564827,
-      "endpoint_expected_unbuffered": 2.000612110375553,
-      "expected_unbuffered_delta": -0.24929252518927392,
+      "baseline_expected_unbuffered": 0.7133503688569871,
+      "endpoint_expected_unbuffered": 2.000612091042189,
+      "expected_unbuffered_delta": 1.287261722185202,
       "baseline_buffering_n_assessed": 3,
       "endpoint_buffering_n_assessed": 3,
       "baseline_loh_bp": 3560000,
@@ -131,9 +131,9 @@
       "baseline_unbuffered": 1,
       "endpoint_unbuffered": 1,
       "unbuffered_delta": 0,
-      "baseline_expected_unbuffered": 1.0000000018017925,
-      "endpoint_expected_unbuffered": 1.0000060019005663,
-      "expected_unbuffered_delta": 6.000098773828455e-06,
+      "baseline_expected_unbuffered": 0.9999999866443104,
+      "endpoint_expected_unbuffered": 1.0000059985300067,
+      "expected_unbuffered_delta": 6.011885696266539e-06,
       "baseline_buffering_n_assessed": 2,
       "endpoint_buffering_n_assessed": 2,
       "baseline_loh_bp": 2236237,
@@ -199,9 +199,9 @@
       "baseline_unbuffered": 1,
       "endpoint_unbuffered": 1,
       "unbuffered_delta": 0,
-      "baseline_expected_unbuffered": 1.0000000040886527,
-      "endpoint_expected_unbuffered": 1.0000000113475003,
-      "expected_unbuffered_delta": 7.258847523061718e-09,
+      "baseline_expected_unbuffered": 0.9999999597271991,
+      "endpoint_expected_unbuffered": 0.9999996158857195,
+      "expected_unbuffered_delta": -3.4384147962196465e-07,
       "baseline_buffering_n_assessed": 2,
       "endpoint_buffering_n_assessed": 2,
       "baseline_loh_bp": 1676237,
@@ -268,8 +268,8 @@
       "endpoint_unbuffered": 1,
       "unbuffered_delta": 1,
       "baseline_expected_unbuffered": 2.0240832371881977e-05,
-      "endpoint_expected_unbuffered": 1.9999971341200948,
-      "expected_unbuffered_delta": 1.9999768932877229,
+      "endpoint_expected_unbuffered": 1.9999971341196372,
+      "expected_unbuffered_delta": 1.9999768932872652,
       "baseline_buffering_n_assessed": 1,
       "endpoint_buffering_n_assessed": 2,
       "baseline_loh_bp": 4126237,
@@ -301,9 +301,9 @@
       "baseline_unbuffered": 0,
       "endpoint_unbuffered": 0,
       "unbuffered_delta": 0,
-      "baseline_expected_unbuffered": 0.9999291131964214,
-      "endpoint_expected_unbuffered": 0.9999903609370175,
-      "expected_unbuffered_delta": 6.124774059612648e-05,
+      "baseline_expected_unbuffered": 0.10545668835624389,
+      "endpoint_expected_unbuffered": 0.10547628305658052,
+      "expected_unbuffered_delta": 1.9594700336633686e-05,
       "baseline_buffering_n_assessed": 2,
       "endpoint_buffering_n_assessed": 2,
       "baseline_loh_bp": 2889529,
@@ -336,8 +336,8 @@
       "endpoint_unbuffered": 1,
       "unbuffered_delta": 1,
       "baseline_expected_unbuffered": 0,
-      "endpoint_expected_unbuffered": 1.00000204068127,
-      "expected_unbuffered_delta": 1.00000204068127,
+      "endpoint_expected_unbuffered": 1.0000019408874812,
+      "expected_unbuffered_delta": 1.0000019408874812,
       "baseline_buffering_n_assessed": 0,
       "endpoint_buffering_n_assessed": 2,
       "baseline_loh_bp": 956237,
@@ -371,7 +371,7 @@
   "supplementary_directional": {
     "label": "post hoc supplementary \u2014 not pre-registered",
     "endpoint": "unbuffered_delta vs log2(MIC fold change) (primary pairs)",
-    "statistic": "bootstrap P*(rho* > 0) over valid resamples, with the below/zero counts, from the same resamples as the primary 95% bootstrap CI",
+    "statistic": "bootstrap P*(rho* > 0) over valid resamples, with the below/zero counts, and a BCa 95% CI, from the same resamples as the primary 95% percentile bootstrap CI",
     "directional": {
       "p_rho_gt_0": 0.9236465525868107,
       "p_rho_lt_0": 0.053637546282397676,
@@ -390,7 +390,11 @@
         0.9286920612392348
       ]
     },
-    "note": "Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing above zero: it is not a posterior probability that the true rho is positive, and it is not a one-sided p-value (1 - P*(rho* > 0) must not be read as one). The pre-registered two-sided permutation p above is unchanged and is the primary test. The 80%-power MDE framing for this design is reported beside this proportion by examples/cohort_directional_evidence.py. Not part of the BH family."
+    "bca_ci95": [
+      -0.21718612138153467,
+      0.8856148855400954
+    ],
+    "note": "Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing above zero: it is not a posterior probability that the true rho is positive, and it is not a one-sided p-value (1 - P*(rho* > 0) must not be read as one). The pre-registered two-sided permutation p above is unchanged and is the primary test. The 80%-power MDE framing for this design is reported beside this proportion by examples/cohort_directional_evidence.py, which also reports leave-one-series-out stability. The BCa interval is beside the primary percentile CI, not a replacement. Not part of the BH family."
   },
   "secondary": {
     "endpoint_unbuffered_vs_log2_mic": {
@@ -450,27 +454,27 @@
       "note": ""
     },
     "buffering_probabilistic": {
-      "label": "not pre-registered (ANALYSIS_PLAN.md v1.2)",
+      "label": "not pre-registered (ANALYSIS_PLAN.md v1.2, v1.3)",
       "endpoint": "expected_unbuffered_delta vs log2(MIC fold change)",
       "n": 10,
-      "rho": 0.5896683773696626,
-      "p": 0.07839216078392161,
+      "rho": 0.5957474328064633,
+      "p": 0.0755924407559244,
       "ci": [
-        -0.11949685534591195,
-        0.9230769230769231
+        0.006369426751592357,
+        0.9240506329113924
       ],
-      "note": "Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family.",
+      "note": "Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Unresolved same-gene partners use the measured het-step block-switch trans model (v1.3; flat 0.5 asymptote at large separation), not the flat 0.5 of v1.2. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family.",
       "series": {
         "1": 0.9999999958497555,
         "14": 0.9999999753298238,
-        "15": -0.24929252518927392,
-        "16": 6.000098773828455e-06,
+        "15": 1.287261722185202,
+        "16": 6.011885696266539e-06,
         "30": 0.9999999834194361,
-        "42": 7.258847523061718e-09,
+        "42": -3.4384147962196465e-07,
         "43": -4.6713358229799083e-08,
-        "59": 1.9999768932877229,
-        "7": 6.124774059612648e-05,
-        "9": 1.00000204068127
+        "59": 1.9999768932872652,
+        "7": 1.9594700336633686e-05,
+        "9": 1.0000019408874812
       }
     },
     "consecutive_pairs": {
@@ -874,9 +878,9 @@
           "before_unbuffered": 0,
           "after_unbuffered": 2,
           "unbuffered_delta": 2,
-          "before_expected_unbuffered": 2.249904635564827,
-          "after_expected_unbuffered": 2.000612110375553,
-          "expected_unbuffered_delta": -0.24929252518927392,
+          "before_expected_unbuffered": 0.7133503688569871,
+          "after_expected_unbuffered": 2.000612091042189,
+          "expected_unbuffered_delta": 1.287261722185202,
           "loh_delta_bp": 780000,
           "buffer_losses": 2
         },
@@ -895,9 +899,9 @@
           "before_unbuffered": 1,
           "after_unbuffered": 1,
           "unbuffered_delta": 0,
-          "before_expected_unbuffered": 1.0000000018017925,
-          "after_expected_unbuffered": 1.0000007957065464,
-          "expected_unbuffered_delta": 7.939047539373689e-07,
+          "before_expected_unbuffered": 0.9999999866443104,
+          "after_expected_unbuffered": 0.9999911470207888,
+          "expected_unbuffered_delta": -8.839623521605944e-06,
           "loh_delta_bp": 760000,
           "buffer_losses": 0
         },
@@ -916,9 +920,9 @@
           "before_unbuffered": 1,
           "after_unbuffered": 1,
           "unbuffered_delta": 0,
-          "before_expected_unbuffered": 1.0000007957065464,
-          "after_expected_unbuffered": 1.0000060019005663,
-          "expected_unbuffered_delta": 5.206194019891086e-06,
+          "before_expected_unbuffered": 0.9999911470207888,
+          "after_expected_unbuffered": 1.0000059985300067,
+          "expected_unbuffered_delta": 1.4851509217872483e-05,
           "loh_delta_bp": 860000,
           "buffer_losses": 0
         },
@@ -958,9 +962,9 @@
           "before_unbuffered": 1,
           "after_unbuffered": 1,
           "unbuffered_delta": 0,
-          "before_expected_unbuffered": 1.0000000040886527,
-          "after_expected_unbuffered": 1.0000000113475003,
-          "expected_unbuffered_delta": 7.258847523061718e-09,
+          "before_expected_unbuffered": 0.9999999597271991,
+          "after_expected_unbuffered": 0.9999996158857195,
+          "expected_unbuffered_delta": -3.4384147962196465e-07,
           "loh_delta_bp": -50000,
           "buffer_losses": 0
         },
@@ -1001,8 +1005,8 @@
           "after_unbuffered": 2,
           "unbuffered_delta": 2,
           "before_expected_unbuffered": 2.0240832371881977e-05,
-          "after_expected_unbuffered": 1.9999994700144645,
-          "expected_unbuffered_delta": 1.9999792291820926,
+          "after_expected_unbuffered": 1.9999994700144592,
+          "expected_unbuffered_delta": 1.9999792291820873,
           "loh_delta_bp": 310000,
           "buffer_losses": 1
         },
@@ -1021,9 +1025,9 @@
           "before_unbuffered": 2,
           "after_unbuffered": 1,
           "unbuffered_delta": -1,
-          "before_expected_unbuffered": 1.9999994700144645,
-          "after_expected_unbuffered": 1.9999971341200948,
-          "expected_unbuffered_delta": -2.3358943697093792e-06,
+          "before_expected_unbuffered": 1.9999994700144592,
+          "after_expected_unbuffered": 1.9999971341196372,
+          "expected_unbuffered_delta": -2.3358948220142395e-06,
           "loh_delta_bp": -350000,
           "buffer_losses": 0
         },
@@ -1042,9 +1046,9 @@
           "before_unbuffered": 0,
           "after_unbuffered": 0,
           "unbuffered_delta": 0,
-          "before_expected_unbuffered": 0.9999291131964214,
-          "after_expected_unbuffered": 0.9999903609370175,
-          "expected_unbuffered_delta": 6.124774059612648e-05,
+          "before_expected_unbuffered": 0.10545668835624389,
+          "after_expected_unbuffered": 0.10547628305658052,
+          "expected_unbuffered_delta": 1.9594700336633686e-05,
           "loh_delta_bp": 170000,
           "buffer_losses": 0
         },
@@ -1064,8 +1068,8 @@
           "after_unbuffered": 1,
           "unbuffered_delta": 1,
           "before_expected_unbuffered": 0,
-          "after_expected_unbuffered": 1.00000204068127,
-          "expected_unbuffered_delta": 1.00000204068127,
+          "after_expected_unbuffered": 1.0000019408874812,
+          "expected_unbuffered_delta": 1.0000019408874812,
           "loh_delta_bp": 3570000,
           "buffer_losses": 0
         }

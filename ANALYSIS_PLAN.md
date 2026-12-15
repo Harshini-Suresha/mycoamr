@@ -5,7 +5,8 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.1, 2026-12-11.
+**Version:** 1.3, 2026-12-15. (The version line lagged the v1.2
+section below; it is brought current with this v1.3 addition.)
 
 ## Question
 
@@ -169,6 +170,71 @@ sensitivity on real panel variants; resolved short-range trans fraction
 for het-het pairs and flagged per estimate). Aneuploid loci have no state
 in the model.
 
+## Measured het-step trans prior, v1.3
+
+Added 2026-12-15, **after the v1.2 flat-prior probabilistic values had
+been computed for this cohort** — so, unlike v1.2, this change is not
+claimed to predate seeing those values. It is a revision of one term
+inside the v1.2 sensitivity quantity only: the primary endpoint, the
+four secondary endpoints, their BH family, the coverage rule and every
+threshold are unchanged, the pre-registered hard `unbuffered` count is
+untouched, and the v1.3 expected-unbuffered statistic remains in the
+sensitivity block, not pre-registered, unable to rescue or replace the
+primary result. The measurement it rests on is outcome-blind: no MIC
+data enter `examples/measure_trans_prior.py`, the fit, or
+`q` below.
+
+**Change.** Where v1.2 used a flat unresolved-trans prior of 0.5, v1.3
+uses the reference-matching block-switch model in
+`mycoamr.zygosity.buffering.p_trans_unresolved_at`: for an unresolved
+same-gene partner `steps` heterozygous-site intervals away (1 =
+adjacent het sites, counted from the isolate's own het-site positions
+in its VCF),
+
+    P(trans | both heterozygous, unresolved)
+        = 0.5 * (1 - (1 - 2q)^steps),   q = 0.0271
+
+(`DEFAULT_TRANS_SWITCH_Q`; asymptote 0.5, per-bp block off). Resolved
+cis/trans phase is used exactly as observed in both versions. Adjacent
+het sites therefore contribute ≈0.027 rather than 0.5, and the
+probability rises toward the 0.5 independence asymptote as steps
+accumulate. Callers that supply no het positions, and any caller
+passing `trans_q=None`, recover the v1.2 flat 0.5 explicitly; estimates
+carrying an unresolved partner keep their caveat.
+
+**Measurement.** Genome-wide read-backed phasing in the four
+BAM-retained isolates (`examples/measure_trans_prior.py`; counts in
+`data/validation/trans_prior/*.json`), fitted in the regenerated
+`data/validation/buffering_calibration.md`: the step-only fit on
+same-coding-gene pairs — the population buffering applies it to —
+gives q = 0.0271 over 46,641 resolved pairs (observed trans fraction
+0.043 at steps = 1 rising to 0.141 at steps = 8); genome-wide the fit
+is q = 0.0375 over 872,382 resolved pairs. Rationale, as stated in the
+calibration report: against a haploid reference, short-range het pairs
+are cis unless the reference-matching block switches between them, and
+those switches accumulate with separation — which the flat prior
+denied and the step model prices in.
+
+**Statistic.** Unchanged from v1.2: Spearman correlation of
+Δexpected-unbuffered (now the v1.3 expected count) against
+log2 MIC fold change across series, with the same bootstrap/permutation
+machinery, reported in the sensitivity block only.
+
+**Limitations, stated with the result.** The fit is measured only
+within the short-read reach (≤600 bp, ≤8 het steps). A joint per-bp
+component fits weakly there (same-gene: q = 0.024, block ≈13.1 kb,
+ΔAIC ≈ 6.5 over step-only) and extrapolates strongly beyond it, so it
+is off in the shipped default; long reads are the measurement that
+could turn it on (`docs/LONGREAD_VALIDATION_PLAN.md`, execution still
+pending). The step count itself depends on called het sites. On real
+panel-gene sites the measured-vs-flat change is load-bearing where it
+applies (median |ΔP(no wild-type copy)| 0.217 over 590 partnered sites
+in `buffering_calibration.md`), which is precisely why the v1.2 flat
+values remain on record (in git history and in the calibration
+sensitivity bounds) rather than being silently overwritten, and why
+the hard primary count is untouched. Aneuploid loci remain
+unmodelled.
+
 ## All-timepoints sensitivity (post hoc, 2026-12-15)
 
 Added 2026-12-15, **after the primary result was known** and before any
@@ -322,6 +388,18 @@ cohort are skipped and counted, not silently dropped.
   mixed-model rows are now built from every isolate with a numeric MIC and
   a VCF rather than only series patients; in the Ford cohort this is the
   same 37 isolates in 10 patients (the one singleton isolate has no MIC).
+
+- **2026-12-15, after the v1.2 values were known.** Added the v1.3
+  measured het-step trans prior above: the flat 0.5 unresolved-trans
+  term of the v1.2 sensitivity is replaced by the read-backed
+  block-switch model (q = 0.0271 per het-site step, same-gene fit over
+  46,641 resolved pairs), counted from each isolate's own het sites,
+  with flat 0.5 recovered via `trans_q=None` or absent het positions.
+  The measurement uses no MIC/outcome data. Primary endpoint, BH
+  family, coverage rule and thresholds unchanged; the hard-count
+  primary is untouched and v1.3 remains a labelled sensitivity (the
+  v1.2 flat values remain on record in git history and in the
+  calibration sensitivity bounds).
 
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.

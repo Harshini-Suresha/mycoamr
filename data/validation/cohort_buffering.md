@@ -1,9 +1,9 @@
 # Cohort analysis
 
-- Generated: 2026-12-15T01:07:47+00:00
+- Generated: 2026-12-15T10:37:33+00:00
 - Isolates expected/analysed: 42/42
 - Coverage rule: >= 95% of 14,282,666 bp
-- Analysis plan SHA-256: b78e63abbf229c5f8bd53b0b4d888c89557e19e3cc66e02e425fdbc51cea1bc7
+- Analysis plan SHA-256: 785164a3ee081392a5428456e1739a26f7d2ed3c3656b1e59c7b46874ebf6ff3
 
 ## Series (pre-registered endpoints)
 
@@ -31,11 +31,12 @@
 
 ## Supplementary: directional bootstrap (post hoc — not pre-registered)
 
-- bootstrap P*(rho* > 0) over valid resamples, with the below/zero counts, from the same resamples as the primary 95% bootstrap CI
+- bootstrap P*(rho* > 0) over valid resamples, with the below/zero counts, and a BCa 95% CI, from the same resamples as the primary 95% percentile bootstrap CI
 - Bootstrap P*(rho* > 0) = 0.9236 (9230/9993 valid resamples; Monte Carlo 95% CI for the proportion = (0.9182754569391353, 0.9286920612392348))
 - Bootstrap P*(rho* < 0) = 0.0536; P*(rho* = 0) = 0.0227 (227 resample(s) exactly zero); bootstrap median rho = 0.464; 7 degenerate resample(s) dropped of 10000 requested, seed 20261210
+- BCa 95% CI = (-0.21718612138153467, 0.8856148855400954) (bias-corrected and accelerated, same resamples; beside the primary percentile CI)
 
-_Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing above zero: it is not a posterior probability that the true rho is positive, and it is not a one-sided p-value (1 - P*(rho* > 0) must not be read as one). The pre-registered two-sided permutation p above is unchanged and is the primary test. The 80%-power MDE framing for this design is reported beside this proportion by examples/cohort_directional_evidence.py. Not part of the BH family._
+_Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing above zero: it is not a posterior probability that the true rho is positive, and it is not a one-sided p-value (1 - P*(rho* > 0) must not be read as one). The pre-registered two-sided permutation p above is unchanged and is the primary test. The 80%-power MDE framing for this design is reported beside this proportion by examples/cohort_directional_evidence.py, which also reports leave-one-series-out stability. The BCa interval is beside the primary percentile CI, not a replacement. Not part of the BH family._
 
 ## Secondary endpoints
 
@@ -52,19 +53,19 @@ _Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing abov
 
 ## Sensitivity: probabilistic buffering (not pre-registered)
 
-- n = 10, rho = 0.590, p = 0.0784, CI = (-0.11949685534591195, 0.9230769230769231)
+- n = 10, rho = 0.596, p = 0.0756, CI = (0.006369426751592357, 0.9240506329113924)
 - 1: Δexpected unbuffered = 1.000
 - 14: Δexpected unbuffered = 1.000
-- 15: Δexpected unbuffered = -0.249
+- 15: Δexpected unbuffered = 1.287
 - 16: Δexpected unbuffered = 0.000
 - 30: Δexpected unbuffered = 1.000
-- 42: Δexpected unbuffered = 0.000
+- 42: Δexpected unbuffered = -0.000
 - 43: Δexpected unbuffered = -0.000
 - 59: Δexpected unbuffered = 2.000
 - 7: Δexpected unbuffered = 0.000
 - 9: Δexpected unbuffered = 1.000
 
-_Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family._
+_Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Unresolved same-gene partners use the measured het-step block-switch trans model (v1.3; flat 0.5 asymptote at large separation), not the flat 0.5 of v1.2. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family._
 
 ## Sensitivity: all consecutive pairs (post hoc — not pre-registered)
 

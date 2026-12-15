@@ -2,6 +2,7 @@
 
     python examples/calibrate_buffering_priors.py \
         [--batch-dir data/batch4/vcf] [--phased-dir data/validation/phased] \
+        [--trans-prior-dir data/validation/trans_prior] \
         [--outdir data/validation] [--reps 4000]
 
 Two parameters in :mod:`mycoamr.zygosity.buffering` were assumptions:
@@ -22,6 +23,14 @@ Two parameters in :mod:`mycoamr.zygosity.buffering` were assumptions:
    differ from the assumed defaults.
 4. **Sensitivity on real sites**: P(no wild-type copy) for panel-gene
    variants recomputed across the plausible parameter box.
+5. **Measured trans prior (v1.3)**: the het-step block-switch model
+   fitted to the genome-wide read-backed pair counts in
+   ``--trans-prior-dir`` (written by ``examples/measure_trans_prior.py``),
+   pooled over isolates for the genome-wide and same-coding-gene
+   subsets buffering actually consumes. The shipped default
+   (:data:`mycoamr.zygosity.buffering.DEFAULT_TRANS_SWITCH_Q`) is the
+   same-gene step-only fit; the flat 0.5 asymptote is recovered
+   with ``trans_q=None``.
 
 Writes ``buffering_calibration.{json,md,svg}`` under ``--outdir``.
 The SVG is the synthetic reliability plot (predicted vs observed,
@@ -32,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -39,11 +49,13 @@ from typing import Any
 
 from mycoamr.benchmark.buffering_calibration import (
     density_ratio_residual_het,
+    fit_trans_switch_models,
     posterior_weighted_het_fraction,
     sensitivity_range,
     synthetic_loh_calibration,
     synthetic_trans_calibration,
     trans_fraction,
+    trans_probability_model,
 )
 from mycoamr.model import Zygosity
 from mycoamr.panels import canonical_gene, get_panel
@@ -51,6 +63,7 @@ from mycoamr.variants import load_coverage, read_vcf
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_SWITCH_Q,
     p_no_wild_type_copy,
     partner_from_phase,
 )
@@ -176,6 +189,81 @@ def empirical_trans_fraction(phased_dir: Path, species: str) -> dict:
     return {"per_isolate": per_isolate, **trans_fraction(cis, trans)}
 
 
+def _by_steps(records: list) -> list[dict]:
+    """Pooled cis/trans counts and fractions by het-site steps."""
+    counts: dict[int, dict[str, int]] = defaultdict(lambda: {"cis": 0, "trans": 0})
+    for record in records:
+        steps = int(record["steps"])
+        counts[steps]["cis"] += int(record["cis"])
+        counts[steps]["trans"] += int(record["trans"])
+    rows = []
+    for steps in sorted(counts):
+        cis = counts[steps]["cis"]
+        trans = counts[steps]["trans"]
+        n = cis + trans
+        rows.append(
+            {
+                "steps": steps,
+                "cis": cis,
+                "trans": trans,
+                "n_resolved": n,
+                "trans_fraction": trans / n if n else 0.0,
+            }
+        )
+    return rows
+
+
+def measured_trans_prior(trans_prior_dir: Path) -> dict:
+    """Fit the het-step block-switch model to the measured pair counts.
+
+    Loads every ``*.json`` written by ``examples/measure_trans_prior.py``
+    under ``trans_prior_dir``, pools genome-wide and same-coding-gene
+    records across isolates, and fits flat/step/bp/both models to each
+    pool (:func:`fit_trans_switch_models`). Missing directory/files
+    degrade to ``available=False`` rather than failing regeneration of
+    the older sections.
+    """
+    files = sorted(trans_prior_dir.glob("*.json")) if trans_prior_dir.exists() else []
+    if not files:
+        return {"available": False, "files": [], "per_isolate": {}}
+    per_isolate: dict[str, object] = {}
+    pooled: dict[str, list] = {"genomewide": [], "same_gene_coding": []}
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        run = str(data.get("run") or path.stem)
+        entry: dict[str, object] = {
+            "file": path.name,
+            "n_het_sites": data.get("n_het_sites"),
+            "max_distance": data.get("max_distance"),
+            "max_steps": data.get("max_steps"),
+        }
+        for label in pooled:
+            records = data.get(label) or []
+            pooled[label].extend(records)
+            entry[label] = {
+                "n_resolved_pairs": sum(int(r["cis"]) + int(r["trans"]) for r in records),
+                "n_ambiguous_pairs": sum(int(r.get("ambiguous", 0)) for r in records),
+                "n_insufficient_pairs": sum(
+                    int(r.get("insufficient", 0)) for r in records
+                ),
+            }
+        per_isolate[run] = entry
+    result: dict[str, object] = {
+        "available": True,
+        "files": [p.name for p in files],
+        "per_isolate": per_isolate,
+    }
+    for label, records in pooled.items():
+        if not any(int(r["cis"]) + int(r["trans"]) > 0 for r in records):
+            result[label] = None
+            continue
+        result[label] = {
+            **fit_trans_switch_models(records),
+            "by_steps": _by_steps(records),
+        }
+    return result
+
+
 def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) -> dict:
     """P(no WT) movement over the parameter box, panel-gene variants."""
     from mycoamr.zygosity import scan_hmm
@@ -185,6 +273,7 @@ def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) 
     eps_values_default: list[float] = []
     eps_values_extremes: dict[str, list[float]] = {"eps_0": [], "eps_0.20": [], "eps_pooled": []}
     trans_default: list[float] = []
+    trans_measured: list[float] = []
     trans_extremes: dict[str, list[float]] = {"trans_0": [], "trans_1": []}
     for name in ISOLATES:
         vcf = batch_dir / f"{name}.csq.vcf.gz"
@@ -202,6 +291,15 @@ def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) 
             contig_lengths=report.contig_lengths or None,
             covered_regions=cov,
         )
+        # Het-site positions for the v1.3 measured trans model: steps
+        # between focal and unresolved partner are counted from this
+        # isolate's own heterozygous sites, as in cohort analysis.
+        het_positions: dict[str, list[int]] = defaultdict(list)
+        for variant in variants:
+            if variant.zygosity is Zygosity.HETEROZYGOUS:
+                het_positions[variant.chrom].append(variant.pos)
+        for positions in het_positions.values():
+            positions.sort()
         by_gene: dict[str, list] = defaultdict(list)
         for variant in variants:
             gene = _gene_of(variant, species)
@@ -238,10 +336,14 @@ def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) 
 
                         joint_partner = joint_genotype_posterior(partner_post, partner_p_loh)
                         if joint_partner is not None:
+                            # Flat (v1.2) default, kept explicit so the
+                            # trans_0/trans_1 bounds below remain comparable
+                            # to the pre-v1.3 calibration.
                             default_partner = partner_from_phase(
                                 joint_partner.het,
                                 None,
                                 p_trans_unresolved=DEFAULT_P_TRANS_UNRESOLVED,
+                                trans_q=None,
                             )
                             default_value = p_no_wild_type_copy(
                                 posterior, p_loh, partners=(default_partner,)
@@ -249,6 +351,34 @@ def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) 
                             if default_value is None:
                                 continue
                             trans_default.append(default_value)
+                            # Measured (v1.3) default: het steps counted
+                            # from this isolate's own het sites when the
+                            # pair shares a chromosome, else flat.
+                            het_steps: int | None = None
+                            distance_bp: int | None = None
+                            if focal.chrom == partner.chrom:
+                                distance_bp = abs(focal.pos - partner.pos)
+                                positions = het_positions.get(focal.chrom) or []
+                                if positions:
+                                    lo = min(focal.pos, partner.pos)
+                                    hi = max(focal.pos, partner.pos)
+                                    between = bisect_left(positions, hi) - bisect_right(
+                                        positions, lo
+                                    )
+                                    het_steps = max(0, between) + 1
+                            measured_partner = partner_from_phase(
+                                joint_partner.het,
+                                None,
+                                p_trans_unresolved=DEFAULT_P_TRANS_UNRESOLVED,
+                                distance_bp=distance_bp,
+                                het_steps=het_steps,
+                                trans_q=DEFAULT_TRANS_SWITCH_Q,
+                            )
+                            measured_value = p_no_wild_type_copy(
+                                posterior, p_loh, partners=(measured_partner,)
+                            ).probability
+                            if measured_value is not None:
+                                trans_measured.append(measured_value)
                             for label, p_trans in (("trans_0", 0.0), ("trans_1", 1.0)):
                                 partner_obj = partner_from_phase(
                                     joint_partner.het, None, p_trans_unresolved=p_trans
@@ -269,6 +399,11 @@ def sensitivity_on_real_sites(batch_dir: Path, species: str, pooled_eps: float) 
             label: sensitivity_range(trans_default, values)
             for label, values in trans_extremes.items()
         },
+        "trans_measured_vs_flat": (
+            sensitivity_range(trans_default, trans_measured)
+            if len(trans_measured) == len(trans_default)
+            else {"n": 0.0, "mean_abs_delta": 0.0, "max_abs_delta": 0.0}
+        ),
     }
 
 
@@ -309,6 +444,78 @@ def reliability_svg(synthetic: dict) -> str:
     )
 
 
+def _measured_trans_lines(measured: dict) -> list[str]:
+    """Markdown for the v1.3 measured trans-prior section."""
+    lines = [
+        "## Measured trans prior (het-step block-switch, v1.3)",
+        "",
+        ("Source: `data/validation/trans_prior/*.json` "
+        "(`examples/measure_trans_prior.py`, read-backed pairs by "
+        "co-occurrence on individual reads/fragments in the four "
+        "BAM-retained isolates, "
+        f"{', '.join(measured.get('files', []))}). "
+        "Pooled across isolates; only resolved cis/trans verdicts enter "
+        "the fits."),
+        "",
+    ]
+    for label, title in (
+        ("same_gene_coding", "Same-coding-gene pairs (buffering population)"),
+        ("genomewide", "Genome-wide pairs"),
+    ):
+        fit = measured.get(label)
+        if not fit:
+            continue
+        models = fit["models"]
+        step = models["step"]
+        both = models["both"]
+        lines += [
+            f"### {title}",
+            "",
+            (f"- Resolved pairs: {fit['n_resolved_pairs']:,} "
+             f"({fit['n_ambiguous_pairs']:,} ambiguous, "
+             f"{fit['n_insufficient_pairs']:,} insufficient excluded from fits)."),
+            (f"- Step-only fit: q = {step['q_per_step']:.4f} per het-site step "
+             f"(AIC {step['aic']:.1f}); flat fit p_trans = "
+             f"{models['flat']['p_trans']:.3f} (AIC {models['flat']['aic']:.1f}); "
+             f"per-bp-only block = {models['bp']['block_bp']:.0f} bp "
+             f"(AIC {models['bp']['aic']:.1f}); joint step+bp q = "
+             f"{both['q_per_step']:.4f}, block = {both['block_bp']:.0f} bp "
+             f"(AIC {both['aic']:.1f})."),
+            "",
+            "| steps | cis | trans | trans fraction | step-model P(trans) |",
+            "|---:|---:|---:|---:|---:|",
+        ]
+        for row in fit.get("by_steps", []):
+            predicted = trans_probability_model(
+                0, int(row["steps"]), q=float(step["q_per_step"])
+            )
+            lines.append(
+                f"| {row['steps']} | {row['cis']:,} | {row['trans']:,} | "
+                f"{row['trans_fraction']:.3f} | {predicted:.3f} |"
+            )
+        lines.append("")
+    same_gene = measured.get("same_gene_coding") or {}
+    shipped_q = (same_gene.get("models", {}).get("step", {}) or {}).get(
+        "q_per_step", DEFAULT_TRANS_SWITCH_Q
+    )
+    lines += [
+        ("- Shipped default (v1.3): the same-gene step-only fit "
+         f"(q = {shipped_q:.4f}, shipped as "
+         f"`DEFAULT_TRANS_SWITCH_Q = {DEFAULT_TRANS_SWITCH_Q}` in "
+         "`mycoamr.zygosity.buffering`), block_bp off. The joint per-bp "
+         "component is weak within the ≤600 bp short-read reach and "
+         "extrapolates strongly beyond it, so it stays off until "
+         "long reads measure it (`docs/LONGREAD_VALIDATION_PLAN.md`). "
+         f"P(trans) = 0.5 × (1 − (1 − 2q)^steps): ≈{0.5 * 2 * DEFAULT_TRANS_SWITCH_Q:.3f} for adjacent "
+         "het sites, rising toward the 0.5 asymptote as steps "
+         "accumulate. With no het positions supplied, or with "
+         "`trans_q=None`, unresolved partners ride on the flat 0.5 — "
+         "the pre-v1.3 behaviour, recoverable explicitly."),
+        "",
+    ]
+    return lines
+
+
 def render_markdown(report: dict) -> str:
     emp = report["empirical_residual_het"]
     pooled = emp["pooled_density_ratio"]
@@ -316,10 +523,14 @@ def render_markdown(report: dict) -> str:
     lines = [
         "# Buffering prior calibration",
         "",
-        ("Generated by `examples/calibrate_buffering_priors.py`. The two "
-        "buffering defaults are `loh_residual_het=0.02` and "
-        "`p_trans_unresolved=0.5`; this report measures both and bounds "
-        "what their uncertainty does to P(no wild-type copy)."),
+        ("Generated by `examples/calibrate_buffering_priors.py`. The "
+        "buffering defaults are `loh_residual_het=0.02`, "
+        "`p_trans_unresolved=0.5` (the large-separation asymptote), and "
+        "`trans_switch_q=0.0271` per het-site step (v1.3 measured model, "
+        "used when het-site steps between focal and partner are counted; "
+        "`trans_q=None` recovers the flat 0.5 of v1.2). This report "
+        "measures all three and bounds what their uncertainty does to "
+        "P(no wild-type copy)."),
         "",
         "## Residual het (empirical, batch4)",
         "",
@@ -353,10 +564,16 @@ def render_markdown(report: dict) -> str:
         "block, so short-range pairs are cis unless the matching block "
         "switches between the two sites. The unresolved population is "
         "longer-range, where such switches accumulate toward the "
-        "independence value; the 0.5 prior stands on that argument, "
-        "with the interval above as the measured bound for resolved "
-        "pairs, not as an estimate for unresolved ones."),
+        "independence value. The interval above is the measured bound "
+        "for resolved short-range pairs; the next section measures how "
+        "fast the trans probability actually rises with het-site steps "
+        "genome-wide (the v1.3 model), rather than assuming flat 0.5."),
         "",
+    ]
+    measured = report.get("measured_trans_prior") or {}
+    if measured.get("available"):
+        lines += _measured_trans_lines(measured)
+    lines += [
         "## Synthetic calibration (known truth)",
         "",
         "| true residual-het | mean predicted | observed | Brier |",
@@ -397,6 +614,17 @@ def render_markdown(report: dict) -> str:
             f"{values['median_abs_delta']:.4f}, mean {values['mean_abs_delta']:.4f}, "
             f"max {values['max_abs_delta']:.3f}"
         )
+    measured_vs_flat = sens.get("trans_measured_vs_flat")
+    if measured_vs_flat:
+        lines.append(
+            "- trans_measured_vs_flat (v1.3 het-step model vs flat 0.5, "
+            "one unresolved partner, steps counted from each isolate's "
+            f"het sites): median |ΔP(no WT)| "
+            f"{measured_vs_flat['median_abs_delta']:.4f}, mean "
+            f"{measured_vs_flat['mean_abs_delta']:.4f}, max "
+            f"{measured_vs_flat['max_abs_delta']:.3f} "
+            f"(n={int(measured_vs_flat['n'])})"
+        )
     lines += [
         "",
         "See `buffering_calibration.svg` for the synthetic reliability plot.",
@@ -411,6 +639,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--phased-dir", type=Path, default=Path("data/validation/phased")
     )
+    parser.add_argument(
+        "--trans-prior-dir",
+        type=Path,
+        default=Path("data/validation/trans_prior"),
+    )
     parser.add_argument("--outdir", type=Path, default=Path("data/validation"))
     parser.add_argument("--reps", type=int, default=4000)
     parser.add_argument("--seed", type=int, default=20261215)
@@ -422,6 +655,8 @@ def main(argv: list[str] | None = None) -> int:
     pooled_eps = empirical["pooled_density_ratio"]["ratio"]
     print("empirical trans fraction...")
     trans = empirical_trans_fraction(args.phased_dir, args.species)
+    print("measured trans prior (trans_prior JSONs)...")
+    measured_trans = measured_trans_prior(args.trans_prior_dir)
     print("synthetic calibration...")
     synthetic_loh: dict[str, Any] = synthetic_loh_calibration(reps=args.reps, seed=args.seed)
     synthetic_trans = synthetic_trans_calibration(reps=args.reps, seed=args.seed)
@@ -432,9 +667,12 @@ def main(argv: list[str] | None = None) -> int:
         "defaults": {
             "loh_residual_het": DEFAULT_LOH_RESIDUAL_HET,
             "p_trans_unresolved": DEFAULT_P_TRANS_UNRESOLVED,
+            "trans_switch_q": DEFAULT_TRANS_SWITCH_Q,
+            "trans_block_bp": None,
         },
         "empirical_residual_het": empirical,
         "empirical_trans": trans,
+        "measured_trans_prior": measured_trans,
         "synthetic_loh": synthetic_loh,
         "synthetic_trans": synthetic_trans,
         "sensitivity": sensitivity,
@@ -454,6 +692,16 @@ def main(argv: list[str] | None = None) -> int:
         f"resolved trans fraction: {trans['fraction']:.3f} "
         f"(Wilson {trans['wilson_lo']:.3f}-{trans['wilson_hi']:.3f}, n={trans['n']})"
     )
+    if measured_trans.get("available"):
+        same_gene_fit = measured_trans.get("same_gene_coding") or {}
+        step_model = (same_gene_fit.get("models", {}) or {}).get("step", {})
+        if step_model:
+            print(
+                "measured trans prior (same-gene, step-only): "
+                f"q={step_model['q_per_step']:.4f} "
+                f"(shipped {DEFAULT_TRANS_SWITCH_Q}, "
+                f"n={same_gene_fit.get('n_resolved_pairs')})"
+            )
     for scenario, metrics in synthetic_loh.items():
         print(f"{scenario}: Brier={metrics['brier']:.4f}")
     print(f"wrote {args.outdir / 'buffering_calibration.json'}")
