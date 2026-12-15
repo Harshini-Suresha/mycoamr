@@ -470,3 +470,31 @@ inspected -- including, in this very note, which variants are heterozygous
 in which isolate. A Coste replication needs its own registration written
 before any association is computed, and the honest version of that
 registration has to say the genotypes were already seen.
+
+## scott-call-3 disappeared from Kaggle, 2026-12-15
+
+It reported RUNNING at ~17:30Z and now returns 404 on **both** `kernels
+status` and `kernels output`, by its full ref. Not a naming mistake: local
+`kernel-metadata.json` gives id `harshinisuresha/mycoamr-scott-call-3` with
+title "mycoamr scott call 3", which slugs to the same string.
+
+Not an API outage either. In the same minute, scott-call-1 returned ERROR,
+scott-call-2 RUNNING, matched-substitution-calling-1 RUNNING,
+mctaggart-2020-serial-calling RUNNING and loh-prone-atlas-c-expansion
+RUNNING. Every other ref resolved; only this one 404s.
+
+**Why it vanished is unknown.** No deletion was issued from here. It is
+recorded as unexplained rather than guessed at.
+
+Its work is lost and has been re-queued. A direct push was refused with
+"Maximum batch CPU session count of 5 reached", so it was added to the
+background queue watcher, which retries every 10 minutes. The watcher
+handles this case correctly by accident of its design: a 404 matches none of
+RUNNING/QUEUED/COMPLETE, so it falls through to the push branch, and the cap
+message is treated as a wait rather than a failure.
+
+Separately, `kaggle kernels list --search` is unreliable for recently
+created private kernels: it returned 14 mycoamr kernels and omitted six that
+were RUNNING at that moment. Kernel existence must be checked by direct ref,
+not by searching. That is worth knowing before anyone concludes from a
+listing that a kernel is missing.
