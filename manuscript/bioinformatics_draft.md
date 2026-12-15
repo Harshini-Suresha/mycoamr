@@ -2,7 +2,8 @@
 
 **Article type:** Original Paper (recommended; Application Note is the
 fallback if length must be cut to ~2,600 words / 1 figure).
-**Status:** complete except `[PENDING]` items gated on DeepVariant (the
+**Status:** complete except `[PENDING]` items. Each is annotated with what
+unblocks it; none is blocked on analysis or writing. Gated on DeepVariant (the
 Kaggle kernel errored on all four isolates and must be re-run),
 availability/author items, and the Scott per-variant SMG protocol
 execution. The LOH atlas's highest-LOH windows also carry an unresolved
@@ -29,9 +30,11 @@ FungAMR records with full provenance. Calibration was measured on
 synthetic truth grids, empirical fits, and orthogonal callers; the
 serial-isolate buffering hypothesis was tested on a pre-registered
 42-isolate cohort.
-**Availability and Implementation:** Free under MIT at [PENDING: public
-URL]; Python >= 3.10, with a two-function R interface to the annotation entry point via reticulate, parity-tested in CI; archived at [PENDING:
-archive DOI]. Contact: [PENDING]
+**Availability and Implementation:** Free under MIT at [PENDING: public URL — blocked by
+project decision: the repository stays private until every open item is
+resolved. Not an oversight]; Python >= 3.10, with a two-function R interface to the annotation entry point via reticulate, parity-tested in CI; archived at [PENDING:
+archive DOI — blocked by the same decision; no DOI is minted
+while the repository is private]. Contact: [PENDING: author to supply; not filled in automatically]
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
 
@@ -143,7 +146,9 @@ phased pairs.
   endpoint is analysed separately per the deposited protocol; bulk
   heterozygosity replication reproduces the published Chr1 correlation
   (Pearson r = −0.251 vs published −0.25), verifying transcription.
-  Per-variant SMG analysis is `[PENDING: protocol execution]`.
+  Per-variant SMG analysis is `[PENDING: protocol execution — requires the
+Scott VCFs; scott-call-2 is running, scott-call-1 errored on ENA
+connectivity and scott-call-3 vanished from Kaggle and is re-queued]`.
 
 **Mappability withholding.** The merge counted a window as LOH in a run
 whenever that run carried no heterozygous call there, which in a repeat array
@@ -410,7 +415,8 @@ remain pending a VCF (Scott *ERG251* W145\* and Coste DSY348). Intervals on
 single-digit denominators remain wide and are reported with their counts.
 
 ## Acknowledgements / Funding / Competing interests
-[PENDING: author to complete]
+[PENDING: author to complete — author details and statements, not
+analysis]
 
 ## References
 - Ford CG et al. (2015) *eLife* — LOH and acquired fluconazole resistance in serial *C. albicans* isolates. doi:10.7554/eLife.00662
