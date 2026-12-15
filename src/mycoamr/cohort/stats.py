@@ -743,3 +743,100 @@ def audit_strata(
         confounded=tuple(sorted(confounded)),
         reasons=tuple(reasons),
     )
+
+
+def van_elteren(
+    strata: Sequence[Sequence[tuple[float, bool]]],
+) -> float:
+    """Van Elteren stratified Wilcoxon rank-sum statistic.
+
+    Each stratum is a sequence of ``(value, is_hom)``. Ranks are computed
+    *within* a stratum, so isolates carrying different substitutions are
+    never compared, and each stratum's rank sum is weighted by
+    ``1 / (n + 1)`` -- van Elteren's design-free weighting, which gives
+    small strata proportionally more influence than a plain pooled test and
+    is the standard choice when strata sizes vary for reasons unrelated to
+    the effect.
+
+    Returns the standardised statistic: positive means homozygous carriers
+    rank higher, which is the direction the buffering thesis predicts.
+    Returns NaN when no stratum carries both zygosities.
+    """
+    num = 0.0
+    var = 0.0
+    for stratum in strata:
+        n = len(stratum)
+        n_hom = sum(1 for _, hom in stratum if hom)
+        n_het = n - n_hom
+        if n < 2 or n_hom == 0 or n_het == 0:
+            continue
+        values = [v for v, _ in stratum]
+        ranks = _average_ranks(values)
+        w = 1.0 / (n + 1)
+        rank_sum = sum(r for r, (_, hom) in zip(ranks, stratum, strict=True) if hom)
+        expected = n_hom * (n + 1) / 2.0
+        # Tie-corrected variance of the rank sum.
+        tie_term = sum(t**3 - t for t in _tie_counts(values))
+        variance = (
+            n_hom * n_het / (12.0 * n * (n - 1)) * ((n**3 - n) - tie_term)
+            if n > 1
+            else 0.0
+        )
+        num += w * (rank_sum - expected)
+        var += w * w * variance
+    if var <= 0:
+        return float("nan")
+    return num / math.sqrt(var)
+
+
+def _average_ranks(values: Sequence[float]) -> list[float]:
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        shared = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = shared
+        i = j + 1
+    return ranks
+
+
+def _tie_counts(values: Sequence[float]) -> list[int]:
+    counts: dict[float, int] = {}
+    for v in values:
+        counts[v] = counts.get(v, 0) + 1
+    return [c for c in counts.values() if c > 1]
+
+
+def van_elteren_permutation_p(
+    strata: Sequence[Sequence[tuple[float, bool]]],
+    *,
+    iterations: int = 10_000,
+    seed: int = 20261215,
+) -> float:
+    """Two-sided p by permuting the zygosity label WITHIN each stratum.
+
+    The within-stratum restriction is what makes the null "zygosity is
+    unrelated to the outcome given the substitution" rather than the much
+    stronger, and wrong, "all isolates are exchangeable".
+    """
+    observed = van_elteren(strata)
+    if observed != observed:
+        return float("nan")
+    rng = random.Random(seed)
+    hits = 0
+    pools = [[v for v, _ in s] for s in strata]
+    labels = [[hom for _, hom in s] for s in strata]
+    for _ in range(iterations):
+        shuffled = []
+        for vals, labs in zip(pools, labels, strict=True):
+            perm = list(labs)
+            rng.shuffle(perm)
+            shuffled.append(list(zip(vals, perm, strict=True)))
+        s_star = van_elteren(shuffled)
+        if s_star == s_star and abs(s_star) >= abs(observed):
+            hits += 1
+    return (1 + hits) / (1 + iterations)

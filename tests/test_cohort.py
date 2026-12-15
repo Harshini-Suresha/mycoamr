@@ -1,5 +1,6 @@
 """Tests for the pre-registered cohort machinery."""
 
+import math
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,8 @@ from mycoamr.cohort.stats import (
     mixed_effects,
     permutation_p,
     spearman,
+    van_elteren,
+    van_elteren_permutation_p,
     wilson_interval,
 )
 from mycoamr.zygosity import LOHMap, PhaseReport
@@ -297,3 +300,77 @@ class TestAuditStrata:
         groups = {"a": "B", "b": "B"}
         audit = audit_strata(strata, groups, min_isolates=2)
         assert audit.confounded == ()
+
+
+class TestVanElteren:
+    """The v1.5 primary statistic.
+
+    Expected values are the standardised Mann-Whitney z, cross-checked
+    against scipy 1.18.1 at the time of writing; with a single stratum van
+    Elteren must reduce to exactly that.
+    """
+
+    def test_single_stratum_matches_standardised_rank_sum(self) -> None:
+        assert van_elteren(
+            [[(1.0, False), (2.0, False), (3.0, True), (4.0, True)]]
+        ) == pytest.approx(1.5491933384829668)
+        assert van_elteren(
+            [[(4.0, False), (1.0, True), (3.0, False), (2.0, True)]]
+        ) == pytest.approx(-1.5491933384829668)
+
+    def test_ties_are_corrected(self) -> None:
+        assert van_elteren(
+            [[(1.0, False), (1.0, True), (1.0, False), (2.0, True)]]
+        ) == pytest.approx(1.0)
+
+    def test_sign_follows_the_predicted_direction(self) -> None:
+        """Positive means homozygous ranks higher: the thesis's prediction."""
+        hom_high = [[(1.0, False), (2.0, False), (9.0, True), (8.0, True)]]
+        assert van_elteren(hom_high) > 0
+        hom_low = [[(9.0, False), (8.0, False), (1.0, True), (2.0, True)]]
+        assert van_elteren(hom_low) < 0
+
+    def test_strata_without_both_zygosities_are_skipped(self) -> None:
+        both = [(1.0, False), (2.0, False), (3.0, True), (4.0, True)]
+        only_het = [(5.0, False), (6.0, False)]
+        assert van_elteren([both, only_het]) == pytest.approx(van_elteren([both]))
+
+    def test_no_usable_stratum_is_nan(self) -> None:
+        assert math.isnan(van_elteren([[(1.0, False), (2.0, False)]]))
+        assert math.isnan(van_elteren([]))
+
+    def test_isolates_are_never_compared_across_strata(self) -> None:
+        """The property the design depends on.
+
+        Two strata on wildly different scales must give the same statistic
+        as two strata on the same scale, because only within-stratum ranks
+        are used. A pooled test would not have this property.
+        """
+        same_scale = [
+            [(1.0, False), (2.0, True)],
+            [(1.0, False), (2.0, True)],
+        ]
+        wild_scale = [
+            [(1.0, False), (2.0, True)],
+            [(1000.0, False), (2000.0, True)],
+        ]
+        assert van_elteren(same_scale) == pytest.approx(van_elteren(wild_scale))
+
+    def test_permutation_p_is_two_sided_and_bounded(self) -> None:
+        strata = [
+            [(1.0, False), (2.0, False), (3.0, True), (4.0, True)],
+            [(1.0, False), (2.0, False), (3.0, True), (4.0, True)],
+        ]
+        p = van_elteren_permutation_p(strata, iterations=200, seed=1)
+        assert 0.0 < p <= 1.0
+
+    def test_permutation_p_is_large_when_there_is_no_effect(self) -> None:
+        strata = [[(1.0, False), (2.0, True), (3.0, False), (4.0, True)]] * 3
+        p = van_elteren_permutation_p(strata, iterations=500, seed=7)
+        assert p > 0.2
+
+    def test_permutation_p_is_reproducible_for_a_seed(self) -> None:
+        strata = [[(1.0, False), (5.0, True), (2.0, False), (6.0, True)]] * 4
+        a = van_elteren_permutation_p(strata, iterations=300, seed=20261215)
+        b = van_elteren_permutation_p(strata, iterations=300, seed=20261215)
+        assert a == b
