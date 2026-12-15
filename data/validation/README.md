@@ -448,3 +448,28 @@ tools TP2/TN2), with no general performance claim for either tool.
 heterozygous panel genes resolved cis, 178 unresolved, **0 trans**.
 Prediction 2 therefore remains untested rather than refuted; closing it
 needs long-read-phased data, on which this script can be re-run as-is.
+
+## Plan hash mismatch after 2026-12-15 (expected, not tampering)
+
+`cohort_buffering.md` records plan SHA-256 `ad8eb5fe…`, which was the plan as
+it stood when that report was generated. `ANALYSIS_PLAN.md` on disk now
+hashes to `8703d143…`, because v1.5 and v1.6 were appended on 2026-12-15:
+the matched-substitution zygosity endpoint and the two verified McTaggart
+series. **A reader verifying the recorded hash against the current plan will
+see a mismatch, and should.** The mechanism is working as intended — it
+detects any divergence, including a legitimate one.
+
+What the mismatch does *not* mean is that the reported results were produced
+under a different plan than the one they claim. Both additions were committed
+*before* the isolates they govern were downloaded, which git shows and which
+was verified by absence at the time:
+
+- v1.5 governs 26 isolates from PRJNA689765, PRJNA664290 and PRJNA613282,
+  none of which had been called.
+- v1.6 governs the 4 McTaggart runs, likewise uncalled, and deliberately does
+  **not** touch `data/ford2015_cohort.tsv`, so the Ford-only primary endpoint
+  stays reproducible from its original manifest.
+
+Neither addition changes any analysis in the existing report. Reports will be
+regenerated against the v1.6 plan once the new VCFs exist, at which point the
+recorded hash becomes `8703d143…` and matches again.
