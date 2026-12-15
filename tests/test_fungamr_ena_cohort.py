@@ -11,10 +11,14 @@ from pathlib import Path
 import pytest
 
 from examples.build_fungamr_ena_cohort import (
+    COSTE_GROUPS,
+    build_coste_manifest,
     build_manifest,
     has_numeric_mic,
     is_ambiguous_numeric,
+    is_generic_short,
     is_placeholder,
+    is_pure_numeric,
     is_sc5314_family,
     load_fungamr_c_albicans,
     parse_mic,
@@ -108,16 +112,25 @@ def fungamr_file(tmp_path: Path) -> Path:
         # serial-candidate shape: two MICs, same drug, one strain
         _row(**{"strain_ID": "AMS1", "MIC": "1 µg/mL", "ID": "rec14"}),
         _row(**{"strain_ID": "AMS1", "MIC": "8 µg/mL", "ID": "rec15"}),
+        # sample_alias-route tokens (v2): Gong-style, Coste-style, numeric, generic
+        _row(**{"strain_ID": "F0122", "ID": "rec16"}),
+        _row(**{"strain_ID": "DSY732", "ID": "rec17"}),
+        _row(**{"strain_ID": "149", "ID": "rec18"}),
+        _row(**{"strain_ID": "P 4", "ID": "rec19"}),
     ]
     path = tmp_path / "fungamr_fixture.tsv"
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return path
 
 
-def _ena_run(accession: str, strain: str, study: str = "PRJTEST") -> dict[str, str]:
+def _ena_run(
+    accession: str, strain: str, study: str = "PRJTEST", alias: str = ""
+) -> dict[str, str]:
     return {
         "run_accession": accession,
         "strain": strain,
+        "sample_accession": "",
+        "sample_alias": alias,
         "study_accession": study,
         "scientific_name": "Candida albicans",
         "library_layout": "PAIRED",
@@ -139,6 +152,10 @@ def ena_runs() -> list[dict[str, str]]:
         _ena_run("SRR006", "AMS1"),
         _ena_run("SRR007", "AMS1"),  # second run -> serial shape
         _ena_run("SRR008", "ND"),  # placeholder in ENA too: never matched
+        _ena_run("SRR011", "", alias="F0122"),  # Gong-style: alias only
+        _ena_run("SRR012", "SC5314", alias="DSY732"),  # Coste/GWAS-style
+        _ena_run("SRR013", "", alias="149"),  # pure numeric, alias only
+        _ena_run("SRR014", "", alias="P4"),  # generic short, alias only
     ]
 
 
@@ -187,19 +204,27 @@ class TestTokenRules:
         assert is_ambiguous_numeric("24")
         assert not is_ambiguous_numeric("412")
         assert not is_ambiguous_numeric("19A")
+        assert is_pure_numeric("149")
+        assert not is_pure_numeric("F0122")
+
+    def test_generic_short(self):
+        assert is_generic_short("P 4")
+        assert is_generic_short("P4")
+        assert not is_generic_short("DSY732")
+        assert not is_generic_short("F0122")
 
 
 class TestSizing:
     def test_section_4a_counting_rules_on_fixture(self, fungamr_file):
         fung = load_fungamr_c_albicans(fungamr_file)
-        assert fung["total_rows"] == 15
+        assert fung["total_rows"] == 19
         # every row except "Not determined" carries a number somewhere
-        assert fung["numeric_mic_rows"] == 14
+        assert fung["numeric_mic_rows"] == 18
         # minus strain_ID == "nan" (rec5); placeholders still count here,
         # exactly as in §4a's 6,031
-        assert fung["numeric_mic_with_strain_rows"] == 13
+        assert fung["numeric_mic_with_strain_rows"] == 17
         # C. albicans only: rec13 (A. fumigatus) excluded
-        assert fung["c_albicans_rows"] == 12
+        assert fung["c_albicans_rows"] == 16
 
 
 class TestJoin:
@@ -220,6 +245,21 @@ class TestJoin:
         assert by_run["SRR004"]["fungamr_strain_tokens"] == "ATCC90029"
         assert by_run["SRR005"]["classification"] == "ambiguous_numeric_label"
 
+        # sample_alias route: Gong-style F-code, strain field blank
+        assert by_run["SRR011"]["classification"] == "candidate_new"
+        assert by_run["SRR011"]["match_route"] == "sample_alias"
+        assert by_run["SRR011"]["ena_strain_label"] == ""
+        # Coste/GWAS-style: strain field says SC5314, alias is the DSY code;
+        # must not be classified as the reference strain
+        assert by_run["SRR012"]["classification"] == "candidate_new"
+        assert (
+            "ena_strain_field_is_sc5314_but_sample_alias_matches_token"
+            in (by_run["SRR012"]["caution"])
+        )
+        # pure-numeric alias-only and generic-short tokens stay ambiguous
+        assert by_run["SRR013"]["classification"] == "ambiguous_numeric_label"
+        assert by_run["SRR014"]["classification"] == "ambiguous_numeric_label"
+
         # placeholders are never matched, even if ENA carries the label
         assert "SRR008" not in by_run
 
@@ -236,8 +276,8 @@ class TestJoin:
         # singletons are not serial candidates
         assert by_run["SRR004"]["serial_series_candidate"] == "false"
         assert summary["classification_key_counts"] == {
-            "ambiguous_numeric_label": 1,
-            "candidate_new": 2,
+            "ambiguous_numeric_label": 3,
+            "candidate_new": 4,
             "ford_overlap": 2,
             "reference_sc5314": 1,
         }
@@ -245,6 +285,27 @@ class TestJoin:
     def test_unmatched_strains_produce_no_rows(self, fungamr_file, ena_runs):
         manifest, _ = build_manifest(fungamr_file, ena_runs, ford_runs=set())
         assert {r["strain_key"] for r in manifest}.isdisjoint({"9999", "8888"})
+
+
+class TestCosteManifest:
+    def test_groups_transcribed_five_by_three(self):
+        assert len(COSTE_GROUPS) == 15
+        assert {g["group"] for g in COSTE_GROUPS} == {"A", "B", "C", "D", "E"}
+
+    def test_runs_joined_by_dsy_alias_mics_carried(self):
+        ena = [
+            _ena_run("SRR100", "SC5314", alias="DSY731"),
+            _ena_run("SRR101", "SC5314", alias="DSY732"),
+            _ena_run("SRR102", "SC5314", alias="DSY735"),
+        ]
+        rows = build_coste_manifest(ena)
+        by_strain = {r["strain_dsy"]: r for r in rows}
+        assert by_strain["DSY731"]["run_accession"] == "SRR100"
+        assert by_strain["DSY732"]["fluconazole_mic_ug_ml"] == "16"
+        assert by_strain["DSY735"]["role"] == "resistant"
+        # groups D/E isolates have no ENA run in this fixture
+        assert by_strain["DSY3534"]["run_accession"] == ""
+        assert "no_ena_wgs_run_found" in by_strain["DSY3534"]["caution"]
 
 
 @pytest.mark.skipif(

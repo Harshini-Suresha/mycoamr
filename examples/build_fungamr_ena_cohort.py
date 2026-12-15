@@ -11,6 +11,14 @@ with **two or more runs and two or more distinct MICs for the same drug**
 (a series), as opposed to a singleton isolate with one MIC (cross-sectional,
 confounded by strain background — the design §4a rejects).
 
+Runs are matched on the ENA run's ``strain`` field **and** its
+``sample_alias`` field (`match_route` per row). The alias route matters:
+Gong et al. 2023 (PRJNA689765, 370 runs) and the Sanglard-lab GWAS
+(PRJNA1264048) store the paper's isolate codes only in ``sample_alias`` —
+the strain-field-only join misses them entirely. Conversely, the GWAS
+study labels its runs' strain field ``SC5314`` even where the alias is a
+clinical DSY code; the alias, when it matches the FungAMR token, wins.
+
 Classifications, assigned in this order:
 
 - ``placeholder`` — the FungAMR strain token is not an identifier at all
@@ -20,11 +28,21 @@ Classifications, assigned in this order:
   reference strain is the mapping target, not an isolate.
 - ``ford_overlap`` — the matched ENA run is already in
   ``data/ford2015_cohort.tsv``. Not new data.
-- ``ambiguous_numeric_label`` — a purely numeric token of ≤2 digits
-  (``8``, ``14``, ``19``, …). Such labels collide across unrelated studies,
-  so a string match is not evidence the same isolate was sequenced.
+- ``ambiguous_numeric_label`` — a ≤2-digit pure-numeric token (``8``,
+  ``14``, …), a pure-numeric token matched only via ``sample_alias``, or a
+  generic one-letter-one-digit token (``P4``). Such labels collide across
+  unrelated studies — Goldman 2004's Brazilian/AIDS isolates (``8``,
+  ``14``, ``19``, …) are not PRJNA991137's vulvovaginal isolates numbered
+  1–24 — so a string match is not evidence the same isolate was sequenced.
 - ``candidate_new`` — a distinctive token matching an ENA WGS run and not
   already in the Ford cohort.
+
+This script also writes ``data/coste2007_cohort.tsv``: Coste et al. 2007
+(PMC2043391, Tables 1–2) describe five groups of *related* clinical
+isolates (susceptible progenitor + azole-resistant derivatives, TAC1 LOH
+mechanisms). Their DSY codes are transcribed there with fluconazole MICs
+and joined to ENA runs by ``sample_alias`` — a group-level series that
+the per-token test above cannot see (each isolate is its own token).
 
 Licensing: FungAMR is CC BY-NC-ND 4.0 (see
 ``mycoamr.databases.fungamr``). The raw file is read from the user's own
@@ -59,6 +77,8 @@ ENA_QUERY = 'tax_eq(5476) AND library_strategy="WGS"'
 ENA_FIELDS = [
     "run_accession",
     "strain",
+    "sample_accession",
+    "sample_alias",
     "study_accession",
     "scientific_name",
     "library_layout",
@@ -125,9 +145,18 @@ def is_sc5314_family(token: str) -> bool:
 
 
 def is_ambiguous_numeric(token: str) -> bool:
-    """≤2-digit all-numeric labels collide across studies; 3+ digits don't (as easily)."""
+    """≤2-digit all-numeric labels collide across studies."""
     stripped = token.strip()
     return stripped.isdigit() and len(stripped) <= 2
+
+
+def is_pure_numeric(token: str) -> bool:
+    return token.strip().isdigit()
+
+
+def is_generic_short(token: str) -> bool:
+    """One letter + one digit after normalisation (``P 4`` → ``P4``)."""
+    return re.fullmatch(r"[A-Z][0-9]", strain_key(token)) is not None
 
 
 def load_fungamr_c_albicans(path: Path) -> dict:
@@ -243,17 +272,35 @@ def build_manifest(
     fung = load_fungamr_c_albicans(fungamr_path)
     by_key: dict[str, dict[str, object]] = fung.pop("by_key")  # type: ignore[assignment]
 
-    ena_by_key: dict[str, list[dict[str, str]]] = defaultdict(list)
+    # Index runs by normalised strain field and by normalised sample
+    # alias separately; a run matching both is reported once (route=both).
+    ena_by_key: dict[str, dict[str, list[dict[str, str]]]] = defaultdict(
+        lambda: {"strain": [], "sample_alias": []}
+    )
     for run in ena_runs:
         label = (run.get("strain") or "").strip()
         if label:
-            ena_by_key[strain_key(label)].append(run)
+            ena_by_key[strain_key(label)]["strain"].append(run)
+        alias = (run.get("sample_alias") or "").strip()
+        if alias:
+            ena_by_key[strain_key(alias)]["sample_alias"].append(run)
 
     manifest: list[dict[str, str]] = []
     matched_keys: set[str] = set()
     placeholder_keys = {
         k for k in by_key if all(is_placeholder(t) for t in by_key[k]["tokens"])
     }  # type: ignore[arg-type]
+
+    # A run whose sample_alias matches a non-SC5314 FungAMR token is
+    # claimed by that identity — even if its strain field says SC5314
+    # (the Sanglard GWAS study does exactly this). Claimed runs must not
+    # also appear as reference_sc5314 rows under the SC5314 key.
+    alias_claimed: set[str] = set()
+    for key, routes in ena_by_key.items():
+        if key in by_key and key not in placeholder_keys and not is_sc5314_family(key):
+            alias_claimed.update(
+                r["run_accession"].strip() for r in routes["sample_alias"]
+            )
 
     for key in sorted(by_key):
         if key in placeholder_keys or key not in ena_by_key:
@@ -265,12 +312,24 @@ def build_manifest(
         per_drug = _distinct_mics_per_drug(rows)
         # The reference strain trivially has many runs and MICs; it is the
         # mapping target, never a serial candidate.
+        # merge the two routes, remembering which matched
+        runs_by_accession: dict[str, tuple[dict[str, str], set[str]]] = {}
+        for route in ("strain", "sample_alias"):
+            for run in ena_by_key[key][route]:
+                acc = run["run_accession"].strip()
+                if is_sc5314_family(key) and acc in alias_claimed:
+                    continue
+                if acc in runs_by_accession:
+                    runs_by_accession[acc][1].add(route)
+                else:
+                    runs_by_accession[acc] = (run, {route})
         serial_candidate = (
             not is_sc5314_family(tokens[0])
-            and len(ena_by_key[key]) >= 2
+            and len(runs_by_accession) >= 2
             and any(len(values) >= 2 for values in per_drug.values())
         )
-        for run in ena_by_key[key]:
+        for run, routes in runs_by_accession.values():
+            match_route = "+".join(sorted(routes))
             cautions: list[str] = []
             if is_sc5314_family(tokens[0]):
                 classification = "reference_sc5314"
@@ -278,13 +337,34 @@ def build_manifest(
             elif run["run_accession"].strip() in ford_runs:
                 classification = "ford_overlap"
                 cautions.append("run_already_in_ford2015_cohort")
-            elif all(is_ambiguous_numeric(t) for t in tokens):
+            elif (
+                all(is_ambiguous_numeric(t) for t in tokens)
+                or all(is_generic_short(t) for t in tokens)
+                or (
+                    routes == {"sample_alias"}
+                    and all(is_pure_numeric(t) for t in tokens)
+                )
+            ):
                 classification = "ambiguous_numeric_label"
                 cautions.append(
-                    "short_numeric_label_collides_across_studies_unverified"
+                    "numeric_or_generic_label_collides_across_studies_unverified"
                 )
             else:
                 classification = "candidate_new"
+            if routes == {"sample_alias"}:
+                cautions.append("matched_via_sample_alias_not_strain_field")
+            if is_sc5314_family(run.get("strain", "")) and not is_sc5314_family(
+                tokens[0]
+            ):
+                cautions.append(
+                    "ena_strain_field_is_sc5314_but_sample_alias_matches_token"
+                )
+            if (
+                classification == "reference_sc5314"
+                and (run.get("sample_alias") or "").strip()
+                and strain_key(run["sample_alias"]) != key
+            ):
+                cautions.append("sample_alias_differs_from_strain_field")
             if len(tokens) > 1:
                 cautions.append("multiple_fungamr_token_spellings_same_key")
             if run.get("library_layout", "").strip() != "PAIRED":
@@ -297,6 +377,8 @@ def build_manifest(
                 {
                     "run_accession": run["run_accession"].strip(),
                     "ena_strain_label": run.get("strain", "").strip(),
+                    "ena_sample_alias": run.get("sample_alias", "").strip(),
+                    "match_route": match_route,
                     "strain_key": key,
                     "fungamr_strain_tokens": ";".join(tokens),
                     "classification": classification,
@@ -345,7 +427,227 @@ def build_manifest(
             if r["classification"] == "candidate_new"
         }
     )
+    fung["match_route_counts"] = dict(
+        sorted(Counter(r["match_route"] for r in manifest).items())
+    )
     return manifest, fung
+
+
+# Coste et al. 2007 (Eukaryot Cell, doi:10.1128/ec.00151-07; PMC2043391),
+# Tables 1-2: five groups of related clinical isolates. Within each
+# group the first strain listed is the azole-susceptible progenitor and
+# the others are resistant derivatives. TAC1/ERG11 columns are the
+# paper's stated mechanisms, transcribed only where the table is explicit.
+COSTE_GROUPS: list[dict[str, str]] = [
+    # group, dsy, alternate label, FLC MIC (µg/mL) as printed, role, origin/ref, TAC1, ERG11
+    {
+        "group": "A",
+        "strain": "DSY731",
+        "alt": "",
+        "mic": "0.125",
+        "role": "susceptible",
+        "origin": "CHUV",
+        "tac1": "wild_type",
+        "erg11": "",
+    },
+    {
+        "group": "A",
+        "strain": "DSY732",
+        "alt": "",
+        "mic": "16",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_dM677",
+        "erg11": "",
+    },
+    {
+        "group": "A",
+        "strain": "DSY735",
+        "alt": "",
+        "mic": "32",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_dM677",
+        "erg11": "",
+    },
+    {
+        "group": "B",
+        "strain": "DSY347",
+        "alt": "C33",
+        "mic": "0.25",
+        "role": "susceptible",
+        "origin": "CHUV",
+        "tac1": "wild_type",
+        "erg11": "",
+    },
+    {
+        "group": "B",
+        "strain": "DSY348",
+        "alt": "C82",
+        "mic": "16",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_A736V",
+        "erg11": "S405F",
+    },
+    {
+        "group": "B",
+        "strain": "DSY289",
+        "alt": "C26",
+        "mic": ">128",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_A736V",
+        "erg11": "S405F,Y132H",
+    },
+    {
+        "group": "C",
+        "strain": "DSY2321",
+        "alt": "",
+        "mic": "0.25",
+        "role": "susceptible",
+        "origin": "CHUV",
+        "tac1": "wild_type",
+        "erg11": "S405F",
+    },
+    {
+        "group": "C",
+        "strain": "DSY2322",
+        "alt": "",
+        "mic": "16",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_G980E",
+        "erg11": "S405F",
+    },
+    {
+        "group": "C",
+        "strain": "DSY2323",
+        "alt": "",
+        "mic": "32",
+        "role": "resistant",
+        "origin": "CHUV",
+        "tac1": "hyperactive_G980E",
+        "erg11": "S405F",
+    },
+    {
+        "group": "D",
+        "strain": "DSY3534",
+        "alt": "isolate1",
+        "mic": "0.125",
+        "role": "susceptible",
+        "origin": "ref56",
+        "tac1": "wild_type",
+        "erg11": "",
+    },
+    {
+        "group": "D",
+        "strain": "DSY3548",
+        "alt": "isolate16",
+        "mic": "64",
+        "role": "resistant",
+        "origin": "ref56",
+        "tac1": "hyperactive_A736V+_dL962-N969",
+        "erg11": "R467K",
+    },
+    {
+        "group": "D",
+        "strain": "DSY3549",
+        "alt": "isolate17",
+        "mic": "64",
+        "role": "resistant",
+        "origin": "ref56",
+        "tac1": "hyperactive_A736V+_dL962-N969",
+        "erg11": "R467K",
+    },
+    {
+        "group": "E",
+        "strain": "DSY3553",
+        "alt": "T118",
+        "mic": "0.125",
+        "role": "susceptible",
+        "origin": "ref12",
+        "tac1": "wild_type",
+        "erg11": "",
+    },
+    {
+        "group": "E",
+        "strain": "DSY3565",
+        "alt": "D8-168",
+        "mic": "4",
+        "role": "resistant",
+        "origin": "ref12",
+        "tac1": "hyperactive_T225A",
+        "erg11": "",
+    },
+    {
+        "group": "E",
+        "strain": "DSY3554",
+        "alt": "D8-330",
+        "mic": "4",
+        "role": "resistant",
+        "origin": "ref12",
+        "tac1": "hyperactive_T225A",
+        "erg11": "",
+    },
+]
+
+COSTE_FIELDS = [
+    "group",
+    "strain_dsy",
+    "alternate_label",
+    "role",
+    "fluconazole_mic_ug_ml",
+    "mic_source",
+    "origin_or_reference",
+    "tac1",
+    "erg11_mutation",
+    "run_accession",
+    "study_accession",
+    "ena_sample_alias",
+    "library_layout",
+    "instrument_platform",
+    "base_count",
+    "caution",
+]
+
+
+def build_coste_manifest(ena_runs: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Coste 2007 groups joined to ENA WGS runs by ``sample_alias``."""
+    by_alias: dict[str, dict[str, str]] = {}
+    for run in ena_runs:
+        alias = (run.get("sample_alias") or "").strip()
+        if alias:
+            by_alias[strain_key(alias)] = run
+
+    rows: list[dict[str, str]] = []
+    for entry in COSTE_GROUPS:
+        run = by_alias.get(strain_key(entry["strain"]))
+        cautions: list[str] = []
+        if run is None:
+            cautions.append("no_ena_wgs_run_found_by_sample_alias_2026-12-15")
+        row = {
+            "group": entry["group"],
+            "strain_dsy": entry["strain"],
+            "alternate_label": entry["alt"],
+            "role": entry["role"],
+            "fluconazole_mic_ug_ml": entry["mic"],
+            "mic_source": "Coste et al. 2007 Table 2 (PMC2043391)",
+            "origin_or_reference": entry["origin"],
+            "tac1": entry["tac1"],
+            "erg11_mutation": entry["erg11"],
+            "run_accession": run["run_accession"].strip() if run else "",
+            "study_accession": run.get("study_accession", "").strip() if run else "",
+            "ena_sample_alias": run.get("sample_alias", "").strip() if run else "",
+            "library_layout": run.get("library_layout", "").strip() if run else "",
+            "instrument_platform": run.get("instrument_platform", "").strip()
+            if run
+            else "",
+            "base_count": run.get("base_count", "").strip() if run else "",
+            "caution": ";".join(cautions),
+        }
+        rows.append(row)
+    return rows
 
 
 def _sha256(path: Path) -> str:
@@ -359,6 +661,8 @@ def _sha256(path: Path) -> str:
 MANIFEST_FIELDS = [
     "run_accession",
     "ena_strain_label",
+    "ena_sample_alias",
+    "match_route",
     "strain_key",
     "fungamr_strain_tokens",
     "classification",
@@ -380,12 +684,23 @@ def render_markdown(summary: dict[str, object]) -> str:
     keys = summary["classification_key_counts"]  # type: ignore[assignment]
     serial = summary["serial_series_candidates"]
     new_studies = ", ".join(summary["candidate_new_studies"])  # type: ignore[arg-type]
+    coste_complete = summary.get("coste_complete_groups", [])
+    coste_with_runs = summary.get("coste_isolates_with_runs", 0)
     verdict = (
-        "No matched strain is a serial-series candidate (≥2 runs and ≥2 "
-        "distinct MICs for one drug), so this route yields no new clonal "
-        "series for the §4a design. The genuinely new matches are "
-        "cross-sectional singletons, which that design rejects as "
-        "confounded by strain background."
+        "At the per-token level no strain is a serial candidate (≥2 runs "
+        "and ≥2 distinct MICs for one drug): each matched isolate has one "
+        "run and one MIC per drug. **At the group level the route is "
+        "positive.** Coste et al. 2007 describe five groups of related "
+        "clinical isolates; "
+        f"{coste_with_runs} of their 15 isolates have ENA WGS runs "
+        f"(complete groups: {', '.join(coste_complete) if coste_complete else 'none'}), "
+        "in PRJNA1264048 under their DSY sample aliases (the runs' ENA "
+        "strain field misleadingly reads SC5314). Groups A–C are usable "
+        "susceptible→resistant related-isolate series with fluconazole "
+        "MICs from the paper (Table 2) — see `data/coste2007_cohort.tsv`. "
+        "Groups D and E have no ENA WGS run under their DSY codes. "
+        "The remaining genuinely new matches (Gong 2023 F-codes in "
+        "PRJNA689765; AMS/ATCC singletons) are cross-sectional."
         if not serial
         else f"Serial-series candidates found: {', '.join(serial)}."
     )
@@ -433,13 +748,16 @@ keys such as `ND`/`Variable` were never candidates):
 - `ford_overlap` — runs already in `data/ford2015_cohort.tsv` (the FungAMR
   rows for these strains come from Perea et al. 2001, whose isolate
   numbers Ford et al. later sequenced). Not new data.
-- `ambiguous_numeric_label` — ≤2-digit numeric tokens matched in
-  PRJNA991137 (a vulvovaginal-recurrence study whose isolates are also
-  numbered 1–24). A string match here is not evidence of the same isolate;
-  excluded pending verification against the source papers
-  (Goldman 2004 / Desnos-Ollivier 2008).
+- `ambiguous_numeric_label` — ≤2-digit numeric tokens, pure-numeric
+  tokens matched only via `sample_alias`, or generic `P4`-style tokens.
+  Verified as collisions, not matches: Goldman 2004's isolates are from
+  Brazilian AIDS patients and Desnos-Ollivier 2008's from the French
+  reference centre, whereas PRJNA991137's numbered isolates are from a
+  vulvovaginal-recurrence study. Excluded.
 - `candidate_new` — distinctive tokens with an ENA WGS run, not in Ford
-  (studies: {new_studies or "none"}).
+  (studies: {new_studies or "none"}). Includes `sample_alias`-only
+  matches such as Gong 2023's F-codes (PRJNA689765 — the same paper as
+  the FungAMR rows) and Coste 2007's DSY732/DSY735.
 
 ## Serial-series assessment
 
@@ -449,9 +767,16 @@ distinct MICs for the same drug in FungAMR. Candidates:
 
 {verdict}
 
+Also note Siikala et al. 2010 (PMID 20876623): FungAMR itself encodes a
+serial cohort (`Patient1_2001`→`Patient1_2004`, Patient2/4/5/6/7/8
+series with MICs), but no ENA runs exist under those labels — serial in
+the database, unsequenced in the archive. The Coste groups below are
+the sequenced counterpart.
+
 Per-run detail, cautions (non-paired/non-Illumina, multi-value MICs,
-multiple token spellings) and FungAMR provenance are in
-`data/fungamr_ena_cohort.tsv`.
+strain-field/sample-alias disagreements) and FungAMR provenance are in
+`data/fungamr_ena_cohort.tsv`; Coste et al. 2007 groups with MICs are
+in `data/coste2007_cohort.tsv`.
 
 ## Reproduce
 
@@ -487,6 +812,9 @@ def main() -> int:
         type=Path,
         default=Path("data/validation/fungamr_ena_cohort.json"),
     )
+    parser.add_argument(
+        "--coste-out", type=Path, default=Path("data/coste2007_cohort.tsv")
+    )
     args = parser.parse_args()
 
     fungamr_path = args.fungamr or fungamr.fetch()
@@ -500,6 +828,16 @@ def main() -> int:
 
     ford_runs = load_run_accessions(args.ford_manifest)
     manifest, summary = build_manifest(fungamr_path, ena_runs, ford_runs=ford_runs)
+    coste_rows = build_coste_manifest(ena_runs)
+    coste_by_group: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in coste_rows:
+        coste_by_group[row["group"]].append(row)
+    summary["coste_isolates_with_runs"] = sum(
+        1 for r in coste_rows if r["run_accession"]
+    )
+    summary["coste_complete_groups"] = sorted(
+        g for g, rows in coste_by_group.items() if all(r["run_accession"] for r in rows)
+    )
     summary.update(
         {
             "fetched_at": datetime.now(UTC).date().isoformat(),
@@ -517,11 +855,16 @@ def main() -> int:
         writer = csv.DictWriter(fh, fieldnames=MANIFEST_FIELDS, delimiter="\t")
         writer.writeheader()
         writer.writerows(manifest)
+    args.coste_out.parent.mkdir(parents=True, exist_ok=True)
+    with args.coste_out.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=COSTE_FIELDS, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(coste_rows)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(render_markdown(summary), encoding="utf-8")
     args.summary_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(render_markdown(summary))
-    print(f"wrote {args.out}, {args.report} and {args.summary_json}")
+    print(f"wrote {args.out}, {args.coste_out}, {args.report} and {args.summary_json}")
     return 0
 
 

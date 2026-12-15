@@ -154,26 +154,36 @@ route yields roughly 29 isolates and 38 runs. Many of the 49 papers predate
 routine whole-genome sequencing and only ever Sanger-sequenced ERG11. Not a
 cohort.
 
-> **Addendum, 15 December 2026 — the join, actually run**
-> (`examples/build_fungamr_ena_cohort.py`; manifest
-> `data/fungamr_ena_cohort.tsv`, report
+> **Addendum, 15 December 2026 — the join, actually run, then widened**
+> (`examples/build_fungamr_ena_cohort.py`; manifests
+> `data/fungamr_ena_cohort.tsv` and `data/coste2007_cohort.tsv`, report
 > `data/validation/fungamr_ena_cohort.md`). The FungAMR side reproduces
 > §4a exactly on the pinned `FungAMR_070425` release (31,300 / 6,031 /
-> 1,093 / 290 strains / 49 papers). Against live ENA *C. albicans* WGS
-> runs (4,508 today; 1,208 with strain exactly `SC5314`), 34 normalised
-> strain keys match: 1 reference (SC5314, 1,208 runs), **15 already in
-> the Ford cohort** (their FungAMR rows are Perea et al. 2001)
-> and 8 short numeric labels (≤2 digits) matched in PRJNA991137, where
-> the same integers almost certainly denote different vulvovaginal
-> isolates — flagged `ambiguous_numeric_label`, not counted. That
-> leaves **10 genuinely new singletons** (5 AMS strains, PRJNA613282;
-> 5 ATCC catalog strains, PRJNA664290). **None is a serial-series
-> candidate** (≥2 runs and ≥2 distinct MICs for one drug), so this
-> route still yields no clonal series for the §4a design — confirmed,
-> not just sized. The 10 singletons are cross-sectional and would be
-> confounded by strain background; do not spend sequencing on them for
-> the primary test. Recommendation unchanged: Scott replication first;
-> revisit only if it stalls.
+> 1,093 / 290 strains / 49 papers). Joining on ENA's run `strain` field
+> **and** `sample_alias` against live *C. albicans* WGS runs matches 62
+> normalised keys: 1 reference (SC5314), **15 already in the Ford
+> cohort** (Perea et al. 2001 rows), 13 `ambiguous_numeric_label` keys
+> (verified collisions: Goldman 2004's Brazilian/AIDS isolates and
+> Desnos-Ollivier 2008's French isolates are not PRJNA991137's
+> vulvovaginal isolates numbered 1–24), and **33 `candidate_new` keys**
+> (Gong 2023's 16 F-codes in PRJNA689765 — same paper as the FungAMR
+> rows, invisible to strain-field-only joining — plus AMS/ATCC
+> singletons and 5 Avramovska decimal-line aliases). Per-token, still
+> no serial candidate. **At group level the route is positive:**
+> Coste et al. 2007 describe five groups of related clinical isolates
+> (susceptible progenitor → TAC1-LOH resistant derivatives); groups
+> A–C (9 isolates, FLC MICs 0.125→16→32, 0.25→16→>128 and 0.25→16→32
+> µg/mL) have paired-Illumina WGS runs in PRJNA1264048 under their DSY
+> sample aliases, although those runs' ENA strain field misleadingly
+> reads SC5314. Groups D–E have no ENA run under their DSY codes.
+> Siikala et al. 2010 is also serial in FungAMR itself
+> (`Patient1_2001`→`Patient1_2004`, etc.) but has no ENA runs.
+> Recommendation: run the Coste A–C groups through the same
+> `zygosity.compare` pipeline as a related-isolate replication beside
+> Ford (post hoc — Coste's TAC1-LOH mechanism is the paper's own
+> finding, so treat concordance as validation of the instrument, not
+> as independent confirmation of §4a prediction 1); Scott remains the
+> pre-registered independent replication.
 
 **The study route works, because the archive carries the paper's own
 labels.** Ford et al. 2015 is PRJNA257929, and each run's `strain` field

@@ -279,6 +279,166 @@ def synthetic_trans_calibration(
     return results
 
 
+def trans_probability_model(
+    distance_bp: float,
+    steps: int,
+    *,
+    q: float = 0.0,
+    block_bp: float | None = None,
+    asymptote: float = 0.5,
+) -> float:
+    """P(trans) under the reference-block switch model.
+
+    A pair of heterozygous sites is trans when an odd number of
+    reference-matching block switches falls between them. Switches are
+    modelled two ways at once: per heterozygous-site step (probability
+    ``q`` per step, survival factor ``1 - 2q`` per step) and per base
+    pair (Poisson switches with mean block length ``block_bp``,
+    survival ``exp(-2d / block_bp)``). Either can be switched off
+    (``q = 0`` / ``block_bp=None``); with both off the probability is
+    the flat asymptote's complement, 0. At large distance/steps the
+    probability tends to ``asymptote`` (0.5: independence).
+    """
+    if steps < 0:
+        raise ValueError(f"steps must be >= 0, got {steps!r}")
+    if distance_bp < 0:
+        raise ValueError(f"distance_bp must be >= 0, got {distance_bp!r}")
+    if not 0.0 <= q <= 0.5:
+        raise ValueError(f"q must be in [0, 0.5], got {q!r}")
+    if block_bp is not None and block_bp <= 0:
+        raise ValueError(f"block_bp must be positive, got {block_bp!r}")
+    _validate = asymptote
+    if not 0.0 <= _validate <= 1.0:
+        raise ValueError(f"asymptote must be in [0, 1], got {asymptote!r}")
+    survival = (1.0 - 2.0 * q) ** steps
+    if block_bp is not None:
+        survival *= math.exp(-2.0 * float(distance_bp) / block_bp)
+    return asymptote * (1.0 - survival)
+
+
+def _binomial_loglik(groups: list[tuple[float, int, int, int]], prob) -> float:
+    """Log-likelihood of trans counts under ``prob(distance, steps)``."""
+    total = 0.0
+    for dist, steps, cis, trans in groups:
+        p = min(max(prob(dist, steps), 1e-9), 1.0 - 1e-9)
+        total += trans * math.log(p) + cis * math.log(1.0 - p)
+    return total
+
+
+def _fit_1d(objective, lo: float, hi: float, rounds: int = 6) -> tuple[float, float]:
+    """Grid-zoom maximisation of ``objective(x) -> loglik`` on [lo, hi]."""
+    best_x, best_ll = lo, objective(lo)
+    for _ in range(rounds):
+        span = hi - lo
+        for i in range(41):
+            x = lo + span * i / 40.0
+            ll = objective(x)
+            if ll > best_ll:
+                best_x, best_ll = x, ll
+        step = span / 40.0
+        lo, hi = max(lo, best_x - step), min(hi, best_x + step)
+        if hi - lo < 1e-12:
+            break
+    return best_x, best_ll
+
+
+def fit_trans_switch_models(records) -> dict[str, object]:
+    """Fit flat / per-step / per-bp / both switch models to measured pairs.
+
+    ``records`` are aggregated pair counts as written by
+    ``examples/measure_trans_prior.py``: mappings with ``distance_bp``,
+    ``steps``, ``cis`` and ``trans`` verdict counts (or 4-tuples in that
+    order). Only resolved pairs (cis/trans verdicts) enter the fit;
+    ambiguous/insufficient pairs are counted in the report but excluded,
+    as they carry no verdict. Models are compared by AIC on the same
+    records. The per-step and per-bp models hold the asymptote at 0.5
+    (independence), so their parameter counts are 1 and 2 respectively.
+    """
+    groups: list[tuple[float, int, int, int]] = []
+    n_pairs = n_ambiguous = n_insufficient = 0
+    for record in records:
+        if isinstance(record, dict):
+            dist = float(record["distance_bp"])
+            steps = int(record["steps"])
+            cis = int(record["cis"])
+            trans = int(record["trans"])
+            n_ambiguous += int(record.get("ambiguous", 0))
+            n_insufficient += int(record.get("insufficient", 0))
+        else:
+            dist, steps, cis, trans = record
+            dist, steps, cis, trans = float(dist), int(steps), int(cis), int(trans)
+        if cis + trans:
+            groups.append((dist, steps, cis, trans))
+            n_pairs += cis + trans
+    if n_pairs == 0:
+        raise ValueError("no resolved cis/trans pairs to fit")
+
+    total_trans = sum(g[3] for g in groups)
+    flat_p = total_trans / n_pairs
+    flat_ll = _binomial_loglik(groups, lambda _d, _k: flat_p)
+
+    def step_ll(q: float) -> float:
+        return _binomial_loglik(
+            groups, lambda d, k: trans_probability_model(d, k, q=q)
+        )
+
+    def bp_ll(log_block: float) -> float:
+        block = math.exp(log_block)
+        return _binomial_loglik(
+            groups, lambda d, k: trans_probability_model(d, k, block_bp=block)
+        )
+
+    q_only, step_ll_best = _fit_1d(step_ll, 0.0, 0.49)
+    log_block_only, bp_ll_best = _fit_1d(bp_ll, math.log(5.0), math.log(1e6), rounds=5)
+    block_only = math.exp(log_block_only)
+
+    # Joint fit by coordinate refinement (each conditional fit is 1-D).
+    def _ll_at(q_value: float, block_value: float) -> float:
+        return _binomial_loglik(
+            groups,
+            lambda d, k: trans_probability_model(d, k, q=q_value, block_bp=block_value),
+        )
+
+    q_joint, block_joint = q_only, block_only
+    joint_ll = -math.inf
+    for _ in range(4):
+        q_joint, joint_ll = _fit_1d(
+            lambda q, _bb=block_joint: _ll_at(q, _bb),
+            0.0,
+            0.49,
+            rounds=4,
+        )
+        log_block_joint, joint_ll = _fit_1d(
+            lambda lb, _q=q_joint: _ll_at(_q, math.exp(lb)),
+            math.log(5.0),
+            math.log(1e6),
+            rounds=4,
+        )
+        block_joint = math.exp(log_block_joint)
+
+    def entry(params: dict, ll: float, k_params: int) -> dict:
+        return {
+            **params,
+            "loglik": ll,
+            "aic": 2.0 * k_params - 2.0 * ll,
+            "n_params": k_params,
+        }
+
+    return {
+        "n_resolved_pairs": n_pairs,
+        "n_ambiguous_pairs": n_ambiguous,
+        "n_insufficient_pairs": n_insufficient,
+        "models": {
+            "flat": entry({"p_trans": flat_p}, flat_ll, 1),
+            "step": entry({"q_per_step": q_only}, step_ll_best, 1),
+            "bp": entry({"block_bp": block_only}, bp_ll_best, 1),
+            "both": entry(
+                {"q_per_step": q_joint, "block_bp": block_joint}, joint_ll, 2
+            ),
+        },
+    }
+
+
 def sensitivity_range(
     values_at_default: Sequence[float], values_at_extreme: Sequence[float]
 ) -> dict[str, float]:
@@ -304,10 +464,12 @@ __all__ = [
     "EPS_SCENARIOS",
     "TRANS_SCENARIOS",
     "density_ratio_residual_het",
+    "fit_trans_switch_models",
     "posterior_weighted_het_fraction",
     "sensitivity_range",
     "synthetic_loh_calibration",
     "synthetic_trans_calibration",
     "trans_fraction",
+    "trans_probability_model",
     "wilson_interval",
 ]

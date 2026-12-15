@@ -80,13 +80,30 @@ BioProject, so it is absent here.
 
 The FungAMR↔ENA join mined in `STRATEGY.md` §4a (improvement item 5),
 built by `examples/build_fungamr_ena_cohort.py`. One row per matched ENA
-WGS run, with `classification` ∈ {`reference_sc5314`, `ford_overlap`,
+WGS run, joining on the run's `strain` field **and** `sample_alias`
+(`match_route`; alias-only matches include Gong 2023's F-codes). With
+`classification` ∈ {`reference_sc5314`, `ford_overlap`,
 `ambiguous_numeric_label`, `candidate_new`} and a `serial_series_candidate`
-flag (≥2 runs and ≥2 distinct MICs for one drug — **none**, so this route
-yields no new clonal series; see `data/validation/fungamr_ena_cohort.md`).
-FungAMR is CC BY-NC-ND 4.0: the manifest carries only join facts (run
-accessions, strain labels, record/PubMed IDs, drugs, MICs), not a
-normalised copy of the database. Cite Bédard et al. 2025 for any use.
+flag (≥2 runs and ≥2 distinct MICs for one drug — none per token; the
+group-level series is in `coste2007_cohort.tsv` below). FungAMR is
+CC BY-NC-ND 4.0: the manifest carries only join facts (run accessions,
+strain labels, record/PubMed IDs, drugs, MICs), not a normalised copy
+of the database. Cite Bédard et al. 2025 for any use.
+
+## `coste2007_cohort.tsv`
+
+Coste et al. 2007 (doi:10.1128/ec.00151-07, PMC2043391, Tables 1–2):
+five groups (A–E) of related *C. albicans* clinical isolates, each a
+fluconazole-susceptible progenitor with resistant derivatives that
+acquired hyperactive TAC1 alleles by LOH/gene conversion. Fluconazole
+MICs are transcribed from Table 2; ENA runs (study PRJNA1264048) are
+joined by DSY `sample_alias` — **groups A–C are complete (9 runs,
+paired Illumina); groups D–E have no ENA run under their DSY codes**
+(blank `run_accession`, flagged in `caution`). Caution: those runs'
+ENA `strain` field reads `SC5314`; the DSY alias is the isolate's
+identity. As Coste's paper already reports the TAC1-LOH mechanism,
+this cohort validates the measurement pipeline post hoc; it is not an
+independent pre-registered test (Scott remains that).
 
 ### Cost of sequencing the whole cohort
 

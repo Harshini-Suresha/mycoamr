@@ -1,0 +1,16 @@
+group	strain_dsy	alternate_label	role	fluconazole_mic_ug_ml	mic_source	origin_or_reference	tac1	erg11_mutation	run_accession	study_accession	ena_sample_alias	library_layout	instrument_platform	base_count	caution
+A	DSY731		susceptible	0.125	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	wild_type		SRR33614941	PRJNA1264048	DSY731	PAIRED	ILLUMINA	1048908680	
+A	DSY732		resistant	16	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_dM677		SRR33614940	PRJNA1264048	DSY732	PAIRED	ILLUMINA	2860534650	
+A	DSY735		resistant	32	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_dM677		SRR33614936	PRJNA1264048	DSY735	PAIRED	ILLUMINA	2951797247	
+B	DSY347	C33	susceptible	0.25	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	wild_type		SRR33615101	PRJNA1264048	DSY347	PAIRED	ILLUMINA	2816681488	
+B	DSY348	C82	resistant	16	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_A736V	S405F	SRR33615100	PRJNA1264048	DSY348	PAIRED	ILLUMINA	3073980180	
+B	DSY289	C26	resistant	>128	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_A736V	S405F,Y132H	SRR33615171	PRJNA1264048	DSY289	PAIRED	ILLUMINA	3200967832	
+C	DSY2321		susceptible	0.25	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	wild_type	S405F	SRR33614967	PRJNA1264048	DSY2321	PAIRED	ILLUMINA	1416848216	
+C	DSY2322		resistant	16	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_G980E	S405F	SRR33614966	PRJNA1264048	DSY2322	PAIRED	ILLUMINA	1630671265	
+C	DSY2323		resistant	32	Coste et al. 2007 Table 2 (PMC2043391)	CHUV	hyperactive_G980E	S405F	SRR33614964	PRJNA1264048	DSY2323	PAIRED	ILLUMINA	1768696817	
+D	DSY3534	isolate1	susceptible	0.125	Coste et al. 2007 Table 2 (PMC2043391)	ref56	wild_type								no_ena_wgs_run_found_by_sample_alias_2026-12-15
+D	DSY3548	isolate16	resistant	64	Coste et al. 2007 Table 2 (PMC2043391)	ref56	hyperactive_A736V+_dL962-N969	R467K							no_ena_wgs_run_found_by_sample_alias_2026-12-15
+D	DSY3549	isolate17	resistant	64	Coste et al. 2007 Table 2 (PMC2043391)	ref56	hyperactive_A736V+_dL962-N969	R467K							no_ena_wgs_run_found_by_sample_alias_2026-12-15
+E	DSY3553	T118	susceptible	0.125	Coste et al. 2007 Table 2 (PMC2043391)	ref12	wild_type								no_ena_wgs_run_found_by_sample_alias_2026-12-15
+E	DSY3565	D8-168	resistant	4	Coste et al. 2007 Table 2 (PMC2043391)	ref12	hyperactive_T225A								no_ena_wgs_run_found_by_sample_alias_2026-12-15
+E	DSY3554	D8-330	resistant	4	Coste et al. 2007 Table 2 (PMC2043391)	ref12	hyperactive_T225A								no_ena_wgs_run_found_by_sample_alias_2026-12-15

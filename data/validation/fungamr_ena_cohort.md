@@ -25,28 +25,31 @@ FungAMR side reproduces exactly because the release is pinned.
 
 ## Join result
 
-1,241 ENA runs matched 34
+1,265 ENA runs matched 62
 normalised strain keys (12 placeholder
 keys such as `ND`/`Variable` were never candidates):
 
 | classification | strain keys | runs |
 |---|---:|---:|
-| ambiguous_numeric_label | 8 | 8 |
-| candidate_new | 10 | 10 |
+| ambiguous_numeric_label | 13 | 15 |
+| candidate_new | 33 | 33 |
 | ford_overlap | 15 | 15 |
-| reference_sc5314 | 1 | 1208 |
+| reference_sc5314 | 1 | 1202 |
 
 - `reference_sc5314` — excluded; the mapping reference, not an isolate.
 - `ford_overlap` — runs already in `data/ford2015_cohort.tsv` (the FungAMR
   rows for these strains come from Perea et al. 2001, whose isolate
   numbers Ford et al. later sequenced). Not new data.
-- `ambiguous_numeric_label` — ≤2-digit numeric tokens matched in
-  PRJNA991137 (a vulvovaginal-recurrence study whose isolates are also
-  numbered 1–24). A string match here is not evidence of the same isolate;
-  excluded pending verification against the source papers
-  (Goldman 2004 / Desnos-Ollivier 2008).
+- `ambiguous_numeric_label` — ≤2-digit numeric tokens, pure-numeric
+  tokens matched only via `sample_alias`, or generic `P4`-style tokens.
+  Verified as collisions, not matches: Goldman 2004's isolates are from
+  Brazilian AIDS patients and Desnos-Ollivier 2008's from the French
+  reference centre, whereas PRJNA991137's numbered isolates are from a
+  vulvovaginal-recurrence study. Excluded.
 - `candidate_new` — distinctive tokens with an ENA WGS run, not in Ford
-  (studies: PRJNA613282, PRJNA664290).
+  (studies: PRJNA1264048, PRJNA613282, PRJNA664290, PRJNA689765, PRJNA892132). Includes `sample_alias`-only
+  matches such as Gong 2023's F-codes (PRJNA689765 — the same paper as
+  the FungAMR rows) and Coste 2007's DSY732/DSY735.
 
 ## Serial-series assessment
 
@@ -54,11 +57,18 @@ A serial candidate needs ≥2 ENA runs for one strain key **and** ≥2
 distinct MICs for the same drug in FungAMR. Candidates:
 none.
 
-No matched strain is a serial-series candidate (≥2 runs and ≥2 distinct MICs for one drug), so this route yields no new clonal series for the §4a design. The genuinely new matches are cross-sectional singletons, which that design rejects as confounded by strain background.
+At the per-token level no strain is a serial candidate (≥2 runs and ≥2 distinct MICs for one drug): each matched isolate has one run and one MIC per drug. **At the group level the route is positive.** Coste et al. 2007 describe five groups of related clinical isolates; 9 of their 15 isolates have ENA WGS runs (complete groups: A, B, C), in PRJNA1264048 under their DSY sample aliases (the runs' ENA strain field misleadingly reads SC5314). Groups A–C are usable susceptible→resistant related-isolate series with fluconazole MICs from the paper (Table 2) — see `data/coste2007_cohort.tsv`. Groups D and E have no ENA WGS run under their DSY codes. The remaining genuinely new matches (Gong 2023 F-codes in PRJNA689765; AMS/ATCC singletons) are cross-sectional.
+
+Also note Siikala et al. 2010 (PMID 20876623): FungAMR itself encodes a
+serial cohort (`Patient1_2001`→`Patient1_2004`, Patient2/4/5/6/7/8
+series with MICs), but no ENA runs exist under those labels — serial in
+the database, unsequenced in the archive. The Coste groups below are
+the sequenced counterpart.
 
 Per-run detail, cautions (non-paired/non-Illumina, multi-value MICs,
-multiple token spellings) and FungAMR provenance are in
-`data/fungamr_ena_cohort.tsv`.
+strain-field/sample-alias disagreements) and FungAMR provenance are in
+`data/fungamr_ena_cohort.tsv`; Coste et al. 2007 groups with MICs are
+in `data/coste2007_cohort.tsv`.
 
 ## Reproduce
 
@@ -69,4 +79,4 @@ python examples/build_fungamr_ena_cohort.py --ena-tsv PATH
 ```
 
 FungAMR SHA-256: `d28ac0dc9a784d51cad3df6bbe232f50ccf40d2db2c11a841ec891991c8244c6`
-ENA query: `https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=tax_eq%285476%29+AND+library_strategy%3D%22WGS%22&fields=run_accession%2Cstrain%2Cstudy_accession%2Cscientific_name%2Clibrary_layout%2Cread_count%2Cbase_count%2Cinstrument_platform&limit=10000&format=tsv` (fetched live from ENA portal API)
+ENA query: `https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=tax_eq%285476%29+AND+library_strategy%3D%22WGS%22&fields=run_accession%2Cstrain%2Csample_accession%2Csample_alias%2Cstudy_accession%2Cscientific_name%2Clibrary_layout%2Cread_count%2Cbase_count%2Cinstrument_platform&limit=10000&format=tsv` (fetched live from ENA portal API)
