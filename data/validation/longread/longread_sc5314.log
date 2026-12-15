@@ -161,3 +161,14 @@ static 2.28, downsamples to ~35x before mpileup, SNV-only het sites
 from new private dataset sc5314-het-sites-snv (73,772 sites).
 Output when complete: trans_prior_SRR24449796.json (kernel output).
 Local partial BAM/FASTQ remain as-is (not needed by kernel).
+
+=== v4 ERROR (ENA fetch) + v5 resume fix Tue Dec 15 12:26 GMT 2026 ===
+v4 (after minimap2-path, samtools-bootstrap and het-dataset layout
+fixes) died in the ENA FASTQ fetch: 403, empty reply, connection
+refused x3, then transfer closed after 1.29 GB; plain fetch()
+restarted from zero each attempt. v5 adds fetch_resume(): curl -C -
+resumes the .part across attempts with retry/backoff, exact-size and
+gzip -t validation before rename. v5 pushed 12:2x GMT, QUEUED behind
+the Coste 2007 calling kernel on the GPU pool. ENA ftp.sra.ebi.ac.uk
+was intermittently refusing connections all day (cf. local segmented
+download failures this morning).
