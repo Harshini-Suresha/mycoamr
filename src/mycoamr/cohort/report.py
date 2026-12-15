@@ -35,6 +35,8 @@ from mycoamr.cohort.stats import (
     bootstrap_directional,
     cluster_bootstrap,
     mixed_effects,
+    partial_permutation_p,
+    partial_spearman,
     permutation_p,
     spearman,
     within_cluster_permutation,
@@ -220,6 +222,11 @@ def _series_row(member: Series, analyses: dict[str, SampleAnalysis]) -> dict[str
     return row
 
 
+def _nan_to_none(value: float) -> float | None:
+    """NaN means "no answer", and serialises as ``null`` rather than ``NaN``."""
+    return None if math.isnan(value) else value
+
+
 def _correlate(
     pairs: list[tuple[float, float]],
 ) -> dict[str, Any]:
@@ -315,6 +322,77 @@ def _consecutive_pair_rows(
                 }
             )
     return included, excluded
+
+
+def _confounder_sensitivity(
+    isolates: Sequence[Isolate],
+    analyses: dict[str, SampleAnalysis],
+) -> dict[str, Any]:
+    """Does zygosity predict the MIC beyond the number of variants carried?
+
+    Post hoc, added 2026-12-15 after the cohort results existed; recorded
+    under Deviations. It is not pre-registered, is not in the BH family, and
+    cannot rescue or replace the primary endpoint, which is unchanged.
+
+    The pre-registered secondary endpoint correlates the endpoint unbuffered
+    count with the endpoint MIC. The obvious objection is that this measures
+    nothing about zygosity: an isolate with more matched resistance variants
+    has more that *can* be unbuffered, and may simply be a more resistant
+    isolate for reasons the buffering model adds nothing to. Unbuffered
+    variants are a strict subset of matched ones, so the two cannot be
+    independent.
+
+    This holds the matched count fixed and asks whether the unbuffered count
+    still carries MIC information. A near-zero partial rho would mean the
+    library's central claim is carried by variant burden rather than by
+    zygosity.
+
+    The counts are small integers with heavy ties, so the partial
+    correlation is approximate; the permutation p is Freedman-Lane, which
+    preserves the confounder's relationship with the MIC under permutation.
+    """
+    rows = [
+        (
+            i.run,
+            math.log2(i.mic),
+            float(analyses[i.run].metrics.unbuffered),
+            float(analyses[i.run].metrics.resistance_matches),
+        )
+        for i in isolates
+        if i.mic and i.mic > 0 and i.run in analyses
+    ]
+    log2_mic = [r[1] for r in rows]
+    unbuffered = [r[2] for r in rows]
+    matched = [r[3] for r in rows]
+
+    partial = partial_spearman(unbuffered, log2_mic, matched)
+    return {
+        "label": "post hoc sensitivity — not pre-registered",
+        "endpoint": (
+            "endpoint unbuffered count vs log2 MIC, holding the matched "
+            "resistance-variant count fixed"
+        ),
+        "n": len(rows),
+        "rho_unbuffered_vs_mic": _nan_to_none(spearman(unbuffered, log2_mic)),
+        "rho_matched_vs_mic": _nan_to_none(spearman(matched, log2_mic)),
+        "rho_unbuffered_vs_matched": _nan_to_none(spearman(unbuffered, matched)),
+        "partial_rho": partial,
+        "partial_p": partial_permutation_p(unbuffered, log2_mic, matched),
+        "matched_values": sorted({int(m) for m in matched}),
+        "unbuffered_values": sorted({int(u) for u in unbuffered}),
+        "note": (
+            "Unbuffered variants are a subset of matched resistance "
+            "variants, so the two necessarily correlate; the partial rho "
+            "asks whether zygosity carries MIC information beyond the "
+            "count carried. Permutation is Freedman-Lane: only the part of "
+            "log2 MIC that the matched count does not explain is shuffled, "
+            "so the confounder's own association with the MIC is preserved "
+            "in every permutation. Counts are small integers with heavy "
+            "ties, so the partial correlation is approximate. Post hoc, "
+            "added after the results existed; not part of the BH family, "
+            "and it does not change the primary endpoint."
+        ),
+    }
 
 
 def _consecutive_sensitivity(
@@ -612,6 +690,9 @@ def build_report(
                     "endpoint and is not part of the BH family."
                 ),
             },
+            "variant_burden_confounder": _confounder_sensitivity(
+                isolates, analyses
+            ),
             "consecutive_pairs": _consecutive_sensitivity(members, analyses),
             "loh_hmm": {
                 "label": "not pre-registered",
@@ -775,6 +856,49 @@ def render_markdown(report: dict[str, Any]) -> str:
         for patient, delta in buffering.get("series", {}).items():
             lines.append(f"- {patient}: Δexpected unbuffered = {_fmt(delta)}")
         lines += ["", f"_{buffering['note']}_"]
+
+    confounder = report.get("sensitivity", {}).get("variant_burden_confounder")
+    if confounder:
+        lines += [
+            "",
+            (
+                "## Sensitivity: zygosity beyond variant burden "
+                "(post hoc — not pre-registered)"
+            ),
+            "",
+            f"- {confounder['endpoint']}",
+            f"- n = {confounder['n']} isolates",
+            "",
+            "| correlation | rho |",
+            "|---|---:|",
+            (
+                f"| unbuffered count vs log2 MIC | "
+                f"{_fmt(confounder['rho_unbuffered_vs_mic'])} |"
+            ),
+            (
+                f"| matched resistance count vs log2 MIC | "
+                f"{_fmt(confounder['rho_matched_vs_mic'])} |"
+            ),
+            (
+                f"| unbuffered vs matched count | "
+                f"{_fmt(confounder['rho_unbuffered_vs_matched'])} |"
+            ),
+            (
+                f"| **partial: unbuffered vs log2 MIC, matched held fixed** |"
+                f" **{_fmt(confounder['partial_rho'])}** |"
+            ),
+            "",
+            (
+                f"- partial permutation p (Freedman-Lane) = "
+                f"{_fmt(confounder['partial_p'], 4)}"
+            ),
+            (
+                f"- matched counts observed: {confounder['matched_values']}; "
+                f"unbuffered counts: {confounder['unbuffered_values']}"
+            ),
+            "",
+            f"_{confounder['note']}_",
+        ]
 
     consecutive = report.get("sensitivity", {}).get("consecutive_pairs")
     if consecutive is not None:

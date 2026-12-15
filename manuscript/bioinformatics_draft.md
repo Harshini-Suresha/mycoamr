@@ -222,6 +222,14 @@ the timing test), and interval timing is mixed (patient 1's rise
 coincides with its MIC rise; patient 14's precedes it).
 Secondary endpoints (BH): endpoint unbuffered vs log2 MIC ρ = 0.587
 (adjusted p = 0.0012); het density ρ = −0.748 (adjusted p = 0.033).
+Because unbuffered variants are a subset of the matched resistance
+variants, that secondary endpoint admits the reading that it detects
+variant burden rather than zygosity; holding the matched count fixed,
+the partial correlation is ρ = 0.474 (Freedman-Lane permutation
+p = 0.0043, n = 37), against ρ = 0.394 for the matched count itself.
+This sensitivity was added after the results were known and is recorded
+as such in the deviations (ANALYSIS_PLAN.md v1.4); it is not in the BH
+family and does not alter the null primary.
 Prediction 3: 19/47 resistance loci in LOH vs 10.36 expected
 (ratio 1.84, permutation p = 0.0007). Mixed model (all 37 isolates
 with MICs, intermediates included): log2(MIC)

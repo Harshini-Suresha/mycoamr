@@ -212,6 +212,33 @@ coefficient is 0.019 (95% CI -0.030 to 0.068, p=0.449). The model is secondary
 and does not change the primary test. Regenerate with `python -m mycoamr.cohort`
 and the six result directories listed above.
 
+## Variant-burden confounder (post hoc)
+
+The pre-registered secondary endpoint correlates the endpoint unbuffered
+count with the endpoint MIC (rho = 0.587, BH-adjusted p = 0.0012). Unbuffered
+variants are a strict subset of the matched resistance variants, so that
+endpoint on its own cannot distinguish "zygosity predicts the MIC" from
+"isolates carrying more resistance variants have higher MICs".
+
+Holding the matched count fixed, the partial correlation is **rho = 0.474,
+Freedman-Lane permutation p = 0.0043 (n = 37)**, with the matched count
+itself at rho = 0.394 and the two counts correlated at rho = 0.652. So the
+unbuffered count carries MIC information beyond the number of resistance
+variants carried.
+
+Freedman-Lane rather than a naive shuffle: permuting log2 MIC outright would
+break its relationship with the confounder as well as with the predictor,
+giving a reference distribution for a world without the confounding and
+crediting zygosity with association that is really variant burden's. Only
+the residual of log2 MIC on the matched count is permuted.
+
+Caveats: the counts are small integers (matched 0-3, unbuffered 0-2) with
+heavy ties, so the partial correlation is approximate. This was added on
+2026-12-15, **after** the cohort results existed -- unlike the earlier
+deviations, which preceded them -- and is recorded in ANALYSIS_PLAN.md under
+Deviations. It is a sensitivity, not part of the BH family, and it does not
+change the null primary endpoint.
+
 ## Cohort primary-endpoint design sensitivity
 
 The post hoc [design-sensitivity report](./cohort_power_sensitivity.md) estimates

@@ -260,6 +260,110 @@ def permutation_p(
     return (1 + hits) / (1 + permutations)
 
 
+def _ols_residuals(y: Sequence[float], x: Sequence[float]) -> list[float] | None:
+    """Residuals of ``y`` regressed on ``x``; ``None`` if ``x`` is constant."""
+    n = len(x)
+    mean_x = sum(x) / n
+    mean_y = sum(y) / n
+    sxx = sum((xi - mean_x) ** 2 for xi in x)
+    if sxx <= 0.0:
+        return None
+    sxy = sum((xi - mean_x) * (yi - mean_y) for xi, yi in zip(x, y, strict=True))
+    slope = sxy / sxx
+    intercept = mean_y - slope * mean_x
+    return [yi - (intercept + slope * xi) for xi, yi in zip(x, y, strict=True)]
+
+
+def partial_spearman(
+    x: Sequence[float],
+    y: Sequence[float],
+    z: Sequence[float],
+) -> float | None:
+    """Spearman's rho between ``x`` and ``y`` holding ``z`` fixed.
+
+    Computed the standard way, as the first-order partial correlation of the
+    three rank vectors::
+
+        rho_xy.z = (r_xy - r_xz r_yz) / sqrt((1 - r_xz^2)(1 - r_yz^2))
+
+    Returns ``None`` rather than a number when any pairwise rho is undefined
+    (a variable with no variance) or when the denominator vanishes, which
+    happens when ``z`` predicts ``x`` or ``y`` perfectly and the question
+    "holding z fixed" has no answer left to give.
+
+    The motivating case is a confounder that is itself a cause of the
+    predictor. Unbuffered resistance mutations are a *subset* of the matched
+    resistance mutations, so an isolate cannot have more unbuffered variants
+    than it has matched variants at all, and the two necessarily correlate.
+    Asking whether zygosity carries information about the MIC therefore means
+    asking whether it does so beyond the count of resistance variants
+    carried, which is what holding that count fixed tests.
+    """
+    if not (len(x) == len(y) == len(z)) or len(x) < 4:
+        return None
+    r_xy = spearman(x, y)
+    r_xz = spearman(x, z)
+    r_yz = spearman(y, z)
+    if any(math.isnan(r) for r in (r_xy, r_xz, r_yz)):
+        return None
+    denominator = math.sqrt(max(0.0, (1.0 - r_xz**2) * (1.0 - r_yz**2)))
+    if denominator <= 1e-12:
+        return None
+    value = (r_xy - r_xz * r_yz) / denominator
+    return max(-1.0, min(1.0, value))
+
+
+def partial_permutation_p(
+    x: Sequence[float],
+    y: Sequence[float],
+    z: Sequence[float],
+    permutations: int = 10_000,
+    seed: int = SEED,
+) -> float | None:
+    """Two-sided permutation p for :func:`partial_spearman`, Freedman-Lane.
+
+    Permuting ``y`` outright would test the wrong null. It destroys the
+    relationship between ``y`` and the confounder ``z`` as well as the one
+    under test, so the reference distribution would describe a world in
+    which the confounding does not exist either, and the test would credit
+    the predictor for association that is really ``z``'s.
+
+    Freedman-Lane permutes only the part of ``y`` that ``z`` does not
+    explain: regress rank ``y`` on rank ``z``, shuffle those residuals, add
+    them back to the fitted values, and recompute. The confounder's
+    relationship with ``y`` is preserved in every permutation; only the
+    residual association with ``x`` is randomised.
+
+    Same convention as :func:`permutation_p`:
+    ``p = (1 + #{|rho*| >= |rho|}) / (1 + B)``.
+    """
+    observed = partial_spearman(x, y, z)
+    if observed is None:
+        return None
+    rank_y = average_ranks(y)
+    rank_z = average_ranks(z)
+    residuals = _ols_residuals(rank_y, rank_z)
+    if residuals is None:
+        return None
+    fitted = [yi - ei for yi, ei in zip(rank_y, residuals, strict=True)]
+    rng = random.Random(seed)
+    shuffled = list(residuals)
+    hits = 0
+    valid = 0
+    for _ in range(permutations):
+        rng.shuffle(shuffled)
+        y_star = [f + e for f, e in zip(fitted, shuffled, strict=True)]
+        rho = partial_spearman(x, y_star, z)
+        if rho is None:
+            continue
+        valid += 1
+        if abs(rho) >= abs(observed):
+            hits += 1
+    if valid == 0:
+        return None
+    return (1 + hits) / (1 + valid)
+
+
 def _flatten(grouped_pairs: Sequence[Sequence[tuple[float, float]]]) -> list[tuple[float, float]]:
     return [pair for group in grouped_pairs for pair in group]
 

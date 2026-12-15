@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-15T10:37:33+00:00",
-  "plan_sha256": "785164a3ee081392a5428456e1739a26f7d2ed3c3656b1e59c7b46874ebf6ff3",
+  "generated": "2026-12-15T15:04:04+00:00",
+  "plan_sha256": "ad8eb5feb2115bdfd0e541dec04f54661fce75f6df056f62073041a888c94a6d",
   "manifest": "data/ford2015_cohort.tsv",
   "results": [
-    "data/batch4/vcf",
     "data/validation/kaggle_batch1/vcf",
     "data/validation/kaggle_batch2/vcf",
     "data/validation/kaggle_batch3/vcf",
     "data/validation/kaggle_repair1/vcf",
-    "data/validation/kaggle_repair2/vcf"
+    "data/validation/kaggle_repair2/vcf",
+    "data/batch4/vcf"
   ],
   "min_coverage": 0.95,
   "genome_bp": 14282666,
@@ -340,21 +340,21 @@
       "expected_unbuffered_delta": 1.0000019408874812,
       "baseline_buffering_n_assessed": 0,
       "endpoint_buffering_n_assessed": 2,
-      "baseline_loh_bp": 956237,
+      "baseline_loh_bp": 916237,
       "endpoint_loh_bp": 4526237,
-      "loh_delta_bp": 3570000,
+      "loh_delta_bp": 3610000,
       "loh_exclusion": "",
-      "baseline_loh_hmm_bp": 2158026.4117770228,
+      "baseline_loh_hmm_bp": 2141782.3219524086,
       "endpoint_loh_hmm_bp": 6024280.1974703325,
-      "loh_hmm_delta_bp": 3866253.7856933097,
+      "loh_hmm_delta_bp": 3882497.875517924,
       "loh_hmm_usable": true,
       "endpoint_loh_hmm_false_bp": 4374.810879553345,
       "baseline_coverage": 0.9970127425790115,
       "endpoint_coverage": 0.996312593181133,
       "buffer_losses": 0,
-      "baseline_het_per_mb": 7035.463483146067,
+      "baseline_het_per_mb": 7041.502808988764,
       "endpoint_het_per_mb": 4578.917779339424,
-      "het_density_delta": -2456.5457038066434
+      "het_density_delta": -2462.58502964934
     }
   ],
   "primary": {
@@ -476,6 +476,28 @@
         "7": 1.9594700336633686e-05,
         "9": 1.0000019408874812
       }
+    },
+    "variant_burden_confounder": {
+      "label": "post hoc sensitivity \u2014 not pre-registered",
+      "endpoint": "endpoint unbuffered count vs log2 MIC, holding the matched resistance-variant count fixed",
+      "n": 37,
+      "rho_unbuffered_vs_mic": 0.5872771712606497,
+      "rho_matched_vs_mic": 0.3943424666064969,
+      "rho_unbuffered_vs_matched": 0.6518385686597467,
+      "partial_rho": 0.47385285631922264,
+      "partial_p": 0.004299570042995701,
+      "matched_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unbuffered_values": [
+        0,
+        1,
+        2
+      ],
+      "note": "Unbuffered variants are a subset of matched resistance variants, so the two necessarily correlate; the partial rho asks whether zygosity carries MIC information beyond the count carried. Permutation is Freedman-Lane: only the part of log2 MIC that the matched count does not explain is shuffled, so the confounder's own association with the MIC is preserved in every permutation. Counts are small integers with heavy ties, so the partial correlation is approximate. Post hoc, added after the results existed; not part of the BH family, and it does not change the primary endpoint."
     },
     "consecutive_pairs": {
       "label": "post hoc sensitivity \u2014 not pre-registered",
@@ -1070,7 +1092,7 @@
           "before_expected_unbuffered": 0,
           "after_expected_unbuffered": 1.0000019408874812,
           "expected_unbuffered_delta": 1.0000019408874812,
-          "loh_delta_bp": 3570000,
+          "loh_delta_bp": 3610000,
           "buffer_losses": 0
         }
       ],
@@ -1090,7 +1112,7 @@
         "43": -607420.4806495337,
         "59": 1089956.6379643325,
         "7": 275987.8236708385,
-        "9": 3866253.7856933097
+        "9": 3882497.875517924
       },
       "series_usable_both_ends": [
         "1",

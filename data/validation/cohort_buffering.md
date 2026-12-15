@@ -1,9 +1,9 @@
 # Cohort analysis
 
-- Generated: 2026-12-15T10:37:33+00:00
+- Generated: 2026-12-15T15:04:04+00:00
 - Isolates expected/analysed: 42/42
 - Coverage rule: >= 95% of 14,282,666 bp
-- Analysis plan SHA-256: 785164a3ee081392a5428456e1739a26f7d2ed3c3656b1e59c7b46874ebf6ff3
+- Analysis plan SHA-256: ad8eb5feb2115bdfd0e541dec04f54661fce75f6df056f62073041a888c94a6d
 
 ## Series (pre-registered endpoints)
 
@@ -18,7 +18,7 @@
 | 43 | SRR1554287 (1649) | 0.125 | SRR1554296 (3034) | 0.750 | 6.00 | 0 | -720000 | 0 |  |
 | 59 | SRR1544628 (3917) | 2.000 | SRR1544691 (4639) | 128.000 | 64.00 | 1 | -40000 | 0 |  |
 | 7 | SRR1542419 (412) | 0.250 | SRR1544065 (2307) | 0.750 | 3.00 | 0 | 170000 | 0 |  |
-| 9 | SRR1542425 (1002) | 0.125 | SRR1544621 (3795) | 128.000 | 1024.00 | 1 | 3570000 | 0 |  |
+| 9 | SRR1542425 (1002) | 0.125 | SRR1544621 (3795) | 128.000 | 1024.00 | 1 | 3610000 | 0 |  |
 
 ## Primary endpoint
 
@@ -66,6 +66,23 @@ _Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing abov
 - 9: Δexpected unbuffered = 1.000
 
 _Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Unresolved same-gene partners use the measured het-step block-switch trans model (v1.3; flat 0.5 asymptote at large separation), not the flat 0.5 of v1.2. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family._
+
+## Sensitivity: zygosity beyond variant burden (post hoc — not pre-registered)
+
+- endpoint unbuffered count vs log2 MIC, holding the matched resistance-variant count fixed
+- n = 37 isolates
+
+| correlation | rho |
+|---|---:|
+| unbuffered count vs log2 MIC | 0.587 |
+| matched resistance count vs log2 MIC | 0.394 |
+| unbuffered vs matched count | 0.652 |
+| **partial: unbuffered vs log2 MIC, matched held fixed** | **0.474** |
+
+- partial permutation p (Freedman-Lane) = 0.0043
+- matched counts observed: [0, 1, 2, 3]; unbuffered counts: [0, 1, 2]
+
+_Unbuffered variants are a subset of matched resistance variants, so the two necessarily correlate; the partial rho asks whether zygosity carries MIC information beyond the count carried. Permutation is Freedman-Lane: only the part of log2 MIC that the matched count does not explain is shuffled, so the confounder's own association with the MIC is preserved in every permutation. Counts are small integers with heavy ties, so the partial correlation is approximate. Post hoc, added after the results existed; not part of the BH family, and it does not change the primary endpoint._
 
 ## Sensitivity: all consecutive pairs (post hoc — not pre-registered)
 
@@ -121,7 +138,7 @@ _Consecutive pairs from one patient are not independent, so the interval is a pa
 - 43: ΔLOH (HMM) = -607420.481 bp
 - 59: ΔLOH (HMM) = 1089956.638 bp
 - 7: ΔLOH (HMM) = 275987.824 bp
-- 9: ΔLOH (HMM) = 3866253.786 bp
+- 9: ΔLOH (HMM) = 3882497.876 bp
 
 _The coverage-aware HMM separates windows that were sequenced from windows that merely held no heterozygous calls. These values are reported beside the counting scan as descriptive context; no hypothesis test is run on them and no registered endpoint is substituted._
 

@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.3, 2026-12-15. (The version line lagged the v1.2
+**Version:** 1.4, 2026-12-15. (The version line lagged the v1.2
 section below; it is brought current with this v1.3 addition.)
 
 ## Question
@@ -400,6 +400,29 @@ cohort are skipped and counted, not silently dropped.
   primary is untouched and v1.3 remains a labelled sensitivity (the
   v1.2 flat values remain on record in git history and in the
   calibration sensitivity bounds).
+
+- **2026-12-15, AFTER the cohort results existed.** Added the
+  variant-burden confounder sensitivity: the endpoint unbuffered count
+  against log2 endpoint MIC, holding the matched resistance-variant count
+  fixed (`mycoamr.cohort.stats.partial_spearman`, Freedman-Lane
+  permutation). Unlike the deviations above, this one was **not** made
+  before the results were known, and that is stated here rather than
+  implied by the version number.
+
+  Reason: the pre-registered secondary endpoint correlates the unbuffered
+  count with the MIC, and unbuffered variants are a strict subset of
+  matched ones. The reading that this merely detects isolates carrying
+  more resistance variants, with zygosity contributing nothing, is not
+  addressed anywhere in the pre-registered analysis, and it is the first
+  objection the design invites. Leaving it untested would have left the
+  package's central claim resting on an endpoint with an unexamined
+  alternative explanation.
+
+  It is a sensitivity only. It is not in the BH family, it does not change
+  the primary endpoint, the four secondary endpoints, the coverage rule or
+  any threshold, and it cannot rescue the null primary. Because it was
+  added with the results in hand, it is evidence about an objection rather
+  than a pre-registered test, and the manuscript must report it as such.
 
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.
