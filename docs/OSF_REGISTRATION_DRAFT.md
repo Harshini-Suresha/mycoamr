@@ -63,3 +63,28 @@ All dated deviations from the original plan are recorded in
 `data/validation/ANALYSIS_DEVIATIONS.md` and will be linked from the
 registration. Exploratory analyses (42-study post hoc split,
 buffering sensitivity) are labelled exploratory wherever reported.
+
+## Scott et al. 2026 replication (added 2026-12-15, before execution)
+- Protocol: `data/validation/scott_replication_protocol.md`,
+  SHA-256 `bdf7be53d1c79296e6750c4f5ba9f5dc1c3daf3e6176ebe3c7c0d14c8f31a6d4`,
+  written 2026-12-15 before any mycoamr annotation of a Scott-cohort
+  isolate (bulk transcription replication on published Table S1 only;
+  truth-case read download began the same day, no annotation results
+  inspected before this freeze).
+- Cohort: 101 isolates / 55 cases (PRJNA1068683); 17 serial cases with
+  numeric SMG at first and last isolate form the primary set.
+  Phenotype: mean fluconazole SMG (tolerance); MIC is invariant
+  (100/101 at 0.5 mg/L) and is **not** an endpoint here — analysed
+  separately from the Ford MIC analysis throughout, never pooled.
+- Calling (fixed): `make_real_vcf.sh` 7M-pair cap per isolate;
+  coverage gate ≥95% for genome-wide LOH quantities.
+- Primary endpoint: Spearman ρ between Δ(expected unbuffered,
+  probabilistic buffering sum) and ΔSMG across the 17 serial cases,
+  bootstrap CI + permutation p (cohort machinery, seed 20261210).
+  Secondary endpoints (BH family): Δhard unbuffered, ΔLOH bp
+  (gated isolates), Δhet density per covered Mb. Truth case:
+  isolate 120 (SRR33436583) ERG251 W145* must report heterozygous,
+  panel-novel, not a resistance match.
+- Registration action for author: paste this section + protocol file
+  into an OSF registration before inspecting per-isolate annotation
+  outputs; record the OSF DOI back into this file.
