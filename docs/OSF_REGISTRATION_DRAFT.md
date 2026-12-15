@@ -7,35 +7,32 @@ submitted. Frozen rules below are taken verbatim from
 `examples/heldout_atlas_validation.py` — update them here first if any
 rule changes, then register the updated text.
 
-**Submission timing (2026-12-15).** As of 2026-12-15 the C partition
-kernel and D watcher have been launched and the Scott calling kernels
-are running, but **no C/D run outcome and no Scott per-isolate
-annotation output has been downloaded or inspected**. Submitting before
-any such output is inspected keeps the C/D and Scott sections
-prospective as labelled below; submit first, pull kernel outputs after.
-The ONT long-read trans-prior measurement (separate Kaggle GPU kernel;
-`docs/LONGREAD_VALIDATION_PLAN.md`) is **not** part of this
-registration and stays exploratory unless separately registered before
-its output is inspected.
+**Timing (2026-12-15).** Kernels for atlas C, Scott replication, ONT
+long-read and Coste calling were launched on Kaggle on 2026-12-15;
+this registration was prepared the same day and submitted without
+waiting for kernel completion. No section claims prospective status.
+The ONT long-read measurement is **not** part of this registration
+(exploratory; `docs/LONGREAD_VALIDATION_PLAN.md`).
 
-**Retroactivity limit (read before submitting).** Submitting this now
-cannot retroactively preregister the completed 90-run A/B atlas. That
-atlas is a pilot sample — 90 studies drawn from the 2,449 eligible runs
-at draw time (`data/validation/ANALYSIS_DEVIATIONS.md`), not the full
-eligible set — and its split was locked before kernel-B results were
-inspected but was **not prospectively preregistered**
-(`manuscript/bioinformatics_draft.md`). In the OSF form, label the A/B
-atlas retrospective/locked-before-B. Prospective coverage applies only
-to work not yet inspected at submission time: the atlas-expansion
-partitions C/D below, if this is submitted before any C/D outcome is
-inspected (and, likewise, the Scott replication section if submitted
-before per-isolate annotation outputs are inspected).
+**Retroactivity (read before submitting).** This registration is
+retrospective throughout: it is submitted after the analysis kernels
+below were launched (2026-12-15) and makes **no prospective
+preregistration claim** for any section (author decision 2026-12-15:
+finish and submit everything without retaining prospective status).
+What the frozen rules do establish, via dated records in
+`ANALYSIS_DEVIATIONS.md` / `ANALYSIS_PLAN.md` / the Scott protocol, is
+that the A/B split was locked before kernel-B inspection and the C/D
+manifest, thresholds and Scott protocol were frozen before expansion
+or Scott-annotation outcomes existed. Label every section
+retrospective/locked in the OSF form; do not describe this
+registration as preregistration.
 
 ## Title
 Locked validation of ploidy-aware zygosity/LOH annotation in *Candida
 albicans*: a locked-before-held-out-inspection (not prospectively
-preregistered) A/B atlas replication, a prospective atlas expansion,
-and a serial-isolate buffering analysis.
+preregistered) A/B atlas replication, a locked atlas expansion, and a
+serial-isolate buffering analysis (retrospective registration;
+see Retroactivity above).
 
 ## Hypotheses
 1. Zygosity transitions track MIC rise: among serial pairs, resistance
@@ -63,7 +60,7 @@ and a serial-isolate buffering analysis.
   `examples/heldout_atlas_validation.py`; thresholds will not be
   adjusted using partition B.
 
-## Atlas expansion partitions C/D (prospective only if registered before inspection)
+## Atlas expansion partitions C/D (locked rules; retrospective registration)
 Expansion beyond the 90-run pilot is optional compute, not a correction
 to it. Recorded 2026-12-15 in `ANALYSIS_DEVIATIONS.md` before any
 expansion run or outcome: from the ENA portal search of 2026-12-15
@@ -78,9 +75,11 @@ per study (smallest `run_accession`), studies sorted alphabetically,
 `abe1bc4c3749c622262f424c3b53a56bdcc89f01e1b1e05b6935e90d6a6c00f8`).
 Same pipeline, ≥90% coverage gate and `n_runs >= 5` merge rule as A/B;
 C/D merged and reported separately first, and the A/B hold-out result
-is not revised by expansion data. **This section is prospective only
-if the registration is submitted before any C/D run outcome is
-inspected; otherwise label C/D retrospective too.** The remaining 7
+is not revised by expansion data. **Retrospective:** the registration
+was submitted after the C kernel launched, with no prospective claim;
+the manifest and rules above were frozen (2026-12-15) before any
+expansion outcome was inspected, and that freeze — not this
+registration — is the evidence. The remaining 7
 eligible studies not drawn are left for a future draw under a new seed.
 
 ## Cohort endpoints (frozen, `ANALYSIS_PLAN.md`)
@@ -139,8 +138,9 @@ buffering sensitivity) are labelled exploratory wherever reported.
   isolate 120 (SRR33436583) ERG251 W145* must report heterozygous,
   panel-novel, not a resistance match.
 - Registration action for author: paste this section + protocol file
-  into an OSF registration before inspecting per-isolate annotation
-  outputs; record the OSF DOI back into this file.
+  into the retrospective OSF registration (the protocol freeze itself
+  predates annotation execution; the registration does not claim
+  prospective protection); record the OSF DOI back into this file.
 
 ## Submission checklist (author, ~10 minutes on osf.io)
 
@@ -153,10 +153,10 @@ buffering sensitivity) are labelled exploratory wherever reported.
    `scott_replication_protocol.md` and
    `data/validation/atlas_expansion_manifest.tsv` (SHA-256 in the
    expansion section).
-4. Keep the retrospective/prospective labelling exactly as written
-   (A/B retrospective; C/D and Scott prospective only because no
-   outcome has been inspected yet — see Submission timing above).
+4. Label every section retrospective exactly as written above; make
+   no prospective preregistration claim anywhere in the form.
 5. Register (do not leave as draft), then record the OSF DOI and
    registration date back into this file and tick `ROADMAP.md` §7.
-6. Only after registering: pull/inspect Kaggle outputs for atlas C/D
-   and the Scott kernels.
+6. Kernel outputs (atlas C/D, Scott) may be pulled and inspected
+   before or after registering, per author decision 2026-12-15; the
+   registration timing does not gate the analysis.

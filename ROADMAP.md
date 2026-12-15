@@ -345,14 +345,14 @@ From `notes/source-findings.md`; no source question is left undecided.
 - [x] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals. (Slope fit reported alongside intercept model; patient-cluster bootstrap CIs in cohort report, 2026-12-15.)
 - [ ] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance.
 - [x] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile. (Done 2026-12-15 on partition A as a sensitivity beside the frozen B=1,000 primary: `atlas_negative_controls_A10k.*` Control 1 two-sided p=0.0002, Control 2 p=0.5396 Holm 1.0; coverage-quartile stratification in `atlas_negative_controls_A10k_stratified.*`; GC/gene-density/mappability-matched and spatial-block sensitivities in `atlas_negative_controls_A10k_stratified_gc_matched.*`.)
-- [ ] (Optional, prospective only) Submit the OSF registration draft
-      (`docs/OSF_REGISTRATION_DRAFT.md`; requires the author's OSF
-      account) for the future atlas expansion (partitions C/D) before
-      inspecting any C/D outcome. The completed 90-run A/B atlas cannot
-      be retroactively preregistered: it is a pilot drawn from the
-      2,449 eligible runs, locked before B but not prospectively
-      preregistered. Decision rules are already recorded in
-      `data/validation/ANALYSIS_DEVIATIONS.md`.
+- [ ] Submit the OSF registration draft (retrospective registration;
+      draft finalized 2026-12-15 in `docs/OSF_REGISTRATION_DRAFT.md`,
+      requires the author's OSF account). No prospective claim is made
+      for any section (author decision 2026-12-15): the A/B atlas is a
+      pilot drawn from the 2,449 eligible runs, locked before B; C/D
+      and Scott rules were frozen before their outcomes existed
+      (recorded in `data/validation/ANALYSIS_DEVIATIONS.md`), and the
+      registration documents those freezes retrospectively.
 - [x] Publish a conda/micromamba environment file so the exact dependency versions can be reinstalled. (`environment.yml` in repo root.)
 - [x] Add a "known‑missing‑data" table to `README.md` and a "future‑work" subsection to `ROADMAP.md`. (Done 2026-12-15: `README.md` §Known missing data; §8 below.)
 
