@@ -44,7 +44,9 @@ def test_freebayes_only_and_all_callers(tmp_path: Path) -> None:
         {
             "primary_vs_freebayes": _comparison(100, 99, 0.9),
             "primary_vs_gatk": _comparison(80, 78, 0.8),
+            "primary_vs_deepvariant": _comparison(90, 88, 0.85),
             "freebayes_vs_gatk": _comparison(70, 69, 0.7),
+            "freebayes_vs_deepvariant": _comparison(60, 59, 0.75),
         },
     )
     _write(tmp_path, "run2", {"primary_vs_freebayes": _comparison(50, 50, 0.95)})
@@ -55,7 +57,9 @@ def test_freebayes_only_and_all_callers(tmp_path: Path) -> None:
     assert set(report["comparisons"]) == {
         "primary_vs_freebayes",
         "primary_vs_gatk",
+        "primary_vs_deepvariant",
         "freebayes_vs_gatk",
+        "freebayes_vs_deepvariant",
     }
     assert report["shared_sites"] == 150
     assert report["weighted_exact_genotype_rate"] == 149 / 150
@@ -65,5 +69,7 @@ def test_freebayes_only_and_all_callers(tmp_path: Path) -> None:
     markdown = render_markdown(report)
     assert "## bcftools vs FreeBayes" in markdown
     assert "## bcftools vs GATK" in markdown
+    assert "## bcftools vs DeepVariant" in markdown
     assert "## FreeBayes vs GATK" in markdown
+    assert "## FreeBayes vs DeepVariant" in markdown
     assert "| run2 |" in markdown and "| run1 |" in markdown

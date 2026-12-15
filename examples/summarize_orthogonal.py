@@ -16,13 +16,19 @@ from pathlib import Path
 COMPARISONS = (
     "primary_vs_freebayes",
     "primary_vs_gatk",
+    "primary_vs_deepvariant",
     "freebayes_vs_gatk",
+    "freebayes_vs_deepvariant",
+    "gatk_vs_deepvariant",
 )
 
 LABELS = {
     "primary_vs_freebayes": "bcftools vs FreeBayes",
     "primary_vs_gatk": "bcftools vs GATK",
+    "primary_vs_deepvariant": "bcftools vs DeepVariant",
     "freebayes_vs_gatk": "FreeBayes vs GATK",
+    "freebayes_vs_deepvariant": "FreeBayes vs DeepVariant",
+    "gatk_vs_deepvariant": "GATK vs DeepVariant",
 }
 
 

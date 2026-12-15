@@ -3,10 +3,12 @@
     python orthogonal_validation.py --bam isolate.bam --ref calb.fa \\
         --primary isolate.csq.vcf.gz --outdir validate
 
-The primary VCF is the pipeline's bcftools output. FreeBayes and GATK are
-independent implementations; agreement on genotype at shared sites is
-evidence the primary calls are not a caller artefact, and disagreement is a
-list of sites to inspect rather than a number to average away.
+The primary VCF is the pipeline's bcftools output. FreeBayes, GATK and
+DeepVariant are independent implementations; agreement on genotype at
+shared sites is evidence the primary calls are not a caller artefact, and
+disagreement is a list of sites to inspect rather than a number to average
+away. Re-running with an additional caller merges into the existing
+``concordance.json`` instead of overwriting earlier comparisons.
 
 Requires the named callers on PATH. A missing caller is an error, not a
 skipped comparison, because a validation that silently did nothing is worse
@@ -16,6 +18,7 @@ than none.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import shutil
 import subprocess
@@ -59,6 +62,15 @@ def call_gatk(bam: Path, ref: Path, out: Path) -> None:
     )
 
 
+def call_deepvariant(bam: Path, ref: Path, out: Path, num_shards: int = 4) -> None:
+    binary = which("run_deepvariant")
+    gvcf = out.with_suffix(".gvcf.gz")
+    run(
+        f"{binary} --model_type=WGS --ref={ref} --reads={bam} "
+        f"--output_vcf={out} --output_gvcf={gvcf} --num_shards={num_shards}"
+    )
+
+
 def query(vcf: Path, out: Path) -> dict:
     bcftools = which("bcftools")
     run(f"{bcftools} query -f '{QUERY}' {vcf} > {out}")
@@ -78,7 +90,13 @@ def main() -> int:
     parser.add_argument(
         "--callers",
         default="freebayes,gatk",
-        help="comma-separated subset of freebayes,gatk",
+        help="comma-separated subset of freebayes,gatk,deepvariant",
+    )
+    parser.add_argument(
+        "--num-shards",
+        type=int,
+        default=4,
+        help="DeepVariant shards (default: 4)",
     )
     parser.add_argument("--outdir", type=Path, default=Path("orthogonal"))
     args = parser.parse_args()
@@ -95,6 +113,8 @@ def main() -> int:
             call_freebayes(args.bam, args.ref, vcf)
         elif caller == "gatk":
             call_gatk(args.bam, args.ref, vcf)
+        elif caller == "deepvariant":
+            call_deepvariant(args.bam, args.ref, vcf, num_shards=args.num_shards)
         else:
             raise SystemExit(f"unknown caller: {caller}")
         called[caller] = query(vcf, args.outdir / f"{caller}.tsv")
@@ -103,12 +123,13 @@ def main() -> int:
         f"primary_vs_{name}": concordance(primary, sites)
         for name, sites in called.items()
     }
-    if len(called) == 2:
-        first, second = list(called)
+    for first, second in itertools.combinations(called, 2):
         comparisons[f"{first}_vs_{second}"] = concordance(
             called[first], called[second]
         )
 
+    # Merge into any existing report so adding a caller later does not
+    # discard comparisons already on disk.
     payload = {
         "bam": str(args.bam),
         "reference": str(args.ref),
@@ -116,6 +137,26 @@ def main() -> int:
         "callers": callers,
         "comparisons": comparisons,
     }
+    existing_path = args.outdir / "concordance.json"
+    if existing_path.exists():
+        existing = json.loads(existing_path.read_text(encoding="utf-8"))
+        merged_comparisons = {
+            **existing.get("comparisons", {}),
+            **comparisons,
+        }
+        payload = {
+            **existing,
+            "bam": str(args.bam),
+            "reference": str(args.ref),
+            "primary": str(args.primary),
+            "callers": [
+                name
+                for name in ("freebayes", "gatk", "deepvariant")
+                if name in set(existing.get("callers", [])) | set(callers)
+            ],
+            "comparisons": merged_comparisons,
+        }
+        comparisons = merged_comparisons
     out_json = args.outdir / "concordance.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 

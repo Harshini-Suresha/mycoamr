@@ -50,6 +50,16 @@ sites, and mean per-isolate allele-fraction Spearman rho 0.945. There are also
 concordance, not a direct comparison of mycoamr's resistance or LOH
 interpretation; the broader method/baseline comparison remains open.
 
+The script also accepts a `deepvariant` caller (`--callers deepvariant`,
+merging into the existing per-run `concordance.json`). It could not be run
+for this validation set on the author's machine (macOS arm64, 2026-12-15):
+there is no pip wheel for that platform, no Docker, and the bioconda
+osx-arm64 builds (1.9.0 and 1.10.0 both checked) are incomplete — the
+`dv_*` wrappers carry a build-machine placeholder shebang and the
+call-variants binaries/models are absent from the package. Run DeepVariant
+on Linux x86_64 (native, Docker, or a Kaggle kernel) and re-run the script
+per isolate to add `primary_vs_deepvariant` to the summary.
+
 ## `fungar/`
 
 `examples/compare_fungar.py` compares saved FUNGAR v2.0.3 output with mycoamr
@@ -201,7 +211,14 @@ fixed A/B kernels' saved sessions are under `data/atlas_a/` (40 QC runs, 37
 usable) and `data/atlas_b/` (30 QC runs, 27 usable). Both sessions stopped at
 the 12-hour cap before aggregating; most missing runs failed ENA URL
 resolution. Continuation kernels for the 20 remaining assigned runs were
-started on 2026-12-14, so the complete 90-run atlas is not yet local.
+started on 2026-12-14 and were still `RUNNING` when checked on 2026-12-15
+(`kaggle kernels status harshinisuresha/mycoamr-loh-prone-atlas-{a,b}-continuation`),
+so the complete 90-run atlas is not yet local. An interim merge of the
+downloaded partitions is under `data/atlas_merged_partial/` (70 logged,
+64 usable, 90,894 window rows, 1,432 recurrent windows at n_runs >= 5);
+the held-out script correctly refuses it (expects 45 QC runs per
+partition) until the continuation outputs are downloaded into
+`data/atlas_a2/` and `data/atlas_b2/`.
 
 `examples/heldout_atlas_validation.py` applied a deterministic, post hoc
 study-level split to the 42 available studies: 598 discovery candidates, of
