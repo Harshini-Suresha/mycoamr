@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-mctaggart-call",
+ "title": "mycoamr McTaggart 2020 serial calling",
+ "code_file": "mctaggart_call.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
