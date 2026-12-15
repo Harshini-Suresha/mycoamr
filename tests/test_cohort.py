@@ -12,6 +12,7 @@ from mycoamr.cohort.metrics import (
 )
 from mycoamr.cohort.report import _series_row, find_vcf
 from mycoamr.cohort.stats import (
+    audit_strata,
     benjamini_hochberg,
     bootstrap_ci,
     mixed_effects,
@@ -241,3 +242,58 @@ def test_series_row_leaves_the_hmm_delta_null_when_unusable(tmp_path):
     assert row["endpoint_loh_hmm_bp"] is None
     assert row["loh_hmm_delta_bp"] is None
     assert row["loh_hmm_usable"] is False
+class TestAuditStrata:
+    """The guard that keeps a stratified test off data that cannot carry it.
+
+    Motivated by ANALYSIS_PLAN.md v1.8: the Coste cohort yields 7,818
+    genome-wide strata from 9 isolates, and a van Elteren test over those
+    would report an arbitrarily small p-value built from 9 genomes counted
+    thousands of times.
+    """
+
+    def test_many_strata_from_few_isolates_is_not_testable(self) -> None:
+        strata = {
+            f"GENE:{i}": {"a": "het", "b": "het", "c": "hom", "d": "hom"}
+            for i in range(50)
+        }
+        audit = audit_strata(strata, min_isolates=2)
+        assert not audit.testable
+        assert any("not independent units" in r for r in audit.reasons)
+        assert audit.n_strata == 50
+        assert audit.n_isolates == 4
+
+    def test_too_few_isolates_is_not_testable(self) -> None:
+        audit = audit_strata({"G:1": {"a": "het", "b": "hom"}})
+        assert not audit.testable
+        assert any("below the minimum" in r for r in audit.reasons)
+
+    def test_zygosity_split_matching_group_split_is_flagged(self) -> None:
+        strata = {"G:1": {"a": "het", "b": "het", "c": "hom", "d": "hom"}}
+        groups = {"a": "B", "b": "B", "c": "A", "d": "A"}
+        audit = audit_strata(strata, groups, min_isolates=2)
+        assert audit.confounded == ("G:1",)
+        assert any("confounded with group" in r for r in audit.reasons)
+
+    def test_zygosity_varying_within_a_group_is_not_confounded(self) -> None:
+        """The case the design actually needs: both zygosities inside a group."""
+        strata = {"G:1": {"a": "het", "b": "hom", "c": "het", "d": "hom"}}
+        groups = {"a": "B", "b": "B", "c": "A", "d": "A"}
+        audit = audit_strata(strata, groups, min_isolates=2)
+        assert audit.confounded == ()
+        assert audit.testable
+
+    def test_a_clean_design_passes(self) -> None:
+        strata = {
+            f"GENE:{i}": {f"iso{j}": ("het" if j % 2 else "hom") for j in range(12)}
+            for i in range(3)
+        }
+        groups = {f"iso{j}": f"study{j % 3}" for j in range(12)}
+        audit = audit_strata(strata, groups)
+        assert audit.testable
+        assert audit.reasons == ()
+
+    def test_a_stratum_with_only_one_zygosity_is_never_confounded(self) -> None:
+        strata = {"G:1": {"a": "het", "b": "het"}}
+        groups = {"a": "B", "b": "B"}
+        audit = audit_strata(strata, groups, min_isolates=2)
+        assert audit.confounded == ()

@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import math
 import random
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from statistics import NormalDist
 
 #: Fixed by ANALYSIS_PLAN.md v1.0. Changing it would change the analysis.
@@ -656,3 +657,89 @@ def mixed_effects(
                 "unit": "patient (cluster bootstrap)",
             }
     return result
+
+
+@dataclass(frozen=True)
+class StratumAudit:
+    """Why a stratified design is or is not testable.
+
+    A stratified test (van Elteren, stratified Wilcoxon) treats strata as
+    independent. When strata are built from variants observed across a small
+    set of genomes, they are not: the same isolates recur in every stratum,
+    and the test will return an arbitrarily small p-value that means
+    nothing. This audit is what stands between that mistake and a reported
+    result.
+
+    See ANALYSIS_PLAN.md v1.8, where the Coste cohort produced 7,818
+    genome-wide strata from 9 isolates and the replication was declared not
+    runnable on exactly this basis.
+    """
+
+    n_strata: int
+    n_isolates: int
+    confounded: tuple[str, ...]
+    reasons: tuple[str, ...]
+
+    @property
+    def testable(self) -> bool:
+        return not self.reasons
+
+
+def audit_strata(
+    strata: Mapping[str, Mapping[str, str]],
+    groups: Mapping[str, str] | None = None,
+    *,
+    max_strata_per_isolate: float = 1.0,
+    min_isolates: int = 10,
+) -> StratumAudit:
+    """Decide whether a set of strata can carry a stratified test.
+
+    ``strata`` maps a stratum key to {isolate: zygosity}. ``groups`` maps an
+    isolate to the study, patient or clinical series it came from; when it
+    is given, a stratum whose zygosity split coincides exactly with a group
+    split is flagged, because there the test cannot separate zygosity from
+    whatever else differs between those groups.
+
+    Returns the audit rather than raising: a caller that wants to report
+    "untestable" needs the reasons, not an exception.
+    """
+    isolates = {iso for members in strata.values() for iso in members}
+    n_iso = len(isolates)
+    n_str = len(strata)
+    reasons: list[str] = []
+
+    if n_iso < min_isolates:
+        reasons.append(
+            f"{n_iso} isolates is below the minimum of {min_isolates}; "
+            "strata would be re-counts of the same few genomes"
+        )
+    if n_iso and n_str > max_strata_per_isolate * n_iso:
+        reasons.append(
+            f"{n_str} strata from {n_iso} isolates exceeds "
+            f"{max_strata_per_isolate} per isolate; the strata are not "
+            "independent units and a stratified p-value would be spurious"
+        )
+
+    confounded: list[str] = []
+    if groups:
+        for key, members in strata.items():
+            het = frozenset(i for i, z in members.items() if z == "het")
+            hom = frozenset(i for i, z in members.items() if z == "hom")
+            if not het or not hom:
+                continue
+            het_g = {groups.get(i) for i in het}
+            hom_g = {groups.get(i) for i in hom}
+            if het_g and hom_g and not (het_g & hom_g):
+                confounded.append(key)
+    if confounded and n_str and len(confounded) == n_str:
+        reasons.append(
+            "zygosity is perfectly confounded with group in every stratum; "
+            "any association recovered would be the group effect"
+        )
+
+    return StratumAudit(
+        n_strata=n_str,
+        n_isolates=n_iso,
+        confounded=tuple(sorted(confounded)),
+        reasons=tuple(reasons),
+    )

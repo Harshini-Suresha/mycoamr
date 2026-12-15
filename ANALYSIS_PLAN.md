@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.7, 2026-12-15. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.8, 2026-12-15. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called.)
 
@@ -557,6 +557,75 @@ recovers a biological signal that is independently measurable, and
 disagreement would be evidence about the calling. Both outcomes are
 reportable and the published-heterozygosity result stands as primary
 whichever way the second goes.
+
+## Coste matched-substitution replication, v1.8 — registered and declared NOT RUNNABLE
+
+**Registered 2026-12-15, with its own conclusion: this replication cannot be
+run validly on the Coste cohort, and no p-value from it should be reported.**
+The entry exists so the attempt is on the record and so nobody, including a
+later version of this project, runs it naively and reports the result.
+
+### Why it was considered
+
+Nine Coste isolates now have VCFs and fluconazole MICs, and several
+substitutions appear at both zygosities across them. That is superficially
+the v1.5 matched-substitution design with data already in hand.
+
+### Disclosure, before anything else
+
+The genotypes were **already inspected** before this was written -- which
+variants are heterozygous in which isolate was printed and read while
+examining group B -- and the MICs were already known (DSY731 0.125, DSY732
+16, DSY735 32, DSY347 0.25, DSY348 16, DSY289 >128, DSY2321 0.25, DSY2322
+16, DSY2323 32). Nothing here could be confirmatory even if the statistics
+worked. It would be exploratory at best.
+
+### Why it fails, and it is not the contamination
+
+Counting strata with at least two isolates at each zygosity:
+
+- genome-wide: **7,818 strata** from **9 isolates**
+- restricted to the azole panel: **9 strata** from the same 9 isolates
+
+The first number is the problem in plain sight. A stratified test such as
+van Elteren treats strata as independent units; these are 9 isolates counted
+7,818 times. The p-value would be arbitrarily small and would mean nothing.
+
+Restricting to the panel does not rescue it, because the strata partition by
+**group**, and group determines both mechanism and MIC:
+
+| stratum | heterozygous | homozygous |
+|---|---|---|
+| MDR1 667129 | DSY289, DSY347, DSY348 (all group B) | DSY731, DSY732, DSY735 (all group A) |
+| MDR1 667875 | DSY289, DSY347, DSY348 (all group B) | DSY731, DSY732, DSY735 (all group A) |
+| CDR2 1051897 | DSY2321-2323 (all group C) | group A + group B |
+
+Zygosity is a proxy for which clinical series an isolate came from. Any
+association recovered would be the group effect -- different resistance
+mechanisms, different patients -- and not a zygosity effect. With 9 isolates
+in 4 groups there is no way to separate them.
+
+### The rule this establishes
+
+**The unit of independence is the isolate, not the stratum.** A
+matched-substitution test needs enough isolates that strata are not
+re-counts of the same few genomes, and it needs zygosity to vary *within* a
+group rather than between groups. The 26 isolates registered under v1.5 were
+chosen across three BioProjects for exactly that reason, and v1.5's
+requirement of at least two isolates at each zygosity *within a stratum*
+should be read alongside this: it is necessary, not sufficient.
+
+If v1.5 returns strata that turn out to be similarly confounded with study
+or patient, the same reasoning applies and the result is **untestable**, not
+null -- as v1.5 already states.
+
+### What the Coste data is still good for
+
+Group C remains the clearest single-locus illustration of the thesis: the
+same *ERG11* S405F at three zygosity states with MICs 0.25, 16 and 32. It is
+an illustration of the mechanism, explicitly hypothesis-generating, and it
+is already reported as such. It is not evidence that survives a statistical
+test, and nothing above changes that.
 
 ## Deviations
 
