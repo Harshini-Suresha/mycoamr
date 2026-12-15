@@ -21,6 +21,28 @@ from pathlib import Path
 
 MIN_RUN_COVERAGE = 0.90
 MIN_MERGED_RUNS = 5
+# A window counts as LOH-prone only if the runs that DID retain heterozygosity
+# there show a normal density of it. row.loh is set when a run has no
+# heterozygous call in the window, so a window where reads cannot be uniquely
+# placed -- the rDNA repeat array on ChrR, say -- scores a high LOH rate while
+# measuring nothing. The depth-based coverage rule cannot catch it: reads pile
+# up in a repeat array, so the window passes depth while its genotypes are
+# unusable. Depth and mappability are distinct properties and only the first
+# was tested.
+#
+# Requiring a floor on the NUMBER of heterozygous runs does not work, and was
+# tried first: the rDNA windows have 5 to 24 heterozygous runs each, so a
+# floor of 2 withheld none of them. What separates them is the DENSITY of
+# heterozygosity in those runs. Measured on the 1,432 recurrent windows:
+#
+#   all 11 windows at >= 70% LOH   max 0.174 het/kb among het-retaining runs
+#   every other window             median 5.55, 5th percentile 2.19
+#
+# a ~12x gap between the worst artefact and the 5th percentile of the rest.
+# The threshold below sits ~3x above the artefacts and ~4x under that
+# percentile. It is an empirical QC cut chosen after seeing which windows it
+# excludes -- see Deviations in ANALYSIS_PLAN.md -- not a pre-registered one.
+MIN_HET_DENSITY_IN_HET_RUNS = 0.5
 WINDOW_COLUMNS = [
     "run",
     "study",
@@ -260,12 +282,29 @@ def _usable_rows(
     return rows
 
 
+def _rate(row: dict[str, object], key: str) -> float:
+    """Read a numeric field off a window row.
+
+    The rows are dict[str, object] because they mix strings and numbers, so
+    every arithmetic use needs narrowing. Raising here rather than coercing
+    means a field that silently stops being numeric fails loudly: the atlas
+    already lost a day to `float(r.get("rate", "0") or 0)` returning 0.0 for
+    a column actually named `loh_rate`, which reported 0 windows above a
+    threshold that 94% of them passed.
+    """
+    value = row[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{key} is not numeric: {value!r}")
+    return float(value)
+
+
 def _aggregate(
     rows: list[WindowRow],
     genes: dict[str, list[tuple[int, int, str]]],
     *,
     min_runs: int,
-) -> list[dict[str, object]]:
+    min_het_density: float = MIN_HET_DENSITY_IN_HET_RUNS,
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     counts: dict[Window, list[int]] = defaultdict(lambda: [0, 0, 0])
     for row in rows:
         window = (row.contig, row.start, row.end)
@@ -273,7 +312,8 @@ def _aggregate(
         counts[window][1] += row.loh
         counts[window][2] += row.het
 
-    recurrent = []
+    recurrent: list[dict[str, object]] = []
+    suspect: list[dict[str, object]] = []
     for (contig, start, end), (n_runs, n_loh, n_het) in counts.items():
         if n_runs < min_runs:
             continue
@@ -282,8 +322,7 @@ def _aggregate(
             for gene_start, gene_end, name in genes.get(contig, [])
             if gene_start < end and gene_end > start
         ]
-        recurrent.append(
-            {
+        entry: dict[str, object] = {
                 "contig": contig,
                 "start": start,
                 "end": end,
@@ -296,12 +335,22 @@ def _aggregate(
                 "resistance": int(
                     any(name.upper() in RESISTANCE_GENES for name in names)
                 ),
-            }
-        )
-    recurrent.sort(
-        key=lambda row: (-row["loh_rate"], -row["n_loh"], row["contig"], row["start"])
-    )
-    return recurrent
+        }
+        # Separated, not silently dropped: a window whose heterozygosity is
+        # ~100x depleted even where it survives is a mappability problem to
+        # report, not a finding to rank.
+        n_het_runs = n_runs - n_loh
+        kb = (end - start) / 1000
+        density = (n_het / n_het_runs / kb) if n_het_runs and kb else 0.0
+        entry["het_per_kb_in_het_runs"] = density
+        if n_het_runs == 0 or density < min_het_density:
+            suspect.append(entry)
+        else:
+            recurrent.append(entry)
+    for bucket in (recurrent, suspect):
+        bucket.sort(key=lambda r: (-_rate(r, "loh_rate"), -_rate(r, "n_loh"),
+                                   str(r["contig"]), _rate(r, "start")))
+    return recurrent, suspect
 
 
 def _md_table(items: list[dict[str, object]], limit: int) -> str:
@@ -322,6 +371,7 @@ def _summary(
     partitions: dict[str, tuple[dict[str, QcRecord], dict[str, list[WindowRow]]]],
     combined_windows: list[WindowRow],
     recurrent: list[dict[str, object]],
+    suspect: list[dict[str, object]] | None = None,
 ) -> str:
     lines = ["# Merged LOH-prone atlas", ""]
     total_runs = sum(len(qc) for qc, _ in partitions.values())
@@ -346,7 +396,7 @@ def _summary(
             f"{len(excluded)} excluded"
             + (f" ({', '.join(excluded)})" if excluded else "")
         )
-    rates = [float(row["loh_rate"]) for row in recurrent]
+    rates = [_rate(row, "loh_rate") for row in recurrent]
     lines.extend(
         [
             f"- Merged window rows: {len(combined_windows):,}",
@@ -357,16 +407,34 @@ def _summary(
             ),
             (
                 f"- Windows at >= 90% LOH: "
-                f"{sum(float(row['loh_rate']) >= 0.9 for row in recurrent):,}"
+                f"{sum(_rate(row, 'loh_rate') >= 0.9 for row in recurrent):,}"
             ),
             (
                 f"- Recurrent windows overlapping panel genes: "
                 f"{sum(bool(row['resistance']) for row in recurrent):,}"
             ),
             "",
+            (
+                f"- Windows withheld as mappability-suspect "
+                f"(< {MIN_HET_DENSITY_IN_HET_RUNS} het/kb among the runs that "
+                f"retained heterozygosity): {len(suspect or []):,}"
+            ),
             "## Top recurrent windows",
             "",
             _md_table(recurrent, 20),
+            "",
+            "## Windows withheld as mappability-suspect",
+            "",
+            (
+                "Heterozygosity in these windows is roughly 100x depleted "
+                "even in the runs that retained any, so its absence elsewhere "
+                "is not evidence of a tract: a real tract leaves "
+                "heterozygosity at normal density in non-carriers. They are "
+                "listed here rather than dropped, and are excluded from every "
+                "count above."
+            ),
+            "",
+            _md_table(suspect or [], 20),
             "",
         ]
     )
@@ -400,7 +468,7 @@ def merge(
         _write_qc(out_dir / f"run_qc_{label}.tsv", list(qc.values()))
         combined_rows.extend(rows)
 
-    recurrent = _aggregate(combined_rows, genes, min_runs=min_runs)
+    recurrent, suspect = _aggregate(combined_rows, genes, min_runs=min_runs)
     _write_atlas_windows(out_dir / "atlas_windows.tsv.gz", combined_rows)
     with (out_dir / "atlas_recurrent_windows.tsv").open(
         "w", encoding="utf-8", newline=""
@@ -414,13 +482,20 @@ def merge(
             "n_het_runs",
             "loh_rate",
             "het_per_kb",
+            "het_per_kb_in_het_runs",
             "genes",
             "resistance",
         ]
         writer = csv.DictWriter(output, fieldnames=fields, delimiter="\t")
         writer.writeheader()
         writer.writerows(recurrent)
-    summary = _summary(partitions, combined_rows, recurrent)
+    with (out_dir / "atlas_mappability_suspect_windows.tsv").open(
+        "w", encoding="utf-8", newline=""
+    ) as output:
+        writer = csv.DictWriter(output, fieldnames=fields, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(suspect)
+    summary = _summary(partitions, combined_rows, recurrent, suspect)
     (out_dir / "atlas_summary.md").write_text(summary, encoding="utf-8")
     return {
         "partitions": {
@@ -434,6 +509,7 @@ def merge(
         },
         "window_rows": len(combined_rows),
         "recurrent_windows": len(recurrent),
+        "mappability_suspect_windows": len(suspect),
         "panel_windows": sum(bool(row["resistance"]) for row in recurrent),
         "summary": summary,
     }

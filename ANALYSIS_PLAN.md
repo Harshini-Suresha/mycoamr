@@ -435,6 +435,39 @@ separate, separately registered replication.
 
 ## Deviations
 
+**2026-12-15, AFTER the atlas results existed — mappability withholding.**
+The merged atlas counted a window as LOH in a run whenever that run carried
+no heterozygous call there. In a repeat array reads are not uniquely
+placeable, so no run carries a heterozygous call and the window scores a near
+100% LOH rate while measuring nothing. All 11 recurrent windows at >= 70%
+LOH, and both at >= 90%, sat on NC_032096.1 between 1.90 and 2.23 Mb, the
+ChrR rDNA arm. The >= 90% genome-coverage rule cannot exclude them: reads
+pile up in a repeat array, so depth is adequate while mappability is not.
+
+The merge now withholds a window whose heterozygosity is depleted *even in
+the runs that retained some*, at < 0.5 het/kb among those runs. The threshold
+is empirical and was chosen after seeing which windows it excludes, so it is
+a post-hoc QC cut, not pre-registered. Its basis: across the 1,432 recurrent
+windows, all 11 at >= 70% LOH have at most 0.174 het/kb among het-retaining
+runs while every other window has a median of 5.55 and a 5th percentile of
+2.19 — a ~12x gap, with the cut ~3x above the artefacts and ~4x below that
+percentile.
+
+A first attempt required a floor on the *number* of heterozygous runs and
+withheld nothing: these windows have 5 to 24 heterozygous runs each. Density,
+not count, is the discriminator; the failed rule is recorded here because it
+is the natural first guess.
+
+Effect on the atlas: 27 of 1,432 windows withheld, every one on NC_032096.1.
+Windows at >= 70% LOH go from 11 to 0 and the highest retained rate is 65%.
+**All 21 panel-gene windows are retained**, so nothing bearing on the
+resistance-locus prediction is lost. Withheld windows are written to
+`atlas_mappability_suspect_windows.tsv` and listed in the summary rather than
+dropped. Prediction 3, the resistance-locus enrichment, is unaffected: it
+tests panel loci against the genome background, and no panel window moved.
+
+
+
 - **2026-12-10, before results.** The first draft said BH would be applied
   across the 10 series. That is not computable: each series contributes one
   baseline-endpoint pair and has no within-series p-value. BH is applied

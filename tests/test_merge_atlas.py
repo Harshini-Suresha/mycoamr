@@ -62,7 +62,13 @@ def _write_gff(path: Path) -> Path:
 
 
 def test_merge_combines_partitions_continuations_and_excludes_low_coverage(tmp_path):
-    w1 = ("C1", 0, 10_000, 9_000, 0, 5, 0)
+    # het=50 over a 10 kb window is 5/kb, the observed genome-wide median, so
+    # the runs that retain heterozygosity here retain it at a normal density
+    # and the window is a genuine LOH candidate. The previous fixture used
+    # het=0, i.e. a window with no heterozygosity in ANY run, and asserted it
+    # counted as recurrent -- which is the mappability artefact this merge now
+    # withholds. See test_merge_withholds_mappability_suspect_windows.
+    w1 = ("C1", 0, 10_000, 9_000, 50, 5, 0)
     w1_loh = ("C1", 0, 10_000, 9_000, 0, 0, 1)
     w2 = ("C1", 10_000, 20_000, 9_000, 4, 0, 0)
     part_a1 = _write_kernel_dir(
@@ -162,3 +168,74 @@ def test_merge_rejects_window_table_missing_from_qc(tmp_path):
         writer.writerow(["R2", "S2", "C1", 0, 10_000, 9_000, 0, 0, 1])
     with pytest.raises(ValueError, match="run R2 missing from"):
         merge([("A", directory)], tmp_path / "out", gff=None)
+
+
+def test_merge_withholds_mappability_suspect_windows(tmp_path):
+    """A window whose heterozygosity is depleted even where it survives.
+
+    This is the rDNA repeat-array signature: reads are not uniquely placeable,
+    so genotypes are unusable, yet read depth is fine and the depth-based
+    coverage rule passes the window. Counting absent heterozygosity as LOH
+    made such windows the atlas's top hits -- all nine at >= 70% LOH sat on
+    the ChrR rDNA arm. A real tract leaves heterozygosity at normal density in
+    the isolates that did not lose it, so density among the het-retaining runs
+    is what separates the two.
+    """
+    # 1 het call across a 10 kb window = 0.1/kb, ~50x under the 5/kb median.
+    thin = ("C1", 0, 10_000, 9_000, 1, 0, 0)
+    thin_loh = ("C1", 0, 10_000, 9_000, 0, 0, 1)
+    directory = _write_kernel_dir(
+        tmp_path / "k",
+        [(f"R{i}", f"S{i}", 0.99) for i in range(1, 7)],
+        {
+            "R1": [thin_loh],
+            "R2": [thin_loh],
+            "R3": [thin_loh],
+            "R4": [thin],
+            "R5": [thin],
+            "R6": [thin],
+        },
+    )
+    out = tmp_path / "out"
+    result = merge([("A", directory)], out, gff=_write_gff(tmp_path / "calb.gff"))
+
+    # Withheld from the headline counts...
+    assert result["recurrent_windows"] == 0
+    assert result["mappability_suspect_windows"] == 1
+
+    # ...but reported, not silently dropped.
+    with (out / "atlas_mappability_suspect_windows.tsv").open(
+        encoding="utf-8", newline=""
+    ) as source:
+        suspect = list(csv.DictReader(source, delimiter="\t"))
+    assert len(suspect) == 1
+    assert suspect[0]["contig"] == "C1"
+    assert suspect[0]["n_runs"] == "6"
+    assert suspect[0]["n_loh"] == "3"
+    assert float(suspect[0]["het_per_kb_in_het_runs"]) == pytest.approx(0.1)
+    assert "mappability-suspect" in (out / "atlas_summary.md").read_text()
+
+
+def test_merge_keeps_a_window_whose_het_runs_have_normal_density(tmp_path):
+    """The mirror case: same LOH rate, normal heterozygosity, so it is kept.
+
+    Guards against the withholding rule being so broad it removes real tracts.
+    """
+    dense = ("C1", 0, 10_000, 9_000, 50, 0, 0)
+    dense_loh = ("C1", 0, 10_000, 9_000, 0, 0, 1)
+    directory = _write_kernel_dir(
+        tmp_path / "k",
+        [(f"R{i}", f"S{i}", 0.99) for i in range(1, 7)],
+        {
+            "R1": [dense_loh],
+            "R2": [dense_loh],
+            "R3": [dense_loh],
+            "R4": [dense],
+            "R5": [dense],
+            "R6": [dense],
+        },
+    )
+    out = tmp_path / "out"
+    result = merge([("A", directory)], out, gff=_write_gff(tmp_path / "calb.gff"))
+    assert result["recurrent_windows"] == 1
+    assert result["mappability_suspect_windows"] == 0

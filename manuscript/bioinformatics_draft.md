@@ -145,21 +145,20 @@ phased pairs.
   (Pearson r = −0.251 vs published −0.25), verifying transcription.
   Per-variant SMG analysis is `[PENDING: protocol execution]`.
 
-**Caveat on the highest-LOH windows.** All nine recurrent windows at ≥70%
-LOH fall on NC_032096.1 between 1.90 and 2.23 Mb, the distal arm carrying
-the rDNA repeat array, and 27 of the 37 windows at ≥50% are on the same
-contig. Median heterozygous density in those windows is 0.021/kb against
-5.088/kb across recurrent windows generally. A genuine tract removes
-heterozygosity in the isolates carrying it while others retain it;
-heterozygous calls being near-absent in every one of 81 isolates is more
-consistent with reads not being uniquely placeable in a repeat array, which
-the counting scan reads as universal LOH. The ≥90% coverage rule does not
-exclude these windows, because read depth is adequate there while
-mappability is not — depth and mappability are distinct properties and only
-the first is tested. These windows are reported for transparency and should
-be treated as a mapping-artefact control, not as the atlas's leading
-finding, until a mapping-quality filter or an explicit repeat mask is
-applied.
+**Mappability withholding.** The merge counted a window as LOH in a run
+whenever that run carried no heterozygous call there, which in a repeat array
+means no run carries one and the window scores a near-100% LOH rate while
+measuring nothing. All 11 recurrent windows at >= 70% LOH, and both at
+>= 90%, sat on NC_032096.1 between 1.90 and 2.23 Mb, the ChrR rDNA arm; the
+>= 90% coverage rule cannot exclude them, because reads pile up in a repeat
+array so depth is adequate while mappability is not. Windows whose
+heterozygosity is depleted even in the runs that retained some
+(< 0.5 het/kb among those runs) are therefore withheld: 27 of 1,432, every
+one on NC_032096.1, taking windows at >= 70% LOH from 11 to 0 with a highest
+retained rate of 65%. All 21 panel-gene windows are retained, so the
+resistance-locus prediction is unaffected. The threshold is an empirical
+post-hoc QC cut, not pre-registered (see Deviations); withheld windows are
+reported in `atlas_mappability_suspect_windows.tsv` rather than dropped.
 
 ## Results
 
