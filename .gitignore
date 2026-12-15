@@ -13,6 +13,15 @@ htmlcov/
 .cache/
 *.csv
 *.tsv
+# Atlas partition inputs are tracked despite the *.tsv rule above:
+# without them a fresh clone cannot rebuild the merged atlas.
+!data/atlas_*/run_qc.tsv
+!data/atlas_*/windows/*.tsv
+!data/atlas_continuation/*/run_qc.tsv
+!data/atlas_continuation/*/windows/*.tsv
+!data/atlas_merged*/**/*.tsv
+!data/ford2015_cohort.tsv
+!data/truth_set.tsv
 
 # local alignment/read intermediates; keep summaries and reports only
 data/batch4/bam/
