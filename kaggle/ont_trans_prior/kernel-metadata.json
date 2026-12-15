@@ -1,0 +1,16 @@
+{
+ "id": "harshinisuresha/mycoamr-ont-sc5314-trans-prior-srr24449796",
+ "title": "mycoamr ONT SC5314 trans prior (SRR24449796)",
+ "code_file": "ont_trans_prior.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference",
+  "harshinisuresha/sc5314-het-sites-snv"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

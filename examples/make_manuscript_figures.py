@@ -7,7 +7,7 @@ Requires matplotlib (dev-only; not a package dependency). Reads:
   data/validation/buffering_calibration.json           (Fig. 1B)
   data/validation/missed_calls_benchmark.json          (Fig. 2)
   data/validation/cohort_buffering.json                (Fig. 3)
-Writes manuscript/figures/fig{1,2,3}_*.png at 300 dpi.
+Writes manuscript/figures/fig{1,2,3}_*.png at 350 dpi.
 Fig. 4 (atlas held-out replication) is generated separately once the
 90-run atlas completes; see manuscript/bioinformatics_draft.md.
 """
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
     axes[1].legend(fontsize=8)
     axes[1].grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(args.outdir / "fig1_calibration.png", dpi=300)
+    fig.savefig(args.outdir / "fig1_calibration.png", dpi=350)
     plt.close(fig)
 
     # --- Figure 2: missed calls ------------------------------------------
@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     axes[1].grid(axis="y", alpha=0.3)
     plt.setp(axes[1].get_xticklabels(), rotation=30, ha="right")
     fig.tight_layout()
-    fig.savefig(args.outdir / "fig2_missed_calls.png", dpi=300)
+    fig.savefig(args.outdir / "fig2_missed_calls.png", dpi=350)
     plt.close(fig)
 
     # --- Figure 3: cohort transitions -------------------------------------
@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(args.outdir / "fig3_cohort.png", dpi=300)
+    fig.savefig(args.outdir / "fig3_cohort.png", dpi=350)
     plt.close(fig)
 
     for name in ("fig1_calibration.png", "fig2_missed_calls.png", "fig3_cohort.png"):

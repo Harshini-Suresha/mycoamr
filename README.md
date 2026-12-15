@@ -168,9 +168,13 @@ reported separately and **not** part of the BH family.
 Validation is separate from analysis and deliberately adversarial:
 
 - `data/truth_set.tsv` labels a susceptible reference, a susceptible
-  progenitor and its resistant descendant, and a stably resistant pair;
-  `examples/evaluate_truth_set.py` reports precision/recall and the false
-  positives on the negatives.
+  progenitor and its resistant descendant, a stably resistant pair, and
+  the Ford patient-1/14 ERG11 transitions (14 evaluable variant labels;
+  7 further published labels pending VCFs);
+  `examples/evaluate_truth_set.py` reports precision/recall with their
+  denominators, Wilson intervals and the false positives on the
+  negatives. Orthogonal-caller concordance is caller agreement on
+  shared sites, not accuracy against these labels.
 - `examples/compare_fungar.py` intersects saved FUNGAR v2.0.3 calls with
   mycoamr's on four retained isolates; `examples/compare_fungar_expansion.py`
   extends this to eight isolates from four patients. Both tools call the
@@ -381,5 +385,14 @@ Explicit scope decisions, stated so they are not discovered by reviewers:
 
 ## Known missing data
 
-- The fixed A/B kernels captured 40/45 (A) and 30/45 (B) QC‑passing runs; the remaining 20 were assigned but stopped at the 12‑hour cap.
-- Continuation kernels (started 2026‑12‑14) aim to recover these 20 runs; the final 90‑run atlas will be assembled once they complete.
+| Item | Why it matters | Recorded in |
+|---|---|---|
+| DeepVariant orthogonal validation | A third orthogonal caller for genotype concordance; not yet scored | Manuscript draft `[PENDING]` (Kaggle kernel v9) |
+| Scott per-variant SMG execution | The tolerance (SMG) replication primary endpoint; bulk heterozygosity replication is done, per-variant calling/annotation is not | `data/validation/scott_replication_protocol.md` |
+| 7 published variant labels pending VCFs | Would grow the labelled truth subset beyond its current 14 evaluable locus–isolate combinations (Scott *ERG251* W145\*, six Coste 2007 *ERG11* loci) | Manuscript draft, Discussion |
+| Atlas expansion partitions C/D | Frozen manifest only (2,037 eligible runs in 97 further studies); no expansion run has been executed, and none may be inspected before registration | `ROADMAP.md` §8 |
+
+The 90-run A/B atlas itself is **complete**: 90 logged runs, 81 usable
+at ≥90% genome coverage (partition A 42/45, partition B 39/45), merged
+in `data/atlas_merged/` with the frozen held-out A/B analysis in
+`data/validation/atlas_holdout_ab.md`.

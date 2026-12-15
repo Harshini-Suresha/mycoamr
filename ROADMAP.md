@@ -191,9 +191,16 @@ candidates (72.5%) meet the same rule in held-out B
 (`data/validation/atlas_holdout_ab.md`).
 The cohort analysis has all 42/42 isolates. Ten patient series have complete
 endpoints; the primary association is rho=0.464, p=0.180, 95% CI
-[-0.168, 0.887]. The truth-set run evaluates all 14 labels with no skips; its
-six variant labels yield 2/0/0/4 TP/FP/FN/TN and wide Wilson confidence
-intervals (0.34-1.00).
+[-0.168, 0.887]. The expanded truth-set run (63 rows in
+`data/truth_set.tsv`, built by `examples/build_variant_truth_expansion.py`
+and `examples/build_ford_loh_truth.py`) evaluates 56 rows and skips 7
+pending published variant labels with no VCF yet (Scott ERG251 W145*,
+6 Coste 2007 ERG11 loci). Its 14 evaluable variant labels yield
+7/0/1/6 TP/FP/FN/TN: precision 1.00 (Wilson 95% CI 0.65–1.00, n=7) and
+recall 0.875 (0.53–0.98, n=8), up from 2/0/0/4 on six labels
+(CIs 0.34–1.00). Denominators are still single-digit, so reports carry
+a small-n caution; orthogonal-caller concordance is agreement on
+shared sites, not accuracy, and is never substituted for these labels.
 An exploratory 29/13 study-level split of the 42-run atlas found 453/598
 polymorphic-window candidates in the held-out studies, using a stricter
 five-assessed-study threshold than the atlas rule. This post hoc pilot does
@@ -204,12 +211,15 @@ the protocol and input-integrity checks are documented in
 `examples/heldout_atlas_validation.py`. It was locked before B results were
 inspected, but was not prospectively preregistered.
 
-- [ ] Merge the 90-run LOH atlas and replace pilot language with final results.
-- [ ] Expand beyond the 90-run pilot where feasible. The exact population,
-      study-selection rule and sampling rule are now written down in
+- [x] Merge the 90-run LOH atlas and replace pilot language with final results. (Done 2026-12-15: `data/atlas_merged/` 90 logged / 81 usable, 115,103 window rows; manuscript draft now reports final numbers.)
+- [ ] Expand beyond the 90-run pilot where feasible (optional compute;
+      the 90-run pilot stands without it). Original draw, recorded in
       `data/validation/ANALYSIS_DEVIATIONS.md`: 2,449 eligible ENA runs,
       90 studies drawn with seed `20261212`, smallest eligible run per study,
-      45 disjoint runs per partition, one run per study.
+      45 disjoint runs per partition, one run per study (partitions A/B).
+      Expansion partitions C/D were frozen 2026-12-15 in the same log
+      (2,037 eligible runs in 97 further studies, seed `20261216`;
+      manifest `atlas_expansion_manifest.tsv`) before any expansion run.
 - [x] Establish independent negative controls for resistance-gene and
       recurrent-window claims. The protocol was frozen before B continuation
       outputs were read and the pilot result is in
@@ -222,16 +232,23 @@ inspected, but was not prospectively preregistered.
       controls must be re-run on the frozen A partition once the 90-run atlas
       is merged.
 - [ ] Complete orthogonal-caller validation across isolates spanning the
-      heterozygosity range.
+      heterozygosity range. Concordance figures are caller agreement on
+      shared sites only (caller-only sites are neither agreement nor
+      error); they do not estimate accuracy against truth and must not
+      be cited as such.
 - [x] Run the synthetic LOH calibration grid for known tract lengths and
       heterozygosity densities, and the read calibration grid across allele
       fractions and depths. Five of six planted LOH tracts were detected with
       zero listed false-positive bp; the 5 Mb / 0.5 het-per-kb case was
       correctly refused as unusable.
 - [x] Evaluate and checksum the truth-set evaluation, with precision, recall,
-      false positives and confidence intervals. The complete result is in
-      `data/validation/truth_report_complete.{md,json}`; the small number of
-      variant labels limits the precision of its performance estimates.
+      false positives and confidence intervals. The current expanded result
+      is in `data/validation/truth_report_expanded.{md,json}` (14 evaluable
+      variant labels, 7/0/1/6; precision CI 0.65–1.00 on n=7, recall CI
+      0.53–0.98 on n=8); `truth_report_complete.{md,json}` is the earlier
+      six-label run retained as history. Variant labels remain few enough
+      that every report carries denominators and a small-n caution, and
+      7 further published labels (Scott, Coste) are pending VCFs.
 - [x] Compare with FUNGAR for short-read mutation detection on shared
       supported loci and report incompatible inputs rather than imputing
       scores. The comparison now covers eight isolates from four patients
@@ -327,7 +344,51 @@ From `notes/source-findings.md`; no source question is left undecided.
 
 - [x] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals. (Slope fit reported alongside intercept model; patient-cluster bootstrap CIs in cohort report, 2026-12-15.)
 - [ ] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance.
-- [ ] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile.
-- [ ] Pre‑register the atlas selection rule on OSF and add a decision‑rule table to `ANALYSIS_DEVIATIONS.md`.
+- [x] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile. (Done 2026-12-15 on partition A as a sensitivity beside the frozen B=1,000 primary: `atlas_negative_controls_A10k.*` Control 1 two-sided p=0.0002, Control 2 p=0.5396 Holm 1.0; coverage-quartile stratification in `atlas_negative_controls_A10k_stratified.*`; GC/gene-density/mappability-matched and spatial-block sensitivities in `atlas_negative_controls_A10k_stratified_gc_matched.*`.)
+- [ ] (Optional, prospective only) Submit the OSF registration draft
+      (`docs/OSF_REGISTRATION_DRAFT.md`; requires the author's OSF
+      account) for the future atlas expansion (partitions C/D) before
+      inspecting any C/D outcome. The completed 90-run A/B atlas cannot
+      be retroactively preregistered: it is a pilot drawn from the
+      2,449 eligible runs, locked before B but not prospectively
+      preregistered. Decision rules are already recorded in
+      `data/validation/ANALYSIS_DEVIATIONS.md`.
 - [x] Publish a conda/micromamba environment file so the exact dependency versions can be reinstalled. (`environment.yml` in repo root.)
-- [ ] Add a "known‑missing‑data" table to `README.md` and a "future‑work" subsection to `ROADMAP.md`.
+- [x] Add a "known‑missing‑data" table to `README.md` and a "future‑work" subsection to `ROADMAP.md`. (Done 2026-12-15: `README.md` §Known missing data; §8 below.)
+
+## 8. Future work — removing each stated scope limit
+
+Each limit below is currently stated scope in `README.md` §Known
+limits and the manuscript Discussion. None is claimed as solved.
+
+- **Ford power / Scott MIC.** Ford n = 10 cannot be enlarged (fixed
+  published cohort; 80% power only at mean ρ ≈ 0.75), and Scott MIC
+  is invariant (100/101 at 0.5 mg/L), so a MIC replication needs a
+  different serial cohort with MIC variation, protocolled before
+  outcomes are inspected. Scott SMG execution (17 serial cases,
+  35 called runs) is the separate tolerance endpoint and is ready
+  to run (`examples/scott_buffering_replication.py`) once calling
+  for the serial cases completes.
+- **Chromosome-level CNV/aneuploidy.** Needs coverage/heterozygosity
+  segmentation calibrated on simulated gains and isolates with
+  published karyotypes before any chromosome-level claim; until
+  then copy number is per-site dosage only.
+- **BCF input.** Add BCF via an optional `pysam` extra (core stays
+  dependency-light) with VCF/BCF parity tests on identical calls;
+  until then the refused-path conversion command is the supported
+  route.
+- **MARDy/CanDRes adapters.** Implement only from local files with
+  recorded provenance and schema-mapping tests; never a silent
+  FungAMR-schema substitution.
+- **Tolerance modelling and promoter/non-coding interpretation.**
+  Both need a phenotype/effect model beyond FungAMR sign and
+  validation data; until then tolerance matches are reported as
+  novel (not tolerance) and promoter variants as not assessed.
+- **Direct head-to-head on zygosity/phase/LOH.** No compared tool
+  emits those quantities, so the removing step is a synthetic
+  diploid truth benchmark (known zygosity/phase/LOH; comparators
+  scored on derived hard states they can represent) plus, for
+  ChroQueTas, the assembly-level minimum protocol in
+  `notes/chroqueta-scope.md`. FUNGAR presence-only concordance
+  and the missed-calls hard-call benchmark remain the current
+  comparators.

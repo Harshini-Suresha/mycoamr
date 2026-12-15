@@ -337,7 +337,7 @@ def write_qc_table(out_dir: pathlib.Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--partition", choices=("A", "B"), required=True)
+    parser.add_argument("--partition", choices=("A", "B", "C", "D"), required=True)
     parser.add_argument("runs", nargs="*", help="run accessions (default: from manifest)")
     parser.add_argument("--missing-only", action="store_true", help="only runs absent from atlas_a/atlas_b")
     parser.add_argument("--manifest", type=pathlib.Path, default=pathlib.Path("data/validation/atlas_partition_manifest.tsv"))

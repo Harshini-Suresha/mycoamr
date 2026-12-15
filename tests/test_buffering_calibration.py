@@ -12,6 +12,7 @@ import random
 import pytest
 
 from mycoamr.benchmark.buffering_calibration import (
+    assess_trans_prior_longrange,
     density_ratio_residual_het,
     fit_trans_switch_models,
     posterior_weighted_het_fraction,
@@ -146,6 +147,74 @@ class TestTransSwitchFit:
             fit_trans_switch_models(
                 [{"distance_bp": 10, "steps": 1, "cis": 0, "trans": 0}]
             )
+
+
+def _longrange_records(*, q_true, scale=1.0, seed=11, n_per=600):
+    """Simulated long-read records across the plan's distance bins."""
+    rng = random.Random(seed)
+    records = []
+    for dist in (300, 1500, 5000, 15000):
+        for steps in range(1, 9):
+            p = min(0.49, scale * trans_probability_model(dist, steps, q=q_true))
+            trans = sum(1 for _ in range(n_per) if rng.random() < p)
+            records.append(
+                {
+                    "distance_bp": dist,
+                    "steps": steps,
+                    "cis": n_per - trans,
+                    "trans": trans,
+                    "ambiguous": 3,
+                    "insufficient": 7,
+                }
+            )
+    return records
+
+
+class TestLongrangeAssessment:
+    def test_consistent_when_long_range_follows_the_step_model(self):
+        records = _longrange_records(q_true=0.0271)
+        result = assess_trans_prior_longrange(records, q_short=0.0271)
+        assert result["verdict"] == "consistent_with_short_read_step_model"
+        assert result["n_resolved_pairs"] == 32 * 600
+        assert result["n_ambiguous_pairs"] == 32 * 3
+        bins = result["by_distance_bin"]  # type: ignore[assignment]
+        assert [b["distance_bin"] for b in bins] == [
+            "≤600 bp",
+            "600 bp–2 kb",
+            "2–10 kb",
+            ">10 kb",
+        ]
+        assert all(b["ci_includes_prediction"] for b in bins)
+        # The refit on the same records recovers the generating q.
+        refit = result["refit"]["models"]  # type: ignore[index]
+        assert abs(refit["step"]["q_per_step"] - 0.0271) < 0.01
+
+    def test_systematically_below_when_trans_stays_low_at_long_range(self):
+        records = _longrange_records(q_true=0.0271, scale=0.25)
+        result = assess_trans_prior_longrange(records, q_short=0.0271)
+        assert result["verdict"] == "systematically_below_step_model"
+
+    def test_systematically_above_when_trans_rises_too_fast(self):
+        records = _longrange_records(q_true=0.0271, scale=1.9)
+        result = assess_trans_prior_longrange(records, q_short=0.0271)
+        assert result["verdict"] == "systematically_above_step_model"
+
+    def test_no_resolved_pairs(self):
+        result = assess_trans_prior_longrange(
+            [{"distance_bp": 5000, "steps": 2, "cis": 0, "trans": 0}],
+            q_short=0.0271,
+        )
+        assert result["verdict"] == "no_resolved_pairs"
+        assert result["refit"] is None
+
+    def test_bin_edges(self):
+        records = [
+            {"distance_bp": d, "steps": 1, "cis": 90, "trans": 10}
+            for d in (600, 601, 2000, 2001, 10000, 10001)
+        ]
+        result = assess_trans_prior_longrange(records, q_short=0.0271)
+        counts = [b["n_resolved"] for b in result["by_distance_bin"]]  # type: ignore[index]
+        assert counts == [100, 200, 200, 100]
 
 
 def test_defaults_are_the_calibrated_values():

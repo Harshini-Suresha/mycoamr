@@ -1,0 +1,2 @@
+[Tue Dec 15 11:41:52 GMT 2026] watcher started pid=3935
+[Tue Dec 15 11:41:54 GMT 2026] poll 1: 5/5 RUNNING\n  harshinisuresha/mycoamr-loh-prone-atlas-c-expansion has status "KernelWorkerStatus.RUNNING"\n  harshinisuresha/mycoamr-scott-call-1 has status "KernelWorkerStatus.RUNNING"\n  harshinisuresha/mycoamr-scott-call-2 has status "KernelWorkerStatus.RUNNING"\n  harshinisuresha/mycoamr-scott-call-3 has status "KernelWorkerStatus.RUNNING"\n  harshinisuresha/mycoamr-deepvariant-batch4-orthogonal-calling has status "KernelWorkerStatus.RUNNING"

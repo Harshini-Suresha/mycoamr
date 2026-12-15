@@ -724,8 +724,12 @@ Ranked moves, strongest-evidence first:
    the only direct measurement available for the unresolved-trans
    prior beyond fragment length.
 6. **Release at submission:** public repo + PyPI v1.0.0 clean-install
-   check; Zenodo deferred by author decision (2026-12-15); OSF
-   registration of the atlas rule (`ROADMAP.md` Phase 3).
+   check; Zenodo deferred by author decision (2026-12-15); optional
+   OSF registration covering only future work (atlas expansion
+   partitions C/D, if submitted before any C/D outcome is inspected) —
+   the completed 90-run A/B atlas was locked before B but not
+   prospectively preregistered and cannot be retroactively
+   preregistered (`ROADMAP.md` Phase 3).
 
 Figure plan for the manuscript (`manuscript/bioinformatics_draft.md`):
 Fig. 1 calibration; Fig. 2 missed-calls benchmark; Fig. 3 cohort

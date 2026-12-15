@@ -95,6 +95,10 @@ def main() -> int:
             "f1": report.f1,
             "precision_ci": report.precision_ci,
             "recall_ci": report.recall_ci,
+            "precision_n": report.precision_n,
+            "recall_n": report.recall_n,
+            "variant_evaluated": report.variant_evaluated,
+            "small_n": report.small_n,
         },
         "database_match_ablation": {
             "description": (

@@ -64,7 +64,8 @@ deletion from copy-neutral LOH; a recurrent window is a hypothesis, not a
 phenotype association; and 90 runs are a pilot, not the full ~2,000-run
 atlas.
 
-| 2026-12-15 | negative control permutations | Increased from 1,000 to 10,000 permutations for Control 1 and Control 2. | More permutations improve p‑value resolution from 0.001 to 0.0001; the lower‑tail p for Control 1 changed from 0.001 to 0.0001, strengthening the spatial‑concentration claim. | Complete |
+| 2026-12-15 | negative control permutations and coverage stratification | Increased from 1,000 to 10,000 permutations (B=10,000, seed 20261214) for Control 1 and Control 2 on partition A, and added a coverage-quartile stratification sensitivity (per-quartile Control 1; descriptive per-quartile Control 2 rates; stratified combined Control 1). Frozen B=1,000 primary (`atlas_negative_controls_A.md`/`atlas_negative_controls_A.json`) unchanged and remains primary. | Sensitivity only: one-sided p increment improves from 0.001 to 0.0001. Real 10k results (`atlas_negative_controls_A10k.md`/`atlas_negative_controls_A10k.json`): Control 1 observed 814 vs null mean 1366.9, two-sided p=0.0002 (lower 0.0001, upper 1.0000); Control 2 LOH-rate delta one-sided p=0.5396 (Holm 1.0000), polymorphic p=0.5722 (Holm 1.0000). Stratified outputs: `atlas_negative_controls_A10k_stratified.md`/`atlas_negative_controls_A10k_stratified.json`, Q1-Q4 Control 1 two-sided p=0.0250/0.0002/0.0004/0.0002 (directions differ by quartile; see stratified output). | Complete |
+| 2026-12-15 | full-atlas negative controls | Re-ran both controls unchanged on the merged full atlas (81 usable runs, partitions A+B, `data/atlas_merged/atlas_windows.tsv.gz`) at B=1,000 and B=10,000 (seed 20261214) at author request, after the A/B holdout was complete. Frozen B=1,000 partition-A primary unchanged and remains primary; full-atlas run is post hoc/descriptive only and does not replace held-out replication (protocol amendment 2026-12-15). | Descriptive check that the partition-A conclusion holds on all usable runs. Real results (`atlas_negative_controls_full.md`/`atlas_negative_controls_full.json`, `atlas_negative_controls_full10k.md`/`atlas_negative_controls_full10k.json`): Control 1 observed 998 polymorphic windows vs null mean 1430.9, two-sided p=0.0020 at B=1,000 (lower 0.0010) and p=0.0002 at B=10,000 (lower 0.0001); Control 2 LOH-rate delta one-sided p=0.6124 (B=1,000) / 0.6084 (B=10,000), Holm 1.0000 both. | Complete |
 | 2026-12-15 | GATK orthogonal validation | GATK HaplotypeCaller run on 4 retained BAMs; VCFs at /tmp/orth_gatk; concordance summary to be generated after job completion. | GATK had been planned in ANALYSIS_PLAN.md; earlier environment lacked it. Four BAMs span 4,579-7,035 heterozygous calls/Mb (ranks 5-39 of 42 isolates; full cohort 3,394-10,600), so the pre‑specified ‘spanning the heterozygosity range’ is only partly met; tails noted as limitation. | Pending |
 ## Deviations and changes
 
@@ -83,9 +84,18 @@ atlas.
 
 ## Open deviations
 
-- The 90-run atlas, fixed A/B held-out analysis and final negative-control
-  rerun are not yet complete. Until they are, all atlas language remains
-  pilot language.
+- Negative-control-relevant completion (corrected 2026-12-15): the 90-run
+  atlas is merged in `data/atlas_merged/` (`atlas_summary.md`: 90 logged,
+  81 usable at >=90% coverage; A 42 usable, B 39 usable), the fixed A/B
+  holdout analysis is complete in `atlas_holdout_ab.md` (42 discovery /
+  39 validation usable studies; 814 training candidates, 590 meeting the
+  same rule in held-out studies), and the final partition-A negative-control
+  rerun is complete at B=1,000 as the frozen primary
+  (`atlas_negative_controls_A.md`/`atlas_negative_controls_A.json`), with
+  the B=10,000 sensitivity and coverage-quartile stratification complete in
+  `atlas_negative_controls_A10k.md`/`atlas_negative_controls_A10k.json` and
+  `atlas_negative_controls_A10k_stratified.md`/
+  `atlas_negative_controls_A10k_stratified.json`.
 - The GATK comparison is a caller-concordance check, not an accuracy
   estimate against a truth haplotype map, and it does not test LOH or
   zygosity interpretation.
@@ -94,5 +104,44 @@ atlas.
 
 - **ENA URL resolution failure:** Run stays assigned and reported as missing; no silent substitution (recorded in atlas partition rule).
 - **GATK orthogonal validation:** GATK jobs running; orthogonal summary will be generated after job completion; deviation entry pending.
-- **Negative‑control permutation increase:** Per‑mutation p‑value resolution improved from 0.001 to 0.0001; deviation logged.
+- **Negative-control permutation increase and stratification:** Frozen B=1,000 partition-A primary unchanged (`atlas_negative_controls_A.md`/`atlas_negative_controls_A.json`: Control 1 two-sided p=0.0020, lower 0.0010; Control 2 rate-delta p=0.5245, Holm 1.0000). The B=10,000 sensitivity on A is complete (`atlas_negative_controls_A10k.md`/`atlas_negative_controls_A10k.json`, one-sided p increment 0.001 to 0.0001): Control 1 two-sided p=0.0002 (lower 0.0001, upper 1.0000; observed 814 vs null mean 1366.9), Control 2 rate-delta p=0.5396 (Holm 1.0000) and polymorphic p=0.5722 (Holm 1.0000). Coverage-quartile stratification is complete in `atlas_negative_controls_A10k_stratified.md`/`atlas_negative_controls_A10k_stratified.json` (per-quartile Control 1; descriptive per-quartile Control 2 rates; stratified combined Control 1 two-sided p=0.0002); the 90-run atlas is merged in `data/atlas_merged/` and the A/B holdout is complete in `atlas_holdout_ab.md`.
 - **Mixed‑effects model random‑slope:** Code option added; not yet fitted.
+
+## Atlas expansion beyond 90 runs (recorded 2026-12-15, before any expansion run)
+
+Recorded before any expansion run was executed or any expansion outcome
+seen. The frozen 90-run A/B partitions, their manifest, and every
+threshold above are untouched; expansion runs land in new partitions
+C and D and are merged/reported separately first.
+
+1. Source: ENA portal search `result=read_run&query=tax_id=5476`
+   (`Candida albicans`), fields `run_accession, study_accession,
+   secondary_study_accession, base_count, library_layout,
+   library_strategy`, downloaded 2026-12-15 (13,623 runs returned).
+2. Eligible: `library_layout=PAIRED`, `library_strategy=WGS`,
+   0.4–3.0 Gb `base_count`; excluding (i) every study in the frozen
+   90-run manifest `atlas_partition_manifest.tsv`, (ii) the Ford 2015
+   study `PRJNA257929`, and (iii) the SC5314 reference study
+   `PRJNA265881` (study of SRR1635038, the SC5314 short-read build used
+   here). Result on 2026-12-15: 2,037 eligible runs in 97 eligible
+   studies.
+3. One run per study: smallest `run_accession` per study. Studies sorted
+   alphabetically, then `random.Random(20261216).sample(studies, 90)`;
+   the 90 sampled studies sorted alphabetically, first 45 = partition C,
+   next 45 = partition D. Frozen in
+   `atlas_expansion_manifest.tsv` (SHA-256
+   `abe1bc4c3749c622262f424c3b53a56bdcc89f01e1b1e05b6935e90d6a6c00f8`).
+   No run is added, removed, or replaced after this freeze; a failed
+   run stays assigned and is reported as missing.
+4. Pipeline, windows, coverage gate (≥90%), and merge rule
+   (`n_runs >= 5`) are exactly the frozen 90-run rules above; execution
+   is the local-equivalent Kaggle kernels C/D (same notebook pipeline
+   as `kaggle/loh_atlas_b2`, run lists from the frozen manifest), with
+   continuation kernels for any runs missing at a session cap, mirroring
+   A2/B2. Downloads/ENA failures are operational, never exclusions.
+5. Reporting: expansion partitions are merged and reported on their own
+   first (logged/usable/excluded counts, recurrent windows); only then
+   compared with the frozen 90-run atlas (recurrent-window overlap).
+   The A-discovery/B-heldout result above is not revised by expansion
+   data. Remaining 7 eligible studies not drawn are left for a future
+   expansion draw under a new recorded seed.

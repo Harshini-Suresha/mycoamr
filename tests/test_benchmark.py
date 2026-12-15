@@ -12,7 +12,14 @@ from mycoamr.benchmark.concordance import (
     parse_query,
 )
 from mycoamr.benchmark.simulate import simulate_loh_vcf, simulate_reads
-from mycoamr.benchmark.truth import Observed, TruthRow, evaluate, view
+from mycoamr.benchmark.truth import (
+    Observed,
+    TruthReport,
+    TruthRow,
+    evaluate,
+    render_markdown,
+    view,
+)
 from mycoamr.model import (
     Call as ModelCall,
 )
@@ -274,6 +281,49 @@ def test_drug_scoped_assertion_respects_conflict_for_the_named_drug():
     )
     assert report.variant_fn == 1
     assert report.baseline_tp == 1
+
+
+def test_truth_render_reports_denominators_and_small_n_caution():
+    report = TruthReport(rows=4, variant_tp=7, variant_fn=1, variant_tn=6)
+    # precision 7/7 (n=7), recall 7/8 (n=8): both below SMALL_N_LABELS.
+    assert report.precision_n == 7
+    assert report.recall_n == 8
+    assert report.small_n is True
+    markdown = render_markdown(report)
+    assert "precision on n=7" in markdown
+    assert "recall on n=8" in markdown
+    assert "Small-n caution" in markdown
+    assert "not accuracy against truth" in markdown
+
+
+def test_truth_render_omits_small_n_caution_at_scale():
+    report = TruthReport(
+        rows=20, variant_tp=12, variant_fp=1, variant_fn=1, variant_tn=6
+    )
+    assert report.small_n is False
+    assert "Small-n caution" not in render_markdown(report)
+
+
+def test_shipped_truth_variant_rows_unique_with_sources():
+    from pathlib import Path
+
+    from mycoamr.benchmark.truth import load_truth
+
+    path = Path(__file__).parents[1] / "data" / "truth_set.tsv"
+    rows = [r for r in load_truth(path) if r.level == "variant"]
+    # 7 original (incl. pending Scott ERG251) + 14 from
+    # examples/build_variant_truth_expansion.py (8 evaluable Ford,
+    # 6 pending Coste). Guards against silently shrinking back to
+    # the original six evaluable labels.
+    assert len(rows) >= 21
+    keys = [
+        (r.run, r.gene, r.mutation, r.metric, r.drug) for r in rows
+    ]
+    assert len(set(keys)) == len(keys)
+    for row in rows:
+        assert row.gene and row.mutation
+        assert row.expected in {"0", "1"}
+        assert row.source, f"variant row without source: {row}"
 
 
 def test_truth_file_isolate_rows_name_a_real_metric():

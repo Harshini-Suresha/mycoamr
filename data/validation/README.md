@@ -20,11 +20,16 @@ well as the cohort VCFs. The earlier `truth_report.md` and `.json` are retained
 as historical outputs from the single-directory run. The complete JSON records
 the truth-set SHA-256 and source VCFs.
 
-Result: all 14 labels evaluated, none skipped; variant TP/FP/FN/TN are
-2/0/0/4. Precision and recall are both 1.00, with Wilson 95% CIs of
-0.34-1.00. This is a small truth set (six variant labels), not a precise
+Result (historical run on the then-current 14-row truth file): all 14
+labels evaluated, none skipped; variant TP/FP/FN/TN are 2/0/0/4.
+Precision and recall are both 1.00, with Wilson 95% CIs of 0.34-1.00.
+This was a small truth set (six variant labels), not a precise
 performance estimate. Eight resistance matches were caveated rather than
-asserted, reflecting conflicting or incomplete evidence.
+asserted, reflecting conflicting or incomplete evidence. The current
+expanded run superseding these variant counts is
+`truth_report_expanded` below (14 evaluable variant labels, 7/0/1/6);
+this section's ablation paragraph describes the historical six-label
+comparison and is retained for provenance.
 
 The evaluator now also reports an internal database-match ablation: it
 matches the same variant and drug but ignores mycoamr's conflicting-evidence
@@ -82,9 +87,14 @@ in `fungar/provenance.json`. Raw FUNGAR summaries are under
 
 Both tools call ERG11 K143R and F126L in the resistant isolate SRR1544621 and
 neither calls them in the susceptible progenitor SRR1542425: on the four
-evaluable variant labels, each tool scores 2 TP, 0 FP, 0 FN and 2 TN. The two
-other resistant isolates (SRR1544598, SRR1544616) are concordant at both ERG11
-loci but have no variant-level truth labels. FUNGAR also reports CAP1 M140I,
+evaluable variant labels at the time of that comparison, each tool scores
+2 TP, 0 FP, 0 FN and 2 TN. The two other resistant isolates (SRR1544598,
+SRR1544616, patient 42) are concordant at both ERG11 loci; since the
+2026-12-15 truth expansion (`examples/build_variant_truth_expansion.py`)
+they carry expected=1 variant labels for K143R/F126L in
+`data/truth_set.tsv`, scored in `truth_report_expanded` below — the
+FUNGAR comparison itself still scores only its original four labels.
+FUNGAR also reports CAP1 M140I,
 MRR2 V451A and the MRR1 Q350L, E1020Q, L248V and V341E substitutions;
 mycoamr reports the same, plus zygosity, allele fraction and database caveats
 that FUNGAR does not produce. The MRR1 position 171 call differs in the
@@ -111,8 +121,11 @@ The comparison is descriptive. It adds ERG11 R467K (patient 1) and V437I
 in mycoamr: R467K is acquired as a homozygous call in an acquired LOH tract;
 V437I is heterozygous in the susceptible isolate and homozygous in the
 resistant isolate. FUNGAR reports the same substitutions but not their
-zygosity, allele fraction or LOH state. No variant-level truth labels exist
-for the four added isolates, so nothing here is an accuracy estimate.
+zygosity, allele fraction or LOH state. The ERG11 loci in the added pairs
+(R467K in patient 1, V437I in patient 14) now carry variant labels in
+`data/truth_set.tsv` (2026-12-15 expansion) and are scored in
+`truth_report_expanded`; all other loci in this comparison remain
+unlabelled, so this FUNGAR comparison itself estimates no accuracy.
 
 ## `capability_cases.md`, `capability_cases.json`
 
@@ -277,7 +290,14 @@ python examples/atlas_negative_controls.py \
     --json data/validation/atlas_negative_controls_A.json
 ```
 
-Partition B is not used by either control.
+Partition B is not used by either frozen primary control. A post hoc
+descriptive re-run on the full merged atlas (81 usable runs, A+B) is
+recorded separately (`atlas_negative_controls_full.md` /
+`atlas_negative_controls_full10k.md`; Control 1: 998 polymorphic windows
+vs null mean 1430.9, two-sided p = 0.002 at B=1,000 and p = 0.0002 at
+B=10,000; Control 2 panel enrichment Holm 1.0 at both counts); it does
+not replace the partition-A primary or the held-out replication (see
+protocol amendment 2026-12-15).
 
 ## Locked A/B atlas replication
 
@@ -347,18 +367,29 @@ variant calls, 79,677 PASS, and 37,756 records carrying a consequence.
 ## `truth_report_expanded.md`, `truth_report_expanded.json`
 
 Same evaluator as `truth_report_complete`, with the expanded
-`data/truth_set.tsv` (49 rows: the original 14, 34 Ford LOH-map
-chromosome-presence labels, and one Scott *ERG251* label) run over all
-42 cohort VCF directories plus SC5314. Result: 48 evaluated, 1 skipped
-(the Scott isolate, whose VCF does not exist yet). Variant labels are
-unchanged (TP/FP/FN/TN 2/0/0/4; the six-label limit above still stands —
-LOH labels are isolate-level, not variant labels). All 34 Ford-positive
-`loh_chr3`/`loh_chr5` labels are exact. Only positives are labelled, by
-design: Ford's map lists LOH *events* relative to each series progenitor,
-so an unlisted chromosome does not assert an absent tract (under an
+`data/truth_set.tsv` (63 rows: the original 14, 34 Ford LOH-map
+chromosome-presence labels, one Scott *ERG251* label, 8 evaluable Ford
+variant labels for patients 42/1/14, and 6 pending Coste et al. 2007
+*ERG11* labels) run over all 42 cohort VCF directories plus SC5314.
+Result: 56 evaluated, 7 skipped (Scott SRR33436583 and the six Coste
+runs, which have no VCF in the repository yet; pending labels
+contribute nothing to any interval). Variant labels now evaluate
+14 combinations (TP/FP/FN/TN 7/0/1/6; precision 1.00, Wilson 95% CI
+0.65–1.00 on n=7; recall 0.875, CI 0.53–0.98 on n=8; F1 0.933),
+up from six labels at 2/0/0/4 (CIs 0.34–1.00). The FN is ERG11 V437I
+in resistant SRR1554289, where FungAMR's fluconazole records
+conflict and the drug-scoped rule abstains; the conflicts-ignored
+ablation scores 8/3/0/3. Denominators remain single-digit, so the
+report carries a small-n caution and orthogonal concordance is
+never reported as accuracy. LOH labels remain isolate-level, not
+variant labels. All 34 Ford-positive `loh_chr3`/`loh_chr5` labels
+are exact. Only positives are labelled for LOH, by design: Ford's
+map lists LOH *events* relative to each series progenitor, so an
+unlisted chromosome does not assert an absent tract (under an
 earlier both-polarity version, every one of the 36 disagreements was
 expected=0/actual=1 — shared background tracts correctly called by the
-absolute scan). See `examples/build_ford_loh_truth.py`.
+absolute scan). See `examples/build_ford_loh_truth.py` and
+`examples/build_variant_truth_expansion.py`.
 
 ## Scott et al. 2026 replication (`scott_bulk_replication.*`)
 

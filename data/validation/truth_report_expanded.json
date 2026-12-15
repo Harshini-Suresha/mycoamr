@@ -1,7 +1,7 @@
 {
   "provenance": {
     "truth_file": "data/truth_set.tsv",
-    "truth_sha256": "3ac09f81372e50bc0776b367d32d801bda78c57f0c67516c79cdbdc5379467ab",
+    "truth_sha256": "e72c7785b6fb2a45f310cbb2db294866a201c2571df39e98b46e32679e3887fe",
     "results_directories": [
       "data/validation/kaggle_batch1/vcf",
       "data/validation/kaggle_batch2/vcf",
@@ -18,6 +18,7 @@
       "SRR1544616": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
       "SRR1544621": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
       "SRR1544691": "data/validation/kaggle_batch3/vcf/SRR1544691.csq.vcf.gz",
+      "SRR1548194": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
       "SRR1548198": "data/validation/kaggle_batch1/vcf/SRR1548198.csq.vcf.gz",
       "SRR1548199": "data/validation/kaggle_batch1/vcf/SRR1548199.csq.vcf.gz",
       "SRR1548200": "data/validation/kaggle_batch1/vcf/SRR1548200.csq.vcf.gz",
@@ -33,6 +34,7 @@
       "SRR1554083": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
       "SRR1554088": "data/validation/kaggle_batch2/vcf/SRR1554088.csq.vcf.gz",
       "SRR1554177": "data/validation/kaggle_batch2/vcf/SRR1554177.csq.vcf.gz",
+      "SRR1554184": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
       "SRR1554289": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
       "SRR1554292": "data/validation/kaggle_batch2/vcf/SRR1554292.csq.vcf.gz",
       "SRR1554296": "data/validation/kaggle_batch3/vcf/SRR1554296.csq.vcf.gz",
@@ -42,39 +44,49 @@
       "SRR1635038": "data/validation/sc5314/align/SRR1635038.csq.vcf"
     }
   },
-  "rows": 49,
-  "evaluated": 48,
+  "rows": 63,
+  "evaluated": 56,
   "skipped": [
-    "SRR33436583"
+    "SRR33436583",
+    "SRR33615100",
+    "SRR33615171",
+    "SRR33615171",
+    "SRR33614967",
+    "SRR33614966",
+    "SRR33614964"
   ],
   "variant": {
-    "tp": 2,
+    "tp": 7,
     "fp": 0,
-    "fn": 0,
-    "tn": 4,
+    "fn": 1,
+    "tn": 6,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333333333333333,
     "precision_ci": [
-      0.34238022750665303,
+      0.6456695649333126,
       1.0
     ],
     "recall_ci": [
-      0.34238022750665303,
-      1.0
-    ]
+      0.5291118177871464,
+      0.9775825085499433
+    ],
+    "precision_n": 7,
+    "recall_n": 8,
+    "variant_evaluated": 14,
+    "small_n": true
   },
   "database_match_ablation": {
     "description": "Drug-matched resistance record without conflicting-evidence handling; internal ablation, not an external tool comparison.",
-    "tp": 2,
-    "fp": 2,
+    "tp": 8,
+    "fp": 3,
     "fn": 0,
-    "tn": 2,
-    "precision": 0.5,
+    "tn": 3,
+    "precision": 0.7272727272727273,
     "recall": 1.0,
-    "f1": 0.6666666666666666
+    "f1": 0.8421052631578948
   },
-  "caveated_baits": 22,
+  "caveated_baits": 23,
   "sensitivity_only": 0,
   "isolate": [
     {
@@ -541,6 +553,127 @@
         "combination_incomplete",
         "conflicting_evidence",
         "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544598",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544598",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544616",
+      "level": "variant",
+      "locus": "ERG11 K143R",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1544616",
+      "level": "variant",
+      "locus": "ERG11 F126L",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1548194",
+      "level": "variant",
+      "locus": "ERG11 R467K",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 0,
+      "baseline_outcome": "TN",
+      "caveats": [],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554083",
+      "level": "variant",
+      "locus": "ERG11 R467K",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "homozygous_by_loh"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554184",
+      "level": "variant",
+      "locus": "ERG11 V437I",
+      "expected": 0,
+      "actual": 0,
+      "outcome": "TN",
+      "baseline_actual": 1,
+      "baseline_outcome": "FP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "heterozygous_evidence_gap"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR1554289",
+      "level": "variant",
+      "locus": "ERG11 V437I",
+      "expected": 1,
+      "actual": 0,
+      "outcome": "FN",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "homozygous_by_loh"
       ],
       "drug": "Fluconazole"
     }

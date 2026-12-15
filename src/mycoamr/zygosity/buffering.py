@@ -51,7 +51,10 @@ see below), so adjacent het sites are usually cis and the probability
 rises toward the independence asymptote
 :data:`DEFAULT_P_TRANS_UNRESOLVED` (0.5) as steps accumulate. Where no
 het-site positions are supplied to count steps from, the flat asymptote
-is used and the estimate says so in its caveats. Resolved cis
+is used and the estimate says so in its caveats; separations beyond the
+measured range (:data:`DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP` bp /
+:data:`DEFAULT_TRANS_MEASURED_MAX_STEPS` het steps) are likewise flagged
+as extrapolations in the estimate's caveats. Resolved cis
 contributes 0, resolved trans contributes the partner's full heterozygous
 probability. A partner's heterozygous probability is itself the
 LOH-updated one, so a partner inside a confident tract contributes almost
@@ -142,6 +145,21 @@ DEFAULT_P_TRANS_UNRESOLVED = 0.5
 #: long reads (``docs/LONGREAD_VALIDATION_PLAN.md``) are the measurement
 #: that can turn it on.
 DEFAULT_TRANS_SWITCH_Q = 0.0271
+
+#: Separation range over which the shipped :data:`DEFAULT_TRANS_SWITCH_Q`
+#: step model was directly measured (read-backed resolved cis/trans
+#: verdicts; ``examples/measure_trans_prior.py`` counts in
+#: ``data/validation/trans_prior/`` for the short-read isolates, and the
+#: long-read SC5314 pilot in ``data/validation/longread/`` assessed in
+#: ``data/validation/buffering_calibration.json`` under
+#: ``longread_trans_prior``). Within this range the prior is a
+#: measurement; beyond it, :func:`buffering_estimates` still applies the
+#: model (the 0.5 asymptote is the independence limit) but flags the
+#: estimate as extrapolating, so no caller silently reads an
+#: extrapolation as a measurement. Same-gene partners — the only pairs
+#: buffering consumes — sit well inside the long-read range.
+DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP = 600
+DEFAULT_TRANS_MEASURED_MAX_STEPS = 8
 
 
 class _LOHProbabilities(Protocol):
@@ -669,6 +687,11 @@ def buffering_estimates(
             sites strictly between focal and partner, plus one — and
             the measured model replaces the flat asymptote. When
             ``None``, unresolved partners ride on the flat asymptote.
+            Partners beyond the measured range
+            (:data:`DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP` bp /
+            :data:`DEFAULT_TRANS_MEASURED_MAX_STEPS` het steps) keep the
+            modelled probability but the estimate carries an explicit
+            extrapolation caveat.
 
     Partner phase is taken pairwise from the VCF genotypes via
     :func:`mycoamr.zygosity.phase.phase_of`; partners whose own genotype
@@ -727,6 +750,7 @@ def buffering_estimates(
         )
         partners: list[BufferingPartner] = []
         missing_partners = 0
+        extrapolated_partners = 0
         for other in by_gene.get(_gene_of(call), ()):
             if other is call:
                 continue
@@ -766,6 +790,25 @@ def buffering_estimates(
                     trans_block_bp=trans_block_bp,
                 )
             )
+            # The measured step model is only a measurement inside the
+            # separation range it was fit on (see the constants' comment);
+            # beyond it the same formula is an extrapolation toward the
+            # 0.5 asymptote and the estimate must say so.
+            if (
+                (trans_q is not None or trans_block_bp is not None)
+                and phase in (None, Phase.UNRESOLVED, Phase.DIFFERENT_PHASE_SETS)
+                and (
+                    (
+                        distance_bp is not None
+                        and distance_bp > DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP
+                    )
+                    or (
+                        het_steps is not None
+                        and het_steps > DEFAULT_TRANS_MEASURED_MAX_STEPS
+                    )
+                )
+            ):
+                extrapolated_partners += 1
         estimate = p_no_wild_type_copy(
             posterior,
             p_loh,
@@ -786,6 +829,22 @@ def buffering_estimates(
                     ),
                 ),
             )
+        if extrapolated_partners:
+            estimate = replace(
+                estimate,
+                caveats=(
+                    *estimate.caveats,
+                    (
+                        f"{extrapolated_partners} unresolved same-gene partner "
+                        "variant(s) lie beyond the trans-prior measured range "
+                        f"(≤{DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP} bp, "
+                        f"≤{DEFAULT_TRANS_MEASURED_MAX_STEPS} het steps), so their "
+                        "trans probability extrapolates the measured step model "
+                        "toward the 0.5 asymptote rather than resting on a "
+                        "long-range measurement"
+                    ),
+                ),
+            )
         estimates.append(estimate)
     return estimates
 
@@ -793,6 +852,8 @@ def buffering_estimates(
 __all__ = [
     "DEFAULT_LOH_RESIDUAL_HET",
     "DEFAULT_P_TRANS_UNRESOLVED",
+    "DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP",
+    "DEFAULT_TRANS_MEASURED_MAX_STEPS",
     "DEFAULT_TRANS_SWITCH_Q",
     "BufferingEstimate",
     "BufferingPartner",

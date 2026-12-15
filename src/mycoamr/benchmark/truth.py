@@ -22,6 +22,16 @@ cohort's fluconazole MIC series therefore requires the drug column; using
 the locus-wide standard would score a mutation that confers fluconazole
 resistance as a miss merely because the same substitution has a negative
 itraconazole record.
+
+Variant labels are still few, so every rendered report states the
+precision/recall denominators and warns when either is below
+``SMALL_N_LABELS``: a Wilson interval on single-digit labels is wide
+even when the point estimate is 1.000. Orthogonal-caller concordance
+(``benchmark.concordance``) is agreement between callers on shared
+sites, not accuracy against these labels, and is never substituted
+for them here. Pending published labels (Scott ERG251, Coste ERG11)
+sit in the same file and are reported as skipped until a VCF exists;
+they contribute nothing to any interval.
 """
 
 from __future__ import annotations
@@ -41,6 +51,12 @@ from mycoamr.cohort.stats import wilson_interval
 #: says about a heterozygote, but does not make the match disappear, and a
 #: resistant isolate's acquired variant must not be scored as a miss for it.
 DEMOTING = frozenset({Caveat.CONFLICTING_EVIDENCE})
+
+#: Below this many labels behind a proportion, its Wilson interval is
+#: wide enough that the point estimate must not be quoted without the
+#: denominator. The current shipped set is still below it for both
+#: precision and recall; the warning is the honest output, not noise.
+SMALL_N_LABELS = 10
 
 
 @dataclass(frozen=True)
@@ -142,6 +158,27 @@ class TruthReport:
         if not p or not r:
             return None
         return 2 * p * r / (p + r)
+
+    @property
+    def variant_evaluated(self) -> int:
+        return (
+            self.variant_tp + self.variant_fp + self.variant_fn + self.variant_tn
+        )
+
+    @property
+    def precision_n(self) -> int:
+        """Labels behind precision (TP + FP)."""
+        return self.variant_tp + self.variant_fp
+
+    @property
+    def recall_n(self) -> int:
+        """Labels behind recall (TP + FN), i.e. expected positives scored."""
+        return self.variant_tp + self.variant_fn
+
+    @property
+    def small_n(self) -> bool:
+        """True when either headline proportion rests on < SMALL_N_LABELS."""
+        return self.precision_n < SMALL_N_LABELS or self.recall_n < SMALL_N_LABELS
 
     @property
     def precision_ci(self) -> tuple[float, float] | None:
@@ -343,6 +380,11 @@ def render_markdown(report: TruthReport) -> str:
         (f"- recall: {report.recall if report.recall is None else f'{report.recall:.3f}'} "
         f"(Wilson 95% CI {fmt_ci(report.recall_ci)})"),
         f"- F1: {report.f1 if report.f1 is None else f'{report.f1:.3f}'}",
+        (
+            f"- variant denominators: precision on n={report.precision_n} "
+            f"(TP+FP), recall on n={report.recall_n} (TP+FN); "
+            f"{report.variant_evaluated} variant labels evaluated"
+        ),
         f"- caveated resistance matches (not asserted): {report.caveated_baits}",
         f"- sensitivity-only matches: {report.sensitivity_only}",
         "",
@@ -371,6 +413,42 @@ def render_markdown(report: TruthReport) -> str:
             f"{fmt_metric(report.baseline_f1)} |"
         ),
         "",
+    ]
+    if report.small_n:
+        widths = []
+        for label, ci in (
+            ("precision", report.precision_ci),
+            ("recall", report.recall_ci),
+        ):
+            if ci is not None:
+                widths.append(f"{label} CI width {ci[1] - ci[0]:.2f}")
+        lines += [
+            "## Small-n caution",
+            "",
+            (
+                f"At least one headline denominator is below "
+                f"{SMALL_N_LABELS} labels "
+                f"(precision n={report.precision_n}, recall "
+                f"n={report.recall_n}), so the Wilson intervals are "
+                f"wide ({'; '.join(widths) or 'undefined'}). Quote the "
+                "counts and denominators with any point estimate; on "
+                "its own this labelled set is a sanity check on "
+                "labelled loci, not a precise accuracy estimate, and "
+                "pending labels (skipped below) contribute nothing "
+                "to these intervals until their VCFs exist."
+            ),
+            "",
+            (
+                "Orthogonal-caller concordance "
+                "(`data/validation/orthogonal*`) measures agreement "
+                "between callers on shared sites. It is caller "
+                "agreement, not accuracy against truth, and no "
+                "concordance figure is reported as accuracy here or "
+                "in the manuscript."
+            ),
+            "",
+        ]
+    lines += [
         "## Variant labels",
         "",
         (
@@ -413,6 +491,7 @@ def evaluate_files(
 
 
 __all__ = [
+    "SMALL_N_LABELS",
     "CallView",
     "Observed",
     "TruthReport",

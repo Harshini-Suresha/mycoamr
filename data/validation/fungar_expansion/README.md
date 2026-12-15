@@ -3,7 +3,11 @@
 This directory extends the four-isolate FUNGAR comparison in
 `data/validation/fungar/` with two additional serial pairs from Ford et al.
 2015. It is a descriptive locus-concordance check, not an accuracy estimate.
-No variant-level truth labels exist for the four added isolates.
+The added pairs' ERG11 loci (R467K, V437I) gained variant truth labels in
+the 2026-12-15 expansion (`examples/build_variant_truth_expansion.py`,
+scored in `data/validation/truth_report_expanded.*`); the generated
+`comparison.{md,json}` in this directory predates that labelling and
+still scores no accuracy. All other loci here remain unlabelled.
 
 ## Pre-specified selection
 
@@ -105,8 +109,10 @@ These are listed, not scored:
   distinguishing states.
 - mycoamr substitution counts cover all annotated genes, not only FUNGAR's
   database; raw counts are not comparable as false-positive rates.
-- No variant-level truth labels exist for the added isolates, so no
-  sensitivity, specificity or accuracy is claimed.
+- Variant truth labels exist only for the added pairs' ERG11 loci
+  (R467K/V437I, added 2026-12-15) and are scored against mycoamr in
+  the truth-set evaluation, not here; no FUNGAR sensitivity,
+  specificity or accuracy is claimed from this comparison.
 - ChroQueTas remains out of scope: it requires an assembly or proteome and
   cannot consume these reads. See `notes/chroqueta-scope.md`.
 

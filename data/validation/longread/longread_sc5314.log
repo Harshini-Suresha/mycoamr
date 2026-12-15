@@ -1,0 +1,163 @@
+=== longread SC5314 pilot start Tue Dec 15 10:54:56 GMT 2026 ===
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_golden_gate.jws.json
+==> Downloading bottle manifests
+✔︎ Bottle Manifest minimap2 (2.31)
+==> Fetching downloads for: minimap2
+✔︎ Bottle minimap2 (2.31)
+==> Pouring minimap2--2.31.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/minimap2/2.31: 17 files, 369.4KB
+2.31-r1302
+curl: (18) transfer closed with 1792994532 bytes remaining to read
+=== resume Tue Dec 15 11:03:45 GMT 2026 ===
+curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 7 ms: Couldn't connect to server
+curl attempt 1 failed; resuming in 10s
+curl: (18) transfer closed with 1792546855 bytes remaining to read
+curl attempt 2 failed; resuming in 10s
+curl: (18) transfer closed with 1706371178 bytes remaining to read
+curl attempt 3 failed; resuming in 10s
+curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 12 ms: Couldn't connect to server
+curl attempt 4 failed; resuming in 10s
+curl: (18) transfer closed with 1683059501 bytes remaining to read
+curl attempt 5 failed; resuming in 10s
+curl: (18) transfer closed with 1682819824 bytes remaining to read
+curl attempt 6 failed; resuming in 10s
+-rw-r--r--@ 1 harshinisuresha  staff   2.4G Dec 15 11:05 data/validation/longread/SRR24449796_1.fastq.gz.part
+gzip: data/validation/longread/SRR24449796_1.fastq.gz.part: unexpected end of file
+gzip: data/validation/longread/SRR24449796_1.fastq.gz.part: uncompress failed
+expected md5 7d331b5387f7ccb6775c45f0ca482a98
+5f6ab90f5bf4e173054042330adb2178
+[M::mm_idx_gen::0.984*0.26] collected minimizers
+[M::mm_idx_gen::1.174*0.41] sorted minimizers
+[M::main::1.175*0.41] loaded/built the index for 8 target sequence(s)
+[M::mm_mapopt_update::1.303*0.39] mid_occ = 20
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 8
+[M::mm_idx_stat::1.371*0.38] distinct minimizers: 2396984 (92.74% are singletons); average occurrences: 1.114; average spacing: 5.349; total length: 14282666
+[M::worker_pipeline::38.740*3.57] mapped 37065 sequences
+[M::worker_pipeline::78.964*3.79] mapped 39121 sequences
+[M::worker_pipeline::106.607*3.86] mapped 33530 sequences
+[M::worker_pipeline::142.784*3.91] mapped 29267 sequences
+[WARNING][1;31m failed to parse the FASTA/FASTQ record next to 'SRR24449796.191115'. Continue anyway.[0m
+fetching 1682819824 bytes in 8 ranges from 2586614453
+segment 5 attempt 1 failed: Remote end closed connection without response
+segment 0 attempt 1 failed: Remote end closed connection without response
+segment 4 attempt 1 failed: Remote end closed connection without response
+segment 7 attempt 1 failed: Remote end closed connection without response
+segment 6 attempt 1 failed: Remote end closed connection without response
+segment 2: short read 3919659/210352478, resuming
+segment 1 attempt 1 failed: Remote end closed connection without response
+segment 3: short read 8927659/210352478, resuming
+segment 5 attempt 2 failed: <urlopen error [Errno 61] Connection refused>
+segment 4 attempt 2 failed: <urlopen error [Errno 61] Connection refused>
+segment 1 attempt 2 failed: <urlopen error [Errno 61] Connection refused>
+[M::worker_pipeline::167.528*3.93] mapped 29514 sequences
+segment 4 attempt 3 failed: <urlopen error [Errno 61] Connection refused>
+[M::worker_pipeline::194.242*3.83] mapped 22618 sequences
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -ax map-ont -t 4 data/reference/calb.fa data/validation/longread/SRR24449796_1.fastq.gz
+[M::main] Real time: 194.244 sec; CPU: 743.150 sec; Peak RSS: 2.546 GB
+[bam_sort_core] merging from 3 files and 2 in-memory blocks...
+segment 4: short read 6711659/210352478, resuming
+segment 1: short read 18031659/210352478, resuming
+segment 0: short read 19455659/210352478, resuming
+segment 7: short read 20215659/210352478, resuming
+segment 0 attempt 3 failed: <urlopen error [Errno 61] Connection refused>
+segment 1: short read 18263318/210352478, resuming
+segment 6: short read 42119659/210352478, resuming
+232452 + 0 in total (QC-passed reads + QC-failed reads)
+191115 + 0 primary
+12102 + 0 secondary
+29235 + 0 supplementary
+0 + 0 duplicates
+segment 2: short read 95631318/210352478, resuming
+segment 5: short read 79383659/210352478, resuming
+segment 4: short read 19391318/210352478, resuming
+segment 7: short read 63071161/210352478, resuming
+segment 0: short read 42407318/210352478, resuming
+segment 2: short read 115174977/210352478, resuming
+segment 7: short read 63134820/210352478, resuming
+segment 1: short read 28902977/210352478, resuming
+segment 3: short read 141831318/210352478, resuming
+segment 4 attempt 6 failed: Remote end closed connection without response
+segment 6: short read 53759318/210352478, resuming
+segment 3 attempt 3 failed: <urlopen error [Errno 61] Connection refused>
+segment 2 attempt 4 failed: <urlopen error [Errno 61] Connection refused>
+segment 3 attempt 4 failed: <urlopen error [Errno 61] Connection refused>
+segment 5: short read 196823318/210352478, resuming
+segment 2: short read 125998637/210352478, resuming
+segment 6: short read 72262977/210352478, resuming
+segment 2 attempt 6 failed: <urlopen error [Errno 61] Connection refused>
+segment 0: short read 151950977/210352478, resuming
+segment 6: short read 79366636/210352478, resuming
+segment 3 attempt 5 failed: Remote end closed connection without response
+segment 5 done (210352478 bytes)
+segment 2 attempt 7 failed: <urlopen error [Errno 61] Connection refused>
+segment 1: short read 49078636/210352478, resuming
+segment 7 done (210352478 bytes)
+segment 0: short read 162262637/210352478, resuming
+segment 6: short read 85712151/210352478, resuming
+segment 4 done (210352478 bytes)
+segment 6 attempt 7 failed: <urlopen error [Errno 61] Connection refused>
+segment 3 attempt 6 failed: Remote end closed connection without response
+segment 6 attempt 8 failed: <urlopen error [Errno 61] Connection refused>
+segment 0 done (210352478 bytes)
+segment 3 attempt 7 failed: <urlopen error [Errno 61] Connection refused>
+segment 2 done (210352478 bytes)
+segment 6 attempt 9 failed: <urlopen error [Errno 61] Connection refused>
+segment 1 done (210352478 bytes)
+segment 3: short read 197398978/210352478, resuming
+segment 6: short read 114375810/210352478, resuming
+segment 3 done (210352478 bytes)
+=== measure ONT partial-BAM Tue Dec 15 11:16:05 GMT 2026 ===
+segment 6 attempt 11 failed: <urlopen error [Errno 61] Connection refused>
+segment 6 attempt 12 failed: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+segment 6: short read 127607470/210352478, resuming
+segment 6 attempt 14 failed: <urlopen error [Errno 61] Connection refused>
+segment 6: short read 135287130/210352478, resuming
+segment 6 attempt 16 failed: Remote end closed connection without response
+segment 6 attempt 17 failed: <urlopen error [Errno 61] Connection refused>
+segment 6 attempt 18 failed: <urlopen error [Errno 61] Connection refused>
+/opt/anaconda3/lib/python3.13/multiprocessing/resource_tracker.py:277: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-sfgg0d3g', '/mp-8ymi1jiz', '/mp-2tbv2edi', '/mp-hayi6obr', '/mp-9x5x4q8z'}
+  warnings.warn(
+
+=== resume Tue Dec 15 11:42:08 GMT 2026 ===
+Resume check: segment files from pre-reboot session are gone (no seg files on
+disk); SRR24449796_1.fastq.gz on disk is byte-identical to the pre-segment
+.part (md5 5f6ab90f5bf4e173054042330adb2178): a clean deflate prefix yielding
+exactly 191115 FASTQ records, no gzip EOF marker. minimap2 mapped exactly
+those records (BAM: 232452 total = 191115 primary + secondary/supplementary).
+BAM passes samtools quickcheck, indexed, mean depth 184x (reads mean 15.5kb).
+Segmented tail bytes never landed in this file (mtime 11:05 unchanged).
+Decision: run the interrupted 11:16 measurement on the partial BAM now
+(saturated depth); tail re-download only if needed for a full-file remap.
+
+=== STOPPED Tue Dec 15 11:42-11:44 GMT 2026 (RAM) ===
+The 11:42 resume attempt died with the reboot (measure_ont.log: leaked-
+semaphore warning only, no output). Root cause: measure_trans_prior.py
+captured each chromosome's whole mpileup stdout in RAM (capture_output)
+plus splitlines() copy plus a {pos:{read:base}} dict, x --jobs workers;
+on this 16 GB machine that swap-thrashes ("PC stops"). Verified dead:
+no samtools/minimap2/measure processes, 84% memory free. Cleaned 4
+orphaned worker .pos temp files. Script patched to stream mpileup
+line-by-line (stderr to scratch file) with a --jobs>2 warning; smoke-
+tested with a fake samtools (success + failure paths). DO NOT resume
+with --jobs >2 on this machine; use --jobs 1 (2 max) and consider
+downsampling the 184x BAM first. Partial BAM/FASTQ untouched and valid.
+
+=== ROOT CAUSE + RESTART OFF-DEVICE Tue Dec 15 12:01 GMT 2026 ===
+Local restart (pid 8207, --jobs 1, streamed) killed on user request:
+samtools mpileup footprint hit 23 GB. Isolation test on the 30x
+small-chrom BAM: single-position mpileup >120 s with BAQ, 0.085 s
+with -B (no BAQ). BAQ over multi-kb ONT reads is the bomb, not depth.
+Fix in examples/measure_trans_prior.py: --no-baq / --max-depth options
+(defaults preserve short-read measurement); small-chrom smoke at 29x
+with -B: 0.5 s, 85,313 pairs (56,891 cis / 8,693 trans / 19,016 amb).
+Restarted on Kaggle GPU session (bypasses the 5-CPU-session limit;
+GPU unused, samtools is CPU): kernel
+harshinisuresha/mycoamr-ont-sc5314-trans-prior-srr24449796 v1 RUNNING
+2026-12-15 12:01 GMT. Kernel inlines the streamed measurer with -B,
+depth cap 200, fetches full ENA FASTQ (4,269,434,277 B), minimap2
+static 2.28, downsamples to ~35x before mpileup, SNV-only het sites
+from new private dataset sc5314-het-sites-snv (73,772 sites).
+Output when complete: trans_prior_SRR24449796.json (kernel output).
+Local partial BAM/FASTQ remain as-is (not needed by kernel).

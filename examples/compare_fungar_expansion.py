@@ -6,8 +6,9 @@ The original four-isolate comparison is in
 ``data/validation/fungar/comparison.md``. This script adds the two additional
 serial pairs pre-specified in
 ``data/validation/fungar_expansion/README.md`` and writes a descriptive
-concordance report. There are no variant-level truth labels for the added
-isolates, so nothing here is an accuracy estimate.
+concordance report. The added pairs' ERG11 loci (R467K/V437I) carry
+variant truth labels scored in the truth-set evaluation, but this
+comparison itself estimates no accuracy.
 """
 
 from __future__ import annotations
@@ -156,7 +157,8 @@ def main() -> int:
         },
         "samples": samples,
         "note": (
-            "Descriptive locus concordance, not accuracy. No variant-level "
+            "Descriptive locus concordance, not accuracy. ERG11 R467K/V437I labels "
+            "exist in the truth set (2026-12-15 expansion); other loci unlabelled. "
             "truth labels exist for the four expansion isolates."
         ),
     }
@@ -232,7 +234,8 @@ def main() -> int:
         "## Discordant loci",
         "",
         ("A locus in one output and not the other is a database/scope difference "
-        "unless it is a labelled locus. The added isolates have no variant-level "
+        "unless it is a labelled locus. Only the added pairs' ERG11 loci are "
+            "labelled (2026-12-15 expansion); "
         "labels, so these rows are listed for review, not scored."),
     ]
     for run, sample in samples.items():
@@ -274,8 +277,9 @@ def main() -> int:
         "## Limits",
         "",
         (
-            "- Eight isolates from four patients; descriptive only. No "
-            "variant-level truth labels exist for the four expansion isolates."
+            "- Eight isolates from four patients; descriptive only. Only the "
+            "added pairs' ERG11 loci (R467K/V437I) are labelled, in the "
+            "truth-set evaluation; this comparison estimates no accuracy."
         ),
         (
             "- FUNGAR reports mutation presence, not zygosity, AF, LOH or phase. "

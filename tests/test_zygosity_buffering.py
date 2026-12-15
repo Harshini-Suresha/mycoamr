@@ -409,6 +409,44 @@ class TestMeasuredTransModel:
         with pytest.raises(ValueError, match="trans_q"):
             buffering_estimates([], trans_q=0.9)
 
+    def test_beyond_measured_range_is_flagged_as_extrapolation(self):
+        from mycoamr.zygosity.buffering import (
+            DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP,
+            DEFAULT_TRANS_MEASURED_MAX_STEPS,
+        )
+
+        far_pos = 100 + DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP + 5000
+        calls = [
+            fake_call(100, "0/1"),
+            fake_call(far_pos, "0/1", mutation="K143R"),
+        ]
+        estimates = buffering_estimates(
+            calls, loh=0.0, het_positions={"chr1": [100, far_pos]}
+        )
+        # The model still applies (adjacent het sites, steps=1) ...
+        assert estimates[0].partners[0].het_steps == 1
+        assert estimates[0].probability is not None
+        # ... but the estimate says the probability extrapolates.
+        assert any("extrapolat" in c for c in estimates[0].caveats)
+
+        # Inside the measured range there is no such caveat.
+        near = buffering_estimates(
+            [fake_call(100, "0/1"), fake_call(200, "0/1", mutation="K143R")],
+            loh=0.0,
+            het_positions={"chr1": [100, 200]},
+        )
+        assert not any("extrapolat" in c for c in near[0].caveats)
+
+        # Steps beyond the measured range flag the same way.
+        many = {"chr1": list(range(100, 100 + 10 * (DEFAULT_TRANS_MEASURED_MAX_STEPS + 2), 10))}
+        stepped = buffering_estimates(
+            [fake_call(100, "0/1"), fake_call(many["chr1"][-1], "0/1", mutation="K143R")],
+            loh=0.0,
+            het_positions=many,
+        )
+        assert stepped[0].partners[0].het_steps > DEFAULT_TRANS_MEASURED_MAX_STEPS
+        assert any("extrapolat" in c for c in stepped[0].caveats)
+
     def test_annotate_unphased_pair_uses_measured_model(self):
         index = ResistanceIndex([record()], SPECIES)
         variants = [

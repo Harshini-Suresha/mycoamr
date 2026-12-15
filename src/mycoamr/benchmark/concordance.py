@@ -93,7 +93,14 @@ def _alleles(gt: str) -> tuple[str, ...]:
 def concordance(
     first: dict[Site, Call], second: dict[Site, Call]
 ) -> dict[str, object]:
-    """Site and genotype agreement between two call sets."""
+    """Site and genotype agreement between two call sets.
+
+    Agreement is computed on shared sites only; sites seen by one
+    caller alone are reported (``only_first`` / ``only_second``),
+    never scored as agreement or as errors. This is caller
+    concordance, not accuracy against ground truth: neither caller
+    is the truth, so no precision/recall is defined here.
+    """
     shared = sorted(set(first) & set(second), key=lambda s: (s.chrom, s.pos))
     exact = 0
     alleles_match = 0

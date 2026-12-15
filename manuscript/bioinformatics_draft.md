@@ -2,10 +2,11 @@
 
 **Article type:** Original Paper (recommended; Application Note is the
 fallback if length must be cut to ~2,600 words / 1 figure).
-**Status:** complete except `[PENDING]` items gated on the 90-run atlas
-completion and the DeepVariant Kaggle kernel. Do not submit until those
-are filled and the release checklist (`docs/RELEASE_CHECKLIST.md`) is
-executed at the author's direction.
+**Status:** complete except `[PENDING]` items gated on the DeepVariant
+Kaggle kernel v9 (currently running, no result yet), availability/author
+items, and the Scott per-variant SMG protocol execution. Do not submit
+until those are filled and the release checklist
+(`docs/RELEASE_CHECKLIST.md`) is executed at the author's direction.
 
 Author: Harshini Suresha [affiliation/contact email to be added]
 Running title: mycoamr
@@ -106,14 +107,18 @@ phased pairs.
 - **Orthogonal callers:** four retained-BAM isolates (batch4) called
   with bcftools (primary), FreeBayes genome-wide, GATK 4.6.2.0 and
   FreeBayes in panel intervals (5 isolates incl. SC5314), and
-  DeepVariant `[PENDING: Kaggle kernel v6 result]`.
+  DeepVariant `[PENDING: Kaggle kernel v9 currently running on Kaggle,
+  no result yet]`.
 - **LOH atlas:** frozen disjoint kernel-A (discovery) / kernel-B
   (held-out) partitions, 45 studies each, seed 20261212, selected
   before B outputs were examined. Recurrence rule: windows assessable
   in ≥80% of bases in ≥3 studies with ≥2 LOH and ≥2 heterozygous
-  observations. `[PENDING: final 90-run merge, held-out replication
-  fraction, 10,000-permutation negative controls on partition A]`
-  Interim (75 logged, 69 usable): 1,432 recurrent windows.
+  observations. Final (90 logged, 81 usable at ≥90% coverage; partition
+  A 42/45, partition B 39/45, 3+6 excluded): 115,103 merged window rows;
+  1,432 recurrent windows (n_runs ≥5), median LOH rate 3.8%, 2 windows
+  ≥90% LOH (NC_032096.1:2220000-2230000 at 94%, 76/81;
+  NC_032096.1:2080000-2090000 at 90%), and 21 recurrent windows
+  overlapping panel genes — all descriptive.
 - **Ford cohort:** 42 isolates, 10 patients with serial isolates and
   MICs (Ford et al. 2015). Pre-registered primary endpoint:
   Δunbuffered (hard count) vs log2 MIC fold-change (Spearman,
@@ -123,7 +128,7 @@ phased pairs.
   (1 + timepoint | patient)` attempted with random slope, primary
   intercept model retained; patient-cluster bootstrap (1000×).
   Probabilistic buffering is a labelled, non-pre-registered
-  sensitivity analysis (`ANALYSIS_PLAN.md` v1.2). A post hoc
+  sensitivity analysis (`ANALYSIS_PLAN.md` v1.2, v1.3). A post hoc
   all-consecutive-pairs sensitivity (Δunbuffered vs Δlog2 MIC over
   adjacent isolates in MIC-rank order, patient-cluster bootstrap and
   within-patient permutation; `ANALYSIS_PLAN.md` 2026-12-15 addendum)
@@ -140,10 +145,12 @@ phased pairs.
 ### Calibration (Figure 1)
 Zygosity posterior reliability tracks the diagonal on synthetic truth
 (pooled ECE 0.006 well-specified and under empirical ref-bias;
-≤0.039 under misspecification) and against the orthogonal caller's
-genotype as proxy truth (ECE 0.006–0.008 per isolate; mid-confidence
-overconfidence there reflects caller counting differences, stated in
-the caption). Beta-binomial log-loss dominates the plain binomial
+≤0.039 under misspecification) and against an orthogonal caller's
+genotype used as a reference caller (ECE 0.006–0.008 per isolate;
+mid-confidence overconfidence there reflects caller counting
+differences, stated in the caption). That second series measures
+agreement between callers, not accuracy against ground truth, and
+is labelled as such wherever it appears. Beta-binomial log-loss dominates the plain binomial
 under overdispersion (0.21–0.25 vs 0.52–0.97). Buffering joint
 reliability is within Brier ≤0.006 across true residual-het rates
 0–0.20 at the 0.02 default; empirical residual-het density ratio
@@ -167,7 +174,15 @@ variants with `P(no wild-type copy) ≥ 0.5` through a same-gene partner
 — invisible unbuffered candidates. FUNGAR loci resolve by state:
 ERG11 K143R is hom-alt with `P(no WT) ≈ 1.0` while ERG11 F126L is
 buffered het (`≈0.0`) in the same resistant isolates; presence-only
-tools report both identically. ERG251 variants are worked end to end
+tools report both identically. No direct head-to-head tool benchmark
+is presented, because no compared tool emits the same quantities:
+FUNGAR reports mutation presence, not zygosity posteriors, phase or
+LOH, and ChroQueTas requires an assembled genome/proteome. The
+FUNGAR check is therefore descriptive locus concordance only
+(39 of 43 FUNGAR loci shared across 8 isolates; labelled subset
+n = 4, both tools 2 TP / 0 FP / 0 FN / 2 TN, with no accuracy claim
+drawn from it), and the hard-call collapse in Figure 2 is the
+like-for-like internal comparator. ERG251 variants are worked end to end
 in the supplement (`data/validation/missed_calls_benchmark.md`).
 
 Alt text: Two bar charts per isolate. Left: GT-versus-posterior
@@ -180,13 +195,24 @@ Genome-wide bcftools vs FreeBayes: 272,093 shared sites, 99.765%
 weighted exact-genotype agreement, mean AF Spearman ρ = 0.945.
 Panel-interval GATK/FreeBayes (5 isolates): exact agreement ≥99.8%
 on shared sites (2 discordant genotypes in one isolate), AF
-Spearman 0.88–1.00. `[PENDING: DeepVariant]`
+Spearman 0.88–1.00. Agreement is computed on shared sites only;
+caller-only sites are neither agreement nor error. These are
+caller-concordance figures, not accuracy against truth: neither
+caller is a reference standard, so no precision or recall is
+derived from them. `[PENDING: DeepVariant — Kaggle kernel v9 currently
+running on Kaggle, no result yet]`
 
 ### Ford cohort (Figure 3)
 Primary endpoint (pre-registered hard count): ρ = 0.464,
 permutation p = 0.180, 95% CI (−0.168, 0.887) at n = 10 series —
-underpowered; reported as an effect size, not a null result.
-Probabilistic sensitivity: ρ = 0.590, p = 0.078, CI (−0.119, 0.923).
+underpowered; reported as an effect size, not a null result. Design
+sensitivity at n = 10 gives a critical |ρ| of 0.645 and reaches 80%
+power only at a mean sample ρ ≈ 0.75 (Gaussian-copula simulation;
+`data/validation/cohort_power_sensitivity.md`), so the observed
+effect lies below the detectable range and the interval, not the
+p-value, is the result.
+Probabilistic sensitivity (v1.3 measured het-step trans model):
+ρ = 0.596, p = 0.076, CI (0.006, 0.924).
 Post hoc consecutive-pair sensitivity (27 intervals, 10 patients, 17
 intermediate isolates): pooled ρ = 0.372, patient-cluster bootstrap
 95% CI (−0.180, 0.677), within-patient permutation p = 0.282 — same
@@ -211,8 +237,59 @@ deltas agree closely; the no-change control patient sits at the origin,
 while the 1024-fold-rise patient sits at the far right.
 
 ### LOH atlas
-`[PENDING: final 90-run numbers — merge, held-out replication,
-negative controls]`
+The merged atlas comprises 90 logged runs, 81 usable at ≥90% genome
+coverage (partition A 42/45, partition B 39/45; 3 and 6 excluded,
+respectively), with 115,103 merged window rows. Descriptively, 1,432
+recurrent windows (n_runs ≥5) had a median LOH rate of 3.8%; 2 windows
+reached ≥90% LOH (NC_032096.1:2220000-2230000 at 94%, 76/81;
+NC_032096.1:2080000-2090000 at 90%), and 21 recurrent windows overlapped
+panel genes. In the frozen A/B analysis
+(`data/validation/atlas_holdout_ab.md`), 590 of 814 discovery candidates
+(72.5%) met the same polymorphic-window rule in held-out partition B.
+This is held-out replication within the sampled public cohort, not
+external population-level validation, and the protocol, although locked
+before kernel B results were inspected, was not prospectively
+preregistered. Negative controls on partition A
+(`data/validation/atlas_negative_controls_A.md`; frozen primary,
+1,000 permutations, B=1,000) gave a recurrence label-permutation
+two-sided p = 0.002, rejecting exchangeability in the concentration
+direction (814 observed polymorphic windows vs null mean 1367.0;
+lower tail, spatial concentration); the B=10,000 sensitivity on
+partition A (`data/validation/atlas_negative_controls_A10k.md`)
+gave p = 0.0002 (814 vs null mean 1366.9), with the same conclusion.
+Resistance-panel window enrichment was not supported in either run
+(B=1,000 one-sided p = 0.52, B=10,000 p = 0.54; Holm 1.0 both), so
+panel overlap is descriptive overlap only. A post hoc descriptive
+re-run on the full merged atlas (81 usable runs, partitions A+B;
+`data/validation/atlas_negative_controls_full.md` /
+`atlas_negative_controls_full10k.md`) gave the same pattern:
+998 observed polymorphic windows vs null mean 1430.9, two-sided
+p = 0.002 at B=1,000 and p = 0.0002 at B=10,000 (lower tail), and
+panel enrichment again unsupported (one-sided p = 0.61 at B=1,000,
+p = 0.61 at B=10,000; Holm 1.0 both). Because partition B was
+already used in the frozen held-out analysis, the full-atlas run
+is descriptive only and does not replace the partition-A primary
+or the held-out replication. Two B = 10,000 sensitivity analyses on
+partition A
+(`data/validation/atlas_negative_controls_A10k_stratified_gc_matched.md`)
+address the remaining confounds. Stratifying runs by genome-coverage
+quartile (11/11/10/10 runs) left the concentration signal in place
+within quartiles, with per-quartile panel LOH-rate differences
+descriptive only. Matching on GC fraction, gene density (GFF gene
+count per window) and a unique-20-mer mappability proxy — tercile
+strata for the label permutation, quartile donor tiers with exact
+window length for panel enrichment (18 of 19 panel windows matched
+on all covariates, 1 on GC/gene density) — gave a covariate-matched
+null mean of 1254.6 polymorphic windows (observed 814; two-sided
+p = 0.0002, lower tail) and panel enrichment remained unsupported
+(one-sided p = 0.67, Holm 1.0), with panel and non-panel recurrent
+windows near-identical in mean GC (0.329 vs 0.335), gene count (5.1
+vs 5.0) and singleton-k-mer fraction (0.976 vs 0.975). A spatial
+block permutation (contiguous blocks of 5 windows, ~50 kb, shuffled
+within run and chromosome) likewise gave a null mean of 1222.4
+(p = 0.0002). Windows are still not independent beyond one block,
+the mappability covariate is a sequence proxy rather than aligner
+mappability, and local coverage correlation remains uncontrolled.
 
 ## Discussion
 
@@ -231,9 +308,28 @@ modelled (Scott SMG endpoint handled separately, per-variant analysis
 pending); promoter/non-coding variants recognised but not
 interpreted; phase limited to fragment length; LOH vs coverage-gap
 ambiguity without a coverage track; cohort n = 10 series is
-underpowered for the primary endpoint. GATK/FreeBayes concordance is
-caller agreement, not accuracy against truth; the labelled truth
-subset is four locus–isolate combinations.
+underpowered for the primary endpoint (80% power only at a mean
+sample ρ ≈ 0.75 by design sensitivity). Scott et al. do not rescue
+that endpoint: MIC is invariant there (100/101 at MIC50 0.5 mg/L),
+so Scott is a separate tolerance (SMG) replication whose
+per-variant execution is still pending (bulk replication verifies
+transcription only). There is likewise no direct head-to-head
+benchmark against an existing tool on zygosity, phase or LOH,
+because the compared tools do not emit those quantities (FUNGAR:
+mutation presence, descriptive concordance only; ChroQueTas:
+assembled genome/proteome input); synthetic-truth calibration
+(Figure 1) and the missed-calls hard-call benchmark (Figure 2)
+are therefore the accuracy and information-loss benchmarks,
+respectively. GATK/FreeBayes concordance is
+caller agreement on shared sites, not accuracy against truth, and
+no accuracy figure is derived from it. The labelled variant truth
+subset is 14 evaluable locus–isolate combinations (7 TP / 0 FP /
+1 FN / 6 TN; precision 1.00, Wilson 95% CI 0.65–1.00 on n=7; recall
+0.875, CI 0.53–0.98 on n=8; the FN is ERG11 V437I in a resistant
+isolate where FungAMR's fluconazole records conflict), with 7
+further published labels pending VCFs (Scott *ERG251* W145\* and
+six Coste et al. 2007 *ERG11* loci). Intervals on single-digit
+denominators remain wide and are reported with their counts.
 
 ## Acknowledgements / Funding / Competing interests
 [PENDING: author to complete]

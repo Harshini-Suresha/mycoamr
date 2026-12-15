@@ -342,6 +342,28 @@ def _fit_1d(objective, lo: float, hi: float, rounds: int = 6) -> tuple[float, fl
     return best_x, best_ll
 
 
+def _record_counts(record) -> tuple[float, int, int, int, int, int]:
+    """Normalise one aggregated pair record to counts.
+
+    Records are mappings with ``distance_bp``, ``steps``, ``cis`` and
+    ``trans`` verdict counts (optionally ``ambiguous``/``insufficient``),
+    as written by ``examples/measure_trans_prior.py``, or 4-tuples in
+    that order. Returns ``(distance_bp, steps, cis, trans, ambiguous,
+    insufficient)``.
+    """
+    if isinstance(record, dict):
+        return (
+            float(record["distance_bp"]),
+            int(record["steps"]),
+            int(record["cis"]),
+            int(record["trans"]),
+            int(record.get("ambiguous", 0)),
+            int(record.get("insufficient", 0)),
+        )
+    dist, steps, cis, trans = record
+    return float(dist), int(steps), int(cis), int(trans), 0, 0
+
+
 def fit_trans_switch_models(records) -> dict[str, object]:
     """Fit flat / per-step / per-bp / both switch models to measured pairs.
 
@@ -357,16 +379,9 @@ def fit_trans_switch_models(records) -> dict[str, object]:
     groups: list[tuple[float, int, int, int]] = []
     n_pairs = n_ambiguous = n_insufficient = 0
     for record in records:
-        if isinstance(record, dict):
-            dist = float(record["distance_bp"])
-            steps = int(record["steps"])
-            cis = int(record["cis"])
-            trans = int(record["trans"])
-            n_ambiguous += int(record.get("ambiguous", 0))
-            n_insufficient += int(record.get("insufficient", 0))
-        else:
-            dist, steps, cis, trans = record
-            dist, steps, cis, trans = float(dist), int(steps), int(cis), int(trans)
+        dist, steps, cis, trans, ambiguous, insufficient = _record_counts(record)
+        n_ambiguous += ambiguous
+        n_insufficient += insufficient
         if cis + trans:
             groups.append((dist, steps, cis, trans))
             n_pairs += cis + trans
@@ -439,6 +454,136 @@ def fit_trans_switch_models(records) -> dict[str, object]:
     }
 
 
+#: Distance bins for the long-read trans-prior assessment, as defined in
+#: ``docs/LONGREAD_VALIDATION_PLAN.md`` step 5: the short-read reach, then
+#: the ranges only long reads phase. Each entry is an inclusive upper
+#: edge paired with its label; the last bin is open-ended.
+TRANS_DISTANCE_BINS: tuple[tuple[float, str], ...] = (
+    (600.0, "≤600 bp"),
+    (2_000.0, "600 bp–2 kb"),
+    (10_000.0, "2–10 kb"),
+    (math.inf, ">10 kb"),
+)
+
+
+def _distance_bin(distance_bp: float, bins) -> int:
+    for index, (upper, _label) in enumerate(bins):
+        if distance_bp <= upper:
+            return index
+    return len(bins) - 1
+
+
+def assess_trans_prior_longrange(
+    records,
+    *,
+    q_short: float,
+    block_bp_short: float | None = None,
+    asymptote: float = 0.5,
+    bins=TRANS_DISTANCE_BINS,
+) -> dict[str, object]:
+    """Assess long-range pairs against the short-read step model.
+
+    This is the decision procedure in ``docs/LONGREAD_VALIDATION_PLAN.md``
+    ("Decision criteria"): long-read resolved pairs are binned by
+    distance, each bin's observed trans fraction (with a Wilson
+    interval) is compared with the prediction the short-read fit makes
+    for that bin's own (distance, steps) composition, and the records are
+    refitted (flat/step/bp/both).
+
+    Verdicts:
+
+    - ``no_resolved_pairs`` — nothing resolved to assess;
+    - ``consistent_with_short_read_step_model`` — every bin's interval
+      includes the short-read prediction, so the shipped prior stands,
+      now measured at long range;
+    - ``systematically_below_step_model`` / ``..._above_...`` — every
+      populated bin's interval excludes the prediction on the same side,
+      so the short-read fit does not extrapolate and a refit (the
+      ``refit`` entry, per-bp component included) should replace it;
+    - ``inconsistent`` — anything else (mixed signs, or exclusion on
+      opposite sides in different bins).
+    """
+    # Validate the model parameters up front via the model itself.
+    trans_probability_model(0.0, 0, q=q_short, block_bp=block_bp_short, asymptote=asymptote)
+    tally = [
+        {"cis": 0, "trans": 0, "expected_trans": 0.0, "steps_weighted": 0.0}
+        for _ in bins
+    ]
+    n_ambiguous = n_insufficient = 0
+    for record in records:
+        dist, steps, cis, trans, ambiguous, insufficient = _record_counts(record)
+        n_ambiguous += ambiguous
+        n_insufficient += insufficient
+        n = cis + trans
+        if not n:
+            continue
+        cell = tally[_distance_bin(dist, bins)]
+        cell["cis"] += cis
+        cell["trans"] += trans
+        cell["expected_trans"] += n * trans_probability_model(
+            dist, steps, q=q_short, block_bp=block_bp_short, asymptote=asymptote
+        )
+        cell["steps_weighted"] += n * steps
+    bin_rows: list[dict[str, object]] = []
+    for (_upper, label), cell in zip(bins, tally, strict=True):
+        cis, trans = int(cell["cis"]), int(cell["trans"])
+        n = cis + trans
+        lo, hi = wilson_interval(trans, n)
+        expected = float(cell["expected_trans"]) / n if n else None
+        bin_rows.append(
+            {
+                "distance_bin": label,
+                "cis": cis,
+                "trans": trans,
+                "n_resolved": n,
+                "trans_fraction": trans / n if n else 0.0,
+                "wilson_lo": lo,
+                "wilson_hi": hi,
+                "mean_steps": float(cell["steps_weighted"]) / n if n else 0.0,
+                "predicted_trans_fraction": expected,
+                "ci_includes_prediction": (
+                    None if expected is None else lo <= expected <= hi
+                ),
+            }
+        )
+    total_cis = sum(int(r["cis"]) for r in bin_rows)  # type: ignore[arg-type]
+    total_trans = sum(int(r["trans"]) for r in bin_rows)  # type: ignore[arg-type]
+    total_n = total_cis + total_trans
+    populated = [r for r in bin_rows if int(r["n_resolved"]) > 0]  # type: ignore[arg-type]
+    if total_n == 0:
+        verdict = "no_resolved_pairs"
+    elif all(bool(r["ci_includes_prediction"]) for r in populated):
+        verdict = "consistent_with_short_read_step_model"
+    elif all(
+        float(r["wilson_hi"]) < float(r["predicted_trans_fraction"])  # type: ignore[arg-type]
+        for r in populated
+    ):
+        verdict = "systematically_below_step_model"
+    elif all(
+        float(r["wilson_lo"]) > float(r["predicted_trans_fraction"])  # type: ignore[arg-type]
+        for r in populated
+    ):
+        verdict = "systematically_above_step_model"
+    else:
+        verdict = "inconsistent"
+    try:
+        refit: dict[str, object] | None = fit_trans_switch_models(records)
+    except ValueError:
+        refit = None
+    return {
+        "q_short_read": q_short,
+        "block_bp_short_read": block_bp_short,
+        "asymptote": asymptote,
+        "n_resolved_pairs": total_n,
+        "n_ambiguous_pairs": n_ambiguous,
+        "n_insufficient_pairs": n_insufficient,
+        "overall_trans_fraction": trans_fraction(total_cis, total_trans),
+        "by_distance_bin": bin_rows,
+        "verdict": verdict,
+        "refit": refit,
+    }
+
+
 def sensitivity_range(
     values_at_default: Sequence[float], values_at_extreme: Sequence[float]
 ) -> dict[str, float]:
@@ -462,7 +607,9 @@ def sensitivity_range(
 
 __all__ = [
     "EPS_SCENARIOS",
+    "TRANS_DISTANCE_BINS",
     "TRANS_SCENARIOS",
+    "assess_trans_prior_longrange",
     "density_ratio_residual_het",
     "fit_trans_switch_models",
     "posterior_weighted_het_fraction",

@@ -1509,3 +1509,35 @@ across 95 species. The decisions are:
 - Stop codons use `X` in 514 records and `*` in none; 151 records are
   synonymous. Current calls are unaffected, but a future stop-gained match
   must try both spellings without rewriting provenance.
+
+## 21. Variant truth-set expansion (2026-12-15)
+
+The scored variant truth set held six evaluable labels (2/0/0/4), so
+every Wilson interval spanned 0.34–1.00 (n=2 per proportion).
+`examples/build_variant_truth_expansion.py` now labels documented
+locus–isolate cases already measured in this repository: ERG11
+K143R/F126L in both patient-42 isolates (§16.1, §18), ERG11 R467K
+absent/gained in patient 1 (§19), and ERG11 V437I buffered/gained in
+patient 14 (§19). Ford et al. name no substitution (§13.3), so these
+rows source the locus to the cohort-VCF measurement (FUNGAR-concordant)
+and the MIC to Ford Table 1 — they do not claim the paper named the
+alleles. §19's "no variant-level truth labels for the four added
+isolates" is superseded for the two ERG11 loci only.
+
+Expanded result (`data/validation/truth_report_expanded.*`, 63 rows,
+56 evaluated): 14 evaluable variant labels score 7/0/1/6 —
+precision 1.00 (CI 0.65–1.00, n=7), recall 0.875 (CI 0.53–0.98, n=8).
+The FN is V437I in SRR1554289: expected=1 follows the MIC 1.5→96 and
+het→hom_alt trajectory, but FungAMR carries a fluconazole sensitivity
+record, so the drug-scoped rule abstains. Labelling only loci the
+rule already passes would have cherry-picked the set.
+
+Six Coste et al. 2007 ERG11 labels (S405F/Y132H,
+`data/coste2007_cohort.tsv`) were added as PENDING: no VCF exists yet,
+the evaluator skips them, and they enter no interval — the same
+treatment Scott's ERG251 W145* row already had. Group-C S405F labels
+are TAC1-confounded (DSY2321 carries S405F susceptible) and flagged
+for revisit when scored. TAC1 alleles stay unlabelled until the
+dM677 deletion spelling is verified against a real call.
+Orthogonal concordance remains caller agreement on shared sites,
+not accuracy, and is not used as a substitute for these labels.

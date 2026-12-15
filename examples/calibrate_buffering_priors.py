@@ -31,6 +31,12 @@ Two parameters in :mod:`mycoamr.zygosity.buffering` were assumptions:
    (:data:`mycoamr.zygosity.buffering.DEFAULT_TRANS_SWITCH_Q`) is the
    same-gene step-only fit; the flat 0.5 asymptote is recovered
    with ``trans_q=None``.
+6. **Long-read validation**: the same pair counts from long-read BAMs
+   in ``--longread-trans-prior-dir`` (``trans_prior_*.json``), assessed
+   against the short-read step fit by distance bin under the decision
+   criteria in ``docs/LONGREAD_VALIDATION_PLAN.md`` — consistent bins
+   promote the prior from extrapolation to long-range measurement;
+   systematically off bins trigger the per-bp refit reported alongside.
 
 Writes ``buffering_calibration.{json,md,svg}`` under ``--outdir``.
 The SVG is the synthetic reliability plot (predicted vs observed,
@@ -48,6 +54,7 @@ from pathlib import Path
 from typing import Any
 
 from mycoamr.benchmark.buffering_calibration import (
+    assess_trans_prior_longrange,
     density_ratio_residual_het,
     fit_trans_switch_models,
     posterior_weighted_het_fraction,
@@ -63,6 +70,8 @@ from mycoamr.variants import load_coverage, read_vcf
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
+    DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP,
+    DEFAULT_TRANS_MEASURED_MAX_STEPS,
     DEFAULT_TRANS_SWITCH_Q,
     p_no_wild_type_copy,
     partner_from_phase,
@@ -261,6 +270,61 @@ def measured_trans_prior(trans_prior_dir: Path) -> dict:
             **fit_trans_switch_models(records),
             "by_steps": _by_steps(records),
         }
+    return result
+
+
+def longread_trans_prior(longread_dir: Path, *, q_short: float) -> dict:
+    """Assess long-read pair counts against the short-read step fit.
+
+    Loads every ``trans_prior_*.json`` written by
+    ``examples/measure_trans_prior.py`` on a long-read BAM under
+    ``longread_dir``, pools genome-wide and same-coding-gene records,
+    and assesses each pool by distance bin against the short-read
+    step-only fit (``q_short``) via
+    :func:`assess_trans_prior_longrange`. A missing directory degrades
+    to ``available=False`` (the short-read sections still regenerate).
+    """
+    files = (
+        sorted(longread_dir.glob("trans_prior_*.json"))
+        if longread_dir.exists()
+        else []
+    )
+    if not files:
+        return {"available": False, "files": [], "per_isolate": {}, "q_short_read": q_short}
+    per_isolate: dict[str, object] = {}
+    pooled: dict[str, list] = {"genomewide": [], "same_gene_coding": []}
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        run = str(data.get("run") or path.stem)
+        entry: dict[str, object] = {
+            "file": path.name,
+            "bam": data.get("bam"),
+            "vcf": data.get("vcf"),
+            "n_het_sites": data.get("n_het_sites"),
+            "max_distance": data.get("max_distance"),
+            "max_steps": data.get("max_steps"),
+            "min_base_qual": data.get("min_base_qual"),
+            "min_map_qual": data.get("min_map_qual"),
+        }
+        for label in pooled:
+            records = data.get(label) or []
+            pooled[label].extend(records)
+            entry[label] = {
+                "n_resolved_pairs": sum(int(r["cis"]) + int(r["trans"]) for r in records),
+                "n_ambiguous_pairs": sum(int(r.get("ambiguous", 0)) for r in records),
+                "n_insufficient_pairs": sum(
+                    int(r.get("insufficient", 0)) for r in records
+                ),
+            }
+        per_isolate[run] = entry
+    result: dict[str, object] = {
+        "available": True,
+        "files": [p.name for p in files],
+        "per_isolate": per_isolate,
+        "q_short_read": q_short,
+    }
+    for label, records in pooled.items():
+        result[label] = assess_trans_prior_longrange(records, q_short=q_short)
     return result
 
 
@@ -504,15 +568,110 @@ def _measured_trans_lines(measured: dict) -> list[str]:
          f"`DEFAULT_TRANS_SWITCH_Q = {DEFAULT_TRANS_SWITCH_Q}` in "
          "`mycoamr.zygosity.buffering`), block_bp off. The joint per-bp "
          "component is weak within the ≤600 bp short-read reach and "
-         "extrapolates strongly beyond it, so it stays off until "
-         "long reads measure it (`docs/LONGREAD_VALIDATION_PLAN.md`). "
+         "extrapolates strongly beyond it, so it stays off unless long "
+         "reads measure it (`docs/LONGREAD_VALIDATION_PLAN.md`; assessed "
+         "in the long-read section below when pilot counts are present). "
          f"P(trans) = 0.5 × (1 − (1 − 2q)^steps): ≈{0.5 * 2 * DEFAULT_TRANS_SWITCH_Q:.3f} for adjacent "
          "het sites, rising toward the 0.5 asymptote as steps "
-         "accumulate. With no het positions supplied, or with "
+         "accumulate. The model is a direct measurement to "
+         f"≤{DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP} bp / "
+         f"≤{DEFAULT_TRANS_MEASURED_MAX_STEPS} het steps "
+         "(`DEFAULT_TRANS_MEASURED_*` in `mycoamr.zygosity.buffering`); "
+         "separations beyond that keep the modelled probability but "
+         "carry an explicit extrapolation caveat per estimate. With no "
+         "het positions supplied, or with "
          "`trans_q=None`, unresolved partners ride on the flat 0.5 — "
          "the pre-v1.3 behaviour, recoverable explicitly."),
         "",
     ]
+    return lines
+
+
+def _longread_trans_lines(longread: dict) -> list[str]:
+    """Markdown for the long-read validation section of the trans prior."""
+    verdict_text = {
+        "consistent_with_short_read_step_model": (
+            "every populated distance bin's Wilson interval includes the "
+            "short-read step-model prediction, so the shipped prior "
+            "stands — now as a long-range measurement, not an "
+            "extrapolation"
+        ),
+        "systematically_below_step_model": (
+            "long-range trans fractions fall systematically below the "
+            "short-read step-model prediction; the per-bp refit below "
+            "is the candidate replacement shipped default"
+        ),
+        "systematically_above_step_model": (
+            "long-range trans fractions rise systematically above the "
+            "short-read step-model prediction; the refit below is the "
+            "candidate replacement shipped default"
+        ),
+        "no_resolved_pairs": "no resolved long-read pairs to assess",
+        "inconsistent": (
+            "bins disagree with the short-read step model in mixed "
+            "directions; neither the shipped prior nor a blanket refit "
+            "is endorsed by this pilot alone"
+        ),
+    }
+    lines = [
+        "## Long-read validation of the trans prior (SC5314 ONT pilot)",
+        "",
+        ("Source: `data/validation/longread/trans_prior_*.json` "
+         "(`examples/measure_trans_prior.py` on the minimap2-mapped ONT "
+         "SC5314 BAM, het sites ascertained from the matched Illumina "
+         f"SC5314 build; files: {', '.join(longread.get('files', []))}). "
+         "Assessed against the short-read same-gene step fit "
+         f"(q = {float(longread.get('q_short_read', DEFAULT_TRANS_SWITCH_Q)):.4f}) "
+         "by distance bin under the decision criteria in "
+         "`docs/LONGREAD_VALIDATION_PLAN.md`."),
+        "",
+    ]
+    for label, title in (
+        ("same_gene_coding", "Same-coding-gene pairs (buffering population)"),
+        ("genomewide", "Genome-wide pairs"),
+    ):
+        assessment = longread.get(label) or {}
+        if not assessment:
+            continue
+        lines += [
+            f"### {title}",
+            "",
+            "| distance bin | cis | trans | observed trans fraction (Wilson 95%) | short-read step-model prediction | CI includes model | mean steps |",
+            "|---|---:|---:|---:|---:|---|---:|",
+        ]
+        for row in assessment.get("by_distance_bin", []):
+            predicted = row.get("predicted_trans_fraction")
+            lines.append(
+                f"| {row['distance_bin']} | {row['cis']:,} | {row['trans']:,} | "
+                f"{row['trans_fraction']:.3f} ({row['wilson_lo']:.3f}–{row['wilson_hi']:.3f}) | "
+                f"{'—' if predicted is None else f'{predicted:.3f}'} | "
+                f"{'—' if row.get('ci_includes_prediction') is None else ('yes' if row['ci_includes_prediction'] else 'no')} | "
+                f"{row.get('mean_steps', 0):.1f} |"
+            )
+        lines.append("")
+        refit = assessment.get("refit") or {}
+        models = refit.get("models") or {}
+        if models:
+            step = models.get("step", {})
+            bp = models.get("bp", {})
+            both = models.get("both", {})
+            lines.append(
+                f"- Long-read refits on the same records: step-only q = "
+                f"{step.get('q_per_step', float('nan')):.4f} "
+                f"(AIC {step.get('aic', float('nan')):.1f}); per-bp-only block = "
+                f"{bp.get('block_bp', float('nan')):.0f} bp "
+                f"(AIC {bp.get('aic', float('nan')):.1f}); joint q = "
+                f"{both.get('q_per_step', float('nan')):.4f}, block = "
+                f"{both.get('block_bp', float('nan')):.0f} bp "
+                f"(AIC {both.get('aic', float('nan')):.1f}); "
+                f"resolved pairs {refit.get('n_resolved_pairs', 0):,}."
+            )
+        verdict = str(assessment.get("verdict", ""))
+        lines.append(
+            f"- Verdict ({label}): **{verdict}** — "
+            f"{verdict_text.get(verdict, 'see docs/LONGREAD_VALIDATION_PLAN.md')}."
+        )
+        lines.append("")
     return lines
 
 
@@ -526,8 +685,9 @@ def render_markdown(report: dict) -> str:
         ("Generated by `examples/calibrate_buffering_priors.py`. The "
         "buffering defaults are `loh_residual_het=0.02`, "
         "`p_trans_unresolved=0.5` (the large-separation asymptote), and "
-        "`trans_switch_q=0.0271` per het-site step (v1.3 measured model, "
-        "used when het-site steps between focal and partner are counted; "
+        f"`trans_switch_q={DEFAULT_TRANS_SWITCH_Q}` per het-site step "
+        "(v1.3 measured model, used when het-site steps between focal "
+        "and partner are counted; "
         "`trans_q=None` recovers the flat 0.5 of v1.2). This report "
         "measures all three and bounds what their uncertainty does to "
         "P(no wild-type copy)."),
@@ -573,6 +733,9 @@ def render_markdown(report: dict) -> str:
     measured = report.get("measured_trans_prior") or {}
     if measured.get("available"):
         lines += _measured_trans_lines(measured)
+    longread = report.get("longread_trans_prior") or {}
+    if longread.get("available"):
+        lines += _longread_trans_lines(longread)
     lines += [
         "## Synthetic calibration (known truth)",
         "",
@@ -644,6 +807,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=Path("data/validation/trans_prior"),
     )
+    parser.add_argument(
+        "--longread-trans-prior-dir",
+        type=Path,
+        default=Path("data/validation/longread"),
+        help="long-read trans_prior_*.json counts (SC5314 ONT pilot)",
+    )
     parser.add_argument("--outdir", type=Path, default=Path("data/validation"))
     parser.add_argument("--reps", type=int, default=4000)
     parser.add_argument("--seed", type=int, default=20261215)
@@ -657,6 +826,16 @@ def main(argv: list[str] | None = None) -> int:
     trans = empirical_trans_fraction(args.phased_dir, args.species)
     print("measured trans prior (trans_prior JSONs)...")
     measured_trans = measured_trans_prior(args.trans_prior_dir)
+    same_gene_step = (
+        ((measured_trans.get("same_gene_coding") or {}).get("models", {}) or {}).get(
+            "step", {}
+        )
+    )
+    q_short = float(same_gene_step.get("q_per_step", DEFAULT_TRANS_SWITCH_Q))
+    print("long-read trans prior assessment...")
+    longread_trans = longread_trans_prior(
+        args.longread_trans_prior_dir, q_short=q_short
+    )
     print("synthetic calibration...")
     synthetic_loh: dict[str, Any] = synthetic_loh_calibration(reps=args.reps, seed=args.seed)
     synthetic_trans = synthetic_trans_calibration(reps=args.reps, seed=args.seed)
@@ -669,10 +848,13 @@ def main(argv: list[str] | None = None) -> int:
             "p_trans_unresolved": DEFAULT_P_TRANS_UNRESOLVED,
             "trans_switch_q": DEFAULT_TRANS_SWITCH_Q,
             "trans_block_bp": None,
+            "trans_measured_max_distance_bp": DEFAULT_TRANS_MEASURED_MAX_DISTANCE_BP,
+            "trans_measured_max_steps": DEFAULT_TRANS_MEASURED_MAX_STEPS,
         },
         "empirical_residual_het": empirical,
         "empirical_trans": trans,
         "measured_trans_prior": measured_trans,
+        "longread_trans_prior": longread_trans,
         "synthetic_loh": synthetic_loh,
         "synthetic_trans": synthetic_trans,
         "sensitivity": sensitivity,
@@ -702,6 +884,16 @@ def main(argv: list[str] | None = None) -> int:
                 f"(shipped {DEFAULT_TRANS_SWITCH_Q}, "
                 f"n={same_gene_fit.get('n_resolved_pairs')})"
             )
+    if longread_trans.get("available"):
+        for label in ("same_gene_coding", "genomewide"):
+            assessment = longread_trans.get(label) or {}
+            if assessment:
+                print(
+                    f"long-read trans prior ({label}): verdict "
+                    f"{assessment.get('verdict')} "
+                    f"(n={assessment.get('n_resolved_pairs')}, "
+                    f"vs short-read q={q_short:.4f})"
+                )
     for scenario, metrics in synthetic_loh.items():
         print(f"{scenario}: Brier={metrics['brier']:.4f}")
     print(f"wrote {args.outdir / 'buffering_calibration.json'}")

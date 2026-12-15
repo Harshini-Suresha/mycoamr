@@ -1,0 +1,546 @@
+=== SRR1542425 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+freebayes: unrecognized option `--target-file'
+did you mean --targets ?
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1542425.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1542425/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1542425.bam > data/validation/orthogonal_panel/SRR1542425/freebayes.vcf
+Traceback (most recent call last):
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 128, in main
+    call_freebayes(args.bam, args.ref, vcf, args.intervals)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 52, in call_freebayes
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 39, in run
+    subprocess.run(command, shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1542425.bam > data/validation/orthogonal_panel/SRR1542425/freebayes.vcf' returned non-zero exit status 1.
+FAILED SRR1542425
+=== SRR1544621 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+freebayes: unrecognized option `--target-file'
+did you mean --targets ?
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544621.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544621/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544621.bam > data/validation/orthogonal_panel/SRR1544621/freebayes.vcf
+Traceback (most recent call last):
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 128, in main
+    call_freebayes(args.bam, args.ref, vcf, args.intervals)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 52, in call_freebayes
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 39, in run
+    subprocess.run(command, shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544621.bam > data/validation/orthogonal_panel/SRR1544621/freebayes.vcf' returned non-zero exit status 1.
+FAILED SRR1544621
+=== SRR1544598 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+freebayes: unrecognized option `--target-file'
+did you mean --targets ?
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544598.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544598/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544598.bam > data/validation/orthogonal_panel/SRR1544598/freebayes.vcf
+Traceback (most recent call last):
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 128, in main
+    call_freebayes(args.bam, args.ref, vcf, args.intervals)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 52, in call_freebayes
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 39, in run
+    subprocess.run(command, shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544598.bam > data/validation/orthogonal_panel/SRR1544598/freebayes.vcf' returned non-zero exit status 1.
+FAILED SRR1544598
+=== SRR1544616 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+freebayes: unrecognized option `--target-file'
+did you mean --targets ?
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544616.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544616/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544616.bam > data/validation/orthogonal_panel/SRR1544616/freebayes.vcf
+Traceback (most recent call last):
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 128, in main
+    call_freebayes(args.bam, args.ref, vcf, args.intervals)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 52, in call_freebayes
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 39, in run
+    subprocess.run(command, shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/batch4/bam/SRR1544616.bam > data/validation/orthogonal_panel/SRR1544616/freebayes.vcf' returned non-zero exit status 1.
+FAILED SRR1544616
+=== SRR1635038 ===
+freebayes: unrecognized option `--target-file'
+did you mean --targets ?
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/sc5314/align/SRR1635038.csq.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1635038/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/validation/sc5314/align/SRR1635038.bam > data/validation/orthogonal_panel/SRR1635038/freebayes.vcf
+Traceback (most recent call last):
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 128, in main
+    call_freebayes(args.bam, args.ref, vcf, args.intervals)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 52, in call_freebayes
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshinisuresha/Documents/new and unique/mycoamr/examples/orthogonal_validation.py", line 39, in run
+    subprocess.run(command, shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'freebayes -f data/reference/calb.fa -p 2 --target-file data/validation/panel_intervals.bed data/validation/sc5314/align/SRR1635038.bam > data/validation/orthogonal_panel/SRR1635038/freebayes.vcf' returned non-zero exit status 1.
+FAILED SRR1635038
+ALL-DONE
+=== SRR1542425 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::hts_idx_load3] The index file is older than the data file: data/batch4/bam/SRR1542425.bam.bai
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+Using GATK jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar
+Running:
+    java -Dsamjdk.use_async_io_read_samtools=false -Dsamjdk.use_async_io_write_samtools=true -Dsamjdk.use_async_io_write_tribble=false -Dsamjdk.compression_level=2 -jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1542425.bam -O data/validation/orthogonal_panel/SRR1542425/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+00:33:48.502 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:33:48.514 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression557286806665463987.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression557286806665463987.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression557286806665463987.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression557286806665463987.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression557286806665463987.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:33:48.516 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:33:48.519 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression4830327122224931765.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression4830327122224931765.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression4830327122224931765.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression4830327122224931765.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression4830327122224931765.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:33:48.591 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:33:48.593 INFO  HaplotypeCaller - The Genome Analysis Toolkit (GATK) v4.6.2.0
+00:33:48.593 INFO  HaplotypeCaller - For support and documentation go to https://software.broadinstitute.org/gatk/
+00:33:48.593 INFO  HaplotypeCaller - Executing as harshinisuresha@Harshinis-MacBook-Air.local on Mac OS X v27.2.1 aarch64
+00:33:48.593 INFO  HaplotypeCaller - Java runtime: OpenJDK 64-Bit Server VM v17.0.21.1+0
+00:33:48.593 INFO  HaplotypeCaller - Start Date/Time: 15 December 2026 at 12:33:48 am GMT
+00:33:48.593 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:33:48.594 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:33:48.594 INFO  HaplotypeCaller - HTSJDK Version: 4.2.0
+00:33:48.594 INFO  HaplotypeCaller - Picard Version: 3.4.0
+00:33:48.594 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+00:33:48.595 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+00:33:48.595 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+00:33:48.596 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+00:33:48.596 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+00:33:48.596 INFO  HaplotypeCaller - Deflater: JdkDeflater
+00:33:48.596 INFO  HaplotypeCaller - Inflater: JdkInflater
+00:33:48.596 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+00:33:48.596 INFO  HaplotypeCaller - Requester pays: disabled
+00:33:48.596 INFO  HaplotypeCaller - Initializing engine
+00:33:48.614 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:33:48.615 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+WARNING: BAM index file /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1542425.bam.bai is older than BAM /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1542425.bam
+00:33:48.669 INFO  FeatureManager - Using codec BEDCodec to read file file:///Users/harshinisuresha/Documents/new%20and%20unique/mycoamr/data/validation/panel_intervals.bed
+00:33:48.677 INFO  IntervalArgumentCollection - Processing 88413 bp from intervals
+00:33:48.680 INFO  HaplotypeCaller - Done initializing engine
+00:33:48.684 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:33:48.684 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils5861328413897357848.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils5861328413897357848.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils5861328413897357848.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils5861328413897357848.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils5861328413897357848.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:33:48.684 WARN  IntelSmithWaterman - Intel GKL Utils not loaded
+00:33:48.685 INFO  SmithWatermanAligner - AVX accelerated SmithWaterman implementation is not supported, falling back to the Java implementation
+00:33:48.686 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+00:33:48.690 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:33:48.690 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils3042482887673736331.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils3042482887673736331.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils3042482887673736331.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils3042482887673736331.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils3042482887673736331.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:33:48.690 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:33:48.690 INFO  PairHMM - OpenMP multi-threaded AVX-accelerated native PairHMM implementation is not supported
+00:33:48.690 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:33:48.691 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14267433077728797813.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14267433077728797813.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14267433077728797813.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14267433077728797813.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14267433077728797813.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:33:48.691 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:33:48.691 WARN  PairHMM - ***WARNING: Machine does not have the AVX instruction set support needed for the accelerated AVX PairHmm. Falling back to the MUCH slower LOGLESS_CACHING implementation!
+00:33:48.703 INFO  ProgressMeter - Starting traversal
+00:33:48.703 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute
+00:33:49.156 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position NC_032089.1:504085 and possibly subsequent; at least 10 samples must have called genotypes
+00:34:00.294 INFO  ProgressMeter -   NC_032091.1:705486              0.2                   200           1035.4
+00:34:11.746 INFO  ProgressMeter -  NC_032091.1:1329828              0.4                   360            937.4
+00:34:22.582 INFO  ProgressMeter -   NC_032093.1:416145              0.6                   490            867.8
+00:34:34.993 INFO  ProgressMeter -   NC_032094.1:666305              0.8                   610            790.7
+00:34:39.642 INFO  HaplotypeCaller - 1577 read(s) filtered by: MappingQualityReadFilter 
+0 read(s) filtered by: MappingQualityAvailableReadFilter 
+0 read(s) filtered by: MappedReadFilter 
+0 read(s) filtered by: NotSecondaryAlignmentReadFilter 
+0 read(s) filtered by: NotDuplicateReadFilter 
+0 read(s) filtered by: PassesVendorQualityCheckReadFilter 
+0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter 
+0 read(s) filtered by: GoodCigarReadFilter 
+0 read(s) filtered by: WellformedReadFilter 
+1577 total reads filtered out of 75769 reads processed
+00:34:39.642 INFO  ProgressMeter -   NC_032094.1:669246              0.8                   634            746.8
+00:34:39.642 INFO  ProgressMeter - Traversal complete. Processed 634 total regions in 0.8 minutes.
+00:34:39.644 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 41.272883335
+00:34:39.644 INFO  SmithWatermanAligner - Total compute time in java Smith-Waterman : 5.27 sec
+00:34:39.644 INFO  HaplotypeCaller - Shutting down engine
+[15 December 2026 at 12:34:39 am GMT] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.85 minutes.
+Runtime.totalMemory()=398458880
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1542425.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1542425/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --targets data/validation/panel_intervals.bed data/batch4/bam/SRR1542425.bam > data/validation/orthogonal_panel/SRR1542425/freebayes.vcf
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1542425/freebayes.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1542425/freebayes.tsv
+$ /tmp/gatk-4.6.2.0/gatk HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1542425.bam -O data/validation/orthogonal_panel/SRR1542425/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1542425/gatk.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1542425/gatk.tsv
+wrote data/validation/orthogonal_panel/SRR1542425/concordance.json and data/validation/orthogonal_panel/SRR1542425/concordance.md
+=== SRR1544621 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::hts_idx_load3] The index file is older than the data file: data/batch4/bam/SRR1544621.bam.bai
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+Using GATK jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar
+Running:
+    java -Dsamjdk.use_async_io_read_samtools=false -Dsamjdk.use_async_io_write_samtools=true -Dsamjdk.use_async_io_write_tribble=false -Dsamjdk.compression_level=2 -jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544621.bam -O data/validation/orthogonal_panel/SRR1544621/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+00:34:41.725 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:34:41.732 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression5473827462880403972.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression5473827462880403972.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression5473827462880403972.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression5473827462880403972.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression5473827462880403972.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:34:41.734 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:34:41.737 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression2920748708758525103.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression2920748708758525103.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression2920748708758525103.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression2920748708758525103.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression2920748708758525103.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:34:41.795 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:34:41.796 INFO  HaplotypeCaller - The Genome Analysis Toolkit (GATK) v4.6.2.0
+00:34:41.797 INFO  HaplotypeCaller - For support and documentation go to https://software.broadinstitute.org/gatk/
+00:34:41.797 INFO  HaplotypeCaller - Executing as harshinisuresha@Harshinis-MacBook-Air.local on Mac OS X v27.2.1 aarch64
+00:34:41.797 INFO  HaplotypeCaller - Java runtime: OpenJDK 64-Bit Server VM v17.0.21.1+0
+00:34:41.797 INFO  HaplotypeCaller - Start Date/Time: 15 December 2026 at 12:34:41 am GMT
+00:34:41.797 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:34:41.797 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:34:41.797 INFO  HaplotypeCaller - HTSJDK Version: 4.2.0
+00:34:41.797 INFO  HaplotypeCaller - Picard Version: 3.4.0
+00:34:41.797 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+00:34:41.798 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+00:34:41.798 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+00:34:41.799 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+00:34:41.799 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+00:34:41.799 INFO  HaplotypeCaller - Deflater: JdkDeflater
+00:34:41.799 INFO  HaplotypeCaller - Inflater: JdkInflater
+00:34:41.799 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+00:34:41.799 INFO  HaplotypeCaller - Requester pays: disabled
+00:34:41.799 INFO  HaplotypeCaller - Initializing engine
+00:34:41.815 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:34:41.816 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+WARNING: BAM index file /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544621.bam.bai is older than BAM /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544621.bam
+00:34:41.867 INFO  FeatureManager - Using codec BEDCodec to read file file:///Users/harshinisuresha/Documents/new%20and%20unique/mycoamr/data/validation/panel_intervals.bed
+00:34:41.873 INFO  IntervalArgumentCollection - Processing 88413 bp from intervals
+00:34:41.876 INFO  HaplotypeCaller - Done initializing engine
+00:34:41.880 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:34:41.880 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils17893577650563627628.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils17893577650563627628.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils17893577650563627628.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils17893577650563627628.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils17893577650563627628.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:34:41.880 WARN  IntelSmithWaterman - Intel GKL Utils not loaded
+00:34:41.881 INFO  SmithWatermanAligner - AVX accelerated SmithWaterman implementation is not supported, falling back to the Java implementation
+00:34:41.882 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+00:34:41.885 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:34:41.886 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6838294076203760225.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6838294076203760225.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6838294076203760225.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6838294076203760225.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6838294076203760225.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:34:41.886 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:34:41.886 INFO  PairHMM - OpenMP multi-threaded AVX-accelerated native PairHMM implementation is not supported
+00:34:41.886 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:34:41.887 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14806687954731754194.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14806687954731754194.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14806687954731754194.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14806687954731754194.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14806687954731754194.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:34:41.887 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:34:41.887 WARN  PairHMM - ***WARNING: Machine does not have the AVX instruction set support needed for the accelerated AVX PairHmm. Falling back to the MUCH slower LOGLESS_CACHING implementation!
+00:34:41.897 INFO  ProgressMeter - Starting traversal
+00:34:41.897 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute
+00:34:42.358 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position NC_032089.1:504085 and possibly subsequent; at least 10 samples must have called genotypes
+00:34:52.297 INFO  ProgressMeter -   NC_032091.1:706870              0.2                   190           1096.2
+00:35:02.737 INFO  ProgressMeter -   NC_032093.1:420023              0.3                   430           1238.1
+00:35:05.214 INFO  HaplotypeCaller - 1678 read(s) filtered by: MappingQualityReadFilter 
+0 read(s) filtered by: MappingQualityAvailableReadFilter 
+0 read(s) filtered by: MappedReadFilter 
+0 read(s) filtered by: NotSecondaryAlignmentReadFilter 
+0 read(s) filtered by: NotDuplicateReadFilter 
+0 read(s) filtered by: PassesVendorQualityCheckReadFilter 
+0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter 
+0 read(s) filtered by: GoodCigarReadFilter 
+0 read(s) filtered by: WellformedReadFilter 
+1678 total reads filtered out of 76466 reads processed
+00:35:05.215 INFO  ProgressMeter -   NC_032094.1:668927              0.4                   504           1296.9
+00:35:05.215 INFO  ProgressMeter - Traversal complete. Processed 504 total regions in 0.4 minutes.
+00:35:05.217 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 17.741424043000002
+00:35:05.217 INFO  SmithWatermanAligner - Total compute time in java Smith-Waterman : 2.52 sec
+00:35:05.217 INFO  HaplotypeCaller - Shutting down engine
+[15 December 2026 at 12:35:05 am GMT] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.39 minutes.
+Runtime.totalMemory()=387973120
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544621.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544621/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --targets data/validation/panel_intervals.bed data/batch4/bam/SRR1544621.bam > data/validation/orthogonal_panel/SRR1544621/freebayes.vcf
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544621/freebayes.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544621/freebayes.tsv
+$ /tmp/gatk-4.6.2.0/gatk HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544621.bam -O data/validation/orthogonal_panel/SRR1544621/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544621/gatk.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544621/gatk.tsv
+wrote data/validation/orthogonal_panel/SRR1544621/concordance.json and data/validation/orthogonal_panel/SRR1544621/concordance.md
+=== SRR1544598 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::hts_idx_load3] The index file is older than the data file: data/batch4/bam/SRR1544598.bam.bai
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+Using GATK jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar
+Running:
+    java -Dsamjdk.use_async_io_read_samtools=false -Dsamjdk.use_async_io_write_samtools=true -Dsamjdk.use_async_io_write_tribble=false -Dsamjdk.compression_level=2 -jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544598.bam -O data/validation/orthogonal_panel/SRR1544598/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+00:35:07.176 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:35:07.181 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression7209074268639204.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression7209074268639204.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression7209074268639204.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression7209074268639204.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression7209074268639204.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:07.183 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:35:07.185 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression13921695732812037761.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression13921695732812037761.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression13921695732812037761.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression13921695732812037761.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression13921695732812037761.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:07.231 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:07.233 INFO  HaplotypeCaller - The Genome Analysis Toolkit (GATK) v4.6.2.0
+00:35:07.233 INFO  HaplotypeCaller - For support and documentation go to https://software.broadinstitute.org/gatk/
+00:35:07.233 INFO  HaplotypeCaller - Executing as harshinisuresha@Harshinis-MacBook-Air.local on Mac OS X v27.2.1 aarch64
+00:35:07.233 INFO  HaplotypeCaller - Java runtime: OpenJDK 64-Bit Server VM v17.0.21.1+0
+00:35:07.233 INFO  HaplotypeCaller - Start Date/Time: 15 December 2026 at 12:35:07 am GMT
+00:35:07.233 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:07.233 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:07.233 INFO  HaplotypeCaller - HTSJDK Version: 4.2.0
+00:35:07.233 INFO  HaplotypeCaller - Picard Version: 3.4.0
+00:35:07.233 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+00:35:07.234 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+00:35:07.234 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+00:35:07.234 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+00:35:07.235 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+00:35:07.235 INFO  HaplotypeCaller - Deflater: JdkDeflater
+00:35:07.235 INFO  HaplotypeCaller - Inflater: JdkInflater
+00:35:07.235 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+00:35:07.235 INFO  HaplotypeCaller - Requester pays: disabled
+00:35:07.235 INFO  HaplotypeCaller - Initializing engine
+00:35:07.248 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:35:07.250 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+WARNING: BAM index file /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544598.bam.bai is older than BAM /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544598.bam
+00:35:07.297 INFO  FeatureManager - Using codec BEDCodec to read file file:///Users/harshinisuresha/Documents/new%20and%20unique/mycoamr/data/validation/panel_intervals.bed
+00:35:07.303 INFO  IntervalArgumentCollection - Processing 88413 bp from intervals
+00:35:07.305 INFO  HaplotypeCaller - Done initializing engine
+00:35:07.308 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:07.309 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14029194919890987215.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14029194919890987215.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14029194919890987215.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14029194919890987215.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils14029194919890987215.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:07.309 WARN  IntelSmithWaterman - Intel GKL Utils not loaded
+00:35:07.309 INFO  SmithWatermanAligner - AVX accelerated SmithWaterman implementation is not supported, falling back to the Java implementation
+00:35:07.310 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+00:35:07.314 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:07.315 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils10936269358330171198.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils10936269358330171198.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils10936269358330171198.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils10936269358330171198.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils10936269358330171198.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:07.315 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:35:07.315 INFO  PairHMM - OpenMP multi-threaded AVX-accelerated native PairHMM implementation is not supported
+00:35:07.315 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:07.316 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils11828260331211605626.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils11828260331211605626.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils11828260331211605626.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils11828260331211605626.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils11828260331211605626.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:07.316 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:35:07.316 WARN  PairHMM - ***WARNING: Machine does not have the AVX instruction set support needed for the accelerated AVX PairHmm. Falling back to the MUCH slower LOGLESS_CACHING implementation!
+00:35:07.329 INFO  ProgressMeter - Starting traversal
+00:35:07.329 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute
+00:35:07.624 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position NC_032089.1:504085 and possibly subsequent; at least 10 samples must have called genotypes
+00:35:17.638 INFO  ProgressMeter -  NC_032091.1:1046487              0.2                   220           1280.6
+00:35:27.656 INFO  ProgressMeter -   NC_032093.1:148382              0.3                   380           1121.7
+00:35:40.693 INFO  ProgressMeter -   NC_032093.1:420448              0.6                   450            809.3
+00:35:52.113 INFO  HaplotypeCaller - 1533 read(s) filtered by: MappingQualityReadFilter 
+0 read(s) filtered by: MappingQualityAvailableReadFilter 
+0 read(s) filtered by: MappedReadFilter 
+0 read(s) filtered by: NotSecondaryAlignmentReadFilter 
+0 read(s) filtered by: NotDuplicateReadFilter 
+0 read(s) filtered by: PassesVendorQualityCheckReadFilter 
+0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter 
+0 read(s) filtered by: GoodCigarReadFilter 
+0 read(s) filtered by: WellformedReadFilter 
+1533 total reads filtered out of 78576 reads processed
+00:35:52.113 INFO  ProgressMeter -   NC_032094.1:668560              0.7                   558            747.6
+00:35:52.113 INFO  ProgressMeter - Traversal complete. Processed 558 total regions in 0.7 minutes.
+00:35:52.115 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 37.16034038
+00:35:52.115 INFO  SmithWatermanAligner - Total compute time in java Smith-Waterman : 3.73 sec
+00:35:52.116 INFO  HaplotypeCaller - Shutting down engine
+[15 December 2026 at 12:35:52 am GMT] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.75 minutes.
+Runtime.totalMemory()=362807296
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544598.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544598/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --targets data/validation/panel_intervals.bed data/batch4/bam/SRR1544598.bam > data/validation/orthogonal_panel/SRR1544598/freebayes.vcf
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544598/freebayes.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544598/freebayes.tsv
+$ /tmp/gatk-4.6.2.0/gatk HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544598.bam -O data/validation/orthogonal_panel/SRR1544598/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544598/gatk.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544598/gatk.tsv
+wrote data/validation/orthogonal_panel/SRR1544598/concordance.json and data/validation/orthogonal_panel/SRR1544598/concordance.md
+=== SRR1544616 ===
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::bcf_hdr_check_sanity] MQ should be declared as Type=Float
+[W::hts_idx_load3] The index file is older than the data file: data/batch4/bam/SRR1544616.bam.bai
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+Using GATK jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar
+Running:
+    java -Dsamjdk.use_async_io_read_samtools=false -Dsamjdk.use_async_io_write_samtools=true -Dsamjdk.use_async_io_write_tribble=false -Dsamjdk.compression_level=2 -jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544616.bam -O data/validation/orthogonal_panel/SRR1544616/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+00:35:54.759 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:35:54.767 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression12224360219661613606.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression12224360219661613606.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression12224360219661613606.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression12224360219661613606.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression12224360219661613606.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:54.770 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:35:54.773 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression10400697002592790034.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression10400697002592790034.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression10400697002592790034.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression10400697002592790034.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression10400697002592790034.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:54.848 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:54.849 INFO  HaplotypeCaller - The Genome Analysis Toolkit (GATK) v4.6.2.0
+00:35:54.849 INFO  HaplotypeCaller - For support and documentation go to https://software.broadinstitute.org/gatk/
+00:35:54.849 INFO  HaplotypeCaller - Executing as harshinisuresha@Harshinis-MacBook-Air.local on Mac OS X v27.2.1 aarch64
+00:35:54.850 INFO  HaplotypeCaller - Java runtime: OpenJDK 64-Bit Server VM v17.0.21.1+0
+00:35:54.850 INFO  HaplotypeCaller - Start Date/Time: 15 December 2026 at 12:35:54 am GMT
+00:35:54.850 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:54.850 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:35:54.850 INFO  HaplotypeCaller - HTSJDK Version: 4.2.0
+00:35:54.850 INFO  HaplotypeCaller - Picard Version: 3.4.0
+00:35:54.850 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+00:35:54.851 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+00:35:54.851 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+00:35:54.851 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+00:35:54.852 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+00:35:54.852 INFO  HaplotypeCaller - Deflater: JdkDeflater
+00:35:54.852 INFO  HaplotypeCaller - Inflater: JdkInflater
+00:35:54.852 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+00:35:54.852 INFO  HaplotypeCaller - Requester pays: disabled
+00:35:54.852 INFO  HaplotypeCaller - Initializing engine
+00:35:54.869 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:35:54.870 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+WARNING: BAM index file /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544616.bam.bai is older than BAM /Users/harshinisuresha/Documents/new and unique/mycoamr/data/batch4/bam/SRR1544616.bam
+00:35:54.932 INFO  FeatureManager - Using codec BEDCodec to read file file:///Users/harshinisuresha/Documents/new%20and%20unique/mycoamr/data/validation/panel_intervals.bed
+00:35:54.939 INFO  IntervalArgumentCollection - Processing 88413 bp from intervals
+00:35:54.941 INFO  HaplotypeCaller - Done initializing engine
+00:35:54.945 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:54.946 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8217205810267595137.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8217205810267595137.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8217205810267595137.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8217205810267595137.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8217205810267595137.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:54.946 WARN  IntelSmithWaterman - Intel GKL Utils not loaded
+00:35:54.946 INFO  SmithWatermanAligner - AVX accelerated SmithWaterman implementation is not supported, falling back to the Java implementation
+00:35:54.948 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+00:35:54.953 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:54.954 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils577594079511855585.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils577594079511855585.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils577594079511855585.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils577594079511855585.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils577594079511855585.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:54.955 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:35:54.955 INFO  PairHMM - OpenMP multi-threaded AVX-accelerated native PairHMM implementation is not supported
+00:35:54.955 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:35:54.955 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8249847678741625377.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8249847678741625377.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8249847678741625377.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8249847678741625377.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils8249847678741625377.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:35:54.955 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:35:54.955 WARN  PairHMM - ***WARNING: Machine does not have the AVX instruction set support needed for the accelerated AVX PairHmm. Falling back to the MUCH slower LOGLESS_CACHING implementation!
+00:35:54.972 INFO  ProgressMeter - Starting traversal
+00:35:54.973 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute
+00:35:55.487 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position NC_032089.1:504062 and possibly subsequent; at least 10 samples must have called genotypes
+00:36:08.063 INFO  ProgressMeter -  NC_032089.1:1861059              0.2                   130            595.9
+00:36:18.099 INFO  ProgressMeter -   NC_032092.1:318445              0.4                   350            908.1
+00:36:29.817 INFO  ProgressMeter -   NC_032093.1:416123              0.6                   410            706.0
+00:36:41.254 INFO  ProgressMeter -   NC_032094.1:112206              0.8                   490            635.2
+00:36:51.541 INFO  ProgressMeter -   NC_032094.1:669246              0.9                   550            583.4
+00:36:51.641 INFO  HaplotypeCaller - 1547 read(s) filtered by: MappingQualityReadFilter 
+0 read(s) filtered by: MappingQualityAvailableReadFilter 
+0 read(s) filtered by: MappedReadFilter 
+0 read(s) filtered by: NotSecondaryAlignmentReadFilter 
+0 read(s) filtered by: NotDuplicateReadFilter 
+0 read(s) filtered by: PassesVendorQualityCheckReadFilter 
+0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter 
+0 read(s) filtered by: GoodCigarReadFilter 
+0 read(s) filtered by: WellformedReadFilter 
+1547 total reads filtered out of 80565 reads processed
+00:36:51.641 INFO  ProgressMeter -   NC_032094.1:669246              0.9                   554            586.6
+00:36:51.641 INFO  ProgressMeter - Traversal complete. Processed 554 total regions in 0.9 minutes.
+00:36:51.644 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 48.03475824900001
+00:36:51.644 INFO  SmithWatermanAligner - Total compute time in java Smith-Waterman : 4.16 sec
+00:36:51.645 INFO  HaplotypeCaller - Shutting down engine
+[15 December 2026 at 12:36:51 am GMT] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.95 minutes.
+Runtime.totalMemory()=346030080
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/batch4/vcf/SRR1544616.csq.vcf.gz | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544616/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --targets data/validation/panel_intervals.bed data/batch4/bam/SRR1544616.bam > data/validation/orthogonal_panel/SRR1544616/freebayes.vcf
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544616/freebayes.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544616/freebayes.tsv
+$ /tmp/gatk-4.6.2.0/gatk HaplotypeCaller -R data/reference/calb.fa -I data/batch4/bam/SRR1544616.bam -O data/validation/orthogonal_panel/SRR1544616/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1544616/gatk.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1544616/gatk.tsv
+wrote data/validation/orthogonal_panel/SRR1544616/concordance.json and data/validation/orthogonal_panel/SRR1544616/concordance.md
+=== SRR1635038 ===
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+[W::bcf_hdr_check_sanity] GQ should be declared as Type=Integer
+Using GATK jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar
+Running:
+    java -Dsamjdk.use_async_io_read_samtools=false -Dsamjdk.use_async_io_write_samtools=true -Dsamjdk.use_async_io_write_tribble=false -Dsamjdk.compression_level=2 -jar /private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar HaplotypeCaller -R data/reference/calb.fa -I data/validation/sc5314/align/SRR1635038.bam -O data/validation/orthogonal_panel/SRR1635038/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+00:36:53.475 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:36:53.484 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6039321704544021435.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6039321704544021435.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6039321704544021435.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6039321704544021435.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6039321704544021435.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:36:53.486 INFO  NativeLibraryLoader - Loading libgkl_compression.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_compression.dylib
+00:36:53.488 WARN  NativeLibraryLoader - Unable to load libgkl_compression.dylib from native/libgkl_compression.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6315266256131600141.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6315266256131600141.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6315266256131600141.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6315266256131600141.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_compression6315266256131600141.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:36:53.540 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:36:53.541 INFO  HaplotypeCaller - The Genome Analysis Toolkit (GATK) v4.6.2.0
+00:36:53.541 INFO  HaplotypeCaller - For support and documentation go to https://software.broadinstitute.org/gatk/
+00:36:53.541 INFO  HaplotypeCaller - Executing as harshinisuresha@Harshinis-MacBook-Air.local on Mac OS X v27.2.1 aarch64
+00:36:53.541 INFO  HaplotypeCaller - Java runtime: OpenJDK 64-Bit Server VM v17.0.21.1+0
+00:36:53.541 INFO  HaplotypeCaller - Start Date/Time: 15 December 2026 at 12:36:53 am GMT
+00:36:53.541 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:36:53.541 INFO  HaplotypeCaller - ------------------------------------------------------------
+00:36:53.542 INFO  HaplotypeCaller - HTSJDK Version: 4.2.0
+00:36:53.542 INFO  HaplotypeCaller - Picard Version: 3.4.0
+00:36:53.542 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+00:36:53.543 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+00:36:53.543 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+00:36:53.544 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+00:36:53.544 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+00:36:53.544 INFO  HaplotypeCaller - Deflater: JdkDeflater
+00:36:53.544 INFO  HaplotypeCaller - Inflater: JdkInflater
+00:36:53.544 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+00:36:53.544 INFO  HaplotypeCaller - Requester pays: disabled
+00:36:53.544 INFO  HaplotypeCaller - Initializing engine
+00:36:53.563 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:36:53.564 WARN  IntelInflaterFactory - IntelInflater is not supported, using Java.util.zip.Inflater
+00:36:53.626 INFO  FeatureManager - Using codec BEDCodec to read file file:///Users/harshinisuresha/Documents/new%20and%20unique/mycoamr/data/validation/panel_intervals.bed
+00:36:53.635 INFO  IntervalArgumentCollection - Processing 88413 bp from intervals
+00:36:53.640 INFO  HaplotypeCaller - Done initializing engine
+00:36:53.645 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:36:53.646 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils4391100976318695129.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils4391100976318695129.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils4391100976318695129.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils4391100976318695129.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils4391100976318695129.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:36:53.646 WARN  IntelSmithWaterman - Intel GKL Utils not loaded
+00:36:53.646 INFO  SmithWatermanAligner - AVX accelerated SmithWaterman implementation is not supported, falling back to the Java implementation
+00:36:53.648 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+00:36:53.652 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:36:53.653 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils2178473709243692361.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils2178473709243692361.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils2178473709243692361.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils2178473709243692361.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils2178473709243692361.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:36:53.653 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:36:53.653 INFO  PairHMM - OpenMP multi-threaded AVX-accelerated native PairHMM implementation is not supported
+00:36:53.653 INFO  NativeLibraryLoader - Loading libgkl_utils.dylib from jar:file:/private/tmp/gatk-4.6.2.0/gatk-package-4.6.2.0-local.jar!/com/intel/gkl/native/libgkl_utils.dylib
+00:36:53.654 WARN  NativeLibraryLoader - Unable to load libgkl_utils.dylib from native/libgkl_utils.dylib (/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6417846885362850293.dylib: dlopen(/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6417846885362850293.dylib, 0x0001): tried: '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6417846885362850293.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')), '/System/Volumes/Preboot/Cryptexes/OS/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6417846885362850293.dylib' (no such file), '/private/var/folders/q6/cp9jx5g5667ctxzvhphw5qqh0000gn/T/libgkl_utils6417846885362850293.dylib' (mach-o file, but is an incompatible architecture (have 'x86_64', need 'arm64e, arm64e.v1, arm64, arm64')))
+00:36:53.654 WARN  IntelPairHmm - Intel GKL Utils not loaded
+00:36:53.654 WARN  PairHMM - ***WARNING: Machine does not have the AVX instruction set support needed for the accelerated AVX PairHmm. Falling back to the MUCH slower LOGLESS_CACHING implementation!
+00:36:53.667 INFO  ProgressMeter - Starting traversal
+00:36:53.668 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute
+00:36:54.013 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position NC_032089.1:504062 and possibly subsequent; at least 10 samples must have called genotypes
+00:37:03.957 INFO  ProgressMeter -   NC_032094.1:112070              0.2                   490           2857.4
+00:37:06.952 INFO  HaplotypeCaller - 462 read(s) filtered by: MappingQualityReadFilter 
+0 read(s) filtered by: MappingQualityAvailableReadFilter 
+0 read(s) filtered by: MappedReadFilter 
+0 read(s) filtered by: NotSecondaryAlignmentReadFilter 
+0 read(s) filtered by: NotDuplicateReadFilter 
+0 read(s) filtered by: PassesVendorQualityCheckReadFilter 
+0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter 
+0 read(s) filtered by: GoodCigarReadFilter 
+0 read(s) filtered by: WellformedReadFilter 
+462 total reads filtered out of 23318 reads processed
+00:37:06.952 INFO  ProgressMeter -   NC_032094.1:668946              0.2                   555           2506.8
+00:37:06.952 INFO  ProgressMeter - Traversal complete. Processed 555 total regions in 0.2 minutes.
+00:37:06.955 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 7.553005959
+00:37:06.955 INFO  SmithWatermanAligner - Total compute time in java Smith-Waterman : 2.62 sec
+00:37:06.956 INFO  HaplotypeCaller - Shutting down engine
+[15 December 2026 at 12:37:06 am GMT] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.23 minutes.
+Runtime.totalMemory()=463470592
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/sc5314/align/SRR1635038.csq.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1635038/primary.tsv
+$ freebayes -f data/reference/calb.fa -p 2 --targets data/validation/panel_intervals.bed data/validation/sc5314/align/SRR1635038.bam > data/validation/orthogonal_panel/SRR1635038/freebayes.vcf
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1635038/freebayes.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1635038/freebayes.tsv
+$ /tmp/gatk-4.6.2.0/gatk HaplotypeCaller -R data/reference/calb.fa -I data/validation/sc5314/align/SRR1635038.bam -O data/validation/orthogonal_panel/SRR1635038/gatk.vcf -L data/validation/panel_intervals.bed --native-pair-hmm-threads 2
+$ /opt/homebrew/bin/bcftools view -T data/validation/panel_intervals.bed -Ou data/validation/orthogonal_panel/SRR1635038/gatk.vcf | /opt/homebrew/bin/bcftools query -f '%CHROM	%POS	%REF	%ALT	[%GT]	[%AD]
+' > data/validation/orthogonal_panel/SRR1635038/gatk.tsv
+wrote data/validation/orthogonal_panel/SRR1635038/concordance.json and data/validation/orthogonal_panel/SRR1635038/concordance.md
+ALL-DONE

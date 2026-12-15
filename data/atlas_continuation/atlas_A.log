@@ -1,0 +1,16 @@
+[1/5] SRR27336629 (PRJNA1056337)
+  SRR27336629: 12,075,706 pairs, keeping 24.84%
+  SRR27336629: 57.6x, 1427 windows, 99.8% covered, 115088 het, 30 LOH windows, 12.9 min
+[2/5] SRR27696301 (PRJNA1068093)
+  SRR27696301: 2,961,537 pairs, keeping 100.00%
+  SRR27696301: 56.4x, 1432 windows, 100.0% covered, 85645 het, 195 LOH windows, 9.1 min
+[3/5] SRR848046 (PRJNA200311)
+  SRR848046: 17,694,111 pairs, keeping 16.95%
+  SRR848046: 39.5x, 1426 windows, 99.7% covered, 109492 het, 29 LOH windows, 11.7 min
+[4/5] SRR852112 (PRJNA194436)
+  SRR852112: 9,990,133 pairs, keeping 30.02%
+  SRR852112: 17.7x, 1402 windows, 98.0% covered, 70908 het, 22 LOH windows, 5.8 min
+[5/5] SRR9192551 (PRJNA546118)
+  SRR9192551: 4,660,799 pairs, keeping 64.36%
+  SRR9192551: 56.0x, 1432 windows, 100.0% covered, 75045 het, 303 LOH windows, 10.0 min
+done: failures=[]

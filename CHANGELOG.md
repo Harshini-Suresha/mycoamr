@@ -15,6 +15,54 @@ unstable (pre-release).
 
 ### Added
 
+- GC/gene-density/mappability-matched atlas negative controls
+  (2026-12-15): `examples/atlas_negative_controls.py` gains opt-in
+  `--gc-matched --fasta data/reference/calb.fa` sensitivities —
+  reference-derived window features (GC fraction, GFF gene count,
+  singleton-20-mer mappability proxy), a covariate-stratified
+  Control 1 label permutation, a 5-window spatial block permutation
+  for window non-independence, and covariate-tiered Control 2 donor
+  matching with exact window length. On partition A at B=10,000
+  (`data/validation/atlas_negative_controls_A10k_stratified_gc_matched.*`,
+  protocol amendment 2026-12-15; frozen primary and quartile results
+  reproduced identically): covariate-matched and block null means
+  1254.6 and 1222.4 vs 814 observed (two-sided p = 0.0002 each), and
+  panel enrichment still unsupported under GC matching (one-sided
+  p = 0.67, Holm 1.0; 18/19 panel windows fully covariate-matched).
+  The manuscript draft now reports the coverage-quartile and matched
+  sensitivities and the residual limits (aligner mappability, tracts
+  longer than one block, local coverage correlation).
+- Expanded variant truth set (2026-12-15):
+  `examples/build_variant_truth_expansion.py` appends 14 variant labels
+  to `data/truth_set.tsv` (8 evaluable Ford ERG11 labels for patients
+  42/1/14; 6 pending Coste et al. 2007 ERG11 labels with no VCF yet).
+  Evaluable variant labels rise from 6 (2/0/0/4) to 14 (7/0/1/6;
+  precision CI 0.65–1.00 on n=7, recall 0.875 CI 0.53–0.98 on n=8) in
+  `data/validation/truth_report_expanded.{md,json}`. Truth reports now
+  state precision/recall denominators with a small-n caution, and
+  orthogonal concordance is labelled caller agreement, not accuracy,
+  in the report renderer, manuscript, ROADMAP and validation README.
+- Manuscript final 90-run numbers and 10,000-permutation negative
+  controls (2026-12-15): `manuscript/bioinformatics_draft.md` now
+  reports the merged 90-run atlas (81 usable, 115,103 rows, 1,432
+  recurrent windows), the frozen A/B held-out replication (590/814,
+  72.5%), and the v1.3 probabilistic sensitivity (rho 0.596), with
+  pilot/interim language removed; figures regenerated. The atlas
+  negative controls gain a B=10,000 sensitivity on partition A
+  (`atlas_negative_controls_A10k.*`: Control 1 two-sided p=0.0002;
+  Control 2 p=0.5396, Holm 1.0) and coverage-quartile stratification
+  (`atlas_negative_controls_A10k_stratified.*`, `--stratify-coverage-
+  quartiles` in `examples/atlas_negative_controls.py`); the frozen
+  B=1,000 primary is unchanged.
+- Atlas expansion partitions C/D frozen and kernel C launched
+  (2026-12-15, before any expansion outcome): 90 further studies
+  drawn with seed 20261216 under the recorded rule (2,037 eligible
+  runs in 97 remaining studies; smallest run per study) in
+  `data/validation/atlas_expansion_manifest.tsv`, with the rule
+  written into `data/validation/ANALYSIS_DEVIATIONS.md` first.
+  Kaggle kernels `kaggle/loh_atlas_c` (pushed, running) and
+  `kaggle/loh_atlas_d` (notebook ready) use the identical pipeline;
+  D's push waits on Kaggle's five-session batch CPU limit.
 - Complete 90-run LOH atlas (2026-12-15): the
   Kaggle atlas continuation kernels completed; outputs are integrated as
   `data/atlas_a2/` (5 runs) and `data/atlas_b2/` (15 runs), exactly the
