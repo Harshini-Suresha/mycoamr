@@ -93,3 +93,72 @@ mapping-quality filter, an explicit rDNA/repeat mask, or a requirement that
 a window show heterozygosity in some isolates before it can be called
 LOH-prone. Until then the ChrR windows should be treated as a negative
 control that is currently being read as the top finding.
+
+## Update: coste-2007-cohort-calling COMPLETE
+
+Finished and retrieved. Four isolates called at 95-116x mean depth,
+1,414-1,421 covered windows each, 35-57 min per isolate.
+
+**It covered 5 of the 9 Coste runs, not 9.** `BATCH = 5` contains only
+`SRR33615100 SRR33615171 SRR33614967 SRR33614966 SRR33614964`. Group A
+(DSY731/732/735) and DSY347, group B's susceptible baseline, are in **no
+batch at all** and have never been queued. That is a scope gap, not a crash.
+
+Of the five queued, `SRR33615100` (DSY348) failed with exactly the bug
+diagnosed above: `curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors
+--max-time 2400` with no `-C -`, so a cut transfer restarts from zero.
+
+Series completeness, which matters because Coste's groups are
+susceptible/resistant sets:
+
+| group | called | state |
+|---|---|---|
+| A | 0/3 | never queued |
+| B | 1/3 | DSY289 only; no susceptible baseline |
+| C | 3/3 | **complete** (DSY2321 S -> DSY2322, DSY2323 R) |
+
+### What it unblocked
+
+Coste is a **truth set for ERG11 detection**, not a serial cohort -- six
+rows in `data/truth_set.tsv` were PENDING "no VCF in repo". Five can now be
+scored. The whole truth set is now 63 rows, 59 evaluated:
+
+- precision **0.900** (Wilson 0.60-0.98), recall **0.750** (0.47-0.91),
+  F1 **0.818**, on TP/FP/FN/TN = 9/1/3/4.
+- DSY2323 scored TP carrying **`homozygous_by_loh`**, which is the
+  buffering mechanism being detected in an independent cohort.
+- DSY2321, the susceptible strain, scored FP for S405F but carried
+  `conflicting_evidence` and `heterozygous_evidence_gap` -- the caveats
+  fired on the case the paper itself flags as confounded.
+
+**The ablation beats mycoamr on F1**: "drug-matched record, conflicts
+ignored" gets 0.833 against mycoamr's 0.818, trading precision 0.833 for
+recall 0.833. On this truth set the conflicting-evidence handling buys
+precision at a cost in recall that is roughly F1-neutral. That is worth
+reporting as measured rather than framing the caveat machinery as a free
+win.
+
+### The two false negatives are probably mislabelled truth rows
+
+Both FNs are DSY289 (`SRR33615171`, FLC >128): S405F and Y132H expected,
+neither found. The calls are not missing. The ERG11 locus is in a covered
+window (NC_032093.1 140000-150000) and the isolate has eight ERG11
+consequences, of which the two missense calls are **G464S** and **G450E**
+-- not S405F, not Y132H.
+
+Both are established fluconazole-resistance substitutions: FungAMR holds
+**106 records for ERG11 G464S and 76 for G450E, each at best confidence 8**,
+against 42 for S405F and 121 for Y132H. So the library found two
+high-confidence resistance determinants in a highly resistant isolate, and
+the truth set asked it for two different ones.
+
+The likely causes are an accession-to-strain mapping error (SRR33615171 may
+not be DSY289), or a difference between Coste 2007 Table 2's attribution and
+what was deposited.
+
+**The labels have deliberately not been changed.** Reclassifying two FNs as
+mislabelled would raise recall from 0.750 to 0.900 and F1 to 0.900, which is
+exactly the kind of favourable post-hoc adjustment this project avoids
+elsewhere. The discrepancy is recorded; the accession-to-strain mapping
+should be checked against Table 2 first, and only then should any label
+move.
