@@ -44,3 +44,31 @@ records what was verified locally so the eventual release is mechanical.
 - Confirm no `first`-priority language remains (search: `first ever`,
   `no existing tool`, `none is an importable` — bounded contribution
   wording only, per `notes/prior-art-search.md`).
+
+## Bioinformatics (Oxford) submission requirements
+
+Checked against the current author guidelines (2026-12-15):
+
+- **Article type decision needed:** Application Note (4 pages,
+  ~2,600 words or 2,000 + 1 figure; structured abstract: Summary /
+  Availability and Implementation / Contact / Supplementary
+  Information; application name in title) vs Original Paper
+  (7 pages, ~5,000 words). The validation programme (calibration +
+  cohort + atlas) fits Original Paper better; an Application Note
+  would push most results to supplementary data. Draft in
+  `manuscript/bioinformatics_draft.md` is structured to convert
+  either way.
+- **Availability at submission (not after acceptance):** software
+  freely available at a stable URL, and the submitted version
+  archived at Zenodo/Figshare/Software Heritage/CRAN/Bioconductor
+  with the URL in the abstract's Availability section. Deferring
+  Zenodo therefore means choosing another archive (e.g. Figshare or
+  Software Heritage) — one of them is journal-mandatory.
+- **Cover letter required** (suitability for Bioinformatics);
+  omission risks editorial rejection.
+- **Figures:** embedded in text, alt-text descriptions under each
+  caption (journal requirement), colour free of charge; generate at
+  350 dpi with `examples/make_manuscript_figures.py`.
+- **Declarations to complete at submission:** funding, competing
+  interests, author contributions, data/code availability; check KCL
+  Read-and-Publish eligibility for the APC before submitting.
