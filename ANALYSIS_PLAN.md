@@ -478,6 +478,32 @@ reported as null.
 
 ## Fluconazole tolerance endpoint, v1.7 (registered before computing)
 
+> ### CORRECTION, 2026-12-15, added after the result was computed
+>
+> **The claim immediately below is false, and it is left in place rather
+> than edited so the error is visible.** Every isolate-level association
+> registered here had already been computed and was sitting in
+> `data/validation/scott_bulk_replication.md` before this entry was
+> written. The Spearman values produced by the "pre-registered" run match
+> that file to four decimal places: genome -0.077, Chr1 -0.247, Chr3
+> -0.198, Chr4 +0.262. The registration was written without checking the
+> repository for a prior analysis of the same variables.
+>
+> **This endpoint therefore has no pre-registration value for the
+> isolate-level results and must not be presented as a pre-registered
+> test.** The prior file also records the published values from Scott et
+> al.: Chr1 r = -0.25 p = 0.033, Chr3 r = -0.28 p = 0.016, Chr4 r = +0.35
+> p = 0.003. So the Chr1 signal is not a finding of this project at all --
+> it is the cohort authors' own published result, already replicated here
+> before today.
+>
+> What v1.7 does add, and what alone may be reported from it, is the
+> **cluster-aware treatment**: case-level rho over 44 cases, a bootstrap
+> resampling cases rather than isolates, a between-case permutation, and
+> BH correction across the three chromosomes. Those numbers (-0.224,
+> -0.402, -0.178, +0.075) are new. They are a methodological improvement
+> on a known result, not a new result.
+
 **Registered 2026-12-15. No association between the exposure and the outcome
 below has been computed at the time of this commit.** What has been
 inspected is each variable's own distribution and the clustering structure,
@@ -626,6 +652,27 @@ same *ERG11* S405F at three zygosity states with MICs 0.25, 16 and 32. It is
 an illustration of the mechanism, explicitly hypothesis-generating, and it
 is already reported as such. It is not evidence that survives a statistical
 test, and nothing above changes that.
+
+## Before registering any further endpoint — checklist
+
+Added 2026-12-15 after v1.7 was registered as pre-specified when its
+isolate-level results already existed in `data/validation/`. The failure was
+not dishonesty; it was not looking. These steps are cheap and would have
+caught it.
+
+1. `grep -rniI '<exposure>' data/validation notes manuscript` and the same
+   for the outcome. A prior analysis of the same two variables makes a
+   pre-registration claim false no matter when the plan was written.
+2. Check whether the cohort's own authors already published the
+   association. Replicating a published result is worth doing and worth
+   reporting, but it is a replication, and calling it a registered finding
+   of this project is a misrepresentation.
+3. State in the entry what was already known about the association and
+   from where, before stating the hypothesis.
+4. Only then write the direction, the test and the power.
+
+A registration that cannot survive step 1 should be written as a
+replication, which is what it is.
 
 ## Deviations
 
