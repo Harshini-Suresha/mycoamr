@@ -5,8 +5,9 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.5, 2026-12-15. (v1.5 adds the matched-substitution zygosity
-endpoint below, registered before the isolates it applies to are called.)
+**Version:** 1.6, 2026-12-15. (v1.5 adds the matched-substitution zygosity
+endpoint; v1.6 adds the two verified McTaggart series. Both were registered
+before the isolates they apply to were called.)
 
 ## Question
 
@@ -432,6 +433,48 @@ genotype caller rather than the biology is driving it.
 The 26 isolates named above are the whole target set. No isolate will be
 added after results are seen; if a later cohort is added it becomes a
 separate, separately registered replication.
+
+## McTaggart 2020 series, v1.6 (registered before calling)
+
+**Registered 2026-12-15, before either McTaggart run has been downloaded or
+called.** Unlike the v1.5 endpoint, this addition is fully blind: no genotype
+from these isolates has been observed.
+
+Two verified series join the serial cohort, taking it from 10 eligible series
+to 12:
+
+| patient | baseline | endpoint | fluconazole MIC |
+|---|---|---|---|
+| PA0188 | SP0206, day 0 | SP0369, day 83 | 0.5 -> >= 256 |
+| PA2062 | SP2512, day 0 | SP2683 | 2 -> >= 256 |
+
+The other 10 rows of `data/mctaggart2020_cohort.tsv` stay excluded: three are
+echinocandin cases whose FLU and VORI cells are empty in Table 4, which an
+earlier revision of this repository wrongly recorded as usable fluconazole
+series.
+
+**Censoring rule, fixed here before the data exist.** Both endpoint MICs are
+reported as ">= 256", so the true value above that bound is unknown. They are
+entered as **256**, which understates the fold change from baseline. The
+hypothesis predicts a positive association between loss of buffering and MIC
+rise, so understating the rise biases the test *toward the null*: this choice
+cannot manufacture a positive result. The alternative, dropping censored
+series, would discard both verified series and leave the cohort at 10.
+
+**The combined manifest is a new file,** `data/combined_cohort.tsv`, not an
+edit to `data/ford2015_cohort.tsv`. The Ford manifest is the input to the
+pre-registered primary endpoint whose result has been reproduced
+byte-identically, and appending to it in place would silently change that
+result the moment these runs are called. Both remain runnable, so the
+Ford-only result stays reproducible.
+
+**Power, stated in advance.** 12 series does not fix the underpowering and is
+not claimed to. At n=12 the permutation test requires |rho| >= 0.580 against
+an observed Ford effect of 0.464, giving roughly 32% power — up from 26% at
+n=10, and still far below the ~35 series needed for 80%. These two series are
+added because they are verified and available, not because they rescue the
+endpoint. The primary endpoint is expected to remain null and will be
+reported as null.
 
 ## Deviations
 
