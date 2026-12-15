@@ -223,3 +223,65 @@ about the phenotype.
 Worth noting for the manuscript: this is a cleaner demonstration of the
 buffering thesis than the Ford primary endpoint, because it is
 within-locus. It is three isolates, so it illustrates rather than measures.
+
+## Re-queue, 2026-12-15
+
+### The fetch bug was misdiagnosed the first time
+
+`-C -` alone would have fixed nothing. The download loop deleted
+`dest + ".part"` at the top of every attempt, so there was never a partial
+file to resume into. **Both halves are required** -- keep the `.part` and
+pass `-C -` -- and only `ont_trans_prior`, the kernel that completed, had
+either. That is the actual cause of both failures: a transfer cut at 2.9 GB
+of 3.5 GB restarted from byte zero, and `--retry` restarts from zero too.
+
+Two cases are now distinguished from a plain truncation, because blind
+resume is wrong for both: a transfer that completes but fails `gzip -t` has
+wrong bytes rather than short ones, so that file restarts clean; `curl
+rc=33` means the server refused a byte range, which also restarts. All
+other failures keep the `.part` and resume. Max transfer time raised to
+7200 s.
+
+A note in `scott_call_3` claimed "resume via -C - died rc=7 on this ENA
+host" and removed the flag on that basis. That was wrong: `rc=7` is "failed
+to connect", a connectivity outage independent of resume semantics -- ENA
+refused connections on all 8 mates that day. Removing `-C -` fixed nothing
+and cost the resume that would have saved the 4.7 h run.
+
+### The DeepVariant crash is still undiagnosed
+
+Worth being clear that the fetch fix does not address it. Two of batch4's
+four isolates failed *after* the BAM was built, with
+`run_deepvariant ... returned non-zero exit status 1` and no captured
+stderr. The 403, `rc=7` and `rc=52` errors in that log are ENA download
+churn for SRR1544616, which the retries survived -- not the crash.
+
+The notebook in the repo is already ahead of what ran: it writes the
+DeepVariant output to a per-run log and prints the last 4000 characters on
+failure, where the failed version raised a bare `CalledProcessError`. So
+version 10 will produce a diagnosable log if it fails the same way. The
+install is hand-rolled (micromamba, `run_deepvariant.py` from the r1.10
+scripts with `/opt/deepvariant/bin` rewritten, a `/tmp/dv_shim` wrapper,
+`tensorflow==2.16.1`), so a missing binary or model under the rewritten
+prefix is the first thing to check in that log.
+
+### State after the push
+
+| kernel | state |
+|---|---|
+| deepvariant-batch4 | **RUNNING (v10, re-queued)** |
+| atlas-C-expansion | RUNNING |
+| atlas-D-expansion | RUNNING (GPU) |
+| scott-call-1 | RUNNING -- **same bug, not patched** |
+| scott-call-2 | RUNNING -- **same bug, not patched** |
+| scott-call-3 | **ERROR, blocked** |
+
+`scott-call-3` could not be pushed: *"Maximum batch CPU session count of 5
+reached."* Kaggle allows five concurrent CPU sessions and batch4 took the
+last slot. It has to wait for one to finish.
+
+`scott_call_1` and `scott_call_2` carry the same unpatched fetch bug but
+were deliberately left alone: pushing a new version restarts a running
+kernel from the beginning, which would throw away hours of progress to fix
+a fault that may not recur. If either errors, patch it the same way before
+re-queueing rather than re-pushing as is.
