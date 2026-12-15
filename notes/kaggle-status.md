@@ -285,3 +285,13 @@ were deliberately left alone: pushing a new version restarts a running
 kernel from the beginning, which would throw away hours of progress to fix
 a fault that may not recur. If either errors, patch it the same way before
 re-queueing rather than re-pushing as is.
+
+### Deferred push for scott-call-3
+
+A watcher retries the push every 10 minutes until Kaggle frees a CPU slot,
+giving up after 6 h. The push attempt is itself the test -- counting running
+kernels locally would race against Kaggle's own accounting. It exits early
+if the kernel turns out to be RUNNING, QUEUED or COMPLETE (so a manual push
+is not duplicated), and stops rather than looping if the push fails for any
+reason other than `session count`. First attempt 16:06Z confirmed the cap is
+the only blocker.
