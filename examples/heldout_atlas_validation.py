@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -466,20 +467,26 @@ def main() -> int:
     args = parser.parse_args()
 
     fixed_split = args.validation_atlas is not None
-    if fixed_split:
-        if args.discovery_qc is None or args.validation_qc is None:
-            parser.error("fixed A/B mode requires --discovery-qc and --validation-qc")
-        report = analyze_fixed_split(
-            args.atlas,
-            args.discovery_qc,
-            args.validation_atlas,
-            args.validation_qc,
-            args.partition_manifest,
-        )
-    else:
-        if args.discovery_qc is not None or args.validation_qc is not None:
-            parser.error("QC manifests are only valid with --validation-atlas")
-        report = analyze(args.atlas)
+    try:
+        if fixed_split:
+            if args.discovery_qc is None or args.validation_qc is None:
+                parser.error("fixed A/B mode requires --discovery-qc and --validation-qc")
+            report = analyze_fixed_split(
+                args.atlas,
+                args.discovery_qc,
+                args.validation_atlas,
+                args.validation_qc,
+                args.partition_manifest,
+            )
+        else:
+            if args.discovery_qc is not None or args.validation_qc is not None:
+                parser.error("QC manifests are only valid with --validation-atlas")
+            report = analyze(args.atlas)
+    except (ValueError, FileNotFoundError, KeyError) as exc:
+        # Incomplete partitions are an expected state (e.g. continuation
+        # runs still in flight): refuse cleanly, not with a traceback.
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
     out = args.out or Path(
         "data/validation/atlas_holdout_ab.md"
