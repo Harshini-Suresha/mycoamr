@@ -64,6 +64,37 @@ test_that("R exposes LOH, coverage provenance and compound phase analysis", {
   expect_equal(actual$compound_heterozygosity$genes[[1]]$phase, "cis")
 })
 
+test_that("R output matches the posterior golden output", {
+  vcf <- system.file("extdata", "parity", "parity.vcf", package = "mycoamr")
+  database <- system.file("extdata", "parity", "parity.tsv", package = "mycoamr")
+  expected_path <- system.file(
+    "extdata", "parity", "posterior-expected.json", package = "mycoamr"
+  )
+
+  expect_true(nzchar(vcf))
+  expect_true(nzchar(database))
+  expect_true(nzchar(expected_path))
+
+  expected <- jsonlite::fromJSON(expected_path, simplifyVector = FALSE)
+  actual <- annotate_vcf(
+    vcf,
+    species = "Candida albicans",
+    declared_ploidy = 2L,
+    database_path = database,
+    database_name = "parity-fixture",
+    sample = "PARITY",
+    zygosity_posterior = TRUE,
+    loh_posterior = TRUE
+  )
+  actual$provenance$vcf <- "<VCF>"
+
+  expect_equal(canonicalize(actual), canonicalize(expected), ignore_attr = TRUE)
+  expect_true(actual$calls[[1]]$zygosity_posterior$Aa > 0.99)
+  expect_true(is.null(actual$calls[[1]]$loh_posterior))
+  expect_equal(actual$provenance$zygosity_posterior$priors$Aa, 0.3)
+  expect_false(actual$provenance$loh_posterior$usable)
+})
+
 test_that("declared ploidy is not applied as a genotype override", {
   vcf <- system.file("extdata", "parity", "parity.vcf", package = "mycoamr")
   database <- system.file("extdata", "parity", "parity.tsv", package = "mycoamr")

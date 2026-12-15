@@ -7,7 +7,9 @@ import pytest
 from mycoamr.model import Substitution, Zygosity
 from mycoamr.variants import (
     AFSource,
+    Variant,
     extract_allele_fraction,
+    extract_read_counts,
     parse_ann,
     parse_hgvs_protein,
     read_vcf,
@@ -148,6 +150,86 @@ class TestAlleleFractionExtraction:
     def test_zero_depth_does_not_divide_by_zero(self):
         af, src = extract_allele_fraction({"AD": "0,0"}, {}, 0)
         assert af is None
+
+
+class TestReadCountsRetention:
+    """Variants retain the actual counts, not a fraction to reconstruct."""
+
+    def test_extract_read_counts_preference(self):
+        # AD wins over AO/RO and DP4; per-ALT for multiallelic AD.
+        assert extract_read_counts(
+            {"AD": "10,60,30", "AO": "1", "RO": "99"}, {"DP4": "1,1,1,1"}, 1
+        ) == (10, 30, AFSource.FORMAT_AD)
+        assert extract_read_counts({"AO": "40", "RO": "60"}, {}, 0) == (
+            60,
+            40,
+            AFSource.FORMAT_AO_RO,
+        )
+        assert extract_read_counts({}, {"DP4": "10,10,30,30"}, 0) == (
+            20,
+            60,
+            AFSource.INFO_DP4,
+        )
+
+    def test_extract_read_counts_never_reconstructs_from_af(self):
+        ref, alt, src = extract_read_counts({"AF": "0.5", "DP": "100"}, {}, 0)
+        assert (ref, alt) == (None, None)
+        assert src is AFSource.UNAVAILABLE
+
+    def test_extract_read_counts_skips_unparsable_and_negative(self):
+        assert extract_read_counts({"AD": ".,."}, {}, 0)[0] is None
+        assert extract_read_counts({"AD": "-1,5"}, {}, 0)[0] is None
+
+    def test_ad_counts_retained_per_alt(self, tmp_path):
+        body = "chr1\t100\t.\tA\tT,C\t900\tPASS\t.\tGT:AD\t1/2:10,60,30\n"
+        variants, report = read_vcf(write_vcf(tmp_path, body))
+        assert [v.read_counts for v in variants] == [(10, 60), (10, 30)]
+        assert all(v.counts_source is AFSource.FORMAT_AD for v in variants)
+        # Allele fractions still use the all-allele denominator.
+        assert [v.allele_fraction for v in variants] == [pytest.approx(0.6), pytest.approx(0.3)]
+        assert report.with_read_counts == 2
+        assert report.read_count_sources == {"FORMAT/AD": 2}
+        assert report.counts_coverage == 1.0
+
+    def test_ao_ro_and_dp4_counts_retained(self, tmp_path):
+        body = (
+            "chr1\t100\t.\tA\tT\t900\tPASS\t.\tGT:AO:RO\t0/1:40:60\n"
+            "chr1\t200\t.\tA\tT\t900\tPASS\tDP4=10,10,30,30\tGT\t0/1\n"
+        )
+        variants, report = read_vcf(write_vcf(tmp_path, body))
+        assert variants[0].read_counts == (60, 40)
+        assert variants[0].counts_source is AFSource.FORMAT_AO_RO
+        assert variants[1].read_counts == (20, 60)
+        assert variants[1].counts_source is AFSource.INFO_DP4
+        assert report.read_count_sources == {"FORMAT/AO+RO": 1, "INFO/DP4": 1}
+
+    def test_fraction_only_variant_has_no_counts(self, tmp_path):
+        body = "chr1\t100\t.\tA\tT\t900\tPASS\t.\tGT:AF:DP\t0/1:0.5:100\n"
+        (v,), report = read_vcf(write_vcf(tmp_path, body))
+        assert v.read_counts is None
+        assert v.counts_source is AFSource.UNAVAILABLE
+        assert report.with_read_counts == 0
+
+    def test_missing_ad_is_missing_not_zero(self, tmp_path):
+        body = "chr1\t100\t.\tA\tT\t900\tPASS\t.\tGT:AD\t0/1:.,.\n"
+        (v,), _ = read_vcf(write_vcf(tmp_path, body))
+        assert v.read_counts is None
+
+    def test_zero_ad_is_retained_as_zero(self, tmp_path):
+        body = "chr1\t100\t.\tA\tT\t900\tPASS\t.\tGT:AD\t0/1:0,0\n"
+        (v,), _ = read_vcf(write_vcf(tmp_path, body))
+        assert v.read_counts == (0, 0)
+        assert v.allele_fraction is None
+
+    def test_variant_rejects_partial_or_negative_counts(self):
+        base = dict(
+            chrom="chr1", pos=1, ref="A", alt="T", genotype="0/1",
+            allele_fraction=0.5, af_source=AFSource.FORMAT_AD,
+        )
+        with pytest.raises(ValueError, match="together"):
+            Variant(**base, ref_depth=10)
+        with pytest.raises(ValueError, match="non-negative"):
+            Variant(**base, ref_depth=-1, alt_depth=5)
 
 
 class TestReadVcf:

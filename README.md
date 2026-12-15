@@ -82,7 +82,12 @@ result["provenance"]   # database release and zygosity thresholds
 measured allele fractions. The API does not perform alignment, variant
 calling. Set `loh=True` with an optional BED/depth coverage file to add
 genome-wide LOH scanning, and `phase=True` to assess compound heterozygosity.
-The R API exposes the same options and output structure.
+Set `zygosity_posterior=True` and/or `loh_posterior=True` to attach the
+beta-binomial `P(AA), P(Aa), P(aa)` (from each variant's retained read
+counts, preferring `AD` over reconstructing counts from fraction × depth)
+and the coverage-aware HMM `P(LOH)` to every call; their parameters are
+recorded in `provenance`. The R API exposes the same options and output
+structure.
 
 ## Design decisions
 
@@ -245,7 +250,9 @@ mycoamr annotate isolate.vcf --species "Candida albicans" --loh \
 
 The distance is descriptive, not a probability: a tract boundary can be
 stable, and the report says so. `--phase` adds cis/trans resolution for
-compound heterozygotes.
+compound heterozygotes. `--zygosity-posterior` and `--loh-posterior`
+(or `--bayes-zyg-loh` for both) attach per-call Bayesian posteriors with
+their parameters in the JSON provenance.
 
 ### Worked example
 
@@ -343,3 +350,8 @@ a derived copy. See [`LICENSE`](LICENSE).
   bioRxiv 2025.10.27.684856 (threshold values were read from the preprint).
 - Gador-Whyte et al. 2026, *Microbial Genomics* 12(5):001710 — review of fungal
   resistance databases and bioinformatic tools. doi:10.1099/mgen.0.001710
+
+## Known missing data
+
+- The fixed A/B kernels captured 40/45 (A) and 30/45 (B) QC‑passing runs; the remaining 20 were assigned but stopped at the 12‑hour cap.
+- Continuation kernels (started 2026‑12‑14) aim to recover these 20 runs; the final 90‑run atlas will be assembled once they complete.

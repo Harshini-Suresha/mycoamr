@@ -13,6 +13,20 @@ from mycoamr.model import (
     Substitution,
     Zygosity,
 )
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+)
+from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
+from mycoamr.zygosity.hmm import (
+    DEFAULT_POSTERIOR as DEFAULT_LOH_POSTERIOR_THRESHOLD,
+)
+from mycoamr.zygosity.posterior import (
+    DEFAULT_CONCENTRATION,
+    DEFAULT_ERROR_RATE,
+    DEFAULT_PRIORS,
+    validate_posterior_parameters,
+)
 
 __all__ = [
     "Call",
@@ -47,6 +61,17 @@ def annotate_vcf(
     coverage_format: str = "auto",
     loh_window: int | None = None,
     phase: bool = False,
+    zygosity_posterior: bool = False,
+    loh_posterior: bool = False,
+    posterior_priors: tuple[float, float, float] = DEFAULT_PRIORS,
+    posterior_error_rate: float = DEFAULT_ERROR_RATE,
+    posterior_concentration: float = DEFAULT_CONCENTRATION,
+    loh_hmm_mean_tract: int = DEFAULT_MEAN_TRACT,
+    loh_hmm_residual_rate: float = DEFAULT_RESIDUAL_RATE,
+    loh_hmm_posterior_threshold: float = DEFAULT_LOH_POSTERIOR_THRESHOLD,
+    buffering: bool = False,
+    buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET,
+    buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
 ) -> dict:
     """Analyze one VCF and return one structured, provenance-carrying result.
 
@@ -61,6 +86,27 @@ def annotate_vcf(
     LOH ploidy comes from the species panel when available, otherwise from
     ``declared_ploidy``. Coverage is optional but recommended for distinguishing
     LOH from regions with no mapped reads.
+
+    With ``zygosity_posterior=True`` each call carries
+    ``zygosity_posterior`` — ``P(AA), P(Aa), P(aa)`` from the variant's
+    actual retained read counts (``FORMAT/AD`` preferred; see
+    :func:`mycoamr.zygosity.posterior_for_variant`) — and with
+    ``loh_posterior=True`` each call carries ``loh_posterior``, the
+    coverage-aware HMM's ``P(LOH)`` at its position. Both are ``None``
+    per call when the evidence does not support them, and their
+    parameters are recorded under ``provenance`` whenever enabled.
+    ``loh_window``/``coverage_path`` apply to the HMM as well as to the
+    window scan, so either may be supplied with ``loh_posterior=True``
+    alone. Posterior parameters supplied without their switch are
+    refused rather than silently ignored.
+
+    With ``buffering=True`` each call additionally carries
+    ``p_no_wild_type_copy`` — the joint probability that no wild-type
+    copy of its gene remains, combining the zygosity posterior, the
+    LOH posterior as a genotype prior, and phase with same-gene
+    partners (see :mod:`mycoamr.zygosity.buffering`). It implies both
+    posterior switches above; ``loh_window``/``coverage_path`` may be
+    supplied with it alone.
     """
     import hashlib
     import json
@@ -74,6 +120,7 @@ def annotate_vcf(
     from mycoamr.zygosity import DEFAULT_WINDOW, LOHMap
     from mycoamr.zygosity import analyse as analyse_phase
     from mycoamr.zygosity import scan as scan_loh
+    from mycoamr.zygosity import scan_hmm as scan_loh_hmm
     from mycoamr.zygosity.thresholds import DEFAULT, get_preset
 
     if (
@@ -96,21 +143,103 @@ def annotate_vcf(
         ("all_genes", all_genes),
         ("loh", loh),
         ("phase", phase),
+        ("zygosity_posterior", zygosity_posterior),
+        ("loh_posterior", loh_posterior),
+        ("buffering", buffering),
     ):
         if not isinstance(value, bool):
             raise ValueError(f"{name} must be a bool")
     if coverage_format not in ("auto", "bed", "depth"):
         raise ValueError("coverage_format must be 'auto', 'bed', or 'depth'")
-    if coverage_path is not None and not loh:
-        raise ValueError("coverage_path requires loh=True")
+    if coverage_path is not None and not loh and not loh_posterior and not buffering:
+        raise ValueError(
+            "coverage_path requires loh=True, loh_posterior=True, "
+            "or buffering=True"
+        )
     if loh_window is not None and (
         not isinstance(loh_window, int)
         or isinstance(loh_window, bool)
         or loh_window <= 0
     ):
         raise ValueError("loh_window must be a positive integer")
-    if loh_window is not None and not loh:
-        raise ValueError("loh_window requires loh=True")
+    if loh_window is not None and not loh and not loh_posterior and not buffering:
+        raise ValueError(
+            "loh_window requires loh=True, loh_posterior=True, "
+            "or buffering=True"
+        )
+    if buffering:
+        if not 0.0 <= buffering_loh_residual_het < 1.0:
+            raise ValueError(
+                "buffering_loh_residual_het must be in [0, 1), got "
+                f"{buffering_loh_residual_het}"
+            )
+        if not 0.0 <= buffering_p_trans_unresolved <= 1.0:
+            raise ValueError(
+                "buffering_p_trans_unresolved must be in [0, 1], got "
+                f"{buffering_p_trans_unresolved}"
+            )
+    else:
+        if buffering_loh_residual_het != DEFAULT_LOH_RESIDUAL_HET:
+            raise ValueError(
+                "buffering_loh_residual_het requires buffering=True"
+            )
+        if buffering_p_trans_unresolved != DEFAULT_P_TRANS_UNRESOLVED:
+            raise ValueError(
+                "buffering_p_trans_unresolved requires buffering=True"
+            )
+
+    normalised_priors = DEFAULT_PRIORS
+    if zygosity_posterior or buffering:
+        normalised_priors = validate_posterior_parameters(
+            posterior_priors, posterior_error_rate, posterior_concentration
+        )
+    else:
+        try:
+            priors_differ = tuple(posterior_priors) != DEFAULT_PRIORS
+        except TypeError:
+            priors_differ = True
+        if priors_differ:
+            raise ValueError(
+                "posterior_priors requires zygosity_posterior=True or buffering=True"
+            )
+        if posterior_error_rate != DEFAULT_ERROR_RATE:
+            raise ValueError(
+                "posterior_error_rate requires zygosity_posterior=True or buffering=True"
+            )
+        if posterior_concentration != DEFAULT_CONCENTRATION:
+            raise ValueError(
+                "posterior_concentration requires zygosity_posterior=True or buffering=True"
+            )
+    if loh_posterior or buffering:
+        if (
+            not isinstance(loh_hmm_mean_tract, int)
+            or isinstance(loh_hmm_mean_tract, bool)
+            or loh_hmm_mean_tract <= 0
+        ):
+            raise ValueError("loh_hmm_mean_tract must be a positive integer")
+        if not 0.0 <= loh_hmm_residual_rate < 1.0:
+            raise ValueError(
+                "loh_hmm_residual_rate must be in [0, 1), got "
+                f"{loh_hmm_residual_rate}"
+            )
+        if not 0.0 < loh_hmm_posterior_threshold < 1.0:
+            raise ValueError(
+                "loh_hmm_posterior_threshold must be in (0, 1), got "
+                f"{loh_hmm_posterior_threshold}"
+            )
+    else:
+        if loh_hmm_mean_tract != DEFAULT_MEAN_TRACT:
+            raise ValueError(
+                "loh_hmm_mean_tract requires loh_posterior=True or buffering=True"
+            )
+        if loh_hmm_residual_rate != DEFAULT_RESIDUAL_RATE:
+            raise ValueError(
+                "loh_hmm_residual_rate requires loh_posterior=True or buffering=True"
+            )
+        if loh_hmm_posterior_threshold != DEFAULT_LOH_POSTERIOR_THRESHOLD:
+            raise ValueError(
+                "loh_hmm_posterior_threshold requires loh_posterior=True or buffering=True"
+            )
 
     zygosity_thresholds = (
         get_preset(thresholds) if thresholds is not None else DEFAULT
@@ -164,6 +293,24 @@ def annotate_vcf(
         )
         loh_map = LOHMap.from_report(loh_report)
 
+    loh_hmm_report = None
+    posterior_window = loh_window or DEFAULT_WINDOW
+    if loh_posterior or buffering:
+        analysis_ploidy = (
+            panel.ploidy if panel is not None else declared_ploidy
+        )
+        loh_hmm_report = scan_loh_hmm(
+            variants,
+            species,
+            contig_lengths=read_report.contig_lengths or None,
+            ploidy=analysis_ploidy,
+            window_size=posterior_window,
+            covered_regions=covered_regions,
+            mean_tract=loh_hmm_mean_tract,
+            residual_rate=loh_hmm_residual_rate,
+            posterior_threshold=loh_hmm_posterior_threshold,
+        )
+
     phase_report = None
     if phase:
         genes_of_interest = (
@@ -181,6 +328,15 @@ def annotate_vcf(
         index,
         restrict_to_genes_of_interest=not all_genes,
         loh=loh_map,
+        zygosity_posterior=zygosity_posterior,
+        loh_posterior=loh_posterior,
+        posterior_priors=normalised_priors,
+        posterior_error_rate=posterior_error_rate,
+        posterior_concentration=posterior_concentration,
+        loh_hmm_report=loh_hmm_report,
+        buffering=buffering,
+        buffering_loh_residual_het=buffering_loh_residual_het,
+        buffering_p_trans_unresolved=buffering_p_trans_unresolved,
     )
     context = ReportContext(
         isolate_id=isolate or sample or read_report.sample or Path(vcf_path).stem,
@@ -191,6 +347,20 @@ def annotate_vcf(
         declared_ploidy=declared_ploidy,
         thresholds=zygosity_thresholds,
         coverage_path=(str(coverage_path) if coverage_path is not None else None),
+        zygosity_posterior=zygosity_posterior or buffering,
+        loh_posterior=loh_posterior or buffering,
+        posterior_priors=normalised_priors,
+        posterior_error_rate=posterior_error_rate,
+        posterior_concentration=posterior_concentration,
+        loh_posterior_window=(
+            posterior_window if (loh_posterior or buffering) else None
+        ),
+        loh_hmm_mean_tract=loh_hmm_mean_tract,
+        loh_hmm_residual_rate=loh_hmm_residual_rate,
+        loh_hmm_posterior_threshold=loh_hmm_posterior_threshold,
+        buffering=buffering,
+        buffering_loh_residual_het=buffering_loh_residual_het,
+        buffering_p_trans_unresolved=buffering_p_trans_unresolved,
     )
     return json.loads(
         json.dumps(
@@ -202,6 +372,7 @@ def annotate_vcf(
                 loh_report,
                 phase_report,
                 loh_map=loh_map,
+                loh_hmm_report=loh_hmm_report,
             )
         )
     )

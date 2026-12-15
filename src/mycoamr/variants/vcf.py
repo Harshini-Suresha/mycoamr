@@ -92,6 +92,58 @@ class Variant:
     filter_: str | None = None
     consequences: tuple[Consequence, ...] = ()
     thresholds: ZygosityThresholds = DEFAULT
+    #: Actual read counts for this ALT allele, retained at parse time.
+    #: ``ref_depth`` is the reference-supporting count and ``alt_depth``
+    #: the count supporting *this* ALT (other ALT alleles at a
+    #: multiallelic site are excluded, so ``ref_depth + alt_depth`` can
+    #: be less than ``depth``). Both are ``None`` when the VCF carried
+    #: no usable counts (e.g. a bare ``FORMAT/AF``); deriving them later
+    #: from ``round(allele_fraction * depth)`` is lossy.
+    ref_depth: int | None = None
+    alt_depth: int | None = None
+    #: Where ``ref_depth``/``alt_depth`` came from, by the same
+    #: vocabulary as :attr:`af_source`. ``UNAVAILABLE`` when no counts
+    #: were parsed (or a caller supplied counts without recording a
+    #: source).
+    counts_source: AFSource = AFSource.UNAVAILABLE
+
+    def __post_init__(self) -> None:
+        if (self.ref_depth is None) != (self.alt_depth is None):
+            raise ValueError(
+                "ref_depth and alt_depth must be supplied together, "
+                f"got ref_depth={self.ref_depth!r}, alt_depth={self.alt_depth!r}"
+            )
+        for name, value in (
+            ("ref_depth", self.ref_depth),
+            ("alt_depth", self.alt_depth),
+        ):
+            if value is None:
+                continue
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(f"{name} must be an int, got {value!r}")
+            if value < 0:
+                raise ValueError(f"{name} must be non-negative, got {value}")
+        if isinstance(self.counts_source, str) and not isinstance(
+            self.counts_source, AFSource
+        ):
+            try:
+                object.__setattr__(self, "counts_source", AFSource(self.counts_source))
+            except ValueError:
+                raise ValueError(
+                    f"unknown counts_source: {self.counts_source!r}"
+                ) from None
+
+    @property
+    def read_counts(self) -> tuple[int, int] | None:
+        """``(ref_depth, alt_depth)`` as actually parsed, or ``None``.
+
+        ``(0, 0)`` is a real (if uninformative) parse of e.g. ``AD=0,0``
+        and is returned as such; callers computing a posterior should
+        treat a zero total as no evidence, not as the prior.
+        """
+        if self.ref_depth is None or self.alt_depth is None:
+            return None
+        return (self.ref_depth, self.alt_depth)
 
     @property
     def zygosity(self) -> Zygosity:
@@ -139,6 +191,15 @@ class ReadReport:
     no_af: int = 0
     annotated: int = 0
     contig_lengths: dict[str, int] = field(default_factory=dict)
+    with_read_counts: int = 0
+    read_count_sources: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def counts_coverage(self) -> float:
+        """Fraction of variants with actual parsed read counts."""
+        if self.variants == 0:
+            return 0.0
+        return self.with_read_counts / self.variants
 
     @property
     def af_coverage(self) -> float:
@@ -262,6 +323,68 @@ def extract_allele_fraction(
             return value, AFSource.INFO_AF
 
     return None, AFSource.UNAVAILABLE
+
+
+def extract_read_counts(
+    fmt: dict[str, str],
+    info: dict[str, str],
+    alt_index: int,
+) -> tuple[int | None, int | None, AFSource]:
+    """Actual ``(ref, alt)`` read counts for one ALT allele, and their source.
+
+    Exact counts before anything reconstructed, in the same field
+    preference the example annotator uses: ``FORMAT/AD``, then
+    ``FORMAT/AO`` + ``FORMAT/RO``, then ``INFO/DP4``. A bare fraction
+    (``FORMAT/AF``/``VAF``) carries no counts and yields
+    ``(None, None, UNAVAILABLE)`` — reconstructing counts from
+    ``round(AF * DP)`` is left to callers who choose the lossy
+    fallback, never done silently here.
+
+    For a multiallelic site the alt count is the one for *this* ALT
+    allele (``AD[alt_index + 1]`` / ``AO[alt_index]``); other ALT
+    alleles' reads are excluded rather than summed, because each
+    :class:`Variant` is one ALT allele. ``DP4`` has no per-allele
+    split, so its alt count is the site total, as in
+    :func:`extract_allele_fraction`. A field that is present but
+    unparsable (``AD=.,.``) or negative is skipped, not read as zero.
+    """
+    def nth(raw: str | None, n: int) -> str | None:
+        if raw is None:
+            return None
+        parts = raw.split(",")
+        return parts[n] if n < len(parts) else None
+
+    ad = fmt.get("AD")
+    if ad:
+        parsed = [_to_int(d) for d in ad.split(",")]
+        if (
+            len(parsed) > alt_index + 1
+            and None not in parsed
+            and all(d is not None and d >= 0 for d in parsed)
+        ):
+            depths = [d for d in parsed if d is not None]
+            return depths[0], depths[alt_index + 1], AFSource.FORMAT_AD
+
+    ao, ro = fmt.get("AO"), fmt.get("RO")
+    if ao is not None and ro is not None:
+        alt_obs = _to_int(nth(ao, alt_index))
+        ref_obs = _to_int(ro)
+        if (
+            alt_obs is not None
+            and ref_obs is not None
+            and alt_obs >= 0
+            and ref_obs >= 0
+        ):
+            return ref_obs, alt_obs, AFSource.FORMAT_AO_RO
+
+    dp4 = info.get("DP4")
+    if dp4:
+        parts = [_to_int(p) for p in dp4.split(",")]
+        if len(parts) == 4 and all(p is not None and p >= 0 for p in parts):
+            depths = [p for p in parts if p is not None]
+            return depths[0] + depths[1], depths[2] + depths[3], AFSource.INFO_DP4
+
+    return None, None, AFSource.UNAVAILABLE
 
 
 def _parse_info(raw: str) -> dict[str, str]:
@@ -389,6 +512,10 @@ def read_vcf(
                 if af is None and gt is not None:
                     source = AFSource.GENOTYPE_ONLY
 
+                ref_depth, alt_depth, counts_source = extract_read_counts(
+                    fmt, info, i
+                )
+
                 variant = Variant(
                     chrom=chrom,
                     pos=int(pos_s),
@@ -402,6 +529,9 @@ def read_vcf(
                     filter_=filt,
                     consequences=consequences,
                     thresholds=thresholds,
+                    ref_depth=ref_depth,
+                    alt_depth=alt_depth,
+                    counts_source=counts_source,
                 )
 
                 if pass_only and not variant.passed_filters:
@@ -412,6 +542,11 @@ def read_vcf(
                 report.af_sources[source.value] = (
                     report.af_sources.get(source.value, 0) + 1
                 )
+                if ref_depth is not None:
+                    report.with_read_counts += 1
+                    report.read_count_sources[counts_source.value] = (
+                        report.read_count_sources.get(counts_source.value, 0) + 1
+                    )
                 if not source.is_measured:
                     report.no_af += 1
                 if consequences:

@@ -14,6 +14,7 @@ The types here encode decisions taken from reading the primary sources; see
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import ClassVar, Literal
@@ -213,6 +214,95 @@ class Call:
     allele_fraction: float | None
     matched: tuple[ResistanceRecord, ...] = ()
     in_known_loh_region: bool = False
+    #: Beta-binomial posterior ``(P(AA), P(Aa), P(aa))`` for this call,
+    #: or ``None`` when it was not requested or no read counts support
+    #: one. A plain tuple (rather than
+    #: :class:`mycoamr.zygosity.ZygosityPosterior`) keeps this core
+    #: model free of a ``zygosity`` import; :func:`ZygosityPosterior.as_tuple`
+    #: / ``as_dict`` convert. See
+    #: :func:`mycoamr.zygosity.posterior_for_variant`.
+    zygosity_posterior: tuple[float, float, float] | None = None
+    #: Per-window posterior ``P(LOH)`` from the coverage-aware LOH HMM
+    #: at this call's position, or ``None`` when not requested or the
+    #: HMM could not assess it. Unassessed is not assessed-and-zero.
+    loh_posterior: float | None = None
+    #: Joint ``P(no wild-type copy remains)`` for this call, combining the
+    #: zygosity posterior, the LOH posterior as a genotype prior, and
+    #: phase with same-gene partners (see
+    #: :mod:`mycoamr.zygosity.buffering`). ``None`` when not requested, or
+    #: when no measured counts support a posterior. This is the buffering
+    #: thesis as a number: 1 means no functional wild-type copy, whether
+    #: by homozygosity or by a trans partner.
+    p_no_wild_type_copy: float | None = None
+
+    def __post_init__(self) -> None:
+        if self.zygosity_posterior is not None:
+            try:
+                raw_components = tuple(self.zygosity_posterior)
+            except TypeError:
+                raise ValueError(
+                    "zygosity_posterior must be a sequence of 3 numbers, "
+                    f"got {self.zygosity_posterior!r}"
+                ) from None
+            if len(raw_components) != 3:
+                raise ValueError(
+                    "zygosity_posterior must have 3 components "
+                    f"(AA, Aa, aa), got {self.zygosity_posterior!r}"
+                )
+            if any(isinstance(v, bool) for v in raw_components):
+                raise ValueError(
+                    f"zygosity_posterior components must be numbers, got {raw_components}"
+                )
+            try:
+                components = tuple(float(v) for v in raw_components)
+            except (TypeError, ValueError):
+                raise ValueError(
+                    "zygosity_posterior must be a sequence of 3 numbers, "
+                    f"got {self.zygosity_posterior!r}"
+                ) from None
+            if any(
+                not math.isfinite(v) or not 0.0 <= v <= 1.0 for v in components
+            ):
+                raise ValueError(
+                    f"zygosity_posterior components must be in [0, 1], got {components}"
+                )
+            if not math.isclose(sum(components), 1.0, abs_tol=1e-6):
+                raise ValueError(
+                    f"zygosity_posterior components must sum to 1, got {sum(components)}"
+                )
+            object.__setattr__(self, "zygosity_posterior", components)
+        if self.loh_posterior is not None:
+            if isinstance(self.loh_posterior, bool) or not isinstance(
+                self.loh_posterior, (int, float)
+            ):
+                raise ValueError(
+                    f"loh_posterior must be a probability, got {self.loh_posterior!r}"
+                )
+            if not math.isfinite(float(self.loh_posterior)) or not (
+                0.0 <= float(self.loh_posterior) <= 1.0
+            ):
+                raise ValueError(
+                    f"loh_posterior must be in [0, 1], got {self.loh_posterior}"
+                )
+            object.__setattr__(self, "loh_posterior", float(self.loh_posterior))
+        if self.p_no_wild_type_copy is not None:
+            if isinstance(self.p_no_wild_type_copy, bool) or not isinstance(
+                self.p_no_wild_type_copy, (int, float)
+            ):
+                raise ValueError(
+                    "p_no_wild_type_copy must be a probability, got "
+                    f"{self.p_no_wild_type_copy!r}"
+                )
+            if not math.isfinite(float(self.p_no_wild_type_copy)) or not (
+                0.0 <= float(self.p_no_wild_type_copy) <= 1.0
+            ):
+                raise ValueError(
+                    "p_no_wild_type_copy must be in [0, 1], got "
+                    f"{self.p_no_wild_type_copy}"
+                )
+            object.__setattr__(
+                self, "p_no_wild_type_copy", float(self.p_no_wild_type_copy)
+            )
 
     @property
     def is_novel(self) -> bool:

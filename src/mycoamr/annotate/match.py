@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Protocol
 
@@ -46,7 +46,20 @@ from mycoamr.panels.genes import (
 )
 from mycoamr.panels.panel import get_panel
 from mycoamr.variants.vcf import Variant
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+    buffering_estimates,
+)
+from mycoamr.zygosity.hmm import HMMReport
 from mycoamr.zygosity.loh import LOHMap
+from mycoamr.zygosity.posterior import (
+    DEFAULT_CONCENTRATION,
+    DEFAULT_ERROR_RATE,
+    DEFAULT_PRIORS,
+    posterior_for_variant,
+    validate_posterior_parameters,
+)
 
 
 class GeneResolverLike(Protocol):
@@ -182,6 +195,25 @@ class AnnotatedCall:
         return self.call.zygosity
 
     @property
+    def zygosity_posterior(self) -> tuple[float, float, float] | None:
+        """``(P(AA), P(Aa), P(aa))`` for this call, or ``None``."""
+        return self.call.zygosity_posterior
+
+    @property
+    def loh_posterior(self) -> float | None:
+        """HMM ``P(LOH)`` at this call's position, or ``None``."""
+        return self.call.loh_posterior
+
+    @property
+    def p_no_wild_type_copy(self) -> float | None:
+        """Joint ``P(no wild-type copy remains)``, or ``None``.
+
+        See :mod:`mycoamr.zygosity.buffering`. ``None`` when buffering
+        was not requested or no measured counts support a posterior.
+        """
+        return self.call.p_no_wild_type_copy
+
+    @property
     def is_novel(self) -> bool:
         return self.call.is_novel
 
@@ -231,6 +263,17 @@ class AnnotatedCall:
                 f"allele fraction {self.call.allele_fraction:.2f} "
                 f"from {self.variant.af_source.value}"
             )
+        if self.call.zygosity_posterior is not None:
+            aa, het, alt = self.call.zygosity_posterior
+            parts.append(
+                f"zygosity posterior AA/Aa/aa {aa:.3f}/{het:.3f}/{alt:.3f}"
+            )
+        if self.call.loh_posterior is not None:
+            parts.append(f"LOH posterior {self.call.loh_posterior:.3f}")
+        if self.call.p_no_wild_type_copy is not None:
+            parts.append(
+                f"P(no wild-type copy) {self.call.p_no_wild_type_copy:.3f}"
+            )
         if self.is_novel:
             parts.append("not described in the database")
         else:
@@ -269,6 +312,9 @@ class AnnotationReport:
     gene_not_in_database: int = 0
     heterozygous: int = 0
     zygosity_unknown: int = 0
+    zygosity_posterior_assessed: int = 0
+    loh_posterior_assessed: int = 0
+    buffering_assessed: int = 0
     caveat_counts: dict[str, int] = field(default_factory=dict)
 
     @property
@@ -414,6 +460,16 @@ def annotate(
     restrict_to_genes_of_interest: bool = True,
     resolver: GeneResolverLike | None = None,
     loh: LOHMap | None = None,
+    *,
+    zygosity_posterior: bool = False,
+    loh_posterior: bool = False,
+    posterior_priors: tuple[float, float, float] = DEFAULT_PRIORS,
+    posterior_error_rate: float = DEFAULT_ERROR_RATE,
+    posterior_concentration: float = DEFAULT_CONCENTRATION,
+    loh_hmm_report: HMMReport | None = None,
+    buffering: bool = False,
+    buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET,
+    buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
 ) -> tuple[list[AnnotatedCall], AnnotationReport]:
     """Match variants against a resistance index.
 
@@ -435,6 +491,35 @@ def annotate(
             that set are counted but not reported. A whole-genome VCF holds
             thousands of variants with no bearing on resistance, and reporting
             them all as "novel" would bury the ones that matter.
+        zygosity_posterior: when true, attach the beta-binomial
+            ``P(AA), P(Aa), P(aa)`` from each variant's actual read
+            counts (see :func:`mycoamr.zygosity.posterior_for_variant`)
+            to every call. Calls without usable counts — and calls in
+            a haploid species, where a diploid posterior is not
+            meaningful — carry ``None``. Parameters are validated up
+            front and are meant to be recorded in report provenance
+            by the caller.
+        posterior_priors / posterior_error_rate / posterior_concentration:
+            parameters of that posterior; see
+            :mod:`mycoamr.zygosity.posterior`.
+        loh_posterior: when true, attach the LOH HMM's per-window
+            ``P(LOH)`` at each call's position.
+        loh_hmm_report: the :class:`mycoamr.zygosity.HMMReport` to
+            read those probabilities from, from
+            :func:`mycoamr.zygosity.scan_hmm`. ``None`` (or a refused
+            report) leaves every ``loh_posterior`` as ``None``:
+            unassessed, not zero.
+        buffering: when true, attach the joint
+            ``p_no_wild_type_copy`` — P(no wild-type copy remains) —
+            combining the zygosity posterior, the LOH posterior as a
+            genotype prior, and phase with same-gene partners (see
+            :mod:`mycoamr.zygosity.buffering`). Implies the genotype
+            and LOH posteriors are attached as above. Partners are
+            every annotated call in the same gene, matched or novel.
+        buffering_loh_residual_het / buffering_p_trans_unresolved:
+            the two stated assumptions of that joint; see
+            :data:`mycoamr.zygosity.DEFAULT_LOH_RESIDUAL_HET` and
+            :data:`mycoamr.zygosity.DEFAULT_P_TRANS_UNRESOLVED`.
 
     Returns:
         ``(calls, report)``.
@@ -455,6 +540,31 @@ def annotate(
     )
     ploidy = panel.ploidy if panel is not None else 2
     loh = loh if loh is not None else LOHMap.unassessed()
+
+    normalised_priors = DEFAULT_PRIORS
+    if not isinstance(zygosity_posterior, bool):
+        raise ValueError("zygosity_posterior must be a bool")
+    if not isinstance(loh_posterior, bool):
+        raise ValueError("loh_posterior must be a bool")
+    if not isinstance(buffering, bool):
+        raise ValueError("buffering must be a bool")
+    if buffering:
+        if not 0.0 <= buffering_loh_residual_het < 1.0:
+            raise ValueError(
+                "buffering_loh_residual_het must be in [0, 1), got "
+                f"{buffering_loh_residual_het}"
+            )
+        if not 0.0 <= buffering_p_trans_unresolved <= 1.0:
+            raise ValueError(
+                "buffering_p_trans_unresolved must be in [0, 1], got "
+                f"{buffering_p_trans_unresolved}"
+            )
+    if zygosity_posterior or buffering:
+        normalised_priors = validate_posterior_parameters(
+            posterior_priors,
+            posterior_error_rate,
+            posterior_concentration,
+        )
 
     report = AnnotationReport(species=index.species, variants_in=len(variants))
     calls: list[AnnotatedCall] = []
@@ -546,6 +656,26 @@ def annotate(
             if requires_more:
                 caveats = caveats | {Caveat.COMBINATION_INCOMPLETE}
 
+            call_zygosity_posterior: tuple[float, float, float] | None = None
+            if (zygosity_posterior or buffering) and ploidy >= 2:
+                posterior = posterior_for_variant(
+                    variant,
+                    priors=normalised_priors,
+                    error_rate=posterior_error_rate,
+                    concentration=posterior_concentration,
+                )
+                if posterior is not None:
+                    call_zygosity_posterior = posterior.as_tuple()
+                    report.zygosity_posterior_assessed += 1
+
+            call_loh_posterior: float | None = None
+            if (loh_posterior or buffering) and loh_hmm_report is not None:
+                call_loh_posterior = loh_hmm_report.loh_probability(
+                    variant.chrom, variant.pos
+                )
+                if call_loh_posterior is not None:
+                    report.loh_posterior_assessed += 1
+
             call = Call(
                 gene=gene_as_called,
                 mutation=substitution,
@@ -553,6 +683,8 @@ def annotate(
                 allele_fraction=variant.allele_fraction,
                 matched=matched,
                 in_known_loh_region=in_loh,
+                zygosity_posterior=call_zygosity_posterior,
+                loh_posterior=call_loh_posterior,
             )
             calls.append(
                 AnnotatedCall(
@@ -578,6 +710,36 @@ def annotate(
                 report.caveat_counts[caveat.value] = (
                     report.caveat_counts.get(caveat.value, 0) + 1
                 )
+
+    if buffering:
+        # Second pass: phase partners are other calls in the same gene,
+        # which only exist once every call has been built. The joint
+        # itself lives in mycoamr.zygosity.buffering; here it is attached
+        # to the calls so every rendering carries it.
+        estimates = buffering_estimates(
+            calls,
+            loh_hmm_report,
+            partner_calls=calls,
+            priors=normalised_priors,
+            error_rate=posterior_error_rate,
+            concentration=posterior_concentration,
+            loh_residual_het=buffering_loh_residual_het,
+            p_trans_unresolved=buffering_p_trans_unresolved,
+            ploidy=ploidy,
+        )
+        for i, (annotated, estimate) in enumerate(
+            zip(calls, estimates, strict=True)
+        ):
+            if estimate.probability is None:
+                continue
+            calls[i] = replace(
+                annotated,
+                call=replace(
+                    annotated.call,
+                    p_no_wild_type_copy=estimate.probability,
+                ),
+            )
+            report.buffering_assessed += 1
 
     report.calls_out = len(calls)
     return calls, report

@@ -51,6 +51,80 @@ def test_public_api_matches_shared_golden_output():
     assert actual == expected
 
 
+def _annotate_with_posteriors() -> dict:
+    return mycoamr.annotate_vcf(
+        str(FIXTURES / "parity.vcf"),
+        species="Candida albicans",
+        database_path=str(FIXTURES / "parity.tsv"),
+        database_name="parity-fixture",
+        sample="PARITY",
+        zygosity_posterior=True,
+        loh_posterior=True,
+    )
+
+
+def test_public_api_matches_posterior_golden_output():
+    actual = _annotate_with_posteriors()
+    actual["provenance"]["vcf"] = "<VCF>"
+    expected = json.loads((FIXTURES / "posterior-expected.json").read_text())
+
+    assert actual == expected
+
+
+def test_posterior_parameters_require_their_switch():
+    with pytest.raises(ValueError, match="posterior_priors requires"):
+        mycoamr.annotate_vcf(
+            str(FIXTURES / "parity.vcf"),
+            species="Candida albicans",
+            posterior_priors=(0.5, 0.4, 0.1),
+        )
+    with pytest.raises(ValueError, match="loh_hmm_residual_rate requires"):
+        mycoamr.annotate_vcf(
+            str(FIXTURES / "parity.vcf"),
+            species="Candida albicans",
+            loh_hmm_residual_rate=0.05,
+        )
+
+
+@pytest.mark.parametrize(
+    "kwargs,match",
+    [
+        ({"posterior_error_rate": 0.0}, "error_rate"),
+        ({"posterior_concentration": 0.0}, "concentration"),
+        ({"posterior_priors": (0.5, 0.5)}, "priors"),
+        ({"loh_hmm_mean_tract": 0}, "loh_hmm_mean_tract"),
+        ({"loh_hmm_residual_rate": 1.0}, "loh_hmm_residual_rate"),
+        ({"loh_hmm_posterior_threshold": 1.0}, "loh_hmm_posterior_threshold"),
+    ],
+)
+def test_invalid_posterior_parameters_are_rejected(kwargs, match):
+    with pytest.raises(ValueError, match=match):
+        mycoamr.annotate_vcf(
+            str(FIXTURES / "parity.vcf"),
+            species="Candida albicans",
+            zygosity_posterior=True,
+            loh_posterior=True,
+            **kwargs,
+        )
+
+
+def test_coverage_and_window_allowed_with_loh_posterior_alone():
+    result = mycoamr.annotate_vcf(
+        str(FIXTURES / "analysis.vcf"),
+        species="Candida albicans",
+        database_path=str(FIXTURES / "parity.tsv"),
+        database_name="parity-fixture",
+        sample="PARITY",
+        loh_posterior=True,
+        coverage_path=str(FIXTURES / "coverage.bed"),
+        coverage_format="bed",
+        loh_window=100,
+    )
+    assert result["provenance"]["loh_posterior"]["enabled"] is True
+    assert result["provenance"]["loh_posterior"]["window_size"] == 100
+    assert "loh" not in result  # the window scan was not requested
+
+
 def test_public_api_matches_loh_and_phase_golden_output():
     actual = _annotate_with_loh_and_phase()
     actual["provenance"]["vcf"] = "<VCF>"

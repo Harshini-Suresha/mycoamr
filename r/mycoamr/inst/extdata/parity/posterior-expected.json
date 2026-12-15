@@ -1,0 +1,124 @@
+{
+  "annotation_summary": {
+    "buffering_assessed": 0,
+    "calls_out": 1,
+    "caveats": {
+      "heterozygous_evidence_gap": 1
+    },
+    "heterozygous": 1,
+    "loh_posterior_assessed": 0,
+    "matched": 1,
+    "no_protein_consequence": 0,
+    "novel_in_known_gene": 0,
+    "novel_in_panel_gene_absent_from_db": 0,
+    "skipped_gene_not_of_interest": 0,
+    "systematic_ids_unmatchable": 0,
+    "variants_in": 1,
+    "zygosity_posterior_assessed": 1,
+    "zygosity_unknown": 0
+  },
+  "calls": [
+    {
+      "af_measured": "true",
+      "af_source": "FORMAT/AD",
+      "allele_fraction": "0.5000",
+      "alt": "T",
+      "alt_depth": 10,
+      "best_confidence": "1",
+      "caveats": "heterozygous_evidence_gap",
+      "chrom": "chr5",
+      "counts_source": "FORMAT/AD",
+      "drugs": "Fluconazole",
+      "evidence_direction": "resistance",
+      "filter": "PASS",
+      "gene": "ERG11",
+      "gene_as_called": "ERG11",
+      "genotype": "0/1",
+      "in_loh_tract": "false",
+      "loh_posterior": null,
+      "mutation": "Y132F",
+      "n_records": "1",
+      "novel": "false",
+      "p_no_wild_type_copy": null,
+      "pos": "1000",
+      "ref": "A",
+      "ref_depth": 10,
+      "zygosity": "het",
+      "zygosity_posterior": {
+        "AA": 0.000148,
+        "Aa": 0.999827,
+        "aa": 2.5e-05
+      }
+    }
+  ],
+  "declared_ploidy": 2,
+  "isolate": "PARITY",
+  "loh_hmm": {
+    "called_bp": 0,
+    "caveat": "",
+    "coverage_checked": false,
+    "expected_false_bp": 0.0,
+    "expected_loh_bp": 0.0,
+    "lambda_buffered": null,
+    "lambda_loh": null,
+    "refusal": "contig lengths are required; without them the variant-free windows a tract produces cannot be built",
+    "tracts": [],
+    "usable": false,
+    "window_size": 10000
+  },
+  "provenance": {
+    "database": "parity-fixture",
+    "database_release": "sha256:21e508373d961aeba7181c35d7c2c91651dab9b75b185e58c6dbe3762a91f481",
+    "loh_posterior": {
+      "called_bp": 0,
+      "caveat": "",
+      "coverage_checked": false,
+      "enabled": true,
+      "expected_false_bp": 0.0,
+      "expected_loh_bp": 0.0,
+      "mean_tract": 1000000,
+      "model": "coverage-aware two-state Poisson HMM",
+      "posterior_threshold": 0.8,
+      "refusal": "contig lengths are required; without them the variant-free windows a tract produces cannot be built",
+      "residual_rate": 0.02,
+      "usable": false,
+      "window_size": 10000
+    },
+    "vcf": "<VCF>",
+    "zygosity_posterior": {
+      "concentration": 20.0,
+      "counts_preference": "actual retained read counts (FORMAT/AD, then FORMAT/AO+RO, then INFO/DP4) when present; allele_fraction x depth only as a fallback",
+      "enabled": true,
+      "error_rate": 0.01,
+      "priors": {
+        "AA": 0.6,
+        "Aa": 0.3,
+        "aa": 0.1
+      }
+    },
+    "zygosity_thresholds": {
+      "het_max": 0.85,
+      "het_min": 0.15,
+      "hom_alt_min": 0.98,
+      "hom_ref_max": 0.05,
+      "source": "Scott et al., Microb Genom 2026;12(2), doi:10.1099/mgen.0.001659 (variant calling); values read from preprint bioRxiv 2025.10.27.684856"
+    }
+  },
+  "species": "Candida albicans",
+  "vcf_summary": {
+    "allele_fraction_sources": {
+      "FORMAT/AD": 1
+    },
+    "filtered_out": 0,
+    "measured_af_coverage": 1.0,
+    "measured_counts_coverage": 1.0,
+    "multiallelic_sites": 0,
+    "read_count_sources": {
+      "FORMAT/AD": 1
+    },
+    "sites": 1,
+    "variants": 1,
+    "with_read_counts": 1,
+    "without_measured_af": 0
+  }
+}

@@ -25,6 +25,20 @@ from mycoamr.databases import fungamr
 from mycoamr.panels import get_panel
 from mycoamr.report.render import ReportContext, to_json, to_text, to_tsv
 from mycoamr.variants import read_vcf
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+)
+from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
+from mycoamr.zygosity.hmm import (
+    DEFAULT_POSTERIOR as DEFAULT_LOH_POSTERIOR_THRESHOLD,
+)
+from mycoamr.zygosity.posterior import (
+    DEFAULT_CONCENTRATION,
+    DEFAULT_ERROR_RATE,
+    DEFAULT_PRIORS,
+    validate_posterior_parameters,
+)
 from mycoamr.zygosity.thresholds import DEFAULT, PRESETS, get_preset
 
 LICENCE_NOTE = (
@@ -69,6 +83,33 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         return 2
 
     thresholds = get_preset(args.thresholds) if args.thresholds else DEFAULT
+
+    want_zygosity_posterior = (
+        args.zygosity_posterior or args.bayes_zyg_loh or args.buffering
+    )
+    want_loh_posterior = (
+        args.loh_posterior or args.bayes_zyg_loh or args.buffering
+    )
+    normalised_priors = DEFAULT_PRIORS
+    if want_zygosity_posterior:
+        normalised_priors = validate_posterior_parameters(
+            tuple(args.posterior_priors),
+            args.posterior_error_rate,
+            args.posterior_concentration,
+        )
+    if want_loh_posterior:
+        if args.loh_hmm_mean_tract <= 0:
+            raise ValueError("loh_hmm_mean_tract must be a positive integer")
+        if not 0.0 <= args.loh_hmm_residual_rate < 1.0:
+            raise ValueError(
+                "loh_hmm_residual_rate must be in [0, 1), got "
+                f"{args.loh_hmm_residual_rate}"
+            )
+        if not 0.0 < args.loh_hmm_posterior_threshold < 1.0:
+            raise ValueError(
+                "loh_hmm_posterior_threshold must be in (0, 1), got "
+                f"{args.loh_hmm_posterior_threshold}"
+            )
 
     variants, read_report = read_vcf(
         vcf_path,
@@ -161,6 +202,29 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         if not args.quiet:
             print(f"LOH: {loh_report.summary}", file=sys.stderr)
 
+    loh_hmm_report = None
+    if want_loh_posterior:
+        from mycoamr.zygosity import scan_hmm as loh_hmm_scan
+        from mycoamr.zygosity.hmm import DEFAULT_WINDOW as HMM_DEFAULT_WINDOW
+
+        posterior_window = args.loh_window or HMM_DEFAULT_WINDOW
+        panel_for_hmm = get_panel_safe(args.species)
+        loh_hmm_report = loh_hmm_scan(
+            variants,
+            args.species,
+            contig_lengths=read_report.contig_lengths or None,
+            ploidy=panel_for_hmm.ploidy if panel_for_hmm is not None else 2,
+            window_size=posterior_window,
+            covered_regions=covered,
+            mean_tract=args.loh_hmm_mean_tract,
+            residual_rate=args.loh_hmm_residual_rate,
+            posterior_threshold=args.loh_hmm_posterior_threshold,
+        )
+        if not args.quiet:
+            print(f"LOH posterior: {loh_hmm_report.summary}", file=sys.stderr)
+    else:
+        posterior_window = args.loh_window
+
     phase_report = None
     if args.phase:
         from mycoamr.panels import canonical_gene as _canon
@@ -193,7 +257,37 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         restrict_to_genes_of_interest=not args.all_genes,
         resolver=resolver,
         loh=loh_map,
+        zygosity_posterior=want_zygosity_posterior,
+        loh_posterior=want_loh_posterior,
+        posterior_priors=normalised_priors,
+        posterior_error_rate=args.posterior_error_rate,
+        posterior_concentration=args.posterior_concentration,
+        loh_hmm_report=loh_hmm_report,
+        buffering=args.buffering,
+        buffering_loh_residual_het=args.buffering_loh_residual_het,
+        buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
     )
+
+    if (want_zygosity_posterior or want_loh_posterior) and not args.quiet:
+        posterior_notes = []
+        if want_zygosity_posterior:
+            posterior_notes.append(
+                f"zygosity posterior assessed for "
+                f"{annotation_report.zygosity_posterior_assessed} call(s)"
+            )
+        if want_loh_posterior:
+            posterior_notes.append(
+                f"LOH posterior assessed for "
+                f"{annotation_report.loh_posterior_assessed} call(s)"
+            )
+        print("; ".join(posterior_notes) + ".", file=sys.stderr)
+
+    if args.buffering and not args.quiet:
+        print(
+            f"P(no wild-type copy) assessed for "
+            f"{annotation_report.buffering_assessed} call(s).",
+            file=sys.stderr,
+        )
 
     if annotation_report.homozygous_by_loh and not args.quiet:
         print(
@@ -231,6 +325,18 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         database_release=release,
         thresholds=thresholds,
         coverage_path=args.coverage,
+        zygosity_posterior=want_zygosity_posterior,
+        loh_posterior=want_loh_posterior,
+        posterior_priors=normalised_priors,
+        posterior_error_rate=args.posterior_error_rate,
+        posterior_concentration=args.posterior_concentration,
+        loh_posterior_window=posterior_window if want_loh_posterior else None,
+        loh_hmm_mean_tract=args.loh_hmm_mean_tract,
+        loh_hmm_residual_rate=args.loh_hmm_residual_rate,
+        loh_hmm_posterior_threshold=args.loh_hmm_posterior_threshold,
+        buffering=args.buffering,
+        buffering_loh_residual_het=args.buffering_loh_residual_het,
+        buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
     )
 
     if args.format == "tsv":
@@ -238,12 +344,12 @@ def cmd_annotate(args: argparse.Namespace) -> int:
     elif args.format == "json":
         output = to_json(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report, loh_map=loh_map,
+            phase_report, loh_map=loh_map, loh_hmm_report=loh_hmm_report,
         )
     else:
         output = to_text(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report, loh_map=loh_map,
+            phase_report, loh_map=loh_map, loh_hmm_report=loh_hmm_report,
         )
 
     if args.output:
@@ -433,6 +539,110 @@ def build_parser() -> argparse.ArgumentParser:
             "report compound heterozygosity: whether a wild-type copy of "
             "each gene remains. Uses phase from the VCF when present and "
             "says so when absent"
+        ),
+    )
+    p.add_argument(
+        "--zygosity-posterior",
+        action="store_true",
+        help=(
+            "attach the beta-binomial zygosity posterior "
+            "P(AA),P(Aa),P(aa) to every call, computed from retained "
+            "read counts (AD/AO+RO/DP4) when present. Parameters are "
+            "recorded in JSON provenance."
+        ),
+    )
+    p.add_argument(
+        "--loh-posterior",
+        action="store_true",
+        help=(
+            "attach the coverage-aware LOH HMM posterior P(LOH) to "
+            "every call. Runs the HMM even without --loh; --coverage "
+            "and --loh-window apply. Refuses (missing posteriors) "
+            "when the VCF cannot support it."
+        ),
+    )
+    p.add_argument(
+        "--bayes-zyg-loh",
+        action="store_true",
+        help=(
+            "enable both --zygosity-posterior and --loh-posterior "
+            "(the examples/bayes_zyg_loh.py combination, in the "
+            "core report)"
+        ),
+    )
+    p.add_argument(
+        "--buffering",
+        action="store_true",
+        help=(
+            "attach P(no wild-type copy) to every call: the joint of "
+            "the zygosity posterior, the LOH HMM posterior as a "
+            "genotype prior, and phase with same-gene partners "
+            "(implies --zygosity-posterior and --loh-posterior)"
+        ),
+    )
+    p.add_argument(
+        "--buffering-loh-residual-het",
+        type=float,
+        default=DEFAULT_LOH_RESIDUAL_HET,
+        help=(
+            "P(heterozygous | LOH) residual in the joint prior "
+            f"(default: {DEFAULT_LOH_RESIDUAL_HET})"
+        ),
+    )
+    p.add_argument(
+        "--buffering-p-trans-unresolved",
+        type=float,
+        default=DEFAULT_P_TRANS_UNRESOLVED,
+        help=(
+            "trans probability assumed for an unphased same-gene "
+            f"partner (default: {DEFAULT_P_TRANS_UNRESOLVED})"
+        ),
+    )
+    p.add_argument(
+        "--posterior-priors",
+        nargs=3,
+        type=float,
+        default=list(DEFAULT_PRIORS),
+        metavar=("AA", "Aa", "aa"),
+        help=f"zygosity posterior priors (default: {DEFAULT_PRIORS})",
+    )
+    p.add_argument(
+        "--posterior-error-rate",
+        type=float,
+        default=DEFAULT_ERROR_RATE,
+        help=f"alt fraction expected at a hom site (default: {DEFAULT_ERROR_RATE})",
+    )
+    p.add_argument(
+        "--posterior-concentration",
+        type=float,
+        default=DEFAULT_CONCENTRATION,
+        help=(
+            "beta-binomial concentration; smaller allows more allelic "
+            f"bias (default: {DEFAULT_CONCENTRATION})"
+        ),
+    )
+    p.add_argument(
+        "--loh-hmm-mean-tract",
+        type=int,
+        default=DEFAULT_MEAN_TRACT,
+        help=f"LOH HMM prior mean tract length in bases (default: {DEFAULT_MEAN_TRACT})",
+    )
+    p.add_argument(
+        "--loh-hmm-residual-rate",
+        type=float,
+        default=DEFAULT_RESIDUAL_RATE,
+        help=(
+            "LOH HMM heterozygosity rate relative to buffered "
+            f"(default: {DEFAULT_RESIDUAL_RATE})"
+        ),
+    )
+    p.add_argument(
+        "--loh-hmm-posterior-threshold",
+        type=float,
+        default=DEFAULT_LOH_POSTERIOR_THRESHOLD,
+        help=(
+            "LOH HMM posterior needed to call a tract "
+            f"(default: {DEFAULT_LOH_POSTERIOR_THRESHOLD})"
         ),
     )
     p.add_argument("-q", "--quiet", action="store_true")

@@ -62,7 +62,7 @@ versioned software.
 
 ---
 
-## 3. Candidate contribution: three components
+## 3. Candidate contribution: four components
 
 One proposed contribution is making **wild-type-allele buffering** explicit
 in variant interpretation. Whether existing tools already provide equivalent
@@ -91,6 +91,16 @@ outputs must be checked in the planned comparisons.
    studies. The current planned atlas has 90 runs; 45 have local output and 42
    meet the coverage threshold. A larger run count alone does not establish a
    unique resource or biological generalizability.
+
+4. **The joint quantity — DONE.** Per-variant posterior × LOH posterior ×
+   phase combined into P(no wild-type copy) per resistance variant
+   (`mycoamr.zygosity.buffering`, carried as `p_no_wild_type_copy`).
+   A posterior alone is an ingredient; P(unbuffered) is the measurement
+   no existing tool produces, and its per-isolate sum (expected
+   unbuffered) feeds predictions 1–2 in §4a as a labelled sensitivity
+   beside the pre-registered hard count (`ANALYSIS_PLAN.md` v1.2) — not
+   assembled as a product, which would zero a hom-alt call outside a
+   tract and force a confident heterozygote inside one to 1.
 
 ---
 

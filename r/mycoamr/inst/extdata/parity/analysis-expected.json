@@ -1,10 +1,12 @@
 {
   "annotation_summary": {
+    "buffering_assessed": 0,
     "calls_out": 2,
     "caveats": {
       "heterozygous_evidence_gap": 1
     },
     "heterozygous": 2,
+    "loh_posterior_assessed": 0,
     "matched": 1,
     "no_protein_consequence": 83,
     "novel_in_known_gene": 1,
@@ -12,6 +14,7 @@
     "skipped_gene_not_of_interest": 0,
     "systematic_ids_unmatchable": 0,
     "variants_in": 85,
+    "zygosity_posterior_assessed": 0,
     "zygosity_unknown": 0
   },
   "calls": [
@@ -20,9 +23,11 @@
       "af_source": "FORMAT/AD",
       "allele_fraction": "0.5000",
       "alt": "T",
+      "alt_depth": 10,
       "best_confidence": "1",
       "caveats": "heterozygous_evidence_gap",
       "chrom": "chrSynthetic",
+      "counts_source": "FORMAT/AD",
       "drugs": "Fluconazole",
       "evidence_direction": "resistance",
       "filter": "PASS",
@@ -30,21 +35,27 @@
       "gene_as_called": "ERG11",
       "genotype": "0|1",
       "in_loh_tract": "false",
+      "loh_posterior": null,
       "mutation": "Y132F",
       "n_records": "1",
       "novel": "false",
+      "p_no_wild_type_copy": null,
       "pos": "10",
       "ref": "A",
-      "zygosity": "het"
+      "ref_depth": 10,
+      "zygosity": "het",
+      "zygosity_posterior": null
     },
     {
       "af_measured": "true",
       "af_source": "FORMAT/AD",
       "allele_fraction": "0.5000",
       "alt": "T",
+      "alt_depth": 10,
       "best_confidence": "",
       "caveats": "",
       "chrom": "chrSynthetic",
+      "counts_source": "FORMAT/AD",
       "drugs": "",
       "evidence_direction": "",
       "filter": "PASS",
@@ -52,12 +63,16 @@
       "gene_as_called": "ERG11",
       "genotype": "0|1",
       "in_loh_tract": "false",
+      "loh_posterior": null,
       "mutation": "K142R",
       "n_records": "0",
       "novel": "true",
+      "p_no_wild_type_copy": null,
       "pos": "20",
       "ref": "C",
-      "zygosity": "het"
+      "ref_depth": 10,
+      "zygosity": "het",
+      "zygosity_posterior": null
     }
   ],
   "compound_heterozygosity": {
@@ -138,9 +153,14 @@
     },
     "filtered_out": 0,
     "measured_af_coverage": 1.0,
+    "measured_counts_coverage": 1.0,
     "multiallelic_sites": 0,
+    "read_count_sources": {
+      "FORMAT/AD": 85
+    },
     "sites": 85,
     "variants": 85,
+    "with_read_counts": 85,
     "without_measured_af": 0
   }
 }

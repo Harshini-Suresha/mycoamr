@@ -91,6 +91,28 @@ class HMMReport:
     #: For called bases, the summed probability of being wrong.
     expected_false_bp: float = 0.0
     candidates: list[HMMCandidate] = field(default_factory=list)
+    #: Per-window posterior P(LOH) by contig, in window order. Kept so a
+    #: caller can annotate individual variants with the probability the
+    #: point estimate throws away; empty when the scan was refused.
+    window_posteriors: dict[str, tuple[float, ...]] = field(default_factory=dict)
+
+    def loh_probability(self, chrom: str, pos: int) -> float | None:
+        """Posterior P(LOH) for the window containing ``pos``, or ``None``.
+
+        ``None`` when the scan was not usable or the position falls
+        outside every scanned contig: unassessed is not assessed-and-zero,
+        and conflating them is how a tool reports absence it never
+        tested for. Positions are 1-based, as in a VCF.
+        """
+        if not self.usable:
+            return None
+        posteriors = self.window_posteriors.get(chrom)
+        if not posteriors or pos < 1:
+            return None
+        index = (pos - 1) // self.window_size
+        if index >= len(posteriors):
+            return None
+        return posteriors[index]
 
     @property
     def summary(self) -> str:
@@ -384,6 +406,7 @@ def scan_hmm(
             math.exp(alpha[i][1] + beta[i][1] - loglik) for i in range(n)
         ]
         posteriors[chrom] = posterior
+        report.window_posteriors[chrom] = tuple(posterior)
         lengths = lengths_by_chrom[chrom]
         starts = []
         offset = 0

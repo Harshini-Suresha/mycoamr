@@ -33,8 +33,10 @@ str(calls)
 The R package is a bridge, not a separate algorithm implementation. Python
 remains the reference implementation. `declared_ploidy` is recorded as
 provenance only; genotypes and allele fractions drive interpretation. This
-function supports the same optional LOH scan, coverage input, and compound
-heterozygosity analysis as the Python API. LOH needs a genome-wide VCF;
+function supports the same optional LOH scan, coverage input, compound
+heterozygosity analysis, and Bayesian zygosity/LOH posteriors
+(`zygosity_posterior` / `loh_posterior`, with parameters recorded in
+provenance) as the Python API. LOH needs a genome-wide VCF;
 coverage is recommended to distinguish an LOH tract from a region with no
 mapped reads. Phasing uses VCF phase when available and reports unresolved
 results otherwise. With a local database file, its SHA-256 digest is recorded

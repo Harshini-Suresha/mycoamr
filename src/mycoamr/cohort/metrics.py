@@ -20,7 +20,12 @@ from mycoamr.model import Zygosity
 from mycoamr.variants import load_coverage, read_vcf, total_covered
 from mycoamr.zygosity import LOHMap, compare, merge_adjacent, scan
 from mycoamr.zygosity import analyse as phase_analyse
-from mycoamr.zygosity.hmm import scan_hmm
+from mycoamr.zygosity.buffering import (
+    BufferingEstimate,
+    buffering_estimates,
+    summarise_buffering,
+)
+from mycoamr.zygosity.hmm import HMMReport, scan_hmm
 from mycoamr.zygosity.phase import PhaseReport
 
 SPECIES = "Candida albicans"
@@ -51,6 +56,13 @@ class IsolateMetrics:
     loh_hmm_note: str = ""
     loh_hmm_expected_false_bp: float | None = None
     phase_available: bool = False
+    #: Expected unbuffered count: sum of per-variant P(no wild-type copy)
+    #: over resistance calls. None unless every resistance call was
+    #: assessed; see :mod:`mycoamr.zygosity.buffering`. This is a
+    #: sensitivity quantity beside the pre-registered hard ``unbuffered``
+    #: count, not a replacement for it (ANALYSIS_PLAN.md v1.2).
+    expected_unbuffered: float | None = None
+    buffering_n_assessed: int = 0
     note: str = ""
 
 
@@ -64,6 +76,12 @@ class SampleAnalysis:
     phase: PhaseReport
     covered_regions: dict[str, list[tuple[int, int]]] | None = None
     contig_lengths: dict[str, int] = field(default_factory=dict)
+    #: The coverage-aware HMM report, when it ran. ``None`` when the
+    #: coverage rule kept LOH (and therefore the HMM) from being assessed.
+    loh_hmm: HMMReport | None = None
+    #: Per-resistance-call P(no wild-type copy), parallel to
+    #: ``resistance_calls(calls)`` in the same order.
+    buffering: tuple[BufferingEstimate, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -134,6 +152,7 @@ def analyse(
     loh_hmm_usable = False
     loh_hmm_note = loh_note
     loh_hmm_false: float | None = None
+    hmm_report: HMMReport | None = None
     if covered.fraction is None:
         pass
     elif not coverage_ok:
@@ -165,6 +184,7 @@ def analyse(
             contig_lengths=read_report.contig_lengths or None,
             covered_regions=covered.regions,
         )
+        hmm_report = hmm
         loh_hmm_usable = hmm.usable
         loh_hmm_note = hmm.summary
         if hmm.usable:
@@ -175,6 +195,14 @@ def analyse(
     calls, _ = annotate(variants, index, loh=loh_map)
     resistant = resistance_calls(calls)
     transitions = compare([], resistant, loh_after=loh_map, phase_after=phase)
+    # Joint P(no wild-type copy) per resistance call. The HMM posterior is
+    # the LOH prior where the HMM ran and was usable; elsewhere (coverage
+    # rule, refusal) the estimate is genotype-only and says so. Partners
+    # are drawn from every annotated call in the gene, matched or novel.
+    buffering = buffering_estimates(
+        resistant, hmm_report, partner_calls=calls
+    )
+    buffering_summary = summarise_buffering(buffering)
 
     metrics = IsolateMetrics(
         run=run,
@@ -195,6 +223,8 @@ def analyse(
         loh_hmm_note=loh_hmm_note,
         loh_hmm_expected_false_bp=loh_hmm_false,
         phase_available=not transitions.phase_unavailable,
+        expected_unbuffered=buffering_summary.expected_unbuffered,
+        buffering_n_assessed=buffering_summary.n_assessed,
         note=(
             f"{read_report.no_af} variant(s) without a measured allele fraction"
             if read_report.no_af
@@ -208,6 +238,8 @@ def analyse(
         phase=phase,
         covered_regions=covered.regions,
         contig_lengths=read_report.contig_lengths or {},
+        loh_hmm=hmm_report,
+        buffering=tuple(buffering),
     )
 
 

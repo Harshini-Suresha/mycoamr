@@ -129,6 +129,42 @@ counting scan, not the coverage-aware HMM. A null result would not refute
 buffering: LOH can remove a wild-type allele without covering the resistance
 variant itself.
 
+## Probabilistic buffering sensitivity, v1.2
+
+Added 2026-12-14, before any probabilistic buffering value was computed
+for this cohort. This extension does not change the primary endpoint,
+the four secondary endpoints, their BH family, the coverage rule, or any
+threshold. The pre-registered hard counts remain the primary analysis;
+everything here is reported beside them, labelled not pre-registered.
+
+**Quantity.** For each resistance call, `P(no wild-type copy)` from
+`mycoamr.zygosity.buffering`: the genotype posterior re-weighted by the
+LOH-mixture prior (the HMM window posterior at the locus; a duplicated
+haplotype converts a heterozygous site to AA or aa with a stated residual
+heterozygote rate of 0.02), plus a heterozygous-in-trans partner term
+(resolved phase as observed; unresolved phase at a stated trans prior of
+0.5). Per isolate, the expected unbuffered count is the sum over
+resistance calls; it is reported only when every resistance call was
+assessed, and missing otherwise. Where the HMM did not run or refused
+(including isolates below the coverage rule), the estimate is
+genotype-only and flagged as such per call.
+
+**Statistic.** The Spearman correlation of Δexpected-unbuffered against
+log2 MIC fold change across series, with the same bootstrap/permutation
+machinery as the primary, reported in the sensitivity block. It is not
+part of the BH family and cannot rescue or replace the primary result.
+Prediction 2 (trans compound heterozygotes) enters this quantity
+directly: a trans pair contributes near 1 per variant where the hard
+count contributes 1 only when phase was supplied to `compare` and the
+call read heterozygous.
+
+**Limitations, stated with the result.** The HMM posterior at a locus
+includes that variant's own heterozygous count (one of ~50 per window);
+the residual-heterozygote rate and the unresolved-trans prior are stated
+assumptions, not estimates from this cohort; aneuploid loci have no state
+in the model. A sensitivity analysis over the two assumptions is the
+first follow-up if this quantity is ever promoted.
+
 ## Mixed-effects model (secondary)
 
 Isolate-level model:
@@ -195,6 +231,12 @@ cohort are skipped and counted, not silently dropped.
   hypothesis test is run on the HMM values. Rationale: the counting scan
   cannot tell a sequenced zero-variant window from an unsequenced one, and
   reporting both makes that limitation visible instead of hidden.
+
+- **2026-12-14, before probabilistic values were computed.** Added the
+  v1.2 probabilistic-buffering sensitivity: per-variant P(no wild-type
+  copy) summed per isolate, correlated with MIC fold change in the
+  sensitivity block only. Primary endpoint, BH family and thresholds
+  unchanged.
 
 - **2026-12-11, before fixed-pipeline results.** Added the v1.1 prediction-3
   extension: a within-genome, chromosome-matched test of LOH enrichment at

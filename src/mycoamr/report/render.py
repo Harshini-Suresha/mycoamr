@@ -24,8 +24,26 @@ from dataclasses import dataclass
 from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
 from mycoamr.model import Zygosity
 from mycoamr.variants.vcf import ReadReport
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+)
+from mycoamr.zygosity.hmm import (
+    DEFAULT_MEAN_TRACT,
+    DEFAULT_RESIDUAL_RATE,
+    HMMReport,
+)
+from mycoamr.zygosity.hmm import (
+    DEFAULT_POSTERIOR as HMM_DEFAULT_POSTERIOR_THRESHOLD,
+)
 from mycoamr.zygosity.loh import LOHMap, LOHReport, merge_adjacent
 from mycoamr.zygosity.phase import PhaseReport
+from mycoamr.zygosity.posterior import (
+    DEFAULT_CONCENTRATION,
+    DEFAULT_ERROR_RATE,
+    DEFAULT_PRIORS,
+    validate_posterior_parameters,
+)
 from mycoamr.zygosity.proximity import (
     LocusProximity,
     locus_proximity,
@@ -43,6 +61,12 @@ TSV_COLUMNS = (
     "allele_fraction",
     "af_source",
     "af_measured",
+    "ref_depth",
+    "alt_depth",
+    "counts_source",
+    "zygosity_posterior",
+    "loh_posterior",
+    "p_no_wild_type_copy",
     "chrom",
     "pos",
     "ref",
@@ -71,6 +95,103 @@ class ReportContext:
     thresholds: ZygosityThresholds = DEFAULT
     declared_ploidy: int = 2
     coverage_path: str | None = None
+    #: Bayesian posterior switches and parameters. Recorded in JSON
+    #: provenance when enabled, so a posterior can be recomputed —
+    #: or challenged — from the report alone.
+    zygosity_posterior: bool = False
+    loh_posterior: bool = False
+    posterior_priors: tuple[float, float, float] = DEFAULT_PRIORS
+    posterior_error_rate: float = DEFAULT_ERROR_RATE
+    posterior_concentration: float = DEFAULT_CONCENTRATION
+    loh_posterior_window: int | None = None
+    loh_hmm_mean_tract: int = DEFAULT_MEAN_TRACT
+    loh_hmm_residual_rate: float = DEFAULT_RESIDUAL_RATE
+    loh_hmm_posterior_threshold: float = HMM_DEFAULT_POSTERIOR_THRESHOLD
+    #: Joint buffering switches/assumptions, recorded in provenance when
+    #: enabled. See :mod:`mycoamr.zygosity.buffering`.
+    buffering: bool = False
+    buffering_loh_residual_het: float = DEFAULT_LOH_RESIDUAL_HET
+    buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED
+
+    def __post_init__(self) -> None:
+        if self.buffering:
+            if not 0.0 <= self.buffering_loh_residual_het < 1.0:
+                raise ValueError(
+                    "buffering_loh_residual_het must be in [0, 1), got "
+                    f"{self.buffering_loh_residual_het}"
+                )
+            if not 0.0 <= self.buffering_p_trans_unresolved <= 1.0:
+                raise ValueError(
+                    "buffering_p_trans_unresolved must be in [0, 1], got "
+                    f"{self.buffering_p_trans_unresolved}"
+                )
+            # Buffering consumes both posteriors; validate their
+            # parameters exactly as their own switches would.
+            object.__setattr__(
+                self,
+                "posterior_priors",
+                validate_posterior_parameters(
+                    self.posterior_priors,
+                    self.posterior_error_rate,
+                    self.posterior_concentration,
+                ),
+            )
+        if self.zygosity_posterior:
+            normalised = validate_posterior_parameters(
+                self.posterior_priors,
+                self.posterior_error_rate,
+                self.posterior_concentration,
+            )
+            object.__setattr__(self, "posterior_priors", normalised)
+        if self.loh_posterior:
+            if not 0.0 <= self.loh_hmm_residual_rate < 1.0:
+                raise ValueError(
+                    "loh_hmm_residual_rate must be in [0, 1), got "
+                    f"{self.loh_hmm_residual_rate}"
+                )
+            if not 0.0 < self.loh_hmm_posterior_threshold < 1.0:
+                raise ValueError(
+                    "loh_hmm_posterior_threshold must be in (0, 1), got "
+                    f"{self.loh_hmm_posterior_threshold}"
+                )
+            if (
+                not isinstance(self.loh_hmm_mean_tract, int)
+                or isinstance(self.loh_hmm_mean_tract, bool)
+                or self.loh_hmm_mean_tract <= 0
+            ):
+                raise ValueError(
+                    "loh_hmm_mean_tract must be a positive integer, got "
+                    f"{self.loh_hmm_mean_tract!r}"
+                )
+
+
+def _posterior_dict(
+    posterior: tuple[float, float, float] | None,
+) -> dict[str, float] | None:
+    """Structured JSON form of a zygosity posterior, rounded for stability."""
+    if posterior is None:
+        return None
+    aa, het, alt = posterior
+    return {"AA": round(aa, 6), "Aa": round(het, 6), "aa": round(alt, 6)}
+
+
+def _json_call_row(call: AnnotatedCall) -> dict:
+    """Tabular row with posteriors/counts as JSON-native values."""
+    row: dict = dict(_call_row(call))
+    row["ref_depth"] = call.variant.ref_depth
+    row["alt_depth"] = call.variant.alt_depth
+    row["zygosity_posterior"] = _posterior_dict(call.call.zygosity_posterior)
+    row["loh_posterior"] = (
+        None
+        if call.call.loh_posterior is None
+        else round(call.call.loh_posterior, 6)
+    )
+    row["p_no_wild_type_copy"] = (
+        None
+        if call.call.p_no_wild_type_copy is None
+        else round(call.call.p_no_wild_type_copy, 6)
+    )
+    return row
 
 
 def _call_row(call: AnnotatedCall) -> dict[str, str]:
@@ -87,6 +208,32 @@ def _call_row(call: AnnotatedCall) -> dict[str, str]:
         ),
         "af_source": call.variant.af_source.value,
         "af_measured": str(call.variant.af_source.is_measured).lower(),
+        "ref_depth": (
+            "" if call.variant.ref_depth is None else str(call.variant.ref_depth)
+        ),
+        "alt_depth": (
+            "" if call.variant.alt_depth is None else str(call.variant.alt_depth)
+        ),
+        "counts_source": (
+            call.variant.counts_source.value
+            if call.variant.read_counts is not None
+            else ""
+        ),
+        "zygosity_posterior": (
+            ""
+            if call.call.zygosity_posterior is None
+            else ",".join(f"{v:.6f}" for v in call.call.zygosity_posterior)
+        ),
+        "loh_posterior": (
+            ""
+            if call.call.loh_posterior is None
+            else f"{call.call.loh_posterior:.6f}"
+        ),
+        "p_no_wild_type_copy": (
+            ""
+            if call.call.p_no_wild_type_copy is None
+            else f"{call.call.p_no_wild_type_copy:.6f}"
+        ),
         "chrom": call.variant.chrom,
         "pos": str(call.variant.pos),
         "ref": call.variant.ref,
@@ -160,6 +307,7 @@ def to_dict(
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
     loh_map: LOHMap | None = None,
+    loh_hmm_report: HMMReport | None = None,
 ) -> dict:
     """Structured result, for programmatic use."""
     out: dict = {
@@ -178,10 +326,60 @@ def to_dict(
                 "source": context.thresholds.source,
             },
         },
-        "calls": [_call_row(c) for c in calls],
+        "calls": [_json_call_row(c) for c in calls],
     }
     if context.coverage_path is not None:
         out["provenance"]["coverage"] = context.coverage_path
+    if context.zygosity_posterior:
+        priors = tuple(context.posterior_priors)
+        out["provenance"]["zygosity_posterior"] = {
+            "enabled": True,
+            "priors": {"AA": priors[0], "Aa": priors[1], "aa": priors[2]},
+            "error_rate": context.posterior_error_rate,
+            "concentration": context.posterior_concentration,
+            "counts_preference": (
+                "actual retained read counts (FORMAT/AD, then "
+                "FORMAT/AO+RO, then INFO/DP4) when present; "
+                "allele_fraction x depth only as a fallback"
+            ),
+        }
+    if context.loh_posterior:
+        window_size = context.loh_posterior_window
+        if window_size is None and loh_hmm_report is not None:
+            window_size = loh_hmm_report.window_size
+        loh_posterior_block: dict = {
+            "enabled": True,
+            "model": "coverage-aware two-state Poisson HMM",
+            "window_size": window_size,
+            "mean_tract": context.loh_hmm_mean_tract,
+            "residual_rate": context.loh_hmm_residual_rate,
+            "posterior_threshold": context.loh_hmm_posterior_threshold,
+        }
+        if loh_hmm_report is not None:
+            loh_posterior_block.update(
+                {
+                    "usable": loh_hmm_report.usable,
+                    "refusal": loh_hmm_report.refusal,
+                    "caveat": loh_hmm_report.caveat,
+                    "coverage_checked": loh_hmm_report.coverage_checked,
+                    "called_bp": loh_hmm_report.called_bp,
+                    "expected_loh_bp": round(loh_hmm_report.expected_loh_bp, 6),
+                    "expected_false_bp": round(loh_hmm_report.expected_false_bp, 6),
+                }
+            )
+        out["provenance"]["loh_posterior"] = loh_posterior_block
+    if context.buffering:
+        out["provenance"]["buffering"] = {
+            "enabled": True,
+            "quantity": "P(no wild-type copy remains) per call",
+            "model": (
+                "zygosity posterior re-weighted by the LOH-mixture "
+                "genotype prior, plus heterozygous-in-trans partners "
+                "in the same gene"
+            ),
+            "loh_residual_het": context.buffering_loh_residual_het,
+            "p_trans_unresolved": context.buffering_p_trans_unresolved,
+        }
     if read_report is not None:
         out["vcf_summary"] = {
             "sites": read_report.sites,
@@ -191,6 +389,9 @@ def to_dict(
             "allele_fraction_sources": read_report.af_sources,
             "without_measured_af": read_report.no_af,
             "measured_af_coverage": round(read_report.af_coverage, 4),
+            "with_read_counts": read_report.with_read_counts,
+            "read_count_sources": read_report.read_count_sources,
+            "measured_counts_coverage": round(read_report.counts_coverage, 4),
         }
     if annotation_report is not None:
         out["annotation_summary"] = {
@@ -208,6 +409,11 @@ def to_dict(
             "systematic_ids_unmatchable": annotation_report.systematic_ids,
             "heterozygous": annotation_report.heterozygous,
             "zygosity_unknown": annotation_report.zygosity_unknown,
+            "zygosity_posterior_assessed": (
+                annotation_report.zygosity_posterior_assessed
+            ),
+            "loh_posterior_assessed": annotation_report.loh_posterior_assessed,
+            "buffering_assessed": annotation_report.buffering_assessed,
             "caveats": annotation_report.caveat_counts,
         }
     if loh_report is not None:
@@ -227,6 +433,37 @@ def to_dict(
                 for c, s_, e in merge_adjacent(
                     loh_report.candidates, loh_report.window_size
                 )
+            ],
+        }
+    if loh_hmm_report is not None:
+        out["loh_hmm"] = {
+            "usable": loh_hmm_report.usable,
+            "refusal": loh_hmm_report.refusal,
+            "caveat": loh_hmm_report.caveat,
+            "window_size": loh_hmm_report.window_size,
+            "coverage_checked": loh_hmm_report.coverage_checked,
+            "lambda_buffered": (
+                None
+                if loh_hmm_report.lambda_buffered is None
+                else round(loh_hmm_report.lambda_buffered, 6)
+            ),
+            "lambda_loh": (
+                None
+                if loh_hmm_report.lambda_loh is None
+                else round(loh_hmm_report.lambda_loh, 6)
+            ),
+            "called_bp": loh_hmm_report.called_bp,
+            "expected_loh_bp": round(loh_hmm_report.expected_loh_bp, 6),
+            "expected_false_bp": round(loh_hmm_report.expected_false_bp, 6),
+            "tracts": [
+                {
+                    "chrom": c.chrom,
+                    "start": c.start,
+                    "end": c.end,
+                    "windows": c.windows,
+                    "mean_posterior": round(c.mean_posterior, 6),
+                }
+                for c in loh_hmm_report.candidates
             ],
         }
     if phase_report is not None:
@@ -280,11 +517,12 @@ def to_json(
     phase_report: PhaseReport | None = None,
     indent: int = 2,
     loh_map: LOHMap | None = None,
+    loh_hmm_report: HMMReport | None = None,
 ) -> str:
     return json.dumps(
         to_dict(
             calls, context, read_report, annotation_report, loh_report,
-            phase_report, loh_map,
+            phase_report, loh_map, loh_hmm_report=loh_hmm_report,
         ),
         indent=indent,
     )
@@ -297,6 +535,8 @@ def _limitations(
     loh_report: LOHReport | None = None,
     phase_report: PhaseReport | None = None,
     loh_map: LOHMap | None = None,
+    context: ReportContext | None = None,
+    loh_hmm_report: HMMReport | None = None,
 ) -> list[str]:
     """Statements about what this result cannot support.
 
@@ -345,6 +585,38 @@ def _limitations(
                 f"{annotation_report.zygosity_unknown} call(s) have unknown "
                 f"zygosity. In a diploid this usually means a collapsed "
                 f"genotype or absent allelic depths."
+            )
+
+    if (
+        context is not None
+        and context.zygosity_posterior
+        and calls
+        and all(c.call.zygosity_posterior is None for c in calls)
+    ):
+        out.append(
+            "Zygosity posterior was requested but no call carries "
+            "one (usable read counts in a diploid species are "
+            "required), so every zygosity_posterior is missing "
+            "rather than a prior dressed up as a measurement."
+        )
+    if loh_hmm_report is not None and not loh_hmm_report.usable:
+        out.append(
+            f"LOH posterior was not assessed: {loh_hmm_report.refusal}."
+        )
+    if context is not None and context.buffering and calls:
+        if all(c.call.p_no_wild_type_copy is None for c in calls):
+            out.append(
+                "P(no wild-type copy) was requested but no call carried "
+                "usable read counts, so every value is missing rather "
+                "than a prior dressed up as a measurement."
+            )
+        else:
+            out.append(
+                "P(no wild-type copy) combines the genotype posterior "
+                "with the LOH posterior as a prior and with phase; "
+                "where phase is unresolved its value rests on the "
+                "stated trans prior, and where LOH was not assessed "
+                "it rests on the genotype posterior alone."
             )
 
     het_matched = [
@@ -417,6 +689,7 @@ def to_text(
     phase_report: PhaseReport | None = None,
     width: int = 78,
     loh_map: LOHMap | None = None,
+    loh_hmm_report: HMMReport | None = None,
 ) -> str:
     """Human-readable report."""
     rule = "=" * width
@@ -439,6 +712,30 @@ def to_text(
         ),
         f"                   {context.thresholds.source}",
     ]
+    if context.zygosity_posterior:
+        priors = tuple(context.posterior_priors)
+        lines.append(
+            f"zygosity posterior : priors AA/Aa/aa "
+            f"{priors[0]}/{priors[1]}/{priors[2]}, "
+            f"error_rate {context.posterior_error_rate}, "
+            f"concentration {context.posterior_concentration}"
+        )
+    if context.loh_posterior:
+        window = context.loh_posterior_window
+        if window is None and loh_hmm_report is not None:
+            window = loh_hmm_report.window_size
+        lines.append(
+            f"loh posterior (HMM): window {window} bp, mean tract "
+            f"{context.loh_hmm_mean_tract} bp, residual rate "
+            f"{context.loh_hmm_residual_rate}, threshold "
+            f"{context.loh_hmm_posterior_threshold}"
+        )
+    if context.buffering:
+        lines.append(
+            "buffering           : P(no wild-type copy) per call; "
+            f"LOH residual het {context.buffering_loh_residual_het}, "
+            f"trans-if-unphased {context.buffering_p_trans_unresolved}"
+        )
 
     if read_report is not None:
         lines += [
@@ -471,6 +768,9 @@ def to_text(
             f"  skipped, gene not of interest   : {a.gene_not_in_database}",
             f"  no protein consequence          : {a.no_consequence}",
             f"  systematic ids (unmatchable)    : {a.systematic_ids}",
+            f"  zygosity posterior assessed     : {a.zygosity_posterior_assessed}",
+            f"  loh posterior assessed          : {a.loh_posterior_assessed}",
+            f"  P(no wild-type copy) assessed   : {a.buffering_assessed}",
         ]
 
     if phase_report is not None and phase_report.compound_genes:
@@ -525,6 +825,25 @@ def to_text(
             if len(tracts) > 20:
                 lines.append(f"      ... and {len(tracts) - 20} more")
 
+    if loh_hmm_report is not None:
+        lines += ["", thin, "LOH POSTERIOR (HMM)", thin]
+        if not loh_hmm_report.usable:
+            lines.append(f"  not assessed: {loh_hmm_report.refusal}")
+        else:
+            lines.append(f"  {loh_hmm_report.summary}")
+            if loh_hmm_report.caveat:
+                lines.append(f"  caveat: {loh_hmm_report.caveat}")
+            lines.append(f"  tracts: {len(loh_hmm_report.candidates)}")
+            for cand in loh_hmm_report.candidates[:20]:
+                lines.append(
+                    f"      {cand.chrom}:{cand.start}-{cand.end}  "
+                    f"({cand.bp:,} bp, mean posterior {cand.mean_posterior:.3f})"
+                )
+            if len(loh_hmm_report.candidates) > 20:
+                lines.append(
+                    f"      ... and {len(loh_hmm_report.candidates) - 20} more"
+                )
+
     exposures = _exposures(calls, read_report, loh_map)
     if exposures:
         lines += ["", thin, "LOH EXPOSURE", thin]
@@ -572,6 +891,27 @@ def to_text(
             f"{call.zygosity.value}  AF={af} ({call.variant.af_source.value})"
         )
         lines.append(header)
+        if call.call.zygosity_posterior is not None:
+            aa_p, het_p, alt_p = call.call.zygosity_posterior
+            counts = call.variant.read_counts
+            if counts is not None:
+                forward = (
+                    f"counts {counts[0]} ref + {counts[1]} alt "
+                    f"({call.variant.counts_source.value})"
+                )
+            else:
+                forward = "allele fraction x depth fallback"
+            lines.append(
+                f"         zygosity posterior AA/Aa/aa "
+                f"{aa_p:.3f}/{het_p:.3f}/{alt_p:.3f} ({forward})"
+            )
+        if call.call.loh_posterior is not None:
+            lines.append(f"         LOH posterior {call.call.loh_posterior:.3f}")
+        if call.call.p_no_wild_type_copy is not None:
+            lines.append(
+                f"         P(no wild-type copy) "
+                f"{call.call.p_no_wild_type_copy:.3f}"
+            )
         if gene.upper() != call.call.gene.strip().upper():
             lines.append(f"         called as {call.call.gene}")
         best = call.best_evidence
@@ -593,7 +933,7 @@ def to_text(
 
     limitations = _limitations(
         read_report, annotation_report, calls, loh_report, phase_report,
-        loh_map,
+        loh_map, context=context, loh_hmm_report=loh_hmm_report,
     )
     lines += [thin, "WHAT THIS RESULT DOES NOT SHOW", thin]
     for item in limitations:

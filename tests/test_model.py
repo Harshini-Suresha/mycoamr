@@ -70,6 +70,40 @@ class TestCall:
         assert call.is_novel
         assert call.phenotypes == set()
 
+    def test_posterior_fields_are_carried_and_validated(self):
+        call = Call(
+            gene="ERG11",
+            mutation=Substitution("Y", 132, "F"),
+            zygosity=Zygosity.HETEROZYGOUS,
+            allele_fraction=0.5,
+            zygosity_posterior=[0.1, 0.8, 0.1],
+            loh_posterior=0.25,
+        )
+        assert call.zygosity_posterior == (0.1, 0.8, 0.1)
+        assert call.loh_posterior == 0.25
+
+        bare = Call(
+            gene="ERG11",
+            mutation=Substitution("Y", 132, "F"),
+            zygosity=Zygosity.HETEROZYGOUS,
+            allele_fraction=0.5,
+        )
+        assert bare.zygosity_posterior is None
+        assert bare.loh_posterior is None
+
+        with pytest.raises(ValueError, match="sum to 1"):
+            Call(
+                gene="ERG11", mutation=Substitution("Y", 132, "F"),
+                zygosity=Zygosity.HETEROZYGOUS, allele_fraction=0.5,
+                zygosity_posterior=(0.5, 0.5, 0.5),
+            )
+        with pytest.raises(ValueError, match="loh_posterior"):
+            Call(
+                gene="ERG11", mutation=Substitution("Y", 132, "F"),
+                zygosity=Zygosity.HETEROZYGOUS, allele_fraction=0.5,
+                loh_posterior=1.5,
+            )
+
     def test_conflicting_sources_are_reported_not_resolved(self):
         call = Call(
             gene="ERG11",

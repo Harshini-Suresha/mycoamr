@@ -152,6 +152,16 @@ def _series_row(member: Series, analyses: dict[str, SampleAnalysis]) -> dict[str
             "baseline_unbuffered": bm.unbuffered,
             "endpoint_unbuffered": em.unbuffered,
             "unbuffered_delta": em.unbuffered - bm.unbuffered,
+            "baseline_expected_unbuffered": bm.expected_unbuffered,
+            "endpoint_expected_unbuffered": em.expected_unbuffered,
+            "expected_unbuffered_delta": (
+                em.expected_unbuffered - bm.expected_unbuffered
+                if bm.expected_unbuffered is not None
+                and em.expected_unbuffered is not None
+                else None
+            ),
+            "baseline_buffering_n_assessed": bm.buffering_n_assessed,
+            "endpoint_buffering_n_assessed": em.buffering_n_assessed,
             "baseline_loh_bp": bm.loh_bp,
             "endpoint_loh_bp": em.loh_bp,
             "loh_delta_bp": (
@@ -292,6 +302,21 @@ def build_report(
         and (r.get("baseline_coverage") or 0) >= min_coverage
         and (r.get("endpoint_coverage") or 0) >= min_coverage
     ]
+    # Probabilistic sensitivity (ANALYSIS_PLAN.md v1.2): expected
+    # unbuffered delta from the joint P(no wild-type copy), beside the
+    # pre-registered hard-count primary. Not in the BH family.
+    expected_pairs = [
+        (math.log2(r["mic_fold_change"]), r["expected_unbuffered_delta"])
+        for r in complete
+        if r["mic_fold_change"]
+        and r["mic_fold_change"] > 0
+        and r.get("expected_unbuffered_delta") is not None
+    ]
+    expected_delta_by_series = {
+        row["patient"]: row["expected_unbuffered_delta"]
+        for row in complete
+        if row.get("expected_unbuffered_delta") is not None
+    }
     secondary = {name: _correlate(pairs) for name, pairs in secondary_pairs.items()}
     hmm_delta = {
         row["patient"]: row["loh_hmm_delta_bp"]
@@ -346,6 +371,21 @@ def build_report(
         "secondary": secondary,
         "sensitivity": {
             "primary_excluding_low_coverage": _correlate(sensitivity_pairs),
+            "buffering_probabilistic": {
+                "label": "not pre-registered (ANALYSIS_PLAN.md v1.2)",
+                "endpoint": (
+                    "expected_unbuffered_delta vs log2(MIC fold change)"
+                ),
+                **_correlate(expected_pairs),
+                "series": expected_delta_by_series,
+                "note": (
+                    "Per-variant P(no wild-type copy) from "
+                    "mycoamr.zygosity.buffering, summed per isolate. "
+                    "Reported beside the pre-registered hard unbuffered "
+                    "count; it does not replace the primary endpoint and "
+                    "is not part of the BH family."
+                ),
+            },
             "loh_hmm": {
                 "label": "not pre-registered",
                 "note": (
@@ -453,6 +493,22 @@ def render_markdown(report: dict[str, Any]) -> str:
         (f"- n = {sensitivity['n']}, rho = {_fmt(sensitivity['rho'])}, "
         f"p = {_fmt(sensitivity['p'], 4)}, CI = {sensitivity['ci'] or '—'}"),
     ]
+
+    buffering = report["sensitivity"].get("buffering_probabilistic")
+    if buffering is not None:
+        lines += [
+            "",
+            "## Sensitivity: probabilistic buffering (not pre-registered)",
+            "",
+            (
+                f"- n = {buffering['n']}, rho = {_fmt(buffering['rho'])}, "
+                f"p = {_fmt(buffering['p'], 4)}, "
+                f"CI = {buffering['ci'] or '—'}"
+            ),
+        ]
+        for patient, delta in buffering.get("series", {}).items():
+            lines.append(f"- {patient}: Δexpected unbuffered = {_fmt(delta)}")
+        lines += ["", f"_{buffering['note']}_"]
 
     hmm = report["sensitivity"].get("loh_hmm")
     if hmm is not None:

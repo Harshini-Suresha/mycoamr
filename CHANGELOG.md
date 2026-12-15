@@ -15,6 +15,40 @@ unstable.
 
 ### Added
 
+- `mycoamr.zygosity.buffering` — the joint quantity the buffering thesis
+  needs: per-variant **P(no wild-type copy remains)**, combining the
+  beta-binomial genotype posterior, the LOH HMM posterior as a genotype
+  prior (a duplicated haplotype turns a heterozygous site AA or aa), and
+  phase with same-gene partners (in trans removes the last copy; unresolved
+  phase contributes a stated 0.5 trans prior). It is deliberately *not* a
+  product of the three ingredients: a confident hom-alt call is unbuffered
+  at P(LOH)=0, and deep heterozygous counts are not overridden by a tract
+  prior. Carried on every call as `p_no_wild_type_copy` when buffering is
+  requested (`annotate(..., buffering=True)`, `annotate_vcf(...,
+  buffering=True)`, CLI `--buffering`), with its two assumptions in
+  provenance; summed per isolate it is the expected unbuffered count
+  reported as a labelled sensitivity beside the pre-registered hard count
+  (ANALYSIS_PLAN.md v1.2).
+- Extended dosage posterior in `mycoamr.zygosity.posterior` —
+  `posterior_from_counts_extended`, `posterior_from_multiallelic_counts`,
+  `dosage_states`, `DosageState`/`DosagePosterior` and
+  `dosage_posterior_for_variant`. The three-state posterior was
+  conditional on diploid biallelic genotypes, so a ~10% minor-population
+  site read as confident hom-ref and a triploid 1/3 site as confident
+  het. The extended model adds copy-number dosage states (1/3, 2/3,
+  quarters; haploid via `copy_numbers=(1,)`, where no het state exists),
+  subclonal minor-alt/minor-ref fraction states, and a
+  Dirichlet-multinomial over full per-allele count vectors for
+  multiallelic sites instead of summed alt depths. States sharing an
+  expected fraction across copy numbers are merged rather than split by
+  prior. The legacy three-state default (and its calibration) is
+  unchanged and reproducible from the extended API with
+  `copy_numbers=(2,)`, `include_subclonal=False`, legacy priors.
+- `examples/bayes_zyg_loh.py --dosage` — emits the extended posterior
+  in `ZYG_PROB` (copy numbers from `--ploidy`/`--copy-numbers`,
+  `--no-subclonal` to drop the fraction states). Legacy mode no longer
+  sums alt depths at multiallelic sites (`ZYG_PROB=.` there) and emits
+  `.` for haploid samples instead of a diploid posterior.
 - `examples/phase_recovery.py` — scores a read-backed phased VCF gene by
   gene against its unphased input: which compound-heterozygous genes became
   cis, which stayed unresolved because one pair lies beyond the fragment
@@ -143,8 +177,11 @@ not exist:
 - Read-backed phasing reaches only as far as the fragment length. Pairs
   further apart than the library's 90th-percentile insert size cannot be
   phased from short reads at all.
-- Aneuploidy and copy number are not modelled. For *C. neoformans* that
-  excludes more than half of FungAMR's content for the species.
+- Aneuploidy and copy number are modelled only at the level of a single
+  site's read counts (the extended dosage posterior). Copy number is not
+  inferred per chromosome or carried into LOH scanning or annotation;
+  for *C. neoformans* the species-level aneuploidy records in FungAMR
+  are still excluded from gene-level matching.
 - Tolerance, as distinct from resistance, is not modelled.
 - Promoter and non-coding variants are recognised but not interpreted; see
   `notes/source-findings.md`.

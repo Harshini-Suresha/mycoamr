@@ -45,6 +45,19 @@ mycoamr_python_version <- function() {
 #'   \code{"depth"}.
 #' @param loh_window Optional LOH window size in bases.
 #' @param phase Analyse compound heterozygosity using phase in the VCF.
+#' @param zygosity_posterior Attach the beta-binomial zygosity posterior
+#'   \code{P(AA), P(Aa), P(aa)} to every call, from retained read counts.
+#' @param loh_posterior Attach the coverage-aware LOH HMM posterior
+#'   \code{P(LOH)} to every call. \code{loh_window} and
+#'   \code{coverage_path} may be supplied with this alone.
+#' @param posterior_priors Zygosity posterior priors for (AA, Aa, aa).
+#' @param posterior_error_rate Alt fraction expected at a hom site.
+#' @param posterior_concentration Beta-binomial concentration.
+#' @param loh_hmm_mean_tract LOH HMM prior mean tract length in bases.
+#' @param loh_hmm_residual_rate LOH HMM heterozygosity rate relative to
+#'   buffered state.
+#' @param loh_hmm_posterior_threshold LOH HMM posterior needed to call
+#'   a tract.
 #'
 #' @return A named R list with calls, reports, and provenance. LOH and
 #'   compound-heterozygosity sections are present when requested.
@@ -65,7 +78,15 @@ annotate_vcf <- function(vcf_path,
                          coverage_path = NULL,
                          coverage_format = c("auto", "bed", "depth"),
                          loh_window = NULL,
-                         phase = FALSE) {
+                         phase = FALSE,
+                         zygosity_posterior = FALSE,
+                         loh_posterior = FALSE,
+                         posterior_priors = c(0.6, 0.3, 0.1),
+                         posterior_error_rate = 0.01,
+                         posterior_concentration = 20,
+                         loh_hmm_mean_tract = 1000000L,
+                         loh_hmm_residual_rate = 0.02,
+                         loh_hmm_posterior_threshold = 0.8) {
   if (!file.exists(vcf_path)) {
     stop("vcf_path does not exist: ", vcf_path)
   }
@@ -84,7 +105,8 @@ annotate_vcf <- function(vcf_path,
        !nzchar(trimws(database_release)))) {
     stop("database_release must be one non-empty string when provided")
   }
-  for (name in c("pass_only", "allow_info_af", "all_genes", "loh", "phase")) {
+  for (name in c("pass_only", "allow_info_af", "all_genes", "loh", "phase",
+                 "zygosity_posterior", "loh_posterior")) {
     value <- get(name)
     if (!is.logical(value) || length(value) != 1L || is.na(value)) {
       stop(name, " must be TRUE or FALSE")
@@ -94,8 +116,8 @@ annotate_vcf <- function(vcf_path,
   if (!is.null(coverage_path) && !file.exists(coverage_path)) {
     stop("coverage_path does not exist: ", coverage_path)
   }
-  if (!is.null(coverage_path) && !loh) {
-    stop("coverage_path requires loh = TRUE")
+  if (!is.null(coverage_path) && !loh && !loh_posterior) {
+    stop("coverage_path requires loh = TRUE or loh_posterior = TRUE")
   }
   if (!is.null(loh_window) &&
       (!is.numeric(loh_window) ||
@@ -106,8 +128,53 @@ annotate_vcf <- function(vcf_path,
        loh_window <= 0)) {
     stop("loh_window must be a positive integer")
   }
-  if (!is.null(loh_window) && !loh) {
-    stop("loh_window requires loh = TRUE")
+  if (!is.null(loh_window) && !loh && !loh_posterior) {
+    stop("loh_window requires loh = TRUE or loh_posterior = TRUE")
+  }
+  if (length(posterior_priors) != 3L ||
+      !is.numeric(posterior_priors) ||
+      any(is.na(posterior_priors)) ||
+      any(!is.finite(posterior_priors)) ||
+      any(posterior_priors < 0) ||
+      sum(posterior_priors) <= 0) {
+    stop("posterior_priors must be 3 finite non-negative numbers summing above zero")
+  }
+  if (length(posterior_error_rate) != 1L ||
+      !is.numeric(posterior_error_rate) ||
+      is.na(posterior_error_rate) ||
+      !is.finite(posterior_error_rate) ||
+      posterior_error_rate <= 0 || posterior_error_rate >= 0.5) {
+    stop("posterior_error_rate must be in (0, 0.5)")
+  }
+  if (length(posterior_concentration) != 1L ||
+      !is.numeric(posterior_concentration) ||
+      is.na(posterior_concentration) ||
+      !is.finite(posterior_concentration) ||
+      posterior_concentration <= 0) {
+    stop("posterior_concentration must be positive")
+  }
+  if (length(loh_hmm_mean_tract) != 1L ||
+      !is.numeric(loh_hmm_mean_tract) ||
+      is.na(loh_hmm_mean_tract) ||
+      !is.finite(loh_hmm_mean_tract) ||
+      loh_hmm_mean_tract != as.integer(loh_hmm_mean_tract) ||
+      loh_hmm_mean_tract <= 0) {
+    stop("loh_hmm_mean_tract must be a positive integer")
+  }
+  if (length(loh_hmm_residual_rate) != 1L ||
+      !is.numeric(loh_hmm_residual_rate) ||
+      is.na(loh_hmm_residual_rate) ||
+      !is.finite(loh_hmm_residual_rate) ||
+      loh_hmm_residual_rate < 0 || loh_hmm_residual_rate >= 1) {
+    stop("loh_hmm_residual_rate must be in [0, 1)")
+  }
+  if (length(loh_hmm_posterior_threshold) != 1L ||
+      !is.numeric(loh_hmm_posterior_threshold) ||
+      is.na(loh_hmm_posterior_threshold) ||
+      !is.finite(loh_hmm_posterior_threshold) ||
+      loh_hmm_posterior_threshold <= 0 ||
+      loh_hmm_posterior_threshold >= 1) {
+    stop("loh_hmm_posterior_threshold must be in (0, 1)")
   }
   if (!is.null(thresholds) &&
       (!is.character(thresholds) ||
@@ -134,7 +201,15 @@ annotate_vcf <- function(vcf_path,
     coverage_path = coverage_path,
     coverage_format = coverage_format,
     loh_window = loh_window,
-    phase = phase
+    phase = phase,
+    zygosity_posterior = zygosity_posterior,
+    loh_posterior = loh_posterior,
+    posterior_priors = posterior_priors,
+    posterior_error_rate = posterior_error_rate,
+    posterior_concentration = posterior_concentration,
+    loh_hmm_mean_tract = as.integer(loh_hmm_mean_tract),
+    loh_hmm_residual_rate = loh_hmm_residual_rate,
+    loh_hmm_posterior_threshold = loh_hmm_posterior_threshold
   )
   reticulate::py_to_r(result)
 }
