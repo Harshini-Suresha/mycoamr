@@ -1,11 +1,11 @@
 {
- "id": "harshinisuresha/mycoamr-matched-substitution-call-1",
+ "id": "harshinisuresha/mycoamr-matched-substitution-calling-1",
  "title": "mycoamr matched-substitution calling 1",
  "code_file": "matched_substitution_call.ipynb",
  "language": "python",
  "kernel_type": "notebook",
  "is_private": true,
- "enable_gpu": true,
+ "enable_gpu": false,
  "enable_internet": true,
  "dataset_sources": [
   "harshinisuresha/calb-sc5314-reference"
