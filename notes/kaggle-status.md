@@ -162,3 +162,64 @@ exactly the kind of favourable post-hoc adjustment this project avoids
 elsewhere. The discrepancy is recorded; the accession-to-strain mapping
 should be checked against Table 2 first, and only then should any label
 move.
+
+### Resolved: the deposited DSY289 is not the paper's DSY289
+
+Both sides of the mapping were checked and the labels are **not** wrong.
+
+- **ENA agrees with the manifest.** In PRJNA1264048, `SRR33615171` carries
+  `sample_alias = DSY289` and `sample_title = DSY289`. (Every run in that
+  project reports `strain = SC5314`, which is a submission artefact -- the
+  species reference strain pasted into the strain field -- so the alias and
+  title are the identifying fields.)
+- **The paper agrees with the truth labels.** Coste et al. 2007 state that
+  in group B "ERG11 alleles were homozygous for the S405F substitution;
+  however, an additional homozygous substitution (Y132H) was present in
+  ERG11 from DSY289".
+
+So paper and labels agree, and the sequence disagrees with both. At the
+S405F position (NC_032093.1:148488, the site called in all three group C
+isolates) **DSY289 has no variant at all** -- it is reference there. Its
+ERG11 missense calls are G464S, G450E, G129A and D116E; nothing at codon
+132, and nothing at 405.
+
+That is a strain identity problem in the deposit, not a detection failure
+and not a label error: the material sequenced in 2025 under the name DSY289
+is not the isolate described in 2007. Eighteen years of stock handling is
+the obvious candidate. The truth rows should therefore be **excluded as
+unverifiable for this accession** rather than scored or relabelled, and that
+is a different action from the "probably mislabelled" guess recorded above,
+which was wrong about where the error sat.
+
+Note the library was not at fault in either direction: it found G464S (106
+FungAMR records, confidence 8) and G450E (76 records, confidence 8) in an
+isolate at FLC >128, which is a coherent resistance genotype.
+
+### Group C independently reproduces the buffering pattern
+
+The more valuable result. All three group C isolates carry ERG11 S405F at
+the same site, and they differ only in zygosity:
+
+| strain | genotype | depth | allele depths | allele fraction | FLC MIC |
+|---|---|---:|---|---:|---:|
+| DSY2321 | **0/1 het** | 80 | 38 ref, 42 alt | 0.52 | **0.25** |
+| DSY2322 | **1/1 hom** | 90 | 2 ref, 88 alt | 0.98 | **16** |
+| DSY2323 | **1/1 hom** | 114 | 0 ref, 114 alt | 1.00 | **32** |
+
+Same substitution, same patient series, same locus: heterozygous and the
+isolate is susceptible, homozygous and it is resistant, with a 64- to
+128-fold MIC difference. DSY2323 carried `homozygous_by_loh`, naming the
+mechanism.
+
+This is the central claim of the package holding in a cohort it was never
+tuned on, and at a single locus where the substitution is held constant so
+variant burden cannot explain it. It is also why DSY2321 scored FP: it does
+carry S405F, and the asserted-resistance label for it is 0 because the
+paper treats it as susceptible. The call fired `conflicting_evidence` and
+`heterozygous_evidence_gap`, which is the correct behaviour -- but a
+zygosity-blind tool would simply have called S405F present and been wrong
+about the phenotype.
+
+Worth noting for the manuscript: this is a cleaner demonstration of the
+buffering thesis than the Ford primary endpoint, because it is
+within-locus. It is three isolates, so it illustrates rather than measures.
