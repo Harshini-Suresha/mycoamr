@@ -60,6 +60,17 @@ call-variants binaries/models are absent from the package. Run DeepVariant
 on Linux x86_64 (native, Docker, or a Kaggle kernel) and re-run the script
 per isolate to add `primary_vs_deepvariant` to the summary.
 
+GATK 4.6.2.0 HaplotypeCaller was run locally (JDK 17, panel intervals
+only: `data/validation/panel_intervals.bed`, 14 panel genes ±2 kb) on the
+four retained BAMs plus SC5314, alongside FreeBayes in the same
+intervals; see `orthogonal_panel/summary.md`. Pooled exact-genotype
+agreement on shared sites: primary-vs-GATK 0.9997 (2,920 shared sites),
+primary-vs-FreeBayes 0.9995, FreeBayes-vs-GATK 0.9995; AF Spearman
+0.88–0.99 across isolates, whose panel-region primary heterozygous
+counts span 303–822. Whole-genome GATK and DeepVariant remain the
+outstanding orthogonal checks; the panel scope is the clinically
+relevant region set and is stated wherever these numbers are cited.
+
 ## `fungar/`
 
 `examples/compare_fungar.py` compares saved FUNGAR v2.0.3 output with mycoamr
@@ -322,3 +333,50 @@ not independent population-level validation.
 The real-data build of *C. albicans* SC5314 (`SRR1635038`) described in the
 main README. `sc5314-build.log` records the run: 25.8x mean depth, 85,217 raw
 variant calls, 79,677 PASS, and 37,756 records carrying a consequence.
+
+## `truth_report_expanded.md`, `truth_report_expanded.json`
+
+Same evaluator as `truth_report_complete`, with the expanded
+`data/truth_set.tsv` (49 rows: the original 14, 34 Ford LOH-map
+chromosome-presence labels, and one Scott *ERG251* label) run over all
+42 cohort VCF directories plus SC5314. Result: 48 evaluated, 1 skipped
+(the Scott isolate, whose VCF does not exist yet). Variant labels are
+unchanged (TP/FP/FN/TN 2/0/0/4; the six-label limit above still stands —
+LOH labels are isolate-level, not variant labels). All 34 Ford-positive
+`loh_chr3`/`loh_chr5` labels are exact. Only positives are labelled, by
+design: Ford's map lists LOH *events* relative to each series progenitor,
+so an unlisted chromosome does not assert an absent tract (under an
+earlier both-polarity version, every one of the 36 disagreements was
+expected=0/actual=1 — shared background tracts correctly called by the
+absolute scan). See `examples/build_ford_loh_truth.py`.
+
+## Scott et al. 2026 replication (`scott_bulk_replication.*`)
+
+`examples/build_scott2026_manifest.py` builds `data/scott2026_cohort.tsv`
+(101 isolates, 55 cases) from Supplementary Table S1;
+`examples/scott_replication_protocol.md` pre-registers the per-variant
+buffering-vs-SMG analysis before any mycoamr run on a Scott isolate
+(calling pending; the manifest and protocol are the completed parts).
+`examples/scott_bulk_replication.py` recomputes Scott et al.'s bulk
+heterozygosity-vs-SMG correlations from their published values: Chr1
+Pearson r = -0.251 (published -0.25), genome-wide rho = -0.077,
+p = 0.48 (n = 87 excluding isolate 120). Fluconazole MIC50 is 0.5 mg/L
+for 100/101 isolates, so no MIC endpoint exists in this cohort; SMG
+(tolerance) is the replication phenotype, kept separate from MIC.
+
+## `fungar_benchmark.md`, `fungar_benchmark.json`
+
+`examples/fungar_benchmark_report.py` aggregates the saved eight-isolate
+FUNGAR comparison under `fungar_benchmark_protocol.md` (SHA-256 recorded
+in the report). Pooled concordance: 39 of 43 FUNGAR loci shared, 4
+FUNGAR-only, 8 mycoamr-only in FUNGAR-reported genes. Accuracy is
+reported only on the four labelled locus-isolate combinations (both
+tools TP2/TN2), with no general performance claim for either tool.
+
+## `trans_search.md`, `trans_search.json`
+
+`examples/search_trans_cases.py` scanned 43 unique local isolates
+(42 Ford cohort + SC5314, phased rewrites preferred): 7 compound-
+heterozygous panel genes resolved cis, 178 unresolved, **0 trans**.
+Prediction 2 therefore remains untested rather than refuted; closing it
+needs long-read-phased data, on which this script can be re-run as-is.

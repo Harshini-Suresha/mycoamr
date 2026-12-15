@@ -15,6 +15,23 @@ unstable (pre-release).
 
 ### Added
 
+- Validation expansion (2026-12-15): Ford et al. LOH-map chromosome-presence
+  truth labels (`loh_chr3`/`loh_chr5` isolate metrics in
+  `mycoamr.benchmark.truth`, positives-only, 34 labels;
+  `examples/build_ford_loh_truth.py`), the Scott et al. 2026 cohort
+  manifest and bulk replication (`data/scott2026_cohort.tsv`,
+  `examples/build_scott2026_manifest.py`, `examples/scott_bulk_replication.py`)
+  with a pre-registered per-variant SMG protocol
+  (`data/validation/scott_replication_protocol.md`), a FUNGAR benchmark
+  protocol and report (`data/validation/fungar_benchmark_protocol.md`,
+  `examples/fungar_benchmark_report.py`), a natural-trans search across
+  all local VCFs (`examples/search_trans_cases.py`; 43 isolates, 0 trans),
+  panel-interval support in `examples/orthogonal_validation.py`
+  (`--intervals`) with `examples/make_panel_intervals.py`, and a local
+  resumable atlas continuation runner (`examples/run_atlas_continuation.py`)
+  replicating the Kaggle kernels' pipeline exactly. Priority language
+  ("first" claims) removed from STRATEGY.md and the draft specification;
+  contributions are stated in bounded form throughout.
 - `mycoamr.zygosity.buffering` — the joint quantity the buffering thesis
   needs: per-variant **P(no wild-type copy remains)**, combining the
   beta-binomial genotype posterior, the LOH HMM posterior as a genotype

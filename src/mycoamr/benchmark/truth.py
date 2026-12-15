@@ -96,6 +96,16 @@ class Observed:
     calls: tuple[CallView, ...] = ()
     resistance_matches: int = 0
     unbuffered: int = 0
+    #: Any LOH tract on chromosome 3 (NC_032091.1) in the absolute scan,
+    #: as 1/0, or None when LOH was not assessed (coverage gate /
+    #: refusal). Truth rows exist only for isolates Ford et al. list a
+    #: chr3 LOH *event* for (relative to the series progenitor), because
+    #: their map does not assert absolute absence for unlisted isolates;
+    #: scoring expected=0 rows would penalise correct calls of shared
+    #: background tracts. See ``examples/build_ford_loh_truth.py``.
+    loh_chr3: int | None = None
+    #: Any LOH tract on chromosome 5 (NC_032093.1); see ``loh_chr3``.
+    loh_chr5: int | None = None
 
 
 @dataclass

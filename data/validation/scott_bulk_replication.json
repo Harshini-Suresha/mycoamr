@@ -1,0 +1,62 @@
+{
+  "source_manifest": "data/scott2026_cohort.tsv",
+  "n_isolates_total": 101,
+  "n_with_numeric_smg_excluding_isolate_120": 87,
+  "excluded": "isolate 120 (SMG scale anomaly in source; rank would be top regardless)",
+  "seed": 20261215,
+  "protocol_sha256": "bdf7be53d1c79296e6750c4f5ba9f5dc1c3daf3e6176ebe3c7c0d14c8f31a6d4",
+  "results": [
+    {
+      "target": "genome",
+      "column": "genome_heterozygosity_pct",
+      "n": 87,
+      "pearson_r": 0.021117646500393952,
+      "spearman_rho": -0.07748855812943982,
+      "spearman_bootstrap_ci95": [
+        -0.29132548227731503,
+        0.14094161976810973
+      ],
+      "spearman_permutation_p": 0.47685231476852313,
+      "published_preprint": "no genome-wide correlation reported"
+    },
+    {
+      "target": "Chr1",
+      "column": "chr1_heterozygosity_pct",
+      "n": 87,
+      "pearson_r": -0.2509957096010947,
+      "spearman_rho": -0.24709566912690917,
+      "spearman_bootstrap_ci95": [
+        -0.43753507005607606,
+        -0.03406163521810561
+      ],
+      "spearman_permutation_p": 0.0201979802019798,
+      "published_preprint": "r = -0.25, p = 0.033"
+    },
+    {
+      "target": "Chr3",
+      "column": "chr3_heterozygosity_pct",
+      "n": 87,
+      "pearson_r": -0.2348953912629933,
+      "spearman_rho": -0.19771746354206887,
+      "spearman_bootstrap_ci95": [
+        -0.39370310538347925,
+        0.005893342324581404
+      ],
+      "spearman_permutation_p": 0.0715928407159284,
+      "published_preprint": "r = -0.28, p = 0.016"
+    },
+    {
+      "target": "Chr4",
+      "column": "chr4_heterozygosity_pct",
+      "n": 87,
+      "pearson_r": 0.2941971064901111,
+      "spearman_rho": 0.2622699389944715,
+      "spearman_bootstrap_ci95": [
+        0.04405060691059178,
+        0.46242378633609016
+      ],
+      "spearman_permutation_p": 0.012898710128987101,
+      "published_preprint": "r = +0.35, p = 0.003"
+    }
+  ]
+}

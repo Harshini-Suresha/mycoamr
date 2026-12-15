@@ -40,3 +40,5 @@ data/reference/calb.fa.bwt
 data/reference/calb.fa.fai
 data/reference/calb.fa.pac
 data/reference/calb.fa.sa
+!data/scott2026_cohort.tsv
+!data/ford2015_cohort.tsv

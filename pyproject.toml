@@ -32,6 +32,8 @@ dev = [
     "mypy",
     "build>=1.2",
     "twine>=5",
+    # Only for the truth/cohort manifest builders in examples/.
+    "openpyxl>=3.1",
 ]
 # The mixed-effects model is the only optional analysis dependency; Spearman,
 # bootstrap, permutation and BH are implemented without SciPy.

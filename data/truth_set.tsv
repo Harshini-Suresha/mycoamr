@@ -13,3 +13,38 @@ SRR1544598	42	isolate			resistance_matches	2	notes/source-findings.md §16.1	sta
 SRR1544616	42	isolate			resistance_matches	2	notes/source-findings.md §16.1	stable resistant lineage	
 SRR1544598	42	isolate			unbuffered	1	notes/source-findings.md §16.1	unbuffered_after 1	
 SRR1544616	42	isolate			unbuffered	1	notes/source-findings.md §16.1	unbuffered_after 1	
+SRR33436583	120	variant	ERG251	W145*	asserted_resistance	0	Scott et al. 2026 (doi:10.1099/mgen.0.001659)	heterozygous tolerance allele, functionally validated by complementation in that study; panel-novel, not a resistance assertion. Presence/zygosity assessed under data/validation/scott_replication_protocol.md endpoint 5; this row scores only that no resistance is asserted	Fluconazole
+SRR1548198	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548199	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548201	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548200	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548205	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548207	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548209	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548320	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1548333	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1553997	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1553997	1	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 179-175636	
+SRR1554081	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1554081	1	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 179-175733	
+SRR1554082	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1554082	1	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 179-179021	
+SRR1554083	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1554083	1	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 179-251808	
+SRR1554088	1	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 891320-1798508	
+SRR1554088	1	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 179-251808	
+SRR1544065	7	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 1385-359027	
+SRR1544621	9	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 1025999-1794578	
+SRR1554292	14	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 21537-422068	
+SRR1554289	14	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 1090359-1694760	
+SRR1554289	14	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 21537- 422068	
+SRR1554177	15	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 192-267037	
+SRR1554300	16	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 914162-1795796	
+SRR1554302	16	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 914162-1795796	
+SRR1554302	16	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 465342-1189680	
+SRR1554308	30	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 3060-1127099	
+SRR1544598	42	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 5-251533	
+SRR1544598	42	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 722139-1117491	
+SRR1544616	42	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 1026067-1605366	
+SRR1554296	43	isolate			loh_chr5	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr5 tract 106135-413030	
+SRR1544691	59	isolate			loh_chr3	1	Ford et al. 2015 Fig.3 source data (elife-00662-fig3-data1-v1.xlsx)	Ca21chr3 tract 821309-1790015	

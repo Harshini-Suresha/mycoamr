@@ -46,18 +46,20 @@ def ensure_reference(ref: Path) -> None:
         run(f"samtools faidx {ref}")
 
 
-def call_freebayes(bam: Path, ref: Path, out: Path) -> None:
+def call_freebayes(bam: Path, ref: Path, out: Path, intervals: Path | None = None) -> None:
     which("freebayes")
-    run(f"freebayes -f {ref} -p 2 {bam} > {out}")
+    target = f" --targets {intervals}" if intervals else ""
+    run(f"freebayes -f {ref} -p 2{target} {bam} > {out}")
 
 
-def call_gatk(bam: Path, ref: Path, out: Path) -> None:
+def call_gatk(bam: Path, ref: Path, out: Path, intervals: Path | None = None) -> None:
     gatk = which("gatk")
     dict_path = ref.with_suffix(".dict")
     if not dict_path.exists():
         run(f"{gatk} CreateSequenceDictionary -R {ref} -O {dict_path}")
+    only = f" -L {intervals}" if intervals else ""
     run(
-        f"{gatk} HaplotypeCaller -R {ref} -I {bam} -O {out} "
+        f"{gatk} HaplotypeCaller -R {ref} -I {bam} -O {out}{only} "
         "--native-pair-hmm-threads 2"
     )
 
@@ -71,9 +73,15 @@ def call_deepvariant(bam: Path, ref: Path, out: Path, num_shards: int = 4) -> No
     )
 
 
-def query(vcf: Path, out: Path) -> dict:
+def query(vcf: Path, out: Path, intervals: Path | None = None) -> dict:
     bcftools = which("bcftools")
-    run(f"{bcftools} query -f '{QUERY}' {vcf} > {out}")
+    if intervals:
+        run(
+            f"{bcftools} view -T {intervals} -Ou {vcf} "
+            f"| {bcftools} query -f '{QUERY}' > {out}"
+        )
+    else:
+        run(f"{bcftools} query -f '{QUERY}' {vcf} > {out}")
     return parse_query(out.read_text().splitlines())
 
 
@@ -99,25 +107,36 @@ def main() -> int:
         help="DeepVariant shards (default: 4)",
     )
     parser.add_argument("--outdir", type=Path, default=Path("orthogonal"))
+    parser.add_argument(
+        "--intervals",
+        type=Path,
+        default=None,
+        help="BED of regions to restrict calling and comparison to "
+        "(e.g. resistance-panel genes); DeepVariant does not support it",
+    )
     args = parser.parse_args()
 
     args.outdir.mkdir(parents=True, exist_ok=True)
     ensure_reference(args.ref)
-    primary = query(args.primary, args.outdir / "primary.tsv")
+    primary = query(args.primary, args.outdir / "primary.tsv", args.intervals)
 
     callers = [c.strip().lower() for c in args.callers.split(",") if c.strip()]
     called: dict[str, dict] = {}
     for caller in callers:
         vcf = args.outdir / f"{caller}.vcf"
         if caller == "freebayes":
-            call_freebayes(args.bam, args.ref, vcf)
+            call_freebayes(args.bam, args.ref, vcf, args.intervals)
         elif caller == "gatk":
-            call_gatk(args.bam, args.ref, vcf)
+            call_gatk(args.bam, args.ref, vcf, args.intervals)
         elif caller == "deepvariant":
+            if args.intervals:
+                raise SystemExit(
+                    "--intervals is not supported for DeepVariant in this wrapper"
+                )
             call_deepvariant(args.bam, args.ref, vcf, num_shards=args.num_shards)
         else:
             raise SystemExit(f"unknown caller: {caller}")
-        called[caller] = query(vcf, args.outdir / f"{caller}.tsv")
+        called[caller] = query(vcf, args.outdir / f"{caller}.tsv", args.intervals)
 
     comparisons = {
         f"primary_vs_{name}": concordance(primary, sites)
@@ -134,6 +153,7 @@ def main() -> int:
         "bam": str(args.bam),
         "reference": str(args.ref),
         "primary": str(args.primary),
+        "intervals": str(args.intervals) if args.intervals else None,
         "callers": callers,
         "comparisons": comparisons,
     }
@@ -149,6 +169,7 @@ def main() -> int:
             "bam": str(args.bam),
             "reference": str(args.ref),
             "primary": str(args.primary),
+            "intervals": str(args.intervals) if args.intervals else existing.get("intervals"),
             "callers": [
                 name
                 for name in ("freebayes", "gatk", "deepvariant")

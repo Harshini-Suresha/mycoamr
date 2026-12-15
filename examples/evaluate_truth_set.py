@@ -57,11 +57,19 @@ def main() -> int:
             coverage_path=find_coverage(args.results, run),
             mean_depth=depths.get(run),
         )
+        tract_chroms = {chrom for chrom, _s, _e in analysis.loh_map.tracts()}
+        loh_assessed = analysis.loh_map.assessed
         observed[run] = Observed(
             run=run,
             calls=tuple(view(c) for c in analysis.calls),
             resistance_matches=analysis.metrics.resistance_matches,
             unbuffered=analysis.metrics.unbuffered,
+            loh_chr3=(
+                int("NC_032091.1" in tract_chroms) if loh_assessed else None
+            ),
+            loh_chr5=(
+                int("NC_032093.1" in tract_chroms) if loh_assessed else None
+            ),
         )
         source_vcfs[run] = vcf.as_posix()
 

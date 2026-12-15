@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-796%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-814%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)

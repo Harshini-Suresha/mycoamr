@@ -1,0 +1,399 @@
+{
+  "species": "Candida albicans",
+  "files_scanned": 43,
+  "totals": {
+    "cis": 7,
+    "trans": 0,
+    "unresolved": 178
+  },
+  "trans_hits": [],
+  "per_isolate": [
+    {
+      "run": "SRR1542419",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1542419.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 8,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 8
+    },
+    {
+      "run": "SRR1542425",
+      "vcf": "data/validation/phased/SRR1542425.phased.vcf",
+      "phased_genotypes": 18,
+      "compound_genes": 7,
+      "cis": 3,
+      "trans": 0,
+      "unresolved": 4
+    },
+    {
+      "run": "SRR1542939",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1542939.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 7,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 7
+    },
+    {
+      "run": "SRR1544065",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1544065.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 8,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 8
+    },
+    {
+      "run": "SRR1544076",
+      "vcf": "data/validation/kaggle_repair2/vcf/SRR1544076.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1544598",
+      "vcf": "data/validation/phased/SRR1544598.phased.vcf",
+      "phased_genotypes": 14,
+      "compound_genes": 4,
+      "cis": 2,
+      "trans": 0,
+      "unresolved": 2
+    },
+    {
+      "run": "SRR1544616",
+      "vcf": "data/validation/phased/SRR1544616.phased.vcf",
+      "phased_genotypes": 14,
+      "compound_genes": 4,
+      "cis": 2,
+      "trans": 0,
+      "unresolved": 2
+    },
+    {
+      "run": "SRR1544621",
+      "vcf": "data/validation/phased/SRR1544621.phased.vcf",
+      "phased_genotypes": 10,
+      "compound_genes": 2,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 2
+    },
+    {
+      "run": "SRR1544628",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1544628.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1544681",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1544681.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1544691",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1544691.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 2,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 2
+    },
+    {
+      "run": "SRR1548194",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 6,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 6
+    },
+    {
+      "run": "SRR1548196",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548196.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1548198",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548198.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548199",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548199.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548200",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548200.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548201",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548201.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548205",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548205.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548207",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548207.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548209",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548209.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548320",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548320.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1548333",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1548333.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1553997",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1553997.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554081",
+      "vcf": "data/validation/kaggle_batch1/vcf/SRR1554081.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554082",
+      "vcf": "data/validation/kaggle_repair2/vcf/SRR1554082.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554083",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554088",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554088.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554174",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554174.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1554177",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554177.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 4,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 4
+    },
+    {
+      "run": "SRR1554178",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554178.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 4,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 4
+    },
+    {
+      "run": "SRR1554184",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 4,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 4
+    },
+    {
+      "run": "SRR1554287",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554287.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 6,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 6
+    },
+    {
+      "run": "SRR1554289",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554292",
+      "vcf": "data/validation/kaggle_batch2/vcf/SRR1554292.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 3,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 3
+    },
+    {
+      "run": "SRR1554296",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554296.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 6,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 6
+    },
+    {
+      "run": "SRR1554297",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554297.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 7,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 7
+    },
+    {
+      "run": "SRR1554300",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554300.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1554302",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554302.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 5,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 5
+    },
+    {
+      "run": "SRR1554304",
+      "vcf": "data/validation/kaggle_repair2/vcf/SRR1554304.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 8,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 8
+    },
+    {
+      "run": "SRR1554307",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554307.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 6,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 6
+    },
+    {
+      "run": "SRR1554308",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554308.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 1,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 1
+    },
+    {
+      "run": "SRR1554310",
+      "vcf": "data/validation/kaggle_batch3/vcf/SRR1554310.csq.vcf.gz",
+      "phased_genotypes": 0,
+      "compound_genes": 2,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 2
+    },
+    {
+      "run": "SRR1635038",
+      "vcf": "data/validation/sc5314/align/SRR1635038.csq.vcf",
+      "phased_genotypes": 0,
+      "compound_genes": 6,
+      "cis": 0,
+      "trans": 0,
+      "unresolved": 6
+    }
+  ]
+}

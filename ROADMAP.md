@@ -136,7 +136,7 @@ separate lists. Complete the three phases below before submission.
 
 The current source builds Python `0.1.0` wheel and sdist distributions. A
 fresh-environment install passed with 599 tests before the four held-out and
-power-sensitivity checks were added; the current tree has 614 passing tests.
+power-sensitivity checks were added; the current tree has 814 passing tests.
 Wheel/sdist builds, Twine, `pip check`, Ruff, mypy, R package check and
 Python/R golden-output comparison also pass locally. Hosted CI passes on the private verification branch. The
 API remains pre-release because scientific validation is incomplete. No public
@@ -319,9 +319,9 @@ From `notes/source-findings.md`; no source question is left undecided.
 
 ### Future improvement checklist
 
-- [ ] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals.
+- [x] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals. (Slope fit reported alongside intercept model; patient-cluster bootstrap CIs in cohort report, 2026-12-15.)
 - [ ] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance.
 - [ ] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile.
 - [ ] Pre‑register the atlas selection rule on OSF and add a decision‑rule table to `ANALYSIS_DEVIATIONS.md`.
-- [ ] Publish a conda/micromamba environment file so the exact dependency versions can be reinstalled.
+- [x] Publish a conda/micromamba environment file so the exact dependency versions can be reinstalled. (`environment.yml` in repo root.)
 - [ ] Add a "known‑missing‑data" table to `README.md` and a "future‑work" subsection to `ROADMAP.md`.

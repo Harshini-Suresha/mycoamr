@@ -284,7 +284,13 @@ def test_truth_file_isolate_rows_name_a_real_metric():
     path = Path(__file__).parents[1] / "data" / "truth_set.tsv"
     for row in load_truth(path):
         if row.level == "isolate":
-            assert row.metric in {"resistance_matches", "unbuffered"}
+            assert row.metric in {
+                "resistance_matches",
+                "unbuffered",
+                "loh_chr3",
+                "loh_chr5",
+            }
+            assert hasattr(Observed(run="r1"), row.metric)
 
 
 def test_truth_missing_positive_is_false_negative():
@@ -338,3 +344,37 @@ def test_truth_isolate_counts_report_signed_error():
     )
     assert report.isolate_rows[0]["error"] == -1
     assert report.isolate_rows[0]["exact"] is False
+
+
+def test_truth_loh_chromosome_metric_and_unassessed_skip():
+    truth = [
+        TruthRow(
+            run="r1",
+            patient="p",
+            level="isolate",
+            gene="",
+            mutation="",
+            metric="loh_chr3",
+            expected="1",
+        ),
+        TruthRow(
+            run="r2",
+            patient="p",
+            level="isolate",
+            gene="",
+            mutation="",
+            metric="loh_chr5",
+            expected="0",
+        ),
+    ]
+    # r1 assessed with a chr3 tract; r2 unassessed (None) -> skipped,
+    # never scored as an absent tract.
+    report = evaluate(
+        truth,
+        {
+            "r1": Observed(run="r1", loh_chr3=1),
+            "r2": Observed(run="r2", loh_chr5=None),
+        },
+    )
+    assert report.isolate_rows[0]["exact"] is True
+    assert report.skipped == ["r2:loh_chr5"]

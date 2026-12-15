@@ -1,0 +1,223 @@
+{
+  "protocol": "data/validation/fungar_benchmark_protocol.md",
+  "protocol_sha256": "34c1d76d8a94ef13e19d0c18f5e54fe508a6ddbbeb32b54b5cb1f66aaf90577e",
+  "expansion_source": "data/validation/fungar_expansion/comparison.json",
+  "fungar_settings": {
+    "fungar_version": "2.0.3",
+    "min_support": 3,
+    "genetic_code": 12,
+    "effective_min_orf": 20,
+    "effective_min_query_cover": 10,
+    "min_pident": 95,
+    "require_both_mates": true,
+    "threads": 6
+  },
+  "n_isolates": 8,
+  "pooled": {
+    "fungar_loci": 43,
+    "shared": 39,
+    "fungar_only": 4,
+    "mycoamr_only_in_fungar_genes": 8
+  },
+  "per_sample": {
+    "SRR1542425": {
+      "patient": 9,
+      "isolate": "1002",
+      "mic": 0.125,
+      "fungar_loci": 6,
+      "shared": 5,
+      "fungar_only": 1,
+      "mycoamr_only_in_fungar_genes": 2,
+      "mycoamr_only_total": 75,
+      "mycoamr_substitutions_total": 80
+    },
+    "SRR1544598": {
+      "patient": 42,
+      "isolate": "3731",
+      "mic": 256.0,
+      "fungar_loci": 5,
+      "shared": 5,
+      "fungar_only": 0,
+      "mycoamr_only_in_fungar_genes": 0,
+      "mycoamr_only_total": 55,
+      "mycoamr_substitutions_total": 60
+    },
+    "SRR1544616": {
+      "patient": 42,
+      "isolate": "3733",
+      "mic": 256.0,
+      "fungar_loci": 5,
+      "shared": 5,
+      "fungar_only": 0,
+      "mycoamr_only_in_fungar_genes": 0,
+      "mycoamr_only_total": 55,
+      "mycoamr_substitutions_total": 60
+    },
+    "SRR1544621": {
+      "patient": 9,
+      "isolate": "3795",
+      "mic": 128.0,
+      "fungar_loci": 5,
+      "shared": 5,
+      "fungar_only": 0,
+      "mycoamr_only_in_fungar_genes": 1,
+      "mycoamr_only_total": 50,
+      "mycoamr_substitutions_total": 55
+    },
+    "SRR1548194": {
+      "patient": 1,
+      "isolate": "1",
+      "mic": 0.25,
+      "fungar_loci": 5,
+      "shared": 4,
+      "fungar_only": 1,
+      "mycoamr_only_in_fungar_genes": 2,
+      "mycoamr_only_total": 70,
+      "mycoamr_substitutions_total": 74
+    },
+    "SRR1554083": {
+      "patient": 1,
+      "isolate": "16",
+      "mic": 96.0,
+      "fungar_loci": 8,
+      "shared": 6,
+      "fungar_only": 2,
+      "mycoamr_only_in_fungar_genes": 3,
+      "mycoamr_only_total": 72,
+      "mycoamr_substitutions_total": 78
+    },
+    "SRR1554184": {
+      "patient": 14,
+      "isolate": "580",
+      "mic": 1.5,
+      "fungar_loci": 5,
+      "shared": 5,
+      "fungar_only": 0,
+      "mycoamr_only_in_fungar_genes": 0,
+      "mycoamr_only_total": 90,
+      "mycoamr_substitutions_total": 95
+    },
+    "SRR1554289": {
+      "patient": 14,
+      "isolate": "2501",
+      "mic": 96.0,
+      "fungar_loci": 4,
+      "shared": 4,
+      "fungar_only": 0,
+      "mycoamr_only_in_fungar_genes": 0,
+      "mycoamr_only_total": 85,
+      "mycoamr_substitutions_total": 89
+    }
+  },
+  "labelled_subset": {
+    "n_rows": 4,
+    "counts": {
+      "FUNGAR": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "mycoamr": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      }
+    }
+  },
+  "discordant_loci": [
+    {
+      "run": "SRR1542425",
+      "locus": "MRR1 S171P",
+      "direction": "fungar_only",
+      "support_reads": 5,
+      "support_pairs": 5
+    },
+    {
+      "run": "SRR1542425",
+      "locus": "MRR1 L171P",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "het",
+      "allele_fraction": 0.4489795918367347,
+      "caveats": []
+    },
+    {
+      "run": "SRR1542425",
+      "locus": "MRR1 V27I",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "het",
+      "allele_fraction": 0.41935483870967744,
+      "caveats": []
+    },
+    {
+      "run": "SRR1544621",
+      "locus": "MRR1 S757P",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "het",
+      "allele_fraction": 0.5081967213114754,
+      "caveats": []
+    },
+    {
+      "run": "SRR1548194",
+      "locus": "MRR1 S171P",
+      "direction": "fungar_only",
+      "support_reads": 5,
+      "support_pairs": 4
+    },
+    {
+      "run": "SRR1548194",
+      "locus": "MRR1 L171P",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "het",
+      "allele_fraction": 0.5,
+      "caveats": []
+    },
+    {
+      "run": "SRR1548194",
+      "locus": "MRR1 V27I",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "het",
+      "allele_fraction": 0.38333333333333336,
+      "caveats": []
+    },
+    {
+      "run": "SRR1554083",
+      "locus": "ERG11 L238F",
+      "direction": "fungar_only",
+      "support_reads": 3,
+      "support_pairs": 3
+    },
+    {
+      "run": "SRR1554083",
+      "locus": "MRR1 S171P",
+      "direction": "fungar_only",
+      "support_reads": 9,
+      "support_pairs": 8
+    },
+    {
+      "run": "SRR1554083",
+      "locus": "MRR1 G947S",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "hom_alt",
+      "allele_fraction": 1.0,
+      "caveats": []
+    },
+    {
+      "run": "SRR1554083",
+      "locus": "MRR1 L171P",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "hom_alt",
+      "allele_fraction": 1.0,
+      "caveats": []
+    },
+    {
+      "run": "SRR1554083",
+      "locus": "MRR1 V27I",
+      "direction": "mycoamr_only_in_fungar_genes",
+      "zygosity": "hom_alt",
+      "allele_fraction": 1.0,
+      "caveats": []
+    }
+  ]
+}
