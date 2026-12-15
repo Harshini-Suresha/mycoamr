@@ -319,3 +319,36 @@ ENA" would have been an alarming thing to report wrongly.
 
 `matched_substitution_call` holds 3 batches and `BATCH` must be set per
 session; one push runs batch 1 only.
+
+## scott-call-1 and -2 failed, 2026-12-15 — only half as predicted
+
+Both errored, which is what freed the slots that let the four queued kernels
+start. The prediction that they would fail "the same way" as scott-call-3
+holds for one of them, not both.
+
+**scott-call-2 is the fetch bug.** `curl: (18) transfer closed with N bytes
+remaining` three times, with the remainder falling 219 MB -> 108 MB ->
+210 MB. Real progress, discarded on each attempt, because the loop deleted
+the `.part` and `--retry` restarts from byte zero. The resumable fetch
+addresses this directly.
+
+**scott-call-1 is mostly not the fetch bug.** Its log is dominated by
+`curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443` — ENA refusing
+connections outright, roughly 100 ms to fail. **Resume cannot help a
+connection that never opens.** What covers that is the quadratic backoff,
+which was already there. So applying `-C -` to this kernel is correct but
+should not be expected to fix it; if ENA was simply unavailable for that
+window, a re-run at another time is the actual remedy.
+
+It also carries a separate, unexplained failure: `bwa mem` exited non-zero on
+**SRR33436583** after the FASTQs were accepted. Since `fetch` raises rather
+than returning on a bad download, the files passed `gzip -t` and bwa still
+refused them. A complete gzip member containing fewer reads than expected
+would do that, and `gzip -t` cannot detect it — the same accession was also
+in the truth set's skipped list earlier, so it has a history. **Unresolved,
+and the fetch fix does not touch it.** A mate-count equality check before
+alignment would catch the class, and is not yet implemented.
+
+Both kernels are patched and re-queued. Their ids already matched their
+titles and neither requested a GPU, so they do not share today's other two
+faults.
