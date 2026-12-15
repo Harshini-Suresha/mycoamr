@@ -295,3 +295,27 @@ if the kernel turns out to be RUNNING, QUEUED or COMPLETE (so a manual push
 is not duplicated), and stops rather than looping if the push fails for any
 reason other than `session count`. First attempt 16:06Z confirmed the cap is
 the only blocker.
+
+## Queued behind the session cap, 2026-12-15
+
+Kaggle allows 5 concurrent CPU sessions and all 5 are in use, so three
+kernels are prepared and committed but not pushed. A watcher retries them in
+priority order every 10 minutes, giving up after 20 h, and drops any kernel
+that turns out to be RUNNING, QUEUED or COMPLETE so nothing is pushed twice.
+
+| order | kernel | what it is |
+|---|---|---|
+| 1 | `scott_call_3` | the failed run, now with the resumable fetch |
+| 2 | `coste_group_a` | group A, DSY347, DSY348 -- never queued |
+| 3 | `matched_substitution_call` | the 26 isolates of the v1.5 endpoint |
+
+Verified before queueing: the generated `BATCHES` cells parse as Python, all
+31 accessions are unique with none duplicated across kernels, none is already
+called locally, and a 6-accession spot check resolves every one to FASTQ in
+ENA as *C. albicans* at 0.6-3.1 Gbp. A first batched portal query returned
+nothing for all 31 -- that was a malformed comma-separated accession list,
+not missing data, and is recorded here because "31 accessions missing from
+ENA" would have been an alarming thing to report wrongly.
+
+`matched_substitution_call` holds 3 batches and `BATCH` must be set per
+session; one push runs batch 1 only.
