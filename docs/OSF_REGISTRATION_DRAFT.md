@@ -7,6 +7,17 @@ submitted. Frozen rules below are taken verbatim from
 `examples/heldout_atlas_validation.py` — update them here first if any
 rule changes, then register the updated text.
 
+**Submission timing (2026-12-15).** As of 2026-12-15 the C partition
+kernel and D watcher have been launched and the Scott calling kernels
+are running, but **no C/D run outcome and no Scott per-isolate
+annotation output has been downloaded or inspected**. Submitting before
+any such output is inspected keeps the C/D and Scott sections
+prospective as labelled below; submit first, pull kernel outputs after.
+The ONT long-read trans-prior measurement (separate Kaggle GPU kernel;
+`docs/LONGREAD_VALIDATION_PLAN.md`) is **not** part of this
+registration and stays exploratory unless separately registered before
+its output is inspected.
+
 **Retroactivity limit (read before submitting).** Submitting this now
 cannot retroactively preregister the completed 90-run A/B atlas. That
 atlas is a pilot sample — 90 studies drawn from the 2,449 eligible runs
@@ -93,8 +104,12 @@ eligible studies not drawn are left for a future draw under a new seed.
   resistance-panel window enrichment with chromosome/`n_runs`
   matching; protocol in
   `data/validation/atlas_negative_controls_protocol.md` (SHA-256
-  recorded in result JSON). To be re-run unchanged on partition A at
-  10,000 permutations after the final merge.
+  recorded in result JSON). The frozen B=1,000 primary on partition A
+  is unchanged; the B=10,000 run, coverage-quartile stratification and
+  GC/gene-density/mappability-matched sensitivities were added
+  2026-12-15 as labelled sensitivities beside it
+  (`atlas_negative_controls_A10k*`, `*_stratified*`,
+  `*_gc_matched*`), not replacements.
 
 ## Deviations
 All dated deviations from the original plan are recorded in
@@ -126,3 +141,22 @@ buffering sensitivity) are labelled exploratory wherever reported.
 - Registration action for author: paste this section + protocol file
   into an OSF registration before inspecting per-isolate annotation
   outputs; record the OSF DOI back into this file.
+
+## Submission checklist (author, ~10 minutes on osf.io)
+
+1. Log in at osf.io with the account that will own the project.
+2. Create a registration (OSF Preregistration template) on the
+   `mycoamr` project; paste Title, Hypotheses, and the Atlas, Cohort,
+   Negative-controls, Deviations and Scott sections above verbatim.
+3. Attach/link `ANALYSIS_PLAN.md`, `ANALYSIS_DEVIATIONS.md`,
+   `atlas_negative_controls_protocol.md`,
+   `scott_replication_protocol.md` and
+   `data/validation/atlas_expansion_manifest.tsv` (SHA-256 in the
+   expansion section).
+4. Keep the retrospective/prospective labelling exactly as written
+   (A/B retrospective; C/D and Scott prospective only because no
+   outcome has been inspected yet — see Submission timing above).
+5. Register (do not leave as draft), then record the OSF DOI and
+   registration date back into this file and tick `ROADMAP.md` §7.
+6. Only after registering: pull/inspect Kaggle outputs for atlas C/D
+   and the Scott kernels.
