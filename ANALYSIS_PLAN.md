@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.6, 2026-12-15. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.7, 2026-12-15. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called.)
 
@@ -475,6 +475,88 @@ n=10, and still far below the ~35 series needed for 80%. These two series are
 added because they are verified and available, not because they rescue the
 endpoint. The primary endpoint is expected to remain null and will be
 reported as null.
+
+## Fluconazole tolerance endpoint, v1.7 (registered before computing)
+
+**Registered 2026-12-15. No association between the exposure and the outcome
+below has been computed at the time of this commit.** What has been
+inspected is each variable's own distribution and the clustering structure,
+which fixes the design; nothing that relates one to the other.
+
+### Why this endpoint exists
+
+The serial MIC endpoint is structurally underpowered and cannot be rescued:
+at 12 series it needs |rho| >= 0.732 and the sweep of all 646 ENA
+*C. albicans* studies found essentially no further serial sets. Scott 2026
+is useless for MIC -- 100 of 101 isolates sit at fluconazole MIC50 0.5 -- but
+carries a *different* phenotype with real variation, and the buffering
+thesis makes a prediction about it.
+
+Tolerance, measured as supra-MIC growth (SMG), is growth that persists above
+the MIC. If a heterozygous resistance or stress-response allele is buffered
+by its wild-type homologue, then loss of heterozygosity should raise
+tolerance just as it raises resistance. This has not, to our knowledge, been
+tested against genome-wide zygosity.
+
+### Data and inclusion
+
+`data/scott2026_cohort.tsv`. **87 isolates across 44 cases**: 88 carry a
+mean SMG, and **SRR33436583 is excluded** because its value of 556 is
+impossible for a growth fraction bounded near 0-1. That exclusion is not a
+judgement made here -- the row already carries `smg_caution =
+scale_anomaly`, recorded when the cohort was built. All 87 carry a published
+genome heterozygosity.
+
+### Primary test (one test)
+
+Spearman rank correlation between **published genome heterozygosity (%)**
+and **mean fluconazole SMG**, two-sided, alpha = 0.05.
+
+- Effect size: rho, with a 95% **cluster** bootstrap CI resampling *cases*,
+  not isolates, 10,000 resamples, seed 20261215. 17 of the 44 cases
+  contribute more than one isolate, so isolate-level resampling would
+  understate the interval.
+- Significance: permutation test, 10,000 permutations of the SMG values
+  **between cases**, two-sided, p = (1 + #{|rho*| >= |rho|}) / (1 + B).
+- Sensitivity, pre-specified: repeat on one isolate per case, the earliest
+  `relative_day`, n=44.
+
+**Direction is specified in advance: negative.** Lower heterozygosity means
+less buffering, which the thesis predicts raises tolerance. A significant
+*positive* correlation falsifies it and will be reported as falsification.
+This expectation is not independent of the Ford cohort, where heterozygous
+density against log2 MIC gave rho -0.748; that is a different cohort and a
+different phenotype, but the direction was known before this was written and
+saying otherwise would be false.
+
+### Secondary endpoints (BH across the three)
+
+Chromosome 1, 3 and 4 heterozygosity against mean SMG, same test. Chromosome
+3 carries *ERG11* and *TAC1* and is the one the thesis most directly
+implicates, but it is a secondary endpoint and is corrected with the others.
+
+### Power, computed before any result
+
+Minimum detectable |rho| at 80% power, two-sided alpha = 0.05: **0.297 at
+n=87**, and **0.370** at the case level, n=44. Against 0.732 for the serial
+endpoint at n=12. This endpoint is adequately powered for a moderate effect,
+which is the point of adding it.
+
+### What this does and does not test
+
+The exposure is the **published** heterozygosity from Scott 2026, not a
+`mycoamr` call. So this tests the *biology* of the buffering thesis and is
+deliberately independent of our variant calling -- a reviewer cannot object
+that the tool produced both sides of the correlation. It therefore does not
+validate the software.
+
+Once the Scott VCFs finish calling, the same test will be repeated with
+`mycoamr` zygosity calls as the exposure, registered here as a **secondary
+confirmatory analysis**: agreement between the two would show the library
+recovers a biological signal that is independently measurable, and
+disagreement would be evidence about the calling. Both outcomes are
+reportable and the published-heterozygosity result stands as primary
+whichever way the second goes.
 
 ## Deviations
 

@@ -1,0 +1,114 @@
+[2026-12-15T18:44:31Z] queue_all watcher started
+[2026-12-15T18:44:32Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T18:44:33Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T18:44:34Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T18:44:34Z] coste_repair: waiting for a free session slot
+[2026-12-15T18:44:36Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T18:49:36Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T18:49:37Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T18:49:38Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T18:49:38Z] coste_repair: waiting for a free session slot
+[2026-12-15T18:49:40Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T18:54:41Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T18:54:42Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T18:54:43Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T18:54:43Z] coste_repair: waiting for a free session slot
+[2026-12-15T18:54:45Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T18:57:13Z] queue_all watcher started
+[2026-12-15T18:57:14Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T18:57:15Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T18:57:16Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T18:57:16Z] coste_repair: waiting for a free session slot
+[2026-12-15T18:57:18Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:02:18Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:02:19Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:02:20Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:02:20Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:02:22Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:07:22Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:07:24Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:07:25Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:07:25Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:07:27Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:12:27Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:12:29Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:12:30Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:12:30Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:12:33Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:17:33Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:17:34Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:17:35Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:17:35Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:17:38Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:22:38Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:22:39Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:22:40Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:22:40Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:22:42Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:27:42Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:27:44Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:27:45Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:27:45Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:27:47Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:32:47Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:32:48Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:32:50Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:32:50Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:32:52Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:37:52Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:37:53Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:37:54Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:37:54Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:37:56Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:42:57Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:42:58Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:42:59Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:42:59Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:43:01Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:48:02Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:48:03Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:48:04Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:48:04Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:48:06Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:53:06Z] coste_repair: precondition met, pushing kaggle/coste_repair_srr33615100
+[2026-12-15T19:53:07Z] kaggle/coste_repair_srr33615100: enable_gpu=False
+[2026-12-15T19:53:08Z] kaggle/coste_repair_srr33615100: enable_gpu=True
+[2026-12-15T19:53:08Z] coste_repair: waiting for a free session slot
+[2026-12-15T19:53:10Z] queue_all: pending ['coste_repair', 'scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:54:20Z] queue_all watcher started
+[2026-12-15T19:54:22Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T19:59:25Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:04:27Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:09:29Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:14:32Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:19:34Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:24:36Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:29:38Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:34:41Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:39:43Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:50:41Z] deepvariant_batch4: precondition met, pushing kaggle/deepvariant_batch4
+[2026-12-15T20:50:43Z] deepvariant_batch4: PUSHED
+[2026-12-15T20:50:44Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T20:55:46Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:00:48Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:05:50Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:10:51Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:15:54Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:20:54Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:20:55Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:20:56Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:25:57Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:25:58Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:25:59Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:31:00Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:31:01Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:31:02Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:36:03Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:36:04Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:36:05Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:41:05Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:41:07Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:41:08Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T21:46:08Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
+[2026-12-15T21:46:09Z] scott3_repush: waiting for a free session slot
+[2026-12-15T21:46:11Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']

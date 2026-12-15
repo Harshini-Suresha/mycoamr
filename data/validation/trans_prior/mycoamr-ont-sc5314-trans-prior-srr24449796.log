@@ -1,0 +1,129 @@
+[{"stream_name":"stderr","time":8.425534639,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.425595437,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.425599717,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.425602449,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.021310983,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.021352009,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.021355594,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.021358154,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.201936632,"data":"samtools missing; apt-get, conda, mamba, micromamba: ['/usr/bin/apt-get', None, '/usr/local/bin/mamba', None]\n"}
+,{"stream_name":"stdout","time":25.586183369,"data":"samtools: samtools 1.19.2\n"}
+,{"stream_name":"stdout","time":28.910369519,"data":"minimap2 2.28-r1209\n"}
+,{"stream_name":"stdout","time":29.148456175,"data":"reference from dataset: /kaggle/input/datasets/harshinisuresha/calb-sc5314-reference/calb.fa\n"}
+,{"stream_name":"stdout","time":29.232573846,"data":"reference chroms: ['NC_032089.1', 'NC_032090.1', 'NC_032091.1', 'NC_032092.1', 'NC_032093.1', 'NC_032094.1', 'NC_032095.1', 'NC_032096.1']\n"}
+,{"stream_name":"stdout","time":29.32149482,"data":"het sites file: /kaggle/input/datasets/harshinisuresha/sc5314-het-sites-snv/het_sites.tsv\n"}
+,{"stream_name":"stdout","time":29.613230021,"data":"{'NC_032089.1': 17912, 'NC_032090.1': 11990, 'NC_032091.1': 4815, 'NC_032092.1': 9768, 'NC_032093.1': 7506, 'NC_032094.1': 8955, 'NC_032095.1': 2445, 'NC_032096.1': 10381} total 73772\n"}
+,{"stream_name":"stdout","time":111.282472819,"data":"resume fetch attempt 1 (have=0) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":111.282503451,"data":"curl: (7) Failed to connect to\n"}
+,{"stream_name":"stdout","time":368.216942435,"data":"resume fetch attempt 2 (have=0) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":368.216983183,"data":"curl: (7) Failed to connect to\n"}
+,{"stream_name":"stdout","time":529.19484568,"data":"resume fetch attempt 3 (have=0) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":529.194879635,"data":"curl: (7) Failed to connect to\n"}
+,{"stream_name":"stdout","time":757.378878072,"data":"resume fetch attempt 4 (have=382319745) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":757.37893809,"data":"curl: (7) Failed to connect to\n"}
+,{"stream_name":"stdout","time":1046.339829283,"data":"resume fetch attempt 5 (have=562831423) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":1046.33986462,"data":"curl: (7) Failed to connect to\n"}
+,{"stream_name":"stdout","time":1432.229508814,"data":"resume fetch attempt 6 (have=1145103101) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":1432.229560771,"data":"curl: (18) transfer closed wit\n"}
+,{"stream_name":"stdout","time":1743.297963957,"data":"resume fetch attempt 7 (have=1145103101) failed: failed: curl -fLsS -C - --connect-timeout 30 --max-time 7200 --speed-limit 1024 --speed-time 600 --retry 5 --retry-all-errors --retry-delay 15 https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR244/096/SRR24449796/SRR24449796_1.fastq.gz -o /kaggle/temp/SRR24449796_1.fastq.gz.part\n"}
+,{"stream_name":"stdout","time":1743.298010036,"data":"curl: (18) transfer closed wit\n"}
+,{"stream_name":"stdout","time":3918.254869199,"data":"fetch_resume done: /kaggle/temp/SRR24449796_1.fastq.gz (4269434277 bytes)\n"}
+,{"stream_name":"stdout","time":3918.255269591,"data":"fastq bytes=4269434277 expected=4269434277\n"}
+,{"stream_name":"stdout","time":5062.943050236,"data":"mapped; child maxrss MB: 3828\n"}
+,{"stream_name":"stdout","time":5176.459553226,"data":"depth pass 0: mean_depth=305.6x target=35.0x\n"}
+,{"stream_name":"stdout","time":5236.139099167,"data":"depth pass 1: mean_depth=35.4x target=35.0x\n"}
+,{"stream_name":"stdout","time":5247.772983953,"data":"final bam=/kaggle/temp/SRR24449796.sub0.bam depth=35.4x applied_frac=0.1145 child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5256.835628754,"data":"NC_032089.1: done elapsed=9s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5264.227189033,"data":"NC_032090.1: done elapsed=16s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5268.934406744,"data":"NC_032091.1: done elapsed=21s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5275.43006193,"data":"NC_032092.1: done elapsed=28s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5281.082096702,"data":"NC_032093.1: done elapsed=33s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5287.180583503,"data":"NC_032094.1: done elapsed=39s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5291.085187815,"data":"NC_032095.1: done elapsed=43s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5297.89624475,"data":"NC_032096.1: done elapsed=50s child_maxrss=3828 MB\n"}
+,{"stream_name":"stdout","time":5300.795324112,"data":"SRR24449796 genomewide by steps:\n"}
+,{"stream_name":"stdout","time":5300.795356851,"data":"  steps=1: cis=68526 trans=2720 frac=0.038 ambiguous=2354 insufficient=125\n"}
+,{"stream_name":"stdout","time":5300.795362165,"data":"  steps=2: cis=66956 trans=3717 frac=0.053 ambiguous=2875 insufficient=149\n"}
+,{"stream_name":"stdout","time":5300.795366568,"data":"  steps=3: cis=66086 trans=4256 frac=0.061 ambiguous=3164 insufficient=161\n"}
+,{"stream_name":"stdout","time":5300.795370868,"data":"  steps=4: cis=65530 trans=4677 frac=0.067 ambiguous=3259 insufficient=169\n"}
+,{"stream_name":"stdout","time":5300.795375157,"data":"  steps=5: cis=65035 trans=5019 frac=0.072 ambiguous=3373 insufficient=177\n"}
+,{"stream_name":"stdout","time":5300.795394742,"data":"  steps=6: cis=64770 trans=5211 frac=0.074 ambiguous=3414 insufficient=175\n"}
+,{"stream_name":"stdout","time":5300.79539753,"data":"  steps=7: cis=64485 trans=5351 frac=0.077 ambiguous=3522 insufficient=180\n"}
+,{"stream_name":"stdout","time":5300.795399777,"data":"  steps=8: cis=64232 trans=5456 frac=0.078 ambiguous=3620 insufficient=194\n"}
+,{"stream_name":"stdout","time":5300.795401999,"data":"  steps=9: cis=64123 trans=5481 frac=0.079 ambiguous=3651 insufficient=214\n"}
+,{"stream_name":"stdout","time":5300.795404235,"data":"  steps=10: cis=63959 trans=5533 frac=0.080 ambiguous=3718 insufficient=224\n"}
+,{"stream_name":"stdout","time":5300.795406565,"data":"  steps=11: cis=63783 trans=5581 frac=0.080 ambiguous=3796 insufficient=240\n"}
+,{"stream_name":"stdout","time":5300.795408812,"data":"  steps=12: cis=63709 trans=5630 frac=0.081 ambiguous=3769 insufficient=254\n"}
+,{"stream_name":"stdout","time":5300.795411075,"data":"  steps=13: cis=63594 trans=5659 frac=0.082 ambiguous=3797 insufficient=272\n"}
+,{"stream_name":"stdout","time":5300.7954133,"data":"  steps=14: cis=63519 trans=5700 frac=0.082 ambiguous=3780 insufficient=283\n"}
+,{"stream_name":"stdout","time":5300.795415608,"data":"  steps=15: cis=63399 trans=5687 frac=0.082 ambiguous=3861 insufficient=295\n"}
+,{"stream_name":"stdout","time":5300.795417835,"data":"  steps=16: cis=63230 trans=5767 frac=0.084 ambiguous=3888 insufficient=310\n"}
+,{"stream_name":"stdout","time":5300.795420053,"data":"  steps=17: cis=63089 trans=5801 frac=0.084 ambiguous=3914 insufficient=341\n"}
+,{"stream_name":"stdout","time":5300.795422279,"data":"  steps=18: cis=62997 trans=5828 frac=0.085 ambiguous=3932 insufficient=344\n"}
+,{"stream_name":"stdout","time":5300.795424581,"data":"  steps=19: cis=62887 trans=5844 frac=0.085 ambiguous=3981 insufficient=342\n"}
+,{"stream_name":"stdout","time":5300.795426825,"data":"  steps=20: cis=62805 trans=5880 frac=0.086 ambiguous=3950 insufficient=367\n"}
+,{"stream_name":"stdout","time":5300.795429047,"data":"  steps=21: cis=62715 trans=5835 frac=0.085 ambiguous=4018 insufficient=379\n"}
+,{"stream_name":"stdout","time":5300.795431267,"data":"  steps=22: cis=62642 trans=5849 frac=0.085 ambiguous=3998 insufficient=406\n"}
+,{"stream_name":"stdout","time":5300.795433567,"data":"  steps=23: cis=62566 trans=5860 frac=0.086 ambiguous=3996 insufficient=416\n"}
+,{"stream_name":"stdout","time":5300.795435789,"data":"  steps=24: cis=62499 trans=5866 frac=0.086 ambiguous=3985 insufficient=425\n"}
+,{"stream_name":"stdout","time":5300.795438023,"data":"  steps=25: cis=62339 trans=5857 frac=0.086 ambiguous=4057 insufficient=456\n"}
+,{"stream_name":"stdout","time":5300.795440245,"data":"  steps=26: cis=62254 trans=5905 frac=0.087 ambiguous=4005 insufficient=470\n"}
+,{"stream_name":"stdout","time":5300.795443653,"data":"  steps=27: cis=62182 trans=5912 frac=0.087 ambiguous=3978 insufficient=491\n"}
+,{"stream_name":"stdout","time":5300.795445921,"data":"  steps=28: cis=62033 trans=5947 frac=0.087 ambiguous=3981 insufficient=518\n"}
+,{"stream_name":"stdout","time":5300.795448155,"data":"  steps=29: cis=61881 trans=6006 frac=0.088 ambiguous=3970 insufficient=540\n"}
+,{"stream_name":"stdout","time":5300.795450405,"data":"  steps=30: cis=61759 trans=6017 frac=0.089 ambiguous=3967 insufficient=569\n"}
+,{"stream_name":"stdout","time":5300.79545264,"data":"  steps=31: cis=61639 trans=5991 frac=0.089 ambiguous=3998 insufficient=589\n"}
+,{"stream_name":"stdout","time":5300.795454864,"data":"  steps=32: cis=61490 trans=5995 frac=0.089 ambiguous=4043 insufficient=602\n"}
+,{"stream_name":"stdout","time":5300.795457133,"data":"SRR24449796 genomewide by distance bin:\n"}
+,{"stream_name":"stdout","time":5300.795462361,"data":"  \u003c=500bp: cis=390385 trans=46364 frac=0.106\n"}
+,{"stream_name":"stdout","time":5300.795465199,"data":"  0.5-2kb: cis=717096 trans=67707 frac=0.086\n"}
+,{"stream_name":"stdout","time":5300.795467896,"data":"  2-10kb: cis=878992 trans=58846 frac=0.063\n"}
+,{"stream_name":"stdout","time":5300.795488524,"data":"  \u003e10kb: cis=46240 trans=2921 frac=0.059\n"}
+,{"stream_name":"stdout","time":5300.79549235,"data":"SRR24449796 same_gene_coding by steps:\n"}
+,{"stream_name":"stdout","time":5300.795495898,"data":"  steps=1: cis=4410 trans=80 frac=0.018 ambiguous=91 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795499412,"data":"  steps=2: cis=3804 trans=117 frac=0.030 ambiguous=126 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795502919,"data":"  steps=3: cis=3157 trans=128 frac=0.039 ambiguous=124 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795506668,"data":"  steps=4: cis=2834 trans=137 frac=0.046 ambiguous=117 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795510514,"data":"  steps=5: cis=2458 trans=119 frac=0.046 ambiguous=114 insufficient=1\n"}
+,{"stream_name":"stdout","time":5300.795513934,"data":"  steps=6: cis=2227 trans=121 frac=0.052 ambiguous=112 insufficient=1\n"}
+,{"stream_name":"stdout","time":5300.795517178,"data":"  steps=7: cis=1987 trans=115 frac=0.055 ambiguous=107 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795520418,"data":"  steps=8: cis=1766 trans=92 frac=0.050 ambiguous=105 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.79552361,"data":"  steps=9: cis=1582 trans=95 frac=0.057 ambiguous=103 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795527215,"data":"  steps=10: cis=1382 trans=118 frac=0.079 ambiguous=93 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795530614,"data":"  steps=11: cis=1274 trans=106 frac=0.077 ambiguous=88 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795533856,"data":"  steps=12: cis=1115 trans=87 frac=0.072 ambiguous=84 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795537215,"data":"  steps=13: cis=1055 trans=86 frac=0.075 ambiguous=75 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.79554049,"data":"  steps=14: cis=978 trans=86 frac=0.081 ambiguous=68 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795543765,"data":"  steps=15: cis=878 trans=76 frac=0.080 ambiguous=83 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795547002,"data":"  steps=16: cis=800 trans=68 frac=0.078 ambiguous=65 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795550307,"data":"  steps=17: cis=714 trans=80 frac=0.101 ambiguous=67 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795553525,"data":"  steps=18: cis=667 trans=71 frac=0.096 ambiguous=70 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795556865,"data":"  steps=19: cis=602 trans=72 frac=0.107 ambiguous=54 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.79556013,"data":"  steps=20: cis=593 trans=64 frac=0.097 ambiguous=55 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795563938,"data":"  steps=21: cis=520 trans=62 frac=0.107 ambiguous=61 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795567305,"data":"  steps=22: cis=504 trans=71 frac=0.123 ambiguous=59 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795575462,"data":"  steps=23: cis=464 trans=60 frac=0.115 ambiguous=47 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795590328,"data":"  steps=24: cis=428 trans=55 frac=0.114 ambiguous=53 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795594422,"data":"  steps=25: cis=390 trans=60 frac=0.133 ambiguous=44 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795598292,"data":"  steps=26: cis=384 trans=53 frac=0.121 ambiguous=42 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795606538,"data":"  steps=27: cis=343 trans=51 frac=0.129 ambiguous=38 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795610623,"data":"  steps=28: cis=333 trans=49 frac=0.128 ambiguous=35 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795614008,"data":"  steps=29: cis=305 trans=43 frac=0.124 ambiguous=27 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.79561725,"data":"  steps=30: cis=294 trans=50 frac=0.145 ambiguous=30 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795620598,"data":"  steps=31: cis=260 trans=39 frac=0.130 ambiguous=34 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795623828,"data":"  steps=32: cis=250 trans=35 frac=0.123 ambiguous=29 insufficient=0\n"}
+,{"stream_name":"stdout","time":5300.795627106,"data":"SRR24449796 same_gene_coding by distance bin:\n"}
+,{"stream_name":"stdout","time":5300.795630366,"data":"  \u003c=500bp: cis=20118 trans=1582 frac=0.073\n"}
+,{"stream_name":"stdout","time":5300.795633752,"data":"  0.5-2kb: cis=15652 trans=842 frac=0.051\n"}
+,{"stream_name":"stdout","time":5300.795636918,"data":"  2-10kb: cis=2988 trans=122 frac=0.039\n"}
+,{"stream_name":"stdout","time":5300.795640107,"data":"  \u003e10kb: cis=0 trans=0 frac=0.000\n"}
+,{"stream_name":"stdout","time":5300.79564332,"data":"wrote /kaggle/working/trans_prior_SRR24449796.json\n"}
+,{"stream_name":"stderr","time":5303.847386017,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5303.847414456,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5304.02919134,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5304.029215332,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5304.80563113,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5304.884555426,"data":"[NbConvertApp] Writing 37857 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5307.338099281,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5307.921485745,"data":"[NbConvertApp] Writing 379183 bytes to __results__.html\n"}
+]

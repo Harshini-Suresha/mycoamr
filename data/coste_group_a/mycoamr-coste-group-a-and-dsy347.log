@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":8.939020472,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.939069082,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.939075438,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.939079271,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.561490702,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.561523847,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.561528638,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.561538579,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.704307442,"data":"batch 1: 5 isolates\n"}
+,{"stream_name":"stdout","time":10.704337014,"data":"SRR33614941 SRR33614940 SRR33614936 SRR33615101 SRR33615100\n"}
+,{"stream_name":"stdout","time":26.215423778,"data":"\r\n"}
+,{"stream_name":"stdout","time":26.215457631,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":26.2154623,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":26.344289273,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":26.456512169,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":27.293648128,"data":"reference copied from Kaggle Dataset (/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":37.409939649,"data":"indexed in 10s\n"}
+,{"stream_name":"stdout","time":37.409983981,"data":"8 contigs\n"}
+,{"stream_name":"stdout","time":37.601196803,"data":"[1/5] SRR33614941\n"}
+,{"stream_name":"stdout","time":461.234911951,"data":"  SRR33614941: 3,556,140 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":1401.262172975,"data":"  SRR33614941: depth 68.87x, 163027 variants, 71412 annotated, 1419 covered windows, 22.7 min\n"}
+,{"stream_name":"stdout","time":1401.262211471,"data":"[2/5] SRR33614940\n"}
+,{"stream_name":"stdout","time":2416.149203038,"data":"  SRR33614940: 11,485,525 pairs, keeping 60.94%\n"}
+,{"stream_name":"stdout","time":3894.751739785,"data":"  SRR33614940: depth 115.69x, 160428 variants, 71327 annotated, 1415 covered windows, 41.6 min\n"}
+,{"stream_name":"stdout","time":3894.751790754,"data":"[3/5] SRR33614936\n"}
+,{"stream_name":"stdout","time":4821.454993564,"data":"  SRR33614936: 11,716,735 pairs, keeping 59.74%\n"}
+,{"stream_name":"stdout","time":6318.494531716,"data":"  SRR33614936: depth 113.63x, 177449 variants, 83784 annotated, 1415 covered windows, 40.4 min\n"}
+,{"stream_name":"stdout","time":6318.494585971,"data":"[4/5] SRR33615101\n"}
+,{"stream_name":"stdout","time":7379.0929452,"data":"  SRR33615101: 11,282,561 pairs, keeping 62.04%\n"}
+,{"stream_name":"stdout","time":8943.407827439,"data":"  SRR33615101: depth 112.45x, 169557 variants, 73962 annotated, 1421 covered windows, 43.7 min\n"}
+,{"stream_name":"stdout","time":8943.407886329,"data":"[5/5] SRR33615100\n"}
+,{"stream_name":"stdout","time":11024.503155833,"data":"  SRR33615100: 12,479,175 pairs, keeping 56.09%\n"}
+,{"stream_name":"stdout","time":12529.550294892,"data":"  SRR33615100: depth 109.92x, 167668 variants, 73404 annotated, 1421 covered windows, 59.8 min\n"}
+,{"stream_name":"stdout","time":12529.550352457,"data":"\n"}
+,{"stream_name":"stdout","time":12529.550371078,"data":"done: 5 logged, 0 failed\n"}
+,{"stream_name":"stdout","time":12529.587022121,"data":"run             mean depth  genome covered   variants\n"}
+,{"stream_name":"stdout","time":12529.587050331,"data":"SRR33614940         115.69          99.1%     160428\n"}
+,{"stream_name":"stdout","time":12529.587055268,"data":"SRR33614936         113.63          99.1%     177449\n"}
+,{"stream_name":"stdout","time":12529.587059336,"data":"SRR33614941          68.87          99.4%     163027\n"}
+,{"stream_name":"stdout","time":12529.587063484,"data":"SRR33615101         112.45          99.5%     169557\n"}
+,{"stream_name":"stdout","time":12529.587066771,"data":"SRR33615100         109.92          99.5%     167668\n"}
+,{"stream_name":"stdout","time":12529.587069847,"data":"\n"}
+,{"stream_name":"stdout","time":12529.58707345,"data":"5 isolate(s) logged\n"}
+,{"stream_name":"stdout","time":12529.587077256,"data":"  below 95% genome covered: none\n"}
+,{"stream_name":"stdout","time":12529.587081141,"data":"  below 40x mean depth:        none\n"}
+,{"stream_name":"stdout","time":12529.58708409,"data":"37M\t/kaggle/working/vcf\r\n"}
+,{"stream_name":"stdout","time":12529.700597247,"data":"10\r\n"}
+,{"stream_name":"stderr","time":12532.605629292,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12532.605665559,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12532.767655393,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12532.767690038,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12533.555726762,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12533.634505898,"data":"[NbConvertApp] Writing 38149 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12536.112553937,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12536.662928325,"data":"[NbConvertApp] Writing 361583 bytes to __results__.html\n"}
+]

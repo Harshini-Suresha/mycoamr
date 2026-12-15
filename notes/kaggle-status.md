@@ -352,3 +352,68 @@ alignment would catch the class, and is not yet implemented.
 Both kernels are patched and re-queued. Their ids already matched their
 titles and neither requested a GPU, so they do not share today's other two
 faults.
+
+## Live status, 2026-12-15 20:53Z
+
+| kernel | status | local output |
+|---|---|---|
+| coste-2007-cohort-calling | COMPLETE | `data/coste2007/` (4 isolates) |
+| coste-group-a-and-dsy347 | COMPLETE | `data/coste_group_a/` (5 isolates, incl. SRR33615100) |
+| deepvariant-batch4-smoke-srr1544616 | COMPLETE | `data/validation/deepvariant_smoke/` (downloaded 2026-12-15) |
+| ont-sc5314-trans-prior-srr24449796 | COMPLETE | `data/validation/trans_prior/trans_prior_SRR24449796.json` |
+| loh-prone-atlas-a-continuation | COMPLETE | `data/atlas_a2/` |
+| loh-prone-atlas-b-continuation | COMPLETE | `data/atlas_b2/` |
+| loh-prone-atlas-a-last-2-continuation | COMPLETE | `data/atlas_a_last2/` (downloaded 2026-12-15; duplicate, see below) |
+| deepvariant-batch4-orthogonal-calling | RUNNING (pushed 20:50Z by `queue_all.py`) | — |
+| loh-prone-atlas-c-expansion | RUNNING | — |
+| loh-prone-atlas-d-expansion | RUNNING (GPU) | — |
+| matched-substitution-calling-1 | RUNNING | — |
+| mctaggart-2020-serial-calling | RUNNING | — |
+| scott-call-3 | RUNNING (pushed 17:09Z, pre-patch version) | — |
+| scott-call-1 | ERROR | logs in `data/scott_kaggle_logs/scott1/` |
+| scott-call-2 | ERROR | logs in `data/scott_kaggle_logs/scott2/` |
+
+Not pushed yet (no Kaggle kernel): `loh_atlas_c2`, `loh_atlas_c3`,
+`loh_atlas_d2`, `loh_atlas_d3`. The `kaggle/queue_all.py` watcher (PID
+46809 at 20:53Z) is still running: it pushes c2/d2 once atlas C/D reach a
+terminal state, then c3/d3 after them. `coste_repair_srr33615100` was
+removed from the queue because coste-group-a's fifth run is SRR33615100
+itself.
+
+### DeepVariant smoke: the zipapp fix works
+
+`data/validation/deepvariant_smoke/` holds `SRR1544616.deepvariant.vcf.gz`
+(2,246,008 bytes, `gzip -t` OK), `.gvcf.gz`, the per-run log and an empty
+`deepvariant_failures.tsv` (header only). The kernel log shows all five
+zipapps patched (`patched zipapp interpreter: ...`), `failures: []` and
+`ALL DONE`. That is the version pushed as batch4 at 20:50Z (notebook
+modified 18:21Z, before the push), so the running batch4 includes the
+`PYTHON_BINARY` rewrite. One smoke isolate took ~2.4 h of DeepVariant
+wall time (8,755 s in the log), so four isolates are a long session.
+
+### Atlas A last-2 is an exact duplicate
+
+`data/atlas_a_last2/` (SRR852112, SRR9192551) is byte-identical to the
+same two runs in `data/atlas_a2/` after CRLF normalisation (the last-2
+kernel writes CRLF). QC is identical (98.03% and 100% genome coverage).
+Do not merge it: partition A is already complete at 45/45 via
+`atlas_a` + `atlas_a2`, and merging last-2 would double-count these runs.
+
+### Scott-call-1/2: all runs failed; the patch is local only
+
+Pulled logs (`data/scott_kaggle_logs/`): scott-call-1 failed all 12 of
+its runs (11x `bwa mem` exit 1 on the capped FASTQs, 1x curl rc=18) and
+scott-call-2 all 12 (10x bwa exit 1, 2x curl rc=18). The bwa logs contain
+only the read-group tab warning, so the exit-1 is downstream (samtools
+reading truncated capped mates), consistent with the diagnosis already
+in the uncommitted notebook patch.
+
+That patch (`kaggle/scott_call_*/scott_call.ipynb`, modified 18:57Z,
+uncommitted in git) switches to apt-installed tools, fresh `.part`
+downloads with no `-C -` resume, no `cap_fastq` truncation, full-length
+FASTQs, and partial-failure tolerance. It has **not** been pushed to
+scott-call-1/2, and scott-call-3's running session (pushed 17:09Z)
+predates it, so scott-call-3 is expected to fail the same way unless
+cancelled and re-pushed. Cancelling it is a judgement call (it would
+free a CPU slot for the patched push); it was not done here.
+`queue_all.py` will re-push scott-call-3 only once it reaches ERROR.
