@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-coste-group-a",
+ "title": "mycoamr Coste group A and DSY347",
+ "code_file": "coste_group_a.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
