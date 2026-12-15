@@ -30,10 +30,14 @@ from mycoamr.cohort.metrics import (
 )
 from mycoamr.cohort.stats import (
     benjamini_hochberg,
+    bootstrap_bca_ci,
     bootstrap_ci,
+    bootstrap_directional,
+    cluster_bootstrap,
     mixed_effects,
     permutation_p,
     spearman,
+    within_cluster_permutation,
 )
 from mycoamr.zygosity import compare
 
@@ -240,6 +244,239 @@ def _correlate(
     }
 
 
+def _consecutive_pair_rows(
+    members: Sequence[Series],
+    analyses: dict[str, SampleAnalysis],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Every adjacent pair in MIC order, complete or excluded with its reason.
+
+    Adjacency is fixed by :meth:`Series.consecutive_pairs` before any VCF
+    is consulted. A pair whose either end has no analysis is excluded and
+    named — the chain is *not* compacted across the gap, because a pair
+    spanning a missing intermediate is not a consecutive pair.
+    """
+    included: list[dict[str, Any]] = []
+    excluded: list[dict[str, Any]] = []
+    for member in members:
+        for step, (before_iso, after_iso) in enumerate(member.consecutive_pairs()):
+            base: dict[str, Any] = {
+                "patient": member.patient,
+                "step_index": step,
+                "before_run": before_iso.run,
+                "before_isolate": before_iso.isolate,
+                "before_mic": before_iso.mic,
+                "after_run": after_iso.run,
+                "after_isolate": after_iso.isolate,
+                "after_mic": after_iso.mic,
+            }
+            before = analyses.get(before_iso.run)
+            after = analyses.get(after_iso.run)
+            if before is None or after is None:
+                excluded.append({**base, "reason": "before or after VCF missing"})
+                continue
+            if not before_iso.mic or not after_iso.mic:
+                excluded.append({**base, "reason": "non-numeric or zero MIC at an end"})
+                continue
+            fold = after_iso.mic / before_iso.mic
+            if fold <= 0:
+                excluded.append({**base, "reason": "non-positive MIC fold change"})
+                continue
+            bm, em = before.metrics, after.metrics
+            included.append(
+                {
+                    **base,
+                    "complete": True,
+                    "mic_fold_change": fold,
+                    "log2_mic_fold_change": math.log2(fold),
+                    "before_unbuffered": bm.unbuffered,
+                    "after_unbuffered": em.unbuffered,
+                    "unbuffered_delta": em.unbuffered - bm.unbuffered,
+                    "before_expected_unbuffered": bm.expected_unbuffered,
+                    "after_expected_unbuffered": em.expected_unbuffered,
+                    "expected_unbuffered_delta": (
+                        em.expected_unbuffered - bm.expected_unbuffered
+                        if bm.expected_unbuffered is not None
+                        and em.expected_unbuffered is not None
+                        else None
+                    ),
+                    "loh_delta_bp": (
+                        em.loh_bp - bm.loh_bp
+                        if bm.loh_bp is not None and em.loh_bp is not None
+                        else None
+                    ),
+                    "buffer_losses": compare(
+                        resistance_calls(before.calls),
+                        resistance_calls(after.calls),
+                        loh_before=before.loh_map,
+                        loh_after=after.loh_map,
+                        phase_before=before.phase,
+                        phase_after=after.phase,
+                    ).buffer_losses,
+                }
+            )
+    return included, excluded
+
+
+def _consecutive_sensitivity(
+    members: Sequence[Series],
+    analyses: dict[str, SampleAnalysis],
+) -> dict[str, Any]:
+    """Post hoc all-timepoints sensitivity beside the pre-registered primary.
+
+    The primary test uses one baseline→endpoint delta per series and so
+    discards every intermediate isolate. This block repeats the same
+    endpoint (Δunbuffered vs Δlog2 MIC) over *every* consecutive pair, so
+    the intermediates enter and a within-series MIC rise can be checked
+    against the unbuffered change in the same interval. Pairs from one
+    patient are correlated, so inference is cluster-aware: a
+    patient-resampled bootstrap interval and a within-patient permutation
+    (see ``mycoamr.cohort.stats``), never the primary's iid resampling
+    over pairs. Labelled post hoc, outside the BH family, and unable to
+    rescue or replace the primary result.
+    """
+    included, excluded = _consecutive_pair_rows(members, analyses)
+    grouped: dict[str, list[tuple[float, float]]] = {}
+    for row in included:
+        grouped.setdefault(row["patient"], []).append(
+            (row["log2_mic_fold_change"], float(row["unbuffered_delta"]))
+        )
+    grouped_pairs = list(grouped.values())
+    pooled = [pair for group in grouped_pairs for pair in group]
+    rho = (
+        spearman([p[0] for p in pooled], [p[1] for p in pooled])
+        if len(pooled) >= 3
+        else math.nan
+    )
+    pair_runs = {
+        run
+        for row in included
+        for run in (row["before_run"], row["after_run"])
+    }
+    endpoint_runs = {
+        run
+        for member in members
+        for end in (member.baseline, member.endpoint)
+        if end is not None
+        for run in (end.run,)
+    }
+    return {
+        "label": "post hoc sensitivity — not pre-registered",
+        "endpoint": (
+            "Δunbuffered vs Δlog2 MIC over consecutive isolates in "
+            "MIC-rank order"
+        ),
+        "ordering": (
+            "adjacent in (MIC, isolate number) order within patient; the "
+            "manifest has no collection dates, so this is the same MIC "
+            "order the mixed-model timepoint uses, not a verified "
+            "chronology"
+        ),
+        "n_pairs": len(included),
+        "n_pairs_excluded": len(excluded),
+        "n_patients": len(grouped),
+        "n_patients_with_multiple_pairs": sum(
+            1 for group in grouped_pairs if len(group) > 1
+        ),
+        "n_isolates_in_pairs": len(pair_runs),
+        "n_intermediate_isolates": len(pair_runs - endpoint_runs),
+        "rho": None if math.isnan(rho) else rho,
+        "cluster_bootstrap": cluster_bootstrap(grouped_pairs),
+        "within_patient_permutation": within_cluster_permutation(grouped_pairs),
+        "pairs": included,
+        "excluded_pairs": excluded,
+        "note": (
+            "Consecutive pairs from one patient are not independent, so "
+            "the interval is a patient-cluster bootstrap and the p-value "
+            "permutes Δunbuffered only within each patient; a patient "
+            "with one pair contributes no timing information to the "
+            "permutation. Reported beside the pre-registered "
+            "baseline→endpoint primary (which is unchanged); not part of "
+            "the BH family, and it cannot rescue or replace the primary. "
+            "The isolate-level mixed model below is the formal "
+            "all-isolates analysis."
+        ),
+    }
+
+
+def _model_rows(
+    isolates: Sequence[Isolate],
+    analyses: dict[str, SampleAnalysis],
+) -> list[dict[str, object]]:
+    """Isolate-level rows for the mixed model: every usable isolate.
+
+    An isolate enters if it has an analysis and a numeric MIC — including
+    intermediates between a series' baseline and endpoint and singleton
+    patients — because the model, unlike the primary test, is not a
+    baseline→endpoint contrast. Timepoint is its rank in MIC order
+    within its patient (0 for a singleton).
+    """
+    by_patient: dict[str, list[Isolate]] = {}
+    for isolate in isolates:
+        by_patient.setdefault(isolate.patient, []).append(isolate)
+    series_by_patient = {
+        patient: Series(patient=patient, isolates=tuple(group))
+        for patient, group in by_patient.items()
+    }
+    rows: list[dict[str, object]] = []
+    for isolate in isolates:
+        analysis = analyses.get(isolate.run)
+        if analysis is None or not isolate.mic:
+            continue
+        timepoint = series_by_patient[isolate.patient].mic_rank(isolate)
+        if timepoint is None:
+            continue
+        rows.append(
+            {
+                "run": isolate.run,
+                "patient": isolate.patient,
+                "unbuffered": analysis.metrics.unbuffered,
+                "log2_mic": math.log2(isolate.mic),
+                "timepoint": timepoint,
+            }
+        )
+    return rows
+
+
+def _supplementary_directional(
+    pairs: list[tuple[float, float]],
+) -> dict[str, Any]:
+    """Post hoc directional summary of the primary bootstrap (not a test).
+
+    Reuses the primary bootstrap's seed and resample count, so the counts
+    below describe the same resampling distribution as the primary 95%
+    CI. This block is deliberately outside ``primary`` and the BH
+    family: the pre-registered two-sided permutation test stands as
+    reported, and nothing here re-signs it.
+    """
+    xs = [p[0] for p in pairs]
+    ys = [p[1] for p in pairs]
+    directional = bootstrap_directional(xs, ys)
+    return {
+        "label": "post hoc supplementary — not pre-registered",
+        "endpoint": "unbuffered_delta vs log2(MIC fold change) (primary pairs)",
+        "statistic": (
+            "bootstrap P*(rho* > 0) over valid resamples, with the "
+            "below/zero counts, and a BCa 95% CI, from the same "
+            "resamples as the primary 95% percentile bootstrap CI"
+        ),
+        "directional": directional,
+        "bca_ci95": bootstrap_bca_ci(xs, ys),
+        "note": (
+            "Descriptive only. P*(rho* > 0) is the share of bootstrap "
+            "resamples landing above zero: it is not a posterior "
+            "probability that the true rho is positive, and it is not a "
+            "one-sided p-value (1 - P*(rho* > 0) must not be read as "
+            "one). The pre-registered two-sided permutation p above is "
+            "unchanged and is the primary test. The 80%-power MDE "
+            "framing for this design is reported beside this proportion "
+            "by examples/cohort_directional_evidence.py, which also "
+            "reports leave-one-series-out stability. The BCa interval "
+            "is beside the primary percentile CI, not a replacement. "
+            "Not part of the BH family."
+        ),
+    }
+
+
 def build_report(
     manifest_path: Path | str,
     results: Path | str | Sequence[Path | str],
@@ -332,22 +569,7 @@ def build_report(
     for name, adjusted_p in zip(secondary, adjusted, strict=False):
         secondary[name]["p_bh"] = adjusted_p
 
-    model_rows: list[dict[str, object]] = []
-    by_patient = {m.patient: m for m in members}
-    for isolate in isolates:
-        analysis = analyses.get(isolate.run)
-        member = by_patient.get(isolate.patient)
-        if analysis is None or isolate.mic is None or member is None:
-            continue
-        model_rows.append(
-            {
-                "run": isolate.run,
-                "patient": isolate.patient,
-                "unbuffered": analysis.metrics.unbuffered,
-                "log2_mic": math.log2(isolate.mic),
-                "timepoint": member.mic_rank(isolate),
-            }
-        )
+    model_rows = _model_rows(isolates, analyses)
 
     plan_hash = None
     if plan_path is not None and Path(plan_path).exists():
@@ -368,6 +590,7 @@ def build_report(
             "endpoint": "unbuffered_delta vs log2(MIC fold change)",
             **primary,
         },
+        "supplementary_directional": _supplementary_directional(primary_pairs),
         "secondary": secondary,
         "sensitivity": {
             "primary_excluding_low_coverage": _correlate(sensitivity_pairs),
@@ -386,6 +609,7 @@ def build_report(
                     "is not part of the BH family."
                 ),
             },
+            "consecutive_pairs": _consecutive_sensitivity(members, analyses),
             "loh_hmm": {
                 "label": "not pre-registered",
                 "note": (
@@ -473,6 +697,43 @@ def render_markdown(report: dict[str, Any]) -> str:
     if primary["note"]:
         lines.append(f"- {primary['note']}")
 
+    supplementary = report.get("supplementary_directional")
+    if supplementary is not None:
+        directional = supplementary.get("directional") or {}
+        lines += [
+            "",
+            "## Supplementary: directional bootstrap (post hoc — not pre-registered)",
+            "",
+            f"- {supplementary['statistic']}",
+        ]
+        if directional:
+            lines.append(
+                f"- Bootstrap P*(rho* > 0) = "
+                f"{_fmt(directional.get('p_rho_gt_0'), 4)} "
+                f"({directional.get('n_positive')}/{directional.get('n_valid')} "
+                f"valid resamples; Monte Carlo 95% CI for the proportion = "
+                f"{directional.get('p_rho_gt_0_mc_ci95') or '—'})"
+            )
+            lines.append(
+                f"- Bootstrap P*(rho* < 0) = "
+                f"{_fmt(directional.get('p_rho_lt_0'), 4)}; "
+                f"P*(rho* = 0) = {_fmt(directional.get('p_rho_eq_0'), 4)} "
+                f"({directional.get('n_zero')} resample(s) exactly zero); "
+                f"bootstrap median rho = "
+                f"{_fmt(directional.get('bootstrap_median_rho'))}; "
+                f"{directional.get('n_degenerate')} degenerate resample(s) dropped "
+                f"of {directional.get('n_requested')} requested, "
+                f"seed {directional.get('seed')}"
+            )
+            lines.append(
+                f"- BCa 95% CI = {supplementary.get('bca_ci95') or '—'} "
+                f"(bias-corrected and accelerated, same resamples; "
+                f"beside the primary percentile CI)"
+            )
+        else:
+            lines.append("- Not estimable (too few pairs or degenerate resamples)")
+        lines += ["", f"_{supplementary['note']}_"]
+
     lines += [
         "",
         "## Secondary endpoints",
@@ -511,6 +772,58 @@ def render_markdown(report: dict[str, Any]) -> str:
         for patient, delta in buffering.get("series", {}).items():
             lines.append(f"- {patient}: Δexpected unbuffered = {_fmt(delta)}")
         lines += ["", f"_{buffering['note']}_"]
+
+    consecutive = report.get("sensitivity", {}).get("consecutive_pairs")
+    if consecutive is not None:
+        boot = consecutive.get("cluster_bootstrap", {})
+        perm = consecutive.get("within_patient_permutation", {})
+        lines += [
+            "",
+            "## Sensitivity: all consecutive pairs (post hoc — not pre-registered)",
+            "",
+            f"- {consecutive['endpoint']}",
+            f"- Ordering: {consecutive['ordering']}",
+            (
+                f"- n = {consecutive['n_pairs']} consecutive pairs from "
+                f"{consecutive['n_patients']} patients "
+                f"({consecutive['n_pairs_excluded']} pair(s) excluded, "
+                "before or after VCF missing); "
+                f"{consecutive['n_isolates_in_pairs']} isolates in pairs, "
+                f"of which {consecutive['n_intermediate_isolates']} are "
+                "neither baseline nor endpoint isolates"
+            ),
+            f"- Pooled Spearman rho = {_fmt(consecutive['rho'])}",
+            (
+                f"- Patient-cluster bootstrap 95% CI = "
+                f"{boot.get('ci') or '—'} "
+                f"({boot.get('n_valid')}/{boot.get('n_resamples')} valid "
+                f"resamples, seed {boot.get('seed')})"
+            ),
+            (
+                f"- Within-patient permutation p = "
+                f"{_fmt(perm.get('p'), 4)} "
+                f"({perm.get('n_permutations')} permutations, "
+                f"seed {perm.get('seed')}); "
+                f"{consecutive['n_patients_with_multiple_pairs']} patient(s) "
+                "with more than one pair contribute timing information"
+            ),
+            "",
+            (
+                "| patient | step | before (MIC) | after (MIC) | Δlog2 MIC | "
+                "Δunbuffered | buffer losses |"
+            ),
+            "|---|---|---:|---|---:|---:|---:|",
+        ]
+        for row in consecutive.get("pairs", []):
+            lines.append(
+                f"| {row['patient']} | {row['step_index']} | "
+                f"{row['before_isolate']} ({_fmt(row['before_mic'])}) | "
+                f"{row['after_isolate']} ({_fmt(row['after_mic'])}) | "
+                f"{_fmt(row['log2_mic_fold_change'], 2)} | "
+                f"{_fmt(row['unbuffered_delta'])} | "
+                f"{_fmt(row['buffer_losses'])} |"
+            )
+        lines += ["", f"_{consecutive['note']}_"]
 
     hmm = report["sensitivity"].get("loh_hmm")
     if hmm is not None:
@@ -580,6 +893,10 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"- {model['n_isolates']} isolates, {model['n_patients']} patients, "
             f"converged: {model['converged']}"
+        )
+        lines.append(
+            "- Every isolate with a numeric MIC and a VCF enters, including "
+            "intermediates and singletons — not only baseline/endpoint isolates."
         )
         lines.append(
             f"- random intercept variance: "

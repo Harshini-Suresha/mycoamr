@@ -1,0 +1,208 @@
+{
+  "label": "post hoc supplementary \u2014 not pre-registered",
+  "input_report": "data/validation/cohort_recovered_batches_1_to_3.json",
+  "input_sha256": "d94843021b2b0e42ca44c25e7fb7edbc1dccec5647047f89670819fb0edb843e",
+  "analysis_plan_sha256": "827ab8eab80d89921ae9c512257caecf89db8dd5984efe1fc95c9f5e354f5014",
+  "n": 10,
+  "pairs": [
+    {
+      "patient": "1",
+      "log2_mic_fold_change": 8.584962500721156,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "14",
+      "log2_mic_fold_change": 6.0,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "15",
+      "log2_mic_fold_change": 4.0,
+      "unbuffered_delta": 2.0
+    },
+    {
+      "patient": "16",
+      "log2_mic_fold_change": 4.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "30",
+      "log2_mic_fold_change": 0.5849625007211562,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "42",
+      "log2_mic_fold_change": 0.0,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "43",
+      "log2_mic_fold_change": 2.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "59",
+      "log2_mic_fold_change": 6.0,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "7",
+      "log2_mic_fold_change": 1.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "9",
+      "log2_mic_fold_change": 10.0,
+      "unbuffered_delta": 1.0
+    }
+  ],
+  "observed_spearman": 0.46372475716366934,
+  "observed_permutation_p_two_sided": 0.17998200179982002,
+  "observed_bootstrap_ci_95": [
+    -0.16788513371506436,
+    0.8866586276648859
+  ],
+  "primary_test": "pre-registered two-sided permutation test, unchanged; no one-sided test is computed here",
+  "directional_bootstrap": {
+    "p_rho_gt_0": 0.9275344906990248,
+    "p_rho_lt_0": 0.05254199955948018,
+    "p_rho_eq_0": 0.019923509741494965,
+    "n_positive": 92644,
+    "n_negative": 5248,
+    "n_zero": 1990,
+    "n_valid": 99882,
+    "n_requested": 100000,
+    "n_degenerate": 118,
+    "seed": 20261210,
+    "unit": "paired observations resampled with replacement",
+    "bootstrap_median_rho": 0.46372475716366934,
+    "p_rho_gt_0_mc_ci95": [
+      0.9259101835119603,
+      0.9291259132226284
+    ]
+  },
+  "directional_primary_aligned": {
+    "p_rho_gt_0": 0.9236465525868107,
+    "p_rho_lt_0": 0.053637546282397676,
+    "p_rho_eq_0": 0.022715901130791555,
+    "n_positive": 9230,
+    "n_negative": 536,
+    "n_zero": 227,
+    "n_valid": 9993,
+    "n_requested": 10000,
+    "n_degenerate": 7,
+    "seed": 20261210,
+    "unit": "paired observations resampled with replacement",
+    "bootstrap_median_rho": 0.46372475716366934,
+    "p_rho_gt_0_mc_ci95": [
+      0.9182754569391353,
+      0.9286920612392348
+    ]
+  },
+  "bca_ci95": [
+    -0.21718612138153467,
+    0.8856148855400954
+  ],
+  "leave_one_out": [
+    {
+      "dropped_patient": "1",
+      "rho_without": 0.4400152785735414,
+      "p_rho_gt_0_without": 0.9030336403684421,
+      "n_valid_without": 19976
+    },
+    {
+      "dropped_patient": "14",
+      "rho_without": 0.43817804600413285,
+      "p_rho_gt_0_without": 0.9030336403684421,
+      "n_valid_without": 19976
+    },
+    {
+      "dropped_patient": "15",
+      "rho_without": 0.6087595874350709,
+      "p_rho_gt_0_without": 0.9598391555667253,
+      "n_valid_without": 19895
+    },
+    {
+      "dropped_patient": "16",
+      "rho_without": 0.5239368319955838,
+      "p_rho_gt_0_without": 0.9433308214016579,
+      "n_valid_without": 19905
+    },
+    {
+      "dropped_patient": "30",
+      "rho_without": 0.6141879930089016,
+      "p_rho_gt_0_without": 0.9449839807769324,
+      "n_valid_without": 19976
+    },
+    {
+      "dropped_patient": "42",
+      "rho_without": 0.3181045051401759,
+      "p_rho_gt_0_without": 0.8079090360233447,
+      "n_valid_without": 19876
+    },
+    {
+      "dropped_patient": "43",
+      "rho_without": 0.39295262399668784,
+      "p_rho_gt_0_without": 0.8628496679412356,
+      "n_valid_without": 19876
+    },
+    {
+      "dropped_patient": "59",
+      "rho_without": 0.43817804600413285,
+      "p_rho_gt_0_without": 0.9023241835303546,
+      "n_valid_without": 19964
+    },
+    {
+      "dropped_patient": "7",
+      "rho_without": 0.39295262399668784,
+      "p_rho_gt_0_without": 0.8592279430268257,
+      "n_valid_without": 19869
+    },
+    {
+      "dropped_patient": "9",
+      "rho_without": 0.4400152785735414,
+      "p_rho_gt_0_without": 0.8992841768033238,
+      "n_valid_without": 19977
+    }
+  ],
+  "leave_one_out_summary": {
+    "n_dropped": 10,
+    "loo_resamples": 20000,
+    "seed": 20261210,
+    "rho_min": 0.3181045051401759,
+    "rho_max": 0.6141879930089016,
+    "p_rho_gt_0_min": 0.8079090360233447,
+    "p_rho_gt_0_max": 0.9598391555667253,
+    "weakest_patient_by_rho": "42",
+    "weakest_patient_by_p": "42"
+  },
+  "mde_80pct": {
+    "source": "data/validation/cohort_power_sensitivity.json",
+    "source_sha256": "09cbea97efef39e2af629fd9aa2655bf9ddfb7b8e52397e979de59921a4b557b",
+    "input_report_sha256_recorded": "11a0cb084a704fa5e5d83b6219ea1efe3f44fe63f4154cbcd9c9c7284c402cc9",
+    "input_report_sha256_matches_current_report": false,
+    "alpha_two_sided": 0.05,
+    "target_power": 0.8,
+    "critical_absolute_spearman": 0.6451822708364094,
+    "mde": {
+      "latent_gaussian_correlation": 0.8929799999999999,
+      "mean_sample_spearman": 0.7531915291290241,
+      "power": 0.80393,
+      "power_ci_95": [
+        0.8014576213597849,
+        0.8063790288456004
+      ],
+      "simulations": 100000
+    },
+    "alternative_model": "Gaussian copula with the empirical unbuffered-delta and MIC-fold margins fixed; empirical ties are preserved."
+  },
+  "limitations": [
+    "Post hoc supplementary summary, added after the primary result was seen; descriptive only.",
+    "P*(rho* > 0) is a bootstrap resampling proportion, not a posterior probability that rho > 0.",
+    "1 - P*(rho* > 0) is not a one-sided p-value and must not be reported as one.",
+    "The pre-registered two-sided primary test is unchanged; the direction of the estimate does not re-sign it.",
+    "Not part of the Benjamini-Hochberg secondary family and not a new endpoint.",
+    "BCa, the refined resample run, and leave-one-out are resummaries of the same ten series: robustness to resampling or to dropping one series is not independent replication (more series are the only real strengthening).",
+    "The MDE section reuses the existing Gaussian-copula design-sensitivity simulation; it is model-based, not observed power."
+  ]
+}

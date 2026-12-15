@@ -76,6 +76,18 @@ against. Flagged rather than dropped, so the choice is visible.
 Isolate 4380 appears in Table 1 with no MIC and has no run in the
 BioProject, so it is absent here.
 
+## `fungamr_ena_cohort.tsv`
+
+The FungAMR↔ENA join mined in `STRATEGY.md` §4a (improvement item 5),
+built by `examples/build_fungamr_ena_cohort.py`. One row per matched ENA
+WGS run, with `classification` ∈ {`reference_sc5314`, `ford_overlap`,
+`ambiguous_numeric_label`, `candidate_new`} and a `serial_series_candidate`
+flag (≥2 runs and ≥2 distinct MICs for one drug — **none**, so this route
+yields no new clonal series; see `data/validation/fungamr_ena_cohort.md`).
+FungAMR is CC BY-NC-ND 4.0: the manifest carries only join facts (run
+accessions, strain labels, record/PubMed IDs, drugs, MICs), not a
+normalised copy of the database. Cite Bédard et al. 2025 for any use.
+
 ### Cost of sequencing the whole cohort
 
 42 runs at roughly 20 minutes each of download, alignment and calling:

@@ -15,6 +15,31 @@ unstable (pre-release).
 
 ### Added
 
+- All-timepoints sensitivity for the Ford cohort (2026-12-15, post hoc,
+  not pre-registered): Δunbuffered vs Δlog2 MIC over every consecutive
+  pair in MIC-rank order, reported as
+  `sensitivity.consecutive_pairs` in the cohort report, so the 17
+  intermediate isolates the baseline→endpoint primary discards enter
+  (27 pairs, 10 patients). Inference is cluster-aware —
+  patient-cluster bootstrap CI and within-patient permutation in
+  `mycoamr.cohort.stats` (`cluster_bootstrap`,
+  `within_cluster_permutation`) — because pairs within a patient are
+  correlated. Mixed-model rows now include every isolate with a
+  numeric MIC and VCF (same 37 in Ford). Primary, secondary BH family
+  and thresholds unchanged; see ANALYSIS_PLAN.md (2026-12-15 addendum).
+- Supplementary directional evidence for the Ford primary endpoint
+  (2026-12-15, post hoc): `bootstrap_directional` in
+  `mycoamr.cohort.stats` (bootstrap P*(rho* > 0) over valid resamples,
+  from the same resamples as the primary CI), carried as
+  `supplementary_directional` in the cohort report — alongside a BCa
+  interval (`bootstrap_bca_ci`) — and combined with the existing
+  80%-power MDE framing (mean sample rho ≈ 0.75 at n = 10), a refined
+  100,000-resample run, and leave-one-series-out stability by
+  `examples/cohort_directional_evidence.py`
+  (`data/validation/cohort_directional_evidence.{md,json}`). The
+  pre-registered two-sided primary test is unchanged; the proportion
+  is labelled descriptive — not a posterior probability and not a
+  one-sided p-value (see the 2026-12-15 entry in ANALYSIS_PLAN.md).
 - Validation expansion (2026-12-15): Ford et al. LOH-map chromosome-presence
   truth labels (`loh_chr3`/`loh_chr5` isolate metrics in
   `mycoamr.benchmark.truth`, positives-only, 34 labels;

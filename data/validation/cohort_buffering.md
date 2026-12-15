@@ -1,9 +1,9 @@
 # Cohort analysis
 
-- Generated: 2026-12-15T00:26:41+00:00
+- Generated: 2026-12-15T01:07:47+00:00
 - Isolates expected/analysed: 42/42
 - Coverage rule: >= 95% of 14,282,666 bp
-- Analysis plan SHA-256: 37dc0df33ae703f031ef74a8102a5d61d840f1242bde3267ee15f7bfeb39ed5d
+- Analysis plan SHA-256: b78e63abbf229c5f8bd53b0b4d888c89557e19e3cc66e02e425fdbc51cea1bc7
 
 ## Series (pre-registered endpoints)
 
@@ -28,6 +28,14 @@
 - Spearman rho = 0.464
 - 95% bootstrap CI = (-0.16788513371506436, 0.8866586276648859)
 - permutation p = 0.1800
+
+## Supplementary: directional bootstrap (post hoc — not pre-registered)
+
+- bootstrap P*(rho* > 0) over valid resamples, with the below/zero counts, from the same resamples as the primary 95% bootstrap CI
+- Bootstrap P*(rho* > 0) = 0.9236 (9230/9993 valid resamples; Monte Carlo 95% CI for the proportion = (0.9182754569391353, 0.9286920612392348))
+- Bootstrap P*(rho* < 0) = 0.0536; P*(rho* = 0) = 0.0227 (227 resample(s) exactly zero); bootstrap median rho = 0.464; 7 degenerate resample(s) dropped of 10000 requested, seed 20261210
+
+_Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing above zero: it is not a posterior probability that the true rho is positive, and it is not a one-sided p-value (1 - P*(rho* > 0) must not be read as one). The pre-registered two-sided permutation p above is unchanged and is the primary test. The 80%-power MDE framing for this design is reported beside this proportion by examples/cohort_directional_evidence.py. Not part of the BH family._
 
 ## Secondary endpoints
 
@@ -57,6 +65,47 @@
 - 9: Δexpected unbuffered = 1.000
 
 _Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per isolate. Reported beside the pre-registered hard unbuffered count; it does not replace the primary endpoint and is not part of the BH family._
+
+## Sensitivity: all consecutive pairs (post hoc — not pre-registered)
+
+- Δunbuffered vs Δlog2 MIC over consecutive isolates in MIC-rank order
+- Ordering: adjacent in (MIC, isolate number) order within patient; the manifest has no collection dates, so this is the same MIC order the mixed-model timepoint uses, not a verified chronology
+- n = 27 consecutive pairs from 10 patients (0 pair(s) excluded, before or after VCF missing); 37 isolates in pairs, of which 17 are neither baseline nor endpoint isolates
+- Pooled Spearman rho = 0.372
+- Patient-cluster bootstrap 95% CI = [-0.1798122177390155, 0.6765294574335419] (10000/10000 valid resamples, seed 20261216)
+- Within-patient permutation p = 0.2822 (10000 permutations, seed 20261217); 4 patient(s) with more than one pair contribute timing information
+
+| patient | step | before (MIC) | after (MIC) | Δlog2 MIC | Δunbuffered | buffer losses |
+|---|---|---:|---|---:|---:|---:|
+| 1 | 0 | 1 (0.250) | 2 (1.000) | 2.00 | 0 | 0 |
+| 1 | 1 | 2 (1.000) | 4 (3.000) | 1.58 | 0 | 0 |
+| 1 | 2 | 4 (3.000) | 3 (4.000) | 0.42 | 0 | 0 |
+| 1 | 3 | 3 (4.000) | 5 (4.000) | 0.00 | 0 | 0 |
+| 1 | 4 | 5 (4.000) | 6 (4.000) | 0.00 | 0 | 0 |
+| 1 | 5 | 6 (4.000) | 7 (4.000) | 0.00 | 0 | 0 |
+| 1 | 6 | 7 (4.000) | 8 (4.000) | 0.00 | 0 | 0 |
+| 1 | 7 | 8 (4.000) | 9 (4.000) | 0.00 | 0 | 0 |
+| 1 | 8 | 9 (4.000) | 11 (4.000) | 0.00 | 0 | 0 |
+| 1 | 9 | 11 (4.000) | 12 (4.000) | 0.00 | 0 | 0 |
+| 1 | 10 | 12 (4.000) | 14 (24.000) | 2.58 | 1 | 0 |
+| 1 | 11 | 14 (24.000) | 15 (24.000) | 0.00 | 0 | 0 |
+| 1 | 12 | 15 (24.000) | 13 (32.000) | 0.42 | 0 | 0 |
+| 1 | 13 | 13 (32.000) | 16 (96.000) | 1.58 | 0 | 0 |
+| 1 | 14 | 16 (96.000) | 17 (96.000) | 0.00 | 0 | 0 |
+| 14 | 0 | 580 (1.500) | 2440 (1.500) | 0.00 | 1 | 1 |
+| 14 | 1 | 2440 (1.500) | 2501 (96.000) | 6.00 | 0 | 0 |
+| 15 | 0 | 945 (4.000) | 1619 (64.000) | 4.00 | 2 | 2 |
+| 16 | 0 | 3107 (4.000) | 3119 (96.000) | 4.58 | 0 | 0 |
+| 16 | 1 | 3119 (96.000) | 3120 (96.000) | 0.00 | 0 | 0 |
+| 30 | 0 | 5106 (0.500) | 5108 (0.750) | 0.58 | 1 | 0 |
+| 42 | 0 | 3731 (256.000) | 3733 (256.000) | 0.00 | 0 | 0 |
+| 43 | 0 | 1649 (0.125) | 3034 (0.750) | 2.58 | 0 | 0 |
+| 59 | 0 | 3917 (2.000) | 4617 (64.000) | 5.00 | 2 | 1 |
+| 59 | 1 | 4617 (64.000) | 4639 (128.000) | 1.00 | -1 | 0 |
+| 7 | 0 | 412 (0.250) | 2307 (0.750) | 1.58 | 0 | 0 |
+| 9 | 0 | 1002 (0.125) | 3795 (128.000) | 10.00 | 1 | 0 |
+
+_Consecutive pairs from one patient are not independent, so the interval is a patient-cluster bootstrap and the p-value permutes Δunbuffered only within each patient; a patient with one pair contributes no timing information to the permutation. Reported beside the pre-registered baseline→endpoint primary (which is unchanged); not part of the BH family, and it cannot rescue or replace the primary. The isolate-level mixed model below is the formal all-isolates analysis._
 
 ## Sensitivity: coverage-aware HMM LOH (not pre-registered)
 
@@ -131,6 +180,7 @@ _Null: one matched random position per locus, same chromosome, uniform over cove
 ## Mixed-effects model
 
 - 37 isolates, 10 patients, converged: True
+- Every isolate with a numeric MIC and a VCF enters, including intermediates and singletons — not only baseline/endpoint isolates.
 - random intercept variance: 0.127
 
 | term | estimate | SE | 95% CI | p |

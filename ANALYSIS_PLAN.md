@@ -169,6 +169,45 @@ sensitivity on real panel variants; resolved short-range trans fraction
 for het-het pairs and flagged per estimate). Aneuploid loci have no state
 in the model.
 
+## All-timepoints sensitivity (post hoc, 2026-12-15)
+
+Added 2026-12-15, **after the primary result was known** and before any
+consecutive-pair value was computed for this cohort. This is a post hoc
+sensitivity, labelled as such everywhere it is reported. It does not change
+the primary endpoint, the four secondary endpoints, their BH family, the
+coverage rule, or any threshold, and it cannot rescue or replace the primary
+result.
+
+**Question.** The primary test uses one baseline→endpoint delta per series
+and discards intermediate isolates. Does the same endpoint —
+Δunbuffered against Δlog2 MIC — computed over every consecutive interval
+show the same direction, using each interval in which an MIC rise and an
+unbuffered change might coincide?
+
+**Pairs.** Within each series, isolates with a numeric MIC are ordered as
+everywhere else in this plan — by MIC, ties by isolate number (the manifest
+has no collection dates, so this is not a verified chronology) — and
+consecutive pairs are adjacent isolates in that order. A pair enters only
+if both ends were analysed; a pair touching a missing VCF is excluded and
+named, and the chain is never compacted across the gap. The hard-count
+`unbuffered` quantity is used, exactly as in the primary; on a complete
+chain the consecutive deltas telescope to the primary delta. The formal
+all-isolate inference remains the mixed-effects model below, whose rows are
+every isolate with a numeric MIC and a VCF (intermediates and singletons
+included).
+
+**Statistics.** Pooled Spearman ρ over all included pairs as the point
+estimate. Pairs from one patient are not independent, so the primary's
+iid resampling over observations is not reused: the 95% interval is a
+patient-cluster bootstrap (patients resampled whole, 10,000 resamples,
+seed 20261216) and the two-sided p-value permutes Δunbuffered only within
+each patient across that patient's intervals (10,000 permutations, seed
+20261217; `p = (1 + #{|ρ*| ≥ |ρ|}) / (1 + B)`). A patient with a single
+pair contributes no timing information to the permutation, and the report
+states how many patients have more than one pair. Counts of pairs,
+excluded pairs, patients, and isolates that are neither baseline nor
+endpoint are reported with every pair's values.
+
 ## Mixed-effects model (secondary)
 
 Isolate-level model:
@@ -248,6 +287,41 @@ cohort are skipped and counted, not silently dropped.
   primary, secondary, BH family, coverage rule or thresholds. The four fixed
   batch kernels were still running; the superseded repair VCFs were not used
   for this endpoint.
+
+- **2026-12-15, after the primary result was seen.** Added a post hoc
+  supplementary directional summary of the primary endpoint: the
+  bootstrap proportion `P*(rho* > 0)` over valid resamples (same seed
+  and resample count as the primary 95% bootstrap CI), reported with
+  its below/zero counts in `supplementary_directional` and, beside the
+  existing 80%-power MDE framing (mean sample rho ≈ 0.75 at n = 10;
+  `examples/cohort_directional_evidence.py`,
+  `data/validation/cohort_directional_evidence.md`), in the validation
+  outputs. It is descriptive only: it is not a posterior probability
+  that rho is positive, `1 - P*(rho* > 0)` is not a one-sided p-value,
+  and the pre-registered two-sided permutation test, endpoint, BH
+  family and thresholds are unchanged. It exists so the direction of
+  the estimate can be reported without re-signing the primary test
+  after seeing its sign. Strengthened the same day, still descriptive
+  only: a BCa 95% interval beside the primary percentile CI (same
+  resamples), a refined 100,000-resample directional run beside the
+  primary-aligned 10,000-resample one, and leave-one-series-out
+  stability (rho and the bootstrap proportion with each series dropped
+  in turn). These resummarise the same ten series — robustness to
+  resampling or deletion, not independent replication, and still no
+  one-sided test.
+
+- **2026-12-15, after the primary result was known.** Added the post hoc
+  all-timepoints sensitivity above: Δunbuffered vs Δlog2 MIC over every
+  consecutive pair in MIC-rank order, with patient-cluster bootstrap and
+  within-patient permutation inference, reported beside the primary and
+  outside the BH family. Rationale: the baseline→endpoint primary discards
+  intermediate isolates (17 of the 37 MIC isolates in Ford are neither
+  baseline nor endpoint), and the interval-level coincidence is the
+  quantity the buffering thesis actually predicts. No registered endpoint,
+  exclusion or threshold changed. As part of the same addition, the
+  mixed-model rows are now built from every isolate with a numeric MIC and
+  a VCF rather than only series patients; in the Ford cohort this is the
+  same 37 isolates in 10 patients (the one singleton isolate has no MIC).
 
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.

@@ -123,7 +123,11 @@ phased pairs.
   (1 + timepoint | patient)` attempted with random slope, primary
   intercept model retained; patient-cluster bootstrap (1000×).
   Probabilistic buffering is a labelled, non-pre-registered
-  sensitivity analysis (`ANALYSIS_PLAN.md` v1.2).
+  sensitivity analysis (`ANALYSIS_PLAN.md` v1.2). A post hoc
+  all-consecutive-pairs sensitivity (Δunbuffered vs Δlog2 MIC over
+  adjacent isolates in MIC-rank order, patient-cluster bootstrap and
+  within-patient permutation; `ANALYSIS_PLAN.md` 2026-12-15 addendum)
+  uses the intermediate isolates the primary discards.
 - **Scott cohort:** 101 isolates/55 patients (Scott et al. 2026). MIC
   is invariant (100/101 at MIC50 0.5 mg/L), so the tolerance (SMG)
   endpoint is analysed separately per the deposited protocol; bulk
@@ -183,10 +187,18 @@ Primary endpoint (pre-registered hard count): ρ = 0.464,
 permutation p = 0.180, 95% CI (−0.168, 0.887) at n = 10 series —
 underpowered; reported as an effect size, not a null result.
 Probabilistic sensitivity: ρ = 0.590, p = 0.078, CI (−0.119, 0.923).
+Post hoc consecutive-pair sensitivity (27 intervals, 10 patients, 17
+intermediate isolates): pooled ρ = 0.372, patient-cluster bootstrap
+95% CI (−0.180, 0.677), within-patient permutation p = 0.282 — same
+direction as the primary, but no stronger once within-patient
+correlation is respected (only 4 patients contribute >1 interval to
+the timing test), and interval timing is mixed (patient 1's rise
+coincides with its MIC rise; patient 14's precedes it).
 Secondary endpoints (BH): endpoint unbuffered vs log2 MIC ρ = 0.587
 (adjusted p = 0.0012); het density ρ = −0.748 (adjusted p = 0.033).
 Prediction 3: 19/47 resistance loci in LOH vs 10.36 expected
-(ratio 1.84, permutation p = 0.0007). Mixed model: log2(MIC)
+(ratio 1.84, permutation p = 0.0007). Mixed model (all 37 isolates
+with MICs, intermediates included): log2(MIC)
 coefficient 0.120 (model 95% CI 0.063–0.178; patient-cluster
 bootstrap CI 0.014–0.195); random-slope fit did not improve on the
 intercept model (loglik −25.76 vs −24.98) and is reported as such.

@@ -1,0 +1,38 @@
+{
+  "total_rows": 35792,
+  "numeric_mic_rows": 31300,
+  "numeric_mic_with_strain_rows": 6031,
+  "c_albicans_rows": 1093,
+  "c_albicans_raw_strain_ids": 290,
+  "c_albicans_pubmed_ids": 49,
+  "c_albicans_split_tokens": 297,
+  "ena_wgs_runs": 4508,
+  "ena_wgs_sc5314_exact_runs": 1208,
+  "fungamr_placeholder_keys": 12,
+  "matched_strain_keys": 34,
+  "matched_runs": 1241,
+  "classification_run_counts": {
+    "ambiguous_numeric_label": 8,
+    "candidate_new": 10,
+    "ford_overlap": 15,
+    "reference_sc5314": 1208
+  },
+  "classification_key_counts": {
+    "ambiguous_numeric_label": 8,
+    "candidate_new": 10,
+    "ford_overlap": 15,
+    "reference_sc5314": 1
+  },
+  "serial_series_candidates": [],
+  "candidate_new_studies": [
+    "PRJNA613282",
+    "PRJNA664290"
+  ],
+  "fetched_at": "2026-12-15",
+  "fungamr_sha256": "d28ac0dc9a784d51cad3df6bbe232f50ccf40d2db2c11a841ec891991c8244c6",
+  "fungamr_release": "FungAMR_070425",
+  "ena_query": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=tax_eq%285476%29+AND+library_strategy%3D%22WGS%22&fields=run_accession%2Cstrain%2Cstudy_accession%2Cscientific_name%2Clibrary_layout%2Cread_count%2Cbase_count%2Cinstrument_platform&limit=10000&format=tsv",
+  "ena_source": "fetched live from ENA portal API",
+  "ford_manifest": "data/ford2015_cohort.tsv",
+  "ford_runs_indexed": 42
+}

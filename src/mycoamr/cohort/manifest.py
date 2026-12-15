@@ -8,6 +8,7 @@ seeing its LOH would bias the result. The rule here is fixed and mechanical.
 from __future__ import annotations
 
 import csv
+import itertools
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -72,6 +73,30 @@ class Series:
             return None
         return after.mic / before.mic
 
+    @property
+    def in_mic_order(self) -> tuple[Isolate, ...]:
+        """Isolates with a numeric MIC, in MIC order (ties: isolate number).
+
+        This is the only ordering the manifest supports: it has no
+        collection dates. It is the order behind :meth:`mic_rank`, the
+        mixed-model timepoint and the post hoc consecutive-pair
+        sensitivity, so all three stay on the same axis.
+        """
+        return tuple(
+            sorted(self.with_mic, key=lambda i: (i.mic, i.isolate_number))
+        )
+
+    def consecutive_pairs(self) -> tuple[tuple[Isolate, Isolate], ...]:
+        """Adjacent isolates in MIC order: ``(first, second), (second, third)``.
+
+        Adjacency is defined on the isolates with a numeric MIC. An
+        isolate without an MIC is not in the chain (its fold change
+        cannot be formed), and a pair is still a pair of neighbours in
+        this order even when a VCF is later found missing — the caller
+        decides completeness, this method only fixes the ordering.
+        """
+        return tuple(itertools.pairwise(self.in_mic_order))
+
     def mic_rank(self, isolate: Isolate) -> int | None:
         """0-based rank of an isolate's MIC within the series.
 
@@ -80,8 +105,7 @@ class Series:
         number. The analysis report says so; it is not a substitute for a
         real time axis and is not used to choose endpoints.
         """
-        usable = sorted(self.with_mic, key=lambda i: (i.mic, i.isolate_number))
-        for rank, candidate in enumerate(usable):
+        for rank, candidate in enumerate(self.in_mic_order):
             if candidate.run == isolate.run:
                 return rank
         return None

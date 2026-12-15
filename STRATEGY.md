@@ -154,6 +154,27 @@ route yields roughly 29 isolates and 38 runs. Many of the 49 papers predate
 routine whole-genome sequencing and only ever Sanger-sequenced ERG11. Not a
 cohort.
 
+> **Addendum, 15 December 2026 — the join, actually run**
+> (`examples/build_fungamr_ena_cohort.py`; manifest
+> `data/fungamr_ena_cohort.tsv`, report
+> `data/validation/fungamr_ena_cohort.md`). The FungAMR side reproduces
+> §4a exactly on the pinned `FungAMR_070425` release (31,300 / 6,031 /
+> 1,093 / 290 strains / 49 papers). Against live ENA *C. albicans* WGS
+> runs (4,508 today; 1,208 with strain exactly `SC5314`), 34 normalised
+> strain keys match: 1 reference (SC5314, 1,208 runs), **15 already in
+> the Ford cohort** (their FungAMR rows are Perea et al. 2001)
+> and 8 short numeric labels (≤2 digits) matched in PRJNA991137, where
+> the same integers almost certainly denote different vulvovaginal
+> isolates — flagged `ambiguous_numeric_label`, not counted. That
+> leaves **10 genuinely new singletons** (5 AMS strains, PRJNA613282;
+> 5 ATCC catalog strains, PRJNA664290). **None is a serial-series
+> candidate** (≥2 runs and ≥2 distinct MICs for one drug), so this
+> route still yields no clonal series for the §4a design — confirmed,
+> not just sized. The 10 singletons are cross-sectional and would be
+> confounded by strain background; do not spend sequencing on them for
+> the primary test. Recommendation unchanged: Scott replication first;
+> revisit only if it stalls.
+
 **The study route works, because the archive carries the paper's own
 labels.** Ford et al. 2015 is PRJNA257929, and each run's `strain` field
 holds the isolate number used in the paper (1002, 3795, …), so runs join to

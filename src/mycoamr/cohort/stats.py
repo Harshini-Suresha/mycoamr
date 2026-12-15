@@ -13,9 +13,16 @@ from __future__ import annotations
 import math
 import random
 from collections.abc import Sequence
+from statistics import NormalDist
 
 #: Fixed by ANALYSIS_PLAN.md v1.0. Changing it would change the analysis.
 SEED = 20261210
+
+#: Seeds for the post hoc consecutive-pair sensitivity (2026-12-15). Kept
+#: distinct from ``SEED`` so the sensitivity's resamples do not reuse the
+#: primary test's stream.
+CLUSTER_BOOTSTRAP_SEED = 20261216
+WITHIN_CLUSTER_PERMUTATION_SEED = 20261217
 
 
 def average_ranks(values: Sequence[float]) -> list[float]:
@@ -55,6 +62,31 @@ def spearman(x: Sequence[float], y: Sequence[float]) -> float:
     return _pearson(average_ranks(x), average_ranks(y))
 
 
+def _bootstrap_rhos(
+    x: Sequence[float],
+    y: Sequence[float],
+    resamples: int,
+    seed: int,
+) -> list[float]:
+    """Valid bootstrap Spearman rhos, in resample order.
+
+    Paired observations are resampled with replacement; resamples in which
+    either variable is constant (rho is NaN) are dropped and counted by
+    callers from ``resamples - len(result)``. The RNG use here is exactly
+    the loop ``bootstrap_ci`` has always run, so refactoring onto this
+    helper does not move any pre-registered interval.
+    """
+    rng = random.Random(seed)
+    n = len(x)
+    rhos: list[float] = []
+    for _ in range(resamples):
+        idx = [rng.randrange(n) for _ in range(n)]
+        rho = spearman([x[i] for i in idx], [y[i] for i in idx])
+        if not math.isnan(rho):
+            rhos.append(rho)
+    return rhos
+
+
 def bootstrap_ci(
     x: Sequence[float],
     y: Sequence[float],
@@ -67,21 +99,137 @@ def bootstrap_ci(
     Returns ``None`` when too few resamples have both variables varying to
     form an interval. That is a refusal, not an interval of (0, 0).
     """
-    if len(x) != len(y) or len(x) < 3:
+    if len(x) != len(y) or len(x) < 3 or resamples < 1:
         return None
-    rng = random.Random(seed)
-    n = len(x)
-    rhos: list[float] = []
-    for _ in range(resamples):
-        idx = [rng.randrange(n) for _ in range(n)]
-        rho = spearman([x[i] for i in idx], [y[i] for i in idx])
-        if not math.isnan(rho):
-            rhos.append(rho)
+    rhos = _bootstrap_rhos(x, y, resamples, seed)
     if len(rhos) < resamples // 2:
         return None
     rhos.sort()
     lo = rhos[int((alpha / 2) * (len(rhos) - 1))]
     hi = rhos[int((1 - alpha / 2) * (len(rhos) - 1))]
+    return (lo, hi)
+
+
+def bootstrap_directional(
+    x: Sequence[float],
+    y: Sequence[float],
+    resamples: int = 10_000,
+    seed: int = SEED,
+) -> dict[str, object] | None:
+    """Bootstrap proportion of resamples with rho > 0 (supplementary only).
+
+    This summarises the *same* bootstrap resamples ``bootstrap_ci`` draws
+    (same seed, same paired resampling) as directional counts: how often
+    the resampled rho landed above, below, or exactly on zero. It is a
+    descriptive proportion, ``P*(rho* > 0)`` over valid resamples -- not a
+    posterior probability that the true rho is positive, and not a
+    one-sided p-value (which would count resamples at or beyond the
+    *observed* rho under a null, a different distribution). It must never
+    replace or re-sign the pre-registered two-sided permutation test;
+    callers label it supplementary/post hoc.
+
+    Returns ``None`` under the same refusals as ``bootstrap_ci`` (too few
+    pairs, or fewer than half the resamples estimable). The zero count is
+    exact: with tied ranks a resampled rho can land precisely on 0.0, and
+    those resamples are reported separately rather than folded into
+    either sign.
+    """
+    if len(x) != len(y) or len(x) < 3 or resamples < 1:
+        return None
+    rhos = _bootstrap_rhos(x, y, resamples, seed)
+    if len(rhos) < resamples // 2:
+        return None
+    n_valid = len(rhos)
+    n_positive = sum(1 for rho in rhos if rho > 0)
+    n_negative = sum(1 for rho in rhos if rho < 0)
+    n_zero = n_valid - n_positive - n_negative
+    ordered = sorted(rhos)
+    return {
+        "p_rho_gt_0": n_positive / n_valid,
+        "p_rho_lt_0": n_negative / n_valid,
+        "p_rho_eq_0": n_zero / n_valid,
+        "n_positive": n_positive,
+        "n_negative": n_negative,
+        "n_zero": n_zero,
+        "n_valid": n_valid,
+        "n_requested": resamples,
+        "n_degenerate": resamples - n_valid,
+        "seed": seed,
+        "unit": "paired observations resampled with replacement",
+        "bootstrap_median_rho": ordered[int(0.5 * (n_valid - 1))],
+        "p_rho_gt_0_mc_ci95": wilson_interval(n_positive, n_valid),
+    }
+
+
+def bootstrap_bca_ci(
+    x: Sequence[float],
+    y: Sequence[float],
+    resamples: int = 10_000,
+    seed: int = SEED,
+    alpha: float = 0.05,
+) -> tuple[float, float] | None:
+    """BCa (bias-corrected and accelerated) bootstrap interval for rho.
+
+    Supplementary strengthening of the percentile interval: with ten
+    series and heavy ties the resampled rho distribution is discrete
+    and skewed, and the plain percentile interval ignores both its
+    bias relative to the observed rho and its skewness. BCa corrects
+    for both (Efron's ``z0`` bias term from the share of resamples
+    below the observed rho, and the jackknife acceleration ``a`` from
+    leave-one-out rhos), drawing the same resamples as
+    ``bootstrap_ci`` when given the same seed and count.
+
+    Returns ``None`` -- a refusal, not an interval -- when there are
+    too few pairs, too few valid resamples, no jackknife estimate
+    (dropping one pair leaves a constant), or a degenerate bootstrap
+    distribution (no resample on one side of the observed rho, so
+    ``z0`` is not finite).
+    """
+    if (
+        len(x) != len(y)
+        or len(x) < 3
+        or resamples < 1
+        or not 0.0 < alpha < 1.0
+    ):
+        return None
+    observed = spearman(x, y)
+    if math.isnan(observed):
+        return None
+    rhos = _bootstrap_rhos(x, y, resamples, seed)
+    if len(rhos) < resamples // 2:
+        return None
+    n_valid = len(rhos)
+    below = sum(1 for rho in rhos if rho < observed)
+    if below == 0 or below == n_valid:
+        return None
+    x_list = list(x)
+    y_list = list(y)
+    jackknife: list[float] = []
+    for i in range(len(x_list)):
+        loo = spearman(x_list[:i] + x_list[i + 1 :], y_list[:i] + y_list[i + 1 :])
+        if math.isnan(loo):
+            return None
+        jackknife.append(loo)
+    jack_mean = sum(jackknife) / len(jackknife)
+    diffs = [jack_mean - value for value in jackknife]
+    denominator = 6.0 * (sum(d * d for d in diffs) ** 1.5)
+    acceleration = (
+        sum(d**3 for d in diffs) / denominator if denominator else 0.0
+    )
+    normal = NormalDist()
+    z0 = normal.inv_cdf(below / n_valid)
+
+    def _adjusted(level: float) -> float:
+        z_level = normal.inv_cdf(level)
+        return normal.cdf(
+            z0 + (z0 + z_level) / (1.0 - acceleration * (z0 + z_level))
+        )
+
+    ordered = sorted(rhos)
+    lo = ordered[int(min(1.0, max(0.0, _adjusted(alpha / 2))) * (n_valid - 1))]
+    hi = ordered[
+        int(min(1.0, max(0.0, _adjusted(1.0 - alpha / 2))) * (n_valid - 1))
+    ]
     return (lo, hi)
 
 
@@ -110,6 +258,113 @@ def permutation_p(
         if not math.isnan(rho) and abs(rho) >= abs(observed):
             hits += 1
     return (1 + hits) / (1 + permutations)
+
+
+def _flatten(grouped_pairs: Sequence[Sequence[tuple[float, float]]]) -> list[tuple[float, float]]:
+    return [pair for group in grouped_pairs for pair in group]
+
+
+def cluster_bootstrap(
+    grouped_pairs: Sequence[Sequence[tuple[float, float]]],
+    *,
+    resamples: int = 10_000,
+    seed: int = CLUSTER_BOOTSTRAP_SEED,
+    alpha: float = 0.05,
+) -> dict[str, object]:
+    """Percentile bootstrap interval resampling clusters (patients).
+
+    ``grouped_pairs`` holds one sequence of ``(x, y)`` pairs per patient,
+    e.g. that patient's consecutive-interval changes. Resampling whole
+    patients — all their pairs carried together — keeps the within-patient
+    correlation the primary test's series-level resampling does not face:
+    consecutive pairs from one patient are not independent observations,
+    so the plain :func:`bootstrap_ci` over pairs would overstate precision.
+
+    Returns ``ci: None`` (with the counts that explain why) when there are
+    fewer than three clusters, fewer than three pairs, or too few valid
+    resamples — a refusal, not an interval of (0, 0).
+    """
+    groups = [list(group) for group in grouped_pairs if group]
+    n_pairs = sum(len(group) for group in groups)
+    result: dict[str, object] = {
+        "ci": None,
+        "n_resamples": resamples,
+        "n_valid": 0,
+        "seed": seed,
+        "unit": "patient (cluster bootstrap)",
+        "alpha": alpha,
+    }
+    if len(groups) < 3 or n_pairs < 3 or resamples < 1:
+        return result
+    rng = random.Random(seed)
+    rhos: list[float] = []
+    for _ in range(resamples):
+        sampled = [rng.choice(groups) for _ in groups]
+        pairs = _flatten(sampled)
+        rho = spearman([p[0] for p in pairs], [p[1] for p in pairs])
+        if not math.isnan(rho):
+            rhos.append(rho)
+    result["n_valid"] = len(rhos)
+    if len(rhos) < resamples // 2:
+        return result
+    rhos.sort()
+    lo = rhos[int((alpha / 2) * (len(rhos) - 1))]
+    hi = rhos[int((1 - alpha / 2) * (len(rhos) - 1))]
+    result["ci"] = [lo, hi]
+    return result
+
+
+def within_cluster_permutation(
+    grouped_pairs: Sequence[Sequence[tuple[float, float]]],
+    *,
+    permutations: int = 10_000,
+    seed: int = WITHIN_CLUSTER_PERMUTATION_SEED,
+) -> dict[str, object]:
+    """Two-sided permutation p shuffling ``y`` within each cluster only.
+
+    Consecutive pairs within one patient share isolates and a trajectory,
+    so shuffling pairs across patients (the primary test's permutation)
+    would break the patient structure the sensitivity exists to keep.
+    Here each patient's ``y`` values are permuted across that patient's
+    own intervals, leaving every patient's marginal values — and the
+    between-patient differences in totals — intact; what is destroyed is
+    only the within-patient timing alignment between the MIC change and
+    the outcome change in the same interval, which is the quantity the
+    consecutive-pair sensitivity adds over the baseline→endpoint primary.
+
+    A patient with a single pair is unchanged by every permutation and
+    contributes no timing information to this test (the report says how
+    many patients do). Two-sided: ``p = (1 + #{|rho*| >= |rho|}) / (1 + B)``,
+    matching the primary test's convention.
+    """
+    groups = [list(group) for group in grouped_pairs if group]
+    result: dict[str, object] = {
+        "p": None,
+        "n_permutations": permutations,
+        "seed": seed,
+        "method": "y permuted within patient across that patient's intervals",
+    }
+    pairs = _flatten(groups)
+    if len(pairs) < 3 or permutations < 1:
+        return result
+    x = [p[0] for p in pairs]
+    y = [p[1] for p in pairs]
+    observed = spearman(x, y)
+    if math.isnan(observed):
+        return result
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(permutations):
+        permuted_y: list[float] = []
+        for group in groups:
+            shuffled = [p[1] for p in group]
+            rng.shuffle(shuffled)
+            permuted_y.extend(shuffled)
+        rho = spearman(x, permuted_y)
+        if not math.isnan(rho) and abs(rho) >= abs(observed):
+            hits += 1
+    result["p"] = (1 + hits) / (1 + permutations)
+    return result
 
 
 def benjamini_hochberg(pvalues: Sequence[float | None]) -> list[float | None]:
