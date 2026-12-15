@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-loh-prone-atlas-a-last-2-continuation",
+ "title": "mycoamr LOH-prone atlas A last-2 continuation",
+ "code_file": "loh_atlas.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

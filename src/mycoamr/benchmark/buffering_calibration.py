@@ -546,10 +546,25 @@ def assess_trans_prior_longrange(
                 ),
             }
         )
-    total_cis = sum(int(r["cis"]) for r in bin_rows)  # type: ignore[arg-type]
-    total_trans = sum(int(r["trans"]) for r in bin_rows)  # type: ignore[arg-type]
+    def _count(row: dict[str, object], key: str) -> int:
+        """Read an integer tally out of a heterogeneous bin row.
+
+        ``bin_rows`` mixes counts, floats and None under one dict type, so
+        every lookup is ``object``. An earlier version silenced this with
+        ``# type: ignore[arg-type]``, but mypy reports ``call-overload``
+        here, so the ignore never applied to anything and the lookups were
+        unchecked. Narrowing explicitly keeps a non-count value from being
+        summed into a tally as though it were one.
+        """
+        value = row[key]
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise TypeError(f"{key} is {type(value).__name__}, not a count")
+        return int(value)
+
+    total_cis = sum(_count(r, "cis") for r in bin_rows)
+    total_trans = sum(_count(r, "trans") for r in bin_rows)
     total_n = total_cis + total_trans
-    populated = [r for r in bin_rows if int(r["n_resolved"]) > 0]  # type: ignore[arg-type]
+    populated = [r for r in bin_rows if _count(r, "n_resolved") > 0]
     if total_n == 0:
         verdict = "no_resolved_pairs"
     elif all(bool(r["ci_includes_prediction"]) for r in populated):
