@@ -12,7 +12,7 @@ Last updated 13 December 2026.
 
 **Built and verified**
 
-- A working library: 603 tests, `mypy` and `ruff` clean, four species panels
+- A working library: 814 tests, `mypy` and `ruff` clean, four species panels
   (*C. albicans*, *A. fumigatus*, *C. auris*, *N. glabratus*), 40,398
   FungAMR records indexed, CGD identifier resolution, SnpEff/VEP/bcftools
   annotation formats.
@@ -96,7 +96,8 @@ outputs must be checked in the planned comparisons.
    phase combined into P(no wild-type copy) per resistance variant
    (`mycoamr.zygosity.buffering`, carried as `p_no_wild_type_copy`).
    A posterior alone is an ingredient; P(unbuffered) is the measurement
-   no existing tool produces, and its per-isolate sum (expected
+   the compared tools' retained outputs (FUNGAR mutation-support lists,
+   assembly-based callers) do not provide, and its per-isolate sum (expected
    unbuffered) feeds predictions 1–2 in §4a as a labelled sensitivity
    beside the pre-registered hard count (`ANALYSIS_PLAN.md` v1.2) — not
    assembled as a product, which would zero a hom-alt call outside a
@@ -216,8 +217,9 @@ Written down now so the analysis cannot be steered afterwards.
 2. **Trans compound heterozygotes behave like homozygotes.** Two
    heterozygous mutations in trans leave no wild-type copy, so their MICs
    should resemble homozygous carriers, not heterozygous ones. This is the
-   library's own novel capability making a falsifiable prediction, and no
-   existing tool can even identify these cases.
+   library's own capability making a falsifiable prediction; the compared
+   tools' retained outputs do not identify these cases (see
+   `notes/prior-art-search.md` for the bounded scope of that statement).
 3. **LOH tracts containing resistance genes are enriched** in isolates whose
    MIC rose, relative to tracts elsewhere in the same genomes — the genome
    itself providing the internal control. Implemented as
@@ -618,7 +620,7 @@ none.
 
 ### What is already done
 
-- The library, 603 tests, `mypy` and `ruff` clean.
+- The library, 814 tests, `mypy` and `ruff` clean.
 - `mycoamr.zygosity.compare`, which produces `unbuffered_after` — the
   quantity step 5 correlates. Built, tested, and already corrected once by
   real data: see §4b.
@@ -644,3 +646,58 @@ Step 2 (sequence 38 more) --+             |
 Steps 1 and 2 are independent and can run together. Step 5 is the only step
 that produces a result; everything before it is preparation and everything
 after it is extension.
+
+---
+
+## 9. Making the contribution strongest and most novel (2026-12-15)
+
+The posterior, dosage, buffering, calibration and integration work is
+done (see §3 update below and the commits of 2026-12-15). What remains
+is converting capability into evidence. The claim to defend, in one
+sentence:
+
+> First fungal AMR library to report *calibrated* per-variant genotype
+> posteriors joined with LOH posterior and phase into
+> `P(no wild-type copy)`, validated by locked held-out atlas
+> replication and a pre-registered serial-isolate MIC test.
+
+Explicit non-claims (reviewers will check): the posterior/HMM maths is
+standard; LOH-linked-to-resistance in serial isolates is Ford et al.
+2015; no MARDy/CanDRes adapters in v1; tolerance is not modelled
+(Scott cohort is a separate SMG endpoint); no chromosome-level
+aneuploidy inference; no BCF. Novelty is the *measurement integration*
+plus its validation, per `notes/prior-art-search.md`.
+
+Ranked moves, strongest-evidence first:
+
+1. **Close the empirical loops.** Final 90-run atlas merge → fixed
+   A/B held-out replication → negative controls at 10,000
+   permutations on partition A. Third orthogonal caller (DeepVariant,
+   Kaggle kernel) folded into concordance. Pilot language ends here.
+2. **Missed-calls benchmark (opening figure).** On shared isolates,
+   count states hard-call tools collapse: GT/posterior disagreements,
+   het calls in confident LOH tracts, same-gene het pairs whose
+   `P(no WT) >= 0.5` (invisible trans candidates), and the ERG251
+   tolerance case worked end to end. Script:
+   `examples/missed_calls_benchmark.py`.
+3. **Two-cohort triangulation.** Ford MIC analysis with expected
+   unbuffered (ρ = 0.590, p = 0.078 sensitivity vs ρ = 0.464 primary)
+   plus Scott SMG/tolerance as the separate endpoint — buffering
+   tested on both phenotypes, pre-registered before touching Scott
+   outcomes.
+4. **Calibration as Figure 1.** Reliability of the zygosity posterior
+   (pooled ECE 0.006 well-specified; ≤0.039 misspecified) and of
+   buffering (SVG in `data/validation/buffering_calibration.svg`).
+   Almost no tool in this space publishes calibration.
+5. **Optional stretch:** long-read spot-validation of trans pairs —
+   the only direct measurement available for the unresolved-trans
+   prior beyond fragment length.
+6. **Release at submission:** public repo + PyPI v1.0.0 clean-install
+   check; Zenodo deferred by author decision (2026-12-15); OSF
+   registration of the atlas rule (`ROADMAP.md` Phase 3).
+
+Figure plan for the manuscript (`manuscript/bioinformatics_draft.md`):
+Fig. 1 calibration; Fig. 2 missed-calls benchmark; Fig. 3 cohort
+zygosity transitions vs MIC fold-change; Fig. 4 atlas held-out
+replication. No new features until 1–4 land: scope creep is the
+failure mode, per §6.

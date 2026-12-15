@@ -97,6 +97,19 @@ phase at prior 0.5 (load-bearing for het–het pairs, caveated;
   sites; posterior-vs-other-GT ECE 0.006–0.008.
   `[PENDING: DeepVariant]`
 
+### Missed-calls benchmark (Figure 2 data)
+
+On 407,247 measured sites across the four batch4 isolates
+(`examples/missed_calls_benchmark.py`): 16,393 GT-vs-posterior-MAP
+disagreements (4.0%); 24,589 het GT calls and 4,113 hom GT calls carry
+max posterior < 0.9; 450 panel-gene het variants have
+`P(no wild-type copy) >= 0.5` through a same-gene partner — invisible
+unbuffered candidates a hard-call pipeline reports as ordinary hets.
+FUNGAR-called loci resolve sharply by state: ERG11 K143R is hom-alt
+with `P(no WT) ≈ 1.0` in two isolates (resistant SRR1544621 lineage)
+while ERG11 F126L is het with `P(no WT) ≈ 0` (buffered) in the same
+isolates — presence-only tools report both identically.
+
 ### Ford cohort (42 isolates, 10 series)
 - Primary (pre-registered hard count): Spearman ρ = 0.464,
   permutation p = 0.180, 95% CI (−0.168, 0.887) — underpowered at

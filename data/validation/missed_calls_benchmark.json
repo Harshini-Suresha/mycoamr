@@ -1,0 +1,416 @@
+{
+  "totals": {
+    "n_measured": 407247,
+    "gt_vs_map_disagreements": 16393,
+    "uncertain_het_gt": 24589,
+    "uncertain_hom_gt": 4113,
+    "invisible_unbuffered_candidates": 450,
+    "panel_expected_unbuffered": 501.25976976700343
+  },
+  "per_isolate": [
+    {
+      "isolate": "SRR1542425",
+      "n_measured": 108499,
+      "confusion_gt_x_map": {
+        "het->het": 98452,
+        "het->hom_alt": 105,
+        "het->hom_ref": 2607,
+        "hom_alt->het": 575,
+        "hom_alt->hom_alt": 6756,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 3291,
+      "uncertain_het_gt": 4946,
+      "uncertain_hom_gt": 727,
+      "panel_variants": 236,
+      "panel_het_with_partner": 214,
+      "invisible_unbuffered_candidates": 203,
+      "panel_expected_unbuffered": 199.64630561791157,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 60,
+          "posterior": {
+            "AA": 7.39919417491586e-20,
+            "Aa": 2.549864313309639e-07,
+            "aa": 0.9999997450135687
+          },
+          "p_loh": 1.2156419929991658e-35
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 62,
+          "posterior": {
+            "AA": 4.227835793096935e-20,
+            "Aa": 1.965437476392383e-07,
+            "aa": 0.9999998034562523
+          },
+          "p_loh": 1.2156419929991658e-35
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 32,
+          "posterior": {
+            "AA": 2.258571691120281e-06,
+            "Aa": 0.999989130082243,
+            "aa": 8.611346065832045e-06
+          },
+          "p_loh": 1.2156419929991658e-35
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "MRR1 E1020Q",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8730920331705723
+        },
+        {
+          "locus": "MRR1 L248V",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8749611001083587
+        },
+        {
+          "locus": "MRR1 S171P",
+          "matched": false
+        },
+        {
+          "locus": "MRR1 V341E",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8749575733830779
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544598",
+      "n_measured": 104628,
+      "confusion_gt_x_map": {
+        "het->het": 91995,
+        "het->hom_alt": 621,
+        "het->hom_ref": 3430,
+        "hom_alt->het": 739,
+        "hom_alt->hom_alt": 7838,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 4795,
+      "uncertain_het_gt": 7860,
+      "uncertain_hom_gt": 863,
+      "panel_variants": 132,
+      "panel_het_with_partner": 108,
+      "invisible_unbuffered_candidates": 93,
+      "panel_expected_unbuffered": 102.89798688239794,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 83,
+          "posterior": {
+            "AA": 2.650586716576154e-22,
+            "Aa": 1.814610393361942e-08,
+            "aa": 0.9999999818538962
+          },
+          "p_loh": 2.4119667958329814e-37
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 83,
+          "posterior": {
+            "AA": 2.650586716576154e-22,
+            "Aa": 1.814610393361942e-08,
+            "aa": 0.9999999818538962
+          },
+          "p_loh": 2.4119667958329814e-37
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 27,
+          "alt_depth": 46,
+          "posterior": {
+            "AA": 1.185106117119403e-07,
+            "Aa": 0.999916215459515,
+            "aa": 8.366602987329773e-05
+          },
+          "p_loh": 2.4119667958329814e-37
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.7605668582314792e-08
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999764829842
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999982067042
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544616",
+      "n_measured": 105837,
+      "confusion_gt_x_map": {
+        "het->het": 94523,
+        "het->hom_alt": 120,
+        "het->hom_ref": 2725,
+        "hom_alt->het": 672,
+        "hom_alt->hom_alt": 7794,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3520,
+      "uncertain_het_gt": 4935,
+      "uncertain_hom_gt": 817,
+      "panel_variants": 132,
+      "panel_het_with_partner": 108,
+      "invisible_unbuffered_candidates": 103,
+      "panel_expected_unbuffered": 113.72796216323952,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 72,
+          "posterior": {
+            "AA": 3.2036340720439508e-21,
+            "Aa": 5.879067660110145e-08,
+            "aa": 0.9999999412093233
+          },
+          "p_loh": 1.824975728807865e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.70648324769917e-21,
+            "Aa": 8.315368530837718e-08,
+            "aa": 0.9999999168463147
+          },
+          "p_loh": 1.824975728807865e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 30,
+          "posterior": {
+            "AA": 4.2012480553721514e-05,
+            "Aa": 0.9999577174931024,
+            "aa": 2.700263438377243e-07
+          },
+          "p_loh": 1.824975728807865e-39
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.2062911655973976e-07
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999997907183837
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999713835949
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544621",
+      "n_measured": 88283,
+      "confusion_gt_x_map": {
+        "het->het": 62465,
+        "het->hom_alt": 311,
+        "het->hom_ref": 3019,
+        "hom_alt->het": 1450,
+        "hom_alt->hom_alt": 21031,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 4787,
+      "uncertain_het_gt": 6848,
+      "uncertain_hom_gt": 1706,
+      "panel_variants": 98,
+      "panel_het_with_partner": 57,
+      "invisible_unbuffered_candidates": 51,
+      "panel_expected_unbuffered": 84.98751510345438,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 2.384204751760591e-19,
+            "Aa": 4.3860794019237693e-07,
+            "aa": 0.9999995613920599
+          },
+          "p_loh": 1.7536191091404013e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 62,
+          "posterior": {
+            "AA": 4.227835793096935e-20,
+            "Aa": 1.965437476392383e-07,
+            "aa": 0.9999998034562523
+          },
+          "p_loh": 1.7536191091404013e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 52,
+          "alt_depth": 20,
+          "posterior": {
+            "AA": 0.014963230919878764,
+            "Aa": 0.9850367680376692,
+            "aa": 1.0424520317715882e-09
+          },
+          "p_loh": 1.7536191091404013e-39
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.0934390621644796e-06
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999472422079
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999977373146
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    }
+  ]
+}
