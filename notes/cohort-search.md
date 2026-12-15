@@ -34,34 +34,52 @@ agreeing with Table 4.
 The first pass recorded five *C. albicans* series. Checking the MICs
 removed three of them, and the correction matters more than the addition.
 
-Table 4's drug columns could not be read directly: PMC serves a bot check,
-the journal returns 403, and the article is `isOpenAccess: N`, so the
-Europe PMC full-text API and the NCBI OA package both refuse it. The
-assignment was therefore settled from the values themselves.
+Table 4 has now been read directly in a browser, after the APIs refused it
+(the article is `isOpenAccess: N`, so the Europe PMC full-text endpoint
+500s and the NCBI OA package 404s, and scripted fetches of the PMC page get
+a bot check). The header row is:
 
-For the azole cases the table reports **two** values per isolate; for the
-echinocandin cases, **three**. The three were first read as
-FLU/VORI/CASP. That reading cannot be right. Take SP1274, labelled
-echinocandin resistant with mechanism GSC1 S645P -- the canonical FKS1
-hotspot echinocandin mutation -- whose values are ">8 R, 2 R, 0.25 S".
-Caspofungin's *C. albicans* breakpoint is S <= 0.25, so under FLU/VORI/CASP
-the isolate reads caspofungin-**susceptible**, contradicting both its own
-label and its mechanism. Read as CASP/MICA/ANI it is coherent: >8 R, 2 R,
-0.25 S, echinocandin resistant, S645P explaining it. The same holds for
-SP1350 ("4 R, 2 R, 0.5 I") and SP5052 ("8 R, 4 R, 1 R").
+    Organism and patient ID | Specimen ID | Specimen source |
+    Interval (no. of days) | FLU | VORI | CASP | MICA | ANI | ST |
+    Molecular mechanism of resistance
 
-So the echinocandin cases report the three echinocandins and **no
-fluconazole MIC at all**. Their earlier fluconazole values were an artefact
-of the column guess. Those three series are excluded, and the same applies
-to the *C. tropicalis* echinocandin pair PA3550.
+each drug column carrying an MIC and a Resistance subcolumn.
 
-Breakpoints used: fluconazole *C. albicans* S <= 2, SDD 4, R >= 8;
-caspofungin S <= 0.25, R > 0.5 (CLSI M60).
+**For the three echinocandin *C. albicans* cases the FLU and VORI cells are
+empty.** Their three values sit in CASP, MICA and ANI:
 
-**This is inference from breakpoints, sample labels and reported
-mechanisms, not a direct read of the typeset table.** It is strong -- three
-independent lines agree and the alternative is self-contradictory -- but
-the table should still be checked against a copy that a browser can reach.
+| isolate | CASP | MICA | ANI | FLU |
+|---|---|---|---|---|
+| SP1153 -> SP1274 | 0.06 S -> >8 R | 0.015 S -> 2 R | <=0.015 S -> 0.25 S | empty |
+| SP1261 -> SP1350 | 0.5 I -> 4 R | 0.06 S -> 2 R | 0.06 S -> 0.5 I | empty |
+| SP4920 -> SP5052 | 0.12 S -> 8 R | 0.015 S -> 4 R | <=0.015 S -> 1 R | empty |
+
+The azole cases are the mirror image -- FLU and VORI populated, the three
+echinocandin columns empty:
+
+| isolate | FLU | VORI |
+|---|---|---|
+| SP0206 -> SP0369 | 0.5 S -> >=256 R | <=0.008 S -> 8 R |
+| SP2512 -> SP2683 | 2 S -> 256 R | 0.015 S -> 8 R |
+
+So the table reports only the drug class each case was investigated for.
+The echinocandin cases have **no fluconazole MIC at all**, and the
+fluconazole values first recorded for them were an artefact of reading
+three values as FLU/VORI/CASP. Those three series are excluded, as is the
+*C. tropicalis* echinocandin pair PA3550 (CASP 0.06 S -> 8 R, FLU empty).
+
+This was first worked out by inference, before the table could be read:
+SP1274 is labelled echinocandin resistant with mechanism GSC1 S645P, the
+canonical FKS1 hotspot mutation, and caspofungin's *C. albicans* breakpoint
+is S <= 0.25, so a FLU/VORI/CASP reading made it caspofungin-susceptible and
+contradicted its own label. The direct read confirms that inference cell for
+cell. Recorded because the inference was load-bearing for a while, and
+because the same reasoning will be needed for any other table that cannot
+be fetched.
+
+The read also confirms two details: the PA3104 endpoint is **SP5052**, as
+Table 4 and ENA both have it against the Results text's SP5012; and
+PA0188's endpoint is genuinely censored, printed as **>=256**.
 
 ### What this does and does not buy
 
@@ -102,8 +120,10 @@ test by any framing.
   serial/sequential/longitudinal/within-host/consecutive returned
   transcriptomics and in vitro evolution, no further clinical serial
   cohorts.
-- ***C. parapsilosis***: 1,520 WGS runs in ENA, but the serial sets found
-  in the literature (McTaggart PA1947, PA2106) were not sequenced.
+- ***C. parapsilosis***: 1,520 WGS runs in ENA, but the serial sets in
+  Table 4 (PA1947, PA2106) were not sequenced, and they carry a
+  voriconazole MIC rather than a fluconazole one (0.12 -> 0.25 and
+  0.06 -> 0.25). The same is true of *C. tropicalis* PA3063.
 - **In vitro evolution** (PRJNA1427196, PRJNA1088846): not mirrored to ENA.
   These are laboratory-evolved SC5314, not patient series, so they would
   answer a different question -- though with known ground truth they may
