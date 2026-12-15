@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-614%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-796%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -350,6 +350,34 @@ a derived copy. See [`LICENSE`](LICENSE).
   bioRxiv 2025.10.27.684856 (threshold values were read from the preprint).
 - Gador-Whyte et al. 2026, *Microbial Genomics* 12(5):001710 — review of fungal
   resistance databases and bioinformatic tools. doi:10.1099/mgen.0.001710
+
+## Known limits
+
+Explicit scope decisions, stated so they are not discovered by reviewers:
+
+- **BCF is not supported.** Input must be text VCF or VCF.gz; the parser is
+  deliberately pure Python (no pysam). A `.bcf` path is refused with the
+  `bcftools view` conversion command rather than misread.
+- **One database adapter: FungAMR.** MARDy and CanDRes adapters are
+  explicitly deferred in v1 (see `mycoamr.databases`); naming one without a
+  local file is an error, never a silent substitution. A local file is
+  parsed with the FungAMR schema.
+- **No chromosome-level aneuploidy/CNV inference.** Copy number is modelled
+  only per site, as states in the extended dosage posterior. There is no
+  segmentation of chromosome arms, copy number is not carried into LOH
+  scanning or annotation, and species-level aneuploidy records (e.g. for
+  *C. neoformans*) are excluded from gene-level matching.
+- **Tolerance is not modelled.** `Phenotype.TOLERANCE` exists as vocabulary
+  (resistance and tolerance are different phenotypes), but inference emits
+  only resistance/sensitivity from FungAMR confidence sign. A heterozygous
+  tolerance-driving variant such as ERG251 loss-of-function has no FungAMR
+  rows and is reported as novel with that caveat, not as tolerance.
+- **Promoter and non-coding variants are recognised, not interpreted.**
+  They are never matched to coding records, and promoter insertions are
+  not inferred from coding calls; they are reported as not assessed.
+- **Phase reaches only as far as the fragment length**, and **an LOH tract
+  and a coverage gap are indistinguishable without a coverage track** —
+  both are flagged per call rather than resolved by assumption.
 
 ## Known missing data
 

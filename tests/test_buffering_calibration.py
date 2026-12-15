@@ -1,0 +1,116 @@
+"""Tests for buffering-prior calibration machinery.
+
+The measured values live in ``data/validation/buffering_calibration.md``.
+These tests pin the estimators on cases with known answers and the
+regression that motivated the HMM clamp: forward-backward posteriors
+can land a few ulp above 1.0, and buffering validates probabilities
+strictly, so a real locus could crash the joint computation.
+"""
+
+import pytest
+
+from mycoamr.benchmark.buffering_calibration import (
+    density_ratio_residual_het,
+    posterior_weighted_het_fraction,
+    sensitivity_range,
+    synthetic_loh_calibration,
+    synthetic_trans_calibration,
+    trans_fraction,
+    wilson_interval,
+)
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+    joint_genotype_posterior,
+)
+from mycoamr.zygosity.hmm import HMMReport
+from mycoamr.zygosity.posterior import posterior_from_counts
+
+
+class TestWilsonInterval:
+    def test_zero_successes(self):
+        lo, hi = wilson_interval(0, 53)
+        assert lo == 0.0
+        assert 0.05 < hi < 0.09
+
+    def test_half_successes_centred_on_half(self):
+        lo, hi = wilson_interval(50, 100)
+        assert lo < 0.5 < hi
+        assert hi - lo == pytest.approx(0.19, abs=0.02)
+
+    def test_no_data_is_the_full_interval(self):
+        assert wilson_interval(0, 0) == (0.0, 1.0)
+
+
+class TestEstimators:
+    def test_trans_fraction(self):
+        result = trans_fraction(cis=53, trans=0)
+        assert result["n"] == 53
+        assert result["fraction"] == 0.0
+        assert result["wilson_hi"] == pytest.approx(0.068, abs=0.005)
+
+    def test_density_ratio(self):
+        result = density_ratio_residual_het(
+            het_in_tracts=74, bp_in_tracts=1_000_000,
+            het_outside=8000, bp_outside=1_000_000,
+        )
+        assert result["ratio"] == pytest.approx(74 / 8000)
+
+    def test_posterior_weighted_fraction(self):
+        sites = [(True, 1.0), (False, 1.0), (True, 0.0)]
+        assert posterior_weighted_het_fraction(sites) == pytest.approx(0.5)
+
+    def test_sensitivity_range(self):
+        result = sensitivity_range([0.0, 0.5, 1.0], [0.1, 0.5, 0.9])
+        assert result["median_abs_delta"] == pytest.approx(0.1)
+        assert result["max_abs_delta"] == pytest.approx(0.1)
+
+
+class TestSyntheticCalibration:
+    def test_residual_het_misspecification_is_cheap(self):
+        results = synthetic_loh_calibration(reps=600)
+        for scenario in ("eps_true=0.0", "eps_true=0.02", "eps_true=0.08", "eps_true=0.2"):
+            cell = results[scenario]
+            assert cell["brier"] < 0.05  # type: ignore[index]
+            assert abs(cell["mean_predicted"] - cell["observed_frequency"]) < 0.03  # type: ignore[index]
+
+    def test_trans_gap_is_smallest_at_the_prior(self):
+        results = synthetic_trans_calibration(reps=2000)
+        gap_at_prior = results["pi_true=0.5"]["calibration_gap"]  # type: ignore[index]
+        gap_at_extreme = results["pi_true=0.9"]["calibration_gap"]  # type: ignore[index]
+        assert gap_at_prior < 0.05
+        assert gap_at_extreme > 0.3
+
+
+class TestHmmPosteriorBounds:
+    def test_loh_probability_is_clamped_to_one(self):
+        report = HMMReport(
+            species="Candida albicans",
+            ploidy=2,
+            window_size=10_000,
+            usable=True,
+            window_posteriors={"chr1": (1.0000000000038654, -1e-16)},
+        )
+        assert report.loh_probability("chr1", 5) == 1.0
+        assert report.loh_probability("chr1", 10_005) == 0.0
+
+    def test_joint_posterior_accepts_clamped_probabilities(self):
+        report = HMMReport(
+            species="Candida albicans",
+            ploidy=2,
+            window_size=10_000,
+            usable=True,
+            window_posteriors={"chr1": (1.0000000000038654,)},
+        )
+        joint = joint_genotype_posterior(
+            posterior_from_counts(25, 25), report.loh_probability("chr1", 5)
+        )
+        assert joint is not None
+        assert sum(joint.as_tuple()) == pytest.approx(1.0)
+
+
+def test_defaults_are_the_calibrated_values():
+    # Values unchanged by calibration; the bounds around them are in
+    # data/validation/buffering_calibration.md.
+    assert DEFAULT_LOH_RESIDUAL_HET == 0.02
+    assert DEFAULT_P_TRANS_UNRESOLVED == 0.5

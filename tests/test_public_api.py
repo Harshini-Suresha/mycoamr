@@ -172,6 +172,19 @@ def test_declared_ploidy_is_provenance_not_an_interpretation_override():
     assert diploid == haploid
 
 
+@pytest.mark.parametrize("database_name", ["mardy", "candres", "MARDy"])
+def test_unimplemented_database_is_refused_not_silently_fungamr(database_name):
+    # MARDy/CanDRes adapters are explicitly not implemented in v1;
+    # naming one must fail fast instead of loading FungAMR under its label.
+    with pytest.raises(ValueError, match="unknown database"):
+        mycoamr.annotate_vcf(
+            str(FIXTURES / "parity.vcf"),
+            species="Candida albicans",
+            database_name=database_name,
+            sample="PARITY",
+        )
+
+
 @pytest.mark.parametrize("declared_ploidy", [0, 3, 1.5, 1.0, True])
 def test_invalid_declared_ploidy_is_rejected(declared_ploidy):
     with pytest.raises(ValueError, match="declared_ploidy"):

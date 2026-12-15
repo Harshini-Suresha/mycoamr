@@ -1,5 +1,16 @@
 """Validation machinery: truth labels, caller concordance and simulation."""
 
+from mycoamr.benchmark.buffering_calibration import (
+    EPS_SCENARIOS,
+    TRANS_SCENARIOS,
+    density_ratio_residual_het,
+    posterior_weighted_het_fraction,
+    sensitivity_range,
+    synthetic_loh_calibration,
+    synthetic_trans_calibration,
+    trans_fraction,
+    wilson_interval,
+)
 from mycoamr.benchmark.calibration import (
     DEFAULT_DEPTHS,
     GENOTYPE_INDEX,
@@ -37,9 +48,11 @@ from mycoamr.benchmark.truth import (
 
 __all__ = [
     "DEFAULT_DEPTHS",
+    "EPS_SCENARIOS",
     "GENOTYPE_INDEX",
     "GT_INDEX",
     "SCENARIOS",
+    "TRANS_SCENARIOS",
     "Call",
     "CallView",
     "Observed",
@@ -47,6 +60,7 @@ __all__ = [
     "TruthReport",
     "brier_score",
     "concordance",
+    "density_ratio_residual_het",
     "estimate_concentration",
     "estimate_error_rate",
     "evaluate",
@@ -58,12 +72,18 @@ __all__ = [
     "normalise_gt",
     "parse_query",
     "posterior_concordance",
+    "posterior_weighted_het_fraction",
     "reliability_table",
     "render_markdown",
     "run_synthetic_grid",
+    "sensitivity_range",
     "simulate_counts",
     "simulate_loh_vcf",
     "simulate_reads",
+    "synthetic_loh_calibration",
+    "synthetic_trans_calibration",
+    "trans_fraction",
     "view",
+    "wilson_interval",
     "write_fastq",
 ]

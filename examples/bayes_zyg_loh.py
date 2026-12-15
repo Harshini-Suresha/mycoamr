@@ -148,7 +148,13 @@ def parse_vcf(path: Path) -> tuple[list[str], list[str], list[dict]]:
 
     Returns ``(meta_lines, samples, records)`` where each record holds
     its original ``fields`` plus the parsed pieces the annotation needs.
+    BCF input is refused explicitly (see ``mycoamr.variants.read_vcf``).
     """
+    if path.suffix == ".bcf" or path.name.endswith(".bcf.gz"):
+        raise ValueError(
+            f"BCF input is not supported ({path.name}); convert first: "
+            f"bcftools view -Ov -o {path.with_suffix('.vcf')} {path}"
+        )
     header_lines: list[str] = []
     samples: list[str] = []
     records: list[dict] = []

@@ -160,10 +160,14 @@ call read heterozygous.
 
 **Limitations, stated with the result.** The HMM posterior at a locus
 includes that variant's own heterozygous count (one of ~50 per window);
-the residual-heterozygote rate and the unresolved-trans prior are stated
-assumptions, not estimates from this cohort; aneuploid loci have no state
-in the model. A sensitivity analysis over the two assumptions is the
-first follow-up if this quantity is ever promoted.
+the residual-heterozygote rate and the unresolved-trans prior were stated
+assumptions; they are now calibrated in
+`data/validation/buffering_calibration.md` (batch4 density-ratio
+residual-het estimate 0.074 pooled vs the 0.02 default, with negligible
+sensitivity on real panel variants; resolved short-range trans fraction
+0/53, Wilson [0, 0.068], while the 0.5 unresolved prior is load-bearing
+for het-het pairs and flagged per estimate). Aneuploid loci have no state
+in the model.
 
 ## Mixed-effects model (secondary)
 

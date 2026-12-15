@@ -423,7 +423,10 @@ def read_vcf(
     """Read a VCF into variants, one per ALT allele per site.
 
     Args:
-        path: a ``.vcf`` or ``.vcf.gz`` file.
+        path: a ``.vcf`` or ``.vcf.gz`` file. BCF is explicitly not
+            supported (see the module docstring): a ``.bcf`` path raises
+            ``ValueError`` with the conversion command rather than
+            being misread as text.
         sample: which sample column to read. Defaults to the first, and raises
             if the name is not present rather than silently reading another.
         thresholds: zygosity windows to attach to each variant.
@@ -434,6 +437,11 @@ def read_vcf(
         ``(variants, report)``.
     """
     path = Path(path)
+    if path.suffix == ".bcf" or path.name.endswith(".bcf.gz"):
+        raise ValueError(
+            f"BCF input is not supported ({path.name}); convert first: "
+            f"bcftools view -Ov -o {path.with_suffix('.vcf')} {path}"
+        )
     report = ReadReport(path=str(path), sample=sample)
     variants: list[Variant] = []
     csq_fields: tuple[str, ...] = ()

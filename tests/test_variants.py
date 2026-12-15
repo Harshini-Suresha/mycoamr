@@ -302,3 +302,9 @@ class TestReadVcf:
         gz.write_bytes(gzip.compress(plain.read_bytes()))
         variants, _ = read_vcf(gz)
         assert len(variants) == 1
+
+    def test_bcf_input_is_refused_with_conversion_hint(self, tmp_path):
+        bcf = tmp_path / "t.bcf"
+        bcf.write_bytes(b"BCF\x02\x02 not really bcf")
+        with pytest.raises(ValueError, match="BCF input is not supported"):
+            read_vcf(bcf)

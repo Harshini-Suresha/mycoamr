@@ -94,15 +94,30 @@ from mycoamr.zygosity.posterior import (
 
 #: P(heterozygous | LOH) allocated to residual heterozygosity: tract edges,
 #: conversions shorter than a window, and gene-conversion tracts the HMM
-#: window absorbs. An explicit modelling assumption, not a measurement; the
-#: HMM's ``residual_rate`` is a different quantity (a Poisson rate ratio)
-#: that happens to share the default value.
+#: window absorbs. Calibrated on batch4 (see
+#: ``data/validation/buffering_calibration.md``): the heterozygous-site
+#: density ratio inside called tracts vs outside pools to 0.074
+#: (per-isolate 0.056-0.107), above this default, while sensitivity on
+#: real panel-gene variants is negligible (median |ΔP(no WT)| ≈ 0
+#: moving 0.02 → pooled estimate → 0.20; synthetic Brier ≤ 0.006 even
+#: at a true rate of 0.20). The default is kept at the conservative
+#: end of the measured range. The HMM's ``residual_rate`` is a
+#: different quantity (a Poisson rate ratio) that happens to share
+#: the default value.
 DEFAULT_LOH_RESIDUAL_HET = 0.02
 
 #: P(trans | both heterozygous, phase unresolved). With no linkage
 #: information a second mutation lands on either haplotype equally often a
-#: priori. Callers who phased nothing should read estimates carrying this
-#: assumption as intervals between the cis and trans extremes.
+#: priori. Measured bound from read-backed phased pairs (≤500 bp):
+#: 53 cis / 0 trans, Wilson 95% CI [0, 0.068] — but short-range pairs
+#: are cis-dominated structurally (het alt alleles share the
+#: non-reference haplotype within a reference-matching block), while
+#: unresolved pairs are longer-range, where block switches accumulate
+#: toward the independence value this prior encodes. Sensitivity is
+#: load-bearing exactly where it applies: median |ΔP(no WT)| = 0.5
+#: between this prior and either extreme for het-het pairs, which is
+#: why estimates carrying it emit a caveat. See
+#: ``data/validation/buffering_calibration.md``.
 DEFAULT_P_TRANS_UNRESOLVED = 0.5
 
 

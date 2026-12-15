@@ -112,7 +112,9 @@ class HMMReport:
         index = (pos - 1) // self.window_size
         if index >= len(posteriors):
             return None
-        return posteriors[index]
+        # Forward-backward exponentiation can land a few ulp outside
+        # [0, 1]; consumers validate probabilities strictly.
+        return min(1.0, max(0.0, posteriors[index]))
 
     @property
     def summary(self) -> str:
@@ -403,7 +405,8 @@ def scan_hmm(
                 ]
             )
         posterior = [
-            math.exp(alpha[i][1] + beta[i][1] - loglik) for i in range(n)
+            min(1.0, max(0.0, math.exp(alpha[i][1] + beta[i][1] - loglik)))
+            for i in range(n)
         ]
         posteriors[chrom] = posterior
         report.window_posteriors[chrom] = tuple(posterior)

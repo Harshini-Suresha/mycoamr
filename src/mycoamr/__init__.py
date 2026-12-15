@@ -83,6 +83,12 @@ def annotate_vcf(
     genotype or allele-fraction interpretation; those remain derived from the
     VCF. When a local database file is supplied without an explicit release
     label, its SHA-256 digest is recorded instead of claiming a FungAMR release.
+    ``database_name`` selects a built-in adapter and must be one of
+    :data:`mycoamr.databases.ADAPTERS` (currently only ``"fungamr"``) when
+    no ``database_path`` is given; MARDy/CanDRes adapters are explicitly
+    not implemented in v1 (see :mod:`mycoamr.databases`). With a local
+    file, ``database_name`` is only a provenance label for that file,
+    which is parsed with the FungAMR schema.
     LOH ploidy comes from the species panel when available, otherwise from
     ``declared_ploidy``. Coverage is optional but recommended for distinguishing
     LOH from regions with no mapped reads.
@@ -113,7 +119,7 @@ def annotate_vcf(
     from pathlib import Path
 
     from mycoamr.annotate import ResistanceIndex, annotate
-    from mycoamr.databases import fungamr
+    from mycoamr.databases import ADAPTERS, fungamr
     from mycoamr.panels import canonical_gene, get_panel
     from mycoamr.report.render import ReportContext, to_dict
     from mycoamr.variants import load_coverage, read_vcf
@@ -133,6 +139,17 @@ def annotate_vcf(
         not isinstance(database_release, str) or not database_release.strip()
     ):
         raise ValueError("database_release must be non-empty when provided")
+    if database_path is None and database_name not in ADAPTERS:
+        # No named MARDy/CanDRes adapter exists (see mycoamr.databases);
+        # refuse rather than silently loading FungAMR under another name.
+        # With a local file, database_name is a provenance label for that
+        # file (parsed with the FungAMR schema) and is not validated.
+        raise ValueError(
+            f"unknown database {database_name!r}; available: "
+            f"{sorted(ADAPTERS)} (MARDy/CanDRes adapters are not "
+            "implemented; supply a local FungAMR-format file via "
+            "database_path instead)"
+        )
     if thresholds is not None and (
         not isinstance(thresholds, str) or not thresholds.strip()
     ):

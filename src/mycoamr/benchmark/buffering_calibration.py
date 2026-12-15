@@ -1,0 +1,313 @@
+"""Calibrate the buffering priors: residual heterozygosity and unresolved phase.
+
+Two numbers in :mod:`mycoamr.zygosity.buffering` were stated
+assumptions when introduced:
+
+- ``DEFAULT_LOH_RESIDUAL_HET = 0.02`` — P(heterozygous | LOH), used to
+  re-weight genotype posteriors at tract loci;
+- ``DEFAULT_P_TRANS_UNRESOLVED = 0.5`` — P(trans | both heterozygous,
+  phase unresolved), used when a partner variant cannot be phased.
+
+This module measures both instead of asserting them:
+
+- **Residual het, empirically**, two ways on real isolates: the
+  heterozygous-site *density ratio* (het sites per bp inside called
+  tracts vs outside — the definition closest to the parameter's
+  meaning: the fraction of originally-heterozygous sites that remain
+  heterozygous under LOH) and the posterior-weighted het fraction
+  among called sites (reported because it is the obvious estimator,
+  with its upward bias stated: tracts are defined by het depletion,
+  tract edges land inside 10 kb windows, and a variant-only file
+  never shows the hom-ref sites LOH creates).
+- **Trans fraction, empirically**, from read-backed phased VCFs:
+  resolved cis/trans pair counts with a Wilson interval. The counts
+  are small — that is a result, and it is reported as one.
+- **Synthetics with known truth**, for both quantities, including
+  generating processes the estimator does not assume (true residual
+  rates above and below the default; true trans fractions away from
+  0.5). Reliability/Brier of ``P(no wild-type copy)`` under the
+  shipped defaults is the headline metric.
+- **Sensitivity**: how far ``P(no wild-type copy)`` moves across the
+  plausible parameter box on real variant sites. If the answer is
+  "little", the priors are stated assumptions with bounded
+  consequences; if "a lot", the bounds say where the caution belongs.
+
+See ``data/validation/buffering_calibration.md`` for the current
+numbers and ``examples/calibrate_buffering_priors.py`` to regenerate
+them.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+from collections.abc import Sequence
+
+from mycoamr.zygosity.buffering import (
+    DEFAULT_LOH_RESIDUAL_HET,
+    DEFAULT_P_TRANS_UNRESOLVED,
+    joint_genotype_posterior,
+)
+from mycoamr.zygosity.posterior import (
+    DEFAULT_CONCENTRATION,
+    DEFAULT_ERROR_RATE,
+    DEFAULT_PRIORS,
+    posterior_from_counts,
+)
+
+#: True residual-heterozygote rates used in the synthetic scenarios.
+EPS_SCENARIOS = (0.0, 0.02, 0.08, 0.20)
+
+#: True trans fractions used in the synthetic scenarios.
+TRANS_SCENARIOS = (0.1, 0.3, 0.5, 0.7, 0.9)
+
+_THETAS = (DEFAULT_ERROR_RATE, 0.5, 1.0 - DEFAULT_ERROR_RATE)
+
+
+# ---------------------------------------------------------------------------
+# Empirical estimators
+# ---------------------------------------------------------------------------
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score interval for a binomial proportion."""
+    if n <= 0:
+        return (0.0, 1.0)
+    if not 0 <= successes <= n:
+        raise ValueError(f"successes must be in [0, n], got {successes}/{n}")
+    p = successes / n
+    denom = 1.0 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = (z / denom) * math.sqrt(p * (1.0 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def trans_fraction(cis: int, trans: int) -> dict[str, float | int]:
+    """Trans fraction among resolved pairs, with a Wilson interval."""
+    n = cis + trans
+    lo, hi = wilson_interval(trans, n)
+    return {
+        "cis": cis,
+        "trans": trans,
+        "n": n,
+        "fraction": trans / n if n else 0.0,
+        "wilson_lo": lo,
+        "wilson_hi": hi,
+    }
+
+
+def density_ratio_residual_het(
+    het_in_tracts: int, bp_in_tracts: int, het_outside: int, bp_outside: int
+) -> dict[str, float]:
+    """Heterozygous-site density inside called tracts / outside them.
+
+    Under LOH a heterozygous site stays heterozygous only at the
+    residual rate (tract edges and short conversions aside), so this
+    ratio estimates ``DEFAULT_LOH_RESIDUAL_HET``'s quantity. Tract
+    edges inside 10 kb windows bias it upward; that bias is part of
+    the reported range, not hidden.
+    """
+    if bp_in_tracts <= 0 or bp_outside <= 0:
+        raise ValueError("tract and outside spans must be positive")
+    density_in = het_in_tracts / bp_in_tracts
+    density_out = het_outside / bp_outside
+    return {
+        "density_in_per_mb": density_in * 1e6,
+        "density_out_per_mb": density_out * 1e6,
+        "ratio": density_in / density_out if density_out > 0 else math.inf,
+    }
+
+
+def posterior_weighted_het_fraction(sites: Sequence[tuple[bool, float]]) -> float:
+    """``sum(P(LOH) * I(het)) / sum(P(LOH))`` over measured sites.
+
+    Reported for contrast with :func:`density_ratio_residual_het`:
+    among *called* sites in tracts this runs far above the density
+    ratio, because a variant file omits the hom-ref sites LOH
+    creates and because tracts are defined by the same het depletion
+    being measured. It is an upper-bound-flavoured diagnostic, not
+    the estimator of record.
+    """
+    denom = sum(p_loh for _is_het, p_loh in sites)
+    if denom <= 0:
+        raise ValueError("no LOH probability mass in sites")
+    return sum(p_loh for is_het, p_loh in sites if is_het) / denom
+
+
+# ---------------------------------------------------------------------------
+# Synthetic calibration with known truth
+# ---------------------------------------------------------------------------
+
+
+def _draw_counts(
+    rng: random.Random, genotype: int, depth: int
+) -> tuple[int, int]:
+    theta_mean = _THETAS[genotype]
+    theta = rng.betavariate(
+        theta_mean * DEFAULT_CONCENTRATION,
+        (1.0 - theta_mean) * DEFAULT_CONCENTRATION,
+    )
+    alt = sum(1 for _ in range(depth) if rng.random() < theta)
+    return depth - alt, alt
+
+
+def _given_loh_genotype(rng: random.Random, eps: float) -> int:
+    """Draw a genotype under LOH with residual-het rate ``eps``.
+
+    Mirrors ``joint_genotype_posterior``: with probability ``eps`` the
+    site stays heterozygous; otherwise an originally heterozygous
+    site's mass splits equally to AA/aa, on top of the prior AA/aa
+    mass — all renormalised as in the estimator.
+    """
+    pi = DEFAULT_PRIORS
+    given = (
+        (1.0 - eps) * (pi[0] + pi[1] / 2.0),
+        eps,
+        (1.0 - eps) * (pi[2] + pi[1] / 2.0),
+    )
+    total = sum(given)
+    draw = rng.random() * total
+    cumulative = 0.0
+    for index, weight in enumerate(given):
+        cumulative += weight
+        if draw <= cumulative:
+            return index
+    return 2
+
+
+def synthetic_loh_calibration(
+    *,
+    reps: int = 4000,
+    seed: int = 20261215,
+    assumed_eps: float = DEFAULT_LOH_RESIDUAL_HET,
+    depths: Sequence[int] = (10, 30, 100),
+) -> dict[str, object]:
+    """Reliability of P(hom-alt | LOH) when the true residual rate varies.
+
+    Sites are simulated truly in LOH (``p_loh=1`` supplied to the
+    estimator, as a confident HMM tract window would), genotypes drawn
+    under each scenario's true residual rate, counts drawn
+    beta-binomially. The estimator re-weights with ``assumed_eps``.
+    Truth for "no wild-type copy" at a single variant is genotype aa.
+    """
+    results: dict[str, object] = {}
+    for eps_true in EPS_SCENARIOS:
+        rng = random.Random(seed + int(eps_true * 1000))
+        predicted: list[float] = []
+        truth: list[int] = []
+        brier = 0.0
+        for i in range(reps):
+            depth = depths[i % len(depths)]
+            genotype = _given_loh_genotype(rng, eps_true)
+            ref, alt = _draw_counts(rng, genotype, depth)
+            posterior = posterior_from_counts(ref, alt)
+            joint = joint_genotype_posterior(
+                posterior, 1.0, loh_residual_het=assumed_eps
+            )
+            assert joint is not None  # ploidy=2, posterior present
+            p_no_wt = joint.hom_alt
+            is_aa = 1 if genotype == 2 else 0
+            predicted.append(p_no_wt)
+            truth.append(is_aa)
+            brier += (p_no_wt - is_aa) ** 2
+        # Reliability in fixed predicted-probability bins.
+        bins: list[dict[str, float | int]] = []
+        edges = (0.0, 0.1, 0.3, 0.5, 0.7, 0.9, 1.0001)
+        for index in range(len(edges) - 1):
+            lo, hi = edges[index], edges[index + 1]
+            members = [
+                (p, y) for p, y in zip(predicted, truth, strict=True) if lo <= p < hi
+            ]
+            if members:
+                bins.append(
+                    {
+                        "bin_lo": lo,
+                        "n": len(members),
+                        "mean_predicted": sum(p for p, _y in members) / len(members),
+                        "observed_frequency": sum(y for _p, y in members)
+                        / len(members),
+                    }
+                )
+        results[f"eps_true={eps_true}"] = {
+            "reps": reps,
+            "assumed_eps": assumed_eps,
+            "mean_predicted": sum(predicted) / reps,
+            "observed_frequency": sum(truth) / reps,
+            "brier": brier / reps,
+            "reliability": bins,
+        }
+    return results
+
+
+def synthetic_trans_calibration(
+    *,
+    reps: int = 4000,
+    seed: int = 20261215,
+    assumed: float = DEFAULT_P_TRANS_UNRESOLVED,
+) -> dict[str, object]:
+    """Unresolved-phase pairs: predicted trans probability vs realised.
+
+    With phase unresolved the estimator can only return its prior, so
+    calibration here is exactly the prior's distance from the true
+    generating fraction — which is the point: an unresolved pair
+    carries no evidence, and the sensitivity across true fractions
+    bounds what the assumption can cost. (Under independence of the
+    two mutations' haplotype choice the true fraction is 0.5 by
+    symmetry; the scenarios show the price when it is not.)
+    """
+    results: dict[str, object] = {}
+    for pi_true in TRANS_SCENARIOS:
+        rng = random.Random(seed + int(pi_true * 1000))
+        brier = 0.0
+        trans_count = 0
+        for _ in range(reps):
+            is_trans = 1 if rng.random() < pi_true else 0
+            trans_count += is_trans
+            brier += (assumed - is_trans) ** 2
+        observed = trans_count / reps
+        results[f"pi_true={pi_true}"] = {
+            "reps": reps,
+            "assumed": assumed,
+            "observed_fraction": observed,
+            "brier": brier / reps,
+            # |assumed - realised|: the calibration gap an unresolved
+            # pair actually carries. (Raw Brier against a coin-flip
+            # prediction is 0.25 for every pi_true; the gap is not.)
+            "calibration_gap": abs(assumed - observed),
+            "excess_brier_vs_oracle": (assumed - pi_true) ** 2,
+        }
+    return results
+
+
+def sensitivity_range(
+    values_at_default: Sequence[float], values_at_extreme: Sequence[float]
+) -> dict[str, float]:
+    """Summary of |value(extreme) - value(default)| over real sites."""
+    if len(values_at_default) != len(values_at_extreme):
+        raise ValueError("value sequences must have equal length")
+    deltas = [
+        abs(a - b)
+        for a, b in zip(values_at_default, values_at_extreme, strict=True)
+    ]
+    if not deltas:
+        return {"n": 0.0, "mean_abs_delta": 0.0, "max_abs_delta": 0.0}
+    deltas_sorted = sorted(deltas)
+    return {
+        "n": float(len(deltas)),
+        "mean_abs_delta": sum(deltas) / len(deltas),
+        "median_abs_delta": deltas_sorted[len(deltas) // 2],
+        "max_abs_delta": deltas_sorted[-1],
+    }
+
+
+__all__ = [
+    "EPS_SCENARIOS",
+    "TRANS_SCENARIOS",
+    "density_ratio_residual_het",
+    "posterior_weighted_het_fraction",
+    "sensitivity_range",
+    "synthetic_loh_calibration",
+    "synthetic_trans_calibration",
+    "trans_fraction",
+    "wilson_interval",
+]

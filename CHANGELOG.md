@@ -9,9 +9,9 @@ its first release.
 
 ## [Unreleased]
 
-Nothing is published yet: no PyPI release, no tag, no public repository. The
-version in `pyproject.toml` is `0.0.1.dev0` and the API should be treated as
-unstable.
+Nothing is published yet: no PyPI release and no release tag. The
+version in `pyproject.toml` is `0.1.0` and the API should be treated as
+unstable (pre-release).
 
 ### Added
 
@@ -185,3 +185,14 @@ not exist:
 - Tolerance, as distinct from resistance, is not modelled.
 - Promoter and non-coding variants are recognised but not interpreted; see
   `notes/source-findings.md`.
+- BCF input is not supported (pure-Python text VCF/VCF.gz parser); a `.bcf`
+  path is refused with the `bcftools view` conversion command.
+- Only the FungAMR database adapter is implemented. MARDy/CanDRes adapters
+  are explicitly deferred; `annotate_vcf(database_name=...)` without a
+  local file refuses unknown names instead of loading FungAMR under them.
+- Buffering priors are calibrated, with bounds, in
+  `data/validation/buffering_calibration.md`: residual-het default 0.02
+  vs pooled density-ratio estimate 0.074 (negligible sensitivity on real
+  panel variants); unresolved-trans prior 0.5 vs resolved short-range
+  fraction 0/53 (Wilson [0, 0.068]) — load-bearing for het-het pairs and
+  caveated per estimate.
