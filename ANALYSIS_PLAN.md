@@ -5,8 +5,8 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.4, 2026-12-15. (The version line lagged the v1.2
-section below; it is brought current with this v1.3 addition.)
+**Version:** 1.5, 2026-12-15. (v1.5 adds the matched-substitution zygosity
+endpoint below, registered before the isolates it applies to are called.)
 
 ## Question
 
@@ -323,6 +323,115 @@ otherwise. Evaluation reports:
 Evaluator code: `src/mycoamr/benchmark/truth.py`. Truth rows:
 `data/truth_set.tsv`. Rows for isolates whose run is not in the delivered
 cohort are skipped and counted, not silently dropped.
+
+## Matched-substitution zygosity endpoint, v1.5
+
+**Registered 2026-12-15, before any of the isolates it applies to have been
+downloaded or called.**
+
+### Honest provenance — read this first
+
+This endpoint is **not blind**. It was motivated by an observed result: in
+Coste et al. 2007 group C, three isolates carrying *ERG11* S405F at
+NC_032093.1:148488 differed only in zygosity, and the heterozygote had a
+fluconazole MIC of 0.25 against 16 and 32 for the two homozygotes. That
+pattern was seen before this section was written.
+
+What is pre-registered is therefore narrower than "a new hypothesis", and
+the claim made of it must match:
+
+- The **design, inclusion rule, statistic and decision threshold** below are
+  fixed before the target isolates exist as called data. Nothing here can be
+  tuned to their results.
+- The **hypothesis** is not independent of Coste group C and must never be
+  reported as though it were. Group C is excluded from the test set (below)
+  precisely because it generated the hypothesis.
+
+A reader should treat this as a pre-registered *confirmation* of a pattern
+found in three isolates, not as a discovery.
+
+### Question
+
+Among isolates carrying the *same* resistance substitution at the *same
+locus*, is the azole MIC higher when that substitution is homozygous than
+when it is heterozygous?
+
+This holds the substitution, the locus and the resistance mechanism constant
+by construction. Variant burden, which the v1.4 post-hoc partial correlation
+had to control for statistically, cannot explain a difference here: both
+groups carry the same variant. That is the point of the design.
+
+### Data and inclusion
+
+Target set: isolates with a published azole MIC and an ENA WGS run, drawn
+from `data/fungamr_ena_cohort.tsv` rows classified `candidate_new`, which at
+registration are **PRJNA689765 (16 isolates, fluconazole 8-256 µg/mL),
+PRJNA664290 (5, 0.5-256) and PRJNA613282 (5, 1-4, miconazole)** — 26
+isolates, none yet called.
+
+Eligibility, all fixed here:
+
+1. The isolate passes the existing coverage rule (section "Coverage rule").
+2. The substitution is a FungAMR record for the tested drug at confidence
+   >= 6, in *C. albicans*.
+3. The call is not flagged `zygosity_unknown`; allele depth >= 10 at the
+   site.
+4. A (gene, substitution, drug) stratum enters the test only if it is
+   observed **both** heterozygous and homozygous in at least 2 isolates each,
+   so every stratum carries a within-stratum contrast.
+5. **Coste group C is excluded**, as the hypothesis-generating set.
+   PRJNA892132 is excluded: its 5 isolates all report caspofungin 2.5 µg/mL,
+   so it carries no MIC variation.
+
+If no stratum meets rule 4, the endpoint is reported as **untestable** with
+the stratum counts shown. That is a possible outcome and will be reported as
+such, not replaced with a different test.
+
+### Primary test (one test)
+
+Stratified comparison of log2(MIC) between homozygous and heterozygous
+carriers, with (gene, substitution, drug) as the stratum:
+
+- Statistic: the **van Elteren** stratified Wilcoxon rank-sum statistic,
+  which pools within-stratum rank comparisons and never compares isolates
+  carrying different substitutions.
+- Effect size: median within-stratum log2(MIC) difference, hom - het, with a
+  95% percentile bootstrap CI (10,000 resamples **of isolates within
+  stratum**, seed 20261215).
+- Significance: permutation test, 10,000 permutations of the zygosity label
+  **within stratum**, two-sided, p = (1 + #{|S*| >= |S|}) / (1 + B). The
+  within-stratum restriction is what makes the null "zygosity is unrelated to
+  MIC given the substitution" rather than "all isolates are exchangeable".
+- Decision: two-sided alpha = 0.05.
+- Reported regardless of outcome: every stratum, its n_het, n_hom, its
+  per-isolate MICs, and the statistic.
+
+**Direction is specified in advance:** the buffering thesis predicts
+hom > het. A significant result in the *opposite* direction falsifies it and
+will be reported as falsification, not as "an association".
+
+### Secondary endpoints (BH-corrected across the three)
+
+1. Same test restricted to *ERG11* strata only.
+2. Same test with allele fraction, not genotype call, as the exposure:
+   Spearman of allele fraction against log2(MIC) within stratum.
+3. Dose-response across three zygosity levels where an LOH call is
+   available: heterozygous, homozygous-by-LOH, homozygous-other.
+
+Benjamini-Hochberg across these three; the primary is unadjusted.
+
+### What would falsify the buffering thesis here
+
+Any of: a null primary with adequate strata (>= 4 strata, >= 16 isolates); a
+significant effect in the het > hom direction; or an effect that disappears
+when allele fraction replaces the genotype call, which would indicate the
+genotype caller rather than the biology is driving it.
+
+### Stopping rule
+
+The 26 isolates named above are the whole target set. No isolate will be
+added after results are seen; if a later cohort is added it becomes a
+separate, separately registered replication.
 
 ## Deviations
 
