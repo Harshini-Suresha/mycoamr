@@ -1,12 +1,12 @@
 # Truth-set evaluation
 
-- rows: 63, evaluated: 59, skipped: 4
-- variant TP/FP/FN/TN: 10/1/2/4
-- precision: 0.909 (Wilson 95% CI 0.62–0.98)
-- recall: 0.833 (Wilson 95% CI 0.55–0.95)
-- F1: 0.870
-- variant denominators: precision on n=11 (TP+FP), recall on n=12 (TP+FN); 17 variant labels evaluated
-- caveated resistance matches (not asserted): 30
+- rows: 63, evaluated: 60, skipped: 3
+- variant TP/FP/FN/TN: 11/1/2/4
+- precision: 0.917 (Wilson 95% CI 0.65–0.99)
+- recall: 0.846 (Wilson 95% CI 0.58–0.96)
+- F1: 0.880
+- variant denominators: precision on n=12 (TP+FP), recall on n=13 (TP+FN); 18 variant labels evaluated
+- caveated resistance matches (not asserted): 32
 - sensitivity-only matches: 0
 
 ## Database-match ablation
@@ -15,8 +15,8 @@ The baseline asserts a variant when a resistance-direction record matches the dr
 
 | method | TP | FP | FN | TN | precision | recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| mycoamr | 10 | 1 | 2 | 4 | 0.909 | 0.833 | 0.870 |
-| drug-matched record, conflicts ignored | 10 | 2 | 2 | 3 | 0.833 | 0.833 | 0.833 |
+| mycoamr | 11 | 1 | 2 | 4 | 0.917 | 0.846 | 0.880 |
+| drug-matched record, conflicts ignored | 11 | 2 | 2 | 3 | 0.846 | 0.846 | 0.846 |
 
 ## Variant labels
 
@@ -34,6 +34,7 @@ The baseline asserts a variant when a resistance-direction record matches the dr
 | SRR1554083 | ERG11 R467K | Fluconazole | 1 | 1 | TP | 1 (TP) | combination_incomplete, homozygous_by_loh |
 | SRR1554184 | ERG11 V437I | Fluconazole | 0 | 0 | TN | 1 (FP) | combination_incomplete, conflicting_evidence, heterozygous_evidence_gap |
 | SRR1554289 | ERG11 V437I | Fluconazole | 1 | 1 | TP | 1 (TP) | combination_incomplete, conflicting_evidence, homozygous_by_loh |
+| SRR33615100 | ERG11 S405F | Fluconazole | 1 | 1 | TP | 1 (TP) | combination_incomplete, conflicting_evidence, homozygous_by_loh |
 | SRR33615171 | ERG11 S405F | Fluconazole | 1 | 0 | FN | 0 (FN) | — |
 | SRR33615171 | ERG11 Y132H | Fluconazole | 1 | 0 | FN | 0 (FN) | — |
 | SRR33614967 | ERG11 S405F | Fluconazole | 0 | 1 | FP | 1 (FP) | combination_incomplete, conflicting_evidence, heterozygous_evidence_gap |
@@ -92,4 +93,3 @@ The baseline asserts a variant when a resistance-direction record matches the dr
 - SRR1635038
 - SRR1635038
 - SRR33436583
-- SRR33615100

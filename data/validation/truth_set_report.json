@@ -44,49 +44,49 @@
       "SRR33614964": "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
       "SRR33614966": "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
       "SRR33614967": "data/coste2007/vcf/SRR33614967.csq.vcf.gz",
+      "SRR33615100": "data/coste2007/vcf/SRR33615100.csq.vcf.gz",
       "SRR33615171": "data/coste2007/vcf/SRR33615171.csq.vcf.gz"
     }
   },
   "rows": 63,
-  "evaluated": 59,
+  "evaluated": 60,
   "skipped": [
     "SRR1635038",
     "SRR1635038",
-    "SRR33436583",
-    "SRR33615100"
+    "SRR33436583"
   ],
   "variant": {
-    "tp": 10,
+    "tp": 11,
     "fp": 1,
     "fn": 2,
     "tn": 4,
-    "precision": 0.9090909090909091,
-    "recall": 0.8333333333333334,
-    "f1": 0.8695652173913043,
+    "precision": 0.9166666666666666,
+    "recall": 0.8461538461538461,
+    "f1": 0.8799999999999999,
     "precision_ci": [
-      0.6226415635484043,
-      0.9837678271141151
+      0.646120088858883,
+      0.9851349055950829
     ],
     "recall_ci": [
-      0.5519691377470266,
-      0.9530348578161463
+      0.5776536898051745,
+      0.9567418216419186
     ],
-    "precision_n": 11,
-    "recall_n": 12,
-    "variant_evaluated": 17,
+    "precision_n": 12,
+    "recall_n": 13,
+    "variant_evaluated": 18,
     "small_n": false
   },
   "database_match_ablation": {
     "description": "Drug-matched resistance record without conflicting-evidence handling; internal ablation, not an external tool comparison.",
-    "tp": 10,
+    "tp": 11,
     "fp": 2,
     "fn": 2,
     "tn": 3,
-    "precision": 0.8333333333333334,
-    "recall": 0.8333333333333334,
-    "f1": 0.8333333333333334
+    "precision": 0.8461538461538461,
+    "recall": 0.8461538461538461,
+    "f1": 0.8461538461538461
   },
-  "caveated_baits": 30,
+  "caveated_baits": 32,
   "sensitivity_only": 0,
   "isolate": [
     {
@@ -633,6 +633,22 @@
       "run": "SRR1554289",
       "level": "variant",
       "locus": "ERG11 V437I",
+      "expected": 1,
+      "actual": 1,
+      "outcome": "TP",
+      "baseline_actual": 1,
+      "baseline_outcome": "TP",
+      "caveats": [
+        "combination_incomplete",
+        "conflicting_evidence",
+        "homozygous_by_loh"
+      ],
+      "drug": "Fluconazole"
+    },
+    {
+      "run": "SRR33615100",
+      "level": "variant",
+      "locus": "ERG11 S405F",
       "expected": 1,
       "actual": 1,
       "outcome": "TP",

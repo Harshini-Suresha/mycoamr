@@ -382,9 +382,9 @@ are therefore the accuracy and information-loss benchmarks,
 respectively. GATK/FreeBayes concordance is
 caller agreement on shared sites, not accuracy against truth, and
 no accuracy figure is derived from it. The labelled variant truth
-subset is 17 evaluable locus–isolate combinations (10 TP / 1 FP / 2 FN /
-4 TN; precision 0.909, Wilson 95% CI 0.62–0.98 on n=11; recall 0.833, CI
-0.55–0.95 on n=12; F1 0.870). Both FNs are the DSY289 labels whose deposit
+subset is 18 evaluable locus–isolate combinations (11 TP / 1 FP / 2 FN /
+4 TN; precision 0.917, Wilson 95% CI 0.65–0.99 on n=12; recall 0.846, CI
+0.58–0.96 on n=13; F1 0.880). Both FNs are the DSY289 labels whose deposit
 does not match the 2007 description, and the FP is DSY2321, which does
 carry S405F heterozygously and is phenotypically susceptible. An internal
 ablation asserting any drug-matched resistance record while ignoring
@@ -398,8 +398,14 @@ LOH in the resistant isolate, heterozygous in the susceptible one — and the
 same-drug conflict is resolved on that basis, which is the only point at
 which zygosity enters the truth-set verdict. The mechanism follows the
 paper's thesis rather than being fitted, but the gain it produces here
-rests on those two labels and is not a validated improvement; the 26
-isolates registered under v1.5 are what would test it. Two published labels
+rested on two labels when it was written. DSY348, called afterwards, is a
+third: it carries homozygous *ERG11* S405F with conflicting fluconazole
+records, the rule fires, and it scores a true positive where the previous
+behaviour would have returned a false negative and left the method level
+with the ablation at F1 0.833. That is prospective rather than fitted,
+since the isolate had not been called when the rule was written, but three
+labels is still not a validated improvement; the 26 isolates registered
+under v1.5 are what would test it. Two published labels
 remain pending a VCF (Scott *ERG251* W145\* and Coste DSY348). Intervals on
 single-digit denominators remain wide and are reported with their counts.
 
