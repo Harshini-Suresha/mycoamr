@@ -1,0 +1,40 @@
+{
+  "n_manifest": 26,
+  "absent": [
+    "SRR11347407",
+    "SRR11347408",
+    "SRR11347409",
+    "SRR11347413",
+    "SRR12130697",
+    "SRR12969466",
+    "SRR12969469",
+    "SRR12969475",
+    "SRR12969476",
+    "SRR12969478",
+    "SRR13587587",
+    "SRR13587591",
+    "SRR13587609",
+    "SRR13587615",
+    "SRR13587617",
+    "SRR13587623",
+    "SRR13587668",
+    "SRR13587728",
+    "SRR13587756",
+    "SRR13587758",
+    "SRR13587791",
+    "SRR13587793",
+    "SRR13587848",
+    "SRR13587870",
+    "SRR13587873",
+    "SRR13587889"
+  ],
+  "n_candidate_strata": 0,
+  "n_eligible_strata": 0,
+  "audit": {
+    "testable": false,
+    "reasons": [
+      "0 isolates is below the minimum of 4; strata would be re-counts of the same few genomes"
+    ],
+    "n_confounded": 0
+  }
+}
