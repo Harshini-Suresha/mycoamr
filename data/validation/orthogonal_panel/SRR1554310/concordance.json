@@ -1,0 +1,57 @@
+{
+  "bam": "data/batch5/bam/SRR1554310.bam",
+  "reference": "data/reference/calb.fa",
+  "primary": "data/validation/kaggle_batch3/vcf/SRR1554310.csq.vcf.gz",
+  "intervals": "data/validation/panel_intervals.bed",
+  "callers": [
+    "freebayes",
+    "gatk"
+  ],
+  "comparisons": {
+    "primary_vs_freebayes": {
+      "sites_first": 1112,
+      "sites_second": 1035,
+      "shared": 717,
+      "only_first": 395,
+      "only_second": 318,
+      "exact_genotype_shared": 715,
+      "exact_genotype_rate": 0.99721059972106,
+      "allele_level_shared": 715,
+      "allele_level_rate": 0.99721059972106,
+      "heterozygous_first": 324,
+      "heterozygous_second": 275,
+      "af_pairs": 717,
+      "af_spearman": 0.8840488875447824
+    },
+    "primary_vs_gatk": {
+      "sites_first": 1112,
+      "sites_second": 1139,
+      "shared": 966,
+      "only_first": 146,
+      "only_second": 173,
+      "exact_genotype_shared": 963,
+      "exact_genotype_rate": 0.9968944099378882,
+      "allele_level_shared": 963,
+      "allele_level_rate": 0.9968944099378882,
+      "heterozygous_first": 324,
+      "heterozygous_second": 334,
+      "af_pairs": 966,
+      "af_spearman": 0.921407160051276
+    },
+    "freebayes_vs_gatk": {
+      "sites_first": 1035,
+      "sites_second": 1139,
+      "shared": 717,
+      "only_first": 318,
+      "only_second": 422,
+      "exact_genotype_shared": 712,
+      "exact_genotype_rate": 0.99302649930265,
+      "allele_level_shared": 712,
+      "allele_level_rate": 0.99302649930265,
+      "heterozygous_first": 275,
+      "heterozygous_second": 334,
+      "af_pairs": 717,
+      "af_spearman": 0.892879471577505
+    }
+  }
+}

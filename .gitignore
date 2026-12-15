@@ -25,6 +25,7 @@ htmlcov/
 
 # local alignment/read intermediates; keep summaries and reports only
 data/batch4/bam/
+data/batch5/bam/
 data/validation/kaggle_batch*/vcf/
 data/validation/kaggle_repair*/vcf/
 data/validation/phased/*.vcf
