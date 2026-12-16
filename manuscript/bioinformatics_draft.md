@@ -10,7 +10,7 @@ called and run through the combined 12-series cohort (Results). Still
 gated on: availability/author items (repository public, archive DOI,
 contact email), the four-isolate DeepVariant batch (re-pushed and
 RUNNING at the 2026-12-16 check), the Scott per-variant SMG protocol
-execution (scott-call-1/2/3 RUNNING at the same check), and the
+execution (scott-call-2/3 COMPLETE integrated, scott-call-1 RUNNING), and the
 matched-substitution calling kernel (RUNNING). The LOH atlas's highest-LOH windows
 were mappability artefacts and are withheld under a disclosed post-hoc QC
 cut (see Results); the atlas is presented descriptively, not as a finding.
@@ -183,8 +183,9 @@ phased pairs.
   heterozygosity replication reproduces the published Chr1 correlation
   (Pearson r = −0.251 vs published −0.25), verifying transcription.
   Per-variant SMG analysis is `[PENDING: protocol execution — requires the
-Scott VCFs; scott-call-1, scott-call-2 and the re-queued scott-call-3 were
-all RUNNING at the 2026-12-16 kernel check]`.
+Scott VCFs; scott-call-2 and scott-call-3 COMPLETE and integrated (23/101 VCFs,
+11/17 protocol serial cases usable in an interim run); scott-call-1 RUNNING
+at the 2026-12-16 check]`.
 
 **Mappability withholding.** The merge counted a window as LOH in a run
 whenever that run carried no heterozygous call there, which in a repeat array

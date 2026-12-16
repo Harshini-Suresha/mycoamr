@@ -39,7 +39,7 @@
 % STATUS (remove before submission): complete except [PENDING] items.
 % Gated on: public URL/DOI, contact email, declarations, four-isolate
 % DeepVariant batch (RUNNING at 2026-12-16 check), Scott per-variant SMG
-% execution (scott-call-1/2/3 RUNNING), matched-substitution calling
+% execution (scott-call-2/3 COMPLETE integrated, scott-call-1 RUNNING), matched-substitution calling
 % (RUNNING). See docs/RELEASE_CHECKLIST.md.
 
 \section{Introduction}
@@ -77,7 +77,7 @@ Because no compared tool emits zygosity, phase or LOH posteriors, comparators ar
 
 \textbf{McTaggart cohort (v1.6):} two serial series (PA0188, PA2062; fluconazole MIC 0.5$\to$$\ge$256 and 2$\to$$\ge$256~$\mu$g/mL, endpoints entered as 256 under a censoring rule registered before calling, which biases the fold-change toward the null) \citep{mctaggart2020} were registered in ANALYSIS\_PLAN.md v1.6 on 2026-12-15 before either run was downloaded, then called and combined with Ford into a 12-series manifest (the Ford manifest is unchanged so the Ford-only primary stays reproducible). The plan states in advance that 12 series remain underpowered ($\sim$32\% power at the Ford effect size) and that the primary is expected to remain null.
 
-\textbf{Scott cohort:} 101 isolates/55 patients \citep{scott2026}. MIC is invariant (100/101 at MIC50 0.5~mg/L), so the tolerance (SMG) endpoint is analysed separately per the deposited protocol; bulk heterozygosity replication reproduces the published Chr1 correlation (Pearson r = $-$0.251 vs published $-$0.25), verifying transcription. Per-variant SMG analysis is [PENDING: protocol execution --- requires the Scott VCFs; scott-call-1, scott-call-2 and the re-queued scott-call-3 were all RUNNING at the 2026-12-16 kernel check].
+\textbf{Scott cohort:} 101 isolates/55 patients \citep{scott2026}. MIC is invariant (100/101 at MIC50 0.5~mg/L), so the tolerance (SMG) endpoint is analysed separately per the deposited protocol; bulk heterozygosity replication reproduces the published Chr1 correlation (Pearson r = $-$0.251 vs published $-$0.25), verifying transcription. Per-variant SMG analysis is [PENDING: protocol execution --- requires the Scott VCFs; scott-call-2 and scott-call-3 COMPLETE and integrated (23/101 VCFs, 11/17 protocol serial cases usable in an interim run); scott-call-1 RUNNING at the 2026-12-16 check].
 
 \textbf{Mappability withholding.} The merge counted a window as LOH in a run whenever that run carried no heterozygous call there, which in a repeat array means no run carries one and the window scores a near-100\% LOH rate while measuring nothing. All 11 recurrent windows at $\ge$70\% LOH, and both at $\ge$90\%, sat on NC\_032096.1 between 1.90 and 2.23~Mb, the ChrR rDNA arm; the $\ge$90\% coverage rule cannot exclude them, because reads pile up in a repeat array so depth is adequate while mappability is not. Windows whose heterozygosity is depleted even in the runs that retained some ($<$0.5 het/kb among those runs) are therefore withheld: 27 of 1,432, every one on NC\_032096.1, taking windows at $\ge$70\% LOH from 11 to 0 with a highest retained rate of 65\%. All 21 panel-gene windows are retained, so the resistance-locus prediction is unaffected. The threshold is an empirical post-hoc QC cut, not pre-registered; withheld windows are reported in `atlas\_mappability\_suspect\_windows.tsv` rather than dropped.
 
