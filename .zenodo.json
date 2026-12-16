@@ -16,5 +16,13 @@
     "loss of heterozygosity",
     "Candida albicans"
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Harshini-Suresha/mycoamr",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
 }
