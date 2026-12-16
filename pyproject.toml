@@ -38,6 +38,8 @@ dev = [
 # The mixed-effects model is the only optional analysis dependency; Spearman,
 # bootstrap, permutation and BH are implemented without SciPy.
 stats = ["statsmodels>=0.14"]
+# BCF input only: pysam converts BCF to text VCF for the pure-Python parser.
+bcf = ["pysam>=0.22"]
 
 [project.scripts]
 mycoamr = "mycoamr.cli:main"

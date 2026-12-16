@@ -33,6 +33,15 @@ its first release.
   reported as the pre-registered estimate, not a rescue; excluding
   the low-coverage McTaggart series reproduces the Ford-only primary.
 
+- BCF input via optional pysam extra (2026-12-16): `pip install
+  mycoamr[bcf]` enables `.bcf` paths in `read_vcf`/`annotate_vcf` by
+  converting BCF to text VCF through pysam and parsing it with the
+  existing pure-Python parser (parity by construction). Without pysam,
+  `.bcf` raises `ImportError` with install and `bcftools view`
+  alternatives. Verified identical calls on a 105,837-variant real
+  file converted VCF$\to$BCF$\to$mycoamr; core install stays
+  compiler-free.
+
 ### Fixed
 
 - Manuscript `[PENDING]` wording for DeepVariant now reflects the

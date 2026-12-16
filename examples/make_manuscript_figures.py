@@ -5,11 +5,12 @@
 Requires matplotlib (dev-only; not a package dependency). Reads:
   data/validation/zygosity_posterior_calibration.json  (Fig. 1A)
   data/validation/buffering_calibration.json           (Fig. 1B)
-  data/validation/missed_calls_benchmark.json          (Fig. 2)
-  data/validation/cohort_buffering.json                (Fig. 3)
-Writes manuscript/figures/fig{1,2,3}_*.png at 350 dpi.
-Fig. 4 (atlas held-out replication) is generated separately once the
-90-run atlas completes; see manuscript/bioinformatics_draft.md.
+  data/validation/missed_calls_benchmark.json          (Fig. 2A-B)
+  data/validation/comparative_benchmark.json           (Fig. 2C)
+  data/validation/cohort_combined_v16.json             (Fig. 3, 12 series)
+  data/validation/atlas_holdout_ab.json                (Fig. 4)
+Writes manuscript/figures/fig{1,2,3,4}_*.png at 350 dpi and .pdf
+(vector, for the LaTeX manuscript).
 """
 
 from __future__ import annotations
@@ -90,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     axes[1].grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(args.outdir / "fig1_calibration.png", dpi=350)
+    fig.savefig(args.outdir / "fig1_calibration.pdf")
     plt.close(fig)
 
     # --- Figure 2: missed calls ------------------------------------------
@@ -98,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     rows = missed["per_isolate"]
     labels = [r["isolate"].replace("SRR", "") for r in rows]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), gridspec_kw={"width_ratios": [3, 2]})
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.2), gridspec_kw={"width_ratios": [3, 2, 2]})
     x = range(len(rows))
     width = 0.35
     axes[0].bar(
@@ -123,12 +125,35 @@ def main(argv: list[str] | None = None) -> int:
     axes[1].set_ylabel("panel het variants, P(no WT) >= 0.5")
     axes[1].grid(axis="y", alpha=0.3)
     plt.setp(axes[1].get_xticklabels(), rotation=30, ha="right")
+
+    # Panel C: derived-state accuracy on synthetic truth (depth 60).
+    comparative = json.loads(
+        (args.validation / "comparative_benchmark.json").read_text()
+    )
+    single60 = comparative["synthetic"]["single_sites"]["well_specified"]["60"]
+    pair_trans = comparative["synthetic"]["pairs"]["depth60_trans_truth"]
+    labels_c = ["presence\n(single)", "hard GT\n(single)", "posterior\n(single)", "P(no WT)\n(single)", "hard GT\n(trans pair)", "P(no WT)\n(trans, phased)"]
+    values_c = [
+        single60["presence_only"]["accuracy"] * 100,
+        single60["hard_threshold"]["accuracy"] * 100,
+        single60["posterior_map"]["accuracy"] * 100,
+        single60["p_no_wild_type_copy"]["accuracy"] * 100,
+        pair_trans["hard_threshold"]["accuracy"] * 100,
+        pair_trans["p_no_wild_type_copy"]["accuracy"] * 100,
+    ]
+    axes[2].bar(labels_c, values_c, color=["#999999", "#4a6fa5", "#2a9d8f", "#2a9d8f", "#cf222e", "#2a9d8f"])
+    axes[2].set_ylim(0, 105)
+    axes[2].set_ylabel("derived-state accuracy (%)")
+    axes[2].set_title("C. Synthetic truth: any WT copy left?")
+    axes[2].grid(axis="y", alpha=0.3)
+    plt.setp(axes[2].get_xticklabels(), rotation=20, ha="right", fontsize=8)
     fig.tight_layout()
     fig.savefig(args.outdir / "fig2_missed_calls.png", dpi=350)
+    fig.savefig(args.outdir / "fig2_missed_calls.pdf")
     plt.close(fig)
 
-    # --- Figure 3: cohort transitions -------------------------------------
-    cohort = json.loads((args.validation / "cohort_buffering.json").read_text())
+    # --- Figure 3: cohort transitions (combined Ford + McTaggart) -------
+    cohort = json.loads((args.validation / "cohort_combined_v16.json").read_text())
     series = cohort["series"]
     fig, ax = plt.subplots(figsize=(7, 4.5))
     folds = [math.log2(s["mic_fold_change"]) for s in series]
@@ -137,15 +162,38 @@ def main(argv: list[str] | None = None) -> int:
         cohort["sensitivity"]["buffering_probabilistic"]["series"].get(str(s["patient"]))
         for s in series
     ]
-    ax.scatter(folds, hard, label="hard Δunbuffered (primary)", zorder=3)
+    ford = [str(s["patient"]).isdigit() for s in series]
     ax.scatter(
-        folds,
-        expected,
-        marker="s",
-        label="expected Δunbuffered (probabilistic)",
+        [f for f, keep in zip(folds, ford, strict=True) if keep],
+        [h for h, keep in zip(hard, ford, strict=True) if keep],
+        label="Ford hard Δunbuffered (primary)",
         zorder=3,
     )
-    label_offsets = {"59": (-24, 6), "14": (8, -14), "15": (8, 4), "30": (8, 4)}
+    ax.scatter(
+        [f for f, keep in zip(folds, ford, strict=True) if keep],
+        [e for e, keep in zip(expected, ford, strict=True) if keep],
+        marker="s",
+        label="Ford expected Δunbuffered (probabilistic)",
+        zorder=3,
+    )
+    ax.scatter(
+        [f for f, keep in zip(folds, ford, strict=True) if not keep],
+        [h for h, keep in zip(hard, ford, strict=True) if not keep],
+        marker="X",
+        s=110,
+        color="#cf222e",
+        label="McTaggart hard Δunbuffered",
+        zorder=4,
+    )
+    ax.scatter(
+        [f for f, keep in zip(folds, ford, strict=True) if not keep],
+        [e for e, keep in zip(expected, ford, strict=True) if not keep],
+        marker="s",
+        color="#cf222e",
+        label="McTaggart expected Δunbuffered",
+        zorder=4,
+    )
+    label_offsets = {"59": (-24, 6), "14": (8, -14), "15": (8, 4), "30": (8, 4), "PA0188": (8, 8), "PA2062": (8, -14)}
     for s, fold, hard_value in zip(series, folds, hard, strict=True):
         ax.annotate(
             str(s["patient"]),
@@ -156,14 +204,55 @@ def main(argv: list[str] | None = None) -> int:
         )
     ax.set_xlabel("log2 MIC fold-change (endpoint/baseline)")
     ax.set_ylabel("Δunbuffered (hard count / expected)")
-    ax.set_title("Ford cohort: zygosity transitions vs MIC change")
-    ax.legend()
+    ax.set_title("Serial cohorts: zygosity transitions vs MIC change (n=12 series)")
+    ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(args.outdir / "fig3_cohort.png", dpi=350)
+    fig.savefig(args.outdir / "fig3_cohort.pdf")
     plt.close(fig)
 
-    for name in ("fig1_calibration.png", "fig2_missed_calls.png", "fig3_cohort.png"):
+    # --- Figure 4: atlas held-out replication ---------------------------
+    atlas = json.loads((args.validation / "atlas_holdout_ab.json").read_text())
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.2))
+    axes[0].bar(
+        ["A-discovery\ncandidates", "Replicated\nin held-out B"],
+        [atlas["candidate_count"], atlas["replicated_count"]],
+        color=["#4a6fa5", "#2a9d8f"],
+    )
+    axes[0].set_ylabel("10 kb windows")
+    axes[0].set_title(
+        f"A. Held-out replication ({atlas['replication_fraction'] * 100:.1f}%)"
+    )
+    axes[0].grid(axis="y", alpha=0.3)
+    axes[1].bar(
+        ["Partition A\nusable / logged", "Partition B\nusable / logged"],
+        [atlas["discovery_usable_runs"], atlas["validation_usable_runs"]],
+        color=["#4a6fa5", "#2a9d8f"],
+    )
+    axes[1].set_ylabel("runs at >=90% coverage")
+    axes[1].set_title("B. Atlas partitions (45 logged each)")
+    axes[1].grid(axis="y", alpha=0.3)
+    for ax in axes:
+        for patch in ax.patches:
+            ax.annotate(
+                f"{patch.get_height():.0f}",
+                (patch.get_x() + patch.get_width() / 2, patch.get_height()),
+                ha="center",
+                va="bottom",
+                fontsize=10,
+            )
+    fig.tight_layout()
+    fig.savefig(args.outdir / "fig4_atlas.png", dpi=350)
+    fig.savefig(args.outdir / "fig4_atlas.pdf")
+    plt.close(fig)
+
+    for name in (
+        "fig1_calibration.png",
+        "fig2_missed_calls.png",
+        "fig3_cohort.png",
+        "fig4_atlas.png",
+    ):
         print(f"wrote {args.outdir / name}")
     return 0
 

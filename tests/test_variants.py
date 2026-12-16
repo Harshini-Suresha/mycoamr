@@ -303,8 +303,43 @@ class TestReadVcf:
         variants, _ = read_vcf(gz)
         assert len(variants) == 1
 
-    def test_bcf_input_is_refused_with_conversion_hint(self, tmp_path):
+    def test_bcf_parity_with_vcf(self, tmp_path):
+        pysam = pytest.importorskip("pysam")
+        vcf = tmp_path / "t.vcf"
+        vcf.write_text(
+            "##fileformat=VCFv4.2\n"
+            "##contig=<ID=chr1,length=1000>\n"
+            '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">\n'
+            '##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">\n'
+            '##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Depth">\n'
+            "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n"
+            "chr1\t100\t.\tA\tT\t900\tPASS\t.\tGT:AD:DP\t0/1:40,42:82\n"
+            "chr1\t200\t.\tG\tC\t900\tPASS\t.\tGT:AD:DP\t1/1:2,88:90\n",
+            encoding="utf-8",
+        )
+        bcf = tmp_path / "t.bcf"
+        with (
+            pysam.VariantFile(str(vcf)) as source,
+            pysam.VariantFile(str(bcf), "wb", header=source.header) as dest,
+        ):
+            for record in source:
+                dest.write(record)
+        from_vcf, report_vcf = read_vcf(vcf)
+        from_bcf, report_bcf = read_vcf(bcf)
+        keys = lambda vs: [  # noqa: E731
+            (v.chrom, v.pos, v.ref, v.alt, v.genotype, v.ref_depth, v.alt_depth)
+            for v in vs
+        ]
+        assert keys(from_bcf) == keys(from_vcf)
+        assert len(from_bcf) == 2
+        assert report_bcf.path == str(bcf)
+        assert report_bcf.sites == report_vcf.sites
+
+    def test_bcf_without_pysam_raises_import_error(self, tmp_path, monkeypatch):
+        import sys
+
+        monkeypatch.setitem(sys.modules, "pysam", None)
         bcf = tmp_path / "t.bcf"
         bcf.write_bytes(b"BCF\x02\x02 not really bcf")
-        with pytest.raises(ValueError, match="BCF input is not supported"):
+        with pytest.raises(ImportError, match=r"mycoamr\[bcf\]"):
             read_vcf(bcf)

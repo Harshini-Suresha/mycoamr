@@ -213,3 +213,102 @@ annotate_vcf <- function(vcf_path,
   )
   reticulate::py_to_r(result)
 }
+
+#' Species with a curated gene panel
+#'
+#' Thin reticulate wrapper over `mycoamr.panels.PANELS` in the Python
+#' package: the panel definitions themselves are not reimplemented in R.
+#'
+#' @examples
+#' panel_species()
+#'
+#' @return Character vector of canonical species names.
+#' @export
+panel_species <- function() {
+  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
+  keys <- names(reticulate::py_to_r(panels$PANELS))
+  vapply(keys, function(key) {
+    as.character(panels$get_panel(key)$species)
+  }, character(1), USE.NAMES = FALSE)
+}
+
+#' Genes in the curated panel for a species
+#'
+#' @param species Canonical fungal species name.
+#'
+#' @examples
+#' panel_genes("Candida albicans")
+#'
+#' @return Character vector of gene names. Errors when no panel exists
+#'   for the species rather than returning an empty vector.
+#' @export
+panel_genes <- function(species) {
+  if (!is.character(species) || length(species) != 1L ||
+      is.na(species) || !nzchar(trimws(species))) {
+    stop("species must be one non-empty string")
+  }
+  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
+  panel <- panels$get_panel(species)
+  if (is.null(reticulate::py_to_r(panel))) {
+    stop("no panel for species: ", species,
+         " (see panel_species())")
+  }
+  genes <- reticulate::py_to_r(panel$genes)
+  vapply(genes, function(gene) as.character(gene$name), character(1),
+         USE.NAMES = FALSE)
+}
+
+#' Zygosity threshold presets
+#'
+#' @examples
+#' zygosity_presets()
+#'
+#' @return Named list of presets; each entry is a list of fields
+#'   (het_min, het_max, hom_alt_min, hom_ref_max, source), exactly as
+#'   defined in the Python package.
+#' @export
+zygosity_presets <- function() {
+  thresholds <- reticulate::import(
+    "mycoamr.zygosity.thresholds", delay_load = TRUE
+  )
+  reticulate::py_to_r(thresholds$PRESETS)
+}
+
+#' Annotate a VCF and return calls as a data frame
+#'
+#' Convenience wrapper around [annotate_vcf()]: identical arguments
+#' (passed through `...`), but the call list is bound into a single
+#' data frame with one row per call and a column per call field.
+#' Fields present in some calls only (e.g. posteriors when requested)
+#' become columns with `NA` where a call lacks them.
+#'
+#' @param ... Arguments to [annotate_vcf()].
+#'
+#' @examples
+#' vcf <- system.file("extdata", "parity", "parity.vcf", package = "mycoamr")
+#' database <- system.file("extdata", "parity", "parity.tsv", package = "mycoamr")
+#' if (nzchar(vcf) && nzchar(database)) {
+#'   calls <- annotate_calls_df(vcf, species = "Candida albicans",
+#'                              database_path = database, sample = "PARITY")
+#'   head(calls)
+#' }
+#'
+#' @return A data frame of calls (zero rows when no calls are reported).
+#' @export
+annotate_calls_df <- function(...) {
+  result <- annotate_vcf(...)
+  calls <- result$calls
+  if (is.null(calls) || length(calls) == 0L) {
+    return(data.frame())
+  }
+  columns <- unique(unlist(lapply(calls, names), use.names = FALSE))
+  rows <- lapply(calls, function(call) {
+    row <- lapply(columns, function(name) {
+      value <- call[[name]]
+      if (is.null(value) || length(value) == 0L) NA else value
+    })
+    names(row) <- columns
+    as.data.frame(row, stringsAsFactors = FALSE, check.names = FALSE)
+  })
+  do.call(rbind, rows)
+}

@@ -62,7 +62,7 @@ fragment length) for reviewers to assess rather than discover.
 Availability: MIT-licensed code and supplementary artifacts at
 [PENDING: public URL]; submitted version archived at [PENDING: archive
 DOI/URL]. Contact: Harshini Suresha, King's College London
-[PENDING: email].
+harshinisuresha7@gmail.com.
 
 Declarations: funding [PENDING]; competing interests [PENDING];
 author contributions [PENDING]. [Author to confirm KCL Read-and-Publish

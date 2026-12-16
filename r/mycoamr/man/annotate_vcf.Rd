@@ -48,3 +48,12 @@ Calls the Python mycoamr package through reticulate. Variant calling,
 alignment and protein consequence annotation must be performed upstream.
 LOH scanning and compound-heterozygosity analysis are optional.
 }
+\examples{
+vcf <- system.file("extdata", "parity", "parity.vcf", package = "mycoamr")
+database <- system.file("extdata", "parity", "parity.tsv", package = "mycoamr")
+if (nzchar(vcf) && nzchar(database)) {
+  result <- annotate_vcf(vcf, species = "Candida albicans",
+                         database_path = database, sample = "PARITY")
+  str(result$calls[[1]])
+}
+}

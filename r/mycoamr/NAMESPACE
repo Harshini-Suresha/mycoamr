@@ -1,4 +1,8 @@
+export(annotate_calls_df)
 export(annotate_vcf)
 export(mycoamr_python_version)
+export(panel_genes)
+export(panel_species)
+export(zygosity_presets)
 importFrom(reticulate,import)
 importFrom(reticulate,py_to_r)

@@ -4,7 +4,7 @@ A standing record of where `mycoamr` is and what is actually load-bearing
 from here. ROADMAP.md is the engineering checklist; this is the argument for
 why the work matters and what is still missing from that argument.
 
-Last updated 13 December 2026.
+Last updated 16 December 2026.
 
 ---
 
@@ -12,7 +12,7 @@ Last updated 13 December 2026.
 
 **Built and verified**
 
-- A working library: 814 tests, `mypy` and `ruff` clean, four species panels
+- A working library: 929 tests, `mypy` and `ruff` clean, four species panels
   (*C. albicans*, *A. fumigatus*, *C. auris*, *N. glabratus*), 40,398
   FungAMR records indexed, CGD identifier resolution, SnpEff/VEP/bcftools
   annotation formats.
@@ -31,9 +31,10 @@ Last updated 13 December 2026.
 
 - **No public software release or DOI is verified.** The source remains
   unreleased; do not make a public-release or priority claim yet.
-- The planned 90-run LOH atlas is incomplete: 45 runs have local QC/window
-  outputs and 42 meet the coverage threshold. The two rerun kernels have not
-  yet had their outputs merged locally.
+- The 90-run LOH atlas A/B is complete (81 usable at >=90% coverage;
+  held-out replication 590/814 = 72.5%). Expansion partitions C/D are
+  frozen and running on Kaggle (C continuation queued behind the
+  5-session cap); their outcomes are not yet integrated or scored.
 - Validated end to end on four isolates with retained BAMs, plus
   orthogonal-caller, truth-set and synthetic checks. That is enough to show
   the method works and not enough to support a claim about biology.
@@ -651,7 +652,7 @@ none.
 
 ### What is already done
 
-- The library, 814 tests, `mypy` and `ruff` clean.
+- The library, 929 tests, `mypy` and `ruff` clean.
 - `mycoamr.zygosity.compare`, which produces `unbuffered_after` — the
   quantity step 5 correlates. Built, tested, and already corrected once by
   real data: see §4b.
@@ -696,7 +697,7 @@ Explicit non-claims (reviewers will check): the posterior/HMM maths is
 standard; LOH-linked-to-resistance in serial isolates is Ford et al.
 2015; no MARDy/CanDRes adapters in v1; tolerance is not modelled
 (Scott cohort is a separate SMG endpoint); no chromosome-level
-aneuploidy inference; no BCF. Novelty is the *measurement integration*
+aneuploidy inference; BCF only via the optional pysam extra. Novelty is the *measurement integration*
 plus its validation, per `notes/prior-art-search.md`.
 
 Ranked moves, strongest-evidence first:

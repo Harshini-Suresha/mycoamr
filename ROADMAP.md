@@ -136,7 +136,7 @@ separate lists. Complete the three phases below before submission.
 
 The current source builds Python `0.1.0` wheel and sdist distributions. A
 fresh-environment install passed with 599 tests before the four held-out and
-power-sensitivity checks were added; the current tree has 814 passing tests.
+power-sensitivity checks were added; the current tree has 929 passing tests.
 Wheel/sdist builds, Twine, `pip check`, Ruff, mypy, R package check and
 Python/R golden-output comparison also pass locally. Hosted CI passes on the private verification branch. The
 API remains pre-release because scientific validation is incomplete. No public
@@ -194,11 +194,11 @@ endpoints; the primary association is rho=0.464, p=0.180, 95% CI
 [-0.168, 0.887]. The expanded truth-set run (63 rows in
 `data/truth_set.tsv`, built by `examples/build_variant_truth_expansion.py`
 and `examples/build_ford_loh_truth.py`) evaluates 56 rows and skips 7
-pending published variant labels with no VCF yet (Scott ERG251 W145*,
-6 Coste 2007 ERG11 loci). Its 14 evaluable variant labels yield
-7/0/1/6 TP/FP/FN/TN: precision 1.00 (Wilson 95% CI 0.65–1.00, n=7) and
-recall 0.875 (0.53–0.98, n=8), up from 2/0/0/4 on six labels
-(CIs 0.34–1.00). Denominators are still single-digit, so reports carry
+the current report (`data/validation/truth_set_report.md`) evaluates
+60 rows, skips 3, and its 18 evaluable variant labels yield
+11/1/2/4 TP/FP/FN/TN: precision 0.917 (Wilson 95% CI 0.65-0.99, n=12) and
+recall 0.846 (0.58-0.96, n=13), up from 2/0/0/4 on six labels
+(CIs 0.34-1.00). One published label (Scott ERG251 W145*) still has no VCF. Denominators are still single-digit, so reports carry
 a small-n caution; orthogonal-caller concordance is agreement on
 shared sites, not accuracy, and is never substituted for these labels.
 An exploratory 29/13 study-level split of the 42-run atlas found 453/598
@@ -243,12 +243,13 @@ inspected, but was not prospectively preregistered.
       correctly refused as unusable.
 - [x] Evaluate and checksum the truth-set evaluation, with precision, recall,
       false positives and confidence intervals. The current expanded result
-      is in `data/validation/truth_report_expanded.{md,json}` (14 evaluable
-      variant labels, 7/0/1/6; precision CI 0.65–1.00 on n=7, recall CI
-      0.53–0.98 on n=8); `truth_report_complete.{md,json}` is the earlier
-      six-label run retained as history. Variant labels remain few enough
-      that every report carries denominators and a small-n caution, and
-      7 further published labels (Scott, Coste) are pending VCFs.
+      is in `data/validation/truth_set_report.md` (18 evaluable variant
+      labels, 11/1/2/4; precision CI 0.65-0.99 on n=12, recall CI
+      0.58-0.96 on n=13); `truth_report_expanded.{md,json}` (14 labels)
+      and `truth_report_complete.{md,json}` (six labels) are retained as
+      history. Variant labels remain few enough that every report carries
+      denominators and a small-n caution, and 1 further published label
+      (Scott ERG251 W145*) is pending a VCF.
 - [x] Compare with FUNGAR for short-read mutation detection on shared
       supported loci and report incompatible inputs rather than imputing
       scores. The comparison now covers eight isolates from four patients
@@ -373,10 +374,10 @@ limits and the manuscript Discussion. None is claimed as solved.
   segmentation calibrated on simulated gains and isolates with
   published karyotypes before any chromosome-level claim; until
   then copy number is per-site dosage only.
-- **BCF input.** Add BCF via an optional `pysam` extra (core stays
-  dependency-light) with VCF/BCF parity tests on identical calls;
-  until then the refused-path conversion command is the supported
-  route.
+- [x] **BCF input.** Done 2026-12-16 via the optional `pysam` extra
+  (`mycoamr[bcf]`; core stays dependency-light): pysam converts BCF to
+  text VCF for the existing parser, with VCF/BCF parity tests including
+  a 105,837-variant real-file equivalence check.
 - **MARDy/CanDRes adapters.** Implement only from local files with
   recorded provenance and schema-mapping tests; never a silent
   FungAMR-schema substitution.

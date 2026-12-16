@@ -20,15 +20,19 @@ as a sample fraction produces zygosity calls that look plausible and are
 meaningless. This module therefore never uses ``INFO/AF`` unless explicitly
 asked, and records which field every number came from.
 
-Deliberately a pure-Python parser: no pysam, so installation needs no
-compiler. The cost is no BCF support, which is a fair trade for a library
-whose point is being easy to import.
+Deliberately a pure-Python parser: no pysam on the default path, so
+installation needs no compiler. BCF input is supported through the
+optional ``bcf`` extra (``pip install mycoamr[bcf]``): pysam converts
+BCF to text VCF in a temporary file and this parser reads that, so BCF
+and VCF inputs go through identical interpretation code.
 """
 
 from __future__ import annotations
 
 import gzip
+import os
 import re
+import tempfile
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from enum import Enum
@@ -413,6 +417,37 @@ _CONTIG = re.compile(r"ID=([^,>]+).*?length=(\d+)")
 _CSQ_FORMAT = re.compile(r'Format:\s*([^">]+)')
 
 
+def _convert_bcf(path: Path) -> Path:
+    """Convert a BCF file to a temporary text VCF via pysam.
+
+    The text parser then applies identical interpretation to BCF and
+    VCF inputs, which is what makes their results comparable by
+    construction rather than by a second implementation.
+    """
+    try:
+        import pysam
+    except ImportError as exc:
+        raise ImportError(
+            "BCF input requires the optional pysam dependency: "
+            "pip install 'mycoamr[bcf]' — or convert first: "
+            f"bcftools view -Ov -o {path.with_suffix('.vcf')} {path}"
+        ) from exc
+    fd, tmp_name = tempfile.mkstemp(suffix=".vcf")
+    os.close(fd)
+    tmp = Path(tmp_name)
+    try:
+        with (
+            pysam.VariantFile(str(path)) as source,
+            pysam.VariantFile(str(tmp), "w", header=source.header) as dest,
+        ):
+            for record in source:
+                dest.write(record)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+    return tmp
+
+
 def read_vcf(
     path: Path | str,
     sample: str | None = None,
@@ -423,9 +458,10 @@ def read_vcf(
     """Read a VCF into variants, one per ALT allele per site.
 
     Args:
-        path: a ``.vcf`` or ``.vcf.gz`` file. BCF is explicitly not
-            supported (see the module docstring): a ``.bcf`` path raises
-            ``ValueError`` with the conversion command rather than
+        path: a ``.vcf``, ``.vcf.gz`` or ``.bcf`` file. BCF goes through
+            the optional pysam extra (see the module docstring); without
+            pysam installed a ``.bcf`` path raises ``ImportError`` with
+            the install and ``bcftools view`` alternatives rather than
             being misread as text.
         sample: which sample column to read. Defaults to the first, and raises
             if the name is not present rather than silently reading another.
@@ -438,10 +474,19 @@ def read_vcf(
     """
     path = Path(path)
     if path.suffix == ".bcf" or path.name.endswith(".bcf.gz"):
-        raise ValueError(
-            f"BCF input is not supported ({path.name}); convert first: "
-            f"bcftools view -Ov -o {path.with_suffix('.vcf')} {path}"
-        )
+        tmp = _convert_bcf(path)
+        try:
+            bcf_variants, report = read_vcf(
+                tmp,
+                sample=sample,
+                thresholds=thresholds,
+                pass_only=pass_only,
+                allow_info_af=allow_info_af,
+            )
+        finally:
+            tmp.unlink(missing_ok=True)
+        report.path = str(path)
+        return bcf_variants, report
     report = ReadReport(path=str(path), sample=sample)
     variants: list[Variant] = []
     csq_fields: tuple[str, ...] = ()

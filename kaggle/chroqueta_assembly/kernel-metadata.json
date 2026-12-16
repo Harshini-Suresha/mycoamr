@@ -1,0 +1,13 @@
+{
+ "id": "harshinisuresha/mycoamr-chroqueta-assembly-comparison",
+ "title": "mycoamr ChroQueTas assembly comparison",
+ "code_file": "chroqueta_assembly.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

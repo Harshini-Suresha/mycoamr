@@ -125,6 +125,13 @@ def main():
         ("atlas_d3", "kaggle/loh_atlas_d3",
          "harshinisuresha/mycoamr-loh-prone-atlas-d3-continuation",
          lambda: status(d2) in TERMINAL),
+        # Assembly-level ChroQueTas comparison (notes/chroqueta-scope.md
+        # minimum protocol). Lowest priority: pushed only after the
+        # atlas chains in each watcher cycle; precondition always met,
+        # so the 5-session cap is the only gate.
+        ("chroqueta_assembly", "kaggle/chroqueta_assembly",
+         "harshinisuresha/mycoamr-chroqueta-assembly-comparison",
+         lambda: True),
     ]
 
     log("queue_all watcher started")

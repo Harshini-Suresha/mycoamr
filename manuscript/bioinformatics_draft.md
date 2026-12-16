@@ -18,7 +18,7 @@ Do not submit until the `[PENDING]` items are filled and the release
 checklist (`docs/RELEASE_CHECKLIST.md`) is executed at the author's
 direction.
 
-Author: Harshini Suresha, King's College London [contact email to be added]
+Author: Harshini Suresha, King's College London (harshinisuresha7@gmail.com)
 Running title: mycoamr
 
 ## Abstract
@@ -46,9 +46,9 @@ McTaggart 2020 series, 12 series) and a 90-run LOH atlas are reported
 with their uncertainty, including a null combined primary endpoint.
 **Availability and Implementation:** Free under MIT at [PENDING: public URL — blocked by
 project decision: the repository stays private until every open item is
-resolved. Not an oversight]; Python >= 3.10, with a two-function R interface to the annotation entry point via reticulate, parity-tested in CI; archived at [PENDING:
+resolved. Not an oversight]; Python >= 3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at [PENDING:
 archive DOI — blocked by the same decision; no DOI is minted
-while the repository is private]. Contact: [PENDING: author to supply; not filled in automatically]
+while the repository is private]. Contact: harshinisuresha7@gmail.com
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
 
@@ -93,7 +93,7 @@ support the buffering association.
 ### Library and annotation model
 mycoamr starts where variant calling ends (alignment/calling are out of
 scope) and stops before clinical interpretation. `annotate_vcf` reads a
-text VCF/VCF.gz with a pure-Python parser (no BCF support), extracts
+text VCF/VCF.gz with a pure-Python parser (BCF via optional pysam extra), extracts
 allele fractions only from measured per-sample sources (FORMAT/AD,
 AO/RO, INFO/DP4, AF/VAF with DP; INFO/AF is treated as population
 frequency unless explicitly allowed), selects species gene panels,
@@ -243,7 +243,9 @@ concordance only (39 of 43 FUNGAR loci shared across 8 isolates; labelled
 subset n = 4, both tools 2 TP / 0 FP / 0 FN / 2 TN, with no accuracy claim
 drawn from it; ChroQueTas requires an assembled genome/proteome and is
 input-incompatible with short-read VCFs, documented in
-`notes/chroqueta-scope.md`), and on synthetic truth of known genotype
+`notes/chroqueta-scope.md`; the assembly-level minimum protocol there is
+implemented as a queued Kaggle kernel [PENDING: ChroQueTas assembly
+comparison]), and on synthetic truth of known genotype
 the derived-state scoring is unambiguous
 (`data/validation/comparative_benchmark.md`): on variant-carrying
 Aa/aa sites, presence-only accuracy is 0.48–0.52 at every depth (it
@@ -352,7 +354,15 @@ sensitivity on the combined cohort is ρ = 0.466, p = 0.129. As the
 pre-registration stated in advance (~32% power at n = 12), this
 combined null is reported as the estimate it is — an interval spanning
 no effect to a strong one — and it falsifies any claim that the
-hard-count thesis has been validated, rather than rescuing it.
+hard-count thesis has been validated, rather than rescuing it. A post hoc locus-level look at the two McTaggart series
+(`data/validation/mctaggart_mechanistic.md`) shows why: PA2062's endpoint
+acquired homozygous *ERG3* A255T (AF 1.0, P(no WT) = 1.0) absent from the
+baseline called VCF, but with no FungAMR record --- the Ford acquisition
+route at a locus a database-matched count cannot see; PA0188's matched
+set is unchanged (baseline already homozygous *ERG11* E266D at MIC 0.5),
+consistent with its published absence of a nonsynonymous azole-gene
+mutation. The combined null therefore bounds the *endpoint definition*
+as much as the biology.
 Secondary endpoints (Ford-only unless stated; BH): endpoint unbuffered vs log2 MIC ρ = 0.587
 (adjusted p = 0.0012); het density ρ = −0.748 (adjusted p = 0.033).
 Because unbuffered variants are a subset of the matched resistance
@@ -448,7 +458,7 @@ instrument; they are not presented as validation of the buffering
 thesis, which the combined data do not support in its hard-count form.
 
 Limitations are stated as scope decisions, not discovered by
-reviewers: no BCF input; FungAMR adapter only; no chromosome-level
+reviewers: BCF only via optional pysam extra; FungAMR adapter only; no chromosome-level
 aneuploidy/CNV inference (per-site dosage only); tolerance not
 modelled (Scott SMG endpoint handled separately, per-variant analysis
 pending); promoter/non-coding variants recognised but not

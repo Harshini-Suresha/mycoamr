@@ -1,5 +1,14 @@
 # ChroQueTas scope decision
 
+**Update 2026-12-16:** the minimum protocol below is now implemented as a
+queued Kaggle kernel (`kaggle/chroqueta_assembly/`: ENA fetch of the four
+batch4 isolates, MEGAHIT assembly, ChroQueTas v1.0.1 with
+`--min_id 90 --min_cov 75`; per-isolate failure isolation, assembly stats
+reported). It is in `kaggle/queue_all.py` at lowest priority and was
+waiting for a free session slot at preparation time. Until it completes,
+the decision below stands for the read-based comparison; the kernel's
+output, when it lands, is an assembly-level concordance check only.
+
 Decision: **not run** in the current read-based comparison. This is an
 input-incompatibility scope-out, not a negative result and not evidence that
 ChroQueTas is less accurate.

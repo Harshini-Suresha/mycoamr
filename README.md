@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-928%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-929%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -215,9 +215,10 @@ pytest
 pip install -e ".[stats]"
 ```
 
-No compiler needed: VCF reading is pure Python, so there is no `pysam` build
-step. The cost is no BCF support, which is a fair trade for a library whose
-point is being easy to import.
+No compiler needed: VCF reading is pure Python, so the default install
+needs no `pysam` build step. BCF input is available via the optional
+`bcf` extra (`pip install mycoamr[bcf]`), which converts BCF to text VCF
+for the same parser.
 
 ## Use
 
@@ -305,10 +306,13 @@ from what actually happened in that run.
 
 The R package wraps the same Python implementation as the CLI and Python API
 through reticulate. **It is a thin interface, not a parallel implementation:**
-it exports two functions, `annotate_vcf()` and `mycoamr_python_version()`, so
-R users reach the annotation entry point and nothing deeper. Anything beyond
-annotation — the cohort statistics, the LOH scan, the benchmark harness — is
-Python-only and is called from R, if at all, through reticulate directly.
+it exports `annotate_vcf()`, `annotate_calls_df()` (calls as a data frame),
+`panel_species()`/`panel_genes()`, `zygosity_presets()` and
+`mycoamr_python_version()`, so
+R users reach annotation, panels and thresholds without a second
+implementation. Anything beyond that — the cohort statistics, the
+benchmark harness — is Python-only and is called from R, if at all,
+through reticulate directly.
 
 What the R layer does guarantee is agreement: its testthat suite includes a
 cross-language parity check that annotates the same VCF through both paths
@@ -370,9 +374,11 @@ a derived copy. See [`LICENSE`](LICENSE).
 
 Explicit scope decisions, stated so they are not discovered by reviewers:
 
-- **BCF is not supported.** Input must be text VCF or VCF.gz; the parser is
-  deliberately pure Python (no pysam). A `.bcf` path is refused with the
-  `bcftools view` conversion command rather than misread.
+- **BCF needs the optional `pysam` extra.** The default parser is pure
+  Python (text VCF/VCF.gz); with `pip install mycoamr[bcf]`, `.bcf` paths
+  are converted via pysam and read by the same parser (parity-tested).
+  Without pysam, a `.bcf` path raises `ImportError` with install and
+  `bcftools view` conversion alternatives rather than being misread.
 - **One database adapter: FungAMR.** MARDy and CanDRes adapters are
   explicitly deferred in v1 (see `mycoamr.databases`); naming one without a
   local file is an error, never a silent substitution. A local file is
