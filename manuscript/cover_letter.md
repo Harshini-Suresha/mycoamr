@@ -60,8 +60,7 @@ chromosome-level CNV, tolerance not modelled, phase limited to
 fragment length) for reviewers to assess rather than discover.
 
 Availability: MIT-licensed code and supplementary artifacts at
-[PENDING: public URL]; submitted version archived at [PENDING: archive
-DOI/URL]. Contact: Harshini Suresha, King's College London
+https://github.com/Harshini-Suresha/mycoamr; submitted version archived at doi:10.5281/zenodo.25265236. Contact: Harshini Suresha, King's College London
 harshinisuresha7@gmail.com.
 
 Declarations: funding [PENDING]; competing interests [PENDING];

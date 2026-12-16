@@ -46,8 +46,7 @@ McTaggart 2020 series, 12 series) and a 90-run LOH atlas are reported
 with their uncertainty, including a null combined primary endpoint.
 **Availability and Implementation:** Free under MIT at [PENDING: public URL — blocked by
 project decision: the repository stays private until every open item is
-resolved. Not an oversight]; Python >= 3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at [PENDING:
-archive DOI — blocked by the same decision; no DOI is minted
+resolved. Not an oversight]; Python >= 3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at doi:10.5281/zenodo.25265236 — blocked by the same decision; no DOI is minted
 while the repository is private]. Contact: harshinisuresha7@gmail.com
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.

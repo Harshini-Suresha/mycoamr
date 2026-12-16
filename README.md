@@ -8,6 +8,7 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-unreleased-orange)
+![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25265236.svg)
 
 > **Status: preparing the v1.0.0 release.** The library works
 > end to end — VCF reading, gene-name resolution, zygosity, LOH, compound

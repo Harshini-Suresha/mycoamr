@@ -27,7 +27,7 @@
 
 \abstract{
 \textbf{Summary:} Fungal antimicrobial-resistance tools typically collapse diploid genotypes to hard calls, although zygosity state itself determines phenotype in diploid pathogens such as \textit{Candida albicans}. mycoamr is an importable Python/R library that annotates called variants without collapsing genotype: allele fractions traced to their source field, beta-binomial zygosity posteriors, extended dosage/subclonal states, a coverage-aware HMM posterior for loss of heterozygosity, phase-aware compound heterozygosity, and the joint per-variant probability that no wild-type copy remains, matched against FungAMR records with full provenance. Calibration was measured on synthetic truth grids, empirical fits, and orthogonal callers (bcftools, FreeBayes, GATK and a completed DeepVariant smoke isolate). On synthetic truth, the derived state presence-only tools cannot represent --- whether any wild-type copy remains --- is scored at chance by presence (accuracy $\sim$0.50 on carried Aa/aa sites), incompletely by hard genotype thresholds (sensitivity 0.83--0.91 for homozygous-alt at depth $\ge$30), and at 0.98--1.00 by the posterior, including phase-resolved trans pairs that hard calls score as buffered. As applications, a pre-registered serial-isolate cohort (Ford 2015 plus the independently registered McTaggart 2020 series, 12 series) and a 90-run LOH atlas are reported with their uncertainty, including a null combined primary endpoint.\\
-\textbf{Availability and Implementation:} Free under MIT at [PENDING: public URL]; Python $\ge$3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at [PENDING: archive DOI].\\
+\textbf{Availability and Implementation:} Free under MIT at https://github.com/Harshini-Suresha/mycoamr; Python $\ge$3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at doi:10.5281/zenodo.25265236.\\
 \textbf{Contact:} harshinisuresha7@gmail.com\\
 \textbf{Supplementary information:} Supplementary tables are appended to this manuscript and deposited with the code repository.
 }
@@ -240,7 +240,7 @@ Limitations are stated as scope decisions, not discovered by reviewers: BCF only
 [PENDING: author to complete]
 
 \section*{Data and code availability}
-Code is MIT-licensed. The databases are not: FungAMR is CC BY-NC-ND 4.0, so mycoamr fetches it at runtime and transforms in memory rather than bundling a derived copy. Free under MIT at [PENDING: public URL]; archived at [PENDING: archive DOI]. Supplementary tables are appended below and deposited with the code repository.
+Code is MIT-licensed. The databases are not: FungAMR is CC BY-NC-ND 4.0, so mycoamr fetches it at runtime and transforms in memory rather than bundling a derived copy. Free under MIT at https://github.com/Harshini-Suresha/mycoamr; archived at doi:10.5281/zenodo.25265236. Supplementary tables are appended below and deposited with the code repository.
 
 \bibliographystyle{oup-abbrvnat}
 \bibliography{references}
