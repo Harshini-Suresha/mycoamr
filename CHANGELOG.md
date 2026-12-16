@@ -1,17 +1,19 @@
 # Changelog
 
-Notable changes to `mycoamr`. Dates are the date of the change, not of a
-release; nothing has been released yet.
+Notable changes to `mycoamr`. Dates in entries are the date of the change.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project will follow [Semantic Versioning](https://semver.org/) from
+and this project follows [Semantic Versioning](https://semver.org/) from
 its first release.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-16
 
-Nothing is published yet: no PyPI release and no release tag. The
-version in `pyproject.toml` is `0.1.0` and the API should be treated as
-unstable (pre-release).
+First release, archived on Zenodo from the `v0.1.0` tag. There is no
+PyPI release yet, and the API should be treated as unstable
+(pre-release). Validation was still running at release: the
+DeepVariant batch4, matched-substitution, Scott serial and atlas
+expansion Kaggle kernels had not finished, so their results are not
+in this archive and will follow in later software/dataset versions.
 
 ### Added
 

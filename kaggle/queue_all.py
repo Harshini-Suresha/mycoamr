@@ -52,10 +52,14 @@ def status(kernel):
 
 
 def try_push(rel_dir):
-    r = subprocess.run(
-        ["kaggle", "kernels", "push", "-p", rel_dir],
-        capture_output=True, text=True, timeout=600, cwd=REPO,
-    )
+    try:
+        r = subprocess.run(
+            ["kaggle", "kernels", "push", "-p", rel_dir],
+            capture_output=True, text=True, timeout=600, cwd=REPO,
+        )
+    except Exception as err:
+        log(f"push {rel_dir} failed: {err!r}")
+        return "CAP"
     out = (r.stdout + r.stderr).strip()
     if "successfully pushed" in out:
         return "PUSHED"
@@ -103,6 +107,9 @@ def main():
     # NOTE: coste_repair_srr33615100 task removed 2026-12-15: coste-group-a's
     # 5th run is SRR33615100 itself, so the repair kernel would duplicate it.
     tasks = [
+        ("scott1_repush", "kaggle/scott_call_1",
+         "harshinisuresha/mycoamr-scott-call-1",
+         lambda: status("harshinisuresha/mycoamr-scott-call-1") in ("ERROR", "NOTFOUND")),
         ("scott3_repush", "kaggle/scott_call_3", scott3,
          lambda: status(scott3) in ("ERROR", "NOTFOUND")),
         ("deepvariant_batch4", "kaggle/deepvariant_batch4",
@@ -127,6 +134,12 @@ def main():
                 continue
             try:
                 if not precond():
+                    continue
+                # Guard against double-push after a watcher restart: never
+                # push a kernel that is already queued/running/complete.
+                if status(kid) in ("RUNNING", "QUEUED", "COMPLETE"):
+                    log(f"{name}: {kid} already {status(kid)}; marking done")
+                    done.add(name)
                     continue
             except Exception as err:
                 log(f"{name}: precondition check failed: {err!r}")
