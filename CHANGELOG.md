@@ -6,6 +6,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/) from
 its first release.
 
+## [Unreleased]
+
+### Added
+
+- Derived-state comparative benchmark (2026-12-16):
+  `mycoamr.benchmark.comparative` scores presence-only, hard-threshold,
+  posterior-MAP and `P(no wild-type copy)` classifiers on the derived
+  state compared tools can represent — whether any wild-type copy
+  remains — against synthetic truth (single sites and het–het
+  cis/trans pairs; `examples/comparative_benchmark.py`,
+  `data/validation/comparative_benchmark.{md,json}`). Presence-only is
+  at chance on carried Aa/aa sites, hard thresholds miss 9–17% of
+  hom-alt sites and score 0.000 on trans pairs, phase-resolved
+  `P(no WT)` scores 0.992 on those pairs; unresolved phase scores at
+  the prior ceiling for every classifier and is reported as such.
+  Panels also resolve the FUNGAR expansion loci by zygosity (9
+  resistance-matched shared calls: 4 het, 5 hom-alt), score the
+  completed DeepVariant smoke isolate (SRR1544616 PASS sites: GT
+  agreement 0.930, posterior-vs-bcftools-GT ECE 0.006), and restate
+  the truth-set ablation with denominators.
+- Combined Ford + McTaggart v1.6 cohort run (2026-12-16):
+  `data/validation/cohort_combined_v16.{md,json}` (46/46 isolates,
+  12 series). Combined primary ρ = 0.053, p = 0.873 (PA0188 Δhard −1
+  at 512× MIC rise, Δexpected +0.102; PA2062 Δhard 0 at 128×) —
+  reported as the pre-registered estimate, not a rescue; excluding
+  the low-coverage McTaggart series reproduces the Ford-only primary.
+
+### Fixed
+
+- Manuscript `[PENDING]` wording for DeepVariant now reflects the
+  completed smoke isolate (PASS-only scoring; RefCall/NoCall rows are
+  not hom-ref sites) and the truth-set pending-label count (DSY348
+  scored; Scott ERG251 W145\* remains pending a VCF).
+
 ## [0.1.0] - 2026-12-16
 
 First release, archived on Zenodo from the `v0.1.0` tag. There is no

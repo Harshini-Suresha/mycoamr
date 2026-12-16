@@ -1,0 +1,622 @@
+{
+  "reps_per_depth": 1500,
+  "synthetic": {
+    "single_sites": {
+      "well_specified": {
+        "10": {
+          "n_hom_ref_excluded": 524,
+          "presence_only": {
+            "tp": 491,
+            "fp": 485,
+            "fn": 0,
+            "tn": 0,
+            "n": 976,
+            "accuracy": 0.5030737704918032,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 448,
+            "fp": 5,
+            "fn": 43,
+            "tn": 480,
+            "n": 976,
+            "accuracy": 0.9508196721311475,
+            "sensitivity_unbuffered": 0.9124236252545825,
+            "specificity_buffered": 0.9896907216494846
+          },
+          "posterior_map": {
+            "tp": 448,
+            "fp": 5,
+            "fn": 43,
+            "tn": 480,
+            "n": 976,
+            "accuracy": 0.9508196721311475,
+            "sensitivity_unbuffered": 0.9124236252545825,
+            "specificity_buffered": 0.9896907216494846
+          },
+          "p_no_wild_type_copy": {
+            "tp": 448,
+            "fp": 5,
+            "fn": 43,
+            "tn": 480,
+            "n": 976,
+            "accuracy": 0.9508196721311475,
+            "sensitivity_unbuffered": 0.9124236252545825,
+            "specificity_buffered": 0.9896907216494846
+          }
+        },
+        "30": {
+          "n_hom_ref_excluded": 484,
+          "presence_only": {
+            "tp": 486,
+            "fp": 530,
+            "fn": 0,
+            "tn": 0,
+            "n": 1016,
+            "accuracy": 0.47834645669291337,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 401,
+            "fp": 0,
+            "fn": 85,
+            "tn": 530,
+            "n": 1016,
+            "accuracy": 0.9163385826771654,
+            "sensitivity_unbuffered": 0.8251028806584362,
+            "specificity_buffered": 1.0
+          },
+          "posterior_map": {
+            "tp": 483,
+            "fp": 1,
+            "fn": 3,
+            "tn": 529,
+            "n": 1016,
+            "accuracy": 0.9960629921259843,
+            "sensitivity_unbuffered": 0.9938271604938271,
+            "specificity_buffered": 0.9981132075471698
+          },
+          "p_no_wild_type_copy": {
+            "tp": 483,
+            "fp": 1,
+            "fn": 3,
+            "tn": 529,
+            "n": 1016,
+            "accuracy": 0.9960629921259843,
+            "sensitivity_unbuffered": 0.9938271604938271,
+            "specificity_buffered": 0.9981132075471698
+          }
+        },
+        "60": {
+          "n_hom_ref_excluded": 508,
+          "presence_only": {
+            "tp": 502,
+            "fp": 490,
+            "fn": 0,
+            "tn": 0,
+            "n": 992,
+            "accuracy": 0.5060483870967742,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 447,
+            "fp": 0,
+            "fn": 55,
+            "tn": 490,
+            "n": 992,
+            "accuracy": 0.9445564516129032,
+            "sensitivity_unbuffered": 0.8904382470119522,
+            "specificity_buffered": 1.0
+          },
+          "posterior_map": {
+            "tp": 499,
+            "fp": 0,
+            "fn": 3,
+            "tn": 490,
+            "n": 992,
+            "accuracy": 0.9969758064516129,
+            "sensitivity_unbuffered": 0.9940239043824701,
+            "specificity_buffered": 1.0
+          },
+          "p_no_wild_type_copy": {
+            "tp": 499,
+            "fp": 0,
+            "fn": 3,
+            "tn": 490,
+            "n": 992,
+            "accuracy": 0.9969758064516129,
+            "sensitivity_unbuffered": 0.9940239043824701,
+            "specificity_buffered": 1.0
+          }
+        },
+        "100": {
+          "n_hom_ref_excluded": 457,
+          "presence_only": {
+            "tp": 513,
+            "fp": 530,
+            "fn": 0,
+            "tn": 0,
+            "n": 1043,
+            "accuracy": 0.49185043144774687,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 452,
+            "fp": 0,
+            "fn": 61,
+            "tn": 530,
+            "n": 1043,
+            "accuracy": 0.9415148609779482,
+            "sensitivity_unbuffered": 0.8810916179337231,
+            "specificity_buffered": 1.0
+          },
+          "posterior_map": {
+            "tp": 511,
+            "fp": 1,
+            "fn": 2,
+            "tn": 529,
+            "n": 1043,
+            "accuracy": 0.99712368168744,
+            "sensitivity_unbuffered": 0.9961013645224172,
+            "specificity_buffered": 0.9981132075471698
+          },
+          "p_no_wild_type_copy": {
+            "tp": 511,
+            "fp": 1,
+            "fn": 2,
+            "tn": 529,
+            "n": 1043,
+            "accuracy": 0.99712368168744,
+            "sensitivity_unbuffered": 0.9961013645224172,
+            "specificity_buffered": 0.9981132075471698
+          }
+        }
+      },
+      "overdispersed": {
+        "10": {
+          "n_hom_ref_excluded": 471,
+          "presence_only": {
+            "tp": 501,
+            "fp": 528,
+            "fn": 0,
+            "tn": 0,
+            "n": 1029,
+            "accuracy": 0.4868804664723032,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 476,
+            "fp": 18,
+            "fn": 25,
+            "tn": 510,
+            "n": 1029,
+            "accuracy": 0.9582118561710399,
+            "sensitivity_unbuffered": 0.9500998003992016,
+            "specificity_buffered": 0.9659090909090909
+          },
+          "posterior_map": {
+            "tp": 476,
+            "fp": 18,
+            "fn": 25,
+            "tn": 510,
+            "n": 1029,
+            "accuracy": 0.9582118561710399,
+            "sensitivity_unbuffered": 0.9500998003992016,
+            "specificity_buffered": 0.9659090909090909
+          },
+          "p_no_wild_type_copy": {
+            "tp": 476,
+            "fp": 18,
+            "fn": 25,
+            "tn": 510,
+            "n": 1029,
+            "accuracy": 0.9582118561710399,
+            "sensitivity_unbuffered": 0.9500998003992016,
+            "specificity_buffered": 0.9659090909090909
+          }
+        },
+        "30": {
+          "n_hom_ref_excluded": 503,
+          "presence_only": {
+            "tp": 515,
+            "fp": 482,
+            "fn": 0,
+            "tn": 0,
+            "n": 997,
+            "accuracy": 0.5165496489468405,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 469,
+            "fp": 1,
+            "fn": 46,
+            "tn": 481,
+            "n": 997,
+            "accuracy": 0.9528585757271816,
+            "sensitivity_unbuffered": 0.9106796116504854,
+            "specificity_buffered": 0.9979253112033195
+          },
+          "posterior_map": {
+            "tp": 506,
+            "fp": 15,
+            "fn": 9,
+            "tn": 467,
+            "n": 997,
+            "accuracy": 0.9759277833500501,
+            "sensitivity_unbuffered": 0.9825242718446602,
+            "specificity_buffered": 0.9688796680497925
+          },
+          "p_no_wild_type_copy": {
+            "tp": 506,
+            "fp": 15,
+            "fn": 9,
+            "tn": 467,
+            "n": 997,
+            "accuracy": 0.9759277833500501,
+            "sensitivity_unbuffered": 0.9825242718446602,
+            "specificity_buffered": 0.9688796680497925
+          }
+        },
+        "60": {
+          "n_hom_ref_excluded": 482,
+          "presence_only": {
+            "tp": 512,
+            "fp": 506,
+            "fn": 0,
+            "tn": 0,
+            "n": 1018,
+            "accuracy": 0.5029469548133595,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 467,
+            "fp": 1,
+            "fn": 45,
+            "tn": 505,
+            "n": 1018,
+            "accuracy": 0.9548133595284872,
+            "sensitivity_unbuffered": 0.912109375,
+            "specificity_buffered": 0.9980237154150198
+          },
+          "posterior_map": {
+            "tp": 496,
+            "fp": 24,
+            "fn": 16,
+            "tn": 482,
+            "n": 1018,
+            "accuracy": 0.9607072691552063,
+            "sensitivity_unbuffered": 0.96875,
+            "specificity_buffered": 0.9525691699604744
+          },
+          "p_no_wild_type_copy": {
+            "tp": 496,
+            "fp": 24,
+            "fn": 16,
+            "tn": 482,
+            "n": 1018,
+            "accuracy": 0.9607072691552063,
+            "sensitivity_unbuffered": 0.96875,
+            "specificity_buffered": 0.9525691699604744
+          }
+        },
+        "100": {
+          "n_hom_ref_excluded": 507,
+          "presence_only": {
+            "tp": 473,
+            "fp": 520,
+            "fn": 0,
+            "tn": 0,
+            "n": 993,
+            "accuracy": 0.47633434038267874,
+            "sensitivity_unbuffered": 1.0,
+            "specificity_buffered": 0.0
+          },
+          "hard_threshold": {
+            "tp": 420,
+            "fp": 0,
+            "fn": 53,
+            "tn": 520,
+            "n": 993,
+            "accuracy": 0.94662638469285,
+            "sensitivity_unbuffered": 0.8879492600422833,
+            "specificity_buffered": 1.0
+          },
+          "posterior_map": {
+            "tp": 455,
+            "fp": 23,
+            "fn": 18,
+            "tn": 497,
+            "n": 993,
+            "accuracy": 0.9587109768378651,
+            "sensitivity_unbuffered": 0.9619450317124736,
+            "specificity_buffered": 0.9557692307692308
+          },
+          "p_no_wild_type_copy": {
+            "tp": 455,
+            "fp": 23,
+            "fn": 18,
+            "tn": 497,
+            "n": 993,
+            "accuracy": 0.9587109768378651,
+            "sensitivity_unbuffered": 0.9619450317124736,
+            "specificity_buffered": 0.9557692307692308
+          }
+        }
+      }
+    },
+    "pairs": {
+      "depth60_cis_truth": {
+        "presence_only": {
+          "tp": 0,
+          "fp": 1000,
+          "fn": 0,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 0.0,
+          "sensitivity_unbuffered": null,
+          "specificity_buffered": 0.0
+        },
+        "hard_threshold": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1000,
+          "n": 1000,
+          "accuracy": 1.0,
+          "sensitivity_unbuffered": null,
+          "specificity_buffered": 1.0
+        },
+        "posterior_map": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 999,
+          "n": 1000,
+          "accuracy": 0.999,
+          "sensitivity_unbuffered": null,
+          "specificity_buffered": 0.999
+        },
+        "p_no_wild_type_copy": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 999,
+          "n": 1000,
+          "accuracy": 0.999,
+          "sensitivity_unbuffered": null,
+          "specificity_buffered": 0.999
+        }
+      },
+      "depth60_trans_truth": {
+        "presence_only": {
+          "tp": 1000,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 1.0,
+          "sensitivity_unbuffered": 1.0,
+          "specificity_buffered": null
+        },
+        "hard_threshold": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1000,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 0.0,
+          "sensitivity_unbuffered": 0.0,
+          "specificity_buffered": null
+        },
+        "posterior_map": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 999,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 0.001,
+          "sensitivity_unbuffered": 0.001,
+          "specificity_buffered": null
+        },
+        "p_no_wild_type_copy": {
+          "tp": 992,
+          "fp": 0,
+          "fn": 8,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 0.992,
+          "sensitivity_unbuffered": 0.992,
+          "specificity_buffered": null
+        }
+      },
+      "depth60_unresolved_mixed_truth": {
+        "presence_only": {
+          "tp": 500,
+          "fp": 500,
+          "fn": 0,
+          "tn": 0,
+          "n": 1000,
+          "accuracy": 0.5,
+          "sensitivity_unbuffered": 1.0,
+          "specificity_buffered": 0.0
+        },
+        "hard_threshold": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 500,
+          "tn": 500,
+          "n": 1000,
+          "accuracy": 0.5,
+          "sensitivity_unbuffered": 0.0,
+          "specificity_buffered": 1.0
+        },
+        "posterior_map": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 499,
+          "tn": 500,
+          "n": 1000,
+          "accuracy": 0.501,
+          "sensitivity_unbuffered": 0.002,
+          "specificity_buffered": 1.0
+        },
+        "p_no_wild_type_copy": {
+          "tp": 84,
+          "fp": 87,
+          "fn": 416,
+          "tn": 413,
+          "n": 1000,
+          "accuracy": 0.497,
+          "sensitivity_unbuffered": 0.168,
+          "specificity_buffered": 0.826
+        }
+      }
+    }
+  },
+  "fungar_expansion": {
+    "per_isolate": {
+      "SRR1542425": {
+        "fungar_loci": 6,
+        "shared": 5,
+        "shared_zygosity": {
+          "het": 5
+        },
+        "resistance_matched_shared": 0,
+        "resistance_matched_zygosity": {}
+      },
+      "SRR1544598": {
+        "fungar_loci": 5,
+        "shared": 5,
+        "shared_zygosity": {
+          "het": 2,
+          "hom_alt": 3
+        },
+        "resistance_matched_shared": 2,
+        "resistance_matched_zygosity": {
+          "het": 1,
+          "hom_alt": 1
+        }
+      },
+      "SRR1544616": {
+        "fungar_loci": 5,
+        "shared": 5,
+        "shared_zygosity": {
+          "het": 2,
+          "hom_alt": 3
+        },
+        "resistance_matched_shared": 2,
+        "resistance_matched_zygosity": {
+          "het": 1,
+          "hom_alt": 1
+        }
+      },
+      "SRR1544621": {
+        "fungar_loci": 5,
+        "shared": 5,
+        "shared_zygosity": {
+          "het": 2,
+          "hom_alt": 3
+        },
+        "resistance_matched_shared": 2,
+        "resistance_matched_zygosity": {
+          "het": 1,
+          "hom_alt": 1
+        }
+      },
+      "SRR1548194": {
+        "fungar_loci": 5,
+        "shared": 4,
+        "shared_zygosity": {
+          "het": 4
+        },
+        "resistance_matched_shared": 0,
+        "resistance_matched_zygosity": {}
+      },
+      "SRR1554083": {
+        "fungar_loci": 8,
+        "shared": 6,
+        "shared_zygosity": {
+          "het": 2,
+          "hom_alt": 4
+        },
+        "resistance_matched_shared": 1,
+        "resistance_matched_zygosity": {
+          "hom_alt": 1
+        }
+      },
+      "SRR1554184": {
+        "fungar_loci": 5,
+        "shared": 5,
+        "shared_zygosity": {
+          "het": 4,
+          "hom_alt": 1
+        },
+        "resistance_matched_shared": 1,
+        "resistance_matched_zygosity": {
+          "het": 1
+        }
+      },
+      "SRR1554289": {
+        "fungar_loci": 4,
+        "shared": 4,
+        "shared_zygosity": {
+          "het": 2,
+          "hom_alt": 2
+        },
+        "resistance_matched_shared": 1,
+        "resistance_matched_zygosity": {
+          "hom_alt": 1
+        }
+      }
+    },
+    "totals": {
+      "fungar_loci": 43,
+      "matched_het": 4,
+      "matched_hom_alt": 5,
+      "resistance_matched_shared": 9,
+      "shared": 39
+    }
+  },
+  "deepvariant_smoke_srr1544616": {
+    "isolate": "SRR1544616",
+    "primary_pass_sites": 90995,
+    "deepvariant_pass_sites": 20489,
+    "deepvariant_posterior_vs_bcftools_gt": {
+      "n_shared": 19384,
+      "n_scored": 19384,
+      "gt_agreement": 0.9302001650846059,
+      "map_agreement": 0.9907655798596781,
+      "map_vs_other_gt": 0.991384647131655,
+      "threshold_vs_other_gt": 0.9958725791089004,
+      "mean_prob_on_other_gt": 0.9906278702353603,
+      "ece_vs_other_gt": 0.005667866901208428
+    }
+  },
+  "truth_ablation": {
+    "mycoamr": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 2,
+      "tn": 4,
+      "precision": 0.917,
+      "recall": 0.846,
+      "f1": 0.88
+    },
+    "presence_ablation": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 2,
+      "tn": 3,
+      "precision": 0.846,
+      "recall": 0.846,
+      "f1": 0.846
+    }
+  }
+}

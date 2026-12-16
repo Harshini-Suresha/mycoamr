@@ -21,6 +21,34 @@ records what was verified locally so the eventual release is mechanical.
   (`__version__`), `CITATION.cff`, `.zenodo.json` all `0.1.0`;
   CHANGELOG `[Unreleased]` matches.
 
+## Manual release steps (prepared 2026-12-16, author executes)
+
+Credentials checked 2026-12-16: `gh` is authenticated (repo currently
+PRIVATE), Kaggle is authenticated, but there is no PyPI token
+(`~/.pypirc` absent) and no Zenodo token on this machine. The
+Zenodo–GitHub integration must be enabled at zenodo.org (cannot be
+done from `gh`).
+
+```bash
+# 1. Merge the working branch to main and push (verify CI green there)
+git switch main && git merge copilot/ci-validation-2026-12-12
+git push origin main
+
+# 2. Make the repository public (effectively irreversible)
+gh repo edit Harshini-Suresha/mycoamr --visibility public
+
+# 3. Enable Zenodo-GitHub integration at zenodo.org first, then tag:
+git tag v0.1.0 && git push origin v0.1.0   # mints the Zenodo DOI
+
+# 4. TestPyPI, then PyPI (version numbers are permanent)
+.venv/bin/python -m build
+.venv/bin/twine upload --repository testpypi dist/*
+.venv/bin/twine upload dist/*
+
+# 5. R distribution from r/mycoamr (r-universe/CRAN), then fill the
+#    manuscript Availability URL/DOI and contact email.
+```
+
 ## Remaining gated steps (require the author, in order)
 
 1. Merge the working branch to `main` and push (`main` currently trails

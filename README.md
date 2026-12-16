@@ -2,7 +2,7 @@
 
 Ploidy-aware annotation of fungal antimicrobial resistance variants.
 
-![tests](https://img.shields.io/badge/tests-814%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-928%20passing-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -169,8 +169,9 @@ Validation is separate from analysis and deliberately adversarial:
 
 - `data/truth_set.tsv` labels a susceptible reference, a susceptible
   progenitor and its resistant descendant, a stably resistant pair, and
-  the Ford patient-1/14 ERG11 transitions (14 evaluable variant labels;
-  7 further published labels pending VCFs);
+  the Ford patient-1/14 ERG11 transitions and the Coste 2007 group-A/C
+  *ERG11* S405F series (18 evaluable variant labels; 1 further published
+  label pending a VCF, Scott *ERG251* W145\*);
   `examples/evaluate_truth_set.py` reports precision/recall with their
   denominators, Wilson intervals and the false positives on the
   negatives. Orthogonal-caller concordance is caller agreement on
@@ -399,7 +400,7 @@ Explicit scope decisions, stated so they are not discovered by reviewers:
 |---|---|---|
 | DeepVariant orthogonal validation | A third orthogonal caller for genotype concordance; not yet scored | Manuscript draft `[PENDING]` (Kaggle kernel v9) |
 | Scott per-variant SMG execution | The tolerance (SMG) replication primary endpoint; bulk heterozygosity replication is done, per-variant calling/annotation is not | `data/validation/scott_replication_protocol.md` |
-| 7 published variant labels pending VCFs | Would grow the labelled truth subset beyond its current 14 evaluable locus–isolate combinations (Scott *ERG251* W145\*, six Coste 2007 *ERG11* loci) | Manuscript draft, Discussion |
+| 1 published variant label pending a VCF | Would grow the labelled truth subset beyond its current 18 evaluable locus–isolate combinations (Scott *ERG251* W145\*) | Manuscript draft, Discussion |
 | Atlas expansion partitions C/D | Frozen manifest only (2,037 eligible runs in 97 further studies); no expansion run has been executed, and none may be inspected before registration | `ROADMAP.md` §8 |
 
 The 90-run A/B atlas itself is **complete**: 90 logged runs, 81 usable

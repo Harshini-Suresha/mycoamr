@@ -498,3 +498,28 @@ created private kernels: it returned 14 mycoamr kernels and omitted six that
 were RUNNING at that moment. Kernel existence must be checked by direct ref,
 not by searching. That is worth knowing before anyone concludes from a
 listing that a kernel is missing.
+
+## Live check, 2026-12-16 (resolve-everything audit)
+
+Direct-ref `kaggle kernels status` (listing search is unreliable, see
+scott-call-3 note above):
+
+| kernel | status |
+|---|---|
+| deepvariant-batch4-orthogonal-calling | RUNNING (re-pushed after ERROR; smoke isolate SRR1544616 already scored PASS-only in `data/validation/comparative_benchmark.md`) |
+| scott-call-1 | RUNNING |
+| scott-call-2 | RUNNING |
+| scott-call-3 | RUNNING (re-queued copy) |
+| matched-substitution-calling-1 | RUNNING |
+| loh-prone-atlas-d-expansion | RUNNING |
+| loh-prone-atlas-c-expansion | CANCEL_ACKNOWLEDGED (13 runs already local in `data/atlas_c/`; continuation c2 queued) |
+| coste-2007-cohort-calling | COMPLETE (outputs integrated) |
+| mctaggart-2020-serial-calling | COMPLETE (outputs integrated; v1.6 combined cohort run 2026-12-16) |
+
+The `kaggle/queue_all.py` watcher is alive and retrying the atlas-c2
+push every 5 minutes against the 5-session batch CPU cap
+(`data/queue_all.log`). Atlas c2/c3 and d2/d3 slugs do not resolve yet
+because they have not been pushed. No endpoint in this note was
+accelerated: Scott SMG, matched-substitution and DeepVariant panels
+remain `[PENDING]` in the manuscript until their kernels finish and
+outputs are pulled.

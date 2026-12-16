@@ -27,6 +27,14 @@ from mycoamr.benchmark.calibration import (
     run_synthetic_grid,
     simulate_counts,
 )
+from mycoamr.benchmark.comparative import (
+    CLASSIFIERS,
+    pair_predictions,
+    score_pairs,
+    score_single_sites,
+    simulate_het_pair_counts,
+    single_site_predictions,
+)
 from mycoamr.benchmark.concordance import (
     Call,
     Site,
@@ -47,6 +55,7 @@ from mycoamr.benchmark.truth import (
 )
 
 __all__ = [
+    "CLASSIFIERS",
     "DEFAULT_DEPTHS",
     "EPS_SCENARIOS",
     "GENOTYPE_INDEX",
@@ -70,16 +79,21 @@ __all__ = [
     "load_truth",
     "log_loss",
     "normalise_gt",
+    "pair_predictions",
     "parse_query",
     "posterior_concordance",
     "posterior_weighted_het_fraction",
     "reliability_table",
     "render_markdown",
     "run_synthetic_grid",
+    "score_pairs",
+    "score_single_sites",
     "sensitivity_range",
     "simulate_counts",
+    "simulate_het_pair_counts",
     "simulate_loh_vcf",
     "simulate_reads",
+    "single_site_predictions",
     "synthetic_loh_calibration",
     "synthetic_trans_calibration",
     "trans_fraction",
