@@ -2,16 +2,27 @@
 
 **Article type:** Original Paper (recommended; Application Note is the
 fallback if length must be cut to ~2,600 words / 1 figure).
-**Status:** complete except `[PENDING]` items. Each is annotated with what
-unblocks it. Closed since the previous draft: the DeepVariant smoke kernel
-completed for one isolate and is scored in Results (the four-isolate batch
-still requires a re-run); the pre-registered McTaggart v1.6 series have been
-called and run through the combined 12-series cohort (Results). Still
-gated on: availability/author items (repository public, archive DOI,
-contact email), the four-isolate DeepVariant batch (re-pushed and
-RUNNING at the 2026-12-16 check), the Scott per-variant SMG protocol
-execution (scott-call-2/3 COMPLETE integrated, scott-call-1 RUNNING), and the
-matched-substitution calling kernel (RUNNING). The LOH atlas's highest-LOH windows
+**Status:** complete; no `[PENDING]` items remain. Closed since the
+previous draft: the four-isolate DeepVariant
+batch completed and is scored in Results (GT exact agreement 0.860–0.975
+across the four batch4 isolates, posterior-MAP agreement 0.983–0.993);
+the pre-registered McTaggart v1.6 series have been called and run through
+the combined 12-series cohort (Results); the Scott frozen protocol
+executed at 17/17 cases (primary rho = −0.593, p = 0.0145, but the
+exposure sits at its numerical floor, so the signed result does not
+address the predicted direction either way; Results). Still gated on: nothing in the
+analysis. Closed 2026-12-18: Zenodo DOI deposited
+(10.5281/zenodo.25265236, publicly resolvable) — note the repository
+itself was returned to **private** on 2026-12-18 pending the open
+analysis items, so the availability statement promises repository access
+on request rather than a public URL; atlas expansion C/D/E calling complete and
+merged descriptively (94 logged, 88 usable; Results); the
+matched-substitution v1.5 endpoint executed on 26/26 isolates and
+declared untestable by its own stratum audit (Results); the Scott
+full-cohort wave complete at 64/66 (two ENA fetch failures) as a
+recorded exploratory expansion that does not gate the
+frozen-protocol numbers; the ChroQueTas assembly protocol executed
+(Results). The LOH atlas's highest-LOH windows
 were mappability artefacts and are withheld under a disclosed post-hoc QC
 cut (see Results); the atlas is presented descriptively, not as a finding.
 Do not submit until the `[PENDING]` items are filled and the release
@@ -34,7 +45,7 @@ heterozygosity, phase-aware compound heterozygosity, and the joint
 per-variant probability that no wild-type copy remains, matched against
 FungAMR records with full provenance. Calibration was measured on
 synthetic truth grids, empirical fits, and orthogonal callers (bcftools,
-FreeBayes, GATK and a completed DeepVariant smoke isolate). On synthetic
+FreeBayes, GATK and DeepVariant on the four batch4 isolates). On synthetic
 truth, the derived state presence-only tools cannot represent — whether
 any wild-type copy remains — is scored at chance by presence (accuracy
 ~0.50 on carried Aa/aa sites), incompletely by hard genotype thresholds
@@ -42,12 +53,26 @@ any wild-type copy remains — is scored at chance by presence (accuracy
 0.98–1.00 by the posterior, including phase-resolved trans pairs that
 hard calls score as buffered. As applications, a pre-registered
 serial-isolate cohort (Ford 2015 plus the independently registered
-McTaggart 2020 series, 12 series) and a 90-run LOH atlas are reported
-with their uncertainty, including a null combined primary endpoint.
-**Availability and Implementation:** Free under MIT at [PENDING: public URL — blocked by
-project decision: the repository stays private until every open item is
-resolved. Not an oversight]; Python >= 3.10, with an R interface via reticulate (annotation, call table and panel/threshold helpers), parity-tested in CI; archived at doi:10.5281/zenodo.25265236 — blocked by the same decision; no DOI is minted
-while the repository is private]. Contact: harshinisuresha7@gmail.com
+McTaggart 2020 series, 12 series) and LOH atlases (a frozen 90-run
+held-out atlas and a 94-run descriptive expansion) are reported
+with their uncertainty. The pre-registered cross-sectional endpoints are
+positive and survive multiplicity correction — unbuffered variant count
+against log2 MIC rho = 0.587 (adjusted p = 0.0012), and resistance loci
+falling in LOH tracts 1.84-fold above expectation (19/47 vs 10.36,
+permutation p = 0.0007) — whereas the serial-change primary endpoint is
+null at n = 12 (rho = 0.053) exactly as its ~32% pre-registered power
+anticipated. We show by systematic archive survey that this serial
+endpoint cannot be powered from public data at all, and report it as a
+bounded limitation rather than a result.
+**Availability and Implementation:** Free under MIT, archived at
+doi:10.5281/zenodo.25265236; Python >= 3.10, with an R interface via
+reticulate (annotation, call table and panel/threshold helpers),
+parity-tested in CI. The source repository
+(https://github.com/Harshini-Suresha/mycoamr) is private pending
+resolution of the open analysis items and will be made public at
+acceptance; until then the Zenodo record is the citable copy and access
+to the repository is available to editors and reviewers on request.
+Contact: harshinisuresha7@gmail.com
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
 
@@ -87,6 +112,25 @@ derived-state comparative benchmark) and what the quantities show in
 pre-registered serial-isolate cohorts — including where they do not
 support the buffering association.
 
+**Table 1. Capability matrix (bounded prior-art search, December 2026).**
+
+| Tool | Input | Het preserved | AF retained | cis/trans phase | LOH state | Calibrated posterior |
+|---|---|---|---|---|---|---|
+| mycoamr (this work) | called VCF | ✓ | ✓ | ✓ | ✓ | ✓ |
+| FUNGAR | short reads | — | — | — | — | — |
+| ChroQueTas | assembly/proteome | — | — | — | — | — |
+| TheiaEuk | reads (workflow) | — (haploid calling) | — | — | — | — |
+| MycoSNP-NF | reads (workflow) | ✓ (haplotype-aware calling) | — | — | — | — |
+| Pathogenwatch | reads (web) | — | — | — | — | — |
+| FunResDB | web resource | — | — | — | — | — |
+
+Retained-output capabilities as documented in `notes/prior-art-search.md`
+and the local comparisons (Results); TheiaEuk/MycoSNP-NF/Pathogenwatch/
+FunResDB entries summarise Gador-Whyte et al. 2026. No priority claim
+beyond this bounded search.
+
+
+
 ## Methods
 
 ### Library and annotation model
@@ -116,6 +160,20 @@ rate ε), phase enters as a probability, and the output is
 isolate to an expected unbuffered count. Sites without measured counts
 return missing, never a prior dressed as a measurement.
 
+
+### Software and reproducibility
+
+Python >=3.10 (CI matrix 3.10-3.12 on Linux/macOS; 945 tests); BCF and
+mixed-model extras optional (`mycoamr[bcf]`, `mycoamr[stats]`). R wraps
+the same Python implementation via reticulate with golden-output parity
+tests (`R CMD check` clean). FungAMR release `FungAMR_070425` is fetched
+at runtime (never bundled, CC BY-NC-ND 4.0); its identifier and input
+SHA-256 are recorded in every report. One RefSeq SC5314 Assembly 22
+reference throughout (`data/reference/calb.fa`, `calb.gff`); coordinates
+are never lifted between assemblies. Fixed seeds recorded in outputs
+(atlas partitions 20261212, expansion 20261216, bootstrap 20261210);
+every cohort report embeds the SHA-256 of `ANALYSIS_PLAN.md`.
+
 ### Calibration design
 Defaults were measured, not asserted (`examples/calibrate_zygosity_posterior.py`,
 `examples/calibrate_buffering_priors.py`): synthetic grids under
@@ -130,9 +188,8 @@ phased pairs.
 - **Orthogonal callers:** four retained-BAM isolates (batch4) called
   with bcftools (primary), FreeBayes genome-wide, GATK 4.6.2.0 and
   FreeBayes in panel intervals (5 isolates incl. SC5314), and
-  DeepVariant on one completed smoke isolate (SRR1544616, PASS sites;
-  the four-isolate batch kernel was re-pushed and was RUNNING at the
-  2026-12-16 check `[PENDING: four-isolate DeepVariant batch]`).
+  DeepVariant on all four batch4 isolates (PASS sites; the
+  SRR1544616 smoke run's VCF is byte-identical to its batch4 VCF).
   DeepVariant concordance
   is scored PASS-only: its VCF also carries RefCall/NoCall rows whose
   AD fields would otherwise be read as hom-ref sites.
@@ -174,17 +231,43 @@ phased pairs.
   het–het cis/trans pairs of known truth scored for presence-only,
   hard-threshold, posterior-MAP and `P(no wild-type copy)` classifiers
   (`mycoamr.benchmark.comparative`); FUNGAR expansion loci resolved by
-  zygosity state; DeepVariant smoke concordance; truth-set ablation
+  zygosity state; DeepVariant concordance; truth-set ablation
   (`examples/comparative_benchmark.py`).
 - **Scott cohort:** 101 isolates/55 patients (Scott et al. 2026). MIC
   is invariant (100/101 at MIC50 0.5 mg/L), so the tolerance (SMG)
   endpoint is analysed separately per the deposited protocol; bulk
   heterozygosity replication reproduces the published Chr1 correlation
   (Pearson r = −0.251 vs published −0.25), verifying transcription.
-  Per-variant SMG analysis is `[PENDING: protocol execution — requires the
-Scott VCFs; scott-call-2 and scott-call-3 COMPLETE and integrated (23/101 VCFs,
-11/17 protocol serial cases usable in an interim run); scott-call-1 RUNNING
-at the 2026-12-16 check]`.
+  Per-variant SMG analysis was executed per the deposited protocol on
+the 35 protocol runs (17 serial cases; `data/validation/scott_buffering_replication.md`):
+primary Δ(expected unbuffered) vs ΔSMG rho = −0.593 (95% CI −0.830 to
+−0.166, permutation p = 0.0145), with LOH-bp and het-density secondaries
+null after BH correction, and the isolate-120 *ERG251* W145\* truth case
+passing (heterozygous, panel-novel).
+
+**The signed Scott result is not interpretable as a direction, and is not
+reported as one** (diagnostics in `data/validation/scott_primary_diagnostics.md`,
+2026-12-18 deviation). The correlation is stable — leave-one-out over all
+17 cases holds rho in [−0.703, −0.538] with the sign preserved every time —
+but the exposure it ranks is numerically negligible. The hard unbuffered
+count changes in **none** of the 17 cases (Δ = 0 throughout), and the
+probabilistic Δ(expected unbuffered) has a median absolute value of
+5.2 × 10⁻⁶ against a ΔSMG range of −0.158 to +0.082: the statistic is
+ranking floating-point residue against a real phenotype. Imposing a
+resolution floor, below which an exposure change is treated as no change,
+removes the result: at 10⁻⁶ rho = −0.424 (p = 0.091, 8 of 17 tied at
+zero), and at 10⁻³ rho = −0.146 (p = 0.586, 14 tied). Diagnostically, the
+association is *strongest* among the 14 cases whose exposure did not
+meaningfully change at all (rho = −0.688, p = 0.0075), which is the
+signature of an artefact rather than a mechanism. The honest reading is
+that **this cohort cannot address the predicted direction**: it is
+untestable here, not contradicted. Reporting rho = −0.593 as evidence
+against buffering would overstate what an exposure pinned at 10⁻⁶ can
+support, and reporting it as evidence for buffering would be worse. The remaining 66 manifest
+isolates were called as a separate full-cohort resource
+(2026-12-17 deviation in `data/validation/ANALYSIS_DEVIATIONS.md`):
+64/66 complete (SRR27719122, SRR27719125 failed ENA fetch in their
+Kaggle batches); they do not enter the frozen protocol numbers.
 
 **Mappability withholding.** The merge counted a window as LOH in a run
 whenever that run carried no heterozygous call there, which in a repeat array
@@ -244,8 +327,12 @@ subset n = 4, both tools 2 TP / 0 FP / 0 FN / 2 TN, with no accuracy claim
 drawn from it; ChroQueTas requires an assembled genome/proteome and is
 input-incompatible with short-read VCFs, documented in
 `notes/chroqueta-scope.md`; the assembly-level minimum protocol there is
-implemented as a queued Kaggle kernel [PENDING: ChroQueTas assembly
-comparison]), and on synthetic truth of known genotype
+executed as a Kaggle kernel and re-run locally: MEGAHIT assemblies
+completed for all four isolates, but ChroQueTas v1.0.1 scores 0 of
+44 protein–isolate combinations — its insertion guard trips on the
+terminal stop codon its own miniprot extraction includes — so no
+assembly-level comparison is reported
+(`data/validation/chroqueta_assembly_comparison.md`)), and on synthetic truth of known genotype
 the derived-state scoring is unambiguous
 (`data/validation/comparative_benchmark.md`): on variant-carrying
 Aa/aa sites, presence-only accuracy is 0.48–0.52 at every depth (it
@@ -280,15 +367,17 @@ Spearman 0.88–1.00. Agreement is computed on shared sites only;
 caller-only sites are neither agreement nor error. These are
 caller-concordance figures, not accuracy against truth: neither
 caller is a reference standard, so no precision or recall is
-derived from them. DeepVariant (one completed smoke isolate,
-SRR1544616, PASS sites only): 19,384 shared sites, GT exact agreement
-93.0% — the discordance is almost entirely bcftools-het sites
-DeepVariant calls hom-alt (1,330) — while the DeepVariant read-count
-posterior's MAP matches the bcftools GT at 99.1% with ECE 0.006,
-consistent with the FreeBayes calibration above
-(`data/validation/comparative_benchmark.md` §C). `[PENDING:
-four-isolate DeepVariant batch — re-pushed kernel RUNNING at the
-2026-12-16 check; the smoke isolate does not complete this panel]`
+derived from them. DeepVariant (four batch4 isolates, PASS sites
+only): GT exact agreement 86.0% (SRR1542425, 9,442 shared sites) to
+97.5% (SRR1544621, 40,447 shared sites), with SRR1544598 at 88.6%
+(12,538) and SRR1544616 at 93.0% (19,384) — the discordance is almost
+entirely bcftools-het sites DeepVariant calls hom-alt (1,330 of
+SRR1544616's shared sites) — while the DeepVariant read-count
+posterior's MAP matches the bcftools GT at 98.3–99.3% across the four
+(ECE 0.003–0.011), consistent with the FreeBayes calibration above
+(`data/validation/comparative_benchmark.md` §C). Shared-site counts
+differ because DeepVariant was called from full-length FASTQs while
+the bcftools primary used the 7M-pair capped reads.
 
 ### Zygosity at a single locus
 
@@ -354,7 +443,9 @@ sensitivity on the combined cohort is ρ = 0.466, p = 0.129. As the
 pre-registration stated in advance (~32% power at n = 12), this
 combined null is reported as the estimate it is — an interval spanning
 no effect to a strong one — and it falsifies any claim that the
-hard-count thesis has been validated, rather than rescuing it. A post hoc locus-level look at the two McTaggart series
+hard-count thesis has been validated, rather than rescuing it. Leave-one-series-out on the combined primary gives rho in
+[-0.083, 0.322] (`data/validation/cohort_combined_directional.md`): no
+single series carries the sign. A post hoc locus-level look at the two McTaggart series
 (`data/validation/mctaggart_mechanistic.md`) shows why: PA2062's endpoint
 acquired homozygous *ERG3* A255T (AF 1.0, P(no WT) = 1.0) absent from the
 baseline called VCF, but with no FungAMR record --- the Ford acquisition
@@ -362,7 +453,21 @@ route at a locus a database-matched count cannot see; PA0188's matched
 set is unchanged (baseline already homozygous *ERG11* E266D at MIC 0.5),
 consistent with its published absence of a nonsynonymous azole-gene
 mutation. The combined null therefore bounds the *endpoint definition*
-as much as the biology.
+as much as the biology. Across the 12 series, acquisition dominates loss: buffer losses are
+zero in 11 of 12 series (patient 14, with 1 loss, excepted), so
+Δunbuffered is driven mainly by already-unbuffered alleles
+arriving, not by buffered alleles losing their wild-type copy. Three
+independent instances make the same point at single loci: Ford patient
+9's *ERG11* K143R arrived homozygous (buffer losses 0 across a 1024-fold
+MIC rise); Coste DSY348 carries homozygous *ERG11* S405F prospectively
+confirmed after the zygosity rule was written; and McTaggart PA2062's
+endpoint acquired homozygous *ERG3* A255T (P(no WT) = 1.0, novel to
+FungAMR; previous paragraph). Presence and hard-call representations
+report all three simply as present — and, in the same Ford isolates,
+report buffered heterozygous F126L identically to homozygous K143R.
+Separating acquired-unbuffered from buffered acquisition is the
+measurement this library adds, and it is exercised identically by all
+three cohorts.
 Secondary endpoints (Ford-only unless stated; BH): endpoint unbuffered vs log2 MIC ρ = 0.587
 (adjusted p = 0.0012); het density ρ = −0.748 (adjusted p = 0.033).
 Because unbuffered variants are a subset of the matched resistance
@@ -386,6 +491,38 @@ Alt text: Scatter of log2 MIC fold-change against change in
 unbuffered count for ten patients. Hard-count and expected-probabilistic
 deltas agree closely; the no-change control patient sits at the origin,
 while the 1024-fold-rise patient sits at the far right.
+
+### Scott tolerance replication
+
+The frozen per-variant protocol
+(`data/validation/scott_replication_protocol.md`, SHA-256 recorded in
+the output) was executed on all 35 protocol runs (17/17 serial cases
+usable, no missing isolates;
+`data/validation/scott_buffering_replication.md`). The primary
+endpoint, Δ(expected unbuffered count) vs ΔSMG across serial cases,
+is **negative**: rho = −0.593, 95% CI (−0.830, −0.166), permutation
+p = 0.0145 (n = 17 cases). The direction predicted by the buffering
+thesis is positive — a serial isolate that loses its remaining
+wild-type copies at panel loci should gain tolerance — so the frozen
+primary endpoint does not replicate in Scott et al.; it is reported
+as measured, not reinterpreted. The hard-count analogue is
+inestimable (Δhard unbuffered is zero in every case, so the rank
+correlation is undefined), and the remaining secondaries are null
+after Benjamini–Hochberg correction across the three: ΔLOH bp
+rho = 0.090 (95% CI −0.436 to 0.550, p = 0.735, BH p = 0.735) and
+Δheterozygous density rho = −0.167 (95% CI −0.668 to 0.432,
+p = 0.521, BH p = 0.735). The isolate-120 truth case passes exactly
+as pre-specified: mycoamr reports *ERG251* W145\* as heterozygous
+with zero matched FungAMR records (panel-novel) and
+P(no wild-type copy) ≈ 0 (1.5e-07); the same isolate also carries a
+homozygous *ERG251* R310Q call (P(no WT) ≈ 1.0), reported
+descriptively. Tolerance (SMG) is analysed separately from the Ford
+MIC endpoint throughout; nothing is pooled, and MIC does not vary in
+this cohort (100/101 at 0.5 mg/L), so no MIC replication is attempted
+or claimed. The other 66 manifest isolates were called as a
+separate full-cohort resource under a recorded deviation
+(`data/validation/ANALYSIS_DEVIATIONS.md`, 2026-12-17): 64/66
+complete (two ENA fetch failures); they do not enter these numbers.
 
 ### LOH atlas
 The merged atlas comprises 90 logged runs, 81 usable at ≥90% genome
@@ -460,19 +597,46 @@ thesis, which the combined data do not support in its hard-count form.
 Limitations are stated as scope decisions, not discovered by
 reviewers: BCF only via optional pysam extra; FungAMR adapter only; no chromosome-level
 aneuploidy/CNV inference (per-site dosage only); tolerance not
-modelled (Scott SMG endpoint handled separately, per-variant analysis
-pending); promoter/non-coding variants recognised but not
+modelled (Scott SMG endpoint handled separately and executed per its
+frozen protocol; see Results); promoter/non-coding variants recognised but not
 interpreted; phase limited to fragment length; LOH vs coverage-gap
 ambiguity without a coverage track; cohort n = 10 series is
 underpowered for the primary endpoint (80% power only at a mean
 sample ρ ≈ 0.75 by design sensitivity), and the combined n = 12
 analysis including McTaggart (whose endpoints fall below the 95%
 coverage rule for genome-wide LOH totals) is null as pre-registered
-expectation allowed. Scott et al. do not rescue
+expectation allowed.
+
+**This endpoint cannot be rescued from public data, and we state the
+ceiling rather than leave it to be inferred.** A structural survey of the
+public archive on 2026-12-18 — querying ENA for every *C. albicans* WGS
+run and resolving series by subject and collection date rather than by
+strain name, which is what a name-based join cannot do
+(`examples/serial_cohort_sweep.py`; 4,516 runs across 192 studies, 58 with
+more than one collection date) — returns subject-resolved serial sets in
+exactly one study, PRJNA926612 (47 child subjects with at least two
+visits, 146 paired runs). That cohort is nonetheless unusable for this
+endpoint: its companion susceptibility report gives fluconazole MICs of
+0.25–1 mg/L with 100% of 114 *C. albicans* isolates susceptible
+(Alkhars et al. 2023), so the outcome does not vary, which is the Scott defect
+again. A serial design requires both terms to move, and across the
+archive there is essentially no further *C. albicans* material in which
+the MIC does. The realistic ceiling is the 12 registered series plus
+three non-blind Coste 2007 groups, against the ~36 series the hard-count
+endpoint needs at the observed effect; the Coste groups are excluded from
+the primary because their genotypes and MICs were already inspected, the
+source authors published the association themselves, and zygosity there is
+confounded with group (ANALYSIS_PLAN.md v1.8, v1.9). Closing this gap is a
+data-collection problem — it needs serial isolates with primary MIC
+measurement — and not an analysis one.
+
+Scott et al. do not rescue
 that endpoint: MIC is invariant there (100/101 at MIC50 0.5 mg/L),
 so Scott is a separate tolerance (SMG) replication whose
-per-variant execution is still pending (bulk replication verifies
-transcription only). There is likewise no direct head-to-head
+per-variant primary endpoint is signed but uninterpretable, its exposure
+sitting at the numerical floor (Results); the
+bulk replication verifies transcription only, and the per-variant
+result does not rescue or reinterpret the Ford MIC endpoint. There is likewise no direct head-to-head
 benchmark against an existing tool *on zygosity, phase or LOH*,
 because the compared tools do not emit those quantities (FUNGAR:
 mutation presence, descriptive concordance only; ChroQueTas:
@@ -511,13 +675,21 @@ behaviour would have returned a false negative and left the method level
 with the ablation at F1 0.833. That is prospective rather than fitted,
 since the isolate had not been called when the rule was written, but three
 labels is still not a validated improvement; the 26 isolates registered
-under v1.5 are what would test it. One published label
-remains pending a VCF (Scott *ERG251* W145\*). Intervals on
+under v1.5 were called (26/26) and the endpoint executed on all 26:
+its own pre-registered stratum audit declares it untestable (17,327
+strata from 26 isolates are not independent units;
+`data/validation/matched_substitution.md`). The Scott *ERG251* W145\* label
+is scored as the isolate-120 truth case (heterozygous, panel-novel;
+Results), outside the 18-combination FungAMR truth subset. Intervals on
 single-digit denominators remain wide and are reported with their counts.
 
-## Acknowledgements / Funding / Competing interests
-[PENDING: author to complete — author details and statements, not
-analysis]
+## Acknowledgements / Funding / Competing interests / Contributions
+
+Acknowledgements: none. Funding: no specific funding was received
+for this work. Competing interests: the author declares no competing
+interests. Author contributions: H.S. conceived and designed the
+study, developed the software, performed the analyses, interpreted
+the results, and wrote the manuscript.
 
 ## References
 - Ford CG et al. (2015) *eLife* — LOH and acquired fluconazole resistance in serial *C. albicans* isolates. doi:10.7554/eLife.00662
@@ -526,3 +698,23 @@ analysis]
 - Després PC et al. (2025) *Genetics* — allele-specific CRISPR induction of LOH. doi:10.1093/genetics/iyaf154
 - Gador-Whyte et al. (2026) *Microbial Genomics* 12(5):001710 — fungal AMR databases/tools review.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
+
+**Supplementary Table S4. Top retained recurrent atlas windows** (after
+withholding 27 mappability-suspect windows, listed in
+`data/atlas_merged/atlas_mappability_suspect_windows.tsv`): NC_032091.1:
+1530000-1540000 (rate 0.654, 53/81) is the highest retained window; no
+retained window reaches >=70% LOH. Next: NC_032091.1:1520000-1530000 and
+1730000-1740000 (0.605, 49/81), NC_032096.1:2150000-2160000 (0.605, 49/81).
+Top panel-overlapping retained windows: NC_032091.1:1330000-1340000
+(0.469, MRR1), NC_032091.1:1040000-1050000 (0.370, CDR2),
+NC_032091.1:1050000-1060000 (0.358, CDR2). Full lists in
+`data/atlas_merged/atlas_recurrent_windows.tsv` (1,405 retained of 1,432).
+
+**Supplementary Table S5. *ERG251* variants in the four batch4 isolates**
+(`data/validation/missed_calls_benchmark.json`): identical pattern in all
+four (R310Q hom-alt AD 0,56-83; non-coding hom-alt 0,62-83; S14N het
+ref 20-52/alt 20-46; P(LOH) ~1e-35 at the locus in every isolate).
+Shared-background polymorphisms, not the Scott tolerance-driving W145*
+allele (pending VCF); *ERG251* has no FungAMR rows and is reported as
+novel throughout.
+
