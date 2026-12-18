@@ -687,7 +687,26 @@ single-digit denominators remain wide and are reported with their counts.
 
 Acknowledgements: none. Funding: no specific funding was received
 for this work. Competing interests: the author declares no competing
-interests. Author contributions: H.S. conceived and designed the
+interests.
+
+**Ethics and data provenance:** every isolate analysed here was cultured
+from a person, and every sequencing run was already public in ENA or the
+SRA before this study read it. No human subjects were recruited,
+consented, sampled or contacted, and no new sequencing was performed;
+this is a secondary analysis of deposited microbial genome data. Ethical
+approval for the collection of each isolate rests with the original
+depositing study under that study's own institutional review, and is
+documented in that study's publication; no separate approval was sought,
+on the judgement that secondary analysis of already-public,
+de-identified microbial sequence data is not human-subjects research.
+The analysed genome is *C. albicans*: variants are called against a
+*C. albicans* reference, so host reads largely fail to map and are not
+analysed, and the derived quantities (allele fractions, zygosity
+posteriors, fungal LOH tracts) carry no human genotype. No attempt was
+made to re-identify any subject or to link archive identifiers to
+external sources, and no raw reads are redistributed. Cohort-by-cohort
+provenance, including the surveyed-then-excluded mother-infant cohort
+PRJNA926612, is in `docs/DATA_PROVENANCE_AND_ETHICS.md`. Author contributions: H.S. conceived and designed the
 study, developed the software, performed the analyses, interpreted
 the results, and wrote the manuscript.
 

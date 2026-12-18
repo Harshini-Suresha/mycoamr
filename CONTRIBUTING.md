@@ -52,6 +52,46 @@ Tests are expected to fail before a fix and pass after. A test that passes
 against the bug it is meant to catch has happened here and is worth
 guarding against — see `notes/source-findings.md` section 11.5.
 
+## If you are adding or changing an analysis
+
+Code contributions are ordinary pull requests. Analysis contributions are
+not, because this project's results are pre-registered and a change made in
+the wrong order destroys the claim rather than improving it.
+
+Before you add, retune or re-scope an **endpoint**:
+
+1. Read the "Before registering any further endpoint" checklist in
+   `ANALYSIS_PLAN.md` and run its step 1 literally — grep
+   `data/validation`, `notes` and `manuscript` for your exposure and your
+   outcome. A prior analysis of the same two variables makes a
+   pre-registration claim false no matter when the plan was written.
+2. Check whether the cohort's own authors already published the
+   association. Replication is worth doing and worth reporting, but it is
+   a replication, not a finding of this project.
+3. State in the plan entry what was already known about the association
+   and from where, **before** stating the hypothesis.
+4. Only then write the direction, the test and the power.
+
+Two rules that are not negotiable, because the whole record depends on
+them:
+
+- **Do not promote a sensitivity to a primary endpoint after seeing which
+  performed better.** If you want a different primary, register it for
+  data that does not exist yet. v1.9 refuses exactly this and says why.
+- **If you changed anything after the results existed, say so in that
+  entry, with the date, rather than letting a version number imply you did
+  not.** `ANALYSIS_DEVIATIONS.md` exists for this and is not a failure
+  log; an honest deviation is worth more than a clean-looking plan.
+
+An analysis whose registration cannot survive step 1 should be written up
+as a replication or as explicitly descriptive and post hoc. There is no
+penalty for that here: `examples/buffered_prevalence.py` is labelled post
+hoc in its own docstring, report and JSON, and `ANALYSIS_PLAN.md` is
+untouched by it.
+
+Data that came from people is covered separately in
+`docs/DATA_PROVENANCE_AND_ETHICS.md`. Read it before adding a cohort.
+
 ## Data sources and licensing
 
 Resistance records come from FungAMR, which is **CC BY-NC-ND 4.0**. That
