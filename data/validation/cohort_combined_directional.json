@@ -1,0 +1,211 @@
+{
+  "label": "post hoc supplementary \u2014 not pre-registered",
+  "input_report": "data/validation/cohort_combined_v16.json",
+  "input_sha256": "00f8cbb18ebe5a548a260e15718b06398ce29954c872db35069432688fad44d2",
+  "analysis_plan_sha256": "618fa4066a379d734897f014d94c8695cf41c32469bea363076a4c8e586b7f9d",
+  "n": 12,
+  "pairs": [
+    {
+      "patient": "1",
+      "log2_mic_fold_change": 8.584962500721156,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "14",
+      "log2_mic_fold_change": 6.0,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "15",
+      "log2_mic_fold_change": 4.0,
+      "unbuffered_delta": 2.0
+    },
+    {
+      "patient": "16",
+      "log2_mic_fold_change": 4.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "30",
+      "log2_mic_fold_change": 0.5849625007211562,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "42",
+      "log2_mic_fold_change": 0.0,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "43",
+      "log2_mic_fold_change": 2.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "59",
+      "log2_mic_fold_change": 6.0,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "7",
+      "log2_mic_fold_change": 1.584962500721156,
+      "unbuffered_delta": 0.0
+    },
+    {
+      "patient": "9",
+      "log2_mic_fold_change": 10.0,
+      "unbuffered_delta": 1.0
+    },
+    {
+      "patient": "PA0188",
+      "log2_mic_fold_change": 9.0,
+      "unbuffered_delta": -1.0
+    },
+    {
+      "patient": "PA2062",
+      "log2_mic_fold_change": 7.0,
+      "unbuffered_delta": 0.0
+    }
+  ],
+  "observed_spearman": 0.052873499065575896,
+  "observed_permutation_p_two_sided": 0.8728127187281272,
+  "observed_bootstrap_ci_95": [
+    -0.5704306224828619,
+    0.6880624620561867
+  ],
+  "primary_test": "pre-registered two-sided permutation test, unchanged; no one-sided test is computed here",
+  "directional_bootstrap": {
+    "p_rho_gt_0": 0.5582467474024221,
+    "p_rho_lt_0": 0.4293528805864176,
+    "p_rho_eq_0": 0.012400372011160335,
+    "n_positive": 55823,
+    "n_negative": 42934,
+    "n_zero": 1240,
+    "n_valid": 99997,
+    "n_requested": 100000,
+    "n_degenerate": 3,
+    "seed": 20261210,
+    "unit": "paired observations resampled with replacement",
+    "bootstrap_median_rho": 0.05379802772909109,
+    "p_rho_gt_0_mc_ci95": [
+      0.555166646383864,
+      0.5613223734090038
+    ]
+  },
+  "directional_primary_aligned": {
+    "p_rho_gt_0": 0.5582,
+    "p_rho_lt_0": 0.43,
+    "p_rho_eq_0": 0.0118,
+    "n_positive": 5582,
+    "n_negative": 4300,
+    "n_zero": 118,
+    "n_valid": 10000,
+    "n_requested": 10000,
+    "n_degenerate": 0,
+    "seed": 20261210,
+    "unit": "paired observations resampled with replacement",
+    "bootstrap_median_rho": 0.05306000228688614,
+    "p_rho_gt_0_mc_ci95": [
+      0.5484462897512049,
+      0.5679090128384484
+    ]
+  },
+  "bca_ci95": [
+    -0.6359151677977709,
+    0.6570183044350496
+  ],
+  "leave_one_out": [
+    {
+      "dropped_patient": "1",
+      "rho_without": -0.009804628386808581,
+      "p_rho_gt_0_without": 0.48064806480648065,
+      "n_valid_without": 19998
+    },
+    {
+      "dropped_patient": "14",
+      "rho_without": 0.034238119163116296,
+      "p_rho_gt_0_without": 0.5323532353235324,
+      "n_valid_without": 19998
+    },
+    {
+      "dropped_patient": "15",
+      "rho_without": 0.13095287513002488,
+      "p_rho_gt_0_without": 0.6341951292693904,
+      "n_valid_without": 19997
+    },
+    {
+      "dropped_patient": "16",
+      "rho_without": 0.04902314193404291,
+      "p_rho_gt_0_without": 0.5478773938696935,
+      "n_valid_without": 19999
+    },
+    {
+      "dropped_patient": "30",
+      "rho_without": 0.14216711160872444,
+      "p_rho_gt_0_without": 0.6429642964296429,
+      "n_valid_without": 19998
+    },
+    {
+      "dropped_patient": "42",
+      "rho_without": -0.06863239870766007,
+      "p_rho_gt_0_without": 0.40812040602030103,
+      "n_valid_without": 19999
+    },
+    {
+      "dropped_patient": "43",
+      "rho_without": -0.024511570967021456,
+      "p_rho_gt_0_without": 0.46712335616780837,
+      "n_valid_without": 19999
+    },
+    {
+      "dropped_patient": "59",
+      "rho_without": 0.034238119163116296,
+      "p_rho_gt_0_without": 0.5328532853285328,
+      "n_valid_without": 19998
+    },
+    {
+      "dropped_patient": "7",
+      "rho_without": -0.024511570967021456,
+      "p_rho_gt_0_without": 0.46672000800120017,
+      "n_valid_without": 19997
+    },
+    {
+      "dropped_patient": "9",
+      "rho_without": -0.08333934128787295,
+      "p_rho_gt_0_without": 0.40168033606721343,
+      "n_valid_without": 19996
+    },
+    {
+      "dropped_patient": "PA0188",
+      "rho_without": 0.3223455387815997,
+      "p_rho_gt_0_without": 0.848554566369911,
+      "n_valid_without": 19994
+    },
+    {
+      "dropped_patient": "PA2062",
+      "rho_without": 0.13726479741532013,
+      "p_rho_gt_0_without": 0.6459468920338051,
+      "n_valid_without": 19997
+    }
+  ],
+  "leave_one_out_summary": {
+    "n_dropped": 12,
+    "loo_resamples": 20000,
+    "seed": 20261210,
+    "rho_min": -0.08333934128787295,
+    "rho_max": 0.3223455387815997,
+    "p_rho_gt_0_min": 0.40168033606721343,
+    "p_rho_gt_0_max": 0.848554566369911,
+    "weakest_patient_by_rho": "9",
+    "weakest_patient_by_p": "9"
+  },
+  "mde_80pct": null,
+  "limitations": [
+    "Post hoc supplementary summary, added after the primary result was seen; descriptive only.",
+    "P*(rho* > 0) is a bootstrap resampling proportion, not a posterior probability that rho > 0.",
+    "1 - P*(rho* > 0) is not a one-sided p-value and must not be reported as one.",
+    "The pre-registered two-sided primary test is unchanged; the direction of the estimate does not re-sign it.",
+    "Not part of the Benjamini-Hochberg secondary family and not a new endpoint.",
+    "BCa, the refined resample run, and leave-one-out are resummaries of the same ten series: robustness to resampling or to dropping one series is not independent replication (more series are the only real strengthening).",
+    "The MDE section reuses the existing Gaussian-copula design-sensitivity simulation; it is model-based, not observed power."
+  ]
+}

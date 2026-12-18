@@ -145,3 +145,51 @@ C and D and are merged/reported separately first.
    The A-discovery/B-heldout result above is not revised by expansion
    data. Remaining 7 eligible studies not drawn are left for a future
    expansion draw under a new recorded seed.
+
+## Scott full-cohort calling beyond the frozen 35 runs (recorded 2026-12-17, before execution)
+
+Recorded before any of the additional isolates was called. The frozen
+protocol (`scott_replication_protocol.md`, SHA-256 in its outputs) was
+executed on its 35 runs (17/17 serial cases; primary rho = -0.593,
+p = 0.0145) and those results are not revised. The remaining 66
+manifest isolates (101 total, 48 further cases, mostly single-isolate)
+are now called with the identical pipeline (7M-pair uniform cap,
+bwa → bcftools → csq + 10 kb coverage BED, resumable ENA fetch) in
+six batches of 11 (`kaggle/scott_full_1/` … `scott_full_6/`), outputs
+flattened to `data/scott2026/calling/results_full/` — a separate
+directory the frozen protocol script does not read. Purpose: a
+full-cohort per-variant resource for isolate-level (non-serial)
+exploratory analyses. No endpoint in the frozen protocol is
+redefined, pooled, or re-run on the expanded set; any analysis using
+the 66 new callsets is post-hoc and will be labelled exploratory.
+ENA fetch failures are operational and go to repair kernels, never
+silent exclusions.
+
+## Atlas expansion partition E and DeepVariant truth cases (recorded 2026-12-17, before execution)
+
+**Partition E.** The 2026-12-15 expansion draw sampled 90 of 97
+eligible studies and left 7 undrawn "for a future expansion draw
+under a new recorded seed". Re-running the identical ENA query and
+eligibility rule on 2026-12-17 (13,640 runs returned; query TSV
+SHA-256 `4e2346691a9c9365332d40e2c0d003f9a35cc8803ca2d7971d0a82c43960177d`)
+gives 98 eligible studies: every C/D study is still eligible with an
+unchanged smallest run, and the pool has grown by one study since
+2026-12-15. Partition E takes the **exhaustive remainder** — the
+8 studies not drawn in C/D, smallest run per study, no sampling, so
+no seed is needed (`data/validation/atlas_expansion_e_manifest.tsv`).
+E is merged and reported with C/D as the completed expansion
+(98 studies); the frozen A/B pilot and the C/D-only interim numbers
+are superseded for reporting, not altered retroactively in any
+earlier output. Pipeline, windows and ≥90% gate are the frozen rules.
+
+**DeepVariant truth cases.** A third-caller check on the two
+zygosity demonstrations the paper leans on: Scott isolate 120
+(SRR33436583, *ERG251* W145\* het) and Coste group C (DSY2321
+SRR33614967 het S405F susceptible; DSY2322 SRR33614966 and DSY2323
+SRR33614964 hom S405F resistant). DeepVariant is called from ENA
+FASTQs by the batch4 kernel unchanged (full-length reads, PASS-only
+scoring vs the bcftools primary, exactly as panel C); outputs land
+in `data/validation/deepvariant_truth/` and are scored per isolate
+with `deepvariant_panel`. This is caller concordance on the same
+shared-site terms as panel C, not accuracy against truth, and no
+endpoint is redefined.

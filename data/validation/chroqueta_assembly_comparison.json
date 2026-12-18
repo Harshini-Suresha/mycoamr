@@ -1,0 +1,34 @@
+{
+  "protocol": "notes/chroqueta-scope.md minimum protocol steps 1-4 (assembly-level concordance only)",
+  "tool": {
+    "name": "ChroQueTas",
+    "version": "1.0.1",
+    "mode": "genome (-g), defaults --min_id 90 --min_cov 75",
+    "species": "Candida_albicans",
+    "fungamr_db": "db-v0.6.0",
+    "local_env": {
+      "emboss": "6.6.0",
+      "seqkit": "2.14.0",
+      "miniprot": "0.18-r281",
+      "blast": "2.17.0+",
+      "mafft": "v7.526"
+    },
+    "kernel_failure_root_cause": "Kaggle kernel command placed -s before -f; ChroQueTas.sh validates species against $FungAMR at parse time and rejected Candida_albicans against the default DB path. Notebook fixed (-f before -s)."
+  },
+  "assemblies": {
+    "SRR1542425": {"contigs": 1191, "total_bp": 14579158, "n50": 50945, "max_len": 215399, "cyp51_aa143": "K"},
+    "SRR1544598": {"contigs": 1110, "total_bp": 14555118, "n50": 58827, "max_len": 310274, "cyp51_aa143": "R"},
+    "SRR1544616": {"contigs": 1082, "total_bp": 14523461, "n50": 57668, "max_len": 238352, "cyp51_aa143": "R"},
+    "SRR1544621": {"contigs": 851, "total_bp": 14425873, "n50": 78761, "max_len": 318281, "cyp51_aa143": "R"}
+  },
+  "proteins_screened_per_isolate": ["Cap1", "Cdr1", "Cyp51", "Erg3", "Fur1", "Mrr1", "Mrr2", "Rta2", "Squalene_epoxidase", "Tac1", "Upc2"],
+  "result": {
+    "protein_isolate_combinations": 44,
+    "scored": 0,
+    "blocked_by_insertion_guard": 44,
+    "mutations_reported": 0,
+    "blocking_mechanism": "check_InDels_mafft counts gaps in the reference line of the MAFFT alignment; miniprot-extracted proteins include a terminal stop (*) absent from reference proteins (extracted = reference + 1 aa in 10/11 proteins, Cdr1 +12), so every protein trips the guard and is unscored.",
+    "extraction_verification": "SRR1544621 Cyp51 extracted (529 aa) vs reference (528 aa): only differences are K143R (ref K143, extracted R143) and the terminal stop; blastp 99.811% identity, 0 gaps. Extracted aa143 is K in SRR1542425 and R in the three resistant isolates, matching the read-backed truth-set calls."
+  },
+  "interpretation": "No scored substitutions overlap to compare. This documents a failure of the MEGAHIT + miniprot-extraction + v1.0.1 insertion-guard pipeline combination on this cohort; it is not evidence about ChroQueTas accuracy on its own tested inputs. Proteome-mode diagnostic (stop-stripped proteins) produced no per-protein outputs and was not pursued."
+}

@@ -1,0 +1,206 @@
+[2026-12-17T19:17:07Z] queue_wave watcher started (scott full cohort, 6 batches)
+[2026-12-17T19:17:09Z] mycoamr-scott-full-1: not yet (tps://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T19:17:11Z] mycoamr-scott-full-2: not yet ( https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T19:17:12Z] mycoamr-scott-full-3: not yet ( https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T19:17:14Z] mycoamr-scott-full-4: not yet ( https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T19:17:16Z] mycoamr-scott-full-5: not yet ( https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T19:17:20Z] mycoamr-scott-full-6: not yet ( https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T19:17:20Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-2', 'mycoamr-scott-full-3', 'mycoamr-scott-full-4', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T19:22:20Z] mycoamr-scott-full-1: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:21Z] mycoamr-scott-full-2: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:22Z] mycoamr-scott-full-3: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:22Z] mycoamr-scott-full-4: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:23Z] mycoamr-scott-full-5: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:24Z] mycoamr-scott-full-6: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T19:22:24Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-2', 'mycoamr-scott-full-3', 'mycoamr-scott-full-4', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T19:53:22Z] mycoamr-scott-full-1: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x10709e660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:22Z] mycoamr-scott-full-2: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x106f3e660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:22Z] mycoamr-scott-full-3: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x107602660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:23Z] mycoamr-scott-full-4: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x102fd6660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:23Z] mycoamr-scott-full-5: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x104e8e660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:23Z] mycoamr-scott-full-6: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x10554a660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T19:53:23Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-2', 'mycoamr-scott-full-3', 'mycoamr-scott-full-4', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:32:10Z] mycoamr-scott-full-1: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:10Z] mycoamr-scott-full-2: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:11Z] mycoamr-scott-full-3: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:12Z] mycoamr-scott-full-4: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:12Z] mycoamr-scott-full-5: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:13Z] mycoamr-scott-full-6: not yet (an_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel)
+[2026-12-17T20:32:13Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-2', 'mycoamr-scott-full-3', 'mycoamr-scott-full-4', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:36:00Z] queue_wave watcher started (scott full cohort, 6 batches)
+[2026-12-17T20:36:02Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T20:36:04Z] mycoamr-scott-full-2: PUSHED
+[2026-12-17T20:36:06Z] mycoamr-scott-full-3: PUSHED
+[2026-12-17T20:36:08Z] mycoamr-scott-full-4: PUSHED
+[2026-12-17T20:36:09Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:36:11Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:36:11Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:41:13Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T20:41:14Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:41:16Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:41:16Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:46:17Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T20:46:19Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:46:20Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:46:20Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:51:22Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T20:51:23Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:51:25Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:51:25Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T20:56:26Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T20:56:27Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:56:29Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T20:56:29Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:01:30Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:01:32Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:01:33Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:01:33Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:07:03Z] mycoamr-scott-full-1: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x10354a660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T21:07:03Z] mycoamr-scott-full-5: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x103d1e660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T21:07:03Z] mycoamr-scott-full-6: not yet (rror("<urllib3.connection.HTTPSConnection object at 0x10721e660>: Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)")))
+[2026-12-17T21:07:03Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:13:10Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:13:12Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:13:13Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:13:13Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:18:14Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:18:16Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:18:17Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:18:17Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:23:18Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:23:20Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:23:21Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:23:21Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:28:23Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:28:24Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:28:25Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:28:25Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:33:26Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:33:28Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:33:29Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:33:29Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:38:31Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:38:32Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:38:33Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:38:33Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:43:34Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:43:36Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:43:37Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:43:37Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:48:57Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:48:59Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:49:00Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:49:00Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:54:02Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:54:03Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:54:04Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:54:04Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T21:59:06Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T21:59:07Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:59:08Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T21:59:08Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:04:10Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:04:11Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:04:13Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:04:13Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:09:14Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:09:15Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:09:17Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:09:17Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:14:18Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:14:19Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:14:21Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:14:21Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:19:23Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:19:24Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:19:26Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:19:26Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:24:27Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:24:28Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:24:29Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:24:30Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:29:31Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:29:32Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:29:34Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:29:34Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:34:35Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:34:36Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:34:38Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:34:38Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:39:39Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:39:40Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:39:42Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:39:42Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:44:43Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:44:44Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:44:46Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:44:46Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:49:47Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:49:48Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:49:50Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:49:50Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:54:51Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:54:53Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:54:54Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:54:54Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T22:59:55Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T22:59:57Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:59:58Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T22:59:58Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:05:00Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:05:01Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:05:03Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:05:03Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:10:04Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:10:06Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:10:07Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:10:07Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:15:09Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:15:10Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:15:12Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:15:12Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:20:13Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:20:14Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:20:15Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:20:15Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:25:17Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:25:18Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:25:19Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:25:19Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:30:21Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:30:22Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:30:24Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:30:24Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:35:25Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:35:26Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:35:28Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:35:28Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:40:29Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:40:31Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:40:32Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:40:32Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-17T23:45:33Z] mycoamr-scott-full-1: not yet (Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.)
+[2026-12-17T23:45:35Z] mycoamr-scott-full-5: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:45:36Z] mycoamr-scott-full-6: not yet (Kernel push error: Maximum batch CPU session count of 5 reached.)
+[2026-12-17T23:45:36Z] queue_wave: pending ['mycoamr-scott-full-1', 'mycoamr-scott-full-5', 'mycoamr-scott-full-6']
+[2026-12-18T01:45:26Z] queue_push watcher started for harshinisuresha/mycoamr-scott-full-1 (kaggle/scott_full_1)
+[2026-12-18T01:45:27Z] push not accepted yet: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+[2026-12-18T01:50:29Z] push not accepted yet: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.

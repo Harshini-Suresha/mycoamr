@@ -1,0 +1,9 @@
+Parsing /kaggle/working/scott_call/ref/calb.gff ...
+Warning: Ignoring transcript with unknown biotype .. NC_032089.1	RefSeq	tRNA	42100	42172	.	-	.	ID=rna-CAALFM_C100240CA;Parent=gene-CAALFM_C100240CA;Dbxref=GeneID:30514952;Note=(tT(AGU)6) tRNA-Thr%2C predicted by tRNAscan-SE%3B AGU anticodon;gbkey=tRNA;gene=tT(AGU)6;locus_tag=CAALFM_C100240CA;product=tRNA-Thr
+Note: truncated transcript rna-XM_019475054.1 with incomplete CDS (this is very common)
+Indexed 6132 transcripts, 6534 exons, 6432 CDSs, 0 UTRs
+Warning: 146 warnings were suppressed, run with `--verbose 2` to see them all
+Calling...
+Warning: Skipping overlapping variants at NC_032089.1:11080, sample SRR27719119	G>A.
+         This message is printed only once, the verbosity can be increased with `--verbose 2`
+Warning: Could not verify synonymous start/stop at NC_032089.1:2901238 due to small N_REF_PAD. (Improve me?)

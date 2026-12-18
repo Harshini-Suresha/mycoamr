@@ -599,6 +599,68 @@
       "ece_vs_other_gt": 0.005667866901208428
     }
   },
+  "deepvariant_batch4": {
+    "SRR1542425": {
+      "isolate": "SRR1542425",
+      "primary_pass_sites": 93326,
+      "deepvariant_pass_sites": 10449,
+      "deepvariant_posterior_vs_bcftools_gt": {
+        "n_shared": 9442,
+        "n_scored": 9442,
+        "gt_agreement": 0.8603050201228554,
+        "map_agreement": 0.98358398644355,
+        "map_vs_other_gt": 0.9852785426816353,
+        "threshold_vs_other_gt": 0.9918627666593358,
+        "mean_prob_on_other_gt": 0.9834747092929261,
+        "ece_vs_other_gt": 0.011359093695455735
+      }
+    },
+    "SRR1544598": {
+      "isolate": "SRR1544598",
+      "primary_pass_sites": 89973,
+      "deepvariant_pass_sites": 13672,
+      "deepvariant_posterior_vs_bcftools_gt": {
+        "n_shared": 12538,
+        "n_scored": 12538,
+        "gt_agreement": 0.8855479342797894,
+        "map_agreement": 0.9778274046897432,
+        "map_vs_other_gt": 0.982772371989153,
+        "threshold_vs_other_gt": 0.9939649470899471,
+        "mean_prob_on_other_gt": 0.9789369195082028,
+        "ece_vs_other_gt": 0.008503103512045062
+      }
+    },
+    "SRR1544616": {
+      "isolate": "SRR1544616",
+      "primary_pass_sites": 90995,
+      "deepvariant_pass_sites": 20489,
+      "deepvariant_posterior_vs_bcftools_gt": {
+        "n_shared": 19384,
+        "n_scored": 19384,
+        "gt_agreement": 0.9302001650846059,
+        "map_agreement": 0.9907655798596781,
+        "map_vs_other_gt": 0.991384647131655,
+        "threshold_vs_other_gt": 0.9958725791089004,
+        "mean_prob_on_other_gt": 0.9906278702353603,
+        "ece_vs_other_gt": 0.005667866901208428
+      }
+    },
+    "SRR1544621": {
+      "isolate": "SRR1544621",
+      "primary_pass_sites": 74831,
+      "deepvariant_pass_sites": 42138,
+      "deepvariant_posterior_vs_bcftools_gt": {
+        "n_shared": 40447,
+        "n_scored": 40447,
+        "gt_agreement": 0.9750290503622024,
+        "map_agreement": 0.9927065048087621,
+        "map_vs_other_gt": 0.9930031893589142,
+        "threshold_vs_other_gt": 0.9976863622495677,
+        "mean_prob_on_other_gt": 0.9913107504721052,
+        "ece_vs_other_gt": 0.0031435095837044603
+      }
+    }
+  },
   "truth_ablation": {
     "mycoamr": {
       "tp": 11,

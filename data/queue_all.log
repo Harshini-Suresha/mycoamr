@@ -118,3 +118,159 @@
 [2026-12-15T21:56:14Z] scott3_repush: precondition met, pushing kaggle/scott_call_3
 [2026-12-15T21:56:15Z] scott3_repush: waiting for a free session slot
 [2026-12-15T21:56:16Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T23:08:54Z] queue_all watcher started
+[2026-12-15T23:08:54Z] deepvariant_batch4: precondition met, pushing kaggle/deepvariant_batch4
+[2026-12-15T23:08:56Z] deepvariant_batch4: waiting for a free session slot
+[2026-12-15T23:08:56Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-15T23:08:57Z] atlas_c2: waiting for a free session slot
+[2026-12-15T23:08:58Z] queue_all: pending ['scott3_repush', 'deepvariant_batch4', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T23:09:51Z] queue_all watcher started
+[2026-12-15T23:09:52Z] deepvariant_batch4: harshinisuresha/mycoamr-deepvariant-batch4-orthogonal-calling already RUNNING; marking done
+[2026-12-15T23:09:53Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-15T23:09:55Z] atlas_c2: waiting for a free session slot
+[2026-12-15T23:09:56Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T23:52:02Z] queue_all watcher started
+[2026-12-15T23:52:03Z] scott1_repush: precondition met, pushing kaggle/scott_call_1
+[2026-12-15T23:52:05Z] scott1_repush: PUSHED
+[2026-12-15T23:52:06Z] deepvariant_batch4: harshinisuresha/mycoamr-deepvariant-batch4-orthogonal-calling already RUNNING; marking done
+[2026-12-15T23:52:07Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-15T23:52:08Z] atlas_c2: waiting for a free session slot
+[2026-12-15T23:52:10Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-15T23:57:11Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-15T23:57:12Z] atlas_c2: waiting for a free session slot
+[2026-12-15T23:57:13Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:02:14Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:02:15Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:02:16Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:07:18Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:07:19Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:07:20Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:12:21Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:12:22Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:12:23Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:17:24Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:17:26Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:17:27Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:22:28Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:22:29Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:22:30Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:27:31Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:27:32Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:27:33Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:32:34Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:32:35Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:32:37Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:37:38Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:37:39Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:37:40Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:42:41Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:42:43Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:42:44Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:47:46Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:47:47Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:47:48Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:52:50Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:52:51Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:52:52Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T00:57:54Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T00:57:55Z] atlas_c2: waiting for a free session slot
+[2026-12-16T00:57:57Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T01:02:59Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:03:00Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:03:01Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T01:08:02Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:08:04Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:08:05Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T01:13:06Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:13:07Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:13:08Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T01:18:09Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:18:10Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:18:11Z] queue_all: pending ['scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3']
+[2026-12-16T01:19:51Z] queue_all watcher started
+[2026-12-16T01:19:53Z] deepvariant_batch4: harshinisuresha/mycoamr-deepvariant-batch4-orthogonal-calling already RUNNING; marking done
+[2026-12-16T01:19:54Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:19:55Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:19:56Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:19:57Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:19:57Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:24:59Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:25:00Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:25:01Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:25:02Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:25:02Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:25:02Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:30:04Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:30:05Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:30:06Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:30:07Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:30:07Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:30:07Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:35:08Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:35:09Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:35:11Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:35:11Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:35:11Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:35:11Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:40:12Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:40:13Z] atlas_c2: waiting for a free session slot
+[2026-12-16T01:40:15Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:40:15Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:40:15Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:40:15Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c2', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:45:17Z] atlas_c2: precondition met, pushing kaggle/loh_atlas_c2
+[2026-12-16T01:45:18Z] atlas_c2: PUSHED
+[2026-12-16T01:45:19Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:45:20Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:45:20Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:45:20Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:50:22Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:50:22Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:50:22Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:50:22Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T01:55:25Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T01:55:25Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T01:55:25Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T01:55:25Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T02:00:27Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T02:00:28Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T02:00:28Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T02:00:28Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T02:05:30Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T02:05:30Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T02:05:30Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T02:05:30Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d2', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T02:10:32Z] atlas_d2: precondition met, pushing kaggle/loh_atlas_d2
+[2026-12-16T02:10:34Z] atlas_d2: PUSHED
+[2026-12-16T02:10:35Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T02:10:35Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T02:10:35Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T02:10:35Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T02:15:37Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T02:15:37Z] push kaggle/chroqueta_assembly unexpected: sult in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+[2026-12-16T02:15:37Z] chroqueta_assembly: waiting for a free session slot
+[2026-12-16T02:15:37Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3', 'chroqueta_assembly']
+[2026-12-16T02:20:39Z] chroqueta_assembly: precondition met, pushing kaggle/chroqueta_assembly
+[2026-12-16T02:20:41Z] chroqueta_assembly: PUSHED
+[2026-12-16T02:20:41Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:25:43Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:30:44Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:35:46Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:40:48Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:45:49Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:50:51Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T02:55:53Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T03:00:55Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T03:05:57Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']
+[2026-12-16T03:10:58Z] queue_all: pending ['scott1_repush', 'scott3_repush', 'atlas_c3', 'atlas_d3']

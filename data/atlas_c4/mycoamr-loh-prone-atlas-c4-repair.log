@@ -1,0 +1,222 @@
+[{"stream_name":"stderr","time":9.416494071,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.416540743,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.416547292,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.416551688,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.069272823,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.069302158,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.06931111,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.069313833,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.253575002,"data":"kernel C4: 7 runs from 7 studies\n"}
+,{"stream_name":"stdout","time":64.350963338,"data":"\r\n"}
+,{"stream_name":"stdout","time":64.351036446,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":64.351044133,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":64.482694388,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":64.593221262,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":65.521509526,"data":"reference copied from Kaggle Dataset (/kaggle/input/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":72.884027592,"data":"indexed in 8s\n"}
+,{"stream_name":"stdout","time":72.884071037,"data":"8 contigs, 14,282,666 bp\n"}
+,{"stream_name":"stdout","time":73.083507214,"data":"[1/7] ERR16996052 (PRJEB111375)\n"}
+,{"stream_name":"stdout","time":1463.033680156,"data":"  FAILED: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR169/052/ERR16996052/ERR16996052_1.fastq.gz\n"}
+,{"stream_name":"stdout","time":1463.033726119,"data":"[2/7] ERR10671774 (PRJEB58335)\n"}
+,{"stream_name":"stderr","time":1463.03466718,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1463.034685953,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":1463.034691266,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":1463.034695644,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":1463.03470015,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":1463.03470504,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1463.034709421,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":1463.03471385,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1463.034718115,"data":"    )\n"}
+,{"stream_name":"stderr","time":1463.034722335,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1463.03472652,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR169/052/ERR16996052/ERR16996052_1.fastq.gz\" -o /kaggle/temp/ERR16996052/ERR16996052_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":1463.034732487,"data":"curl: (18) transfer closed with 250383231 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1463.034736834,"data":"curl: (18) transfer closed with 309023231 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1463.034750883,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1463.034754688,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1463.034758322,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034761565,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034764815,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":1463.034768315,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034771585,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1463.034774984,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":1463.034778907,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":1463.034782268,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR169/052/ERR16996052/ERR16996052_1.fastq.gz\n"}
+,{"stream_name":"stderr","time":1463.03478568,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034788712,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1463.034791893,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":1463.034795336,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":1463.034798555,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":1463.034801784,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":1463.034805288,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1463.034808677,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":1463.034812061,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1463.034816101,"data":"    )\n"}
+,{"stream_name":"stderr","time":1463.03481963,"data":"    ^\n"}
+,{"stream_name":"stderr","time":1463.034822618,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR169/052/ERR16996052/ERR16996052_1.fastq.gz\" -o /kaggle/temp/ERR16996052/ERR16996052_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":1463.034826948,"data":"curl: (18) transfer closed with 250383231 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1463.034830342,"data":"curl: (18) transfer closed with 309023231 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1463.034834721,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1463.034838415,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1463.03484199,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034845145,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034848301,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":1463.034851707,"data":"\n"}
+,{"stream_name":"stderr","time":1463.034854863,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1463.034858087,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":1463.034861764,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":1463.034865127,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR169/052/ERR16996052/ERR16996052_1.fastq.gz\n"}
+,{"stream_name":"stdout","time":2367.149032811,"data":"  FAILED: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR106/074/ERR10671774/ERR10671774_1.fastq.gz\n"}
+,{"stream_name":"stdout","time":2367.149070448,"data":"[3/7] ERR10760752 (PRJEB58825)\n"}
+,{"stream_name":"stderr","time":2367.150178529,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2367.150199113,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":2367.150204646,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":2367.150208889,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":2367.15021302,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":2367.150217695,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2367.150222296,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":2367.150226824,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2367.150231118,"data":"    )\n"}
+,{"stream_name":"stderr","time":2367.150239958,"data":"    ^\n"}
+,{"stream_name":"stderr","time":2367.150244135,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR106/074/ERR10671774/ERR10671774_1.fastq.gz\" -o /kaggle/temp/ERR10671774/ERR10671774_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":2367.150250187,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":2367.15025444,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.150258934,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 170 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.15026339,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 170 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.150267791,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150271803,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150275941,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":2367.150280328,"data":"\n"}
+,{"stream_name":"stderr","time":2367.1502844,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2367.150288587,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":2367.150293465,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":2367.150297733,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR106/074/ERR10671774/ERR10671774_1.fastq.gz\n"}
+,{"stream_name":"stderr","time":2367.150302245,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150306279,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2367.150310451,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":2367.150314944,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":2367.150319095,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":2367.150323175,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":2367.15032761,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2367.150332274,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":2367.150345658,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2367.150349212,"data":"    )\n"}
+,{"stream_name":"stderr","time":2367.150352451,"data":"    ^\n"}
+,{"stream_name":"stderr","time":2367.150355739,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR106/074/ERR10671774/ERR10671774_1.fastq.gz\" -o /kaggle/temp/ERR10671774/ERR10671774_1.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":2367.150359831,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":2367.15036316,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 169 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.150367448,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 170 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.150371024,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 170 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2367.150374551,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150377696,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150380847,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":2367.15038431,"data":"\n"}
+,{"stream_name":"stderr","time":2367.150387494,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2367.150390819,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":2367.150394476,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":2367.150397795,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR106/074/ERR10671774/ERR10671774_1.fastq.gz\n"}
+,{"stream_name":"stdout","time":3073.05710534,"data":"  ERR10760752: 3,994,981 pairs, keeping 75.09%\n"}
+,{"stream_name":"stdout","time":3850.037156142,"data":"  ERR10760752: 60.5x, 1432 windows, 100.0% covered, 85545 het, 214 LOH windows, 24.7 min\n"}
+,{"stream_name":"stdout","time":3850.03718872,"data":"[4/7] ERR10782748 (PRJEB58988)\n"}
+,{"stream_name":"stdout","time":5657.136433473,"data":"  FAILED: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR107/048/ERR10782748/ERR10782748_2.fastq.gz\n"}
+,{"stream_name":"stdout","time":5657.136467133,"data":"[5/7] ERR11173203 (PRJEB60982)\n"}
+,{"stream_name":"stderr","time":5657.222687674,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":5657.222712107,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":5657.222721059,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":5657.222738814,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":5657.222744254,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":5657.22274958,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":5657.222754698,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":5657.222759638,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":5657.222763811,"data":"    )\n"}
+,{"stream_name":"stderr","time":5657.222767771,"data":"    ^\n"}
+,{"stream_name":"stderr","time":5657.222771652,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR107/048/ERR10782748/ERR10782748_2.fastq.gz\" -o /kaggle/temp/ERR10782748/ERR10782748_2.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":5657.222793576,"data":"curl: (18) transfer closed with 60610888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222796357,"data":"curl: (18) transfer closed with 356722888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222798622,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 172 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5657.22280093,"data":"curl: (18) transfer closed with 541226888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222803252,"data":"\n"}
+,{"stream_name":"stderr","time":5657.222805351,"data":"\n"}
+,{"stream_name":"stderr","time":5657.222807766,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":5657.222810096,"data":"\n"}
+,{"stream_name":"stderr","time":5657.22281218,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":5657.222814382,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":5657.222817096,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":5657.222819297,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR107/048/ERR10782748/ERR10782748_2.fastq.gz\n"}
+,{"stream_name":"stderr","time":5657.222822083,"data":"\n"}
+,{"stream_name":"stderr","time":5657.222837523,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":5657.222841488,"data":"  File \"/tmp/ipykernel_23/671803306.py\", line 11, in fetch_fastq\n"}
+,{"stream_name":"stderr","time":5657.222845614,"data":"    sh(\n"}
+,{"stream_name":"stderr","time":5657.222849361,"data":"    ~~^\n"}
+,{"stream_name":"stderr","time":5657.222853241,"data":"        f\"curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors \"\n"}
+,{"stream_name":"stderr","time":5657.222857224,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":5657.222860524,"data":"        f'--max-time 2400 \"{url}\" -o {part}'\n"}
+,{"stream_name":"stderr","time":5657.222863874,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":5657.222867492,"data":"    )\n"}
+,{"stream_name":"stderr","time":5657.222870686,"data":"    ^\n"}
+,{"stream_name":"stderr","time":5657.222873836,"data":"RuntimeError: failed: curl -fLsS --retry 3 --retry-delay 5 --retry-all-errors --max-time 2400 \"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR107/048/ERR10782748/ERR10782748_2.fastq.gz\" -o /kaggle/temp/ERR10782748/ERR10782748_2.fastq.gz.part\n"}
+,{"stream_name":"stderr","time":5657.222877671,"data":"curl: (18) transfer closed with 60610888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222880942,"data":"curl: (18) transfer closed with 356722888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222884602,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 172 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5657.222888752,"data":"curl: (18) transfer closed with 541226888 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5657.222892054,"data":"\n"}
+,{"stream_name":"stderr","time":5657.222895121,"data":"\n"}
+,{"stream_name":"stderr","time":5657.22289825,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":5657.222903451,"data":"\n"}
+,{"stream_name":"stderr","time":5657.222910861,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":5657.222913278,"data":"  File \"/tmp/ipykernel_23/1306142036.py\", line 18, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":5657.222919004,"data":"    rec = process(run, study)\n"}
+,{"stream_name":"stderr","time":5657.222921786,"data":"RuntimeError: could not fetch a valid https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR107/048/ERR10782748/ERR10782748_2.fastq.gz\n"}
+,{"stream_name":"stdout","time":6109.842369661,"data":"  ERR11173203: 3,448,161 pairs, keeping 87.00%\n"}
+,{"stream_name":"stdout","time":6859.287567752,"data":"  ERR11173203: 60.3x, 1432 windows, 100.0% covered, 86369 het, 211 LOH windows, 20.0 min\n"}
+,{"stream_name":"stdout","time":6859.287597995,"data":"[6/7] ERR11816347 (PRJEB64901)\n"}
+,{"stream_name":"stdout","time":7058.926103816,"data":"  ERR11816347: 3,315,172 pairs, keeping 90.49%\n"}
+,{"stream_name":"stdout","time":7673.259439639,"data":"  ERR11816347: 57.6x, 1432 windows, 100.0% covered, 85240 het, 171 LOH windows, 13.6 min\n"}
+,{"stream_name":"stdout","time":7673.259469003,"data":"[7/7] ERR13179243 (PRJEB76197)\n"}
+,{"stream_name":"stdout","time":7960.51333968,"data":"  ERR13179243: 3,623,178 pairs, keeping 82.80%\n"}
+,{"stream_name":"stdout","time":8673.912162357,"data":"  ERR13179243: 59.6x, 1422 windows, 99.3% covered, 89719 het, 45 LOH windows, 16.7 min\n"}
+,{"stream_name":"stdout","time":8673.912204213,"data":"\n"}
+,{"stream_name":"stdout","time":8673.912208294,"data":"done: 4 logged, 3 failed\n"}
+,{"stream_name":"stdout","time":8673.912211212,"data":"failed: ERR16996052 ERR10671774 ERR10782748\n"}
+,{"stream_name":"stdout","time":8674.139281975,"data":"4 runs logged; 4 usable at \u003e= 90% genome coverage\n"}
+,{"stream_name":"stdout","time":8674.139313882,"data":"6,245 genes loaded\n"}
+,{"stream_name":"stdout","time":8674.15064701,"data":"1,432 windows had data; 1,432 observed in \u003e= 3 usable runs\n"}
+,{"stream_name":"stdout","time":8674.150698929,"data":"LOH rate among recurrent windows: median 0.0%, max 100.0%\n"}
+,{"stream_name":"stdout","time":8674.150705082,"data":"windows at \u003e= 90% LOH: 21\n"}
+,{"stream_name":"stdout","time":8674.150709855,"data":"polymorphic LOH windows (\u003e=2 LOH and \u003e=2 het): 53\n"}
+,{"stream_name":"stdout","time":8674.150714398,"data":"recurrent windows overlapping panel genes: 21\n"}
+,{"stream_name":"stdout","time":8674.150719834,"data":"  NC_032091.1:1040000-1050000 75% (3/4) SFP1,CAALFM_C304870WA,PIN3,CDR2\n"}
+,{"stream_name":"stdout","time":8674.15072539,"data":"  NC_032091.1:1050000-1060000 75% (3/4) CDR2,NOP14,NCE102,CAALFM_C304920CA\n"}
+,{"stream_name":"stdout","time":8674.150730008,"data":"  NC_032091.1:1330000-1340000 75% (3/4) MRR1,CTA4,CAALFM_C305940CA,CAALFM_C305950WA\n"}
+,{"stream_name":"stdout","time":8674.150734559,"data":"  NC_032091.1:1320000-1330000 50% (2/4) CAALFM_C305880CA,TRM12,CAALFM_C305900WA,ZCF35,MRR1\n"}
+,{"stream_name":"stdout","time":8674.150739477,"data":"  NC_032091.1:1150000-1160000 25% (1/4) CDR1,SAP3,RPL8B,CAALFM_C305250CA,HGT5\n"}
+,{"stream_name":"stdout","time":8674.150743959,"data":"  NC_032089.1:500000-510000 0% (0/4) CAALFM_C102390WA,MNN11,CAALFM_C102410CA,GSC1\n"}
+,{"stream_name":"stdout","time":8674.150748632,"data":"  NC_032089.1:510000-520000 0% (0/4) GSC1,CAALFM_C102430CA,CAALFM_C102440CA\n"}
+,{"stream_name":"stdout","time":8674.150753587,"data":"  NC_032089.1:990000-1000000 0% (0/4) SYG1,ERG3,CAALFM_C104780CA,CAALFM_C104790WA,CAALFM_C104800CA\n"}
+,{"stream_name":"stdout","time":8674.150758297,"data":"  NC_032089.1:1850000-1860000 0% (0/4) SAM4,GCR3,CAF16,CAALFM_C108440CA,CDC42,UPC2\n"}
+,{"stream_name":"stdout","time":8674.150762595,"data":"  NC_032089.1:1860000-1870000 0% (0/4) UPC2,CAALFM_C108470WA,APS3,CAALFM_C108490WA,ENO1,EAF6,CAALFM_C108520CA,CAALFM_C108530WA,CAALFM_C108540CA\n"}
+,{"stream_name":"stdout","time":8674.17693973,"data":"wrote atlas_summary.md and atlas_top_windows.md\n"}
+,{"stream_name":"stdout","time":8674.19528937,"data":"run_qc.tsv                           0.00 MB\n"}
+,{"stream_name":"stdout","time":8674.195309002,"data":"atlas_recurrent_windows.tsv          0.15 MB\n"}
+,{"stream_name":"stdout","time":8674.195313367,"data":"atlas_windows.tsv.gz                 0.04 MB\n"}
+,{"stream_name":"stdout","time":8674.195316882,"data":"atlas_summary.md                     0.01 MB\n"}
+,{"stream_name":"stdout","time":8674.195321805,"data":"atlas_top_windows.md                 0.01 MB\n"}
+,{"stream_name":"stdout","time":8674.195325173,"data":"\n"}
+,{"stream_name":"stdout","time":8674.195328492,"data":"Save Version to keep /kaggle/working. The reusable artifacts are:\n"}
+,{"stream_name":"stdout","time":8674.19533245,"data":"\n"}
+,{"stream_name":"stdout","time":8674.195336114,"data":"  windows/\u003crun\u003e.windows.tsv   per-run 10-kb window table\n"}
+,{"stream_name":"stdout","time":8674.195340381,"data":"  atlas_recurrent_windows.tsv aggregated, gene-annotated windows\n"}
+,{"stream_name":"stdout","time":8674.195343799,"data":"\n"}
+,{"stream_name":"stdout","time":8674.195347368,"data":"To merge the atlas partitions, concatenate the per-run window tables from\n"}
+,{"stream_name":"stdout","time":8674.195351392,"data":"all kernel outputs and aggregate on (contig, start, end) with n_runs \u003e= 5. The\n"}
+,{"stream_name":"stdout","time":8674.19535536,"data":"merge script is intentionally not baked into either kernel: it belongs with\n"}
+,{"stream_name":"stdout","time":8674.195359276,"data":"the down-stream analysis, where the phenotype table will also live.\n"}
+,{"stream_name":"stdout","time":8674.195363113,"data":"\n"}
+,{"stream_name":"stderr","time":8676.867574493,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8676.867606449,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8677.053684832,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8677.053708523,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8677.895571708,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8678.016335173,"data":"[NbConvertApp] Writing 53913 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8680.544697538,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8681.155529514,"data":"[NbConvertApp] Writing 421902 bytes to __results__.html\n"}
+]

@@ -1,0 +1,1386 @@
+[{"stream_name":"stderr","time":5.628711236,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.628772925,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.470782662,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.470829251,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.470832971,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.470835161,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.007502946,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.007538586,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.007543596,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.007547576,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.243279375,"data":"python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":8.570217632,"data":"ref: ['/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference/calb.fa'] gff: ['/kaggle/input/datasets/harshinisuresha/calb-sc5314-reference/calb.gff']\n"}
+,{"stream_name":"stdout","time":28.28563704,"data":"\n"}
+,{"stream_name":"stdout","time":28.28566913,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\n"}
+,{"stream_name":"stdout","time":28.28567324,"data":"Version: 0.7.17-r1188\n"}
+,{"stream_name":"stdout","time":28.29983353,"data":"samtools 1.19.2\n"}
+,{"stream_name":"stdout","time":28.3053915,"data":"bcftools 1.19\n"}
+,{"stream_name":"stderr","time":28.401469576,"data":"[bwa_index] Pack FASTA... 0.07 sec\n"}
+,{"stream_name":"stderr","time":28.401496666,"data":"[bwa_index] Construct BWT for the packed sequence...\n"}
+,{"stream_name":"stdout","time":28.488713933,"data":"\n"}
+,{"stream_name":"stdout","time":28.488753663,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\n"}
+,{"stream_name":"stdout","time":28.488758693,"data":"Version: 0.7.17-r1188\n"}
+,{"stream_name":"stdout","time":28.488762073,"data":"samtools 1.19.2\n"}
+,{"stream_name":"stdout","time":28.488765193,"data":"bcftools 1.19\n"}
+,{"stream_name":"stdout","time":28.488768713,"data":"bwa /usr/bin/bwa\n"}
+,{"stream_name":"stdout","time":28.488771703,"data":"samtools /usr/bin/samtools\n"}
+,{"stream_name":"stdout","time":28.488774993,"data":"bcftools /usr/bin/bcftools\n"}
+,{"stream_name":"stderr","time":28.511402272,"data":"[bwa_index] Pack FASTA... 0.07 sec\n"}
+,{"stream_name":"stderr","time":28.511438742,"data":"[bwa_index] Construct BWT for the packed sequence...\n"}
+,{"stream_name":"stderr","time":28.511456112,"data":"\n"}
+,{"stream_name":"stderr","time":28.511459412,"data":"[bwa_index] Pack FASTA... 0.07 sec\n"}
+,{"stream_name":"stderr","time":28.511462782,"data":"[bwa_index] Construct BWT for the packed sequence...\n"}
+,{"stream_name":"stderr","time":32.458024378,"data":"[bwa_index] 4.04 seconds elapse.\n"}
+,{"stream_name":"stderr","time":32.534818856,"data":"[bwa_index] Update BWT... 0.05 sec\n"}
+,{"stream_name":"stderr","time":32.593317013,"data":"[bwa_index] Pack forward-only FASTA... 0.04 sec\n"}
+,{"stream_name":"stderr","time":32.660363351,"data":"[bwa_index] Construct SA from BWT and Occ... [bwa_index] 4.04 seconds elapse.\n"}
+,{"stream_name":"stderr","time":32.660400081,"data":"[bwa_index] Update BWT... 0.05 sec\n"}
+,{"stream_name":"stderr","time":32.660404561,"data":"[bwa_index] Pack forward-only FASTA... 0.04 sec\n"}
+,{"stream_name":"stderr","time":32.660407831,"data":"[bwa_index] Construct SA from BWT and Occ... \n"}
+,{"stream_name":"stderr","time":32.660411501,"data":"[bwa_index] 4.04 seconds elapse.\n"}
+,{"stream_name":"stderr","time":32.660414481,"data":"[bwa_index] Update BWT... 0.05 sec\n"}
+,{"stream_name":"stderr","time":32.660417531,"data":"[bwa_index] Pack forward-only FASTA... 0.04 sec\n"}
+,{"stream_name":"stderr","time":36.446078593,"data":"[bwa_index] Construct SA from BWT and Occ... 3.83 sec\n"}
+,{"stream_name":"stderr","time":36.446108623,"data":"[main] Version: 0.7.17-r1188\n"}
+,{"stream_name":"stderr","time":36.446113293,"data":"[main] CMD: bwa index /kaggle/working/scott_call/ref/calb.fa\n"}
+,{"stream_name":"stderr","time":36.446117393,"data":"[main] Real time: 8.138 sec; CPU: 8.030 sec\n"}
+,{"stream_name":"stderr","time":36.502646161,"data":"3.83 sec\n"}
+,{"stream_name":"stderr","time":36.502672691,"data":"[main] Version: 0.7.17-r1188\n"}
+,{"stream_name":"stderr","time":36.502677451,"data":"[main] CMD: bwa index /kaggle/working/scott_call/ref/calb.fa\n"}
+,{"stream_name":"stderr","time":36.502681691,"data":"[main] Real time: 8.138 sec; CPU: 8.030 sec\n"}
+,{"stream_name":"stderr","time":36.502685131,"data":"\n"}
+,{"stream_name":"stderr","time":36.502688601,"data":"3.83 sec\n"}
+,{"stream_name":"stderr","time":36.502692061,"data":"[main] Version: 0.7.17-r1188\n"}
+,{"stream_name":"stderr","time":36.502695681,"data":"[main] CMD: bwa index /kaggle/working/scott_call/ref/calb.fa\n"}
+,{"stream_name":"stderr","time":36.502699211,"data":"[main] Real time: 8.138 sec; CPU: 8.030 sec\n"}
+,{"stream_name":"stdout","time":36.542913788999996,"data":"==== SRR33436583\n"}
+,{"stream_name":"stdout","time":37.874706401,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR334/083/SRR33436583/SRR33436583_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":170.14304257,"data":"curl: (18) transfer closed with 194655474 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":170.34709622,"data":"curl: (18) transfer closed with 194655474 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":170.34711964,"data":"\n"}
+,{"stream_name":"stderr","time":170.347123829,"data":"curl: (18) transfer closed with 194655474 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":639.663929736,"data":"curl: (18) transfer closed with 34279474 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":639.867736816,"data":"curl: (18) transfer closed with 34279474 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":639.867763606,"data":"\n"}
+,{"stream_name":"stderr","time":639.867768835,"data":"curl: (18) transfer closed with 34279474 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":1035.515194975,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR334/083/SRR33436583/SRR33436583_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":1035.761103755,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1035.963182386,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1035.963240326,"data":"\n"}
+,{"stream_name":"stderr","time":1035.963245396,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1259.479512106,"data":"curl: (18) transfer closed with 173126633 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1259.683179546,"data":"curl: (18) transfer closed with 173126633 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1259.683207766,"data":"\n"}
+,{"stream_name":"stderr","time":1259.683213756,"data":"curl: (18) transfer closed with 173126633 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1264.735095602,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1264.937284998,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1264.937314098,"data":"\n"}
+,{"stream_name":"stderr","time":1264.937318018,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":1462.0198383,"data":"curl: (18) transfer closed with 162222633 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1462.223942449,"data":"curl: (18) transfer closed with 162222633 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":1462.22397077,"data":"\n"}
+,{"stream_name":"stderr","time":1462.223976359,"data":"curl: (18) transfer closed with 162222633 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":1472.046502263,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR334/083/SRR33436583/SRR33436583_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stdout","time":1892.488656519,"data":"SRR33436583 fastq sizes 269511220 281230379\n"}
+,{"stream_name":"stderr","time":2284.127097825,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":2284.33227807,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":2284.33231743,"data":"\n"}
+,{"stream_name":"stderr","time":2284.3323233,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":2527.899284102,"data":"SRR33436583 done 37715729\n"}
+,{"stream_name":"stdout","time":2528.02342466,"data":"==== SRR27719139\n"}
+,{"stream_name":"stdout","time":2529.002236598,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":2529.248094741,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2529.450901518,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2529.450939738,"data":"\n"}
+,{"stream_name":"stderr","time":2529.450945728,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2534.484842179,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2534.687212214,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2534.687246894,"data":"\n"}
+,{"stream_name":"stderr","time":2534.687253034,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2690.512777521,"data":"curl: (18) transfer closed with 211360825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2690.717444655,"data":"curl: (18) transfer closed with 211360825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2690.717477296,"data":"\n"}
+,{"stream_name":"stderr","time":2690.717482876,"data":"curl: (18) transfer closed with 211360825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2729.38215801,"data":"curl: (18) transfer closed with 277432825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2729.586032132,"data":"curl: (18) transfer closed with 277432825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2729.586060272,"data":"\n"}
+,{"stream_name":"stderr","time":2729.586064343,"data":"curl: (18) transfer closed with 277432825 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":2739.390592713,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":2740.92204097,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 1527 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2741.124060925,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 1527 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2741.124096385,"data":"\n"}
+,{"stream_name":"stderr","time":2741.124100385,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 1527 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2746.165659559,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2746.368114093,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2746.368151334,"data":"\n"}
+,{"stream_name":"stderr","time":2746.368157074,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2751.401831489,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2751.604210216,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2751.604244096,"data":"\n"}
+,{"stream_name":"stderr","time":2751.604248446,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2756.644302709,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2756.846797445,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":2756.846836595,"data":"\n"}
+,{"stream_name":"stderr","time":2756.846840695,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":2796.649670139,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":2866.404298982,"data":"curl: (18) transfer closed with 251728825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2866.608831197,"data":"curl: (18) transfer closed with 251728825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2866.608855717,"data":"\n"}
+,{"stream_name":"stderr","time":2866.608859767,"data":"curl: (18) transfer closed with 251728825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":2874.952684732,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":2875.155240897,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":2875.155276807,"data":"\n"}
+,{"stream_name":"stderr","time":2875.155281837,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":3012.608722153,"data":"curl: (18) transfer closed with 238248825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3012.813187021,"data":"curl: (18) transfer closed with 238248825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3012.813215812,"data":"\n"}
+,{"stream_name":"stderr","time":3012.813219892,"data":"curl: (18) transfer closed with 238248825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3018.130518822,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 500 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3018.332797948,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 500 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3018.332832368,"data":"\n"}
+,{"stream_name":"stderr","time":3018.332838548,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 500 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":3108.138688198,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":3476.298661224,"data":"curl: (18) transfer closed with 93552825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3476.503689956,"data":"curl: (18) transfer closed with 93552825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3476.503725206,"data":"\n"}
+,{"stream_name":"stderr","time":3476.503731166,"data":"curl: (18) transfer closed with 93552825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3481.580014927,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3481.782420489,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3481.782462459,"data":"\n"}
+,{"stream_name":"stderr","time":3481.782467189,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3487.618919291,"data":"curl: (56) Recv failure: Connection reset by peer\n"}
+,{"stream_name":"stderr","time":3487.821482423,"data":"curl: (56) Recv failure: Connection reset by peer\n"}
+,{"stream_name":"stderr","time":3487.821517803,"data":"\n"}
+,{"stream_name":"stderr","time":3487.821524143,"data":"curl: (56) Recv failure: Connection reset by peer\n"}
+,{"stream_name":"stderr","time":3492.862769346,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3493.065200779,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3493.065239248,"data":"\n"}
+,{"stream_name":"stderr","time":3493.065245739,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":3652.868917767,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":3653.108055142,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3653.310723449,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3653.310753319,"data":"\n"}
+,{"stream_name":"stderr","time":3653.310756439,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":3697.179797198,"data":"curl: (18) transfer closed with 81888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3697.384679114,"data":"curl: (18) transfer closed with 81888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3697.384704024,"data":"\n"}
+,{"stream_name":"stderr","time":3697.384709114,"data":"curl: (18) transfer closed with 81888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3713.687854892,"data":"curl: (18) transfer closed with 294704825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3713.890222209,"data":"curl: (18) transfer closed with 294704825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3713.890274219,"data":"\n"}
+,{"stream_name":"stderr","time":3713.890279469,"data":"curl: (18) transfer closed with 294704825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":3748.696988238,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":3748.901764816,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":3748.901793216,"data":"\n"}
+,{"stream_name":"stderr","time":3748.901798906,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stdout","time":3998.707860635,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":4030.819149759,"data":"curl: (18) transfer closed with 267888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4031.02386784,"data":"curl: (18) transfer closed with 267888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4031.02389858,"data":"\n"}
+,{"stream_name":"stderr","time":4031.0239046,"data":"curl: (18) transfer closed with 267888825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4036.063816491,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":4036.266237043,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":4036.266275893,"data":"\n"}
+,{"stream_name":"stderr","time":4036.266282063,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":4678.819212467,"data":"curl: (18) transfer closed with 4584825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4679.024126136,"data":"curl: (18) transfer closed with 4584825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4679.024158746,"data":"\n"}
+,{"stream_name":"stderr","time":4679.024164746,"data":"curl: (18) transfer closed with 4584825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4701.555716403,"data":"curl: (18) transfer closed with 289496825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4701.757885816,"data":"curl: (18) transfer closed with 289496825 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":4701.757921326,"data":"\n"}
+,{"stream_name":"stderr","time":4701.757927686,"data":"curl: (18) transfer closed with 289496825 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":5061.565451476,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_1.fastq.gz attempt 7\n"}
+,{"stream_name":"stdout","time":5379.248653229,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":5569.531485953,"data":"curl: (18) transfer closed with 198978569 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5569.736424237,"data":"curl: (18) transfer closed with 198978569 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5569.736452797,"data":"\n"}
+,{"stream_name":"stderr","time":5569.736458827,"data":"curl: (18) transfer closed with 198978569 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5604.558149166,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30001 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":5604.763244009,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30001 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":5604.763267049,"data":"\n"}
+,{"stream_name":"stderr","time":5604.763271369,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30001 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":5610.293687729,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":5610.496046292,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":5610.496083101,"data":"\n"}
+,{"stream_name":"stderr","time":5610.496089412,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":5615.53144308,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5615.733891733,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5615.733930983,"data":"\n"}
+,{"stream_name":"stderr","time":5615.733936003,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":5625.536076104,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":5625.776119127,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5625.97868595,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5625.97872259,"data":"\n"}
+,{"stream_name":"stderr","time":5625.97872851,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":5667.146713913,"data":"curl: (18) transfer closed with 257200135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5667.351697814,"data":"curl: (18) transfer closed with 257200135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5667.351718874,"data":"\n"}
+,{"stream_name":"stderr","time":5667.351723554,"data":"curl: (18) transfer closed with 257200135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5835.688279,"data":"curl: (18) transfer closed with 234464135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5835.893410362,"data":"curl: (18) transfer closed with 234464135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":5835.893438882,"data":"\n"}
+,{"stream_name":"stderr","time":5835.893442792,"data":"curl: (18) transfer closed with 234464135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6032.153227369,"data":"curl: (18) transfer closed with 179968135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6032.35806156,"data":"curl: (18) transfer closed with 179968135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6032.35809759,"data":"\n"}
+,{"stream_name":"stderr","time":6032.358100921,"data":"curl: (18) transfer closed with 179968135 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":6072.186977496,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":6155.687567897,"data":"curl: (18) transfer closed with 263008135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6155.892579519,"data":"curl: (18) transfer closed with 263008135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6155.892629289,"data":"\n"}
+,{"stream_name":"stderr","time":6155.892638459,"data":"curl: (18) transfer closed with 263008135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6190.70517964,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":6190.910058125,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":6190.910084315,"data":"\n"}
+,{"stream_name":"stderr","time":6190.910089895,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":6195.941742874,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":6196.144152517,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":6196.144184377,"data":"\n"}
+,{"stream_name":"stderr","time":6196.144188507,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":6201.175672466,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":6201.378066069,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":6201.378104229,"data":"\n"}
+,{"stream_name":"stderr","time":6201.378110649,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":6291.182437516,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":6457.736721067,"data":"curl: (18) transfer closed with 225040135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6457.94185413,"data":"curl: (18) transfer closed with 225040135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6457.9418918,"data":"\n"}
+,{"stream_name":"stderr","time":6457.94189639,"data":"curl: (18) transfer closed with 225040135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6699.03742413,"data":"curl: (18) transfer closed with 128408135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6699.24270764,"data":"curl: (18) transfer closed with 128408135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6699.24272769,"data":"\n"}
+,{"stream_name":"stderr","time":6699.24273168,"data":"curl: (18) transfer closed with 128408135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":6734.079665626,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":6734.285070349,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":6734.285098629,"data":"\n"}
+,{"stream_name":"stderr","time":6734.285111279,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":6792.9941631,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":6793.19967095,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":6793.199707389,"data":"\n"}
+,{"stream_name":"stderr","time":6793.19971134,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":6953.001691625,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":7134.180766769,"data":"curl: (18) transfer closed with 182232135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7134.385359091,"data":"curl: (18) transfer closed with 182232135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7134.385385331,"data":"\n"}
+,{"stream_name":"stderr","time":7134.385389411,"data":"curl: (18) transfer closed with 182232135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7330.974040762,"data":"curl: (18) transfer closed with 230552135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7331.179337837,"data":"curl: (18) transfer closed with 230552135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7331.179368267,"data":"\n"}
+,{"stream_name":"stderr","time":7331.179374297,"data":"curl: (18) transfer closed with 230552135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7403.411767664,"data":"curl: (18) transfer closed with 261168135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7403.616357526,"data":"curl: (18) transfer closed with 261168135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7403.616384136,"data":"\n"}
+,{"stream_name":"stderr","time":7403.616388146,"data":"curl: (18) transfer closed with 261168135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7408.663372178,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":7408.865847597,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":7408.865889707,"data":"\n"}
+,{"stream_name":"stderr","time":7408.865895347,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":7658.670589114,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/039/SRR27719139/SRR27719139_2.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":7658.905508788,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":7659.107748933,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":7659.107784693,"data":"\n"}
+,{"stream_name":"stderr","time":7659.107790813,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":7688.758765107,"data":"curl: (18) transfer closed with 305280135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7688.96391385,"data":"curl: (18) transfer closed with 305280135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7688.96394303,"data":"\n"}
+,{"stream_name":"stderr","time":7688.96394693,"data":"curl: (18) transfer closed with 305280135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7703.568332477,"data":"curl: (18) transfer closed with 319592135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7703.7706227,"data":"curl: (18) transfer closed with 319592135 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":7703.7706791,"data":"\n"}
+,{"stream_name":"stderr","time":7703.77068264,"data":"curl: (18) transfer closed with 319592135 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":7983.626474038,"data":"SRR27719139 fastq sizes 295256571 319695881\n"}
+,{"stream_name":"stderr","time":8284.311782067,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":8284.519593253,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":8284.519659733,"data":"\n"}
+,{"stream_name":"stderr","time":8284.519970503,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":8512.666927083,"data":"SRR27719139 done 38398221\n"}
+,{"stream_name":"stdout","time":8512.8078312,"data":"==== SRR27719135\n"}
+,{"stream_name":"stdout","time":8513.762576463,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":8546.488657117,"data":"curl: (18) transfer closed with 389365705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8546.69335612,"data":"curl: (18) transfer closed with 389365705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8546.69339408,"data":"\n"}
+,{"stream_name":"stderr","time":8546.69339994,"data":"curl: (18) transfer closed with 389365705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8594.374147705,"data":"curl: (18) transfer closed with 281333705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8594.579759058,"data":"curl: (18) transfer closed with 281333705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8594.579789878,"data":"\n"}
+,{"stream_name":"stderr","time":8594.579793998,"data":"curl: (18) transfer closed with 281333705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8603.586421979,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":8603.788913412,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":8603.788957241,"data":"\n"}
+,{"stream_name":"stderr","time":8603.788964412,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":8631.735280767,"data":"curl: (18) transfer closed with 391965705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8631.940933433,"data":"curl: (18) transfer closed with 391965705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":8631.940963124,"data":"\n"}
+,{"stream_name":"stderr","time":8631.940968113,"data":"curl: (18) transfer closed with 391965705 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":8641.740342685,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":8671.749085979,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8671.954552494,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8671.954574434,"data":"\n"}
+,{"stream_name":"stderr","time":8671.954578884,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8679.055404223,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":8679.257551879,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":8679.257628069,"data":"\n"}
+,{"stream_name":"stderr","time":8679.257636639,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":8714.064468059,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8714.269833242,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8714.269854402,"data":"\n"}
+,{"stream_name":"stderr","time":8714.269857441,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":8719.301458598,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8719.503866563,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8719.503905353,"data":"\n"}
+,{"stream_name":"stderr","time":8719.503910353,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":8759.311372329,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":8759.550623644,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8759.752910564,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8759.752946424,"data":"\n"}
+,{"stream_name":"stderr","time":8759.752952234,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8764.789104278,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8764.991436189,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8764.991478459,"data":"\n"}
+,{"stream_name":"stderr","time":8764.991482639,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8770.030141698,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8770.232770461,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8770.232814121,"data":"\n"}
+,{"stream_name":"stderr","time":8770.232820171,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8775.266245859,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8775.468553442,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":8775.468593932,"data":"\n"}
+,{"stream_name":"stderr","time":8775.468619912,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":8865.273324719,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":9156.89899338,"data":"curl: (18) transfer closed with 216869705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9157.104726033,"data":"curl: (18) transfer closed with 216869705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9157.104755413,"data":"\n"}
+,{"stream_name":"stderr","time":9157.104761563,"data":"curl: (18) transfer closed with 216869705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9162.172039793,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9162.374338985,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9162.374374365,"data":"\n"}
+,{"stream_name":"stderr","time":9162.374377775,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9213.2175696,"data":"curl: (18) transfer closed with 373469705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9213.423349385,"data":"curl: (18) transfer closed with 373469705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9213.423377235,"data":"\n"}
+,{"stream_name":"stderr","time":9213.423383055,"data":"curl: (18) transfer closed with 373469705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9218.456058964,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9218.658524937,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9218.658567067,"data":"\n"}
+,{"stream_name":"stderr","time":9218.658573967,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":9378.464071541,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":9472.068904514,"data":"curl: (18) transfer closed with 344853705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9472.274869856,"data":"curl: (18) transfer closed with 344853705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9472.274899506,"data":"\n"}
+,{"stream_name":"stderr","time":9472.274905177,"data":"curl: (18) transfer closed with 344853705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9499.653170432,"data":"curl: (18) transfer closed with 391349705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9499.855579047,"data":"curl: (18) transfer closed with 391349705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9499.855640627,"data":"\n"}
+,{"stream_name":"stderr","time":9499.855648747,"data":"curl: (18) transfer closed with 391349705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9534.66220669,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":9534.868137683,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":9534.868173353,"data":"\n"}
+,{"stream_name":"stderr","time":9534.868177953,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":9605.770807964,"data":"curl: (18) transfer closed with 77661724 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9605.976667664,"data":"curl: (18) transfer closed with 77661724 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9605.976691104,"data":"\n"}
+,{"stream_name":"stderr","time":9605.976695084,"data":"curl: (18) transfer closed with 77661724 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":9855.846256602,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":9856.080134599,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9856.282626992,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9856.282661292,"data":"\n"}
+,{"stream_name":"stderr","time":9856.282685862,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9861.315360183,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9861.517588515,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9861.517642575,"data":"\n"}
+,{"stream_name":"stderr","time":9861.517647766,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9866.550534215,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9866.753016207,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9866.753049267,"data":"\n"}
+,{"stream_name":"stderr","time":9866.753052647,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":9996.171766068,"data":"curl: (18) transfer closed with 283757705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9996.377992861,"data":"curl: (18) transfer closed with 283757705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":9996.378031281,"data":"\n"}
+,{"stream_name":"stderr","time":9996.378037161,"data":"curl: (18) transfer closed with 283757705 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":10356.20281144,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 7\n"}
+,{"stream_name":"stderr","time":10362.361524383,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":10362.563853976,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":10362.563894056,"data":"\n"}
+,{"stream_name":"stderr","time":10362.563901066,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":10367.603084091,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":10367.805484468,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":10367.805524388,"data":"\n"}
+,{"stream_name":"stderr","time":10367.805530868,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":10459.976222751,"data":"curl: (18) transfer closed with 393901705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":10460.182977776,"data":"curl: (18) transfer closed with 393901705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":10460.183007545,"data":"\n"}
+,{"stream_name":"stderr","time":10460.183013915,"data":"curl: (18) transfer closed with 393901705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":10644.578109327,"data":"curl: (18) transfer closed with 23909705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":10644.784240989,"data":"curl: (18) transfer closed with 23909705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":10644.784267549,"data":"\n"}
+,{"stream_name":"stderr","time":10644.784271529,"data":"curl: (18) transfer closed with 23909705 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":11134.668978863,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz attempt 8\n"}
+,{"stream_name":"stderr","time":11184.755037934,"data":"curl: (18) transfer closed with 288717705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":11184.961346507,"data":"curl: (18) transfer closed with 288717705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":11184.961377857,"data":"\n"}
+,{"stream_name":"stderr","time":11184.961386037,"data":"curl: (18) transfer closed with 288717705 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":11190.01466418,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11190.217117396,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11190.217154695,"data":"\n"}
+,{"stream_name":"stderr","time":11190.217158635,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11195.254944452,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11195.45744327,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11195.45747983,"data":"\n"}
+,{"stream_name":"stderr","time":11195.45748582,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11200.490102264,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11200.692407323,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11200.692442763,"data":"\n"}
+,{"stream_name":"stderr","time":11200.692449103,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":11840.499920232,"data":"SRR27719135 FAILED RuntimeError: could not fetch valid FASTQ for SRR27719135: https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/035/SRR27719135/SRR27719135_1.fastq.gz (curl rc=7 or gzip -t failed)\n"}
+,{"stream_name":"stdout","time":11840.500827293,"data":"==== SRR27719136\n"}
+,{"stream_name":"stdout","time":11841.484578724,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/036/SRR27719136/SRR27719136_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":11841.724768035,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11841.927212285,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11841.927251345,"data":"\n"}
+,{"stream_name":"stderr","time":11841.927257815,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11846.958073258,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11847.160576131,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":11847.160625791,"data":"\n"}
+,{"stream_name":"stderr","time":11847.160633361,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":12133.205669521,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/036/SRR27719136/SRR27719136_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":12172.120852827,"data":"curl: (18) transfer closed with 345895440 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":12172.32743964,"data":"curl: (18) transfer closed with 345895440 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":12172.32746979,"data":"\n"}
+,{"stream_name":"stderr","time":12172.32747466,"data":"curl: (18) transfer closed with 345895440 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":12207.135257581,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":12207.341950401,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":12207.341982311,"data":"\n"}
+,{"stream_name":"stderr","time":12207.34198776,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":12212.371592611,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":12212.574043074,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":12212.574076414,"data":"\n"}
+,{"stream_name":"stderr","time":12212.574080374,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":12217.61255362,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":12217.814902692,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":12217.814942862,"data":"\n"}
+,{"stream_name":"stderr","time":12217.814948672,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":12227.617069102,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/036/SRR27719136/SRR27719136_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stdout","time":12371.100387023,"data":"SRR27719136 fastq sizes 344166177 367255186\n"}
+,{"stream_name":"stderr","time":12676.524103057,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":12676.733657833,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":12676.733685543,"data":"\n"}
+,{"stream_name":"stderr","time":12676.733842783,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":12910.540922495,"data":"SRR27719136 done 22663675\n"}
+,{"stream_name":"stdout","time":12910.690167762,"data":"==== SRR27719129\n"}
+,{"stream_name":"stdout","time":12911.65706245,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":13022.896767485,"data":"curl: (18) transfer closed with 212195020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13023.103752649,"data":"curl: (18) transfer closed with 212195020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13023.103784049,"data":"\n"}
+,{"stream_name":"stderr","time":13023.103789899,"data":"curl: (18) transfer closed with 212195020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13028.427567795,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 497 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13028.630109899,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 497 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13028.630150779,"data":"\n"}
+,{"stream_name":"stderr","time":13028.630156539,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 497 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13033.660905823,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13033.863145006,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13033.863175606,"data":"\n"}
+,{"stream_name":"stderr","time":13033.863178646,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13038.904097288,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13039.10662823,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13039.10666901,"data":"\n"}
+,{"stream_name":"stderr","time":13039.10667379,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":13048.908199147,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":13049.146243848,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13049.348560766,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13049.348596196,"data":"\n"}
+,{"stream_name":"stderr","time":13049.348627116,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13054.388716438,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13054.595729301,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13054.59575629,"data":"\n"}
+,{"stream_name":"stderr","time":13054.59576017,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13059.628067103,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13059.830074918,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13059.830107128,"data":"\n"}
+,{"stream_name":"stderr","time":13059.830111398,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13064.871881174,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13065.074224947,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13065.074266167,"data":"\n"}
+,{"stream_name":"stderr","time":13065.074271607,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":13104.879866063,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":13105.112299237,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13105.314299536,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13105.314370786,"data":"\n"}
+,{"stream_name":"stderr","time":13105.314375706,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13110.354685664,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13110.557050266,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13110.557086206,"data":"\n"}
+,{"stream_name":"stderr","time":13110.557091126,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13115.593682432,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13115.795945322,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13115.795983892,"data":"\n"}
+,{"stream_name":"stderr","time":13115.795988812,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13120.832665859,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13121.035088375,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13121.035126675,"data":"\n"}
+,{"stream_name":"stderr","time":13121.035130866,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":13210.840830231,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":13355.319882432,"data":"curl: (18) transfer closed with 245563020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13355.53547187,"data":"curl: (18) transfer closed with 245563020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13355.53549911,"data":"\n"}
+,{"stream_name":"stderr","time":13355.53550509,"data":"curl: (18) transfer closed with 245563020 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13390.349288879,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":13390.561716663,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":13390.561764163,"data":"\n"}
+,{"stream_name":"stderr","time":13390.561770182,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":13563.371727935,"data":"curl: (18) transfer closed with 225618958 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13563.580237769,"data":"curl: (18) transfer closed with 225618958 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13563.580268538,"data":"\n"}
+,{"stream_name":"stderr","time":13563.580275098,"data":"curl: (18) transfer closed with 225618958 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":13568.639306399,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13568.842126816,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":13568.842172617,"data":"\n"}
+,{"stream_name":"stderr","time":13568.842178566,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":13728.654472539,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stdout","time":14002.404193681,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":14032.407433308,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14032.61591308,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14032.6159495,"data":"\n"}
+,{"stream_name":"stderr","time":14032.61595567,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14179.201671372,"data":"curl: (18) transfer closed with 132830995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14179.410157519,"data":"curl: (18) transfer closed with 132830995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14179.410192319,"data":"\n"}
+,{"stream_name":"stderr","time":14179.410196289,"data":"curl: (18) transfer closed with 132830995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14198.449829499,"data":"curl: (18) transfer closed with 378926995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14198.652588531,"data":"curl: (18) transfer closed with 378926995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14198.652658351,"data":"\n"}
+,{"stream_name":"stderr","time":14198.652665241,"data":"curl: (18) transfer closed with 378926995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14233.457827421,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14233.666252244,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14233.666295064,"data":"\n"}
+,{"stream_name":"stderr","time":14233.666301214,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stdout","time":14243.463722859,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":14257.025865453,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":14257.228971557,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":14257.229008137,"data":"\n"}
+,{"stream_name":"stderr","time":14257.229012197,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":14315.50440631,"data":"curl: (18) transfer closed with 280366995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14315.712471563,"data":"curl: (18) transfer closed with 280366995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14315.712503353,"data":"\n"}
+,{"stream_name":"stderr","time":14315.712508903,"data":"curl: (18) transfer closed with 280366995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14343.18273808,"data":"curl: (18) transfer closed with 377374995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14343.385688676,"data":"curl: (18) transfer closed with 377374995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14343.385724026,"data":"\n"}
+,{"stream_name":"stderr","time":14343.385727936,"data":"curl: (18) transfer closed with 377374995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14350.609918154,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":14350.818623766,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":14350.818657126,"data":"\n"}
+,{"stream_name":"stderr","time":14350.818662956,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":14390.620285504,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":14491.882640888,"data":"curl: (18) transfer closed with 378990995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14492.090888364,"data":"curl: (18) transfer closed with 378990995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14492.090919354,"data":"\n"}
+,{"stream_name":"stderr","time":14492.090925654,"data":"curl: (18) transfer closed with 378990995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14576.106727636,"data":"curl: (18) transfer closed with 100566995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14576.315378959,"data":"curl: (18) transfer closed with 100566995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14576.315429139,"data":"\n"}
+,{"stream_name":"stderr","time":14576.315435169,"data":"curl: (18) transfer closed with 100566995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14612.415705781,"data":"curl: (18) transfer closed with 227766995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14612.623814883,"data":"curl: (18) transfer closed with 227766995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14612.623850193,"data":"\n"}
+,{"stream_name":"stderr","time":14612.623855793,"data":"curl: (18) transfer closed with 227766995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14647.450529813,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14647.659092747,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":14647.659125207,"data":"\n"}
+,{"stream_name":"stderr","time":14647.659129117,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stdout","time":14737.468845586,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":14737.705973377,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14737.90945307,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14737.90949089,"data":"\n"}
+,{"stream_name":"stderr","time":14737.90949506,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14742.943635912,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14743.146828597,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14743.146871386,"data":"\n"}
+,{"stream_name":"stderr","time":14743.146877346,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14748.178244765,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14748.380809099,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14748.380850409,"data":"\n"}
+,{"stream_name":"stderr","time":14748.380855419,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":14933.73663906,"data":"curl: (18) transfer closed with 24870995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14933.945705592,"data":"curl: (18) transfer closed with 24870995 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":14933.945794282,"data":"\n"}
+,{"stream_name":"stderr","time":14933.945800912,"data":"curl: (18) transfer closed with 24870995 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":15094.140451095,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/029/SRR27719129/SRR27719129_2.fastq.gz attempt 5\n"}
+,{"stream_name":"stdout","time":15291.433766899,"data":"SRR27719129 fastq sizes 351050766 379382741\n"}
+,{"stream_name":"stderr","time":15614.554492207,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":15614.768532101,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":15614.768587261,"data":"\n"}
+,{"stream_name":"stderr","time":15614.768593571,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":15853.551902544,"data":"SRR27719129 done 22692561\n"}
+,{"stream_name":"stdout","time":15853.748962169,"data":"==== SRR27719127\n"}
+,{"stream_name":"stdout","time":15854.766490853,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/027/SRR27719127/SRR27719127_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":15855.012987996,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":15855.215782101,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":15855.215816351,"data":"\n"}
+,{"stream_name":"stderr","time":15855.215820271,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":16196.307193258,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/027/SRR27719127/SRR27719127_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":16226.308094035,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":16226.516745408,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":16226.516787698,"data":"\n"}
+,{"stream_name":"stderr","time":16226.516791818,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":16231.546269042,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16231.749694345,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16231.749750484,"data":"\n"}
+,{"stream_name":"stderr","time":16231.749754855,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16236.789340484,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16236.991794136,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16236.991836777,"data":"\n"}
+,{"stream_name":"stderr","time":16236.991842747,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16242.036674525,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16242.23962722,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16242.23969005,"data":"\n"}
+,{"stream_name":"stderr","time":16242.23969415,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":16252.041340726,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/027/SRR27719127/SRR27719127_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":16252.28267199,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16252.485123365,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16252.485158535,"data":"\n"}
+,{"stream_name":"stderr","time":16252.485161655,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16257.515705114,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16257.725220559,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16257.725255209,"data":"\n"}
+,{"stream_name":"stderr","time":16257.725259339,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 228 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16266.039292436,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":16266.242163349,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":16266.242210559,"data":"\n"}
+,{"stream_name":"stderr","time":16266.242216119,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":16271.27632674,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16271.479380758,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16271.479422507,"data":"\n"}
+,{"stream_name":"stderr","time":16271.479426447,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":16311.287803197,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/027/SRR27719127/SRR27719127_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":16348.036379573,"data":"curl: (18) transfer closed with 538825801 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":16348.246065103,"data":"curl: (18) transfer closed with 538825801 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":16348.246100892,"data":"\n"}
+,{"stream_name":"stderr","time":16348.246106632,"data":"curl: (18) transfer closed with 538825801 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":16353.27612073,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16353.480012432,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16353.480059382,"data":"\n"}
+,{"stream_name":"stderr","time":16353.480065762,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16358.513715137,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16358.71648413,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":16358.71653586,"data":"\n"}
+,{"stream_name":"stderr","time":16358.71653933,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":16834.796165873,"data":"SRR27719127 fastq sizes 475508170 548649547\n"}
+,{"stream_name":"stderr","time":17373.2876271,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":17373.502384765,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":17373.502466125,"data":"\n"}
+,{"stream_name":"stderr","time":17373.502471665,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":17724.155966716,"data":"SRR27719127 done 32598729\n"}
+,{"stream_name":"stdout","time":17724.435270961,"data":"==== SRR27719067\n"}
+,{"stream_name":"stdout","time":17725.618093321,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/067/SRR27719067/SRR27719067_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":17726.009699626,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17726.213053858,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17726.213097658,"data":"\n"}
+,{"stream_name":"stderr","time":17726.213103949,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17731.248585466,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17731.451552584,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17731.451594044,"data":"\n"}
+,{"stream_name":"stderr","time":17731.451598254,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":17857.230137809,"data":"curl: (18) transfer closed with 216434762 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":17857.440307652,"data":"curl: (18) transfer closed with 216434762 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":17857.440334372,"data":"\n"}
+,{"stream_name":"stderr","time":17857.440338512,"data":"curl: (18) transfer closed with 216434762 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":18103.905914131,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/067/SRR27719067/SRR27719067_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":18351.260714005,"data":"curl: (18) transfer closed with 148944352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18351.470741417,"data":"curl: (18) transfer closed with 148944352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18351.470780307,"data":"\n"}
+,{"stream_name":"stderr","time":18351.470784237,"data":"curl: (18) transfer closed with 148944352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18356.533285637,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18356.73610432,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18356.73615012,"data":"\n"}
+,{"stream_name":"stderr","time":18356.73615627,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18382.338922342,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":18382.548351489,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":18382.548376239,"data":"\n"}
+,{"stream_name":"stderr","time":18382.548380549,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":18387.575787697,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18387.778830176,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18387.778876107,"data":"\n"}
+,{"stream_name":"stderr","time":18387.778881216,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":18397.581121312,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/067/SRR27719067/SRR27719067_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":18397.822835398,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18398.025502604,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18398.025543684,"data":"\n"}
+,{"stream_name":"stderr","time":18398.025549554,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18403.071910465,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18403.274688868,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18403.274724908,"data":"\n"}
+,{"stream_name":"stderr","time":18403.274730448,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 243 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18408.315949406,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18408.518712692,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18408.518755032,"data":"\n"}
+,{"stream_name":"stderr","time":18408.518760952,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18464.330787225,"data":"curl: (18) transfer closed with 299808352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18464.539969657,"data":"curl: (18) transfer closed with 299808352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18464.540000527,"data":"\n"}
+,{"stream_name":"stderr","time":18464.540006187,"data":"curl: (18) transfer closed with 299808352 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":18504.345010038,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/067/SRR27719067/SRR27719067_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":18619.60526094,"data":"curl: (18) transfer closed with 164456352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18619.815327062,"data":"curl: (18) transfer closed with 164456352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18619.815361602,"data":"\n"}
+,{"stream_name":"stderr","time":18619.815365672,"data":"curl: (18) transfer closed with 164456352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18654.643263074,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":18654.852111608,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":18654.852145998,"data":"\n"}
+,{"stream_name":"stderr","time":18654.852151678,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":18659.886287185,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18660.089385769,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18660.089431178,"data":"\n"}
+,{"stream_name":"stderr","time":18660.089436958,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18665.128811316,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18665.331831149,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18665.331877509,"data":"\n"}
+,{"stream_name":"stderr","time":18665.331883229,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":18755.144679381,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/067/SRR27719067/SRR27719067_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":18755.379450879,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18755.582173261,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18755.582216851,"data":"\n"}
+,{"stream_name":"stderr","time":18755.582222631,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":18807.907995034,"data":"curl: (18) transfer closed with 294072352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18808.117927097,"data":"curl: (18) transfer closed with 294072352 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":18808.117957037,"data":"\n"}
+,{"stream_name":"stderr","time":18808.117961307,"data":"curl: (18) transfer closed with 294072352 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":18876.364053905,"data":"SRR27719067 fastq sizes 291674508 312376098\n"}
+,{"stream_name":"stderr","time":19203.278262627,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":19203.493103042,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":19203.493134332,"data":"\n"}
+,{"stream_name":"stderr","time":19203.493309112,"data":"[bam_sort_core] merging from 1 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":19428.606082259,"data":"SRR27719067 done 31218602\n"}
+,{"stream_name":"stdout","time":19428.782319805,"data":"==== SRR27719143\n"}
+,{"stream_name":"stdout","time":19429.819263503,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":19816.273812127,"data":"curl: (18) transfer closed with 160525211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":19816.48463473,"data":"curl: (18) transfer closed with 160525211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":19816.48468814,"data":"\n"}
+,{"stream_name":"stderr","time":19816.48469273,"data":"curl: (18) transfer closed with 160525211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":19831.880513565,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19832.086168829,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19832.086244899,"data":"\n"}
+,{"stream_name":"stderr","time":19832.086257059,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19837.115519901,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19837.318441725,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19837.318491095,"data":"\n"}
+,{"stream_name":"stderr","time":19837.318496115,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19842.351555946,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19842.554458651,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19842.554505121,"data":"\n"}
+,{"stream_name":"stderr","time":19842.554510151,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":19852.368410453,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":19852.601529214,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19852.804417926,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19852.804465366,"data":"\n"}
+,{"stream_name":"stderr","time":19852.804472306,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19857.841504568,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19858.044736941,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19858.044778501,"data":"\n"}
+,{"stream_name":"stderr","time":19858.04478425,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19863.075900963,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19863.279244996,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19863.279288856,"data":"\n"}
+,{"stream_name":"stderr","time":19863.279293416,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19868.318004276,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19868.521098278,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19868.521145169,"data":"\n"}
+,{"stream_name":"stderr","time":19868.521169148,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":19908.330168958,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":19913.194281894,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19913.397180498,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19913.397228638,"data":"\n"}
+,{"stream_name":"stderr","time":19913.397233098,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":19918.436906938,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19918.639881631,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19918.63991762,"data":"\n"}
+,{"stream_name":"stderr","time":19918.639922571,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19923.688194595,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 246 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19923.891351839,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 246 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19923.891394799,"data":"\n"}
+,{"stream_name":"stderr","time":19923.891400509,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 246 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19928.927307128,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19929.130313841,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":19929.13035358,"data":"\n"}
+,{"stream_name":"stderr","time":19929.13035762,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":20018.940662829,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":20019.170790837,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20019.37436288,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20019.37440561,"data":"\n"}
+,{"stream_name":"stderr","time":20019.37441137,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20024.40503072,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20024.608067483,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20024.608113173,"data":"\n"}
+,{"stream_name":"stderr","time":20024.608118783,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20029.647235384,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20029.850709258,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20029.850767209,"data":"\n"}
+,{"stream_name":"stderr","time":20029.850770719,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20034.887795801,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20035.089281044,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20035.089325904,"data":"\n"}
+,{"stream_name":"stderr","time":20035.089331194,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":20194.902508795,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":20208.66727045,"data":"curl: (18) transfer closed with 542485211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20208.869949416,"data":"curl: (18) transfer closed with 542485211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20208.869986156,"data":"\n"}
+,{"stream_name":"stderr","time":20208.869990056,"data":"curl: (18) transfer closed with 542485211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20213.911299409,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20214.114492492,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20214.114530841,"data":"\n"}
+,{"stream_name":"stderr","time":20214.114535171,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20219.151652094,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20219.354630587,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20219.354675437,"data":"\n"}
+,{"stream_name":"stderr","time":20219.354681157,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20281.137712683,"data":"curl: (18) transfer closed with 501677211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20281.348416697,"data":"curl: (18) transfer closed with 501677211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20281.348442967,"data":"\n"}
+,{"stream_name":"stderr","time":20281.348446837,"data":"curl: (18) transfer closed with 501677211 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":20531.166639419,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":20826.843743856,"data":"curl: (18) transfer closed with 219821211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20827.055054548,"data":"curl: (18) transfer closed with 219821211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20827.055091638,"data":"\n"}
+,{"stream_name":"stderr","time":20827.055097798,"data":"curl: (18) transfer closed with 219821211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":20832.152789982,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20832.354357209,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20832.354424419,"data":"\n"}
+,{"stream_name":"stderr","time":20832.354429379,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20837.388811457,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20837.591851713,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20837.591894422,"data":"\n"}
+,{"stream_name":"stderr","time":20837.591897633,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20842.626772908,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20842.82908185,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":20842.82912047,"data":"\n"}
+,{"stream_name":"stderr","time":20842.82912525,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":21202.643112854,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_1.fastq.gz attempt 7\n"}
+,{"stream_name":"stderr","time":21461.975494366,"data":"curl: (18) transfer closed with 373349211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":21462.189527721,"data":"curl: (18) transfer closed with 373349211 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":21462.189565621,"data":"\n"}
+,{"stream_name":"stderr","time":21462.189570641,"data":"curl: (18) transfer closed with 373349211 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":21710.55153023,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":21710.788982763,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21710.991706158,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21710.991741968,"data":"\n"}
+,{"stream_name":"stderr","time":21710.991746378,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21716.025072443,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21716.227987607,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21716.228030997,"data":"\n"}
+,{"stream_name":"stderr","time":21716.228037388,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21721.262968297,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21721.46569063,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21721.46575333,"data":"\n"}
+,{"stream_name":"stderr","time":21721.465761319,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21728.322398165,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":21728.525588627,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":21728.525655907,"data":"\n"}
+,{"stream_name":"stderr","time":21728.525660337,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":21738.327624206,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":21738.569060377,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21738.772269594,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21738.772321674,"data":"\n"}
+,{"stream_name":"stderr","time":21738.772326384,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21773.572738073,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":21773.784358316,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":21773.784388086,"data":"\n"}
+,{"stream_name":"stderr","time":21773.784393606,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":21876.617516223,"data":"curl: (18) transfer closed with 517360132 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":21876.828788767,"data":"curl: (18) transfer closed with 517360132 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":21876.828824127,"data":"\n"}
+,{"stream_name":"stderr","time":21876.828829417,"data":"curl: (18) transfer closed with 517360132 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":21881.865983676,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21882.068922069,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":21882.068964039,"data":"\n"}
+,{"stream_name":"stderr","time":21882.068970079,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":21921.879034644,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":21936.199295705,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":21936.402283587,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":21936.402327607,"data":"\n"}
+,{"stream_name":"stderr","time":21936.402331577,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":22040.508032232,"data":"curl: (18) transfer closed with 478062786 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22040.719775854,"data":"curl: (18) transfer closed with 478062786 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22040.719809454,"data":"\n"}
+,{"stream_name":"stderr","time":22040.719813694,"data":"curl: (18) transfer closed with 478062786 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22232.056698305,"data":"curl: (18) transfer closed with 449944068 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22232.267716667,"data":"curl: (18) transfer closed with 449944068 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22232.267801767,"data":"\n"}
+,{"stream_name":"stderr","time":22232.267813767,"data":"curl: (18) transfer closed with 449944068 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":22237.313807079,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22237.516850593,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22237.516885153,"data":"\n"}
+,{"stream_name":"stderr","time":22237.516888483,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":22327.328700698,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":22327.55739804,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22327.760260464,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22327.760298004,"data":"\n"}
+,{"stream_name":"stderr","time":22327.760301974,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22332.791890222,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22332.994929544,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22332.994971174,"data":"\n"}
+,{"stream_name":"stderr","time":22332.994977434,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22338.033659823,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22338.236743126,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22338.236791045,"data":"\n"}
+,{"stream_name":"stderr","time":22338.236795496,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22343.275723514,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22343.478503366,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22343.478552626,"data":"\n"}
+,{"stream_name":"stderr","time":22343.478559196,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":22503.289696045,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/043/SRR27719143/SRR27719143_2.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":22503.518877031,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22503.722113923,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":22503.722161603,"data":"\n"}
+,{"stream_name":"stderr","time":22503.722167853,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":22834.154456198,"data":"SRR27719143 fastq sizes 544876957 555862532\n"}
+,{"stream_name":"stderr","time":23291.926354007,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":23292.15470537,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":23292.15473563,"data":"\n"}
+,{"stream_name":"stderr","time":23292.15485107,"data":"[bam_sort_core] merging from 3 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":23654.973874372,"data":"SRR27719143 done 33144942\n"}
+,{"stream_name":"stdout","time":23655.261530033,"data":"==== SRR27719110\n"}
+,{"stream_name":"stdout","time":23656.254867097,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":23661.58574638,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":23661.788998543,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":23661.789047163,"data":"\n"}
+,{"stream_name":"stderr","time":23661.789051493,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":23684.6820351,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":23684.920823801,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23685.132446083,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23685.132474864,"data":"\n"}
+,{"stream_name":"stderr","time":23685.132479924,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":23747.272687644,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":23747.502709186,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23747.705466718,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23747.705508298,"data":"\n"}
+,{"stream_name":"stderr","time":23747.705514249,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23752.737560227,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23752.94022314,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23752.94026888,"data":"\n"}
+,{"stream_name":"stderr","time":23752.940273809,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23757.984678027,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23758.187560279,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":23758.187632029,"data":"\n"}
+,{"stream_name":"stderr","time":23758.187640609,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":23853.981311784,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":23863.609156876,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":23863.812237468,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":23863.812275168,"data":"\n"}
+,{"stream_name":"stderr","time":23863.812278408,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":24053.596942474,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stdout","time":24304.894844122,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":24305.128031583,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24305.331140726,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24305.331182286,"data":"\n"}
+,{"stream_name":"stderr","time":24305.331188456,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24310.364365935,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24310.567548967,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24310.567623837,"data":"\n"}
+,{"stream_name":"stderr","time":24310.567633307,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":24677.436661269,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 7\n"}
+,{"stream_name":"stderr","time":24677.66822215,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24677.871118993,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24677.871164353,"data":"\n"}
+,{"stream_name":"stderr","time":24677.871170003,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24682.911082347,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24683.114231059,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24683.114284809,"data":"\n"}
+,{"stream_name":"stderr","time":24683.114291289,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24688.146852593,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24688.349959885,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24688.350007065,"data":"\n"}
+,{"stream_name":"stderr","time":24688.350011155,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24693.384879737,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24693.58763216,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":24693.587674411,"data":"\n"}
+,{"stream_name":"stderr","time":24693.58769872,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":25183.405634929,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz attempt 8\n"}
+,{"stream_name":"stdout","time":25827.229858151,"data":"SRR27719110 FAILED RuntimeError: could not fetch valid FASTQ for SRR27719110: https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/010/SRR27719110/SRR27719110_1.fastq.gz (curl rc=0 or gzip -t failed)\n"}
+,{"stream_name":"stdout","time":25827.230750201,"data":"==== SRR27719114\n"}
+,{"stream_name":"stdout","time":25828.24650403,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":25841.379993087,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":25841.583580191,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":25841.583644611,"data":"\n"}
+,{"stream_name":"stderr","time":25841.583653641,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":25932.519950699,"data":"curl: (18) transfer closed with 70005199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":25932.731899352,"data":"curl: (18) transfer closed with 70005199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":25932.731946222,"data":"\n"}
+,{"stream_name":"stderr","time":25932.731950562,"data":"curl: (18) transfer closed with 70005199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":25938.064088314,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 482 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":25938.266624226,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 482 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":25938.266666067,"data":"\n"}
+,{"stream_name":"stderr","time":25938.266672367,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 482 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":25973.069365807,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":25973.28183198,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":25973.28186068,"data":"\n"}
+,{"stream_name":"stderr","time":25973.28186447,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stdout","time":25983.074638581,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":26077.667589225,"data":"curl: (18) transfer closed with 79893199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26077.880761029,"data":"curl: (18) transfer closed with 79893199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26077.880796219,"data":"\n"}
+,{"stream_name":"stderr","time":26077.880802479,"data":"curl: (18) transfer closed with 79893199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26082.970650345,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26083.174074079,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26083.174123779,"data":"\n"}
+,{"stream_name":"stderr","time":26083.174130429,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 242 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26088.211383936,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26088.4143859,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26088.41442298,"data":"\n"}
+,{"stream_name":"stderr","time":26088.41442647,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26097.583332141,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":26097.786126314,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":26097.786170464,"data":"\n"}
+,{"stream_name":"stderr","time":26097.786175284,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":26137.597771548,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":26146.914935063,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":26147.118083855,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":26147.118133776,"data":"\n"}
+,{"stream_name":"stderr","time":26147.118140405,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":26181.923066905,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":26182.14047132,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":26182.14055376,"data":"\n"}
+,{"stream_name":"stderr","time":26182.14056251,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":26187.155373479,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 227 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26187.358403542,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 227 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26187.358451892,"data":"\n"}
+,{"stream_name":"stderr","time":26187.358458072,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 227 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26192.399192911,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26192.602398743,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26192.602461933,"data":"\n"}
+,{"stream_name":"stderr","time":26192.602467044,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":26282.420335993,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":26304.020511796,"data":"curl: (18) transfer closed with 332405199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26304.224252313,"data":"curl: (18) transfer closed with 332405199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26304.224297282,"data":"\n"}
+,{"stream_name":"stderr","time":26304.224305222,"data":"curl: (18) transfer closed with 332405199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26309.264492838,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26309.467664152,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26309.467732922,"data":"\n"}
+,{"stream_name":"stderr","time":26309.467737962,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26314.504795719,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26314.717586013,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26314.717655032,"data":"\n"}
+,{"stream_name":"stderr","time":26314.717661423,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26332.936207715,"data":"curl: (18) transfer closed with 339965199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26333.139192539,"data":"curl: (18) transfer closed with 339965199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26333.139242679,"data":"\n"}
+,{"stream_name":"stderr","time":26333.139249349,"data":"curl: (18) transfer closed with 339965199 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":26492.952468961,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":26522.361746991,"data":"curl: (18) transfer closed with 323397199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26522.564662633,"data":"curl: (18) transfer closed with 323397199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26522.564701353,"data":"\n"}
+,{"stream_name":"stderr","time":26522.564705273,"data":"curl: (18) transfer closed with 323397199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26645.631242117,"data":"curl: (18) transfer closed with 140437393 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26645.843834049,"data":"curl: (18) transfer closed with 140437393 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26645.843872659,"data":"\n"}
+,{"stream_name":"stderr","time":26645.843878599,"data":"curl: (18) transfer closed with 140437393 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26650.916415916,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26651.119476189,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26651.119514738,"data":"\n"}
+,{"stream_name":"stderr","time":26651.119518978,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 239 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26658.37315242,"data":"curl: (18) transfer closed with 340677199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26658.576519953,"data":"curl: (18) transfer closed with 340677199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26658.576558613,"data":"\n"}
+,{"stream_name":"stderr","time":26658.576564813,"data":"curl: (18) transfer closed with 340677199 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":26908.389398535,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":26908.631321046,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 248 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26908.834303859,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 248 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26908.834381579,"data":"\n"}
+,{"stream_name":"stderr","time":26908.834386379,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 248 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26926.196793762,"data":"curl: (18) transfer closed with 336589199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26926.399763989,"data":"curl: (18) transfer closed with 336589199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26926.399807179,"data":"\n"}
+,{"stream_name":"stderr","time":26926.399811329,"data":"curl: (18) transfer closed with 336589199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26973.349877726,"data":"curl: (18) transfer closed with 317997199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26973.562494181,"data":"curl: (18) transfer closed with 317997199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26973.562527861,"data":"\n"}
+,{"stream_name":"stderr","time":26973.562538401,"data":"curl: (18) transfer closed with 317997199 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":26978.59281026,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26978.795780413,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":26978.795823804,"data":"\n"}
+,{"stream_name":"stderr","time":26978.795830404,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":27338.611714485,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_1.fastq.gz attempt 7\n"}
+,{"stream_name":"stdout","time":27544.616002697,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":27550.913182562,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27551.115829177,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27551.115878847,"data":"\n"}
+,{"stream_name":"stderr","time":27551.115883087,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27567.799968788,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27568.002807781,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27568.002842511,"data":"\n"}
+,{"stream_name":"stderr","time":27568.002846591,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27584.101115303,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27584.314969607,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27584.315001147,"data":"\n"}
+,{"stream_name":"stderr","time":27584.315007097,"data":"curl: (18) transfer closed with 361991640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27619.109215181,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":27619.321922363,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":27619.321969363,"data":"\n"}
+,{"stream_name":"stderr","time":27619.321975813,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stdout","time":27629.114132259,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":27631.425420505,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27631.628308677,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27631.628347697,"data":"\n"}
+,{"stream_name":"stderr","time":27631.628351287,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":27644.922297669,"data":"curl: (18) transfer closed with 328943640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27645.125084294,"data":"curl: (18) transfer closed with 328943640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27645.125126503,"data":"\n"}
+,{"stream_name":"stderr","time":27645.125131414,"data":"curl: (18) transfer closed with 328943640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27650.167170513,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27650.380058495,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27650.380095286,"data":"\n"}
+,{"stream_name":"stderr","time":27650.380100026,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27655.405468446,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27655.608409519,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27655.608456479,"data":"\n"}
+,{"stream_name":"stderr","time":27655.608463519,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":27695.424953085,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":27716.506801063,"data":"curl: (18) transfer closed with 361591640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27716.70995753,"data":"curl: (18) transfer closed with 361591640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27716.710001401,"data":"\n"}
+,{"stream_name":"stderr","time":27716.710007511,"data":"curl: (18) transfer closed with 361591640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27728.208298223,"data":"curl: (18) transfer closed with 361983640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27728.421538095,"data":"curl: (18) transfer closed with 361983640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27728.421572885,"data":"\n"}
+,{"stream_name":"stderr","time":27728.421579195,"data":"curl: (18) transfer closed with 361983640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27763.215956732,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":27763.429280945,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":27763.429314285,"data":"\n"}
+,{"stream_name":"stderr","time":27763.429320395,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":27768.455223085,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27768.657865247,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27768.657931497,"data":"\n"}
+,{"stream_name":"stderr","time":27768.657935677,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":27858.474696077,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":27931.000772794,"data":"curl: (18) transfer closed with 307007640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27931.21365541,"data":"curl: (18) transfer closed with 307007640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27931.213691359,"data":"\n"}
+,{"stream_name":"stderr","time":27931.213696179,"data":"curl: (18) transfer closed with 307007640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27940.449369291,"data":"curl: (18) transfer closed with 362015640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27940.652163616,"data":"curl: (18) transfer closed with 362015640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27940.652202135,"data":"\n"}
+,{"stream_name":"stderr","time":27940.652206326,"data":"curl: (18) transfer closed with 362015640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":27945.688097397,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27945.890903943,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27945.890937092,"data":"\n"}
+,{"stream_name":"stderr","time":27945.890941983,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27950.932010242,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27951.134894728,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":27951.134937878,"data":"\n"}
+,{"stream_name":"stderr","time":27951.134943298,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 238 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":28110.949406071,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/014/SRR27719114/SRR27719114_2.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":28198.517278257,"data":"curl: (18) transfer closed with 294183640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":28198.731657279,"data":"curl: (18) transfer closed with 294183640 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":28198.731692259,"data":"\n"}
+,{"stream_name":"stderr","time":28198.731696429,"data":"curl: (18) transfer closed with 294183640 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":28475.583795792,"data":"SRR27719114 fastq sizes 340780945 362087386\n"}
+,{"stream_name":"stderr","time":28807.528918466,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":28807.75227671,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":28807.752309701,"data":"\n"}
+,{"stream_name":"stderr","time":28807.752314921,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":29050.248853615,"data":"SRR27719114 done 23040919\n"}
+,{"stream_name":"stdout","time":29050.432231901,"data":"==== SRR27719113\n"}
+,{"stream_name":"stdout","time":29051.486841503,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":29051.729039418,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29051.932063068,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29051.932104948,"data":"\n"}
+,{"stream_name":"stderr","time":29051.932108308,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 237 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29063.656145351,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":29063.859221699,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stderr","time":29063.859260809,"data":"\n"}
+,{"stream_name":"stderr","time":29063.859266249,"data":"curl: (22) The requested URL returned error: 403\n"}
+,{"stream_name":"stdout","time":29309.082671999,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":29339.079746168,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":29339.292687549,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":29339.292721049,"data":"\n"}
+,{"stream_name":"stderr","time":29339.292726549,"data":"curl: (28) SSL connection timeout\n"}
+,{"stream_name":"stderr","time":29344.325800158,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29344.528818441,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29344.528864801,"data":"\n"}
+,{"stream_name":"stderr","time":29344.528870971,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 240 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29349.556956869,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 226 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29349.759474243,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 226 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29349.759512723,"data":"\n"}
+,{"stream_name":"stderr","time":29349.759516743,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 226 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29354.794237044,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29354.997263086,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29354.997306167,"data":"\n"}
+,{"stream_name":"stderr","time":29354.997310156,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":29364.798431798,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":29365.041384705,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29365.244118308,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29365.244157778,"data":"\n"}
+,{"stream_name":"stderr","time":29365.244163987,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29370.278533311,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29370.491901083,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29370.491939923,"data":"\n"}
+,{"stream_name":"stderr","time":29370.491943283,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29456.82330226,"data":"curl: (18) transfer closed with 204670941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29457.037488566,"data":"curl: (18) transfer closed with 204670941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29457.037522026,"data":"\n"}
+,{"stream_name":"stderr","time":29457.037527935,"data":"curl: (18) transfer closed with 204670941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29480.992250284,"data":"curl: (18) transfer closed with 371646941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29481.194976577,"data":"curl: (18) transfer closed with 371646941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29481.195020977,"data":"\n"}
+,{"stream_name":"stderr","time":29481.195025107,"data":"curl: (18) transfer closed with 371646941 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":29521.013821811,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 3\n"}
+,{"stream_name":"stderr","time":29528.430751938,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29528.634080391,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29528.63412717,"data":"\n"}
+,{"stream_name":"stderr","time":29528.63413324,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29542.716341482,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29542.919323386,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29542.919363956,"data":"\n"}
+,{"stream_name":"stderr","time":29542.919369776,"data":"curl: (18) transfer closed with 373542941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29557.520352552,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29557.733696669,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29557.733737729,"data":"\n"}
+,{"stream_name":"stderr","time":29557.733743899,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29592.527763735,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":29592.740702257,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stderr","time":29592.740742637,"data":"\n"}
+,{"stream_name":"stderr","time":29592.740748797,"data":"curl: (28) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 30002 ms: Timeout was reached\n"}
+,{"stream_name":"stdout","time":29682.544639297,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 4\n"}
+,{"stream_name":"stderr","time":29701.877853439,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":29702.080336213,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":29702.080395723,"data":"\n"}
+,{"stream_name":"stderr","time":29702.080404113,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":29737.000343965,"data":"curl: (18) transfer closed with 361214941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29737.213815891,"data":"curl: (18) transfer closed with 361214941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29737.213850181,"data":"\n"}
+,{"stream_name":"stderr","time":29737.213876851,"data":"curl: (18) transfer closed with 361214941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29753.272892751,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29753.476125683,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29753.476168703,"data":"\n"}
+,{"stream_name":"stderr","time":29753.476174754,"data":"curl: (18) transfer closed with 373510941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":29758.511112892,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29758.714092587,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":29758.714139367,"data":"\n"}
+,{"stream_name":"stderr","time":29758.714145597,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":29918.532080044,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 5\n"}
+,{"stream_name":"stderr","time":30115.606202495,"data":"curl: (18) transfer closed with 196174941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30115.820312209,"data":"curl: (18) transfer closed with 196174941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30115.820353649,"data":"\n"}
+,{"stream_name":"stderr","time":30115.820357649,"data":"curl: (18) transfer closed with 196174941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30120.882438769,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30121.085218661,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30121.085267712,"data":"\n"}
+,{"stream_name":"stderr","time":30121.085274352,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30153.592831791,"data":"curl: (18) transfer closed with 357366941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30153.806457083,"data":"curl: (18) transfer closed with 357366941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30153.806491263,"data":"\n"}
+,{"stream_name":"stderr","time":30153.806496953,"data":"curl: (18) transfer closed with 357366941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30158.832282521,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30159.035271004,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30159.035316434,"data":"\n"}
+,{"stream_name":"stderr","time":30159.035322624,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 230 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":30408.849294097,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 6\n"}
+,{"stream_name":"stderr","time":30409.07951168,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30409.282258344,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30409.282298454,"data":"\n"}
+,{"stream_name":"stderr","time":30409.282303494,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30414.316911924,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30414.520132112,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30414.520179622,"data":"\n"}
+,{"stream_name":"stderr","time":30414.520184582,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 232 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30419.555712698,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30419.758417941,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30419.758457701,"data":"\n"}
+,{"stream_name":"stderr","time":30419.758460951,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 234 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30524.139281774,"data":"curl: (18) transfer closed with 299422941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30524.355369719,"data":"curl: (18) transfer closed with 299422941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30524.355399879,"data":"\n"}
+,{"stream_name":"stderr","time":30524.355405009,"data":"curl: (18) transfer closed with 299422941 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":30884.172904364,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 7\n"}
+,{"stream_name":"stderr","time":30884.402729206,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30884.605760668,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30884.605808908,"data":"\n"}
+,{"stream_name":"stderr","time":30884.605815188,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":30916.62376515,"data":"curl: (18) transfer closed with 372710941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30916.837570434,"data":"curl: (18) transfer closed with 372710941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30916.837630474,"data":"\n"}
+,{"stream_name":"stderr","time":30916.837639774,"data":"curl: (18) transfer closed with 372710941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30934.093716762,"data":"curl: (18) transfer closed with 373326941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30934.296515525,"data":"curl: (18) transfer closed with 373326941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30934.296557265,"data":"\n"}
+,{"stream_name":"stderr","time":30934.296561555,"data":"curl: (18) transfer closed with 373326941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":30950.358198781,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":30950.571979233,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":30950.572013244,"data":"\n"}
+,{"stream_name":"stderr","time":30950.572017844,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stdout","time":31440.38249946,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz attempt 8\n"}
+,{"stream_name":"stderr","time":31448.763804756,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":31448.966953069,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":31448.966995409,"data":"\n"}
+,{"stream_name":"stderr","time":31448.966999399,"data":"curl: (52) Empty reply from server\n"}
+,{"stream_name":"stderr","time":31461.403645973,"data":"curl: (18) transfer closed with 373462941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":31461.606790795,"data":"curl: (18) transfer closed with 373462941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":31461.606971396,"data":"\n"}
+,{"stream_name":"stderr","time":31461.606978896,"data":"curl: (18) transfer closed with 373462941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":31466.697195516,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 288 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":31466.900277459,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 288 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":31466.900321969,"data":"\n"}
+,{"stream_name":"stderr","time":31466.900328989,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 288 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":31567.139359026,"data":"curl: (18) transfer closed with 356758941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":31567.354531688,"data":"curl: (18) transfer closed with 356758941 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":31567.354560768,"data":"\n"}
+,{"stream_name":"stderr","time":31567.354564628,"data":"curl: (18) transfer closed with 356758941 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":32207.157595154,"data":"SRR27719113 FAILED RuntimeError: could not fetch valid FASTQ for SRR27719113: https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/013/SRR27719113/SRR27719113_2.fastq.gz (curl rc=18 or gzip -t failed)\n"}
+,{"stream_name":"stdout","time":32207.158597435,"data":"==== SRR27719119\n"}
+,{"stream_name":"stdout","time":32208.151963439,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/019/SRR27719119/SRR27719119_1.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":32208.38927902,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32208.592179683,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32208.592222523,"data":"\n"}
+,{"stream_name":"stderr","time":32208.592226523,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 231 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32213.629561247,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32213.83267997,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32213.83271981,"data":"\n"}
+,{"stream_name":"stderr","time":32213.83272665,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 235 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32287.138482185,"data":"curl: (18) transfer closed with 292570785 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":32287.353225967,"data":"curl: (18) transfer closed with 292570785 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":32287.353258957,"data":"\n"}
+,{"stream_name":"stderr","time":32287.353263327,"data":"curl: (18) transfer closed with 292570785 bytes remaining to read\n"}
+,{"stream_name":"stdout","time":32525.592066305,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/019/SRR27719119/SRR27719119_2.fastq.gz attempt 1\n"}
+,{"stream_name":"stderr","time":32525.825694092,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32526.029122155,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32526.029164214,"data":"\n"}
+,{"stream_name":"stderr","time":32526.029169604,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 241 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32976.18476724,"data":"curl: (18) transfer closed with 74472326 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":32976.399048722,"data":"curl: (18) transfer closed with 74472326 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":32976.399080712,"data":"\n"}
+,{"stream_name":"stderr","time":32976.399085912,"data":"curl: (18) transfer closed with 74472326 bytes remaining to read\n"}
+,{"stream_name":"stderr","time":32981.727397332,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 479 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32981.930069282,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 479 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32981.930114212,"data":"\n"}
+,{"stream_name":"stderr","time":32981.930118322,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 479 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32986.969127912,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32987.172058697,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32987.172104017,"data":"\n"}
+,{"stream_name":"stderr","time":32987.172110587,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 236 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":32996.974046817,"data":"downloading https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR277/019/SRR27719119/SRR27719119_2.fastq.gz attempt 2\n"}
+,{"stream_name":"stderr","time":32997.20971423,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32997.412689416,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":32997.412725707,"data":"\n"}
+,{"stream_name":"stderr","time":32997.412730336,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 229 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":33002.449327614,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":33002.652197747,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stderr","time":33002.652235646,"data":"\n"}
+,{"stream_name":"stderr","time":33002.652241816,"data":"curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 233 ms: Couldn't connect to server\n"}
+,{"stream_name":"stdout","time":33280.535334652,"data":"SRR27719119 fastq sizes 355434531 376304072\n"}
+,{"stream_name":"stderr","time":33695.832835408,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":33696.055479582,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stderr","time":33696.055542542,"data":"\n"}
+,{"stream_name":"stderr","time":33696.055696752,"data":"[bam_sort_core] merging from 2 files and 2 in-memory blocks...\n"}
+,{"stream_name":"stdout","time":33976.531692829,"data":"SRR27719119 done 35916546\n"}
+,{"stream_name":"stdout","time":33976.710725895,"data":"failures: ['SRR27719135', 'SRR27719110', 'SRR27719113']\n"}
+,{"stream_name":"stdout","time":33976.712865044,"data":"WARNING 3/12 runs failed (see failures list above); partial outputs retained\n"}
+,{"stream_name":"stdout","time":33976.719560804,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":33981.285152683,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":33981.285210973,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":33981.530707517,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":33981.530748236,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":33982.58755382,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":33982.727742375,"data":"[NbConvertApp] Writing 73351 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":33985.501183171,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":33986.198686931,"data":"[NbConvertApp] Writing 396131 bytes to __results__.html\n"}
+]

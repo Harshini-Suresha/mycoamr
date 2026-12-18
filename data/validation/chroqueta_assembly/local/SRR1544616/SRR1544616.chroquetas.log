@@ -1,0 +1,49 @@
+
+Put some...
+
+[33m   ____ _                ___            _____          
+  / ___| |__  _ __ ___  / _ \ _   _  __|_   _|_ _ ___  
+ | |   | '_ \| '__/ _ \| | | | | | |/ _ \| |/ _` / __| 
+ | |___| | | | | | (_) | |_| | |_| |  __/| | (_| \__ \ 
+  \____|_| |_|_|  \___/ \__\__\__,_|\___||_|\__,_|___/   (B[0mv1.0.1
+
+
+                                                            ...IN YOUR LIFE!
+
+Four steps and you are there!
+
+The species Candida_albicans has       11 proteins associated with AMR
+
+PLEASE NOTE: as -c/--trans_code has not been specified and Candida_albicans belongs to CTG clade, genetic code has been automatically set to alternative yeast code (12)
+
+[33mRunning protein prediction and extraction (step 1/4)(B[0m
+[32mDone! (step 1/4)(B[0m
+[33mCalculating protein similarity with reference (step 2/4)(B[0m
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+sed: 1: "1iQuery\tReference\tque ...": command i expects \ followed by text
+[32mDone! (step 2/4)(B[0m
+[33mPerforming alignment with reference (step 3/4)(B[0m
+[32mDone! (step 3/4)(B[0m
+[33mInspecting mutations potentially causing AMR (step 4/4)(B[0m
+[32mDone! (step 4/4)(B[0m
+
+No mutations found
+
+Thanks for using ChroQueTas!
+
+
+[33mPLEASE NOTE: the mutations reported by ChroQueTas must be considered according their confidence scores, where different combinations might exist.
+
+See the main repositories for further details:
+ -https://github.com/nmquijada/ChroQueTas
+ -https://card.mcmaster.ca/fungamrhome(B[0m
+

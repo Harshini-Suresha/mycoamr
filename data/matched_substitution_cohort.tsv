@@ -1,0 +1,27 @@
+run_accession	batch	study_accession	drugs	mic_summary	ena_strain_label	classification	caution
+SRR11347407	3	PRJNA613282	Fluconazole;Miconazole	Fluconazole:2 µg/mL; Miconazole:0.06 µg/mL	AMS4107	candidate_new	
+SRR11347408	3	PRJNA613282	Fluconazole;Miconazole	Fluconazole:1 µg/mL; Miconazole:0.06 µg/mL	AMS4106	candidate_new	
+SRR11347409	3	PRJNA613282	Miconazole	Miconazole:0.5 µg/mL	AMS4105	candidate_new	
+SRR11347413	3	PRJNA613282	Fluconazole;Miconazole	Fluconazole:2 µg/mL; Miconazole:0.13 µg/mL	AMS4444	candidate_new	
+SRR12130697	3	PRJNA613282	Fluconazole;Miconazole	Fluconazole:4 µg/mL; Miconazole:0.03 µg/mL	AMS4397	candidate_new	
+SRR12969466	2	PRJNA664290	Fluconazole	Fluconazole:256 µg/mL	ATCC MYA-574	candidate_new	
+SRR12969469	2	PRJNA664290	Fluconazole	Fluconazole:1 µg/mL	ATCC 90819	candidate_new	
+SRR12969475	3	PRJNA664290	Fluconazole	Fluconazole:0.5 µg/mL	ATCC 90029	candidate_new	
+SRR12969476	3	PRJNA664290	Fluconazole	Fluconazole:256 µg/mL	ATCC 96901	candidate_new	
+SRR12969478	3	PRJNA664290	Fluconazole	Fluconazole:256 µg/mL	ATCC 64124	candidate_new	
+SRR13587587	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:1 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587591	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:16 µg/mL; Itraconazole:0.25 µg/mL; Posaconazole:0.25 µg/mL; Voriconazole:0.12 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587609	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:1 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587615	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:64 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.25 µg/mL; Voriconazole:2 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587617	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:256 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:1 µg/mL; Voriconazole:8 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587623	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:64 µg/mL; Itraconazole:1 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:8 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587668	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:16 µg/mL; Itraconazole:0.25 µg/mL; Posaconazole:0.25 µg/mL; Voriconazole:0.25 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587728	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:1 µg/mL; Posaconazole:1 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587756	1	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.12 µg/mL; Voriconazole:2 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587758	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587791	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.25 µg/mL; Posaconazole:0.12 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587793	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:32 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:4 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587848	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:16 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:1 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587870	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:16 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:0.25 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587873	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:8 µg/mL; Itraconazole:0.25 µg/mL; Posaconazole:0.25 µg/mL; Voriconazole:0.5 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field
+SRR13587889	2	PRJNA689765	Fluconazole;Itraconazole;Posaconazole;Voriconazole	Fluconazole:16 µg/mL; Itraconazole:0.5 µg/mL; Posaconazole:0.5 µg/mL; Voriconazole:0.5 µg/mL		candidate_new	matched_via_sample_alias_not_strain_field

@@ -1,0 +1,250 @@
+{
+  "protocol_sha256": "bdf7be53d1c79296e6750c4f5ba9f5dc1c3daf3e6176ebe3c7c0d14c8f31a6d4",
+  "primary_expected_unbuffered_vs_delta_smg": {
+    "n": 17,
+    "rho": -0.5931372549019608,
+    "ci": [
+      -0.83,
+      -0.1658291457286432
+    ],
+    "p": 0.014498550144985502
+  },
+  "secondaries_bh_adjusted": {
+    "hard_unbuffered": {
+      "n": 17,
+      "rho": null,
+      "ci": null,
+      "p": null,
+      "bh_p": null
+    },
+    "loh_bp": {
+      "n": 17,
+      "rho": 0.08957061957217305,
+      "ci": [
+        -0.4360957041531581,
+        0.5500618046971569
+      ],
+      "p": 0.7345265473452655,
+      "bh_p": 0.7345265473452655
+    },
+    "het_density": {
+      "n": 17,
+      "rho": -0.16666666666666666,
+      "ci": [
+        -0.667905824039653,
+        0.43246592317224286
+      ],
+      "p": 0.5213478652134786,
+      "bh_p": 0.7345265473452655
+    }
+  },
+  "series": [
+    {
+      "case": "8",
+      "first": "SRR27719139",
+      "last": "SRR27719135",
+      "complete": true,
+      "delta_smg": -0.13199999999999998,
+      "delta_expected_unbuffered": 0.00010259947484358989,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -20000,
+      "delta_het_density_per_mb": 16.31199101490529
+    },
+    {
+      "case": "9",
+      "first": "SRR27719136",
+      "last": "SRR27719129",
+      "complete": true,
+      "delta_smg": -0.014000000000000012,
+      "delta_expected_unbuffered": 0.00011843610017966966,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 13292,
+      "delta_het_density_per_mb": -13.358298822051438
+    },
+    {
+      "case": "14",
+      "first": "SRR27719127",
+      "last": "SRR27719067",
+      "complete": true,
+      "delta_smg": 0.01899999999999999,
+      "delta_expected_unbuffered": -1.893105139316731e-08,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 450000,
+      "delta_het_density_per_mb": -406.7998044894457
+    },
+    {
+      "case": "26",
+      "first": "SRR27719143",
+      "last": "SRR27719110",
+      "complete": true,
+      "delta_smg": -0.0040000000000000036,
+      "delta_expected_unbuffered": 2.520359365654201e-09,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 23763,
+      "delta_het_density_per_mb": -7.81418023612423
+    },
+    {
+      "case": "27",
+      "first": "SRR27719114",
+      "last": "SRR27719113",
+      "complete": true,
+      "delta_smg": 0.064,
+      "delta_expected_unbuffered": -0.0007583112464101815,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -10000,
+      "delta_het_density_per_mb": -8.422664943261225
+    },
+    {
+      "case": "28",
+      "first": "SRR27719119",
+      "last": "SRR27719104",
+      "complete": true,
+      "delta_smg": -0.046999999999999986,
+      "delta_expected_unbuffered": 5.242628702772306e-06,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 100000,
+      "delta_het_density_per_mb": 35.7385724944852
+    },
+    {
+      "case": "29",
+      "first": "SRR27719107",
+      "last": "SRR27719103",
+      "complete": true,
+      "delta_smg": -0.04300000000000001,
+      "delta_expected_unbuffered": -0.00018565853313678993,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -10000,
+      "delta_het_density_per_mb": -455.1384001332608
+    },
+    {
+      "case": "32",
+      "first": "SRR27719100",
+      "last": "SRR27719098",
+      "complete": true,
+      "delta_smg": 0.016999999999999987,
+      "delta_expected_unbuffered": -6.628536364239324e-08,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -50000,
+      "delta_het_density_per_mb": -16.11324964843152
+    },
+    {
+      "case": "35",
+      "first": "SRR27719097",
+      "last": "SRR27719092",
+      "complete": true,
+      "delta_smg": -0.15800000000000003,
+      "delta_expected_unbuffered": 7.296649184799201e-07,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -496237,
+      "delta_het_density_per_mb": 73.41610573002072
+    },
+    {
+      "case": "36",
+      "first": "SRR27719096",
+      "last": "SRR27719093",
+      "complete": true,
+      "delta_smg": -0.045999999999999985,
+      "delta_expected_unbuffered": 2.845853754602476e-08,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 70000,
+      "delta_het_density_per_mb": 4.669762860950868
+    },
+    {
+      "case": "37",
+      "first": "SRR27719077",
+      "last": "SRR27719152",
+      "complete": true,
+      "delta_smg": 0.01999999999999999,
+      "delta_expected_unbuffered": -0.00010774891135764686,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -120000,
+      "delta_het_density_per_mb": -5.626113662826356
+    },
+    {
+      "case": "40",
+      "first": "SRR27719155",
+      "last": "SRR27719154",
+      "complete": true,
+      "delta_smg": -0.02899999999999997,
+      "delta_expected_unbuffered": 0.006554579749502243,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -1556237,
+      "delta_het_density_per_mb": -752.3567649588467
+    },
+    {
+      "case": "41",
+      "first": "SRR27719151",
+      "last": "SRR27719148",
+      "complete": true,
+      "delta_smg": 0.08199999999999999,
+      "delta_expected_unbuffered": -1.974834572961258e-07,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 50000,
+      "delta_het_density_per_mb": 10.173535252983129
+    },
+    {
+      "case": "48",
+      "first": "SRR27719083",
+      "last": "SRR27719082",
+      "complete": true,
+      "delta_smg": 0.008000000000000007,
+      "delta_expected_unbuffered": -2.4277657773019712e-08,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -50000,
+      "delta_het_density_per_mb": -7.362445751195992
+    },
+    {
+      "case": "51",
+      "first": "SRR27719076",
+      "last": "SRR27719074",
+      "complete": true,
+      "delta_smg": 0.0040000000000000036,
+      "delta_expected_unbuffered": -0.005136751900380487,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -30000,
+      "delta_het_density_per_mb": 30.210699252629638
+    },
+    {
+      "case": "52",
+      "first": "SRR27719073",
+      "last": "SRR27719071",
+      "complete": true,
+      "delta_smg": 0.009000000000000008,
+      "delta_expected_unbuffered": -0.10529122648261381,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": 610000,
+      "delta_het_density_per_mb": -348.51848696306297
+    },
+    {
+      "case": "53",
+      "first": "SRR27719065",
+      "last": "SRR27719064",
+      "complete": true,
+      "delta_smg": 0.024999999999999994,
+      "delta_expected_unbuffered": 0,
+      "delta_hard_unbuffered": 0,
+      "delta_loh_bp": -23292,
+      "delta_het_density_per_mb": 70.86706991538267
+    }
+  ],
+  "missing_isolates": [],
+  "truth_case_isolate_120": {
+    "run": "SRR33436583",
+    "found": true,
+    "calls": [
+      {
+        "mutation": "R310Q",
+        "zygosity": "hom_alt",
+        "n_matched_records": 0,
+        "p_no_wild_type_copy": 0.9999998881189712
+      },
+      {
+        "mutation": "W145*",
+        "zygosity": "het",
+        "n_matched_records": 0,
+        "p_no_wild_type_copy": 1.525017116900928e-07
+      }
+    ]
+  },
+  "note": "Tolerance (SMG) replication per frozen protocol; not pooled with the Ford MIC analysis. Spatially correlated windows and shared ancestry are not modelled; rho is descriptive."
+}

@@ -1,0 +1,284 @@
+I1216 01:43:40.305062 135280145606144 run_deepvariant.py:629] Re-using the directory for intermediate results in /tmp/tmpzo4l38l3
+
+***** Intermediate results will be written to /tmp/tmpzo4l38l3 in docker. ****
+
+I1216 01:43:40.306236 135280145606144 run_deepvariant.py:894] env = {'COLAB_WARMUP_DEFAULTS': '1', 'VM_GCE_METADATA_HOST': '169.254.169.254', 'LANGUAGE': 'en_US', 'MKL_THREADING_LAYER': 'GNU', 'KAGGLE_URL_BASE': 'https://api.kaggle.com', 'KAGGLE_KERNEL_RUN_TYPE': 'Batch', 'MPLBACKEND': 'module://matplotlib_inline.backend_inline', 'HOSTNAME': 'd2681f230651', 'COLAB_JUPYTER_ALLOW_ORIGIN_PAT': '^https://colab\\.(sandbox|research)\\.google\\.com$', 'SHLVL': '0', 'GIT_COMMIT': 'e1dbc17d22696985bdb211f21528cdaa04c319f5', 'HOME': '/root', 'OLDPWD': '/kaggle/working', 'TESSERACT_PATH': '/usr/bin/tesseract', 'COLAB_RELEASE_TAG': 'release-colab-external-images_20261027-060057_RC00', 'KAGGLE_DATA_PROXY_URL': 'https://dp.kaggle.net', 'PAGER': 'cat', 'TF_CPP_MIN_LOG_LEVEL': '2', 'ENV': '/root/.bashrc', 'BUILD_DATE': '20261117-122508', 'KAGGLE_GCP_ZONE': 'europe-west1-b', 'KAGGLE_CONTAINER_NAME': 'kaggle_EYgcpc555VBg78un3XJz8QOCvP0HK9dY3XBP6LlUM0-383420222-webtier', 'KAGGLE_GRPC_DATA_PROXY_URL': 'dp.kaggle.net:443', 'UV_BUILD_CONSTRAINT': '', 'LAST_FORCED_REBUILD': '20261020', 'TERM': 'xterm-color', 'TCLLIBPATH': '/usr/share/tcltk/tcllib1.21', 'COLAB_LANGUAGE_SERVER_PROXY': '/usr/colab/bin/language_service', 'UV_CONSTRAINT': '', 'PATH': '/tmp/dv_shim:/root/.local/share/mamba/envs/dv/bin:/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin', 'CLOUDSDK_CONFIG': '/content/.config', 'UV_INSTALL_DIR': '/usr/local/bin', 'COLAB_FILE_HANDLER_ADDR': 'localhost:3453', 'KMP_TARGET_PORT': '9000', 'TF_FORCE_GPU_ALLOW_GROWTH': 'true', 'LANG': 'en_US.UTF-8', 'PYTHONUSERBASE': '/root/.local', 'KAGGLE_KERNEL_INTEGRATIONS': '', 'DEBIAN_FRONTEND': 'noninteractive', 'SHELL': '/bin/bash', 'CLOUDSDK_PYTHON': 'python3', 'KAGGLE_DATA_PROXY_PROJECT': 'kaggle-161607', 'PYTHONUTF8': '1', 'COLAB_JUPYTER_IP': '127.0.0.1', 'COLAB_HUMAN_READABLE_NODE_LOGS': '1', 'COLAB_IMAGE_TYPE': 'cpu', 'KMP_LISTEN_PORT': '6000', 'GIT_PAGER': 'cat', 'KAGGLE_DATA_PROXY_TOKEN': 'eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.e68pLD8lbDVJ_LjD-F4BX5AY_RYi25HSe9cTK8XI-cQlE7LoDmqJrA.JfZx6F17WSlsNxSrVmZV-A.lcvWiMnkMWbWVyvF1P3A8ieiyZkVHo_dAAv_l22LnaynA8Hvhtn9GqZwtDiXq9RXhHzd6d3wf946GMSJy7rWsocBzblvixNL-izqHaUnB_02XHUZocwlKQtbcO_xC7m_eFYYWsJSIJ6IhD4Yad7m5tI9Bh9MZd4z3nUUkD4AqEzn9TssW8IO7udr0JwKFGSC1kh040D_97wWOK2CPe2WMENX0_ppsHySycscpBLEu2VHPRn6N0NYQSvc3Nez1XHtA-2RSORY1ZyxrD68dbZykJnppl8684kddAuA3IPaRjdvHgQeUOHNqISrqWojjhca.HI0TN7f8TvAa0lIWpwerPg', 'PWD': '/kaggle/working', 'COLAB_KERNEL_MANAGER_PROXY_PORT': '6000', 'KAGGLE_USER_SECRETS_TOKEN': 'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..2672oP8kH5nf5aMxq29O0g.8jwC1Lljef7d75oq5N8QJ9uVJCffycEHmLu6-kW_7dEPcG3LPSNBJcaAun0omm5Ns02xCmK74dFSdLKw23wlfrUzVAYD0HdqP2ZGZI2_vUocxU0OuC8SXUnkjPuWCUzdQceHwAFifkditqEBA-tL7w.VLCgoofsG4991glfvB0K5w', 'LC_ALL': 'en_US.UTF-8', 'CLICOLOR': '1', 'JPY_PARENT_PID': '8', 'UV_BREAK_SYSTEM_PACKAGES': 'false', 'PYTHONPATH': '/kaggle/lib/kagglegym:/kaggle/lib', 'PYDEVD_USE_FRAME_EVAL': 'NO', 'UV_SYSTEM_PYTHON': 'true', 'KAGGLE_API_V1_TOKEN': '/etc/secrets/kaggle/api-v1-token', 'KAGGLE_DOCKER_IMAGE': 'gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66', 'TF2_BEHAVIOR': '1', 'TPU_ML_PLATFORM': 'Tensorflow'}
+
+***** Running the command:*****
+time seq 0 3 | parallel -q --halt 2 --line-buffer /tmp/deepvariant-1.10.0/bin/make_examples --mode calling --ref "/kaggle/working/ref/calb.fa" --reads "/kaggle/working/SRR1544616.bam" --examples "/tmp/tmpzo4l38l3/make_examples.tfrecord@4.gz" --checkpoint "/tmp/deepvariant-1.10.0/models/wgs" --checkpoint_json "/tmp/deepvariant-1.10.0/models/wgs/model.example_info.json" --call_small_model_examples --gvcf "/tmp/tmpzo4l38l3/gvcf.tfrecord@4.gz" --task {}
+
+/tmp/Bazel.runfiles_3v1gkgb_/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1216 01:43:46.533477 140275706635776 make_examples_core.py:3855] model.example_info filename: /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.534021 140275706635776 make_examples_core.py:3859] Reading flags_for_calling from /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.534502 140275706635776 make_examples_core.py:3876] Flags for calling:
+call_small_model_examples: True
+pileup_image_height: 100
+pileup_image_width: 221
+small_model_indel_gq_threshold: 28
+small_model_snp_gq_threshold: 20
+small_model_vaf_context_window_size: 51
+track_ref_reads: True
+trained_small_model_path: /tmp/deepvariant-1.10.0/models/wgs_small/model.keras
+W1216 01:43:46.534657 140275706635776 make_examples_core.py:3890] Flag call_small_model_examples is specified in model.example_info.json [True] but overridden by command line with value [True]
+I1216 01:43:46.535917 140275706635776 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+W1216 01:43:46.536091 140275706635776 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I1216 01:43:46.538718 140275706635776 dv_utils.py:333] From /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 01:43:46.539156 140275706635776 make_examples_options.py:1233] Parsing AUX Fields: []
+W1216 01:43:46.539544 140275706635776 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1216 01:43:46.541564 140275706635776 make_examples_core.py:384] Task 3/4: Preparing inputs
+I1216 01:43:46.542659 140275706635776 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.549764 140275706635776 make_examples_core.py:384] Task 3/4: Common contigs are ['NC_032089.1', 'NC_032090.1', 'NC_032091.1', 'NC_032092.1', 'NC_032093.1', 'NC_032094.1', 'NC_032095.1', 'NC_032096.1']
+/tmp/Bazel.runfiles_ez3nsuar/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1216 01:43:46.433325 133642742584832 make_examples_core.py:3855] model.example_info filename: /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.433866 133642742584832 make_examples_core.py:3859] Reading flags_for_calling from /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.434343 133642742584832 make_examples_core.py:3876] Flags for calling:
+call_small_model_examples: True
+pileup_image_height: 100
+pileup_image_width: 221
+small_model_indel_gq_threshold: 28
+small_model_snp_gq_threshold: 20
+small_model_vaf_context_window_size: 51
+track_ref_reads: True
+trained_small_model_path: /tmp/deepvariant-1.10.0/models/wgs_small/model.keras
+W1216 01:43:46.434481 133642742584832 make_examples_core.py:3890] Flag call_small_model_examples is specified in model.example_info.json [True] but overridden by command line with value [True]
+I1216 01:43:46.435705 133642742584832 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+W1216 01:43:46.435862 133642742584832 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I1216 01:43:46.438472 133642742584832 dv_utils.py:333] From /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 01:43:46.438910 133642742584832 make_examples_options.py:1233] Parsing AUX Fields: []
+W1216 01:43:46.439294 133642742584832 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1216 01:43:46.441244 133642742584832 make_examples_core.py:384] Task 0/4: Preparing inputs
+I1216 01:43:46.441995 133642742584832 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.448867 133642742584832 make_examples_core.py:384] Task 0/4: Common contigs are ['NC_032089.1', 'NC_032090.1', 'NC_032091.1', 'NC_032092.1', 'NC_032093.1', 'NC_032094.1', 'NC_032095.1', 'NC_032096.1']
+I1216 01:43:46.505406 133642742584832 make_examples_core.py:384] Task 0/4: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797385426.505819  312169 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+/tmp/Bazel.runfiles_kqiast_i/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1216 01:43:46.433324 136925440476672 make_examples_core.py:3855] model.example_info filename: /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.433866 136925440476672 make_examples_core.py:3859] Reading flags_for_calling from /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.434354 136925440476672 make_examples_core.py:3876] Flags for calling:
+call_small_model_examples: True
+pileup_image_height: 100
+pileup_image_width: 221
+small_model_indel_gq_threshold: 28
+small_model_snp_gq_threshold: 20
+small_model_vaf_context_window_size: 51
+track_ref_reads: True
+trained_small_model_path: /tmp/deepvariant-1.10.0/models/wgs_small/model.keras
+W1216 01:43:46.434483 136925440476672 make_examples_core.py:3890] Flag call_small_model_examples is specified in model.example_info.json [True] but overridden by command line with value [True]
+I1216 01:43:46.435703 136925440476672 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+W1216 01:43:46.435862 136925440476672 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I1216 01:43:46.438510 136925440476672 dv_utils.py:333] From /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 01:43:46.438925 136925440476672 make_examples_options.py:1233] Parsing AUX Fields: []
+W1216 01:43:46.439313 136925440476672 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1216 01:43:46.443510 136925440476672 make_examples_core.py:384] Task 1/4: Preparing inputs
+I1216 01:43:46.444596 136925440476672 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.451459 136925440476672 make_examples_core.py:384] Task 1/4: Common contigs are ['NC_032089.1', 'NC_032090.1', 'NC_032091.1', 'NC_032092.1', 'NC_032093.1', 'NC_032094.1', 'NC_032095.1', 'NC_032096.1']
+I1216 01:43:46.516402 136925440476672 make_examples_core.py:384] Task 1/4: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797385426.516883  312170 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+/tmp/Bazel.runfiles_stm7gol_/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1216 01:43:46.501918 133655217604096 make_examples_core.py:3855] model.example_info filename: /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.502457 133655217604096 make_examples_core.py:3859] Reading flags_for_calling from /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 01:43:46.502986 133655217604096 make_examples_core.py:3876] Flags for calling:
+call_small_model_examples: True
+pileup_image_height: 100
+pileup_image_width: 221
+small_model_indel_gq_threshold: 28
+small_model_snp_gq_threshold: 20
+small_model_vaf_context_window_size: 51
+track_ref_reads: True
+trained_small_model_path: /tmp/deepvariant-1.10.0/models/wgs_small/model.keras
+W1216 01:43:46.503135 133655217604096 make_examples_core.py:3890] Flag call_small_model_examples is specified in model.example_info.json [True] but overridden by command line with value [True]
+I1216 01:43:46.504582 133655217604096 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+W1216 01:43:46.504773 133655217604096 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I1216 01:43:46.507607 133655217604096 dv_utils.py:333] From /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 01:43:46.508193 133655217604096 make_examples_options.py:1233] Parsing AUX Fields: []
+W1216 01:43:46.508654 133655217604096 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1216 01:43:46.510665 133655217604096 make_examples_core.py:384] Task 2/4: Preparing inputs
+I1216 01:43:46.511692 133655217604096 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.519467 133655217604096 make_examples_core.py:384] Task 2/4: Common contigs are ['NC_032089.1', 'NC_032090.1', 'NC_032091.1', 'NC_032092.1', 'NC_032093.1', 'NC_032094.1', 'NC_032095.1', 'NC_032096.1']
+I1216 01:43:46.579597 133655217604096 make_examples_core.py:384] Task 2/4: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797385426.580061  312171 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+I1216 01:43:46.646681 140275706635776 make_examples_core.py:384] Task 3/4: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797385426.647228  312172 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+I1216 01:43:46.776113 140275706635776 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.676987 133642742584832 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.692505 136925440476672 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:46.717982 133655217604096 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:47.390350 140275706635776 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:47.390844 140275706635776 make_examples_core.py:384] Task 3/4: Writing gvcf records to /tmp/tmpzo4l38l3/gvcf.tfrecord-00003-of-00004.gz
+I1216 01:43:47.394311 140275706635776 make_examples_core.py:384] Task 3/4: Writing examples to /tmp/tmpzo4l38l3/make_examples.tfrecord-00003-of-00004.gz
+I1216 01:43:47.394466 140275706635776 make_examples_core.py:384] Task 3/4: Overhead for preparing inputs: 0 seconds
+I1216 01:43:47.366272 133642742584832 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:47.366773 133642742584832 make_examples_core.py:384] Task 0/4: Writing gvcf records to /tmp/tmpzo4l38l3/gvcf.tfrecord-00000-of-00004.gz
+I1216 01:43:47.370279 133642742584832 make_examples_core.py:384] Task 0/4: Writing examples to /tmp/tmpzo4l38l3/make_examples.tfrecord-00000-of-00004.gz
+I1216 01:43:47.370444 133642742584832 make_examples_core.py:384] Task 0/4: Overhead for preparing inputs: 0 seconds
+I1216 01:43:47.364338 136925440476672 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:47.364901 136925440476672 make_examples_core.py:384] Task 1/4: Writing gvcf records to /tmp/tmpzo4l38l3/gvcf.tfrecord-00001-of-00004.gz
+I1216 01:43:47.368474 136925440476672 make_examples_core.py:384] Task 1/4: Writing examples to /tmp/tmpzo4l38l3/make_examples.tfrecord-00001-of-00004.gz
+I1216 01:43:47.368620 136925440476672 make_examples_core.py:384] Task 1/4: Overhead for preparing inputs: 0 seconds
+I1216 01:43:47.362780 133655217604096 genomics_reader.py:223] Reading /kaggle/working/SRR1544616.bam with NativeSamReader
+I1216 01:43:47.363308 133655217604096 make_examples_core.py:384] Task 2/4: Writing gvcf records to /tmp/tmpzo4l38l3/gvcf.tfrecord-00002-of-00004.gz
+I1216 01:43:47.367141 133655217604096 make_examples_core.py:384] Task 2/4: Writing examples to /tmp/tmpzo4l38l3/make_examples.tfrecord-00002-of-00004.gz
+I1216 01:43:47.367357 133655217604096 make_examples_core.py:384] Task 2/4: Overhead for preparing inputs: 0 seconds
+I1216 01:43:48.485073 140275706635776 make_examples_core.py:384] Task 3/4: 29 candidates (27 examples) [1.09s elapsed]
+I1216 01:43:48.538293 136925440476672 make_examples_core.py:384] Task 1/4: 42 candidates (36 examples) [1.17s elapsed]
+I1216 01:43:48.499688 133655217604096 make_examples_core.py:384] Task 2/4: 52 candidates (46 examples) [1.13s elapsed]
+I1216 01:43:49.453853 133642742584832 make_examples_core.py:384] Task 0/4: 23 candidates (18 examples) [2.08s elapsed]
+I1216 01:48:02.295694 136925440476672 make_examples_core.py:384] Task 1/4: 2020 candidates (1773 examples) [253.76s elapsed]
+I1216 01:48:15.292275 133655217604096 make_examples_core.py:384] Task 2/4: 2003 candidates (1727 examples) [266.79s elapsed]
+I1216 01:48:25.778205 140275706635776 make_examples_core.py:384] Task 3/4: 2023 candidates (1726 examples) [277.29s elapsed]
+I1216 01:48:36.127666 133642742584832 make_examples_core.py:384] Task 0/4: 2003 candidates (1707 examples) [286.67s elapsed]
+I1216 01:51:53.631796 140275706635776 make_examples_core.py:384] Task 3/4: 4005 candidates (3487 examples) [207.85s elapsed]
+I1216 01:52:09.850725 136925440476672 make_examples_core.py:384] Task 1/4: 4006 candidates (3558 examples) [247.55s elapsed]
+I1216 01:52:15.876489 133642742584832 make_examples_core.py:384] Task 0/4: 4009 candidates (3481 examples) [219.75s elapsed]
+I1216 01:52:25.938768 133655217604096 make_examples_core.py:384] Task 2/4: 4002 candidates (3506 examples) [250.65s elapsed]
+I1216 01:56:00.916535 140275706635776 make_examples_core.py:384] Task 3/4: 6005 candidates (5273 examples) [247.28s elapsed]
+I1216 01:56:23.503075 133642742584832 make_examples_core.py:384] Task 0/4: 6001 candidates (5233 examples) [247.63s elapsed]
+I1216 01:56:31.433646 136925440476672 make_examples_core.py:384] Task 1/4: 6001 candidates (5273 examples) [261.58s elapsed]
+I1216 01:56:31.853449 133655217604096 make_examples_core.py:384] Task 2/4: 6014 candidates (5289 examples) [245.91s elapsed]
+I1216 02:00:52.998807 140275706635776 make_examples_core.py:384] Task 3/4: 8002 candidates (7102 examples) [292.08s elapsed]
+I1216 02:01:21.531446 133642742584832 make_examples_core.py:384] Task 0/4: 8002 candidates (7054 examples) [298.03s elapsed]
+I1216 02:01:28.261838 136925440476672 make_examples_core.py:384] Task 1/4: 8004 candidates (7104 examples) [296.83s elapsed]
+I1216 02:01:53.900567 133655217604096 make_examples_core.py:384] Task 2/4: 8006 candidates (7105 examples) [322.05s elapsed]
+I1216 02:04:42.889200 140275706635776 make_examples_core.py:384] Task 3/4: 10002 candidates (8838 examples) [229.89s elapsed]
+I1216 02:05:43.476063 136925440476672 make_examples_core.py:384] Task 1/4: 10004 candidates (8855 examples) [255.21s elapsed]
+I1216 02:05:46.433592 133655217604096 make_examples_core.py:384] Task 2/4: 10000 candidates (8851 examples) [232.53s elapsed]
+I1216 02:06:34.962126 133642742584832 make_examples_core.py:384] Task 0/4: 10007 candidates (8823 examples) [313.43s elapsed]
+I1216 02:08:43.366052 140275706635776 make_examples_core.py:384] Task 3/4: 12004 candidates (10639 examples) [240.48s elapsed]
+I1216 02:09:43.444854 133655217604096 make_examples_core.py:384] Task 2/4: 12001 candidates (10644 examples) [237.01s elapsed]
+I1216 02:09:54.508245 136925440476672 make_examples_core.py:384] Task 1/4: 12002 candidates (10666 examples) [251.03s elapsed]
+I1216 02:10:21.308536 133642742584832 make_examples_core.py:384] Task 0/4: 12011 candidates (10650 examples) [226.35s elapsed]
+I1216 02:13:30.368814 140275706635776 make_examples_core.py:384] Task 3/4: 14009 candidates (12171 examples) [287.00s elapsed]
+I1216 02:14:36.185545 136925440476672 make_examples_core.py:384] Task 1/4: 14015 candidates (12252 examples) [281.68s elapsed]
+I1216 02:15:15.532743 133655217604096 make_examples_core.py:384] Task 2/4: 14011 candidates (12197 examples) [332.09s elapsed]
+I1216 02:15:46.941111 133642742584832 make_examples_core.py:384] Task 0/4: 14002 candidates (12139 examples) [325.63s elapsed]
+I1216 02:17:52.689804 140275706635776 make_examples_core.py:384] Task 3/4: 16002 candidates (13959 examples) [262.32s elapsed]
+I1216 02:18:30.472705 136925440476672 make_examples_core.py:384] Task 1/4: 16009 candidates (14064 examples) [234.29s elapsed]
+I1216 02:18:54.784175 133655217604096 make_examples_core.py:384] Task 2/4: 16012 candidates (13953 examples) [219.25s elapsed]
+I1216 02:19:34.269176 133642742584832 make_examples_core.py:384] Task 0/4: 16014 candidates (13943 examples) [227.33s elapsed]
+I1216 02:22:53.206608 140275706635776 make_examples_core.py:384] Task 3/4: 18011 candidates (15840 examples) [300.52s elapsed]
+I1216 02:22:53.207611 136925440476672 make_examples_core.py:384] Task 1/4: 18000 candidates (15964 examples) [262.73s elapsed]
+I1216 02:23:31.263611 133655217604096 make_examples_core.py:384] Task 2/4: 18029 candidates (15857 examples) [276.48s elapsed]
+I1216 02:23:44.617674 133642742584832 make_examples_core.py:384] Task 0/4: 18034 candidates (15824 examples) [250.35s elapsed]
+I1216 02:27:27.675076 136925440476672 make_examples_core.py:384] Task 1/4: 20012 candidates (17831 examples) [274.47s elapsed]
+I1216 02:27:38.621566 140275706635776 make_examples_core.py:384] Task 3/4: 20002 candidates (17687 examples) [285.41s elapsed]
+I1216 02:27:44.407933 133655217604096 make_examples_core.py:384] Task 2/4: 20021 candidates (17713 examples) [253.14s elapsed]
+I1216 02:28:15.317652 133642742584832 make_examples_core.py:384] Task 0/4: 20002 candidates (17688 examples) [270.70s elapsed]
+I1216 02:30:33.752086 133655217604096 make_examples_core.py:384] Task 2/4: 22014 candidates (19470 examples) [169.34s elapsed]
+I1216 02:30:40.292159 136925440476672 make_examples_core.py:384] Task 1/4: 22012 candidates (19651 examples) [192.62s elapsed]
+I1216 02:30:42.111853 140275706635776 make_examples_core.py:384] Task 3/4: 22036 candidates (19520 examples) [183.49s elapsed]
+I1216 02:31:12.592084 133642742584832 make_examples_core.py:384] Task 0/4: 22003 candidates (19454 examples) [177.27s elapsed]
+I1216 02:33:39.331307 136925440476672 make_examples_core.py:384] Task 1/4: 24008 candidates (21432 examples) [179.04s elapsed]
+I1216 02:34:25.497765 140275706635776 make_examples_core.py:384] Task 3/4: 24011 candidates (21338 examples) [223.39s elapsed]
+I1216 02:34:33.476463 133655217604096 make_examples_core.py:384] Task 2/4: 24012 candidates (21287 examples) [239.72s elapsed]
+I1216 02:35:06.526394 133642742584832 make_examples_core.py:384] Task 0/4: 24001 candidates (21270 examples) [233.93s elapsed]
+I1216 02:37:38.493221 136925440476672 make_examples_core.py:384] Task 1/4: 26006 candidates (23090 examples) [239.16s elapsed]
+I1216 02:38:30.910579 140275706635776 make_examples_core.py:384] Task 3/4: 26012 candidates (23010 examples) [245.41s elapsed]
+I1216 02:38:50.936883 133655217604096 make_examples_core.py:384] Task 2/4: 26017 candidates (22880 examples) [257.46s elapsed]
+I1216 02:39:25.459664 133642742584832 make_examples_core.py:384] Task 0/4: 26003 candidates (22854 examples) [258.93s elapsed]
+I1216 02:41:23.225697 136925440476672 make_examples_core.py:384] Task 1/4: 28000 candidates (24853 examples) [224.73s elapsed]
+I1216 02:42:30.088556 133655217604096 make_examples_core.py:384] Task 2/4: 28003 candidates (24589 examples) [219.15s elapsed]
+I1216 02:42:41.159919 140275706635776 make_examples_core.py:384] Task 3/4: 28003 candidates (24730 examples) [250.25s elapsed]
+I1216 02:43:03.154303 133642742584832 make_examples_core.py:384] Task 0/4: 28001 candidates (24588 examples) [217.69s elapsed]
+I1216 02:45:10.482547 140275706635776 make_examples_core.py:384] Task 3/4: Writing example info to /tmp/tmpzo4l38l3/make_examples.tfrecord-00003-of-00004.gz.example_info.json
+I1216 02:45:10.482890 140275706635776 make_examples_core.py:3764] example_shape = [100, 221, 7]
+I1216 02:45:10.482988 140275706635776 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1216 02:45:10.484856 140275706635776 make_examples_core.py:384] Task 3/4: Summary stats:
+	28896 candidate variants found
+	25489 examples written
+	 4699 small model examples called
+I1216 02:45:10.989703 136925440476672 make_examples_core.py:384] Task 1/4: Writing example info to /tmp/tmpzo4l38l3/make_examples.tfrecord-00001-of-00004.gz.example_info.json
+I1216 02:45:10.990229 136925440476672 make_examples_core.py:3764] example_shape = [100, 221, 7]
+I1216 02:45:10.990419 136925440476672 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1216 02:45:10.991939 136925440476672 make_examples_core.py:384] Task 1/4: Summary stats:
+	29706 candidate variants found
+	26317 examples written
+	 4673 small model examples called
+I1216 02:45:14.339349 133642742584832 make_examples_core.py:384] Task 0/4: Writing example info to /tmp/tmpzo4l38l3/make_examples.tfrecord-00000-of-00004.gz.example_info.json
+I1216 02:45:14.339576 133642742584832 make_examples_core.py:3764] example_shape = [100, 221, 7]
+I1216 02:45:14.339713 133642742584832 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1216 02:45:14.340470 133642742584832 make_examples_core.py:384] Task 0/4: Summary stats:
+	28803 candidate variants found
+	25282 examples written
+	 4839 small model examples called
+I1216 02:45:20.121380 133655217604096 make_examples_core.py:384] Task 2/4: Writing example info to /tmp/tmpzo4l38l3/make_examples.tfrecord-00002-of-00004.gz.example_info.json
+I1216 02:45:20.122547 133655217604096 make_examples_core.py:3764] example_shape = [100, 221, 7]
+I1216 02:45:20.122740 133655217604096 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1216 02:45:20.125097 133655217604096 make_examples_core.py:384] Task 2/4: Summary stats:
+	29144 candidate variants found
+	25566 examples written
+	 4751 small model examples called
+
+real	61m42.091s
+user	239m21.315s
+sys	0m55.900s
+
+***** Running the command:*****
+time /tmp/deepvariant-1.10.0/bin/call_variants --outfile "/tmp/tmpzo4l38l3/call_variants_output.tfrecord.gz" --examples "/tmp/tmpzo4l38l3/make_examples.tfrecord@4.gz" --checkpoint "/tmp/deepvariant-1.10.0/models/wgs"
+
+I1216 02:45:28.361364 139555533768192 call_variants.py:1058] call_variants: env = {'PYTHONPATH': '/tmp/Bazel.runfiles_zvffb8et/runfiles:/tmp/Bazel.runfiles_zvffb8et/runfiles/com_google_protobuf/python:/tmp/Bazel.runfiles_zvffb8et/runfiles/absl_py:/tmp/Bazel.runfiles_zvffb8et/runfiles/bazel_tools:/tmp/Bazel.runfiles_zvffb8et/runfiles/com_google_deepvariant:/tmp/Bazel.runfiles_zvffb8et/runfiles/com_google_protobuf:/tmp/Bazel.runfiles_zvffb8et/runfiles/six_archive:/kaggle/lib/kagglegym:/kaggle/lib', 'RUNFILES_DIR': '/tmp/Bazel.runfiles_zvffb8et/runfiles', 'PYTHONSAFEPATH': '1', 'COLAB_WARMUP_DEFAULTS': '1', 'VM_GCE_METADATA_HOST': '169.254.169.254', 'LANGUAGE': 'en_US', 'MKL_THREADING_LAYER': 'GNU', 'KAGGLE_URL_BASE': 'https://api.kaggle.com', 'KAGGLE_KERNEL_RUN_TYPE': 'Batch', 'MPLBACKEND': 'module://matplotlib_inline.backend_inline', 'HOSTNAME': 'd2681f230651', 'COLAB_JUPYTER_ALLOW_ORIGIN_PAT': '^https://colab\\.(sandbox|research)\\.google\\.com$', 'SHLVL': '1', 'GIT_COMMIT': 'e1dbc17d22696985bdb211f21528cdaa04c319f5', 'HOME': '/root', 'OLDPWD': '/kaggle/working', 'TESSERACT_PATH': '/usr/bin/tesseract', 'COLAB_RELEASE_TAG': 'release-colab-external-images_20261027-060057_RC00', 'KAGGLE_DATA_PROXY_URL': 'https://dp.kaggle.net', 'PAGER': 'cat', 'TF_CPP_MIN_LOG_LEVEL': '2', 'ENV': '/root/.bashrc', 'BUILD_DATE': '20261117-122508', 'KAGGLE_GCP_ZONE': 'europe-west1-b', 'KAGGLE_CONTAINER_NAME': 'kaggle_EYgcpc555VBg78un3XJz8QOCvP0HK9dY3XBP6LlUM0-383420222-webtier', 'TF2_BEHAVIOR': '1', 'KAGGLE_GRPC_DATA_PROXY_URL': 'dp.kaggle.net:443', 'TPU_ML_PLATFORM': 'Tensorflow', 'UV_BUILD_CONSTRAINT': '', 'LAST_FORCED_REBUILD': '20261020', '_': '/tmp/deepvariant-1.10.0/bin/call_variants', 'TERM': 'xterm-color', 'TCLLIBPATH': '/usr/share/tcltk/tcllib1.21', 'COLAB_LANGUAGE_SERVER_PROXY': '/usr/colab/bin/language_service', 'UV_CONSTRAINT': '', 'PATH': '/tmp/dv_shim:/root/.local/share/mamba/envs/dv/bin:/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin', 'CLOUDSDK_CONFIG': '/content/.config', 'UV_INSTALL_DIR': '/usr/local/bin', 'COLAB_FILE_HANDLER_ADDR': 'localhost:3453', 'KMP_TARGET_PORT': '9000', 'TF_FORCE_GPU_ALLOW_GROWTH': 'true', 'LANG': 'en_US.UTF-8', 'PYTHONUSERBASE': '/root/.local', 'KAGGLE_KERNEL_INTEGRATIONS': '', 'DEBIAN_FRONTEND': 'noninteractive', 'SHELL': '/bin/bash', 'CLOUDSDK_PYTHON': 'python3', 'KAGGLE_DATA_PROXY_PROJECT': 'kaggle-161607', 'PYTHONUTF8': '1', 'COLAB_JUPYTER_IP': '127.0.0.1', 'COLAB_HUMAN_READABLE_NODE_LOGS': '1', 'COLAB_IMAGE_TYPE': 'cpu', 'KMP_LISTEN_PORT': '6000', 'GIT_PAGER': 'cat', 'KAGGLE_DATA_PROXY_TOKEN': 'eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.e68pLD8lbDVJ_LjD-F4BX5AY_RYi25HSe9cTK8XI-cQlE7LoDmqJrA.JfZx6F17WSlsNxSrVmZV-A.lcvWiMnkMWbWVyvF1P3A8ieiyZkVHo_dAAv_l22LnaynA8Hvhtn9GqZwtDiXq9RXhHzd6d3wf946GMSJy7rWsocBzblvixNL-izqHaUnB_02XHUZocwlKQtbcO_xC7m_eFYYWsJSIJ6IhD4Yad7m5tI9Bh9MZd4z3nUUkD4AqEzn9TssW8IO7udr0JwKFGSC1kh040D_97wWOK2CPe2WMENX0_ppsHySycscpBLEu2VHPRn6N0NYQSvc3Nez1XHtA-2RSORY1ZyxrD68dbZykJnppl8684kddAuA3IPaRjdvHgQeUOHNqISrqWojjhca.HI0TN7f8TvAa0lIWpwerPg', 'PWD': '/kaggle/working', 'CLICOLOR': '1', 'COLAB_KERNEL_MANAGER_PROXY_PORT': '6000', 'KAGGLE_USER_SECRETS_TOKEN': 'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..2672oP8kH5nf5aMxq29O0g.8jwC1Lljef7d75oq5N8QJ9uVJCffycEHmLu6-kW_7dEPcG3LPSNBJcaAun0omm5Ns02xCmK74dFSdLKw23wlfrUzVAYD0HdqP2ZGZI2_vUocxU0OuC8SXUnkjPuWCUzdQceHwAFifkditqEBA-tL7w.VLCgoofsG4991glfvB0K5w', 'LC_ALL': 'en_US.UTF-8', 'JPY_PARENT_PID': '8', 'PYDEVD_USE_FRAME_EVAL': 'NO', 'UV_BREAK_SYSTEM_PACKAGES': 'false', 'UV_SYSTEM_PYTHON': 'true', 'KAGGLE_API_V1_TOKEN': '/etc/secrets/kaggle/api-v1-token', 'KAGGLE_DOCKER_IMAGE': 'gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66'}
+INFO:tensorflow:Using MirroredStrategy with devices ('/job:localhost/replica:0/task:0/device:CPU:0',)
+I1216 02:45:28.364224 139555533768192 mirrored_strategy.py:423] Using MirroredStrategy with devices ('/job:localhost/replica:0/task:0/device:CPU:0',)
+I1216 02:45:28.396513 139555533768192 call_variants.py:783] Number of devices: 1
+I1216 02:45:28.475069 139555533768192 call_variants.py:835] Per-replica batch size is 1024. Global batch size is 1024.
+I1216 02:45:28.476499 139555533768192 call_variants.py:845] Use saved model: True
+I1216 02:45:28.477180 139555533768192 dv_utils.py:333] From /tmp/tmpzo4l38l3/make_examples.tfrecord-00000-of-00004.gz.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 02:45:46.669656 139555533768192 dv_utils.py:333] From /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1216 02:45:46.670249 139555533768192 call_variants.py:887] example_shape: [100, 221, 7]
+I1216 02:45:47.528924 139555533768192 call_variants.py:953] Total 1 writing processes started.
+I1216 02:46:21.390875 139555533768192 call_variants.py:1031] Predicted 1024 examples in 1 batches [3.306 sec per 100].
+I1216 03:05:05.284716 139555533768192 call_variants.py:1031] Predicted 52224 examples in 51 batches [2.217 sec per 100].
+I1216 03:23:49.297864 139555533768192 call_variants.py:1031] Predicted 102654 examples in 101 batches [2.223 sec per 100].
+I1216 03:23:49.335937 139555533768192 call_variants.py:597] Wrote 102654 examples over 101 batches. Closing writer.
+I1216 03:23:49.414391 139555533768192 call_variants.py:1107] Complete: call_variants.
+
+real	38m30.619s
+user	128m14.430s
+sys	18m40.648s
+
+***** Running the command:*****
+time /tmp/deepvariant-1.10.0/bin/postprocess_variants --ref "/kaggle/working/ref/calb.fa" --infile "/tmp/tmpzo4l38l3/call_variants_output.tfrecord.gz" --outfile "/kaggle/working/SRR1544616.deepvariant.vcf.gz" --cpus "4" --checkpoint_json "/tmp/deepvariant-1.10.0/models/wgs/model.example_info.json" --small_model_cvo_records "/tmp/tmpzo4l38l3/make_examples_call_variant_outputs.tfrecord@4.gz" --gvcf_outfile "/kaggle/working/SRR1544616.deepvariant.gvcf.gz" --nonvariant_site_tfrecord_path "/tmp/tmpzo4l38l3/gvcf.tfrecord@4.gz"
+
+I1216 03:24:03.846115 135167020041728 postprocess_variants.py:2197] Reading flags_for_postprocessing from /tmp/deepvariant-1.10.0/models/wgs/model.example_info.json
+I1216 03:24:03.985121 135167020041728 postprocess_variants.py:1659] Using sample name from call_variants output. Sample name: default
+I1216 03:24:04.021731 135167020041728 postprocess_variants.py:1921] Running postprocess_variants with parallelism using 4 CPUs over 4 partitions.
+I1216 03:24:05.286236 135167020041728 postprocess_variants.py:1525] Processing region NC_032090.1:0-NC_032090.1:2231883
+I1216 03:24:05.287070 135167020041728 postprocess_variants.py:1532] CVO sorting took 0.020273900032043456 minutes
+I1216 03:24:05.289398 135167020041728 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I1216 03:24:05.289698 135167020041728 postprocess_variants.py:1544] Processed 19159 variants.
+I1216 03:24:05.289989 135167020041728 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.020323073863983153 minutes
+I1216 03:24:05.378883 135167020041728 postprocess_variants.py:1525] Processing region NC_032089.1:0-NC_032089.1:3188341
+I1216 03:24:05.379740 135167020041728 postprocess_variants.py:1532] CVO sorting took 0.02184123992919922 minutes
+I1216 03:24:05.382204 135167020041728 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I1216 03:24:05.382596 135167020041728 postprocess_variants.py:1544] Processed 27528 variants.
+I1216 03:24:05.382903 135167020041728 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.021894395351409912 minutes
+I1216 03:24:05.475112 135167020041728 postprocess_variants.py:1525] Processing region NC_032091.1:0-NC_032093.1:1190845
+I1216 03:24:05.476016 135167020041728 postprocess_variants.py:1532] CVO sorting took 0.02336670955022176 minutes
+I1216 03:24:05.477914 135167020041728 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I1216 03:24:05.478174 135167020041728 postprocess_variants.py:1544] Processed 35651 variants.
+I1216 03:24:05.478360 135167020041728 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.023406330744425455 minutes
+I1216 03:24:05.515098 135167020041728 postprocess_variants.py:1525] Processing region NC_032094.1:0-NC_032096.1:2286237
+I1216 03:24:05.515996 135167020041728 postprocess_variants.py:1532] CVO sorting took 0.02398521105448405 minutes
+I1216 03:24:05.517951 135167020041728 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I1216 03:24:05.518249 135167020041728 postprocess_variants.py:1544] Processed 39278 variants.
+I1216 03:24:05.518483 135167020041728 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.02402728796005249 minutes
+I1216 03:24:14.000045 135167020041728 postprocess_variants.py:1869] VCF and gVCF creation took 0.14516356388727825 minutes.
+I1216 03:24:17.242709 135167020041728 postprocess_variants.py:1869] VCF and gVCF creation took 0.19765913486480713 minutes.
+I1216 03:24:18.791971 135167020041728 postprocess_variants.py:1869] VCF and gVCF creation took 0.22122000853220622 minutes.
+I1216 03:24:19.172075 135167020041728 postprocess_variants.py:1869] VCF and gVCF creation took 0.2282257119814555 minutes.
+Checking the headers of 4 files.
+Done, the headers are compatible.
+Checking the headers of 4 files.
+Done, the headers are compatible.
+I1216 03:24:19.560088 135167020041728 postprocess_variants.py:2368] Indexing VCF and gVCF took 0.004850705464680989 minutes.
+
+real	0m27.409s
+user	0m57.151s
+sys	0m3.338s

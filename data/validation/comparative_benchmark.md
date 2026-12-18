@@ -71,9 +71,18 @@ FUNGAR loci across 8 isolates: 43; shared with mycoamr panel calls: 39; of the s
 | SRR1554184 | 5 | 5 | 1 | 1 | 0 |
 | SRR1554289 | 4 | 4 | 1 | 0 | 1 |
 
-## C. DeepVariant smoke concordance (SRR1544616, PASS sites)
+## C. DeepVariant concordance, four batch4 isolates (PASS sites)
 
-Shared PASS sites: 19384. GT exact agreement 0.930; DeepVariant posterior MAP vs bcftools GT 0.991; ECE vs bcftools GT 0.006. Caller agreement on shared sites, not accuracy against truth. The 4-isolate DeepVariant batch is still pending re-run; this is the single completed smoke isolate.
+Smoke isolate SRR1544616 alone: shared PASS sites 19384. GT exact agreement 0.930; DeepVariant posterior MAP vs bcftools GT 0.991; ECE vs bcftools GT 0.006. Caller agreement on shared sites, not accuracy against truth.
+
+The completed four-isolate batch (`mycoamr-deepvariant-batch4-orthogonal-calling`, COMPLETE; its SRR1544616 VCF is byte-identical to the smoke run) scored the same way against the bcftools primary (`data/batch4/vcf/`):
+
+| isolate | shared PASS sites | GT agreement | posterior MAP vs bcftools GT | ECE |
+|---|---:|---:|---:|---:|
+| SRR1542425 | 9442 | 0.860 | 0.985 | 0.011 |
+| SRR1544598 | 12538 | 0.886 | 0.983 | 0.009 |
+| SRR1544616 | 19384 | 0.930 | 0.991 | 0.006 |
+| SRR1544621 | 40447 | 0.975 | 0.993 | 0.003 |
 
 ## D. Truth-set ablation (18 labelled combinations)
 
