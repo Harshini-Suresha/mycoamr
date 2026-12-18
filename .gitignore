@@ -50,3 +50,7 @@ data/reference/calb.fa.sa
 # despite the *.tsv rule above: ANALYSIS_PLAN.md pins its SHA-256, so the
 # evidence has to travel with the plan.
 !data/validation/serial_cohort_sweep/*.tsv
+
+# Per-observation rows behind the buffered-prevalence analysis. Tracked
+# despite the *.tsv rule: the aggregate is only checkable against the rows.
+!data/validation/buffered_prevalence_observations.tsv

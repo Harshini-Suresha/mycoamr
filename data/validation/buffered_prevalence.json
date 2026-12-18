@@ -1,0 +1,224 @@
+{
+  "generated_from_vcfs": 191,
+  "isolates_with_matches": 157,
+  "observations_total": 285,
+  "thresholds": {
+    "wild_type_copy_remains_at_or_below": 0.1,
+    "no_wild_type_copy_at_or_above": 0.9
+  },
+  "states": {
+    "wild_type_copy_remains": 121,
+    "uncertain": 44,
+    "no_wild_type_copy": 120
+  },
+  "share": {
+    "wild_type_copy_remains": 0.4245614035087719,
+    "uncertain": 0.1543859649122807,
+    "no_wild_type_copy": 0.42105263157894735
+  },
+  "by_gene": {
+    "ERG11": {
+      "wild_type_copy_remains": 121,
+      "uncertain": 44,
+      "no_wild_type_copy": 120
+    }
+  },
+  "by_drug": {
+    "Clotrimazole": {
+      "uncertain": 14,
+      "wild_type_copy_remains": 77,
+      "no_wild_type_copy": 90
+    },
+    "Fluconazole": {
+      "wild_type_copy_remains": 121,
+      "uncertain": 44,
+      "no_wild_type_copy": 120
+    },
+    "Isavuconazole": {
+      "uncertain": 28,
+      "wild_type_copy_remains": 106,
+      "no_wild_type_copy": 103
+    },
+    "Itraconazole": {
+      "wild_type_copy_remains": 118,
+      "uncertain": 38,
+      "no_wild_type_copy": 118
+    },
+    "Ketoconazole": {
+      "uncertain": 3,
+      "wild_type_copy_remains": 37,
+      "no_wild_type_copy": 33
+    },
+    "Posaconazole": {
+      "uncertain": 29,
+      "wild_type_copy_remains": 110,
+      "no_wild_type_copy": 106
+    },
+    "Voriconazole": {
+      "wild_type_copy_remains": 118,
+      "uncertain": 38,
+      "no_wild_type_copy": 118
+    }
+  },
+  "by_source": {
+    "data/batch4/vcf": {
+      "no_wild_type_copy": 3,
+      "wild_type_copy_remains": 3
+    },
+    "data/coste2007/vcf": {
+      "no_wild_type_copy": 12,
+      "uncertain": 8
+    },
+    "data/kaggle_downloads/matched_b2/vcf": {
+      "no_wild_type_copy": 19
+    },
+    "data/kaggle_downloads/matched_b2repair/vcf": {
+      "no_wild_type_copy": 2
+    },
+    "data/kaggle_downloads/matched_b3/vcf": {
+      "no_wild_type_copy": 10,
+      "wild_type_copy_remains": 1
+    },
+    "data/kaggle_downloads/matched_b3repair/vcf": {
+      "no_wild_type_copy": 6
+    },
+    "data/kaggle_downloads/scott_call_1_repair/scott_call": {
+      "wild_type_copy_remains": 2
+    },
+    "data/kaggle_downloads/scott_full1/scott_call": {
+      "no_wild_type_copy": 5,
+      "wild_type_copy_remains": 8,
+      "uncertain": 4
+    },
+    "data/kaggle_downloads/scott_full2/scott_call": {
+      "wild_type_copy_remains": 12,
+      "no_wild_type_copy": 2
+    },
+    "data/kaggle_downloads/scott_full3/scott_call": {
+      "wild_type_copy_remains": 13
+    },
+    "data/kaggle_downloads/scott_full4/scott_call": {
+      "wild_type_copy_remains": 14,
+      "uncertain": 3,
+      "no_wild_type_copy": 2
+    },
+    "data/kaggle_downloads/scott_full5/scott_call": {
+      "wild_type_copy_remains": 11,
+      "uncertain": 7,
+      "no_wild_type_copy": 2
+    },
+    "data/kaggle_downloads/scott_full6/scott_call": {
+      "wild_type_copy_remains": 9,
+      "no_wild_type_copy": 3
+    },
+    "data/kaggle_downloads/scott_repair2/scott_call": {
+      "no_wild_type_copy": 1,
+      "uncertain": 2
+    },
+    "data/matched_substitution/vcf": {
+      "no_wild_type_copy": 20,
+      "wild_type_copy_remains": 1
+    },
+    "data/mctaggart2020/vcf": {
+      "wild_type_copy_remains": 5,
+      "uncertain": 3,
+      "no_wild_type_copy": 2
+    },
+    "data/scott2026/calling/results": {
+      "no_wild_type_copy": 9,
+      "wild_type_copy_remains": 24,
+      "uncertain": 14
+    },
+    "data/validation/kaggle_batch1/vcf": {
+      "no_wild_type_copy": 1
+    },
+    "data/validation/kaggle_batch2/vcf": {
+      "wild_type_copy_remains": 7,
+      "no_wild_type_copy": 9,
+      "uncertain": 3
+    },
+    "data/validation/kaggle_batch3/vcf": {
+      "wild_type_copy_remains": 8,
+      "no_wild_type_copy": 10
+    },
+    "data/validation/kaggle_repair2/vcf": {
+      "no_wild_type_copy": 2,
+      "wild_type_copy_remains": 1
+    },
+    "data/validation/sc5314/align": {
+      "wild_type_copy_remains": 2
+    }
+  },
+  "by_evidence_strength": {
+    "1": {
+      "no_wild_type_copy": 27,
+      "wild_type_copy_remains": 2,
+      "uncertain": 2
+    },
+    "2": {
+      "uncertain": 2,
+      "wild_type_copy_remains": 10,
+      "no_wild_type_copy": 39
+    },
+    "3": {
+      "uncertain": 10,
+      "wild_type_copy_remains": 38,
+      "no_wild_type_copy": 21
+    },
+    "8": {
+      "wild_type_copy_remains": 71,
+      "no_wild_type_copy": 33,
+      "uncertain": 30
+    }
+  },
+  "strong_evidence_only": {
+    "definition": "FungAMR resistance-direction record of strength <= 2",
+    "observations": 82,
+    "states": {
+      "uncertain": 4,
+      "wild_type_copy_remains": 12,
+      "no_wild_type_copy": 66
+    },
+    "share": {
+      "uncertain": 0.04878048780487805,
+      "wild_type_copy_remains": 0.14634146341463414,
+      "no_wild_type_copy": 0.8048780487804879
+    }
+  },
+  "evidence_trend": {
+    "n_observations": 285,
+    "n_isolates": 157,
+    "rho": 0.30059479710878473,
+    "cluster_bootstrap_ci": [
+      0.19517422930303244,
+      0.4035760109807907
+    ],
+    "cluster_permutation_p": 0.0001999600079984003,
+    "seeds": {
+      "bootstrap": 0,
+      "permutation": 1
+    },
+    "reading": "Positive rho means a wild-type copy remains MORE often where the FungAMR evidence is WEAKER (strength 8 = weakest). Confound, stated because it cannot be removed with these data: evidence strength is not independent of study design -- strongly evidenced mutations were largely characterised in resistant clinical isolates, which are selected for homozygosity, while weakly evidenced ones are common polymorphisms seen in carriage surveys. Part of the gradient therefore reflects which isolates each class was discovered in, not biology alone."
+  },
+  "zygosity_selected_sets": {
+    "data/matched_substitution/vcf": {
+      "no_wild_type_copy": 20,
+      "wild_type_copy_remains": 1
+    }
+  },
+  "excluding_zygosity_selected": {
+    "observations": 264,
+    "states": {
+      "wild_type_copy_remains": 120,
+      "uncertain": 44,
+      "no_wild_type_copy": 100
+    },
+    "share": {
+      "wild_type_copy_remains": 0.45454545454545453,
+      "uncertain": 0.16666666666666666,
+      "no_wild_type_copy": 0.3787878787878788
+    }
+  },
+  "failed": [],
+  "caveat": "Descriptive and post hoc; not a pre-registered endpoint. 'A wild-type copy remains' is a genotype statement, not a claim of phenotypic susceptibility: that inference is the buffering thesis, which this project reports as unvalidated at the serial endpoint. The finding is that presence-based annotation cannot express the distinction, and that it is common."
+}
