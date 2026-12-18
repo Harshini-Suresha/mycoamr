@@ -63,9 +63,14 @@ Availability: MIT-licensed code and supplementary artifacts at
 https://github.com/Harshini-Suresha/mycoamr; submitted version archived at doi:10.5281/zenodo.25265236. Contact: Harshini Suresha, King's College London
 harshinisuresha7@gmail.com.
 
-Declarations: funding [PENDING]; competing interests [PENDING];
-author contributions [PENDING]. [Author to confirm KCL Read-and-Publish
-APC eligibility before submitting.]
+Declarations: no specific funding was received for this work; the
+author declares no competing interests; H.S. is the sole author
+(conceived and designed the study, developed the software, performed
+the analyses, interpreted the results, and wrote the manuscript).
+[Author to confirm KCL Read-and-Publish APC eligibility before
+submitting.]
 
 Yours faithfully,
-[PENDING: author signature block]
+Harshini Suresha
+King's College London
+harshinisuresha7@gmail.com
