@@ -379,6 +379,51 @@ posterior's MAP matches the bcftools GT at 98.3–99.3% across the four
 differ because DeepVariant was called from full-length FASTQs while
 the bcftools primary used the 7M-pair capped reads.
 
+**The union denominator, and what the shared-site rate hides.** Because
+the shared-site rate omits the majority of the disagreement, it is
+reported here beside a union rate that counts a site reported by only one
+caller as a disagreement about whether a variant is present at all
+(`examples/orthogonal_union_concordance.py`). Genome-wide across the four
+isolates, bcftools and FreeBayes agree on 99.848% of shared sites but
+only **53.9% of the union**, the shared sites being 54.0% of it; against
+DeepVariant the union rates are 18.4% and 15.4%, because DeepVariant
+reports far fewer PASS variants on this genome (14,722 against 108,233
+bcftools sites in SRR1542425) and the union is dominated by sites it does
+not call. On the seven panel-interval isolates the pattern repeats:
+99.5–99.6% on shared sites against 51.5–76.3% on the union. Caller
+concordance on this material is therefore high *given* that two callers
+both report a site and modest over the set of sites either reports, and
+only the second statement constrains how many variants a pipeline might
+be missing. Neither is accuracy against truth.
+
+Comparing callers consistently required dropping explicit reference
+calls, which the callers emit unevenly: bcftools and GATK report variant
+sites only, FreeBayes emits 19,396 reference calls among 117,586 records
+in SRR1542425, and DeepVariant emits 24,360 RefCall and 80,635 NoCall
+records against 14,722 PASS variants. Treating a reference call as a
+reported variant turns one caller's "no variant here" into a genotype
+disagreement with another's heterozygous call; excluding them raises the
+bcftools/FreeBayes shared-site figure from the 99.765% previously
+reported to 99.848%, and is the reason the DeepVariant shared-site rates
+quoted above are not lower still.
+
+**Caller disagreement concentrates where the posterior is least
+confident.** Grouping sites by how many of the three callers reported
+them and taking the mean maximum posterior probability over the three
+diploid states, computed from the primary caller's read counts, gives
+0.9585 for sites one caller reported, 0.9833 for two and 0.9921 for all
+three (genome-wide, 116,194 / 222,933 / 67,019 sites). The seven
+panel-interval isolates reproduce the ordering independently: 0.9471,
+0.9706 and 0.9817 (626 / 1,370 / 3,773 sites). The uncertainty the
+library reports is therefore not decorative — it is low exactly where
+independent callers fail to corroborate a site — and the caller-only
+sites excluded from the shared-site rate are a population the posterior
+already marks as doubtful rather than a hidden error rate. These seven
+isolates span 3.4–13.5 heterozygous sites per kb within the panel
+intervals, a four-fold range, addressing the heterozygosity-span
+requirement the four genome-wide isolates (4.6–7.0 het/kb) do not meet
+on their own.
+
 ### Zygosity at a single locus
 
 Coste et al. 2007 group C provides a within-locus control: three isolates

@@ -371,3 +371,48 @@ naive per-observation permutation (p = 5e-05) is not the number reported.
 step 1: zygosity and resistance annotation are analysed together
 throughout `data/validation`. That is precisely why it is registered here
 as descriptive rather than as a test.
+
+## Orthogonal concordance: union denominator and reference-call handling (recorded 2026-12-18, after execution)
+
+**Corrects a previously reported figure and adds a denominator.** Not an
+endpoint, not pre-registered, and it changes no endpoint, threshold or
+exclusion. Recorded because a published number moves.
+
+**The denominator.** Caller concordance was reported as agreement on
+shared sites only, with the limitation stated in the text and in
+`ROADMAP.md`. On the four genome-wide isolates, shared sites are 54.0% of
+the bcftools/FreeBayes union, so the reported rate described rather less
+than half of the comparison and excluded the majority of the
+disagreement. Concordance is now reported over the union as well, where a
+site only one caller reports counts as a disagreement about whether a
+variant is present: 53.9% genome-wide, and 51.5-76.3% across the seven
+panel-interval isolates. Both rates are reported; neither is accuracy
+against truth.
+
+**The correction.** Comparing callers consistently required dropping
+explicit reference calls, which the callers emit unevenly: bcftools and
+GATK report variant sites only, FreeBayes emits 19,396 reference calls
+among 117,586 records in SRR1542425, and DeepVariant emits 24,360
+RefCall and 80,635 NoCall records against 14,722 PASS variants. The
+earlier figures counted a 0/0 as a reported variant, which turns one
+caller's "no variant here" into a genotype disagreement with another's
+heterozygous call. Excluding reference calls moves the bcftools/FreeBayes
+shared-site agreement from **99.765% to 99.848%**, and matters far more
+for DeepVariant: computed the old way its shared-site agreement with
+bcftools is 58.7-66.5%, and computed consistently it is 93.4-94.5%. The
+earlier figure understated DeepVariant substantially, and the manuscript
+is corrected accordingly.
+
+**What was added, not corrected.** Sites grouped by how many of the three
+callers reported them have mean maximum posterior 0.9585, 0.9833 and
+0.9921 for one, two and three callers genome-wide, with the panel set
+reproducing the ordering (0.9471, 0.9706, 0.9817). This is descriptive
+and post hoc. It is reported because it bears on whether the
+caller-only sites excluded from the shared-site rate are a hidden error
+population or one the posterior already flags; the ordering says the
+latter. It is not a test and enters no multiplicity family.
+
+Reproducer: `examples/orthogonal_union_concordance.py`, run once per
+scope (`--label genome_wide` and `--label panel`, the latter with
+`--denominator-bp 88413`, because dividing a panel-restricted het count
+by the genome length understates density about 160-fold).

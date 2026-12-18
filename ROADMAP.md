@@ -231,11 +231,26 @@ inspected, but was not prospectively preregistered.
       matched-position test is positive (Prediction 3). The same unchanged
       controls must be re-run on the frozen A partition once the 90-run atlas
       is merged.
-- [ ] Complete orthogonal-caller validation across isolates spanning the
-      heterozygosity range. Concordance figures are caller agreement on
-      shared sites only (caller-only sites are neither agreement nor
-      error); they do not estimate accuracy against truth and must not
-      be cited as such.
+- [x] Complete orthogonal-caller validation across isolates spanning the
+      heterozygosity range. Done 2026-12-18
+      (`examples/orthogonal_union_concordance.py`,
+      `data/validation/orthogonal_union_concordance_{genome_wide,panel}.md`).
+      Concordance is now reported over the **union** of sites beside the
+      shared-site rate, so a site only one caller reports counts as a
+      disagreement about whether a variant is present: genome-wide
+      bcftools/FreeBayes 99.848% on shared sites but 53.9% on the union,
+      and 51.5-76.3% on the union across the seven panel-interval
+      isolates. Those seven span 3.4-13.5 het/kb within the panel
+      intervals (four-fold), which the four genome-wide isolates
+      (4.6-7.0) do not. Comparison required dropping explicit reference
+      calls, emitted unevenly by the callers. Caller disagreement
+      concentrates where the posterior is least confident (mean max
+      posterior 0.9585 / 0.9833 / 0.9921 for sites reported by one, two
+      and three callers; the panel set reproduces the ordering), so the
+      caller-only sites are a population the posterior already marks as
+      doubtful. **Still not accuracy against truth, and still must not be
+      cited as such**; the truth-set evaluation remains the separate
+      measurement.
 - [x] Run the synthetic LOH calibration grid for known tract lengths and
       heterozygosity densities, and the read calibration grid across allele
       fractions and depths. Five of six planted LOH tracts were detected with

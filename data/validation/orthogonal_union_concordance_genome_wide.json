@@ -1,0 +1,550 @@
+{
+  "caveat": "Caller agreement is agreement, not accuracy against truth; the truth-set evaluation is separate. The union rate counts a site reported by only one caller as a disagreement about whether a variant is present, which is what the shared-site rate omits. Neither rate should be cited as an error rate for mycoamr: both describe the callers that supply its input.",
+  "confidence_by_consensus_level": {
+    "1": {
+      "mean_confidence": 0.958495808137303,
+      "n": 116194
+    },
+    "2": {
+      "mean_confidence": 0.9832772666417292,
+      "n": 222933
+    },
+    "3": {
+      "mean_confidence": 0.9920769375014334,
+      "n": 67019
+    }
+  },
+  "denominator_bp": 14282666,
+  "heterozygosity_range_het_per_kb": {
+    "fold": 1.5434119108602629,
+    "max": 7.045743420731116,
+    "max_run": "SRR1542425",
+    "min": 4.565044089107734,
+    "min_run": "SRR1544621"
+  },
+  "isolates": 4,
+  "label": "genome_wide",
+  "per_isolate": {
+    "SRR1542425": {
+      "by_consensus_level": {
+        "1": {
+          "mean_confidence": 0.9658609857431406,
+          "median_depth": 54.0,
+          "n": 32932,
+          "share_af_mid_band": 0.8925665006680432,
+          "share_confidence_below_0.9": 0.10785861775780396,
+          "share_depth_below_10": 0.009200777359407263
+        },
+        "2": {
+          "mean_confidence": 0.9913662633552824,
+          "median_depth": 59,
+          "n": 68083,
+          "share_af_mid_band": 0.9553633065522965,
+          "share_confidence_below_0.9": 0.02702583611180471,
+          "share_depth_below_10": 0.00577236608257568
+        },
+        "3": {
+          "mean_confidence": 0.9895669622803769,
+          "median_depth": 58.0,
+          "n": 7218,
+          "share_af_mid_band": 0.35051260737046275,
+          "share_confidence_below_0.9": 0.031449154890551397,
+          "share_depth_below_10": 0.029232474369631476
+        }
+      },
+      "callers": [
+        "deepvariant",
+        "freebayes",
+        "primary"
+      ],
+      "comparisons": {
+        "deepvariant_vs_freebayes": {
+          "agree_on_shared": 6338,
+          "exact_rate_shared": 0.8685761271755515,
+          "exact_rate_union": 0.06001041518723666,
+          "only_first": 7425,
+          "only_second": 90893,
+          "shared": 7297,
+          "shared_share_of_union": 0.06909056478719879,
+          "sites_first": 14722,
+          "sites_second": 98190,
+          "union": 105615
+        },
+        "deepvariant_vs_freebayes_posterior": {
+          "ece_vs_other_gt": 0.011147163261248507,
+          "gt_agreement": 0.8686951754385965,
+          "map_agreement": 0.9860197368421053,
+          "map_vs_other_gt": 0.9842379385964912,
+          "mean_confidence": 0.9928745181800952,
+          "mean_prob_on_other_gt": 0.981285336519594,
+          "n_scored": 7296,
+          "n_shared": 7297,
+          "threshold_classified": 6885,
+          "threshold_unknown_rate": 0.05633223684210531,
+          "threshold_vs_other_gt": 0.9882352941176471
+        },
+        "deepvariant_vs_primary": {
+          "agree_on_shared": 8644,
+          "exact_rate_shared": 0.8573695695298552,
+          "exact_rate_union": 0.0765816448574947,
+          "only_first": 4640,
+          "only_second": 98151,
+          "shared": 10082,
+          "shared_share_of_union": 0.08932162696127506,
+          "sites_first": 14722,
+          "sites_second": 108233,
+          "union": 112873
+        },
+        "deepvariant_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.021967801454411982,
+          "gt_agreement": 0.8580504268413738,
+          "map_agreement": 0.96416517768513,
+          "map_vs_other_gt": 0.970915227317848,
+          "mean_confidence": 0.9911224089382759,
+          "mean_prob_on_other_gt": 0.9676051049192704,
+          "n_scored": 10074,
+          "n_shared": 10082,
+          "threshold_classified": 9266,
+          "threshold_unknown_rate": 0.08020647210641252,
+          "threshold_vs_other_gt": 0.9780919490610835
+        },
+        "freebayes_vs_primary": {
+          "agree_on_shared": 72380,
+          "exact_rate_shared": 0.9992131093225838,
+          "exact_rate_union": 0.5402056931321183,
+          "only_first": 25753,
+          "only_second": 35796,
+          "shared": 72437,
+          "shared_share_of_union": 0.5406311107130596,
+          "sites_first": 98190,
+          "sites_second": 108233,
+          "union": 133986
+        },
+        "freebayes_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.005402020156698846,
+          "gt_agreement": 0.9992130441385595,
+          "map_agreement": 0.9901975673399511,
+          "map_vs_other_gt": 0.9886512681034364,
+          "mean_confidence": 0.9940532882601352,
+          "mean_prob_on_other_gt": 0.9872817020769444,
+          "n_scored": 72431,
+          "n_shared": 72437,
+          "threshold_classified": 71670,
+          "threshold_unknown_rate": 0.010506551062390401,
+          "threshold_vs_other_gt": 0.9987581972931492
+        }
+      },
+      "het_per_kb": 7.045743420731116,
+      "heterozygous_sites_primary": 100632,
+      "non_variant_records_excluded": {
+        "deepvariant": 104995,
+        "freebayes": 19396,
+        "primary": 0
+      },
+      "sites_per_caller": {
+        "deepvariant": 14722,
+        "freebayes": 98190,
+        "primary": 108233
+      }
+    },
+    "SRR1544598": {
+      "by_consensus_level": {
+        "1": {
+          "mean_confidence": 0.956086345289281,
+          "median_depth": 52,
+          "n": 30697,
+          "share_af_mid_band": 0.8523959996090823,
+          "share_confidence_below_0.9": 0.13838485845522364,
+          "share_depth_below_10": 0.009935824347656122
+        },
+        "2": {
+          "mean_confidence": 0.9802611471382999,
+          "median_depth": 59,
+          "n": 63673,
+          "share_af_mid_band": 0.912333328098252,
+          "share_confidence_below_0.9": 0.061360388233631206,
+          "share_depth_below_10": 0.0065962024720054024
+        },
+        "3": {
+          "mean_confidence": 0.9839832687320463,
+          "median_depth": 56.0,
+          "n": 9996,
+          "share_af_mid_band": 0.4170668267306923,
+          "share_confidence_below_0.9": 0.0509203681472589,
+          "share_depth_below_10": 0.025910364145658265
+        }
+      },
+      "callers": [
+        "deepvariant",
+        "freebayes",
+        "primary"
+      ],
+      "comparisons": {
+        "deepvariant_vs_freebayes": {
+          "agree_on_shared": 9013,
+          "exact_rate_shared": 0.8945017864231838,
+          "exact_rate_union": 0.0868463398888043,
+          "only_first": 8474,
+          "only_second": 85231,
+          "shared": 10076,
+          "shared_share_of_union": 0.09708906254516722,
+          "sites_first": 18550,
+          "sites_second": 95307,
+          "union": 103781
+        },
+        "deepvariant_vs_freebayes_posterior": {
+          "ece_vs_other_gt": 0.008520053974187933,
+          "gt_agreement": 0.894590570719603,
+          "map_agreement": 0.9831265508684863,
+          "map_vs_other_gt": 0.9824317617866005,
+          "mean_confidence": 0.9872077273255495,
+          "mean_prob_on_other_gt": 0.9759703175735155,
+          "n_scored": 10075,
+          "n_shared": 10076,
+          "threshold_classified": 9588,
+          "threshold_unknown_rate": 0.04833746898263025,
+          "threshold_vs_other_gt": 0.9919691280767626
+        },
+        "deepvariant_vs_primary": {
+          "agree_on_shared": 11697,
+          "exact_rate_shared": 0.8817277250113071,
+          "exact_rate_union": 0.10667578659370724,
+          "only_first": 5284,
+          "only_second": 91100,
+          "shared": 13266,
+          "shared_share_of_union": 0.12098495212038304,
+          "sites_first": 18550,
+          "sites_second": 104366,
+          "union": 109650
+        },
+        "deepvariant_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.015947784376592555,
+          "gt_agreement": 0.8824594492644285,
+          "map_agreement": 0.9648434552998868,
+          "map_vs_other_gt": 0.973217653715579,
+          "mean_confidence": 0.9867758452276272,
+          "mean_prob_on_other_gt": 0.9676338215211435,
+          "n_scored": 13255,
+          "n_shared": 13266,
+          "threshold_classified": 12367,
+          "threshold_unknown_rate": 0.06699358732553751,
+          "threshold_vs_other_gt": 0.9844748119996766
+        },
+        "freebayes_vs_primary": {
+          "agree_on_shared": 70256,
+          "exact_rate_shared": 0.9979687211466072,
+          "exact_rate_union": 0.5434658167922397,
+          "only_first": 24908,
+          "only_second": 33967,
+          "shared": 70399,
+          "shared_share_of_union": 0.5445719943685505,
+          "sites_first": 95307,
+          "sites_second": 104366,
+          "union": 129274
+        },
+        "freebayes_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.005849842129906739,
+          "gt_agreement": 0.9979685768673466,
+          "map_agreement": 0.9814330766826718,
+          "map_vs_other_gt": 0.9799556780407421,
+          "mean_confidence": 0.9849662292349954,
+          "mean_prob_on_other_gt": 0.9735646608598685,
+          "n_scored": 70394,
+          "n_shared": 70399,
+          "threshold_classified": 69138,
+          "threshold_unknown_rate": 0.017842429752535693,
+          "threshold_vs_other_gt": 0.9982209494055367
+        }
+      },
+      "het_per_kb": 6.687967078415193,
+      "heterozygous_sites_primary": 95522,
+      "non_variant_records_excluded": {
+        "deepvariant": 96834,
+        "freebayes": 19662,
+        "primary": 0
+      },
+      "sites_per_caller": {
+        "deepvariant": 18550,
+        "freebayes": 95307,
+        "primary": 104366
+      }
+    },
+    "SRR1544616": {
+      "by_consensus_level": {
+        "1": {
+          "mean_confidence": 0.9642073566006025,
+          "median_depth": 55,
+          "n": 31119,
+          "share_af_mid_band": 0.8841865098492883,
+          "share_confidence_below_0.9": 0.11240721102863202,
+          "share_depth_below_10": 0.009190526687875575
+        },
+        "2": {
+          "mean_confidence": 0.9895314254796908,
+          "median_depth": 62.0,
+          "n": 58150,
+          "share_af_mid_band": 0.9441272570937231,
+          "share_confidence_below_0.9": 0.03258813413585555,
+          "share_depth_below_10": 0.006947549441100602
+        },
+        "3": {
+          "mean_confidence": 0.9937459458411064,
+          "median_depth": 54.0,
+          "n": 16292,
+          "share_af_mid_band": 0.6603240854407071,
+          "share_confidence_below_0.9": 0.018659464767984288,
+          "share_depth_below_10": 0.015713233488828873
+        }
+      },
+      "callers": [
+        "deepvariant",
+        "freebayes",
+        "primary"
+      ],
+      "comparisons": {
+        "deepvariant_vs_freebayes": {
+          "agree_on_shared": 15393,
+          "exact_rate_shared": 0.9401453612654981,
+          "exact_rate_union": 0.14574772283977502,
+          "only_first": 9853,
+          "only_second": 79388,
+          "shared": 16373,
+          "shared_share_of_union": 0.15502679568996536,
+          "sites_first": 26226,
+          "sites_second": 95761,
+          "union": 105614
+        },
+        "deepvariant_vs_freebayes_posterior": {
+          "ece_vs_other_gt": 0.003273807179961972,
+          "gt_agreement": 0.9403176542455711,
+          "map_agreement": 0.9936469150885766,
+          "map_vs_other_gt": 0.9932193036041539,
+          "mean_confidence": 0.9953166251630631,
+          "mean_prob_on_other_gt": 0.9911842663297346,
+          "n_scored": 16370,
+          "n_shared": 16373,
+          "threshold_classified": 15818,
+          "threshold_unknown_rate": 0.03372021991447771,
+          "threshold_vs_other_gt": 0.996839044126944
+        },
+        "deepvariant_vs_primary": {
+          "agree_on_shared": 18660,
+          "exact_rate_shared": 0.9267444747951329,
+          "exact_rate_union": 0.16712642854583887,
+          "only_first": 6091,
+          "only_second": 85426,
+          "shared": 20135,
+          "shared_share_of_union": 0.18033711890516962,
+          "sites_first": 26226,
+          "sites_second": 105561,
+          "union": 111652
+        },
+        "deepvariant_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.01074132822761146,
+          "gt_agreement": 0.9273432064407117,
+          "map_agreement": 0.981612165788689,
+          "map_vs_other_gt": 0.9845442798926548,
+          "mean_confidence": 0.994069108629259,
+          "mean_prob_on_other_gt": 0.9824171002050197,
+          "n_scored": 20122,
+          "n_shared": 20135,
+          "threshold_classified": 19136,
+          "threshold_unknown_rate": 0.04900109333068281,
+          "threshold_vs_other_gt": 0.9903846153846154
+        },
+        "freebayes_vs_primary": {
+          "agree_on_shared": 70509,
+          "exact_rate_shared": 0.9987251944078528,
+          "exact_rate_union": 0.5393771562770132,
+          "only_first": 25162,
+          "only_second": 34962,
+          "shared": 70599,
+          "shared_share_of_union": 0.5400656349685977,
+          "sites_first": 95761,
+          "sites_second": 105561,
+          "union": 130723
+        },
+        "freebayes_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.005006772196188649,
+          "gt_agreement": 0.9987250679963735,
+          "map_agreement": 0.9894888939256573,
+          "map_vs_other_gt": 0.9886814369900272,
+          "mean_confidence": 0.9936100925448036,
+          "mean_prob_on_other_gt": 0.9866301913009752,
+          "n_scored": 70592,
+          "n_shared": 70599,
+          "threshold_classified": 69716,
+          "threshold_unknown_rate": 0.01240933816863099,
+          "threshold_vs_other_gt": 0.9985942968615525
+        }
+      },
+      "het_per_kb": 6.778566410500673,
+      "heterozygous_sites_primary": 96816,
+      "non_variant_records_excluded": {
+        "deepvariant": 90598,
+        "freebayes": 20185,
+        "primary": 0
+      },
+      "sites_per_caller": {
+        "deepvariant": 26226,
+        "freebayes": 95761,
+        "primary": 105561
+      }
+    },
+    "SRR1544621": {
+      "by_consensus_level": {
+        "1": {
+          "mean_confidence": 0.9423471359140844,
+          "median_depth": 57.0,
+          "n": 21446,
+          "share_af_mid_band": 0.7821505175790358,
+          "share_confidence_below_0.9": 0.18110603375920917,
+          "share_depth_below_10": 0.024200317075445305
+        },
+        "2": {
+          "mean_confidence": 0.9614055519072862,
+          "median_depth": 63,
+          "n": 33027,
+          "share_af_mid_band": 0.7637387591970206,
+          "share_confidence_below_0.9": 0.12123414176280013,
+          "share_depth_below_10": 0.02101311048536046
+        },
+        "3": {
+          "mean_confidence": 0.9942202797953025,
+          "median_depth": 59,
+          "n": 33513,
+          "share_af_mid_band": 0.5474591949392773,
+          "share_confidence_below_0.9": 0.017933339301166713,
+          "share_depth_below_10": 0.009638050905618716
+        }
+      },
+      "callers": [
+        "deepvariant",
+        "freebayes",
+        "primary"
+      ],
+      "comparisons": {
+        "deepvariant_vs_freebayes": {
+          "agree_on_shared": 32887,
+          "exact_rate_shared": 0.9786923786566676,
+          "exact_rate_union": 0.3390482277985113,
+          "only_first": 16814,
+          "only_second": 46581,
+          "shared": 33603,
+          "shared_share_of_union": 0.3464298232953257,
+          "sites_first": 50417,
+          "sites_second": 80184,
+          "union": 96998
+        },
+        "deepvariant_vs_freebayes_posterior": {
+          "ece_vs_other_gt": 0.0023696062059889223,
+          "gt_agreement": 0.978721504672341,
+          "map_agreement": 0.9960419022677222,
+          "map_vs_other_gt": 0.9944050949348253,
+          "mean_confidence": 0.9948930796427619,
+          "mean_prob_on_other_gt": 0.9915330903249986,
+          "n_scored": 33602,
+          "n_shared": 33603,
+          "threshold_classified": 32244,
+          "threshold_unknown_rate": 0.04041426105588952,
+          "threshold_vs_other_gt": 0.9977980399454162
+        },
+        "deepvariant_vs_primary": {
+          "agree_on_shared": 40467,
+          "exact_rate_shared": 0.9722268937846863,
+          "exact_rate_union": 0.4181339119652821,
+          "only_first": 8794,
+          "only_second": 46363,
+          "shared": 41623,
+          "shared_share_of_union": 0.43007852862161605,
+          "sites_first": 50417,
+          "sites_second": 87986,
+          "union": 96780
+        },
+        "deepvariant_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.007095790832427122,
+          "gt_agreement": 0.9724371605709617,
+          "map_agreement": 0.9842360743980392,
+          "map_vs_other_gt": 0.9874080838179459,
+          "mean_confidence": 0.9936086666419248,
+          "mean_prob_on_other_gt": 0.9844837501526333,
+          "n_scored": 41614,
+          "n_shared": 41623,
+          "threshold_classified": 39197,
+          "threshold_unknown_rate": 0.05808141490844432,
+          "threshold_vs_other_gt": 0.9926780110722759
+        },
+        "freebayes_vs_primary": {
+          "agree_on_shared": 58308,
+          "exact_rate_shared": 0.9979120314906726,
+          "exact_rate_union": 0.5313285948605796,
+          "only_first": 21754,
+          "only_second": 29556,
+          "shared": 58430,
+          "shared_share_of_union": 0.5324403134681975,
+          "sites_first": 80184,
+          "sites_second": 87986,
+          "union": 109740
+        },
+        "freebayes_vs_primary_posterior": {
+          "ece_vs_other_gt": 0.007348220916362073,
+          "gt_agreement": 0.9979118528027385,
+          "map_agreement": 0.9811895592640137,
+          "map_vs_other_gt": 0.9749764655541292,
+          "mean_confidence": 0.9815702724240404,
+          "mean_prob_on_other_gt": 0.9676437667273026,
+          "n_scored": 58425,
+          "n_shared": 58430,
+          "threshold_classified": 56683,
+          "threshold_unknown_rate": 0.029816003423192128,
+          "threshold_vs_other_gt": 0.9979358890672688
+        }
+      },
+      "het_per_kb": 4.565044089107734,
+      "heterozygous_sites_primary": 65201,
+      "non_variant_records_excluded": {
+        "deepvariant": 48736,
+        "freebayes": 20484,
+        "primary": 0
+      },
+      "sites_per_caller": {
+        "deepvariant": 50417,
+        "freebayes": 80184,
+        "primary": 87986
+      }
+    }
+  },
+  "pooled_pairwise": {
+    "deepvariant_vs_freebayes": {
+      "agree_on_shared": 63631,
+      "exact_rate_shared": 0.944795022940207,
+      "exact_rate_union": 0.1544411758994971,
+      "only_first": 42566,
+      "only_second": 302093,
+      "shared": 67349,
+      "shared_share_of_union": 0.16346527251898021,
+      "union": 412008
+    },
+    "deepvariant_vs_primary": {
+      "agree_on_shared": 79468,
+      "exact_rate_shared": 0.9337532018894085,
+      "exact_rate_union": 0.18439976331635555,
+      "only_first": 24809,
+      "only_second": 321040,
+      "shared": 85106,
+      "shared_share_of_union": 0.19748233574271096,
+      "union": 430955
+    },
+    "freebayes_vs_primary": {
+      "agree_on_shared": 271453,
+      "exact_rate_shared": 0.998484541960164,
+      "exact_rate_union": 0.538893399745495,
+      "only_first": 97577,
+      "only_second": 134281,
+      "shared": 271865,
+      "shared_share_of_union": 0.5397113095888018,
+      "union": 503723
+    }
+  },
+  "scope": "genome-wide"
+}
