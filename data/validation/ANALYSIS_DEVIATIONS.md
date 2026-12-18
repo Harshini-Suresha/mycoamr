@@ -321,3 +321,53 @@ is computed — as was done for the matched-substitution v1.5 endpoint via
 its stratum audit — rather than reported as a signed result. The frozen
 Scott protocol had no such pre-check; adding one is recorded here as a
 change to make, not as a change already made.
+
+## Buffered-prevalence analysis across all called isolates (recorded 2026-12-18, post hoc)
+
+**Not pre-registered, not an endpoint, not in any multiplicity family.**
+Added after every result in this project existed, and reported in the
+manuscript under a heading that says so. `ANALYSIS_PLAN.md` is untouched
+by it: no threshold, exclusion, endpoint or power statement changes.
+
+**What it asks.** Across every isolate this project has called, how often
+does a FungAMR-matched resistance-variant observation retain a wild-type
+copy at the same locus? 285 observations (one per run/gene/mutation) over
+157 isolates from 191 VCFs. Reproducer:
+`examples/buffered_prevalence.py`; rows in
+`buffered_prevalence_observations.tsv`.
+
+**Why it was added.** It bears on the instrument's premise from a
+direction the serial endpoints cannot reach, and it needs no MIC, so it is
+not bound by the public-data ceiling recorded under v1.9. Given that the
+serial-change primary is null and cannot be powered from public data, the
+alternative was to leave the premise addressed only by synthetic truth and
+single-locus illustrations.
+
+**Why it is not confirmatory, beyond being post hoc.** Evidence strength
+is not independent of study design. Strongly evidenced mutations were
+characterised largely in resistant clinical isolates, which are selected
+for homozygosity; weakly evidenced ones are polymorphisms recorded in
+carriage surveys. Part of the reported gradient therefore reflects which
+isolates each class was discovered in rather than biology alone, and that
+confound cannot be removed with these data. The result is consistent with
+the buffering thesis and is not independent confirmation of it.
+
+**The pooled figure is reported but disowned.** 121/285 (42.5%) retain a
+wild-type copy, which is inflated by weakly evidenced *ERG11* variants
+(D116E, V437I, E266D, K128T dominate the spectrum). The strength <= 2
+restriction gives 12/82 (14.6%). Both appear in the manuscript, with the
+weak-tail contamination stated, so the larger number cannot be quoted
+without its caveat. The claim rests on the gradient (rho = 0.301,
+isolate-cluster bootstrap 95% CI 0.195-0.404, isolate-level permutation
+p = 0.0002), not on either level.
+
+**Clustering.** Observations repeat within an isolate (median 2). The
+interval and the test resample and permute whole isolates; treating 285
+observations as independent would have overstated significance, and the
+naive per-observation permutation (p = 5e-05) is not the number reported.
+
+**Pre-check this would have needed had it been an endpoint.** Under the
+"Before registering any further endpoint" checklist it would have failed
+step 1: zygosity and resistance annotation are analysed together
+throughout `data/validation`. That is precisely why it is registered here
+as descriptive rather than as a test.

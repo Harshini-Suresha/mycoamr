@@ -579,6 +579,56 @@ within run and chromosome) likewise gave a null mean of 1222.4
 the mappability covariate is a sequence proxy rather than aligner
 mappability, and local coverage correlation remains uncontrolled.
 
+### Evidence strength and the surviving wild-type copy (post hoc)
+
+**Descriptive and post hoc. Not pre-registered, not an endpoint, not in
+any multiplicity family, and recorded as a deviation**
+(`examples/buffered_prevalence.py`; 2026-12-18 entry in
+`ANALYSIS_DEVIATIONS.md`). It is reported because it bears on the
+instrument's premise from a direction the serial endpoints cannot reach,
+and because it needs no MIC and so is not bound by the ceiling above.
+
+Across 191 called VCFs, 285 FungAMR-matched resistance-variant
+observations (one per run/gene/mutation) in 157 isolates were classified
+by P(no wild-type copy): a wild-type copy was taken to remain at
+<= 0.1 and to be gone at >= 0.9, with everything between reported as
+uncertain rather than assigned to the more favourable side. Pooled,
+121/285 (42.5%) retain a wild-type copy. **That pooled figure should not
+be quoted,** and it is given only so it cannot be quoted innocently: the
+spectrum is dominated by *ERG11* D116E (70), V437I (56), E266D (40) and
+K128T (37), which are common polymorphisms rather than resistance
+mutations, and FungAMR's signed confidence grades them in the weak tail.
+Restricted to resistance-direction records of strength <= 2 — the
+canonical set, Y132H, S405F, G450E, K143R, Y257H — it is 12/82 (14.6%).
+
+What survives is the gradient rather than the level. A wild-type copy
+remains in 6.5% of strength-1 observations (2/31), 19.6% at strength 2
+(10/51), 55.1% at strength 3 (38/69) and 53.0% at strength 8 (71/134):
+Spearman rho = 0.301 between evidence strength and a remaining wild-type
+copy, isolate-cluster bootstrap 95% CI 0.195–0.404, isolate-level
+permutation p = 0.0002 (5,000 each, seeds 0 and 1). Observations repeat
+within an isolate (median 2), so both the interval and the test resample
+or permute whole isolates; 285 observations are not 285 independent
+units. The mutations the literature is most confident confer resistance
+are those found with no wild-type copy remaining, and presence-based
+annotation reports all four strata identically.
+
+**This is consistent with the buffering thesis and is not independent
+confirmation of it.** Evidence strength is not independent of study
+design: strongly evidenced mutations were characterised largely in
+resistant clinical isolates, which are selected for homozygosity, while
+weakly evidenced ones are polymorphisms recorded in carriage surveys, so
+part of the gradient reflects which isolates each class was discovered
+in rather than biology alone. That confound cannot be removed with these
+data. Two checks that could have invalidated the result were run: the
+matched-substitution set is balanced across zygosities by construction
+(v1.5), and excluding it moves the pooled figure to 45.5% of 264 rather
+than collapsing it; and the resistance-call filter already drops records
+whose signed confidence points away from resistance, so variants
+catalogued as non-resistant are not counted. Per-observation rows are
+deposited (`data/validation/buffered_prevalence_observations.tsv`) so
+the aggregate is checkable against them.
+
 ## Discussion
 
 mycoamr's contribution is a measurement instrument, not a new
