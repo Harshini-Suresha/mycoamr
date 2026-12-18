@@ -320,27 +320,20 @@ def compare(
         return out
 
     def phase_for(report: PhaseReport | None, gene: str) -> Phase | None:
-        # BUG (unresolved, behaviour deliberately unchanged): the attribute on
-        # PhaseReport is ``compound_genes``, not ``compound``, so this getattr
-        # always falls back to () and this function always returns None. Every
-        # caller therefore computes ``_buffered`` with phase=None, which scores
-        # a heterozygote as buffered regardless of its phase.
-        #
-        # Do not "just fix" the name. Correcting it changes ``buffer_losses``,
-        # the pre-registered cohort primary endpoint: an UNRESOLVED compound
-        # het yields wild_type_copy_remains=None, so ``buffered_before`` goes
-        # True -> None and the transition is reclassified LOST ->
-        # NOT_COMPARABLE. The Ford/McTaggart inputs hold 178 unresolved
-        # compound-het genes against 7 cis and 0 trans, so the fix can only
-        # move numbers through the unresolved path, not the trans path the
-        # buffering thesis is about. Fix it as a recorded analysis deviation
-        # with the endpoint recomputed, not as a typing cleanup.
+        # Corrected 2026-12-18: this read ``report.compound``, which
+        # PhaseReport does not define (the attribute is ``compound_genes``),
+        # so the getattr fallback always won and this returned None for every
+        # gene. Every caller then evaluated ``_buffered`` with phase=None,
+        # scoring any heterozygote as buffered whatever its phase, and the
+        # TRANS branch of ``Transition.mechanism`` was unreachable. Found by
+        # enabling mypy strict, not by inspecting results. The endpoints were
+        # recomputed before and after; see "Phase lookup in
+        # transitions.compare" in data/validation/ANALYSIS_DEVIATIONS.md.
         if report is None:
             return None
-        for ch in getattr(report, "compound", ()) or ():
-            if (getattr(ch, "gene", "") or "").upper() == gene:
-                phase: Phase = ch.phase
-                return phase
+        for ch in report.compound_genes:
+            if (ch.gene or "").upper() == gene:
+                return ch.phase
         return None
 
     a, b = index(before), index(after)
