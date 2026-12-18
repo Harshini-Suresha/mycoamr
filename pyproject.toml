@@ -66,7 +66,7 @@ target-version = "py310"
 # Notebook cells are read top to bottom by a person, not imported. Grouped
 # imports and semicolons are idiomatic there and splitting them across lines
 # makes a cell harder to read, not easier.
-"*.ipynb" = ["E401", "E402", "E702", "I001", "SIM115"]
+"*.ipynb" = ["E401", "E402", "E701", "E702", "E741", "I001", "RUF005", "SIM105", "SIM115"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ISC", "FLY"]

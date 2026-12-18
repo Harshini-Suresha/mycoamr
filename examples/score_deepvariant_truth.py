@@ -108,8 +108,8 @@ def main() -> int:
     lines = [
         "# DeepVariant truth-case concordance (bcftools primary vs DeepVariant)",
         "",
-        "| run | shared | exact GT | exact rate | primary-only | "
-        "DV-only | het primary/DV | AF rho |",
+        ("| run | shared | exact GT | exact rate | primary-only | "
+         "DV-only | het primary/DV | AF rho |"),
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for run, r in results.items():
@@ -122,13 +122,13 @@ def main() -> int:
     agg = summary["aggregate"]
     lines += [
         "",
-        f"Aggregate: {agg['run_count']} runs, {agg['shared']:,} shared sites, "
-        f"weighted exact-genotype rate {agg['weighted_exact_genotype_rate']:.3f}, "
-        f"{agg['only_primary']:,} primary-only, "
-        f"{agg['only_deepvariant']:,} DeepVariant-only.",
+        (f"Aggregate: {agg['run_count']} runs, {agg['shared']:,} shared sites, "
+         f"weighted exact-genotype rate {agg['weighted_exact_genotype_rate']:.3f}, "
+         f"{agg['only_primary']:,} primary-only, "
+         f"{agg['only_deepvariant']:,} DeepVariant-only."),
         "",
-        "Concordance, not accuracy: neither caller is ground truth. "
-        "Sites seen by one caller alone are listed, never scored as errors.",
+        ("Concordance, not accuracy: neither caller is ground truth. "
+         "Sites seen by one caller alone are listed, never scored as errors."),
     ]
     (TRUTH_DIR / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {TRUTH_DIR / 'summary.json'} and summary.md")
