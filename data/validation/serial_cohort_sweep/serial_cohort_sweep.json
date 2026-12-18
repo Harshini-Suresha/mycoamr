@@ -1,0 +1,63 @@
+{
+  "source": "data/validation/serial_cohort_sweep/ena_calbicans_wgs_2026-12-18.tsv",
+  "source_sha256": "0b2263c8b621ed4ba64140949d4c0b79bcc84c72296e74637c4a1187bbd8c000",
+  "runs": 4516,
+  "studies": 192,
+  "runs_with_collection_date": 3189,
+  "studies_with_multiple_dates": 58,
+  "largest_multi_date_studies": [
+    {
+      "study": "PRJNA689765",
+      "runs": 370,
+      "distinct_dates": 4
+    },
+    {
+      "study": "PRJNA1264048",
+      "runs": 368,
+      "distinct_dates": 36
+    },
+    {
+      "study": "PRJNA926612",
+      "runs": 228,
+      "distinct_dates": 192
+    },
+    {
+      "study": "PRJNA432884",
+      "runs": 181,
+      "distinct_dates": 22
+    },
+    {
+      "study": "PRJNA592373",
+      "runs": 139,
+      "distinct_dates": 10
+    },
+    {
+      "study": "PRJNA1068683",
+      "runs": 102,
+      "distinct_dates": 4
+    },
+    {
+      "study": "PRJNA741683",
+      "runs": 94,
+      "distinct_dates": 2
+    },
+    {
+      "study": "PRJNA1122128",
+      "runs": 92,
+      "distinct_dates": 4
+    },
+    {
+      "study": "PRJNA991137",
+      "runs": 72,
+      "distinct_dates": 3
+    },
+    {
+      "study": "PRJNA659611",
+      "runs": 57,
+      "distinct_dates": 2
+    }
+  ],
+  "subject_resolved_series": 47,
+  "runs_in_subject_resolved_series": 146,
+  "note": "A serial set is necessary but not sufficient: the outcome must also vary. PRJNA926612 supplies 38 subject-resolved series and is still unusable, because its fluconazole MICs are 0.25-1 ug/mL and 100% susceptible (Alkhars et al., J Fungi 2023, doi:10.3390/jof9050580). See ANALYSIS_PLAN.md v1.9."
+}

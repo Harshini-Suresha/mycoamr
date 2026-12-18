@@ -5,9 +5,12 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.8, 2026-12-15. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.9, 2026-12-18. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
-before the isolates they apply to were called.)
+before the isolates they apply to were called. v1.9 registers no test on
+data in hand: it refuses two additions that would have failed the
+registration checklist, records the public-data ceiling for serial series,
+and fixes a primary endpoint for serial data obtained after 2026-12-18.)
 
 ## Question
 
@@ -673,6 +676,134 @@ caught it.
 
 A registration that cannot survive step 1 should be written as a
 replication, which is what it is.
+
+## Serial-cohort data ceiling and a prospective primary, v1.9
+
+**Registered 2026-12-18. This entry registers no test on any data now in
+hand, and deliberately so.** It records (a) a systematic search establishing
+that the serial cohort cannot be meaningfully grown from public data, and
+(b) the endpoint that will be primary *if* new serial isolates with varying
+fluconazole MICs are ever obtained. Two additions that were considered and
+**refused** are recorded first, because refusing them is the substantive
+decision here.
+
+### Refused: adding the Coste 2007 groups to the serial primary
+
+The Coste groups are progenitor-to-derivative sets with large documented MIC
+rises (A: 0.125 -> 16 -> 32; B: 0.25 -> 16 -> >128; C: 0.25 -> 16 -> 32),
+nine isolates already called in `data/coste2007/vcf`. Adding them as three
+serial series would take the cohort from 12 to 15. It is refused, on the
+checklist in "Before registering any further endpoint":
+
+1. **Step 1 fails.** `grep -rniI coste data/validation notes manuscript`
+   returns nine hits carrying zygosity language, across eight files
+   including `truth_set_report.json` and the cohort reports. v1.8 already
+   discloses, for all nine isolates, that "the genotypes were **already
+   inspected**" and lists every MIC. Group C is fully observed at the
+   variant level (DSY2321 0/1 AF 0.52 MIC 0.25; DSY2322 1/1 AF 0.98 MIC 16;
+   DSY2323 1/1 AF 1.00 MIC 32, annotated `homozygous_by_loh`). No part of
+   this cohort is blind. A pre-registration claim over it would be false.
+2. **Step 2 fails.** The cohort's own authors published the association:
+   Coste et al. 2006 report *TAC1* mutation coupled with chromosome 5 LOH
+   mediating azole resistance (`notes/prior-art-search.md`). Adding these
+   series and reporting the result as a registered finding of this project
+   would misrepresent a replication of the source authors' own result.
+3. **Double-dipping.** Group C is already the manuscript's headline
+   single-locus illustration of the thesis. Data used to illustrate a
+   hypothesis cannot then be counted as evidence confirming it.
+4. **The v1.8 confound applies unchanged.** v1.8 established that for these
+   isolates zygosity is a proxy for group, and group determines both
+   mechanism and MIC. As serial series the groups are *still* one mechanism
+   each (A: TAC1 dM677 with wild-type *ERG11*; B: A736V with S405F+Y132H;
+   C: G980E with S405F), so a three-series association would again be a
+   group effect.
+
+Group C stays what v1.8 says it is: a mechanism illustration, explicitly
+hypothesis-generating, already reported as such. **The serial cohort
+therefore stays at 12 series and its primary endpoint stays null.**
+
+### Refused: promoting the probabilistic endpoint on the existing cohort
+
+The probabilistic sensitivity (v1.2/v1.3, Delta expected-unbuffered) is the
+better-powered statistic — it is continuous where the hard count is a small
+integer. Its values for this cohort are already computed and reported
+(Ford-only rho = 0.596, p = 0.076; combined rho = 0.466, p = 0.129).
+Promoting an already-computed sensitivity to primary after seeing that it
+is the stronger of the two is the textbook form of the move this plan exists
+to prevent. It is refused for the existing cohort, and v1.3's status as a
+labelled sensitivity is unchanged.
+
+### Recorded: the public-data ceiling for serial series
+
+A systematic ENA sweep on **2026-12-18** (`result=read_run`, `tax_eq(5476)`,
+`library_strategy="WGS"`, all fields including `collection_date`, `host`,
+`isolate`) returned **4,516 runs across 192 studies**, of which 3,189 carry a
+usable collection date and 58 studies hold more than one distinct date. This
+searched on sample/host/date structure rather than strain names, which is
+what the earlier FungAMR-to-ENA join (`data/fungamr_ena_cohort.tsv`, 1,265
+rows, **zero** serial candidates, 1,202 of them SC5314) could not do.
+Reproducer: `examples/serial_cohort_sweep.py`; the frozen query result is
+`data/validation/serial_cohort_sweep/ena_calbicans_wgs_2026-12-18.tsv`,
+SHA-256 `0b2263c8b621ed4ba64140949d4c0b79bcc84c72296e74637c4a1187bbd8c000`,
+summarised in `serial_cohort_sweep.json`. (Read that TSV with
+`newline=""`: `sample_title` contains embedded newlines, and without it a
+naive reader silently undercounts the runs.)
+
+Exactly one study yields subject-resolved series: **PRJNA926612**
+(University of Rochester, oral yeast), whose aliases of the form
+`<subject>c_v<visit>` resolve to **47 child subjects with at least two
+visits, 146 paired runs**, spanning to three years and up to six visits. No
+other study in the archive exposes its subject structure in a form that can
+be resolved without guessing, which is itself a limit on this search: a
+series written only in a paper's tables stays invisible here. PRJNA926612 is
+unusable for this endpoint regardless. Its
+companion susceptibility paper (Alkhars et al., *J Fungi* 2023,
+doi:10.3390/jof9050580) reports, for 114 *C. albicans* isolates, a
+fluconazole MIC range of **0.25-1 ug/mL and 100% susceptible in every age
+group (0 SDD, 0 resistant)**, and publishes MICs only in aggregate, with no
+isolate-to-accession mapping. A serial design whose outcome does not vary
+tests nothing -- the same defect as the Scott tolerance endpoint, recorded
+under v1.7.
+
+**Conclusion, stated as a limitation rather than discovered later by a
+reviewer:** across the public archive there is essentially no further
+*C. albicans* serial material with varying fluconazole MICs. The realistic
+ceiling is the 12 registered series plus the 3 non-blind Coste groups, i.e.
+15, against the ~36 the hard-count primary needs at the observed effect.
+**The serial-delta design cannot be rescued from public data.** Any future
+attempt needs isolates with primary MIC measurement, which is a
+data-collection problem and not an analysis one.
+
+### Prospective primary, for data that does not yet exist
+
+This applies only to serial series obtained *after* this date whose
+genotypes have not been observed by this project. Nothing in hand qualifies.
+
+- **Endpoint.** Spearman correlation of Delta expected-unbuffered count
+  (the v1.3 probabilistic quantity, continuous) against log2 MIC fold change
+  across series. One test. The hard count becomes the labelled sensitivity:
+  the reverse of the present arrangement, justified by the design arithmetic
+  below and fixed here before any such data exists.
+- **Direction.** Positive. Loss of the last wild-type copy should accompany
+  a rise in MIC. A negative or null result is reported as measured.
+- **Smallest effect of interest and n.** Powering on this cohort's observed
+  0.596 would be planning on a winner's-curse estimate from the same data,
+  so it is not used. The design target is **rho_min = 0.5, requiring n = 31
+  series for 80% power** (two-sided, alpha = 0.05; 40 for 90%). For
+  reference: rho_min 0.6 needs 21, 0.45 needs 39, 0.4 needs 50.
+- **Stopping rule.** The test is run once, when the registered series are
+  all called, never at interim n.
+- **Inclusion.** Unchanged: the >=0.95 genome-coverage rule, the same panel,
+  thresholds and censoring convention as v1.6 (a censored ">= X" endpoint
+  MIC enters as X, which understates the rise and so biases toward the
+  null).
+- **What would falsify it.** A confidence interval excluding the positive
+  direction at n >= 31, with the exposure demonstrably varying across series
+  (median |Delta expected-unbuffered| above 1e-3, the floor that made the
+  v1.7 tolerance endpoint uninterpretable), would be evidence against the
+  buffering thesis rather than an underpowered null. Both conditions are
+  required: the v1.7 lesson is that a signed result over an exposure pinned
+  at its numerical floor means nothing.
 
 ## Deviations
 
