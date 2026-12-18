@@ -41,6 +41,57 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     args.outdir.mkdir(parents=True, exist_ok=True)
 
+    # --- Graphical abstract: buffered vs unbuffered states ---------------
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+
+    fig, ax = plt.subplots(figsize=(10, 3.1))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 3.25)
+    ax.axis("off")
+    ax.text(3.7, 3.08, "diploid locus — two homologs", fontsize=8,
+            color="#555555", ha="center", va="center")
+    rows = [
+        ("Heterozygous", "one mutated allele", [False, True], "WT kept",
+         "Buffered\nP(no WT) $\\approx$ 0", "#1F7A6D"),
+        ("Homozygous alt", "both copies mutant (e.g. by LOH)",
+         [True, True], "no WT",
+         "Unbuffered\nP(no WT) $\\approx$ 1", "#C0392B"),
+        ("Trans pair", "opposite homologs", [True, True], "both hit",
+         "Unbuffered in trans\nP(no WT) $\\approx$ 1", "#C0392B"),
+    ]
+    for i, (label, sub, mutated, mid, outcome, color) in enumerate(rows):
+        y = 2.45 - i * 0.85
+        ax.text(0.1, y, label, fontsize=11, fontweight="bold", color="#14365E", va="center")
+        ax.text(0.1, y - 0.28, sub, fontsize=8, color="#555555", va="center")
+        for j, is_mut in enumerate(mutated):
+            yy = y + 0.16 - j * 0.34
+            ax.add_patch(Rectangle((2.2, yy - 0.11), 3.0, 0.22,
+                                   facecolor="#D64541" if is_mut else "#CCCCCC",
+                                   edgecolor="#333333", linewidth=0.8))
+            if is_mut:
+                if i == 2:  # trans: different variants per homolog
+                    ax.plot(2.7 if j == 0 else 4.4, yy, "o", color="white", markersize=5)
+                else:
+                    ax.plot(3.7, yy, "o", color="white", markersize=5)
+        ax.text(5.45, y, mid, fontsize=9, va="center")
+        ax.annotate("", xy=(6.55, y), xytext=(6.15, y),
+                    arrowprops=dict(arrowstyle="-|>", color="#14365E", lw=1.4))
+        ax.add_patch(FancyBboxPatch((6.7, y - 0.27), 3.1, 0.54,
+                                    boxstyle="round,pad=0.04",
+                                    facecolor="white", edgecolor=color, linewidth=1.4))
+        ax.text(8.25, y, outcome, fontsize=10, fontweight="bold",
+                color=color, ha="center", va="center")
+    ax.add_patch(Rectangle((2.2, 0.13), 0.3, 0.18,
+                           facecolor="#D64541", edgecolor="#333333",
+                           linewidth=0.8))
+    ax.plot(2.35, 0.22, "o", color="white", markersize=5)
+    ax.text(2.58, 0.22, "homolog carrying a variant allele (dot)",
+            fontsize=8, color="#555555", va="center")
+    fig.tight_layout()
+    fig.savefig(args.outdir / "graphical_abstract.png", dpi=350)
+    fig.savefig(args.outdir / "graphical_abstract.pdf")
+    plt.close(fig)
+
     # --- Figure 1: calibration reliability -------------------------------
     zyg = json.loads(
         (args.validation / "zygosity_posterior_calibration.json").read_text()
