@@ -95,6 +95,7 @@ import math
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
+from typing import Any
 
 from mycoamr.model import Zygosity
 
@@ -661,7 +662,7 @@ def dosage_states(
     # Merge by exact raw fractions before error folding, so identical
     # dosages from different copy numbers share one state and one prior
     # mass (the sum of their weights).
-    merged: dict[tuple[Fraction, ...], dict] = {}
+    merged: dict[tuple[Fraction, ...], dict[str, Any]] = {}
     for c in copies:
         copy_weight = 0.5 ** abs(c - 2)
         for comp in _compositions(c, n_alleles):

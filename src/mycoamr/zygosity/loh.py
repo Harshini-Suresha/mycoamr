@@ -38,6 +38,10 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from statistics import median
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mycoamr.variants.vcf import Variant
 
 from mycoamr.model import Zygosity
 from mycoamr.zygosity.thresholds import SCOTT_2025_COUNTING, ZygosityThresholds
@@ -217,7 +221,7 @@ def _runs_of_at_least(flags: list[bool], chroms: list[str], n: int) -> list[bool
 
 
 def scan(
-    variants: list,
+    variants: list[Variant],
     species: str,
     contig_lengths: dict[str, int] | None = None,
     ploidy: int = 2,

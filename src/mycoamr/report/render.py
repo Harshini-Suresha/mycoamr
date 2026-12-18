@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 from dataclasses import dataclass
+from typing import Any
 
 from mycoamr.annotate.match import AnnotatedCall, AnnotationReport, Caveat
 from mycoamr.model import Zygosity
@@ -192,9 +193,9 @@ def _posterior_dict(
     return {"AA": round(aa, 6), "Aa": round(het, 6), "aa": round(alt, 6)}
 
 
-def _json_call_row(call: AnnotatedCall) -> dict:
+def _json_call_row(call: AnnotatedCall) -> dict[str, Any]:
     """Tabular row with posteriors/counts as JSON-native values."""
-    row: dict = dict(_call_row(call))
+    row: dict[str, Any] = dict(_call_row(call))
     row["ref_depth"] = call.variant.ref_depth
     row["alt_depth"] = call.variant.alt_depth
     row["zygosity_posterior"] = _posterior_dict(call.call.zygosity_posterior)
@@ -325,9 +326,9 @@ def to_dict(
     phase_report: PhaseReport | None = None,
     loh_map: LOHMap | None = None,
     loh_hmm_report: HMMReport | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Structured result, for programmatic use."""
-    out: dict = {
+    out: dict[str, Any] = {
         "isolate": context.isolate_id,
         "species": context.species,
         "declared_ploidy": context.declared_ploidy,
@@ -364,7 +365,7 @@ def to_dict(
         window_size = context.loh_posterior_window
         if window_size is None and loh_hmm_report is not None:
             window_size = loh_hmm_report.window_size
-        loh_posterior_block: dict = {
+        loh_posterior_block: dict[str, Any] = {
             "enabled": True,
             "model": "coverage-aware two-state Poisson HMM",
             "window_size": window_size,

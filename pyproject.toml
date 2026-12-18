@@ -18,9 +18,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 
+# pysam is deliberately NOT a core dependency: variants/ parses text VCF and
+# VCF.gz in pure Python, so the base install needs no htslib toolchain. BCF
+# input is the only feature that needs pysam, via the optional `bcf` extra.
 dependencies = [
     "pandas>=2.0",
-    # "pysam>=0.22",  # re-add when variants/ is implemented
     "platformdirs>=4.0",
 ]
 
@@ -92,4 +94,7 @@ testpaths = ["tests"]
 pythonpath = [".", "src"]
 
 [tool.mypy]
+# The package ships py.typed, so downstream users consume these annotations
+# directly; strict mode keeps them honest rather than decorative.
+strict = true
 ignore_missing_imports = true

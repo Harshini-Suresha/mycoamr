@@ -204,7 +204,7 @@ def _p_loh_at(loh: object, chrom: str, pos: int) -> float | None:
         value = probability(chrom, pos)
         return None if value is None else _validate_probability("p_loh", value)
     if callable(loh):
-        value = loh(chrom, pos)  # type: ignore[operator]
+        value = loh(chrom, pos)
         return None if value is None else _validate_probability("p_loh", value)
     raise TypeError(
         "loh must be None, a probability, a callable (chrom, pos) -> float | None, "

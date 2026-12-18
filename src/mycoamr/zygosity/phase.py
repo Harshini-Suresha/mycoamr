@@ -31,8 +31,13 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mycoamr.variants.vcf import Variant
 
 from mycoamr.model import Zygosity
 
@@ -141,7 +146,7 @@ class CompoundHet:
     """Two or more heterozygous coding variants in one gene."""
 
     gene: str
-    variants: tuple = ()
+    variants: tuple[Variant, ...] = ()
     phase: Phase = Phase.UNRESOLVED
     #: True when the consequence annotator assumed a phase it did not have.
     annotator_assumed_phase: bool = False
@@ -235,9 +240,9 @@ class PhaseReport:
 
 
 def analyse(
-    variants: list,
+    variants: list[Variant],
     genes_of_interest: set[str] | None = None,
-    resolve_gene=None,
+    resolve_gene: Callable[[str], str] | None = None,
 ) -> PhaseReport:
     """Group heterozygous coding variants by gene and classify their phase.
 
@@ -250,7 +255,7 @@ def analyse(
     Returns:
         A :class:`PhaseReport`.
     """
-    by_gene: dict[str, list] = defaultdict(list)
+    by_gene: dict[str, list[Variant]] = defaultdict(list)
     for variant in variants:
         if variant.zygosity is not Zygosity.HETEROZYGOUS:
             continue

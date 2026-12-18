@@ -36,6 +36,7 @@ import math
 import random
 import statistics
 from collections.abc import Callable, Iterable, Sequence
+from typing import Any
 
 from mycoamr.model import Zygosity
 from mycoamr.zygosity.posterior import (
@@ -247,16 +248,16 @@ def run_synthetic_grid(
     reps: int = 2000,
     scenarios: Sequence[str] = tuple(SCENARIOS),
     seed: int = 20261214,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     """Score posterior vs binomial vs thresholds on the synthetic grid.
 
     Returns per-scenario/per-depth metrics plus the pooled reliability
     table per scenario (beta-binomial model). Deterministic for a
     given ``seed``.
     """
-    results: dict[str, object] = {}
+    results: dict[str, Any] = {}
     for scenario in scenarios:
-        scenario_rows: dict[str, object] = {}
+        scenario_rows: dict[str, Any] = {}
         pooled_posteriors: list[tuple[float, float, float]] = []
         pooled_truths: list[int] = []
         for depth in depths:
@@ -367,7 +368,7 @@ def estimate_error_rate(
 
 def fit_from_calls(
     rows: Iterable[tuple[str, int, int]], *, min_depth: int = 20
-) -> dict[str, object]:
+) -> dict[str, Any]:
     """Fit concentration/error/priors from ``(gt, ref_depth, alt_depth)`` rows.
 
     Only diploid genotypes (``0/0``, ``0/1``, ``1/1``) at depth
@@ -397,7 +398,7 @@ def fit_from_calls(
         else:
             hom_alt_af.append(af)
     total = sum(genotype_counts)
-    result: dict[str, object] = {
+    result: dict[str, Any] = {
         "min_depth": min_depth,
         "skipped": skipped,
         "genotype_counts": {
@@ -427,11 +428,11 @@ def fit_from_calls(
 
 
 def posterior_concordance(
-    first: dict,
-    second: dict,
+    first: dict[str, Any],
+    second: dict[str, Any],
     *,
     posterior_fn: Callable[[int, int], tuple[float, float, float]] | None = None,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     """Compare posteriors at sites two callers both scored.
 
     ``first``/``second`` map a site key to ``(gt, ref_depth, alt_depth)``

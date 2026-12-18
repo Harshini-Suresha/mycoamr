@@ -33,6 +33,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mycoamr.annotate.match import AnnotatedCall
+    from mycoamr.zygosity.loh import LOHMap
+    from mycoamr.zygosity.phase import PhaseReport
 
 from mycoamr.model import Zygosity
 from mycoamr.zygosity.phase import Phase
@@ -131,7 +137,7 @@ class Transition:
         return "mechanism unresolved"
 
     def describe(self) -> str:
-        def z(v):
+        def z(v: Zygosity | None) -> str:
             return v.value if v is not None else "absent"
 
         line = (
@@ -272,12 +278,12 @@ class TransitionReport:
 
 
 def compare(
-    before: list,
-    after: list,
-    loh_before=None,
-    loh_after=None,
-    phase_before=None,
-    phase_after=None,
+    before: list[AnnotatedCall],
+    after: list[AnnotatedCall],
+    loh_before: LOHMap | None = None,
+    loh_after: LOHMap | None = None,
+    phase_before: PhaseReport | None = None,
+    phase_after: PhaseReport | None = None,
     ploidy: int = 2,
 ) -> TransitionReport:
     """Compare two isolates' annotated calls.
@@ -299,8 +305,10 @@ def compare(
         A :class:`TransitionReport`, whose ``buffer_losses`` is the figure
         the design in ``STRATEGY.md`` correlates against the MIC change.
     """
-    def index(calls):
-        out = {}
+    def index(
+        calls: list[AnnotatedCall] | None,
+    ) -> dict[tuple[str, str], AnnotatedCall]:
+        out: dict[tuple[str, str], AnnotatedCall] = {}
         for c in calls or ():
             if not c.call.matched:
                 continue
@@ -311,12 +319,28 @@ def compare(
             out[key] = c
         return out
 
-    def phase_for(report, gene):
+    def phase_for(report: PhaseReport | None, gene: str) -> Phase | None:
+        # BUG (unresolved, behaviour deliberately unchanged): the attribute on
+        # PhaseReport is ``compound_genes``, not ``compound``, so this getattr
+        # always falls back to () and this function always returns None. Every
+        # caller therefore computes ``_buffered`` with phase=None, which scores
+        # a heterozygote as buffered regardless of its phase.
+        #
+        # Do not "just fix" the name. Correcting it changes ``buffer_losses``,
+        # the pre-registered cohort primary endpoint: an UNRESOLVED compound
+        # het yields wild_type_copy_remains=None, so ``buffered_before`` goes
+        # True -> None and the transition is reclassified LOST ->
+        # NOT_COMPARABLE. The Ford/McTaggart inputs hold 178 unresolved
+        # compound-het genes against 7 cis and 0 trans, so the fix can only
+        # move numbers through the unresolved path, not the trans path the
+        # buffering thesis is about. Fix it as a recorded analysis deviation
+        # with the endpoint recomputed, not as a typing cleanup.
         if report is None:
             return None
         for ch in getattr(report, "compound", ()) or ():
             if (getattr(ch, "gene", "") or "").upper() == gene:
-                return ch.phase
+                phase: Phase = ch.phase
+                return phase
         return None
 
     a, b = index(before), index(after)

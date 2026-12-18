@@ -15,6 +15,7 @@ import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from statistics import NormalDist
+from typing import Any
 
 #: Fixed by ANALYSIS_PLAN.md v1.0. Changing it would change the analysis.
 SEED = 20261210
@@ -486,7 +487,7 @@ def benjamini_hochberg(pvalues: Sequence[float | None]) -> list[float | None]:
     adjusted: list[float | None] = [None] * len(pvalues)
     running = 1.0
     for rank_from_end, (p, original) in reversed(list(enumerate(indexed, 1))):
-        running = min(running, p * m / rank_from_end)  # type: ignore[operator]
+        running = min(running, p * m / rank_from_end)
         adjusted[original] = min(1.0, running)
     return adjusted
 
@@ -528,14 +529,14 @@ def mixed_effects(
     a percentile interval for the log2(MIC) coefficient under ``bootstrap``.
     """
     try:
-        import statsmodels.formula.api as smf  # type: ignore[import-not-found]
+        import statsmodels.formula.api as smf
     except ImportError:
         return {
             "available": False,
             "reason": "statsmodels is not installed (pip install mycoamr[stats])",
         }
 
-    import pandas as pd  # type: ignore[import-untyped]
+    import pandas as pd
 
     frame = pd.DataFrame(rows)
     required = {"patient", "unbuffered", "log2_mic", "timepoint"}
@@ -550,7 +551,7 @@ def mixed_effects(
                 f"{frame['patient'].nunique()} patient(s); at least 4 and 2 needed"
             ),
         }
-    def _fit(slope: bool, data):
+    def _fit(slope: bool, data: pd.DataFrame) -> Any:
         model = smf.mixedlm(
             "unbuffered ~ log2_mic + timepoint",
             data,
@@ -559,9 +560,9 @@ def mixed_effects(
         )
         return model.fit(reml=False)
 
-    def _summarise(fit) -> dict[str, object]:
+    def _summarise(fit: Any) -> dict[str, object]:
         conf = fit.conf_int()
-        coefficients = {}
+        coefficients: dict[str, dict[str, float]] = {}
         for name in fit.params.index:
             coefficients[str(name)] = {
                 "estimate": float(fit.params[name]),

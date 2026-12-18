@@ -10,6 +10,23 @@ its first release.
 
 ### Added
 
+- Packaging and API surface (2026-12-18): the package now ships a
+  `py.typed` marker, so the annotations it already carried are visible
+  to downstream type checkers instead of being erased to `Any` (PEP
+  561); verified by installing the built wheel into a clean
+  environment and type-checking a consumer, which now resolves
+  `annotate_vcf -> dict[str, Any]`, `get_panel -> Panel | None` and
+  `cohort.analyse -> SampleAnalysis`, and rejects a wrong argument
+  type. `mypy` runs in `strict` mode (48 findings fixed: generic
+  `list`/`dict`/`tuple` parameters given arguments, untyped helpers
+  annotated, five stale `type: ignore` comments removed). The top
+  level exports 40 names instead of 10: the nine subpackages are now
+  bound, so `import mycoamr` alone reaches `mycoamr.cohort.analyse`
+  (previously `AttributeError`), alongside the headline entry points
+  (`read_vcf`, `get_panel`, `get_preset`, `p_no_wild_type_copy`),
+  their types, and the posterior defaults. Names that collide across
+  subpackages (`analyse`, `compare`, `Call`) are deliberately not
+  flattened. `pandas`/`statsmodels` stay lazily imported.
 - Derived-state comparative benchmark (2026-12-16):
   `mycoamr.benchmark.comparative` scores presence-only, hard-threshold,
   posterior-MAP and `P(no wild-type copy)` classifiers on the derived
@@ -44,6 +61,25 @@ its first release.
 
 ### Fixed
 
+- **Found, deliberately NOT fixed — endpoint-affecting.**
+  `zygosity.transitions.compare` reads `getattr(report, "compound", ())`
+  from a `PhaseReport` whose attribute is `compound_genes`, so the
+  fallback always wins and the inner `phase_for` always returns `None`.
+  Every caller therefore evaluates `_buffered` with `phase=None`, which
+  scores a heterozygote as buffered whatever its phase; the trans branch
+  of `Transition.mechanism` is unreachable from a phase report. The
+  defensive `getattr` is what hid it, and strict typing surfaced it.
+  It is left unfixed on purpose: correcting the name changes
+  `buffer_losses`, the pre-registered cohort primary endpoint, because
+  an UNRESOLVED compound het gives `wild_type_copy_remains=None` and so
+  moves `buffered_before` from `True` to `None`, reclassifying a
+  transition from LOST to NOT_COMPARABLE. The Ford/McTaggart inputs hold
+  178 unresolved compound-het genes against 7 cis and 0 trans
+  (`data/validation/trans_search.json`), so the correction can only act
+  through the unresolved path — the trans path the buffering thesis is
+  about is empty in this data either way. To be fixed as a recorded
+  analysis deviation with the endpoint recomputed, not as a cleanup.
+  Rationale is pinned in a comment at the call site.
 - Manuscript `[PENDING]` wording for DeepVariant now reflects the
   completed smoke isolate (PASS-only scoring; RefCall/NoCall rows are
   not hom-ref sites) and the truth-set pending-label count (DSY348

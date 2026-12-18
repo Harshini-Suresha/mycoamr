@@ -36,6 +36,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mycoamr.variants.vcf import Variant
 
 from mycoamr.model import Zygosity
 
@@ -223,7 +227,7 @@ def _tracts(
 
 
 def scan_hmm(
-    variants: list,
+    variants: list[Variant],
     species: str,
     contig_lengths: dict[str, int] | None = None,
     ploidy: int = 2,

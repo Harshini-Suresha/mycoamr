@@ -41,7 +41,8 @@ from __future__ import annotations
 
 import math
 import random
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from typing import Any
 
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
@@ -316,7 +317,10 @@ def trans_probability_model(
     return asymptote * (1.0 - survival)
 
 
-def _binomial_loglik(groups: list[tuple[float, int, int, int]], prob) -> float:
+def _binomial_loglik(
+    groups: list[tuple[float, int, int, int]],
+    prob: Callable[[float, int], float],
+) -> float:
     """Log-likelihood of trans counts under ``prob(distance, steps)``."""
     total = 0.0
     for dist, steps, cis, trans in groups:
@@ -325,7 +329,9 @@ def _binomial_loglik(groups: list[tuple[float, int, int, int]], prob) -> float:
     return total
 
 
-def _fit_1d(objective, lo: float, hi: float, rounds: int = 6) -> tuple[float, float]:
+def _fit_1d(
+    objective: Callable[[float], float], lo: float, hi: float, rounds: int = 6
+) -> tuple[float, float]:
     """Grid-zoom maximisation of ``objective(x) -> loglik`` on [lo, hi]."""
     best_x, best_ll = lo, objective(lo)
     for _ in range(rounds):
@@ -342,7 +348,9 @@ def _fit_1d(objective, lo: float, hi: float, rounds: int = 6) -> tuple[float, fl
     return best_x, best_ll
 
 
-def _record_counts(record) -> tuple[float, int, int, int, int, int]:
+def _record_counts(
+    record: Mapping[str, Any] | Sequence[Any],
+) -> tuple[float, int, int, int, int, int]:
     """Normalise one aggregated pair record to counts.
 
     Records are mappings with ``distance_bp``, ``steps``, ``cis`` and
@@ -364,7 +372,9 @@ def _record_counts(record) -> tuple[float, int, int, int, int, int]:
     return float(dist), int(steps), int(cis), int(trans), 0, 0
 
 
-def fit_trans_switch_models(records) -> dict[str, object]:
+def fit_trans_switch_models(
+    records: Iterable[Mapping[str, Any] | Sequence[Any]],
+) -> dict[str, object]:
     """Fit flat / per-step / per-bp / both switch models to measured pairs.
 
     ``records`` are aggregated pair counts as written by
@@ -417,21 +427,29 @@ def fit_trans_switch_models(records) -> dict[str, object]:
     q_joint, block_joint = q_only, block_only
     joint_ll = -math.inf
     for _ in range(4):
-        q_joint, joint_ll = _fit_1d(
-            lambda q, _bb=block_joint: _ll_at(q, _bb),
-            0.0,
-            0.49,
-            rounds=4,
-        )
+        # Each conditional fit holds the other parameter at this round's
+        # value. The default argument is what binds it: a bare closure over
+        # ``block_joint``/``q_joint`` would read the rebound value from the
+        # end of the loop instead (ruff B023).
+        def _at_q(q: float, _block: float = block_joint) -> float:
+            return _ll_at(q, _block)
+
+        q_joint, joint_ll = _fit_1d(_at_q, 0.0, 0.49, rounds=4)
+
+        def _at_log_block(log_block: float, _q: float = q_joint) -> float:
+            return _ll_at(_q, math.exp(log_block))
+
         log_block_joint, joint_ll = _fit_1d(
-            lambda lb, _q=q_joint: _ll_at(_q, math.exp(lb)),
+            _at_log_block,
             math.log(5.0),
             math.log(1e6),
             rounds=4,
         )
         block_joint = math.exp(log_block_joint)
 
-    def entry(params: dict, ll: float, k_params: int) -> dict:
+    def entry(
+        params: dict[str, Any], ll: float, k_params: int
+    ) -> dict[str, Any]:
         return {
             **params,
             "loglik": ll,
@@ -466,7 +484,9 @@ TRANS_DISTANCE_BINS: tuple[tuple[float, str], ...] = (
 )
 
 
-def _distance_bin(distance_bp: float, bins) -> int:
+def _distance_bin(
+    distance_bp: float, bins: Sequence[tuple[float, str]]
+) -> int:
     for index, (upper, _label) in enumerate(bins):
         if distance_bp <= upper:
             return index
@@ -474,12 +494,12 @@ def _distance_bin(distance_bp: float, bins) -> int:
 
 
 def assess_trans_prior_longrange(
-    records,
+    records: Iterable[Mapping[str, Any] | Sequence[Any]],
     *,
     q_short: float,
     block_bp_short: float | None = None,
     asymptote: float = 0.5,
-    bins=TRANS_DISTANCE_BINS,
+    bins: Sequence[tuple[float, str]] = TRANS_DISTANCE_BINS,
 ) -> dict[str, object]:
     """Assess long-range pairs against the short-read step model.
 

@@ -22,7 +22,9 @@ from pathlib import Path
 from mycoamr import __version__
 from mycoamr.annotate import ResistanceIndex, annotate
 from mycoamr.databases import fungamr
+from mycoamr.model import ResistanceRecord
 from mycoamr.panels import get_panel
+from mycoamr.panels.panel import Panel
 from mycoamr.report.render import ReportContext, to_json, to_text, to_tsv
 from mycoamr.variants import read_vcf
 from mycoamr.zygosity.buffering import (
@@ -51,7 +53,7 @@ LICENCE_NOTE = (
 
 def _load_database(
     path: str | None, quiet: bool
-) -> tuple[list, str]:
+) -> tuple[list[ResistanceRecord], str]:
     """Load FungAMR from a local file or the user's cache, fetching if needed."""
     if path is None:
         cached = fungamr.cache_path()
@@ -71,7 +73,7 @@ def _load_database(
     return records, fungamr.RELEASE
 
 
-def get_panel_safe(species):
+def get_panel_safe(species: str) -> Panel | None:
     from mycoamr.panels import get_panel
 
     return get_panel(species)

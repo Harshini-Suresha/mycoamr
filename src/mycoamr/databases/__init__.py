@@ -17,12 +17,17 @@ directly (see the README comparison table) and supply a local
 FungAMR-format file here if they need mycoamr's interpretation layer.
 """
 
+from types import ModuleType
+
 from mycoamr.databases import cgd, fungamr, notation
+from mycoamr.model import ResistanceRecord
 
-ADAPTERS = {"fungamr": fungamr}
+ADAPTERS: dict[str, ModuleType] = {"fungamr": fungamr}
 
 
-def load(name: str, **kwargs):
+def load(
+    name: str, **kwargs: object
+) -> tuple[list[ResistanceRecord], fungamr.LoadReport]:
     """Load a named database.
 
     Args:
@@ -33,7 +38,8 @@ def load(name: str, **kwargs):
     """
     if name not in ADAPTERS:
         raise KeyError(f"unknown database {name!r}; available: {sorted(ADAPTERS)}")
-    return ADAPTERS[name].load(**kwargs)
+    records, report = ADAPTERS[name].load(**kwargs)
+    return records, report
 
 
 __all__ = ["ADAPTERS", "cgd", "fungamr", "load", "notation"]

@@ -2,6 +2,26 @@
 
 __version__ = "0.1.0"
 
+from typing import Any
+
+# Subpackages are imported here so that ``import mycoamr`` alone is enough to
+# reach them: ``mycoamr.cohort.analyse(...)`` previously raised AttributeError
+# because nothing bound the name. None of them imports this module (only
+# ``mycoamr.cli`` does, and it is deliberately left out), and the heavy
+# optional dependencies — pandas, statsmodels — are imported inside the
+# functions that need them, so this stays cheap.
+from mycoamr import (
+    annotate,
+    benchmark,
+    cohort,
+    databases,
+    model,
+    panels,
+    report,
+    variants,
+    zygosity,
+)
+from mycoamr.annotate.match import AnnotatedCall, AnnotationReport
 from mycoamr.model import (
     Call,
     Confidence,
@@ -13,33 +33,77 @@ from mycoamr.model import (
     Substitution,
     Zygosity,
 )
+from mycoamr.panels.panel import Panel, get_panel
+from mycoamr.variants.vcf import Variant, read_vcf
 from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
     DEFAULT_TRANS_SWITCH_Q,
+    p_no_wild_type_copy,
 )
 from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
 from mycoamr.zygosity.hmm import (
     DEFAULT_POSTERIOR as DEFAULT_LOH_POSTERIOR_THRESHOLD,
 )
+from mycoamr.zygosity.phase import Phase
 from mycoamr.zygosity.posterior import (
     DEFAULT_CONCENTRATION,
     DEFAULT_ERROR_RATE,
     DEFAULT_PRIORS,
     validate_posterior_parameters,
 )
+from mycoamr.zygosity.thresholds import PRESETS, ZygosityThresholds, get_preset
 
+#: Everything this package supports being imported from its top level: the
+#: headline entry points, the types they hand back, the defaults a caller may
+#: want to read or restate, and the nine subpackages.
+#:
+#: Names that collide across subpackages — ``analyse``, ``compare`` and
+#: ``Call`` all mean different things in different ones — are deliberately
+#: *not* flattened to this level. Reach them through the subpackage
+#: (``mycoamr.cohort.analyse``, ``mycoamr.zygosity.analyse``) so the call site
+#: still says which one it meant. Each subpackage carries its own ``__all__``.
 __all__ = [
+    "DEFAULT_CONCENTRATION",
+    "DEFAULT_ERROR_RATE",
+    "DEFAULT_LOH_POSTERIOR_THRESHOLD",
+    "DEFAULT_LOH_RESIDUAL_HET",
+    "DEFAULT_MEAN_TRACT",
+    "DEFAULT_PRIORS",
+    "DEFAULT_P_TRANS_UNRESOLVED",
+    "DEFAULT_RESIDUAL_RATE",
+    "DEFAULT_TRANS_SWITCH_Q",
+    "PRESETS",
+    "AnnotatedCall",
+    "AnnotationReport",
     "Call",
     "Confidence",
     "MutationType",
+    "Panel",
+    "Phase",
     "Phenotype",
     "ResistanceRecord",
     "Sample",
     "StructuralChange",
     "Substitution",
+    "Variant",
     "Zygosity",
+    "ZygosityThresholds",
+    "annotate",
     "annotate_vcf",
+    "benchmark",
+    "cohort",
+    "databases",
+    "get_panel",
+    "get_preset",
+    "model",
+    "p_no_wild_type_copy",
+    "panels",
+    "read_vcf",
+    "report",
+    "validate_posterior_parameters",
+    "variants",
+    "zygosity",
 ]
 
 
@@ -75,7 +139,7 @@ def annotate_vcf(
     buffering_p_trans_unresolved: float = DEFAULT_P_TRANS_UNRESOLVED,
     buffering_trans_q: float | None = DEFAULT_TRANS_SWITCH_Q,
     buffering_trans_block_bp: float | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Analyze one VCF and return one structured, provenance-carrying result.
 
     The operation covers annotation and optionally LOH scanning and compound
@@ -404,7 +468,7 @@ def annotate_vcf(
         buffering_trans_q=buffering_trans_q,
         buffering_trans_block_bp=buffering_trans_block_bp,
     )
-    return json.loads(
+    result: dict[str, Any] = json.loads(
         json.dumps(
             to_dict(
                 calls,
@@ -418,3 +482,4 @@ def annotate_vcf(
             )
         )
     )
+    return result

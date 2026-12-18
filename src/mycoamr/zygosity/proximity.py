@@ -232,7 +232,7 @@ def rank_proximities(
     an edge; ties break on the local LOH rate, then position. An unassessed
     locus sorts last by construction: it has no exposure to compare.
     """
-    def key(p: LocusProximity) -> tuple:
+    def key(p: LocusProximity) -> tuple[bool, bool, float, float, str, int]:
         return (
             not p.assessed,
             not p.inside_tract,
