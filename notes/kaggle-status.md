@@ -523,3 +523,144 @@ because they have not been pushed. No endpoint in this note was
 accelerated: Scott SMG, matched-substitution and DeepVariant panels
 remain `[PENDING]` in the manuscript until their kernels finish and
 outputs are pulled.
+
+## 2026-12-17 — everything pushed, outputs pulled, panels integrated
+
+Live re-check (direct ref per kernel): nothing was RUNNING or QUEUED.
+COMPLETE: scott-call-1/2/3, deepvariant-batch4 (+smoke),
+matched-substitution-calling-1, mctaggart, coste-2007, coste-group-a,
+ont-trans-prior, atlas a2/b2/a-last2/c2/d2, ford repairs. ERROR:
+chroqueta-assembly-comparison (only failure). NOTFOUND:
+loh-prone-atlas-c3/d3-continuation and coste-repair-srr33615100 (never
+pushed; the queue watcher had died at 2026-12-16 03:10 UTC with c3/d3
+still pending, and coste-repair was deliberately dropped as a duplicate
+of a coste-group-a run). CANCEL_ACKNOWLEDGED primaries (ford, pilot A/B,
+atlas C/D) are superseded sessions; their outputs remain downloadable —
+atlas-D-expansion's was pulled 2026-12-17 into `data/atlas_d/` (26 runs;
+the fifteen D2 runs are byte-identical duplicates already local).
+
+Actions taken 2026-12-17:
+
+- **Pushed** `loh_atlas_c3` and `loh_atlas_d3` (both RUNNING immediately).
+- **ChroQueTas ERROR diagnosed and fixed** (`kaggle/chroqueta_assembly/`):
+  the kernel untarred a nonexistent repo-root `FungAMR_db.tgz`; v1.0.1
+  ships `FungAMR_db/db-v20250811.tgz` containing a `db-v0.6.0/` tree.
+  The notebook now extracts that into `FungAMR_db/` and passes
+  `-f .../FungAMR_db/db-v0.6.0`, and the micromamba env adds the
+  `seqkit`/`emboss` tools `ChroQueTas.sh` requires (`seqkit grep`,
+  `seqret`). Re-pushed (v4): all four isolates then failed ENA download
+  (`curl rc=18/52`, restart-from-zero fetch deleted the `.part` every
+  attempt — see `data/validation/chroqueta_assembly/chroquetas_failures.tsv`).
+  The fetch now ports the matched-substitution resumable pattern (keep
+  `.part`, `curl -C -`; restart clean only on gzip-CRC failure or
+  rc=33) and v5 was pushed 2026-12-17, RUNNING. The failed run's whole clone had
+  been collected as output (44 MB pack); the notebook now deletes
+  `.git`/`test_dataset` at the end.
+- **Downloaded**: `data/atlas_c2/` (12 completed of 20 assigned, 11
+  usable), `data/atlas_d2/` (15/15), `data/atlas_d/` (26, see above),
+  scott-call-1 (9/12 succeeded; failures are the three ENA-fetch runs
+  SRR27719135/SRR27719110/SRR27719113, in
+  `data/scott2026/calling/scott_call_1_output/scott_failures.tsv`),
+  deepvariant-batch4 (4/4, empty failures file; SRR1544616 VCF
+  byte-identical to the smoke run), matched-substitution batch 1
+  (9/9, 127–140x mean depth).
+- **Scott repair kernel created and pushed** (`kaggle/scott_call_1_repair/`,
+  the three failed runs only). With 32/35 VCFs local the frozen protocol
+  was executed interim (`data/validation/scott_buffering_replication.{md,json}`):
+  primary Δexpected-unbuffered vs ΔSMG rho = -0.442, n = 14/17 cases,
+  95% CI (-0.745, 0.109), permutation p = 0.109; the isolate-120 truth
+  case passes exactly (*ERG251* W145\* heterozygous, 0 matched records,
+  P(no WT) ≈ 0). Final numbers wait for the repair kernel.
+- **DeepVariant panel completed**: four-isolate PASS-site concordance
+  vs the bcftools primary added to `examples/comparative_benchmark.py`
+  panel C (`data/validation/comparative_benchmark.{md,json}`): GT exact
+  agreement 0.860–0.975, posterior-MAP-vs-bcftools-GT 0.983–0.993,
+  ECE 0.003–0.011 across SRR1542425/SRR1544598/SRR1544616/SRR1544621.
+- **Atlas expansion interim merge** (`data/atlas_expansion_merged/`):
+  C = atlas_c + atlas_c2 (21 unique runs; the four C/C2 overlaps are
+  identical re-runs), D = atlas_d + atlas_d2 (26 runs): 47 logged,
+  43 usable. `merge_atlas.py` now skips exact-duplicate runs across
+  continuation directories and still rejects differing duplicates
+  (`tests/test_merge_atlas.py` updated).
+- **Matched-substitution batches 2–3 created as separate kernels**
+  (`kaggle/matched_substitution_call_b2/_b3/`, slugs
+  `...-calling-2/-3`) and pushed RUNNING, because one slug's output
+  endpoint serves only its latest version. The endpoint itself was
+  re-run interim: 9/26 VCFs present, correctly "not yet runnable".
+- **Atlas C4 repair created and pushed** (`kaggle/loh_atlas_c4/`, the
+  seven partition-C runs assigned to no completed session:
+  ERR16996052, ERR10671774, ERR10760752, ERR10782748, ERR11173203,
+  ERR11816347, ERR13179243), GPU-flagged because the five CPU slots
+  were full (the D kernels already run GPU-flagged).
+
+Still running at 2026-12-17 ~14:40 UTC (all pushed that day):
+atlas-c3, atlas-d3, atlas-c4, chroqueta-assembly (fixed v4),
+scott-call-1-repair, matched-substitution-calling-2/-3 — five CPU and
+two GPU sessions, i.e. both caps full. `kaggle/watch_downloads.py`
+(detached, log `data/watch_downloads.log`) downloads each output as its
+kernel reaches a terminal state and re-runs the dependent integration
+(Scott protocol, atlas expansion merge, matched-substitution endpoint).
+McTaggart was verified already integrated (the four
+`usable_for_flc_endpoint=yes` runs in `data/mctaggart2020/`; the rest are
+pre-registered exclusions) — no action needed there.
+
+### Later on 2026-12-17: C4, Scott repair-1, ChroQueTas v5, matched batch 3
+
+- **Atlas C4 COMPLETE** (auto-downloaded to `data/atlas_c4/`): 4/7 runs;
+  ERR16996052/ERR10671774/ERR10782748 lost to ENA fetch failures even
+  with the resumable fetch. **C5 repair** created for those three
+  (GPU quota exhausted by then — weekly 30 h — so CPU-flagged; pushed
+  18:04 UTC into the slot ChroQueTas freed, via `kaggle/queue_c5.py`).
+- **Scott repair-1 COMPLETE**: 1/3 recovered (SRR27719113); 33/35
+  protocol VCFs local. Protocol re-run: primary n=15/17, rho=-0.486,
+  p=0.069 (`data/validation/scott_buffering_replication.*` updated).
+  **Repair-2** for SRR27719135/SRR27719110 pushed with the resumable
+  `-C -` fetch ported from matched-substitution (the fresh-restart
+  fetch failed these runs twice).
+- **ChroQueTas v5 COMPLETE but produced nothing**: the resumable fetch
+  got 3/4 isolates downloaded (v4 got 0/4), then MEGAHIT failed on all
+  three — its `setup_output_dir` uses non-recursive `os.mkdir` and the
+  per-run parent directory did not exist; the fourth isolate hit
+  `curl rc=7`. Notebook fixed (`asm_dir.parent.mkdir(parents=True)`)
+  and **v6 pushed**, RUNNING. Scoring its output against mycoamr calls
+  is manual once it lands (`notes/chroqueta-scope.md` minimum protocol
+  step 3); the watcher downloads to `data/validation/chroqueta_assembly/`.
+- **Matched batch 3 COMPLETE**: 6/8 runs (SRR12969476/SRR12969478 ENA
+  fetch failures), flattened into `data/matched_substitution/vcf/`
+  (15/26 VCFs local). A **batch-3 repair kernel** (those two runs,
+  separate slug) is queued behind the CPU cap via
+  `kaggle/queue_push.py`; the watcher now gates the endpoint on
+  manifest completeness (26/26 VCFs) rather than on batch steps.
+
+### 2026-12-18: final five kernels COMPLETE and integrated
+
+The `watch_downloads.py` watcher was not running (last poll
+2026-12-18T03:11Z, still RUNNING), so its handlers were invoked
+directly on 2026-12-18; `data/watch_downloads_state.json` now marks
+all 19 tracked kernels downloaded and every dependent integration
+done.
+
+- **scott-full-1/-5/-6 COMPLETE**: flattened into
+  `data/scott2026/calling/results_full/` (no protocol re-run, per the
+  frozen-protocol deviation). `results_full/` now holds 64 csq VCFs;
+  with the frozen `results/` 35 that is 99/101 cohort runs. The two
+  missing runs are ENA fetch failures recorded in each batch's
+  `scott_failures.tsv`: SRR27719122 (full-4) and SRR27719125 (full-1,
+  curl rc=7). No repair kernel has been pushed for either yet.
+- **loh-prone-atlas-e-expansion COMPLETE**: 8/8 runs in
+  `data/atlas_e/`, all usable (>= 98.6% genome coverage). The
+  expansion merge was re-run over C (atlas_c/c2/c3/c4/c5) + D
+  (atlas_d/d2/d3) + E into `data/atlas_expansion_merged/`: 94 runs
+  logged, 88 usable, 125,187 merged window rows, 1,401 recurrent
+  windows (n_runs >= 5), 21 overlapping panel genes, 31 windows
+  withheld as mappability-suspect.
+- **deepvariant-truth-cases COMPLETE**: 4/4 runs, no failures, in
+  `data/validation/deepvariant_truth/`. Scored against the bcftools
+  primaries with the new `examples/score_deepvariant_truth.py`
+  (same query/concordance machinery as `orthogonal_validation.py`):
+  exact-genotype agreement 0.851-0.901, AF Spearman 0.939-0.972
+  (`summary.{json,md}`). DeepVariant-only site counts exceed
+  primary-only counts throughout, as expected: DeepVariant ran on
+  full-length reads, the primaries on capped reads. Reports stay
+  outside `data/validation/orthogonal/` because they carry no
+  FreeBayes comparison, which `summarize_orthogonal.py` requires.

@@ -1,0 +1,1080 @@
+[2026-12-17T14:38:15Z] watch_downloads started; already done: []
+[2026-12-17T14:38:16Z] scott_repair: RUNNING
+[2026-12-17T14:38:16Z] atlas_c3: RUNNING
+[2026-12-17T14:38:16Z] atlas_c4: RUNNING
+[2026-12-17T14:38:17Z] atlas_d3: RUNNING
+[2026-12-17T14:38:18Z] chroqueta: RUNNING
+[2026-12-17T14:38:18Z] matched_b2: RUNNING
+[2026-12-17T14:38:18Z] matched_b3: RUNNING
+[2026-12-17T14:43:19Z] scott_repair: RUNNING
+[2026-12-17T14:43:19Z] atlas_c3: RUNNING
+[2026-12-17T14:43:19Z] atlas_c4: RUNNING
+[2026-12-17T14:43:20Z] atlas_d3: RUNNING
+[2026-12-17T14:43:20Z] chroqueta: RUNNING
+[2026-12-17T14:43:20Z] matched_b2: RUNNING
+[2026-12-17T14:43:21Z] matched_b3: RUNNING
+[2026-12-17T14:48:21Z] scott_repair: RUNNING
+[2026-12-17T14:48:21Z] atlas_c3: RUNNING
+[2026-12-17T14:48:22Z] atlas_c4: RUNNING
+[2026-12-17T14:48:22Z] atlas_d3: RUNNING
+[2026-12-17T14:48:22Z] chroqueta: COMPLETE
+[2026-12-17T14:48:22Z] chroqueta: terminal (COMPLETE); downloading
+[2026-12-17T14:51:48Z] download harshinisuresha/mycoamr-chroqueta-assembly-comparison rc=0 ::  |   0%|          | 0.00/639 [00:00<?, ?B/s] | 100%|██████████| 639/639 [00:00<00:00, 1.90MB/s]
+[2026-12-17T14:51:48Z] chroqueta terminal=COMPLETE: output in data/validation/chroqueta_assembly/; assembly-level concordance scoring is manual
+[2026-12-17T14:51:48Z] matched_b2: RUNNING
+[2026-12-17T14:51:48Z] matched_b3: RUNNING
+[2026-12-17T14:56:49Z] scott_repair: RUNNING
+[2026-12-17T14:56:49Z] atlas_c3: RUNNING
+[2026-12-17T14:56:50Z] atlas_c4: RUNNING
+[2026-12-17T14:56:50Z] atlas_d3: RUNNING
+[2026-12-17T14:56:50Z] matched_b2: RUNNING
+[2026-12-17T14:56:51Z] matched_b3: RUNNING
+[2026-12-17T15:01:51Z] scott_repair: RUNNING
+[2026-12-17T15:01:51Z] atlas_c3: RUNNING
+[2026-12-17T15:01:52Z] atlas_c4: RUNNING
+[2026-12-17T15:01:52Z] atlas_d3: RUNNING
+[2026-12-17T15:01:53Z] matched_b2: RUNNING
+[2026-12-17T15:01:53Z] matched_b3: RUNNING
+[2026-12-17T15:06:53Z] scott_repair: RUNNING
+[2026-12-17T15:06:54Z] atlas_c3: RUNNING
+[2026-12-17T15:06:54Z] atlas_c4: RUNNING
+[2026-12-17T15:06:54Z] atlas_d3: RUNNING
+[2026-12-17T15:06:55Z] matched_b2: RUNNING
+[2026-12-17T15:06:55Z] matched_b3: RUNNING
+[2026-12-17T15:11:56Z] scott_repair: RUNNING
+[2026-12-17T15:11:56Z] atlas_c3: RUNNING
+[2026-12-17T15:11:56Z] atlas_c4: RUNNING
+[2026-12-17T15:11:57Z] atlas_d3: RUNNING
+[2026-12-17T15:11:57Z] matched_b2: RUNNING
+[2026-12-17T15:11:57Z] matched_b3: RUNNING
+[2026-12-17T15:16:58Z] scott_repair: RUNNING
+[2026-12-17T15:16:58Z] atlas_c3: RUNNING
+[2026-12-17T15:16:58Z] atlas_c4: RUNNING
+[2026-12-17T15:16:59Z] atlas_d3: RUNNING
+[2026-12-17T15:16:59Z] matched_b2: RUNNING
+[2026-12-17T15:16:59Z] matched_b3: RUNNING
+[2026-12-17T15:22:00Z] scott_repair: RUNNING
+[2026-12-17T15:22:00Z] atlas_c3: RUNNING
+[2026-12-17T15:22:01Z] atlas_c4: RUNNING
+[2026-12-17T15:22:01Z] atlas_d3: RUNNING
+[2026-12-17T15:22:01Z] matched_b2: RUNNING
+[2026-12-17T15:22:02Z] matched_b3: RUNNING
+[2026-12-17T15:27:02Z] scott_repair: RUNNING
+[2026-12-17T15:27:02Z] atlas_c3: RUNNING
+[2026-12-17T15:27:03Z] atlas_c4: RUNNING
+[2026-12-17T15:27:03Z] atlas_d3: RUNNING
+[2026-12-17T15:27:03Z] matched_b2: RUNNING
+[2026-12-17T15:27:04Z] matched_b3: RUNNING
+[2026-12-17T15:32:04Z] scott_repair: RUNNING
+[2026-12-17T15:32:04Z] atlas_c3: RUNNING
+[2026-12-17T15:32:05Z] atlas_c4: RUNNING
+[2026-12-17T15:32:05Z] atlas_d3: RUNNING
+[2026-12-17T15:32:05Z] matched_b2: RUNNING
+[2026-12-17T15:32:06Z] matched_b3: RUNNING
+[2026-12-17T15:35:47Z] watch_downloads started; already done: []
+[2026-12-17T15:35:48Z] scott_repair: RUNNING
+[2026-12-17T15:35:48Z] atlas_c3: RUNNING
+[2026-12-17T15:35:48Z] atlas_c4: RUNNING
+[2026-12-17T15:35:49Z] atlas_d3: RUNNING
+[2026-12-17T15:35:49Z] chroqueta: RUNNING
+[2026-12-17T15:35:49Z] matched_b2: RUNNING
+[2026-12-17T15:35:50Z] matched_b3: RUNNING
+[2026-12-17T15:40:50Z] scott_repair: RUNNING
+[2026-12-17T15:40:50Z] atlas_c3: RUNNING
+[2026-12-17T15:40:51Z] atlas_c4: RUNNING
+[2026-12-17T15:40:51Z] atlas_d3: RUNNING
+[2026-12-17T15:40:51Z] chroqueta: RUNNING
+[2026-12-17T15:40:52Z] matched_b2: RUNNING
+[2026-12-17T15:40:52Z] matched_b3: RUNNING
+[2026-12-17T15:45:53Z] scott_repair: RUNNING
+[2026-12-17T15:45:53Z] atlas_c3: RUNNING
+[2026-12-17T15:45:53Z] atlas_c4: RUNNING
+[2026-12-17T15:45:54Z] atlas_d3: RUNNING
+[2026-12-17T15:45:54Z] chroqueta: RUNNING
+[2026-12-17T15:45:54Z] matched_b2: RUNNING
+[2026-12-17T15:45:55Z] matched_b3: RUNNING
+[2026-12-17T15:50:55Z] scott_repair: RUNNING
+[2026-12-17T15:50:56Z] atlas_c3: RUNNING
+[2026-12-17T15:50:56Z] atlas_c4: RUNNING
+[2026-12-17T15:50:57Z] atlas_d3: RUNNING
+[2026-12-17T15:50:57Z] chroqueta: RUNNING
+[2026-12-17T15:50:57Z] matched_b2: RUNNING
+[2026-12-17T15:50:58Z] matched_b3: RUNNING
+[2026-12-17T15:55:58Z] scott_repair: RUNNING
+[2026-12-17T15:55:58Z] atlas_c3: RUNNING
+[2026-12-17T15:55:59Z] atlas_c4: RUNNING
+[2026-12-17T15:55:59Z] atlas_d3: RUNNING
+[2026-12-17T15:55:59Z] chroqueta: RUNNING
+[2026-12-17T15:56:00Z] matched_b2: RUNNING
+[2026-12-17T15:56:00Z] matched_b3: RUNNING
+[2026-12-17T16:01:01Z] scott_repair: RUNNING
+[2026-12-17T16:01:01Z] atlas_c3: RUNNING
+[2026-12-17T16:01:01Z] atlas_c4: RUNNING
+[2026-12-17T16:01:02Z] atlas_d3: RUNNING
+[2026-12-17T16:01:02Z] chroqueta: RUNNING
+[2026-12-17T16:01:02Z] matched_b2: RUNNING
+[2026-12-17T16:01:03Z] matched_b3: RUNNING
+[2026-12-17T16:06:03Z] scott_repair: RUNNING
+[2026-12-17T16:06:03Z] atlas_c3: RUNNING
+[2026-12-17T16:06:04Z] atlas_c4: RUNNING
+[2026-12-17T16:06:04Z] atlas_d3: RUNNING
+[2026-12-17T16:06:04Z] chroqueta: RUNNING
+[2026-12-17T16:06:05Z] matched_b2: RUNNING
+[2026-12-17T16:06:05Z] matched_b3: RUNNING
+[2026-12-17T16:11:05Z] scott_repair: RUNNING
+[2026-12-17T16:11:06Z] atlas_c3: RUNNING
+[2026-12-17T16:11:06Z] atlas_c4: RUNNING
+[2026-12-17T16:11:06Z] atlas_d3: RUNNING
+[2026-12-17T16:11:07Z] chroqueta: RUNNING
+[2026-12-17T16:11:07Z] matched_b2: RUNNING
+[2026-12-17T16:11:07Z] matched_b3: RUNNING
+[2026-12-17T16:16:08Z] scott_repair: RUNNING
+[2026-12-17T16:16:08Z] atlas_c3: RUNNING
+[2026-12-17T16:16:08Z] atlas_c4: RUNNING
+[2026-12-17T16:16:09Z] atlas_d3: RUNNING
+[2026-12-17T16:16:09Z] chroqueta: RUNNING
+[2026-12-17T16:16:09Z] matched_b2: RUNNING
+[2026-12-17T16:16:10Z] matched_b3: RUNNING
+[2026-12-17T16:21:10Z] scott_repair: RUNNING
+[2026-12-17T16:21:10Z] atlas_c3: RUNNING
+[2026-12-17T16:21:11Z] atlas_c4: RUNNING
+[2026-12-17T16:21:11Z] atlas_d3: RUNNING
+[2026-12-17T16:21:11Z] chroqueta: RUNNING
+[2026-12-17T16:21:12Z] matched_b2: RUNNING
+[2026-12-17T16:21:12Z] matched_b3: RUNNING
+[2026-12-17T16:26:13Z] scott_repair: RUNNING
+[2026-12-17T16:26:13Z] atlas_c3: RUNNING
+[2026-12-17T16:26:13Z] atlas_c4: RUNNING
+[2026-12-17T16:26:14Z] atlas_d3: RUNNING
+[2026-12-17T16:26:14Z] chroqueta: RUNNING
+[2026-12-17T16:26:14Z] matched_b2: RUNNING
+[2026-12-17T16:26:15Z] matched_b3: RUNNING
+[2026-12-17T16:31:15Z] scott_repair: RUNNING
+[2026-12-17T16:31:15Z] atlas_c3: RUNNING
+[2026-12-17T16:31:16Z] atlas_c4: RUNNING
+[2026-12-17T16:31:16Z] atlas_d3: RUNNING
+[2026-12-17T16:31:16Z] chroqueta: RUNNING
+[2026-12-17T16:31:17Z] matched_b2: RUNNING
+[2026-12-17T16:31:17Z] matched_b3: RUNNING
+[2026-12-17T16:36:18Z] scott_repair: RUNNING
+[2026-12-17T16:36:18Z] atlas_c3: RUNNING
+[2026-12-17T16:36:18Z] atlas_c4: RUNNING
+[2026-12-17T16:36:18Z] atlas_d3: RUNNING
+[2026-12-17T16:36:19Z] chroqueta: RUNNING
+[2026-12-17T16:36:19Z] matched_b2: RUNNING
+[2026-12-17T16:36:19Z] matched_b3: RUNNING
+[2026-12-17T16:41:20Z] scott_repair: RUNNING
+[2026-12-17T16:41:20Z] atlas_c3: RUNNING
+[2026-12-17T16:41:20Z] atlas_c4: RUNNING
+[2026-12-17T16:41:21Z] atlas_d3: RUNNING
+[2026-12-17T16:41:21Z] chroqueta: RUNNING
+[2026-12-17T16:41:22Z] matched_b2: RUNNING
+[2026-12-17T16:41:22Z] matched_b3: RUNNING
+[2026-12-17T16:51:43Z] scott_repair: RUNNING
+[2026-12-17T16:51:43Z] atlas_c3: RUNNING
+[2026-12-17T16:51:44Z] atlas_c4: RUNNING
+[2026-12-17T16:51:44Z] atlas_d3: RUNNING
+[2026-12-17T16:51:44Z] chroqueta: RUNNING
+[2026-12-17T16:51:45Z] matched_b2: RUNNING
+[2026-12-17T16:51:45Z] matched_b3: RUNNING
+[2026-12-17T16:56:45Z] scott_repair: RUNNING
+[2026-12-17T16:56:46Z] atlas_c3: RUNNING
+[2026-12-17T16:56:46Z] atlas_c4: RUNNING
+[2026-12-17T16:56:46Z] atlas_d3: RUNNING
+[2026-12-17T16:56:47Z] chroqueta: RUNNING
+[2026-12-17T16:56:47Z] matched_b2: RUNNING
+[2026-12-17T16:56:47Z] matched_b3: RUNNING
+[2026-12-17T17:01:48Z] scott_repair: RUNNING
+[2026-12-17T17:01:48Z] atlas_c3: RUNNING
+[2026-12-17T17:01:49Z] atlas_c4: RUNNING
+[2026-12-17T17:01:49Z] atlas_d3: RUNNING
+[2026-12-17T17:01:49Z] chroqueta: RUNNING
+[2026-12-17T17:01:50Z] matched_b2: RUNNING
+[2026-12-17T17:01:50Z] matched_b3: RUNNING
+[2026-12-17T17:06:51Z] scott_repair: RUNNING
+[2026-12-17T17:06:51Z] atlas_c3: RUNNING
+[2026-12-17T17:06:52Z] atlas_c4: COMPLETE
+[2026-12-17T17:06:52Z] atlas_c4: terminal (COMPLETE); downloading
+[2026-12-17T17:06:56Z] download harshinisuresha/mycoamr-loh-prone-atlas-c4-repair rc=0 ::  |   0%|          | 0.00/88.8k [00:00<?, ?B/s] | 100%|██████████| 88.8k/88.8k [00:00<00:00, 9.49MB/s]
+[2026-12-17T17:06:56Z] atlas_c4: staged output moved to data/atlas_c4
+[2026-12-17T17:06:56Z] atlas_d3: RUNNING
+[2026-12-17T17:06:56Z] chroqueta: RUNNING
+[2026-12-17T17:06:57Z] matched_b2: RUNNING
+[2026-12-17T17:06:57Z] matched_b3: RUNNING
+[2026-12-17T17:11:57Z] scott_repair: RUNNING
+[2026-12-17T17:11:58Z] atlas_c3: RUNNING
+[2026-12-17T17:11:58Z] atlas_d3: RUNNING
+[2026-12-17T17:11:58Z] chroqueta: RUNNING
+[2026-12-17T17:11:59Z] matched_b2: RUNNING
+[2026-12-17T17:11:59Z] matched_b3: RUNNING
+[2026-12-17T17:45:57Z] scott_repair: COMPLETE
+[2026-12-17T17:45:57Z] scott_repair: terminal (COMPLETE); downloading
+[2026-12-17T17:47:23Z] download harshinisuresha/mycoamr-scott-call-1-repair rc=0 ::  |   0%|          | 0.00/379 [00:00<?, ?B/s] | 100%|██████████| 379/379 [00:00<00:00, 1.15MB/s]
+[2026-12-17T17:47:23Z] scott repair: flattened 2 files into /Users/harshinisuresha/Documents/new and unique/mycoamr/data/scott2026/calling/results
+[2026-12-17T17:47:23Z] run: /Users/harshinisuresha/Documents/new and unique/mycoamr/.venv/bin/python examples/scott_buffering_replication.py
+[2026-12-17T17:48:21Z] rc=0 stdout_tail=['primary n=15 rho=-0.4857142857142857 p=0.06939306069393061', "missing isolates: ['SRR27719110', 'SRR27719135']", 'wrote data/validation/scott_buffering_replication.json and .md']
+[2026-12-17T17:48:21Z] atlas_c3: RUNNING
+[2026-12-17T17:48:22Z] atlas_d3: RUNNING
+[2026-12-17T17:48:22Z] chroqueta: RUNNING
+[2026-12-17T17:48:22Z] matched_b2: RUNNING
+[2026-12-17T17:48:23Z] matched_b3: RUNNING
+[2026-12-17T17:49:00Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded']
+[2026-12-17T17:49:00Z] atlas_c3: RUNNING
+[2026-12-17T17:49:01Z] atlas_d3: RUNNING
+[2026-12-17T17:49:01Z] chroqueta: RUNNING
+[2026-12-17T17:49:01Z] matched_b2: RUNNING
+[2026-12-17T17:49:02Z] matched_b3: RUNNING
+[2026-12-17T17:49:02Z] scott_repair2: RUNNING
+[2026-12-17T17:49:02Z] atlas_c5: NOTFOUND
+[2026-12-17T17:49:02Z] atlas_c5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T17:54:03Z] atlas_c3: RUNNING
+[2026-12-17T17:54:03Z] atlas_d3: RUNNING
+[2026-12-17T17:54:03Z] chroqueta: RUNNING
+[2026-12-17T17:54:04Z] matched_b2: RUNNING
+[2026-12-17T17:54:04Z] matched_b3: RUNNING
+[2026-12-17T17:54:04Z] scott_repair2: RUNNING
+[2026-12-17T17:54:05Z] atlas_c5: NOTFOUND
+[2026-12-17T17:54:05Z] atlas_c5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T17:59:05Z] atlas_c3: RUNNING
+[2026-12-17T17:59:05Z] atlas_d3: RUNNING
+[2026-12-17T17:59:06Z] chroqueta: RUNNING
+[2026-12-17T17:59:06Z] matched_b2: RUNNING
+[2026-12-17T17:59:06Z] matched_b3: RUNNING
+[2026-12-17T17:59:07Z] scott_repair2: RUNNING
+[2026-12-17T17:59:07Z] atlas_c5: NOTFOUND
+[2026-12-17T17:59:07Z] atlas_c5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T18:04:08Z] atlas_c3: RUNNING
+[2026-12-17T18:04:08Z] atlas_d3: RUNNING
+[2026-12-17T18:04:08Z] chroqueta: COMPLETE
+[2026-12-17T18:04:08Z] chroqueta: terminal (COMPLETE); downloading
+[2026-12-17T18:27:39Z] download harshinisuresha/mycoamr-chroqueta-assembly-comparison rc=0 ::  |   0%|          | 0.00/1.29k [00:00<?, ?B/s] | 100%|██████████| 1.29k/1.29k [00:00<00:00, 1.23MB/s]
+[2026-12-17T18:27:39Z] chroqueta terminal=COMPLETE: output in data/validation/chroqueta_assembly/; assembly-level concordance scoring is manual
+[2026-12-17T18:27:39Z] matched_b2: RUNNING
+[2026-12-17T18:27:40Z] matched_b3: RUNNING
+[2026-12-17T18:27:40Z] scott_repair2: RUNNING
+[2026-12-17T18:27:40Z] atlas_c5: RUNNING
+[2026-12-17T18:32:41Z] atlas_c3: RUNNING
+[2026-12-17T18:32:41Z] atlas_d3: RUNNING
+[2026-12-17T18:32:41Z] matched_b2: RUNNING
+[2026-12-17T18:32:42Z] matched_b3: COMPLETE
+[2026-12-17T18:32:42Z] matched_b3: terminal (COMPLETE); downloading
+[2026-12-17T18:32:54Z] download harshinisuresha/mycoamr-matched-substitution-calling-3 rc=0 ::  82%|████████▏ | 5.00M/6.06M [00:01<00:00, 5.51MB/s] |  99%|█████████▉| 6.00M/6.06M [00:01<00:00, 5.69MB/s] | 100%|██████████| 6.06M/6.06M [00:01<00:00, 4.90MB/s]
+[2026-12-17T18:32:54Z] matched_b3: flattened 12 files into /Users/harshinisuresha/Documents/new and unique/mycoamr/data/matched_substitution/vcf
+[2026-12-17T18:32:55Z] scott_repair2: RUNNING
+[2026-12-17T18:32:55Z] atlas_c5: RUNNING
+[2026-12-17T18:37:56Z] atlas_c3: RUNNING
+[2026-12-17T18:37:56Z] atlas_d3: RUNNING
+[2026-12-17T18:37:56Z] matched_b2: RUNNING
+[2026-12-17T18:37:56Z] scott_repair2: RUNNING
+[2026-12-17T18:37:57Z] atlas_c5: RUNNING
+[2026-12-17T18:40:26Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'chroqueta_downloaded', 'matched_b3_downloaded']
+[2026-12-17T18:40:26Z] atlas_c3: RUNNING
+[2026-12-17T18:40:26Z] atlas_d3: RUNNING
+[2026-12-17T18:40:27Z] matched_b2: RUNNING
+[2026-12-17T18:40:27Z] scott_repair2: RUNNING
+[2026-12-17T18:40:28Z] atlas_c5: RUNNING
+[2026-12-17T18:40:28Z] matched_b3repair: NOTFOUND
+[2026-12-17T18:40:28Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T18:40:56Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'matched_b3_downloaded']
+[2026-12-17T18:40:56Z] atlas_c3: RUNNING
+[2026-12-17T18:40:56Z] atlas_d3: RUNNING
+[2026-12-17T18:40:57Z] chroqueta: RUNNING
+[2026-12-17T18:40:57Z] matched_b2: RUNNING
+[2026-12-17T18:40:57Z] scott_repair2: RUNNING
+[2026-12-17T18:40:58Z] atlas_c5: RUNNING
+[2026-12-17T18:40:58Z] matched_b3repair: NOTFOUND
+[2026-12-17T18:40:58Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T18:45:58Z] atlas_c3: RUNNING
+[2026-12-17T18:45:59Z] atlas_d3: RUNNING
+[2026-12-17T18:45:59Z] chroqueta: RUNNING
+[2026-12-17T18:45:59Z] matched_b2: RUNNING
+[2026-12-17T18:46:00Z] scott_repair2: RUNNING
+[2026-12-17T18:46:00Z] atlas_c5: RUNNING
+[2026-12-17T18:46:00Z] matched_b3repair: NOTFOUND
+[2026-12-17T18:46:00Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T18:51:01Z] atlas_c3: RUNNING
+[2026-12-17T18:51:01Z] atlas_d3: RUNNING
+[2026-12-17T18:51:02Z] chroqueta: RUNNING
+[2026-12-17T18:51:02Z] matched_b2: RUNNING
+[2026-12-17T18:51:03Z] scott_repair2: RUNNING
+[2026-12-17T18:51:03Z] atlas_c5: RUNNING
+[2026-12-17T18:51:03Z] matched_b3repair: NOTFOUND
+[2026-12-17T18:51:03Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T18:56:04Z] atlas_c3: RUNNING
+[2026-12-17T18:56:04Z] atlas_d3: RUNNING
+[2026-12-17T18:56:04Z] chroqueta: RUNNING
+[2026-12-17T18:56:05Z] matched_b2: RUNNING
+[2026-12-17T18:56:05Z] scott_repair2: RUNNING
+[2026-12-17T18:56:05Z] atlas_c5: RUNNING
+[2026-12-17T18:56:06Z] matched_b3repair: NOTFOUND
+[2026-12-17T18:56:06Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:01:06Z] atlas_c3: RUNNING
+[2026-12-17T19:01:06Z] atlas_d3: RUNNING
+[2026-12-17T19:01:07Z] chroqueta: RUNNING
+[2026-12-17T19:01:07Z] matched_b2: RUNNING
+[2026-12-17T19:01:07Z] scott_repair2: RUNNING
+[2026-12-17T19:01:08Z] atlas_c5: RUNNING
+[2026-12-17T19:01:08Z] matched_b3repair: NOTFOUND
+[2026-12-17T19:01:08Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:06:08Z] atlas_c3: RUNNING
+[2026-12-17T19:06:09Z] atlas_d3: RUNNING
+[2026-12-17T19:06:09Z] chroqueta: RUNNING
+[2026-12-17T19:06:10Z] matched_b2: RUNNING
+[2026-12-17T19:06:11Z] scott_repair2: COMPLETE
+[2026-12-17T19:06:11Z] scott_repair2: terminal (COMPLETE); downloading
+[2026-12-17T19:08:34Z] download harshinisuresha/mycoamr-scott-call-1-repair-2 rc=0 ::  |   0%|          | 0.00/10.0 [00:00<?, ?B/s] | 100%|██████████| 10.0/10.0 [00:00<00:00, 16.9kB/s]
+[2026-12-17T19:08:34Z] scott repair: flattened 4 files into /Users/harshinisuresha/Documents/new and unique/mycoamr/data/scott2026/calling/results
+[2026-12-17T19:08:34Z] run: /Users/harshinisuresha/Documents/new and unique/mycoamr/.venv/bin/python examples/scott_buffering_replication.py
+[2026-12-17T19:09:36Z] rc=0 stdout_tail=['primary n=17 rho=-0.5931372549019608 p=0.014498550144985502', 'missing isolates: []', 'wrote data/validation/scott_buffering_replication.json and .md']
+[2026-12-17T19:09:36Z] atlas_c5: RUNNING
+[2026-12-17T19:09:38Z] matched_b3repair: NOTFOUND
+[2026-12-17T19:09:38Z] matched_b3repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:14:38Z] atlas_c3: RUNNING
+[2026-12-17T19:14:39Z] atlas_d3: RUNNING
+[2026-12-17T19:14:39Z] chroqueta: RUNNING
+[2026-12-17T19:14:40Z] matched_b2: RUNNING
+[2026-12-17T19:14:41Z] atlas_c5: RUNNING
+[2026-12-17T19:14:41Z] matched_b3repair: RUNNING
+[2026-12-17T19:17:07Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'matched_b3_downloaded', 'scott_repair2_integrated', 'scott_repair2_downloaded']
+[2026-12-17T19:17:07Z] atlas_c3: RUNNING
+[2026-12-17T19:17:08Z] atlas_d3: RUNNING
+[2026-12-17T19:17:09Z] chroqueta: RUNNING
+[2026-12-17T19:17:09Z] matched_b2: RUNNING
+[2026-12-17T19:17:09Z] atlas_c5: RUNNING
+[2026-12-17T19:17:10Z] matched_b3repair: RUNNING
+[2026-12-17T19:17:10Z] scott_full1: NOTFOUND
+[2026-12-17T19:17:10Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:17:11Z] scott_full2: NOTFOUND
+[2026-12-17T19:17:11Z] scott_full2: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:17:11Z] scott_full3: NOTFOUND
+[2026-12-17T19:17:11Z] scott_full3: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:17:12Z] scott_full4: NOTFOUND
+[2026-12-17T19:17:12Z] scott_full4: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:17:12Z] scott_full5: NOTFOUND
+[2026-12-17T19:17:12Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:17:13Z] scott_full6: NOTFOUND
+[2026-12-17T19:17:13Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:13Z] atlas_c3: RUNNING
+[2026-12-17T19:22:14Z] atlas_d3: RUNNING
+[2026-12-17T19:22:14Z] chroqueta: RUNNING
+[2026-12-17T19:22:15Z] matched_b2: RUNNING
+[2026-12-17T19:22:15Z] atlas_c5: RUNNING
+[2026-12-17T19:22:15Z] matched_b3repair: RUNNING
+[2026-12-17T19:22:16Z] scott_full1: NOTFOUND
+[2026-12-17T19:22:16Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:16Z] scott_full2: NOTFOUND
+[2026-12-17T19:22:16Z] scott_full2: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:16Z] scott_full3: NOTFOUND
+[2026-12-17T19:22:16Z] scott_full3: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:17Z] scott_full4: NOTFOUND
+[2026-12-17T19:22:17Z] scott_full4: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:17Z] scott_full5: NOTFOUND
+[2026-12-17T19:22:17Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:22:17Z] scott_full6: NOTFOUND
+[2026-12-17T19:22:17Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T19:37:11Z] atlas_c3: RUNNING
+[2026-12-17T19:37:11Z] atlas_d3: RUNNING
+[2026-12-17T19:37:11Z] chroqueta: RUNNING
+[2026-12-17T19:37:12Z] matched_b2: COMPLETE
+[2026-12-17T19:37:12Z] matched_b2: terminal (COMPLETE); downloading
+[2026-12-17T20:27:54Z] download harshinisuresha/mycoamr-matched-substitution-calling-2 rc=0 ::  81%|████████▏ | 4.00M/4.92M [00:01<00:00, 4.85MB/s] | 100%|██████████| 4.92M/4.92M [00:01<00:00, 5.37MB/s] | 100%|██████████| 4.92M/4.92M [00:01<00:00, 4.30MB/s]
+[2026-12-17T20:27:54Z] matched_b2: flattened 16 files into /Users/harshinisuresha/Documents/new and unique/mycoamr/data/matched_substitution/vcf
+[2026-12-17T20:27:54Z] atlas_c5: COMPLETE
+[2026-12-17T20:27:54Z] atlas_c5: terminal (COMPLETE); downloading
+[2026-12-17T20:27:58Z] download harshinisuresha/mycoamr-loh-prone-atlas-c5-repair rc=0 ::  |   0%|          | 0.00/90.3k [00:00<?, ?B/s] | 100%|██████████| 90.3k/90.3k [00:00<00:00, 5.80MB/s]
+[2026-12-17T20:27:58Z] atlas_c5: staged output moved to data/atlas_c5
+[2026-12-17T20:27:58Z] matched_b3repair: COMPLETE
+[2026-12-17T20:27:58Z] matched_b3repair: terminal (COMPLETE); downloading
+[2026-12-17T20:28:02Z] download harshinisuresha/mycoamr-matched-substitution-calling-3-repair rc=0 ::  47%|████▋     | 2.00M/4.29M [00:00<00:00, 6.20MB/s] |  93%|█████████▎| 4.00M/4.29M [00:00<00:00, 7.09MB/s] | 100%|██████████| 4.29M/4.29M [00:00<00:00, 5.95MB/s]
+[2026-12-17T20:28:02Z] matched_b3repair: flattened 4 files into /Users/harshinisuresha/Documents/new and unique/mycoamr/data/matched_substitution/vcf
+[2026-12-17T20:28:02Z] scott_full1: NOTFOUND
+[2026-12-17T20:28:02Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:03Z] scott_full2: NOTFOUND
+[2026-12-17T20:28:03Z] scott_full2: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:03Z] scott_full3: NOTFOUND
+[2026-12-17T20:28:03Z] scott_full3: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:03Z] scott_full4: NOTFOUND
+[2026-12-17T20:28:03Z] scott_full4: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:04Z] scott_full5: NOTFOUND
+[2026-12-17T20:28:04Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:04Z] scott_full6: NOTFOUND
+[2026-12-17T20:28:04Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:28:04Z] matched endpoint: 1 VCFs still missing; waiting
+[2026-12-17T20:33:04Z] atlas_c3: RUNNING
+[2026-12-17T20:33:05Z] atlas_d3: RUNNING
+[2026-12-17T20:33:05Z] chroqueta: RUNNING
+[2026-12-17T20:33:05Z] scott_full1: NOTFOUND
+[2026-12-17T20:33:05Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:06Z] scott_full2: NOTFOUND
+[2026-12-17T20:33:06Z] scott_full2: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:06Z] scott_full3: NOTFOUND
+[2026-12-17T20:33:06Z] scott_full3: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:06Z] scott_full4: NOTFOUND
+[2026-12-17T20:33:06Z] scott_full4: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:07Z] scott_full5: NOTFOUND
+[2026-12-17T20:33:07Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:07Z] scott_full6: NOTFOUND
+[2026-12-17T20:33:07Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:33:07Z] matched endpoint: 1 VCFs still missing; waiting
+[2026-12-17T20:36:59Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'matched_b3_downloaded', 'scott_repair2_integrated', 'scott_repair2_downloaded', 'matched_b2_downloaded', 'atlas_c5_downloaded', 'matched_b3repair_downloaded']
+[2026-12-17T20:36:59Z] atlas_c3: RUNNING
+[2026-12-17T20:36:59Z] atlas_d3: RUNNING
+[2026-12-17T20:37:00Z] chroqueta: RUNNING
+[2026-12-17T20:37:00Z] matched_b2repair: NOTFOUND
+[2026-12-17T20:37:00Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:37:01Z] scott_full1: NOTFOUND
+[2026-12-17T20:37:01Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:37:01Z] scott_full2: RUNNING
+[2026-12-17T20:37:01Z] scott_full3: RUNNING
+[2026-12-17T20:37:01Z] scott_full4: RUNNING
+[2026-12-17T20:37:02Z] scott_full5: NOTFOUND
+[2026-12-17T20:37:02Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:37:03Z] scott_full6: NOTFOUND
+[2026-12-17T20:37:03Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:52Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'matched_b3_downloaded', 'scott_repair2_integrated', 'scott_repair2_downloaded', 'matched_b2_downloaded', 'atlas_c5_downloaded', 'matched_b3repair_downloaded']
+[2026-12-17T20:41:53Z] atlas_c3: RUNNING
+[2026-12-17T20:41:53Z] atlas_d3: RUNNING
+[2026-12-17T20:41:54Z] chroqueta: RUNNING
+[2026-12-17T20:41:54Z] matched_b2repair: NOTFOUND
+[2026-12-17T20:41:54Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:54Z] scott_full1: NOTFOUND
+[2026-12-17T20:41:54Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:55Z] scott_full2: RUNNING
+[2026-12-17T20:41:55Z] scott_full3: RUNNING
+[2026-12-17T20:41:55Z] scott_full4: RUNNING
+[2026-12-17T20:41:56Z] scott_full5: NOTFOUND
+[2026-12-17T20:41:56Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:56Z] scott_full6: NOTFOUND
+[2026-12-17T20:41:56Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:57Z] atlas_e: NOTFOUND
+[2026-12-17T20:41:57Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:41:57Z] deepvariant_truth: NOTFOUND
+[2026-12-17T20:41:57Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:46:57Z] atlas_c3: RUNNING
+[2026-12-17T20:46:58Z] atlas_d3: RUNNING
+[2026-12-17T20:46:58Z] chroqueta: RUNNING
+[2026-12-17T20:46:59Z] matched_b2repair: NOTFOUND
+[2026-12-17T20:46:59Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:46:59Z] scott_full1: NOTFOUND
+[2026-12-17T20:46:59Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:46:59Z] scott_full2: RUNNING
+[2026-12-17T20:47:00Z] scott_full3: RUNNING
+[2026-12-17T20:47:00Z] scott_full4: RUNNING
+[2026-12-17T20:47:01Z] scott_full5: NOTFOUND
+[2026-12-17T20:47:01Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:47:01Z] scott_full6: NOTFOUND
+[2026-12-17T20:47:01Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:47:01Z] atlas_e: NOTFOUND
+[2026-12-17T20:47:01Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:47:02Z] deepvariant_truth: NOTFOUND
+[2026-12-17T20:47:02Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:02Z] atlas_c3: RUNNING
+[2026-12-17T20:52:03Z] atlas_d3: RUNNING
+[2026-12-17T20:52:03Z] chroqueta: RUNNING
+[2026-12-17T20:52:03Z] matched_b2repair: NOTFOUND
+[2026-12-17T20:52:03Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:04Z] scott_full1: NOTFOUND
+[2026-12-17T20:52:04Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:04Z] scott_full2: RUNNING
+[2026-12-17T20:52:04Z] scott_full3: RUNNING
+[2026-12-17T20:52:05Z] scott_full4: RUNNING
+[2026-12-17T20:52:05Z] scott_full5: NOTFOUND
+[2026-12-17T20:52:05Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:05Z] scott_full6: NOTFOUND
+[2026-12-17T20:52:05Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:06Z] atlas_e: NOTFOUND
+[2026-12-17T20:52:06Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:52:06Z] deepvariant_truth: NOTFOUND
+[2026-12-17T20:52:06Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:06Z] atlas_c3: RUNNING
+[2026-12-17T20:57:07Z] atlas_d3: RUNNING
+[2026-12-17T20:57:07Z] chroqueta: RUNNING
+[2026-12-17T20:57:08Z] matched_b2repair: NOTFOUND
+[2026-12-17T20:57:08Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:08Z] scott_full1: NOTFOUND
+[2026-12-17T20:57:08Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:08Z] scott_full2: RUNNING
+[2026-12-17T20:57:09Z] scott_full3: RUNNING
+[2026-12-17T20:57:09Z] scott_full4: RUNNING
+[2026-12-17T20:57:09Z] scott_full5: NOTFOUND
+[2026-12-17T20:57:09Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:10Z] scott_full6: NOTFOUND
+[2026-12-17T20:57:10Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:10Z] atlas_e: NOTFOUND
+[2026-12-17T20:57:10Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T20:57:10Z] deepvariant_truth: NOTFOUND
+[2026-12-17T20:57:10Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:11Z] atlas_c3: RUNNING
+[2026-12-17T21:02:11Z] atlas_d3: RUNNING
+[2026-12-17T21:02:11Z] chroqueta: RUNNING
+[2026-12-17T21:02:12Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:02:12Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:12Z] scott_full1: NOTFOUND
+[2026-12-17T21:02:12Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:12Z] scott_full2: RUNNING
+[2026-12-17T21:02:13Z] scott_full3: RUNNING
+[2026-12-17T21:02:13Z] scott_full4: RUNNING
+[2026-12-17T21:02:13Z] scott_full5: NOTFOUND
+[2026-12-17T21:02:13Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:14Z] scott_full6: NOTFOUND
+[2026-12-17T21:02:14Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:14Z] atlas_e: NOTFOUND
+[2026-12-17T21:02:14Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:02:15Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:02:15Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:08:09Z] atlas_c3: UNKNOWN
+[2026-12-17T21:08:10Z] atlas_d3: UNKNOWN
+[2026-12-17T21:08:10Z] chroqueta: UNKNOWN
+[2026-12-17T21:08:10Z] matched_b2repair: UNKNOWN
+[2026-12-17T21:08:10Z] scott_full1: NOTFOUND
+[2026-12-17T21:08:10Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:08:11Z] scott_full2: RUNNING
+[2026-12-17T21:08:11Z] scott_full3: RUNNING
+[2026-12-17T21:08:11Z] scott_full4: RUNNING
+[2026-12-17T21:08:12Z] scott_full5: NOTFOUND
+[2026-12-17T21:08:12Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:08:12Z] scott_full6: NOTFOUND
+[2026-12-17T21:08:12Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:08:12Z] atlas_e: NOTFOUND
+[2026-12-17T21:08:12Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:08:13Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:08:13Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:53Z] atlas_c3: RUNNING
+[2026-12-17T21:13:53Z] atlas_d3: RUNNING
+[2026-12-17T21:13:54Z] chroqueta: RUNNING
+[2026-12-17T21:13:54Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:13:54Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:54Z] scott_full1: NOTFOUND
+[2026-12-17T21:13:54Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:55Z] scott_full2: RUNNING
+[2026-12-17T21:13:55Z] scott_full3: RUNNING
+[2026-12-17T21:13:55Z] scott_full4: RUNNING
+[2026-12-17T21:13:56Z] scott_full5: NOTFOUND
+[2026-12-17T21:13:56Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:56Z] scott_full6: NOTFOUND
+[2026-12-17T21:13:56Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:56Z] atlas_e: NOTFOUND
+[2026-12-17T21:13:56Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:13:57Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:13:57Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:18:57Z] atlas_c3: RUNNING
+[2026-12-17T21:18:57Z] atlas_d3: RUNNING
+[2026-12-17T21:18:58Z] chroqueta: RUNNING
+[2026-12-17T21:18:58Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:18:58Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:18:58Z] scott_full1: NOTFOUND
+[2026-12-17T21:18:58Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:18:59Z] scott_full2: RUNNING
+[2026-12-17T21:18:59Z] scott_full3: RUNNING
+[2026-12-17T21:18:59Z] scott_full4: RUNNING
+[2026-12-17T21:19:00Z] scott_full5: NOTFOUND
+[2026-12-17T21:19:00Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:19:00Z] scott_full6: NOTFOUND
+[2026-12-17T21:19:00Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:19:00Z] atlas_e: NOTFOUND
+[2026-12-17T21:19:00Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:19:01Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:19:01Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:02Z] atlas_c3: RUNNING
+[2026-12-17T21:24:02Z] atlas_d3: RUNNING
+[2026-12-17T21:24:02Z] chroqueta: RUNNING
+[2026-12-17T21:24:03Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:24:03Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:03Z] scott_full1: NOTFOUND
+[2026-12-17T21:24:03Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:03Z] scott_full2: RUNNING
+[2026-12-17T21:24:04Z] scott_full3: RUNNING
+[2026-12-17T21:24:04Z] scott_full4: RUNNING
+[2026-12-17T21:24:04Z] scott_full5: NOTFOUND
+[2026-12-17T21:24:04Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:05Z] scott_full6: NOTFOUND
+[2026-12-17T21:24:05Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:05Z] atlas_e: NOTFOUND
+[2026-12-17T21:24:05Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:24:06Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:24:06Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:06Z] atlas_c3: RUNNING
+[2026-12-17T21:29:07Z] atlas_d3: RUNNING
+[2026-12-17T21:29:07Z] chroqueta: RUNNING
+[2026-12-17T21:29:07Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:29:07Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:08Z] scott_full1: NOTFOUND
+[2026-12-17T21:29:08Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:08Z] scott_full2: RUNNING
+[2026-12-17T21:29:08Z] scott_full3: RUNNING
+[2026-12-17T21:29:09Z] scott_full4: RUNNING
+[2026-12-17T21:29:09Z] scott_full5: NOTFOUND
+[2026-12-17T21:29:09Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:10Z] scott_full6: NOTFOUND
+[2026-12-17T21:29:10Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:10Z] atlas_e: NOTFOUND
+[2026-12-17T21:29:10Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:29:10Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:29:10Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:11Z] atlas_c3: RUNNING
+[2026-12-17T21:34:11Z] atlas_d3: RUNNING
+[2026-12-17T21:34:11Z] chroqueta: RUNNING
+[2026-12-17T21:34:11Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:34:11Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:12Z] scott_full1: NOTFOUND
+[2026-12-17T21:34:12Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:12Z] scott_full2: RUNNING
+[2026-12-17T21:34:12Z] scott_full3: RUNNING
+[2026-12-17T21:34:13Z] scott_full4: RUNNING
+[2026-12-17T21:34:13Z] scott_full5: NOTFOUND
+[2026-12-17T21:34:13Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:13Z] scott_full6: NOTFOUND
+[2026-12-17T21:34:13Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:14Z] atlas_e: NOTFOUND
+[2026-12-17T21:34:14Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:34:14Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:34:14Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:15Z] atlas_c3: RUNNING
+[2026-12-17T21:39:15Z] atlas_d3: RUNNING
+[2026-12-17T21:39:15Z] chroqueta: RUNNING
+[2026-12-17T21:39:16Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:39:16Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:16Z] scott_full1: NOTFOUND
+[2026-12-17T21:39:16Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:17Z] scott_full2: RUNNING
+[2026-12-17T21:39:17Z] scott_full3: RUNNING
+[2026-12-17T21:39:17Z] scott_full4: RUNNING
+[2026-12-17T21:39:18Z] scott_full5: NOTFOUND
+[2026-12-17T21:39:18Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:18Z] scott_full6: NOTFOUND
+[2026-12-17T21:39:18Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:19Z] atlas_e: NOTFOUND
+[2026-12-17T21:39:19Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:39:19Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:39:19Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:19Z] atlas_c3: RUNNING
+[2026-12-17T21:44:20Z] atlas_d3: RUNNING
+[2026-12-17T21:44:20Z] chroqueta: RUNNING
+[2026-12-17T21:44:20Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:44:20Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:21Z] scott_full1: NOTFOUND
+[2026-12-17T21:44:21Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:21Z] scott_full2: RUNNING
+[2026-12-17T21:44:21Z] scott_full3: RUNNING
+[2026-12-17T21:44:22Z] scott_full4: RUNNING
+[2026-12-17T21:44:22Z] scott_full5: NOTFOUND
+[2026-12-17T21:44:22Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:22Z] scott_full6: NOTFOUND
+[2026-12-17T21:44:22Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:23Z] atlas_e: NOTFOUND
+[2026-12-17T21:44:23Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:44:23Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:44:23Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:43Z] atlas_c3: RUNNING
+[2026-12-17T21:49:43Z] atlas_d3: RUNNING
+[2026-12-17T21:49:43Z] chroqueta: RUNNING
+[2026-12-17T21:49:44Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:49:44Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:44Z] scott_full1: NOTFOUND
+[2026-12-17T21:49:44Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:44Z] scott_full2: RUNNING
+[2026-12-17T21:49:45Z] scott_full3: RUNNING
+[2026-12-17T21:49:45Z] scott_full4: RUNNING
+[2026-12-17T21:49:45Z] scott_full5: NOTFOUND
+[2026-12-17T21:49:45Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:46Z] scott_full6: NOTFOUND
+[2026-12-17T21:49:46Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:46Z] atlas_e: NOTFOUND
+[2026-12-17T21:49:46Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:49:46Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:49:46Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:47Z] atlas_c3: RUNNING
+[2026-12-17T21:54:47Z] atlas_d3: RUNNING
+[2026-12-17T21:54:48Z] chroqueta: RUNNING
+[2026-12-17T21:54:48Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:54:48Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:48Z] scott_full1: NOTFOUND
+[2026-12-17T21:54:48Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:49Z] scott_full2: RUNNING
+[2026-12-17T21:54:49Z] scott_full3: RUNNING
+[2026-12-17T21:54:49Z] scott_full4: RUNNING
+[2026-12-17T21:54:50Z] scott_full5: NOTFOUND
+[2026-12-17T21:54:50Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:50Z] scott_full6: NOTFOUND
+[2026-12-17T21:54:50Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:50Z] atlas_e: NOTFOUND
+[2026-12-17T21:54:50Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:54:51Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:54:51Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:51Z] atlas_c3: RUNNING
+[2026-12-17T21:59:51Z] atlas_d3: RUNNING
+[2026-12-17T21:59:52Z] chroqueta: RUNNING
+[2026-12-17T21:59:52Z] matched_b2repair: NOTFOUND
+[2026-12-17T21:59:52Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:52Z] scott_full1: NOTFOUND
+[2026-12-17T21:59:52Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:53Z] scott_full2: RUNNING
+[2026-12-17T21:59:53Z] scott_full3: RUNNING
+[2026-12-17T21:59:53Z] scott_full4: RUNNING
+[2026-12-17T21:59:54Z] scott_full5: NOTFOUND
+[2026-12-17T21:59:54Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:54Z] scott_full6: NOTFOUND
+[2026-12-17T21:59:54Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:54Z] atlas_e: NOTFOUND
+[2026-12-17T21:59:54Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T21:59:55Z] deepvariant_truth: NOTFOUND
+[2026-12-17T21:59:55Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:55Z] atlas_c3: RUNNING
+[2026-12-17T22:04:55Z] atlas_d3: RUNNING
+[2026-12-17T22:04:56Z] chroqueta: RUNNING
+[2026-12-17T22:04:56Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:04:56Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:56Z] scott_full1: NOTFOUND
+[2026-12-17T22:04:56Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:57Z] scott_full2: RUNNING
+[2026-12-17T22:04:57Z] scott_full3: RUNNING
+[2026-12-17T22:04:57Z] scott_full4: RUNNING
+[2026-12-17T22:04:58Z] scott_full5: NOTFOUND
+[2026-12-17T22:04:58Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:58Z] scott_full6: NOTFOUND
+[2026-12-17T22:04:58Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:59Z] atlas_e: NOTFOUND
+[2026-12-17T22:04:59Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:04:59Z] deepvariant_truth: NOTFOUND
+[2026-12-17T22:04:59Z] deepvariant_truth: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:09:59Z] atlas_c3: COMPLETE
+[2026-12-17T22:09:59Z] atlas_c3: terminal (COMPLETE); downloading
+[2026-12-17T22:10:10Z] download harshinisuresha/mycoamr-loh-prone-atlas-c3-continuation rc=0 ::   0%|          | 0.00/89.6k [00:00<?, ?B/s] | 100%|██████████| 89.6k/89.6k [00:00<00:00, 571kB/s] | 100%|██████████| 89.6k/89.6k [00:00<00:00, 570kB/s]
+[2026-12-17T22:10:10Z] atlas_c3: staged output moved to data/atlas_c3
+[2026-12-17T22:10:10Z] atlas_d3: RUNNING
+[2026-12-17T22:10:11Z] chroqueta: RUNNING
+[2026-12-17T22:10:11Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:10:11Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:10:11Z] scott_full1: NOTFOUND
+[2026-12-17T22:10:11Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:10:12Z] scott_full2: RUNNING
+[2026-12-17T22:10:12Z] scott_full3: RUNNING
+[2026-12-17T22:10:12Z] scott_full4: RUNNING
+[2026-12-17T22:10:13Z] scott_full5: NOTFOUND
+[2026-12-17T22:10:13Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:10:13Z] scott_full6: NOTFOUND
+[2026-12-17T22:10:13Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:10:13Z] atlas_e: NOTFOUND
+[2026-12-17T22:10:13Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:10:14Z] deepvariant_truth: RUNNING
+[2026-12-17T22:15:14Z] atlas_d3: RUNNING
+[2026-12-17T22:15:14Z] chroqueta: RUNNING
+[2026-12-17T22:15:15Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:15:15Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:15:15Z] scott_full1: NOTFOUND
+[2026-12-17T22:15:15Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:15:15Z] scott_full2: RUNNING
+[2026-12-17T22:15:16Z] scott_full3: RUNNING
+[2026-12-17T22:15:16Z] scott_full4: RUNNING
+[2026-12-17T22:15:17Z] scott_full5: NOTFOUND
+[2026-12-17T22:15:17Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:15:17Z] scott_full6: NOTFOUND
+[2026-12-17T22:15:17Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:15:18Z] atlas_e: NOTFOUND
+[2026-12-17T22:15:18Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:15:18Z] deepvariant_truth: RUNNING
+[2026-12-17T22:20:18Z] atlas_d3: RUNNING
+[2026-12-17T22:20:19Z] chroqueta: RUNNING
+[2026-12-17T22:20:19Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:20:19Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:20:19Z] scott_full1: NOTFOUND
+[2026-12-17T22:20:19Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:20:20Z] scott_full2: RUNNING
+[2026-12-17T22:20:20Z] scott_full3: RUNNING
+[2026-12-17T22:20:20Z] scott_full4: RUNNING
+[2026-12-17T22:20:21Z] scott_full5: NOTFOUND
+[2026-12-17T22:20:21Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:20:21Z] scott_full6: NOTFOUND
+[2026-12-17T22:20:21Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:20:21Z] atlas_e: NOTFOUND
+[2026-12-17T22:20:21Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:20:22Z] deepvariant_truth: RUNNING
+[2026-12-17T22:25:22Z] atlas_d3: RUNNING
+[2026-12-17T22:25:22Z] chroqueta: RUNNING
+[2026-12-17T22:25:23Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:25:23Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:25:23Z] scott_full1: NOTFOUND
+[2026-12-17T22:25:23Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:25:24Z] scott_full2: RUNNING
+[2026-12-17T22:25:24Z] scott_full3: RUNNING
+[2026-12-17T22:25:24Z] scott_full4: RUNNING
+[2026-12-17T22:25:25Z] scott_full5: NOTFOUND
+[2026-12-17T22:25:25Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:25:25Z] scott_full6: NOTFOUND
+[2026-12-17T22:25:25Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:25:25Z] atlas_e: NOTFOUND
+[2026-12-17T22:25:25Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:25:26Z] deepvariant_truth: RUNNING
+[2026-12-17T22:30:26Z] atlas_d3: RUNNING
+[2026-12-17T22:30:27Z] chroqueta: RUNNING
+[2026-12-17T22:30:27Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:30:27Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:30:27Z] scott_full1: NOTFOUND
+[2026-12-17T22:30:27Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:30:28Z] scott_full2: RUNNING
+[2026-12-17T22:30:28Z] scott_full3: RUNNING
+[2026-12-17T22:30:28Z] scott_full4: RUNNING
+[2026-12-17T22:30:29Z] scott_full5: NOTFOUND
+[2026-12-17T22:30:29Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:30:29Z] scott_full6: NOTFOUND
+[2026-12-17T22:30:29Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:30:30Z] atlas_e: NOTFOUND
+[2026-12-17T22:30:30Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:30:30Z] deepvariant_truth: RUNNING
+[2026-12-17T22:35:30Z] atlas_d3: RUNNING
+[2026-12-17T22:35:31Z] chroqueta: RUNNING
+[2026-12-17T22:35:31Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:35:31Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:35:31Z] scott_full1: NOTFOUND
+[2026-12-17T22:35:31Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:35:32Z] scott_full2: RUNNING
+[2026-12-17T22:35:32Z] scott_full3: RUNNING
+[2026-12-17T22:35:32Z] scott_full4: RUNNING
+[2026-12-17T22:35:33Z] scott_full5: NOTFOUND
+[2026-12-17T22:35:33Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:35:33Z] scott_full6: NOTFOUND
+[2026-12-17T22:35:33Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:35:33Z] atlas_e: NOTFOUND
+[2026-12-17T22:35:33Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:35:34Z] deepvariant_truth: RUNNING
+[2026-12-17T22:40:34Z] atlas_d3: COMPLETE
+[2026-12-17T22:40:34Z] atlas_d3: terminal (COMPLETE); downloading
+[2026-12-17T22:40:45Z] download harshinisuresha/mycoamr-loh-prone-atlas-d3-continuation rc=0 ::  |   0%|          | 0.00/90.1k [00:00<?, ?B/s] | 100%|██████████| 90.1k/90.1k [00:00<00:00, 2.78MB/s]
+[2026-12-17T22:40:45Z] atlas_d3: staged output moved to data/atlas_d3
+[2026-12-17T22:40:45Z] chroqueta: RUNNING
+[2026-12-17T22:40:46Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:40:46Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:40:46Z] scott_full1: NOTFOUND
+[2026-12-17T22:40:46Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:40:46Z] scott_full2: RUNNING
+[2026-12-17T22:40:47Z] scott_full3: RUNNING
+[2026-12-17T22:40:47Z] scott_full4: RUNNING
+[2026-12-17T22:40:47Z] scott_full5: NOTFOUND
+[2026-12-17T22:40:47Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:40:48Z] scott_full6: NOTFOUND
+[2026-12-17T22:40:48Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:40:48Z] atlas_e: NOTFOUND
+[2026-12-17T22:40:48Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:40:48Z] deepvariant_truth: RUNNING
+[2026-12-17T22:45:49Z] chroqueta: RUNNING
+[2026-12-17T22:45:49Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:45:49Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:45:49Z] scott_full1: NOTFOUND
+[2026-12-17T22:45:49Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:45:50Z] scott_full2: RUNNING
+[2026-12-17T22:45:50Z] scott_full3: RUNNING
+[2026-12-17T22:45:51Z] scott_full4: RUNNING
+[2026-12-17T22:45:51Z] scott_full5: NOTFOUND
+[2026-12-17T22:45:51Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:45:52Z] scott_full6: NOTFOUND
+[2026-12-17T22:45:52Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:45:52Z] atlas_e: NOTFOUND
+[2026-12-17T22:45:52Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:45:52Z] deepvariant_truth: RUNNING
+[2026-12-17T22:50:53Z] chroqueta: RUNNING
+[2026-12-17T22:50:53Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:50:53Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:50:54Z] scott_full1: NOTFOUND
+[2026-12-17T22:50:54Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:50:54Z] scott_full2: RUNNING
+[2026-12-17T22:50:54Z] scott_full3: RUNNING
+[2026-12-17T22:50:55Z] scott_full4: RUNNING
+[2026-12-17T22:50:55Z] scott_full5: NOTFOUND
+[2026-12-17T22:50:55Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:50:55Z] scott_full6: NOTFOUND
+[2026-12-17T22:50:55Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:50:56Z] atlas_e: NOTFOUND
+[2026-12-17T22:50:56Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:50:56Z] deepvariant_truth: RUNNING
+[2026-12-17T22:55:56Z] chroqueta: RUNNING
+[2026-12-17T22:55:57Z] matched_b2repair: NOTFOUND
+[2026-12-17T22:55:57Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:55:57Z] scott_full1: NOTFOUND
+[2026-12-17T22:55:57Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:55:57Z] scott_full2: RUNNING
+[2026-12-17T22:55:58Z] scott_full3: RUNNING
+[2026-12-17T22:55:58Z] scott_full4: RUNNING
+[2026-12-17T22:55:58Z] scott_full5: NOTFOUND
+[2026-12-17T22:55:58Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:55:59Z] scott_full6: NOTFOUND
+[2026-12-17T22:55:59Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:55:59Z] atlas_e: NOTFOUND
+[2026-12-17T22:55:59Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T22:56:00Z] deepvariant_truth: RUNNING
+[2026-12-17T23:01:00Z] chroqueta: RUNNING
+[2026-12-17T23:01:00Z] matched_b2repair: NOTFOUND
+[2026-12-17T23:01:00Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:01:01Z] scott_full1: NOTFOUND
+[2026-12-17T23:01:01Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:01:01Z] scott_full2: RUNNING
+[2026-12-17T23:01:01Z] scott_full3: RUNNING
+[2026-12-17T23:01:02Z] scott_full4: RUNNING
+[2026-12-17T23:01:02Z] scott_full5: NOTFOUND
+[2026-12-17T23:01:02Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:01:02Z] scott_full6: NOTFOUND
+[2026-12-17T23:01:02Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:01:03Z] atlas_e: NOTFOUND
+[2026-12-17T23:01:03Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:01:03Z] deepvariant_truth: RUNNING
+[2026-12-17T23:06:03Z] chroqueta: RUNNING
+[2026-12-17T23:06:04Z] matched_b2repair: NOTFOUND
+[2026-12-17T23:06:04Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:06:04Z] scott_full1: NOTFOUND
+[2026-12-17T23:06:04Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:06:05Z] scott_full2: RUNNING
+[2026-12-17T23:06:05Z] scott_full3: RUNNING
+[2026-12-17T23:06:05Z] scott_full4: RUNNING
+[2026-12-17T23:06:06Z] scott_full5: NOTFOUND
+[2026-12-17T23:06:06Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:06:06Z] scott_full6: NOTFOUND
+[2026-12-17T23:06:06Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:06:07Z] atlas_e: NOTFOUND
+[2026-12-17T23:06:07Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:06:07Z] deepvariant_truth: RUNNING
+[2026-12-17T23:11:08Z] chroqueta: RUNNING
+[2026-12-17T23:11:08Z] matched_b2repair: NOTFOUND
+[2026-12-17T23:11:08Z] matched_b2repair: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:11:08Z] scott_full1: NOTFOUND
+[2026-12-17T23:11:08Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:11:09Z] scott_full2: RUNNING
+[2026-12-17T23:11:09Z] scott_full3: RUNNING
+[2026-12-17T23:11:09Z] scott_full4: RUNNING
+[2026-12-17T23:11:10Z] scott_full5: NOTFOUND
+[2026-12-17T23:11:10Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:11:10Z] scott_full6: NOTFOUND
+[2026-12-17T23:11:10Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:11:10Z] atlas_e: NOTFOUND
+[2026-12-17T23:11:10Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:11:11Z] deepvariant_truth: RUNNING
+[2026-12-17T23:16:11Z] chroqueta: COMPLETE
+[2026-12-17T23:16:11Z] chroqueta: terminal (COMPLETE); downloading
+[2026-12-17T23:43:15Z] download harshinisuresha/mycoamr-chroqueta-assembly-comparison rc=0 ::  |   0%|          | 0.00/1.75k [00:00<?, ?B/s] | 100%|██████████| 1.75k/1.75k [00:00<00:00, 1.81MB/s]
+[2026-12-17T23:43:15Z] chroqueta terminal=COMPLETE: output in data/validation/chroqueta_assembly/; assembly-level concordance scoring is manual
+[2026-12-17T23:43:15Z] matched_b2repair: RUNNING
+[2026-12-17T23:43:15Z] scott_full1: NOTFOUND
+[2026-12-17T23:43:15Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:43:16Z] scott_full2: RUNNING
+[2026-12-17T23:43:16Z] scott_full3: RUNNING
+[2026-12-17T23:43:17Z] scott_full4: RUNNING
+[2026-12-17T23:43:17Z] scott_full5: NOTFOUND
+[2026-12-17T23:43:17Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:43:18Z] scott_full6: NOTFOUND
+[2026-12-17T23:43:18Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:43:18Z] atlas_e: NOTFOUND
+[2026-12-17T23:43:18Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:43:18Z] deepvariant_truth: RUNNING
+[2026-12-17T23:48:19Z] matched_b2repair: RUNNING
+[2026-12-17T23:48:19Z] scott_full1: NOTFOUND
+[2026-12-17T23:48:19Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:48:19Z] scott_full2: RUNNING
+[2026-12-17T23:48:20Z] scott_full3: RUNNING
+[2026-12-17T23:48:20Z] scott_full4: RUNNING
+[2026-12-17T23:48:20Z] scott_full5: NOTFOUND
+[2026-12-17T23:48:20Z] scott_full5: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:48:21Z] scott_full6: NOTFOUND
+[2026-12-17T23:48:21Z] scott_full6: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:48:21Z] atlas_e: NOTFOUND
+[2026-12-17T23:48:21Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-17T23:48:21Z] deepvariant_truth: RUNNING
+[2026-12-18T01:45:26Z] watch_downloads started; already done: ['atlas_c4_downloaded', 'scott_repair_integrated', 'scott_repair_downloaded', 'matched_b3_downloaded', 'scott_repair2_integrated', 'scott_repair2_downloaded', 'matched_b2_downloaded', 'atlas_c5_downloaded', 'matched_b3repair_downloaded', 'atlas_c3_downloaded', 'atlas_d3_downloaded', 'chroqueta_downloaded', 'matched_b2repair_downloaded', 'scott_full2_downloaded', 'scott_full3_downloaded', 'scott_full4_downloaded', 'matched_endpoint_integrated']
+[2026-12-18T01:45:26Z] scott_full1: NOTFOUND
+[2026-12-18T01:45:26Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:45:26Z] scott_full5: RUNNING
+[2026-12-18T01:45:27Z] scott_full6: RUNNING
+[2026-12-18T01:45:27Z] atlas_e: NOTFOUND
+[2026-12-18T01:45:27Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:45:27Z] deepvariant_truth: RUNNING
+[2026-12-18T01:50:28Z] scott_full1: NOTFOUND
+[2026-12-18T01:50:28Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:50:28Z] scott_full5: RUNNING
+[2026-12-18T01:50:28Z] scott_full6: RUNNING
+[2026-12-18T01:50:29Z] atlas_e: NOTFOUND
+[2026-12-18T01:50:29Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:50:29Z] deepvariant_truth: RUNNING
+[2026-12-18T01:55:30Z] scott_full1: NOTFOUND
+[2026-12-18T01:55:30Z] scott_full1: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:55:30Z] scott_full5: RUNNING
+[2026-12-18T01:55:30Z] scott_full6: RUNNING
+[2026-12-18T01:55:31Z] atlas_e: NOTFOUND
+[2026-12-18T01:55:31Z] atlas_e: NOTFOUND (never pushed?) - will keep retrying
+[2026-12-18T01:55:31Z] deepvariant_truth: RUNNING
+[2026-12-18T02:00:31Z] scott_full1: RUNNING
+[2026-12-18T02:00:32Z] scott_full5: RUNNING
+[2026-12-18T02:00:32Z] scott_full6: RUNNING
+[2026-12-18T02:00:33Z] atlas_e: RUNNING
+[2026-12-18T02:00:33Z] deepvariant_truth: RUNNING
+[2026-12-18T02:05:33Z] scott_full1: RUNNING
+[2026-12-18T02:05:34Z] scott_full5: RUNNING
+[2026-12-18T02:05:34Z] scott_full6: RUNNING
+[2026-12-18T02:05:35Z] atlas_e: RUNNING
+[2026-12-18T02:05:35Z] deepvariant_truth: RUNNING
+[2026-12-18T02:10:35Z] scott_full1: RUNNING
+[2026-12-18T02:10:36Z] scott_full5: RUNNING
+[2026-12-18T02:10:36Z] scott_full6: RUNNING
+[2026-12-18T02:10:36Z] atlas_e: RUNNING
+[2026-12-18T02:10:37Z] deepvariant_truth: RUNNING
+[2026-12-18T02:15:37Z] scott_full1: RUNNING
+[2026-12-18T02:15:38Z] scott_full5: RUNNING
+[2026-12-18T02:15:38Z] scott_full6: RUNNING
+[2026-12-18T02:15:39Z] atlas_e: RUNNING
+[2026-12-18T02:15:39Z] deepvariant_truth: RUNNING
+[2026-12-18T02:20:39Z] scott_full1: RUNNING
+[2026-12-18T02:20:40Z] scott_full5: RUNNING
+[2026-12-18T02:20:40Z] scott_full6: RUNNING
+[2026-12-18T02:20:41Z] atlas_e: RUNNING
+[2026-12-18T02:20:41Z] deepvariant_truth: RUNNING
+[2026-12-18T02:25:41Z] scott_full1: RUNNING
+[2026-12-18T02:25:42Z] scott_full5: RUNNING
+[2026-12-18T02:25:42Z] scott_full6: RUNNING
+[2026-12-18T02:25:43Z] atlas_e: RUNNING
+[2026-12-18T02:25:43Z] deepvariant_truth: RUNNING
+[2026-12-18T02:30:44Z] scott_full1: RUNNING
+[2026-12-18T02:30:44Z] scott_full5: RUNNING
+[2026-12-18T02:30:45Z] scott_full6: RUNNING
+[2026-12-18T02:30:45Z] atlas_e: RUNNING
+[2026-12-18T02:30:46Z] deepvariant_truth: RUNNING
+[2026-12-18T02:35:46Z] scott_full1: RUNNING
+[2026-12-18T02:35:47Z] scott_full5: RUNNING
+[2026-12-18T02:35:48Z] scott_full6: RUNNING
+[2026-12-18T02:35:48Z] atlas_e: RUNNING
+[2026-12-18T02:35:48Z] deepvariant_truth: RUNNING
+[2026-12-18T02:40:49Z] scott_full1: RUNNING
+[2026-12-18T02:40:49Z] scott_full5: RUNNING
+[2026-12-18T02:40:50Z] scott_full6: RUNNING
+[2026-12-18T02:40:50Z] atlas_e: RUNNING
+[2026-12-18T02:40:50Z] deepvariant_truth: RUNNING
+[2026-12-18T02:45:51Z] scott_full1: RUNNING
+[2026-12-18T02:45:51Z] scott_full5: RUNNING
+[2026-12-18T02:45:51Z] scott_full6: RUNNING
+[2026-12-18T02:45:52Z] atlas_e: RUNNING
+[2026-12-18T02:45:52Z] deepvariant_truth: RUNNING
+[2026-12-18T02:50:53Z] scott_full1: RUNNING
+[2026-12-18T02:50:53Z] scott_full5: RUNNING
+[2026-12-18T02:50:53Z] scott_full6: RUNNING
+[2026-12-18T02:50:54Z] atlas_e: RUNNING
+[2026-12-18T02:50:54Z] deepvariant_truth: RUNNING
+[2026-12-18T02:55:54Z] scott_full1: RUNNING
+[2026-12-18T02:55:55Z] scott_full5: RUNNING
+[2026-12-18T02:55:55Z] scott_full6: RUNNING
+[2026-12-18T02:55:56Z] atlas_e: RUNNING
+[2026-12-18T02:55:56Z] deepvariant_truth: RUNNING
+[2026-12-18T03:00:56Z] scott_full1: RUNNING
+[2026-12-18T03:00:57Z] scott_full5: RUNNING
+[2026-12-18T03:00:57Z] scott_full6: RUNNING
+[2026-12-18T03:00:58Z] atlas_e: RUNNING
+[2026-12-18T03:00:58Z] deepvariant_truth: RUNNING
+[2026-12-18T03:05:58Z] scott_full1: RUNNING
+[2026-12-18T03:05:59Z] scott_full5: RUNNING
+[2026-12-18T03:05:59Z] scott_full6: RUNNING
+[2026-12-18T03:05:59Z] atlas_e: RUNNING
+[2026-12-18T03:06:00Z] deepvariant_truth: RUNNING
+[2026-12-18T03:11:00Z] scott_full1: RUNNING
+[2026-12-18T03:11:00Z] scott_full5: RUNNING
+[2026-12-18T03:11:01Z] scott_full6: RUNNING
+[2026-12-18T03:11:01Z] atlas_e: RUNNING
+[2026-12-18T03:11:02Z] deepvariant_truth: RUNNING
+[2026-12-18T10:32Z] manual integration (watcher not running): invoked watch_downloads handlers directly
+[2026-12-18T10:32Z] scott_full1_downloaded, scott_full5_downloaded, scott_full6_downloaded -> results_full/
+[2026-12-18T10:32Z] atlas_e_downloaded -> data/atlas_e; atlas_expansion_merged (C+D+E: 94 logged, 88 usable)
+[2026-12-18T10:33Z] deepvariant_truth_downloaded -> data/validation/deepvariant_truth; scored by examples/score_deepvariant_truth.py
+[2026-12-18T10:33Z] watch_downloads: all 19 kernels downloaded and integrated; nothing pending

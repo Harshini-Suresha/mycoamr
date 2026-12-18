@@ -1,0 +1,14 @@
+{
+ "run": "ERR11818851",
+ "study": "PRJEB64930",
+ "read_pairs": 4710287,
+ "kept_pct": 63.69,
+ "mean_depth": 59.05,
+ "windows": 1432,
+ "genome_coverage": 1.0,
+ "genome_bp_covered": 14282666,
+ "het_sites": 85156,
+ "hom_sites": 1127,
+ "loh_windows": 189,
+ "minutes": 28.3
+}

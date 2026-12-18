@@ -1,0 +1,27 @@
+{
+ "done": [
+  "atlas_c4_downloaded",
+  "scott_repair_integrated",
+  "scott_repair_downloaded",
+  "matched_b3_downloaded",
+  "scott_repair2_integrated",
+  "scott_repair2_downloaded",
+  "matched_b2_downloaded",
+  "atlas_c5_downloaded",
+  "matched_b3repair_downloaded",
+  "atlas_c3_downloaded",
+  "atlas_d3_downloaded",
+  "chroqueta_downloaded",
+  "matched_b2repair_downloaded",
+  "scott_full2_downloaded",
+  "scott_full3_downloaded",
+  "scott_full4_downloaded",
+  "matched_endpoint_integrated",
+  "scott_full1_downloaded",
+  "scott_full5_downloaded",
+  "scott_full6_downloaded",
+  "atlas_e_downloaded",
+  "deepvariant_truth_downloaded",
+  "atlas_expansion_merged"
+ ]
+}

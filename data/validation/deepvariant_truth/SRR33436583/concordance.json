@@ -1,0 +1,22 @@
+{
+  "run": "SRR33436583",
+  "primary": "data/scott2026/calling/results/SRR33436583.csq.vcf",
+  "deepvariant": "data/validation/deepvariant_truth/SRR33436583.deepvariant.vcf.gz",
+  "comparisons": {
+    "primary_vs_deepvariant": {
+      "sites_first": 165875,
+      "sites_second": 188818,
+      "shared": 145145,
+      "only_first": 20730,
+      "only_second": 43673,
+      "exact_genotype_shared": 130825,
+      "exact_genotype_rate": 0.9013400392710738,
+      "allele_level_shared": 130825,
+      "allele_level_rate": 0.9013400392710738,
+      "heterozygous_first": 104081,
+      "heterozygous_second": 90909,
+      "af_pairs": 145145,
+      "af_spearman": 0.971536893270045
+    }
+  }
+}

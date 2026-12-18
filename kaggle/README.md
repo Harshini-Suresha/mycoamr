@@ -255,3 +255,35 @@ failures are isolated per run (recorded in `scott_failures.tsv`, batch
 continues; the kernel still errors if any run failed). Runs whose
 `<run>.csq.vcf` and `<run>.cov.bed` already exist are skipped, so a
 re-push resumes instead of restarting.
+
+## Kernels pushed 2026-12-17 (completion pass)
+
+All pushed the same day; five CPU + two GPU sessions (both caps full).
+`kaggle/watch_downloads.py` pulls each output as its kernel finishes
+and re-runs the dependent integration; log `data/watch_downloads.log`.
+
+- `loh_atlas_c3/` / `loh_atlas_d3/` — the continuations the old
+  `queue_all.py` watcher never reached (it died 2026-12-16 03:10 UTC).
+- `loh_atlas_c4/` — repair for the seven partition-C runs assigned to
+  no completed session (C cancelled at cap, C2 fetch failures, C3
+  covers the rest). GPU-flagged: the CPU cap was full.
+- `scott_call_1_repair/` — scott-call-1's three ENA-fetch failures
+  (SRR27719135, SRR27719110, SRR27719113); the other nine succeeded.
+- `matched_substitution_call_b2/` / `_b3/` — batches 2 and 3 of the
+  v1.5 endpoint as separate slugs (one slug's output endpoint serves
+  only its latest version, so batch 1 had to be downloaded first).
+- `chroqueta_assembly/` v4 — fixed database path: v1.0.1 ships
+  `FungAMR_db/db-v20250811.tgz` (a `db-v0.6.0/` tree), not the
+  repo-root `FungAMR_db.tgz` the first version untarred; the env also
+  gains `seqkit` and `emboss`, which `ChroQueTas.sh` requires.
+
+All 19 tracked kernels reached COMPLETE and were integrated on
+2026-12-18 (`data/watch_downloads_state.json`, log
+`notes/kaggle-status.md`): scott-full-1/-5/-6 flattened into
+`data/scott2026/calling/results_full/` (64 VCFs; 99/101 cohort runs
+with the frozen set, SRR27719122 and SRR27719125 still missing to ENA
+fetch failures), atlas-e downloaded to `data/atlas_e/` and merged
+C+D+E into `data/atlas_expansion_merged/` (94 logged, 88 usable,
+1,401 recurrent windows), and deepvariant-truth scored against the
+bcftools primaries by `examples/score_deepvariant_truth.py` into
+`data/validation/deepvariant_truth/`.

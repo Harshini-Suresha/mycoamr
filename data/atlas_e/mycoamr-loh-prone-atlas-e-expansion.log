@@ -1,0 +1,86 @@
+[{"stream_name":"stderr","time":9.847732852,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.847873901,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.847882786,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.847887481,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.675958793,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.675996482,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.676003531,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.676008485,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.133273196,"data":"kernel E: 8 runs from 8 studies\n"}
+,{"stream_name":"stdout","time":37.420632938,"data":"\r\n"}
+,{"stream_name":"stdout","time":37.420681152,"data":"Program: bwa (alignment via Burrows-Wheeler transformation)\r\n"}
+,{"stream_name":"stdout","time":37.420685586,"data":"Version: 0.7.17-r1188\r\n"}
+,{"stream_name":"stdout","time":37.55496387,"data":"samtools 1.19.2\r\n"}
+,{"stream_name":"stdout","time":37.669252269,"data":"bcftools 1.19\r\n"}
+,{"stream_name":"stdout","time":38.40078756,"data":"reference copied from Kaggle Dataset (/kaggle/input/calb-sc5314-reference)\n"}
+,{"stream_name":"stdout","time":53.590513465,"data":"indexed in 15s\n"}
+,{"stream_name":"stdout","time":53.590573668,"data":"8 contigs, 14,282,666 bp\n"}
+,{"stream_name":"stdout","time":53.790636423,"data":"[1/8] ERR18200098 (PRJEB130641)\n"}
+,{"stream_name":"stdout","time":1106.852556302,"data":"  ERR18200098: 7,699,665 pairs, keeping 38.96%\n"}
+,{"stream_name":"stdout","time":1922.165672761,"data":"  ERR18200098: 60.4x, 1412 windows, 98.6% covered, 77596 het, 201 LOH windows, 31.1 min\n"}
+,{"stream_name":"stdout","time":1922.16572183,"data":"[2/8] ERR11818851 (PRJEB64930)\n"}
+,{"stream_name":"stdout","time":2768.499071016,"data":"  ERR11818851: 4,710,287 pairs, keeping 63.69%\n"}
+,{"stream_name":"stdout","time":3622.34475647,"data":"  ERR11818851: 59.0x, 1432 windows, 100.0% covered, 85156 het, 189 LOH windows, 28.3 min\n"}
+,{"stream_name":"stdout","time":3622.344800701,"data":"[3/8] SRR27789895 (PRJNA1071177)\n"}
+,{"stream_name":"stdout","time":3900.519783054,"data":"  SRR27789895: 5,679,220 pairs, keeping 52.82%\n"}
+,{"stream_name":"stdout","time":4760.149457697,"data":"  SRR27789895: 56.5x, 1432 windows, 100.0% covered, 84034 het, 193 LOH windows, 19.0 min\n"}
+,{"stream_name":"stdout","time":4760.14952545,"data":"[4/8] SRR35899082 (PRJNA1342110)\n"}
+,{"stream_name":"stdout","time":6410.748867312,"data":"  SRR35899082: 9,390,646 pairs, keeping 31.94%\n"}
+,{"stream_name":"stdout","time":7383.452281274,"data":"  SRR35899082: 60.3x, 1427 windows, 99.7% covered, 110240 het, 30 LOH windows, 43.7 min\n"}
+,{"stream_name":"stdout","time":7383.452399111,"data":"[5/8] SRR5876982 (PRJNA394762)\n"}
+,{"stream_name":"stdout","time":7754.653088371,"data":"  SRR5876982: 3,317,159 pairs, keeping 90.43%\n"}
+,{"stream_name":"stdout","time":8223.230677422,"data":"  SRR5876982: 38.0x, 1426 windows, 99.6% covered, 51180 het, 220 LOH windows, 14.0 min\n"}
+,{"stream_name":"stdout","time":8223.230735373,"data":"[6/8] SRR16974326 (PRJNA736342)\n"}
+,{"stream_name":"stdout","time":8434.430405098,"data":"  SRR16974326: 1,345,695 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":9222.304853597,"data":"  SRR16974326: 40.5x, 1422 windows, 99.3% covered, 70976 het, 133 LOH windows, 16.6 min\n"}
+,{"stream_name":"stdout","time":9222.304913806,"data":"[7/8] SRR23921795 (PRJNA846332)\n"}
+,{"stream_name":"stdout","time":10868.356446807,"data":"  SRR23921795: 3,526,999 pairs, keeping 85.05%\n"}
+,{"stream_name":"stdout","time":11889.001195258,"data":"  SRR23921795: 57.1x, 1428 windows, 99.7% covered, 65983 het, 206 LOH windows, 44.4 min\n"}
+,{"stream_name":"stdout","time":11889.001232046,"data":"[8/8] SRR21763240 (PRJNA885583)\n"}
+,{"stream_name":"stdout","time":11945.246492731,"data":"  SRR21763240: 1,600,013 pairs, keeping 100.00%\n"}
+,{"stream_name":"stdout","time":12502.966547261,"data":"  SRR21763240: 36.7x, 1432 windows, 100.0% covered, 73082 het, 310 LOH windows, 10.2 min\n"}
+,{"stream_name":"stdout","time":12502.966610225,"data":"\n"}
+,{"stream_name":"stdout","time":12502.966617856,"data":"done: 8 logged, 0 failed\n"}
+,{"stream_name":"stdout","time":12503.160959028,"data":"8 runs logged; 8 usable at \u003e= 90% genome coverage\n"}
+,{"stream_name":"stdout","time":12503.36935141,"data":"6,245 genes loaded\n"}
+,{"stream_name":"stdout","time":12503.369393107,"data":"1,432 windows had data; 1,432 observed in \u003e= 3 usable runs\n"}
+,{"stream_name":"stdout","time":12503.369400858,"data":"LOH rate among recurrent windows: median 0.0%, max 100.0%\n"}
+,{"stream_name":"stdout","time":12503.369406359,"data":"windows at \u003e= 90% LOH: 7\n"}
+,{"stream_name":"stdout","time":12503.369411503,"data":"polymorphic LOH windows (\u003e=2 LOH and \u003e=2 het): 261\n"}
+,{"stream_name":"stdout","time":12503.369416768,"data":"recurrent windows overlapping panel genes: 21\n"}
+,{"stream_name":"stdout","time":12503.369428127,"data":"  NC_032091.1:1330000-1340000 75% (6/8) MRR1,CTA4,CAALFM_C305940CA,CAALFM_C305950WA\n"}
+,{"stream_name":"stdout","time":12503.369432914,"data":"  NC_032091.1:1040000-1050000 62% (5/8) SFP1,CAALFM_C304870WA,PIN3,CDR2\n"}
+,{"stream_name":"stdout","time":12503.36943649,"data":"  NC_032091.1:1050000-1060000 62% (5/8) CDR2,NOP14,NCE102,CAALFM_C304920CA\n"}
+,{"stream_name":"stdout","time":12503.369440734,"data":"  NC_032091.1:1320000-1330000 62% (5/8) CAALFM_C305880CA,TRM12,CAALFM_C305900WA,ZCF35,MRR1\n"}
+,{"stream_name":"stdout","time":12503.369466071,"data":"  NC_032091.1:1150000-1160000 25% (2/8) CDR1,SAP3,RPL8B,CAALFM_C305250CA,HGT5\n"}
+,{"stream_name":"stdout","time":12503.369471747,"data":"  NC_032094.1:110000-120000 25% (2/8) YHM2,FCA1,CAALFM_C600630WA,CAALFM_C600640CA,RPS13,CAALFM_C600660CA,CDC14,CAALFM_C600680CA,CAALFM_C600690WA\n"}
+,{"stream_name":"stdout","time":12503.369478042,"data":"  NC_032091.1:850000-860000 12% (1/8) CDR11,CAALFM_C304080WA,SBP1,CAALFM_C304100WA,MBP1\n"}
+,{"stream_name":"stdout","time":12503.369483495,"data":"  NC_032094.1:660000-670000 12% (1/8) MDL2,CAALFM_C603150CA,BMT6,MDR1,CAALFM_C603180CA\n"}
+,{"stream_name":"stdout","time":12503.369489148,"data":"  NC_032089.1:500000-510000 0% (0/8) CAALFM_C102390WA,MNN11,CAALFM_C102410CA,GSC1\n"}
+,{"stream_name":"stdout","time":12503.369501856,"data":"  NC_032089.1:510000-520000 0% (0/8) GSC1,CAALFM_C102430CA,CAALFM_C102440CA\n"}
+,{"stream_name":"stdout","time":12503.407137207,"data":"wrote atlas_summary.md and atlas_top_windows.md\n"}
+,{"stream_name":"stdout","time":12503.683072349,"data":"run_qc.tsv                           0.00 MB\n"}
+,{"stream_name":"stdout","time":12503.683175908,"data":"atlas_recurrent_windows.tsv          0.15 MB\n"}
+,{"stream_name":"stdout","time":12503.68318102,"data":"atlas_windows.tsv.gz                 0.09 MB\n"}
+,{"stream_name":"stdout","time":12503.68318458,"data":"atlas_summary.md                     0.01 MB\n"}
+,{"stream_name":"stdout","time":12503.683204924,"data":"atlas_top_windows.md                 0.01 MB\n"}
+,{"stream_name":"stdout","time":12503.683208007,"data":"\n"}
+,{"stream_name":"stdout","time":12503.68321074,"data":"Save Version to keep /kaggle/working. The reusable artifacts are:\n"}
+,{"stream_name":"stdout","time":12503.683213493,"data":"\n"}
+,{"stream_name":"stdout","time":12503.683216056,"data":"  windows/\u003crun\u003e.windows.tsv   per-run 10-kb window table\n"}
+,{"stream_name":"stdout","time":12503.683219202,"data":"  atlas_recurrent_windows.tsv aggregated, gene-annotated windows\n"}
+,{"stream_name":"stdout","time":12503.683221941,"data":"\n"}
+,{"stream_name":"stdout","time":12503.683224432,"data":"To merge the atlas partitions, concatenate the per-run window tables from\n"}
+,{"stream_name":"stdout","time":12503.683227225,"data":"all kernel outputs and aggregate on (contig, start, end) with n_runs \u003e= 5. The\n"}
+,{"stream_name":"stdout","time":12503.683230024,"data":"merge script is intentionally not baked into either kernel: it belongs with\n"}
+,{"stream_name":"stdout","time":12503.683232784,"data":"the down-stream analysis, where the phenotype table will also live.\n"}
+,{"stream_name":"stdout","time":12503.68323556,"data":"\n"}
+,{"stream_name":"stderr","time":12507.513422031,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12507.513466288,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12507.786348396,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12507.786384502,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12508.788942789,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12508.901681778,"data":"[NbConvertApp] Writing 49176 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12512.421867153,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12513.260674921,"data":"[NbConvertApp] Writing 417401 bytes to __results__.html\n"}
+]

@@ -1,0 +1,72 @@
+{
+  "runs": {
+    "SRR33436583": {
+      "sites_first": 165875,
+      "sites_second": 188818,
+      "shared": 145145,
+      "only_first": 20730,
+      "only_second": 43673,
+      "exact_genotype_shared": 130825,
+      "exact_genotype_rate": 0.9013400392710738,
+      "allele_level_shared": 130825,
+      "allele_level_rate": 0.9013400392710738,
+      "heterozygous_first": 104081,
+      "heterozygous_second": 90909,
+      "af_pairs": 145145,
+      "af_spearman": 0.971536893270045
+    },
+    "SRR33614964": {
+      "sites_first": 104969,
+      "sites_second": 117794,
+      "shared": 91464,
+      "only_first": 13505,
+      "only_second": 26330,
+      "exact_genotype_shared": 80355,
+      "exact_genotype_rate": 0.8785423773287852,
+      "allele_level_shared": 80355,
+      "allele_level_rate": 0.8785423773287852,
+      "heterozygous_first": 92120,
+      "heterozygous_second": 80824,
+      "af_pairs": 91464,
+      "af_spearman": 0.9393622166589203
+    },
+    "SRR33614966": {
+      "sites_first": 107546,
+      "sites_second": 119809,
+      "shared": 92600,
+      "only_first": 14946,
+      "only_second": 27209,
+      "exact_genotype_shared": 78842,
+      "exact_genotype_rate": 0.8514254859611231,
+      "allele_level_shared": 78842,
+      "allele_level_rate": 0.8514254859611231,
+      "heterozygous_first": 95744,
+      "heterozygous_second": 80592,
+      "af_pairs": 92600,
+      "af_spearman": 0.944622702796655
+    },
+    "SRR33614967": {
+      "sites_first": 106911,
+      "sites_second": 119439,
+      "shared": 93489,
+      "only_first": 13422,
+      "only_second": 25950,
+      "exact_genotype_shared": 81196,
+      "exact_genotype_rate": 0.8685085945940164,
+      "allele_level_shared": 81196,
+      "allele_level_rate": 0.8685085945940164,
+      "heterozygous_first": 95318,
+      "heterozygous_second": 82855,
+      "af_pairs": 93489,
+      "af_spearman": 0.9390916793541288
+    }
+  },
+  "aggregate": {
+    "run_count": 4,
+    "shared": 422698,
+    "exact_genotype_shared": 371218,
+    "weighted_exact_genotype_rate": 0.8782109212723977,
+    "only_primary": 62603,
+    "only_deepvariant": 123162
+  }
+}
