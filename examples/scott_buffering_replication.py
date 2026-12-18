@@ -68,12 +68,16 @@ def main(argv: list[str] | None = None) -> int:
         "--results",
         type=Path,
         action="append",
-        default=[Path("data/scott2026/calling/results")],
+        default=None,
+        help="results dir(s); repeatable. Default: data/scott2026/calling/results. "
+        "An explicit value replaces (not extends) the default.",
     )
     parser.add_argument("--records", type=Path, default=None)
     parser.add_argument("--outdir", type=Path, default=Path("data/validation"))
     parser.add_argument("--species", default="Candida albicans")
     args = parser.parse_args(argv)
+    if not args.results:
+        args.results = [Path("data/scott2026/calling/results")]
 
     rows = list(csv.DictReader(args.manifest.open(encoding="utf-8"), delimiter="\t"))
     by_case: dict[str, list[dict]] = defaultdict(list)

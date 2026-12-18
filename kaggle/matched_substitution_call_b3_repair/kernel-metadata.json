@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-matched-substitution-calling-3-repair",
+ "title": "mycoamr matched substitution calling 3 repair",
+ "code_file": "matched_substitution_call.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

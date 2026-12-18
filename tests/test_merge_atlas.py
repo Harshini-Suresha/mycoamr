@@ -142,10 +142,21 @@ def test_merge_combines_partitions_continuations_and_excludes_low_coverage(tmp_p
     assert row["resistance"] == "1"
 
 
-def test_merge_rejects_duplicate_run_across_directories(tmp_path):
+def test_merge_dedupes_identical_duplicate_run_across_directories(tmp_path):
+    # Continuation kernels overlap the previous session's tail by design
+    # (e.g. atlas C/C2 share four runs); an exact re-run is counted once.
     w = ("C1", 0, 10_000, 9_000, 0, 0, 1)
     one = _write_kernel_dir(tmp_path / "one", [("R1", "S1", 1.0)], {"R1": [w]})
     two = _write_kernel_dir(tmp_path / "two", [("R1", "S1", 1.0)], {"R1": [w]})
+    merge([("A", one), ("A", two)], tmp_path / "out", gff=None)
+    rows = _read_gzip_rows(tmp_path / "out" / "atlas_A.windows.tsv.gz")
+    assert [row["run"] for row in rows] == ["R1"]
+
+
+def test_merge_rejects_differing_duplicate_run_across_directories(tmp_path):
+    w = ("C1", 0, 10_000, 9_000, 0, 0, 1)
+    one = _write_kernel_dir(tmp_path / "one", [("R1", "S1", 1.0)], {"R1": [w]})
+    two = _write_kernel_dir(tmp_path / "two", [("R1", "S1", 0.95)], {"R1": [w]})
     with pytest.raises(ValueError, match="Duplicate QC run R1"):
         merge([("A", one), ("A", two)], tmp_path / "out", gff=None)
 

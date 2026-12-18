@@ -14,9 +14,10 @@ B. **FUNGAR expansion loci.** The 8-isolate FUNGAR/mycoamr comparison
    (``data/validation/fungar_expansion/comparison.json``): how many
    FUNGAR presence calls mycoamr resolves into het vs hom-alt states.
    A presence-only tool reports both identically by construction.
-C. **DeepVariant smoke concordance.** The one completed DeepVariant run
-   (SRR1544616, PASS sites only) vs the bcftools primary, posterior-vs-GT
-   agreement and ECE. Caller agreement, not accuracy.
+C. **DeepVariant concordance.** The completed four-isolate batch4 run
+   (the SRR1544616 smoke isolate plus SRR1542425/SRR1544598/SRR1544621,
+   PASS sites only) vs the bcftools primary, posterior-vs-GT agreement
+   and ECE per isolate. Caller agreement, not accuracy.
 D. **Truth-set ablation.** mycoamr vs the drug-matched presence ablation
    on the 18 labelled variant combinations, parsed from
    ``data/validation/truth_set_report.md``.
@@ -125,7 +126,7 @@ def _load_pass_sites(path: Path) -> dict[Site, tuple[str, int, int]]:
     return out
 
 
-def deepvariant_panel(primary: Path, deepvariant: Path) -> dict:
+def deepvariant_panel(primary: Path, deepvariant: Path, isolate: str = "SRR1544616") -> dict:
     primary_sites = _load_pass_sites(primary)
     dv_sites = _load_pass_sites(deepvariant)
     concordance = posterior_concordance(dv_sites, primary_sites)
@@ -140,7 +141,7 @@ def deepvariant_panel(primary: Path, deepvariant: Path) -> dict:
         "ece_vs_other_gt",
     )
     return {
-        "isolate": "SRR1544616",
+        "isolate": isolate,
         "primary_pass_sites": len(primary_sites),
         "deepvariant_pass_sites": len(dv_sites),
         "deepvariant_posterior_vs_bcftools_gt": {
@@ -237,17 +238,34 @@ def render_markdown(report: dict) -> str:
     conc = dv["deepvariant_posterior_vs_bcftools_gt"]
     lines += [
         "",
-        "## C. DeepVariant smoke concordance (SRR1544616, PASS sites)",
+        "## C. DeepVariant concordance, four batch4 isolates (PASS sites)",
         "",
         (
-            f"Shared PASS sites: {conc['n_scored']}. GT exact agreement "
+            f"Smoke isolate SRR1544616 alone: shared PASS sites "
+            f"{conc['n_scored']}. GT exact agreement "
             f"{_fmt(conc['gt_agreement'])}; DeepVariant posterior MAP vs "
             f"bcftools GT {_fmt(conc['map_vs_other_gt'])}; ECE vs bcftools GT "
             f"{_fmt(conc['ece_vs_other_gt'])}. Caller agreement on shared "
-            "sites, not accuracy against truth. The 4-isolate DeepVariant "
-            "batch is still pending re-run; this is the single completed "
-            "smoke isolate."
+            "sites, not accuracy against truth."
         ),
+        "",
+        (
+            "The completed four-isolate batch (`mycoamr-deepvariant-batch4-"
+            "orthogonal-calling`, COMPLETE; its SRR1544616 VCF is "
+            "byte-identical to the smoke run) scored the same way against "
+            "the bcftools primary (`data/batch4/vcf/`):"
+        ),
+        "",
+        "| isolate | shared PASS sites | GT agreement | posterior MAP vs bcftools GT | ECE |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for run, panel in report["deepvariant_batch4"].items():
+        c = panel["deepvariant_posterior_vs_bcftools_gt"]
+        lines.append(
+            f"| {run} | {c['n_scored']} | {_fmt(c['gt_agreement'])} | "
+            f"{_fmt(c['map_vs_other_gt'])} | {_fmt(c['ece_vs_other_gt'])} |"
+        )
+    lines += [
         "",
         "## D. Truth-set ablation (18 labelled combinations)",
         "",
@@ -292,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    batch4_runs = ("SRR1542425", "SRR1544598", "SRR1544616", "SRR1544621")
     report = {
         "reps_per_depth": REPS,
         "synthetic": synthetic_panel(),
@@ -299,6 +318,14 @@ def main(argv: list[str] | None = None) -> int:
         "deepvariant_smoke_srr1544616": deepvariant_panel(
             args.primary_vcf, args.deepvariant_vcf
         ),
+        "deepvariant_batch4": {
+            run: deepvariant_panel(
+                Path(f"data/batch4/vcf/{run}.csq.vcf.gz"),
+                Path(f"data/validation/orthogonal/{run}/deepvariant.vcf.gz"),
+                isolate=run,
+            )
+            for run in batch4_runs
+        },
         "truth_ablation": truth_ablation_panel(args.truth_report),
     }
     args.outdir.mkdir(parents=True, exist_ok=True)

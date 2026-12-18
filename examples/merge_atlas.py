@@ -178,24 +178,45 @@ def _load_partitions(
         if (label, directory) in seen_dirs:
             raise ValueError(f"Partition directory given twice: {label}={directory}")
         seen_dirs.add((label, directory))
+        # Continuation kernels are assigned from the uncertain tail of the
+        # previous session, so a run can legitimately appear in two
+        # directories of one partition (atlas C/C2 share four runs; D/D2
+        # share fifteen). The pipeline is deterministic (fixed subsample
+        # stream), so an exact re-run yields the same QC record and window
+        # rows: skip those, and still reject a duplicate that differs.
+        duplicates: set[str] = set()
         for record in _read_qc(directory / "run_qc.tsv"):
-            if record.run in qc[label]:
-                raise ValueError(f"Duplicate QC run {record.run} in partition {label}")
+            existing_qc = qc[label].get(record.run)
+            if existing_qc is not None:
+                if existing_qc != record:
+                    raise ValueError(f"Duplicate QC run {record.run} in partition {label}")
+                duplicates.add(record.run)
+                continue
             qc[label][record.run] = record
         for path in sorted((directory / "windows").glob("*.windows.tsv")):
+            by_run: dict[str, list[WindowRow]] = {}
             for row in _read_windows(path):
-                if row.run not in qc[label]:
+                by_run.setdefault(row.run, []).append(row)
+            for run, rows in by_run.items():
+                if run not in qc[label]:
                     raise ValueError(
-                        f"Window table {path.name} has run {row.run} "
+                        f"Window table {path.name} has run {run} "
                         f"missing from {directory / 'run_qc.tsv'}"
                     )
-                existing = qc[label][row.run]
-                if row.study != existing.study:
-                    raise ValueError(
-                        f"{path.name}: study {row.study} does not match "
-                        f"QC study {existing.study}"
-                    )
-                windows[label].setdefault(row.run, []).append(row)
+                existing = qc[label][run]
+                for row in rows:
+                    if row.study != existing.study:
+                        raise ValueError(
+                            f"{path.name}: study {row.study} does not match "
+                            f"QC study {existing.study}"
+                        )
+                if run in duplicates and windows[label].get(run) is not None:
+                    if rows != windows[label][run]:
+                        raise ValueError(
+                            f"Duplicate window table {path.name} in partition {label} differs"
+                        )
+                    continue
+                windows[label].setdefault(run, []).extend(rows)
     return {label: (qc[label], windows[label]) for label in qc}
 
 

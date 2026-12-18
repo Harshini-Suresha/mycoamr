@@ -21,8 +21,18 @@ repeated on restart. Run detached:
 
     nohup .venv/bin/python kaggle/watch_downloads.py \\
         >> data/watch_downloads.log 2>&1 &
+
+The detached loop died silently on 2026-12-18 (last poll 03:11Z) and
+the remaining kernels had to be integrated by invoking the handlers
+manually. Prefer `--once` under an external scheduler (revived every
+few minutes, each run a single poll pass), which survives terminal
+closes and reboots:
+
+    */5 * * * * cd <repo> && .venv/bin/python kaggle/watch_downloads.py \\
+        --once >> data/watch_downloads.log 2>&1
 """
 
+import argparse
 import json
 import pathlib
 import shutil
@@ -237,7 +247,13 @@ def maybe_matched_endpoint(state, done):
         mark(state, "matched_endpoint_integrated", done)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--once", action="store_true",
+        help="single poll pass then exit (for cron/launchd scheduling)",
+    )
+    args = parser.parse_args(argv)
     state = load_state()
     done = state["done"]
     log(f"watch_downloads started; already done: {done}")
@@ -298,6 +314,10 @@ def main():
                 and "scott_repair_integrated" in done \
                 and "scott_repair2_integrated" in done:
             log("watch_downloads: all kernels downloaded and integrated; exiting")
+            return 0
+        if args.once:
+            log(f"watch_downloads --once: {len(pending)} kernel(s) pending; "
+                "exiting for external scheduler")
             return 0
         time.sleep(POLL_SECONDS)
 
