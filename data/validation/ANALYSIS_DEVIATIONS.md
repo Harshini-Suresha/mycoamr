@@ -193,3 +193,131 @@ in `data/validation/deepvariant_truth/` and are scored per isolate
 with `deepvariant_panel`. This is caller concordance on the same
 shared-site terms as panel C, not accuracy against truth, and no
 endpoint is redefined.
+
+## Phase lookup in `transitions.compare` (recorded 2026-12-18, after execution)
+
+**What was wrong.** `transitions.compare` looked up a gene's phase with
+`getattr(report, "compound", ())`. `PhaseReport` has never defined
+`compound` — the attribute has been `compound_genes` since the class was
+added (`c158b3f`, 2026-12-10 04:36) — so the `getattr` fallback always
+won and the inner `phase_for` returned `None` for every gene. Every
+caller therefore evaluated `_buffered(zygosity, phase=None, ploidy)`,
+which returns `True` for any heterozygote, so a het pair in trans was
+scored as *buffered* although no wild-type copy remains. The `TRANS`
+branch of `Transition.mechanism` was unreachable from a phase report.
+The defect dates from the first commit of the transition measurement
+(`0e364f4`) and the defensive `getattr` is what hid it: with a real
+attribute access it would have raised on the first call.
+
+**How it was found.** By enabling `mypy --strict` on 2026-12-18 while
+improving the package's typing, not by inspecting results. The direction
+of its effect on any endpoint was unknown at the point it was found, and
+the correction was gated behind this recompute rather than applied as a
+typing cleanup, precisely so that a code change could not silently move
+a pre-registered number.
+
+**Direction constraint, stated before the recompute.** A transition is
+`LOST` only when `buffered_before` is `True` and `buffered_after` is
+`False`. Reading the phase can only move `buffered_*` from `True` to
+`None` (an `UNRESOLVED` or `DIFFERENT_PHASE_SETS` compound het gives
+`wild_type_copy_remains = None`) or to `False` (a `TRANS` pair). The
+Ford/McTaggart inputs hold 7 cis, 0 trans and 178 unresolved compound-het
+genes (`data/validation/trans_search.json`), so in *this* data the
+correction can act only through the unresolved path, and `buffer_losses`
+could only stay equal or fall. It fell, as predicted.
+
+**What the recompute shows.** The combined 12-series cohort was run
+twice on identical inputs (the 8 result directories named in
+`cohort_combined_v16.json`, `data/combined_cohort.tsv`,
+`--min-coverage 0.95`, 46/46 isolates analysed), with the one-line
+lookup as the only difference. Artifacts are kept in
+`data/validation/phase_fix_recompute/`.
+
+- **The pre-registered primary endpoint does not move at all.** It is
+  `unbuffered_delta` vs log2(MIC fold change), not `buffer_losses`:
+  rho = 0.052873499065575896, permutation p = 0.8728127187281272,
+  95% CI (-0.5704306224828619, 0.6880624620561867), n = 12 — identical
+  to the last digit before and after.
+- **One series moves.** Ford patient 15 (SRR1554174 -> SRR1554177, MIC
+  4 -> 64, 16-fold): `buffer_losses` 2 -> 0. Its `unbuffered_delta` (2)
+  and `expected_unbuffered_delta` (1.287261722185202) are unchanged. No
+  other series moves; `buffer_losses` across the 12 goes
+  `[0,1,2,0,0,0,0,0,0,0,0,0]` -> `[0,1,0,0,0,0,0,0,0,0,0,0]`.
+- **One secondary moves, null to null.** `buffer_losses_vs_log2_fold`:
+  rho -0.0458 (p = 0.8731) -> rho +0.0875 (p = 0.9205, BH 0.9205). The
+  sign flips to the predicted direction and the endpoint remains null;
+  no conclusion changes. The other three secondaries, Prediction 3 and
+  the mixed model are unchanged.
+
+**Reproducibility of the recorded artifact.** The committed
+`data/validation/cohort_combined_v16.json` (generated 2026-12-16,
+committed in `09b1028`) reproduces **exactly** from the buggy code:
+re-running it today on the same inputs gives zero differing fields
+(ignoring only `generated` and `plan_sha256`), and re-running at
+`09b1028` itself gives the same values. The recorded result was
+therefore always reproducible from the committed code; the defect was in
+what that code computed, not in the repository's ability to reproduce
+it. The recorded artifacts are left at their 2026-12-16 values and the
+corrected run is written alongside them in
+`data/validation/phase_fix_recompute/`, following the rule in
+`examples/build_combined_cohort.py` that a recorded output is not edited
+in place.
+
+**Consequence for the manuscript.** The Results text stated that buffer
+losses are "zero in 10 of 12 series (patients 14 and 15, with 1 and 2
+losses, excepted)". That described the buggy run, not the committed
+artifact. The correct figure is **zero in 11 of 12 series, patient 14
+with 1 loss excepted**, which strengthens rather than weakens the
+"acquisition dominates loss" reading. Corrected in
+`manuscript/bioinformatics_draft.md` and `manuscript/latex/main.tex`.
+
+**Regression test.** `tests/test_transitions.py` now asserts that a
+`TRANS` compound het reaches the transition and resolves `_buffered` to
+`False`, that a gene with no compound het still gets no phase, and that
+an `UNRESOLVED` phase downgrades a loss to `NOT_COMPARABLE` (945 -> 948
+tests).
+
+## Scott primary endpoint: exposure has no variation (recorded 2026-12-18, post hoc)
+
+**Status: post hoc.** This diagnostic was run after the frozen Scott
+protocol had executed and its primary was known. It is a reanalysis of
+recorded per-case values, not a re-execution, and it does not redefine
+the endpoint or alter the recorded result.
+
+The frozen primary — Delta(expected unbuffered count) vs Delta SMG —
+reported rho = -0.593, permutation p = 0.0145, n = 17, *opposite* the
+predicted direction, and the manuscript reports it as a failure to
+replicate. Three diagnostics on the recorded deltas
+(`examples/scott_primary_diagnostics.py`, outputs
+`data/validation/scott_primary_diagnostics.{md,json}`; the published rho
+is reproduced to 10 decimal places) show it is not interpretable as
+evidence against the thesis in either direction:
+
+1. **Leave-one-out is stable** — rho stays in [-0.703, -0.538] and
+   negative in all 17 fits. The result is not outlier-driven.
+2. **It does not survive a resolution floor.** The exposure is a sum of
+   `P(no wild-type copy)` over panel loci, so its unit is copies. Its
+   median |delta| is 5.2e-06; 8 of 17 cases lie within 1e-6 of zero and
+   14 of 17 within 1e-3. Treating anything below a floor as a genuine
+   zero (tied rank) gives rho = -0.424, p = 0.091 at a floor of 1e-6 and
+   rho = -0.146, p = 0.586 at 1e-3. Significance survives only if a
+   change of order 1e-7 copies is read as a real exposure difference.
+3. **The correlation comes from the cases that did not change.** Within
+   the 14 cases with |delta| < 1e-3 alone, rho = -0.688 (p = 0.0075) —
+   *stronger* than the full sample. The three cases that did change
+   contribute nothing to the sign.
+
+`Delta hard unbuffered` is 0 in all 17 cases, which is why the hard
+analogue was already reported as inestimable; the probabilistic
+analogue is now shown to be at its own numerical floor. The exposure
+does not vary in this cohort, so the thesis was not tested here in
+either form, while Delta SMG is a real measurement (-0.158 to +0.082).
+The accurate statement is that Scott **cannot address** the predicted
+direction, not that it contradicts it.
+
+**Lesson for the protocol.** An endpoint whose exposure is identically
+zero across a cohort should be declared untestable before its statistic
+is computed — as was done for the matched-substitution v1.5 endpoint via
+its stratum audit — rather than reported as a signed result. The frozen
+Scott protocol had no such pre-check; adding one is recorded here as a
+change to make, not as a change already made.
