@@ -203,6 +203,23 @@ its first release.
 
 ### Changed
 
+- The availability statement no longer offers the Zenodo record as the
+  citable version of this work (2026-12-19). It read "archived at
+  doi:10.5281/zenodo.25265236" and "the Zenodo record is the citable copy",
+  which would have pointed reviewers at a snapshot the work has moved past.
+  Verified rather than assumed: the DOI resolves (HTTP 200 to
+  zenodo.org/records/25265236) and holds v0.1.0 published 2026-12-16, with
+  a 228 MB repository zip, the wheel and the sdist. The analysis reported
+  now sits 27 commits beyond it, four of which changed the library -- among
+  them the `phase_for` defect that read a `compound` attribute the phase
+  report has never defined, so it returned no phase for every gene and a
+  heterozygous pair in trans was scored as buffered, inverting the quantity
+  the work measures. The statement now cites the record for permanence
+  only, says in the paper that it predates the analysis and should not be
+  used to reproduce it, and defers archiving the reported version to
+  acceptance. No new deposit was made and the existing record is unchanged:
+  a DOI is permanent by design, and releasing is held by the standing
+  decision while open items remain.
 - The Python requirement is a floor, not an equality (2026-12-19).
   `.onLoad` declared `mycoamr==<R package version>`, demanding the two
   version numbers move in lockstep. It holds today, both being 0.1.0, but

@@ -11,11 +11,19 @@ the combined 12-series cohort (Results); the Scott frozen protocol
 executed at 17/17 cases (primary rho = −0.593, p = 0.0145, but the
 exposure sits at its numerical floor, so the signed result does not
 address the predicted direction either way; Results). Still gated on: nothing in the
-analysis. Closed 2026-12-18: Zenodo DOI deposited
-(10.5281/zenodo.25265236, publicly resolvable) — note the repository
-itself was returned to **private** on 2026-12-18 pending the open
-analysis items, so the availability statement promises repository access
-on request rather than a public URL; atlas expansion C/D/E calling complete and
+analysis. Partly closed 2026-12-18, reopened 2026-12-19: a Zenodo DOI is
+deposited and publicly resolvable (10.5281/zenodo.25265236), but it
+archives v0.1.0 of 2026-12-16 and now predates this analysis by 27
+commits, four of them to the library and one a defect that inverted the
+quantity this work measures: the phase lookup read a `compound` attribute
+the phase report has never defined, so it returned no phase for every
+gene and a heterozygous pair in *trans*, which leaves no wild-type copy,
+was scored as buffered. The repository was returned to **private** on 2026-12-18.
+The availability statement therefore cites the record for permanence only,
+disclaims it as a reproduction target, and promises repository access at
+the reported commit on request; archiving the reported version is
+deferred to acceptance by the standing decision not to release while open
+items remain; atlas expansion C/D/E calling complete and
 merged descriptively (94 logged, 88 usable; Results); the
 matched-substitution v1.5 endpoint executed on 26/26 isolates and
 declared untestable by its own stratum audit (Results); the Scott
@@ -80,16 +88,18 @@ chance: 814 recurrently polymorphic windows against null means of 1210 to
 under each of eight null models including spatial block permutation and
 matching on the reference's own repeat annotation. That direction was opposite to the one registered, so
 we report it as a discovery rather than a confirmation.
-**Availability and Implementation:** Free under MIT, archived at
-doi:10.5281/zenodo.25265236; Python >= 3.10, with an R
+**Availability and Implementation:** Free under MIT; Python >= 3.10, with an R
 interface via reticulate returning the full per-variant result -- zygosity
 posterior, LOH HMM posterior, cis/trans compound heterozygosity and
 P(no wild-type copy) -- plus cohort analysis, calibration scoring and
 panel/threshold helpers, parity-tested in CI. The source repository
 (https://github.com/Harshini-Suresha/mycoamr) is private pending
 resolution of the open analysis items and will be made public at
-acceptance; until then the Zenodo record is the citable copy and access
-to the repository is available to editors and reviewers on request.
+acceptance, with the version reported here archived then. The existing
+record doi:10.5281/zenodo.25265236 archives v0.1.0 of 16 December 2026 and
+*predates this analysis*, so it is cited for permanence rather than as the
+version that produced these results; repository access at the reported
+commit is available to editors and reviewers on request.
 Contact: harshinisuresha7@gmail.com
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
