@@ -149,6 +149,20 @@ CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ),
     (
         (
+            "Cross-sectional candidate (v1.13): PRJNA865384, 83 C. tropicalis "
+            "runs all with public FASTQ, 77 aliases matching the paper's "
+            "isolate IDs; 2 of 9 requirements blocking"
+        ),
+        (
+            (
+                "data/validation/cross_sectional_candidate/"
+                "ctropicalis_candidate.json"
+            ),
+        ),
+        "examples/cross_sectional_candidate_ctropicalis.py",
+    ),
+    (
+        (
             "Repeat-aware nulls (v1.12): annotated-repeat match null mean "
             "1365.4 (obs/exp 0.596) and five-way match 1226.0 (0.664), "
             "observed 814, p = 0.0002 for both"

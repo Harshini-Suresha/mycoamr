@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.12, 2026-12-19. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.13, 2026-12-19. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -999,6 +999,73 @@ MRS is not thereby shown to have recombined through it. The control
 removes the repeat landscape as a sufficient explanation of the
 concentration; it does not establish what the explanation is. The result
 remains post hoc and outside the BH family, as registered in v1.11.
+
+## Cross-sectional replication, v1.13 — a cohort exists, in another species
+
+**This corrects v1.10, which was right as stated and wrong as scoped.** v1.10
+registered the cross-sectional endpoint as having no public replication. The
+sweep behind it searched *C. albicans* only, took studies with >=40 isolates
+only, and adjudicated from archive metadata and full texts rather than from
+supplementary tables, which is where per-isolate MICs usually live. The
+registered conclusion should have read "none in *C. albicans* at this size,
+by these means". Widening the species finds a candidate, so the ceiling
+recorded in v1.10 is not a property of the public record; it was a property
+of our search.
+
+**The candidate.** Keighley et al., J Fungi 2022;8:896
+(doi:10.3390/jof8090896), BioProject PRJNA865384, 83 *C. tropicalis*
+bloodstream isolates. Seven of the nine design requirements are met, two are
+not, and which is which is checked rather than asserted by
+`examples/cross_sectional_candidate_ctropicalis.py --check`.
+
+Met, and verified against the ENA portal because the paper's own Data
+Availability statement says data are available "by contacting the
+corresponding author": all 83 runs carry public FASTQ, and 77 sample aliases
+carry the paper's own isolate identifiers (`19-008-…`, `20-008-…`), which is
+what makes its per-isolate MIC table joinable to the reads without the
+authors' involvement.
+
+Met, from the paper: per-isolate numeric MICs in Table S1; genuine MIC spread
+(66 susceptible, 6 dose-dependent, 11 resistant, not the all-resistant panel
+that sank every enriched *C. albicans* candidate); and a cross-sectional
+design — "all study isolates were the 'first' isolate recovered from the
+patient", which is exactly what the Ford serial cohort cannot supply.
+
+Met, on species biology: *C. tropicalis* carries 2 to 6 heterozygous variants
+per kb, comparable to *C. albicans* at 3.2 to 9.9 and about ten-fold above
+*C. parapsilosis* at 0.16 to 0.95. This is why the similarly sized
+*C. parapsilosis* cohorts found in the same search (PRJNA997443, 51 isolates
+with 18 resistant; and a 43-isolate Kuwait collection) are **not** pursued:
+they are diploid but nearly homozygous, so there is little heterozygosity to
+lose and the buffered fraction has little variance to correlate with MIC.
+Rejecting them is a judgement about statistical power, not about data
+availability, and it is recorded here so it can be disputed.
+
+**Blocking, and registered as blocking before any analysis is attempted.**
+
+1. *No panel.* mycoamr ships panels for *C. albicans*, *C. auris*,
+   *N. glabratus* and *A. fumigatus*. A *C. tropicalis* panel (ERG11, MMR1,
+   TAC1, UPC2, ERG3, SNQ2, TPO3) must be built and validated first.
+   Cross-species gene naming is precisely the defect class that produced the
+   phase-grouping bug landed in 15b0879, so the panel needs the same
+   name-resolution test before it is trusted.
+2. *Sampling frame partly enriched.* The paper adds azole-resistant
+   Singaporean isolates "to enable a larger number of azole-resistant
+   isolates for genetic analysis" and its limitations concede a "potential
+   selection bias". 50 of the 83 come from two national Australian surveys.
+
+**Pre-specified analysis, registered now so it cannot be chosen after
+seeing the result.** The primary analysis restricts to the 50 national-survey
+isolates, which is an unselected frame and still larger than the 42-isolate
+Ford cohort; the full 83 is a secondary, labelled as enrichment-affected. The
+endpoint is the v1.10 cross-sectional one unchanged: the unbuffered
+resistance-variant count against log2 fluconazole MIC, Spearman, with the
+isolate-cluster bootstrap. A failure to replicate is a reportable result and
+will be reported; this registration exists so that it is.
+
+**What has not been done.** No read has been downloaded, no variant called
+and no endpoint computed. This section registers a cohort and a plan, not a
+finding, and no claim about replication may be cited from it.
 
 ## Deviations
 

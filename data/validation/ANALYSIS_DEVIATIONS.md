@@ -622,3 +622,49 @@ control removes the annotated repeat landscape as a sufficient explanation
 of the concentration. It does not identify the explanation, and
 unannotated repeats, segmental duplications and fine-scale aligner
 mappability remain uncontrolled.
+
+## v1.10's cross-sectional ceiling was a property of our search (2026-12-19)
+
+v1.10 registered the cross-sectional replication endpoint as having no public
+replication, on the strength of a sweep of 28 ENA studies. The sweep was
+sound; the conclusion drawn from it was broader than its scope. It searched
+*Candida albicans* only, took studies with at least 40 isolates only, and
+adjudicated from archive metadata and full texts rather than from
+supplementary tables, which is where per-isolate MICs usually live. The
+finding should have been recorded as "none in *C. albicans* at this size, by
+these means", and the sweep's own docstring now says so.
+
+Widening the species finds a candidate on the first attempt: Keighley et al.,
+J Fungi 2022;8:896, BioProject PRJNA865384, 83 *C. tropicalis* bloodstream
+isolates, registered as plan v1.13. It meets the requirements that defeated
+every *C. albicans* candidate — per-isolate numeric MICs, genuine MIC spread
+rather than an all-resistant panel, and a genuinely cross-sectional design,
+"all study isolates were the 'first' isolate recovered from the patient". The
+reads are public, which had to be checked rather than assumed because the
+paper's own Data Availability statement directs readers to the corresponding
+author: all 83 runs carry public FASTQ, and 77 sample aliases carry the
+paper's isolate identifiers, so its MIC table joins to the reads directly.
+
+Two requirements are not met and are registered as blocking before any
+analysis: mycoamr has no *C. tropicalis* panel, and the sampling frame is
+partly enriched by design, which is why the primary analysis is pre-specified
+on the 50-isolate national-survey subset.
+
+The same search found *C. parapsilosis* cohorts of comparable size
+(PRJNA997443, 51 isolates with 18 fluconazole-resistant; a 43-isolate Kuwait
+collection). They are not pursued, and the reason is a judgement that should
+be open to dispute rather than buried: *C. parapsilosis* carries roughly 0.16
+to 0.95 heterozygous variants per kb against 3.2 to 9.9 in *C. albicans* and
+2 to 6 in *C. tropicalis*. A buffering hypothesis needs heterozygosity to
+lose, so a nearly homozygous diploid gives the buffered fraction little
+variance to correlate with MIC. That is about statistical power, not data
+availability.
+
+Two things follow for how the earlier work should be read. The v1.10
+registration stands as a record of what was searched, and the sweep's
+reproducer still passes, so nothing there is withdrawn; what changes is the
+scope claimed for its conclusion, in the plan, the sweep's docstring and the
+manuscript. And the rating this project has been given for its finding should
+not improve on the strength of this section: a cohort has been identified,
+not analysed. No read has been downloaded, no variant called, no endpoint
+computed.

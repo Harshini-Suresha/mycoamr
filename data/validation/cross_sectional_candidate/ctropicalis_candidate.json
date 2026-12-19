@@ -1,0 +1,409 @@
+{
+  "study": "PRJNA865384",
+  "citation": "Keighley et al., J Fungi 2022;8:896, doi:10.3390/jof8090896",
+  "verdict": "A usable cross-sectional cohort exists in a diploid species. It is not runnable today: a C. tropicalis panel must be built first, and the sampling frame is partly enriched, so the analysis should be pre-specified on the 50-isolate national survey subset.",
+  "corrects": "Plan v1.10, which registered the cross-sectional endpoint as having no public replication. That holds for C. albicans; it does not hold for diploid Candida generally.",
+  "requirements": {
+    "diploid_species": {
+      "met": true,
+      "source": "paper",
+      "detail": "Candida tropicalis; the study calls variants with FreeBayes at ploidy 2 against C. tropicalis MYA-3404 (ASM633v3)."
+    },
+    "heterozygosity_supports_buffering": {
+      "met": true,
+      "source": "literature",
+      "detail": "2 to 6 heterozygous variants per kb, comparable to C. albicans (3.2 to 9.9/kb) and roughly ten-fold above C. parapsilosis (0.16 to 0.95/kb). The buffering premise needs heterozygous sites to lose, which is why C. parapsilosis cohorts of similar size were set aside despite also being diploid."
+    },
+    "per_isolate_numeric_mic": {
+      "met": true,
+      "source": "paper",
+      "detail": "Table S1 lists per-isolate MIC values with sequencing coverage and SRA ID. Text ranges: non-susceptible 4 to >256 mg/L."
+    },
+    "mic_spread": {
+      "met": true,
+      "source": "paper",
+      "detail": "66 susceptible (79.5%), 6 susceptible-dose-dependent, 11 resistant. Not an all-resistant panel, which is what sank every resistance-enriched C. albicans candidate."
+    },
+    "cross_sectional_not_serial": {
+      "met": true,
+      "source": "paper",
+      "detail": "\"all study isolates were the 'first' isolate recovered from the patient\"; described as unrelated clinical isolates. This is the design the registered cross-sectional endpoint needs, and the one the Ford serial cohort cannot supply."
+    },
+    "reads_public": {
+      "met": true,
+      "source": "checked here",
+      "detail": "Checked against the ENA portal. The paper's own Data Availability statement says \"Data may be accessed by contacting the corresponding author\", so this had to be verified rather than assumed.",
+      "observed": {
+        "runs_total": 86,
+        "c_tropicalis_runs": 83,
+        "runs_with_public_fastq": 83,
+        "other_species": [
+          "Candida albicans"
+        ]
+      }
+    },
+    "samples_joinable_to_mic_table": {
+      "met": true,
+      "source": "checked here",
+      "detail": "Checked against the ENA portal: sample_alias must carry the paper's isolate identifiers, or the MIC table cannot be joined to the reads without the authors' help.",
+      "observed": {
+        "aliases_matching_paper_ids": 77,
+        "examples": [
+          "19-008-0005",
+          "19-008-0006",
+          "19-008-0007",
+          "19-008-0008",
+          "19-008-0015"
+        ]
+      }
+    },
+    "panel_exists": {
+      "met": false,
+      "source": "this repository",
+      "detail": "mycoamr ships panels for C. albicans, C. auris, N. glabratus and A. fumigatus only. A C. tropicalis panel (ERG11, MMR1, TAC1, UPC2, ERG3, SNQ2, TPO3) has to be built before anything can be annotated, and cross-species gene naming is exactly the defect class that produced the phase-grouping bug."
+    },
+    "sampling_frame_unselected": {
+      "met": false,
+      "source": "paper",
+      "detail": "Partly enriched, and the paper says so: azole-resistant Singaporean isolates were added \"to enable a larger number of azole-resistant isolates for genetic analysis\", and the limitations note a \"potential selection bias\". 50 of the 83 come from two national Australian surveys; restricting to that subset, pre-specified, is the clean analysis and is still larger than the 42-isolate Ford cohort."
+    }
+  },
+  "blocking": [
+    "panel_exists",
+    "sampling_frame_unselected"
+  ],
+  "runs": [
+    {
+      "run": "SRR20760335",
+      "isolate": "19-008-0020"
+    },
+    {
+      "run": "SRR20760336",
+      "isolate": "MB21022330"
+    },
+    {
+      "run": "SRR20760337",
+      "isolate": "MB21023723"
+    },
+    {
+      "run": "SRR20760338",
+      "isolate": "MB21025303"
+    },
+    {
+      "run": "SRR20760339",
+      "isolate": "19-008-0019"
+    },
+    {
+      "run": "SRR20760340",
+      "isolate": "20-008-0094"
+    },
+    {
+      "run": "SRR20760341",
+      "isolate": "20-008-0093"
+    },
+    {
+      "run": "SRR20760342",
+      "isolate": "19-008-0059"
+    },
+    {
+      "run": "SRR20760343",
+      "isolate": "19-008-0058"
+    },
+    {
+      "run": "SRR20760344",
+      "isolate": "19-008-0057"
+    },
+    {
+      "run": "SRR20760345",
+      "isolate": "19-008-0056"
+    },
+    {
+      "run": "SRR20760346",
+      "isolate": "19-008-0055"
+    },
+    {
+      "run": "SRR20760347",
+      "isolate": "19-008-0015"
+    },
+    {
+      "run": "SRR20760348",
+      "isolate": "19-008-0054"
+    },
+    {
+      "run": "SRR20760349",
+      "isolate": "19-008-0053"
+    },
+    {
+      "run": "SRR20760350",
+      "isolate": "19-008-0052"
+    },
+    {
+      "run": "SRR20760351",
+      "isolate": "19-008-0051"
+    },
+    {
+      "run": "SRR20760352",
+      "isolate": "19-008-0050"
+    },
+    {
+      "run": "SRR20760353",
+      "isolate": "19-008-0049"
+    },
+    {
+      "run": "SRR20760354",
+      "isolate": "19-008-0048"
+    },
+    {
+      "run": "SRR20760355",
+      "isolate": "19-008-0047"
+    },
+    {
+      "run": "SRR20760356",
+      "isolate": "19-008-0046"
+    },
+    {
+      "run": "SRR20760357",
+      "isolate": "19-008-0045"
+    },
+    {
+      "run": "SRR20760358",
+      "isolate": "19-008-0008"
+    },
+    {
+      "run": "SRR20760359",
+      "isolate": "19-008-0044"
+    },
+    {
+      "run": "SRR20760360",
+      "isolate": "19-008-0043"
+    },
+    {
+      "run": "SRR20760361",
+      "isolate": "19-008-0042"
+    },
+    {
+      "run": "SRR20760362",
+      "isolate": "19-008-0040"
+    },
+    {
+      "run": "SRR20760363",
+      "isolate": "19-008-0039"
+    },
+    {
+      "run": "SRR20760364",
+      "isolate": "19-008-0036"
+    },
+    {
+      "run": "SRR20760365",
+      "isolate": "19-008-0035"
+    },
+    {
+      "run": "SRR20760366",
+      "isolate": "19-008-0034"
+    },
+    {
+      "run": "SRR20760367",
+      "isolate": "19-008-0033"
+    },
+    {
+      "run": "SRR20760368",
+      "isolate": "19-008-0032"
+    },
+    {
+      "run": "SRR20760369",
+      "isolate": "19-008-0007"
+    },
+    {
+      "run": "SRR20760370",
+      "isolate": "19-008-0031"
+    },
+    {
+      "run": "SRR20760371",
+      "isolate": "19-008-0030"
+    },
+    {
+      "run": "SRR20760372",
+      "isolate": "19-008-0029"
+    },
+    {
+      "run": "SRR20760373",
+      "isolate": "19-008-0028"
+    },
+    {
+      "run": "SRR20760374",
+      "isolate": "19-008-0027"
+    },
+    {
+      "run": "SRR20760375",
+      "isolate": "19-008-0026"
+    },
+    {
+      "run": "SRR20760376",
+      "isolate": "19-008-0025"
+    },
+    {
+      "run": "SRR20760377",
+      "isolate": "19-5326-037-0003"
+    },
+    {
+      "run": "SRR20760378",
+      "isolate": "19-008-0024"
+    },
+    {
+      "run": "SRR20760379",
+      "isolate": "19-5326-037-0002"
+    },
+    {
+      "run": "SRR20760380",
+      "isolate": "19-5326-037-0001"
+    },
+    {
+      "run": "SRR20760381",
+      "isolate": "19-008-0091"
+    },
+    {
+      "run": "SRR20760382",
+      "isolate": "19-008-0090"
+    },
+    {
+      "run": "SRR20760383",
+      "isolate": "19-008-0089"
+    },
+    {
+      "run": "SRR20760384",
+      "isolate": "19-008-0088"
+    },
+    {
+      "run": "SRR20760385",
+      "isolate": "19-008-0086"
+    },
+    {
+      "run": "SRR20760386",
+      "isolate": "19-008-0018"
+    },
+    {
+      "run": "SRR20760387",
+      "isolate": "19-008-0085"
+    },
+    {
+      "run": "SRR20760388",
+      "isolate": "19-008-0084"
+    },
+    {
+      "run": "SRR20760389",
+      "isolate": "19-008-0083"
+    },
+    {
+      "run": "SRR20760390",
+      "isolate": "19-008-0082"
+    },
+    {
+      "run": "SRR20760391",
+      "isolate": "19-008-0081"
+    },
+    {
+      "run": "SRR20760392",
+      "isolate": "19-008-0080"
+    },
+    {
+      "run": "SRR20760393",
+      "isolate": "19-008-0079"
+    },
+    {
+      "run": "SRR20760394",
+      "isolate": "19-008-0078"
+    },
+    {
+      "run": "SRR20760395",
+      "isolate": "19-008-0077"
+    },
+    {
+      "run": "SRR20760396",
+      "isolate": "19-008-0076"
+    },
+    {
+      "run": "SRR20760397",
+      "isolate": "19-008-0017"
+    },
+    {
+      "run": "SRR20760398",
+      "isolate": "19-008-0075"
+    },
+    {
+      "run": "SRR20760399",
+      "isolate": "19-008-0073"
+    },
+    {
+      "run": "SRR20760400",
+      "isolate": "19-008-0072"
+    },
+    {
+      "run": "SRR20760401",
+      "isolate": "19-008-0071"
+    },
+    {
+      "run": "SRR20760402",
+      "isolate": "19-008-0070"
+    },
+    {
+      "run": "SRR20760403",
+      "isolate": "19-008-0069"
+    },
+    {
+      "run": "SRR20760404",
+      "isolate": "19-008-0068"
+    },
+    {
+      "run": "SRR20760405",
+      "isolate": "19-008-0067"
+    },
+    {
+      "run": "SRR20760406",
+      "isolate": "19-008-0066"
+    },
+    {
+      "run": "SRR20760407",
+      "isolate": "19-008-0065"
+    },
+    {
+      "run": "SRR20760408",
+      "isolate": "19-008-0016"
+    },
+    {
+      "run": "SRR20760409",
+      "isolate": "19-008-0064"
+    },
+    {
+      "run": "SRR20760410",
+      "isolate": "19-008-0063"
+    },
+    {
+      "run": "SRR20760411",
+      "isolate": "19-008-0062"
+    },
+    {
+      "run": "SRR20760412",
+      "isolate": "19-008-0061"
+    },
+    {
+      "run": "SRR20760413",
+      "isolate": "19-008-0060"
+    },
+    {
+      "run": "SRR20760414",
+      "isolate": "19-008-0022"
+    },
+    {
+      "run": "SRR20760415",
+      "isolate": "19-008-0021"
+    },
+    {
+      "run": "SRR20760416",
+      "isolate": "19-008-0006"
+    },
+    {
+      "run": "SRR20760417",
+      "isolate": "19-008-0005"
+    }
+  ]
+}

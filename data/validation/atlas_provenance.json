@@ -1,6 +1,6 @@
 {
-  "claims": 14,
-  "artifacts": 37,
+  "claims": 15,
+  "artifacts": 38,
   "gaps": [],
   "entries": [
     {
@@ -280,6 +280,20 @@
           "status": "tracked",
           "bytes": 417047,
           "sha256": "4739162999d964e2da8062dcc334ad4e1569dbcf04a49c5f94c033c6fb060ed7",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Cross-sectional candidate (v1.13): PRJNA865384, 83 C. tropicalis runs all with public FASTQ, 77 aliases matching the paper's isolate IDs; 2 of 9 requirements blocking",
+      "producer": "examples/cross_sectional_candidate_ctropicalis.py",
+      "artifacts": [
+        {
+          "path": "data/validation/cross_sectional_candidate/ctropicalis_candidate.json",
+          "status": "tracked",
+          "bytes": 9986,
+          "sha256": "ba0ab528793817b10262bcc156eeb18b74084d29c29c96275cbb17e4c12b8b67",
           "sha256_of": "index",
           "rows": null
         }

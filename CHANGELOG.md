@@ -32,6 +32,33 @@ its first release.
   deliberately: the command-line pipelines, which have no meaning as R
   calls, and the LOH atlas, which has no Python library API either, living
   only in `examples/`.
+- A cross-sectional replication cohort was found after all, in another
+  species (2026-12-19), registered as plan v1.13 and correcting v1.10.
+  v1.10 recorded the cross-sectional endpoint as having no public
+  replication; its sweep searched *C. albicans* only, studies of >=40
+  isolates only, and archive metadata rather than supplementary tables,
+  where per-isolate MICs live. The conclusion should have been "none in
+  *C. albicans* at this size, by these means", and the sweep's docstring now
+  says so. Widening the species found Keighley et al., J Fungi 2022;8:896,
+  BioProject PRJNA865384: 83 *C. tropicalis* bloodstream isolates with
+  per-isolate MICs, real spread (66 susceptible, 6 dose-dependent, 11
+  resistant) and a cross-sectional frame -- every isolate the first
+  recovered from its patient, which is what the Ford serial cohort cannot
+  supply. All 83 runs carry public FASTQ and 77 sample aliases carry the
+  paper's own isolate identifiers, so its MIC table joins to the reads
+  directly; both were verified against the ENA portal rather than assumed,
+  because the paper's Data Availability statement directs readers to the
+  corresponding author. `examples/cross_sectional_candidate_ctropicalis.py
+  --check` re-derives all of it. Two requirements are registered as
+  blocking: mycoamr has no *C. tropicalis* panel, and the collection is
+  partly enriched for resistance, so the primary is pre-specified on its
+  50-isolate national-survey subset. The *C. parapsilosis* collections found
+  alongside it (PRJNA997443, 51 isolates; a 43-isolate Kuwait set) are set
+  aside on heterozygosity, not availability: 0.16-0.95 heterozygous variants
+  per kb against 2-6 in *C. tropicalis* and 3.2-9.9 in *C. albicans*, too
+  homozygous for a buffered fraction to vary. Nothing has been run: no read
+  downloaded, no variant called, no endpoint computed. This is a cohort and
+  a registered plan, not a replication.
 - Repeat-aware null for the LOH concentration result (2026-12-19),
   registered as plan v1.12. The v1.11 promotion left one control
   outstanding: the unique-20-mer mappability covariate correlates with

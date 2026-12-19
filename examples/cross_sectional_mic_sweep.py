@@ -12,6 +12,14 @@ whether an independent replication cohort exists.
 It does not, and the reason is not a shortage of sequenced isolates. It
 is that the two requirements are anti-correlated in the public record:
 
+SCOPE, added 2026-12-19. This sweep searched *Candida albicans* only, took
+studies with >=40 isolates only, and adjudicated from archive metadata and
+full texts rather than from supplementary tables, which is where per-isolate
+MICs usually live. Its conclusion is therefore narrower than "no public
+cross-sectional cohort exists": it is "none in C. albicans at this size, by
+these means". Widening the species found one. See
+``examples/cross_sectional_candidate_ctropicalis.py`` and plan v1.13.
+
 1. ENA carries no susceptibility field at all. Of 196 returnable fields
    for ``read_run`` none is an MIC, antifungal or susceptibility column
    (``host_phenotype`` describes the host, not the isolate), so MICs exist
