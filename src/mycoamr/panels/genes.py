@@ -169,6 +169,12 @@ _ORF_NAME = re.compile(r"^(?:Ca)?(?:orf|O)(\d+)\.(\d+)$", re.IGNORECASE)
 #: Whole-genome-shotgun locus tags, e.g. ``CAWG_04460``.
 _WGS_TAG = re.compile(r"^CAWG_\d+$", re.IGNORECASE)
 
+#: *Candida tropicalis* MYA-3404 locus tags, e.g. ``CTRG_04661``. The
+#: ASM633v3 RefSeq GFF leaves many genes unnamed and carries the locus tag in
+#: ``Name=`` as well, so ``bcftools csq`` emits the tag as the gene -- see
+#: :data:`SYSTEMATIC_ALIASES`.
+_CTRG_TAG = re.compile(r"^CTRG_\d+$", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class SystematicName:
@@ -221,6 +227,9 @@ def parse_systematic_name(name: str) -> SystematicName | None:
     if _WGS_TAG.match(name):
         return SystematicName(locus=name.upper(), haplotype=None, scheme="wgs_tag")
 
+    if _CTRG_TAG.match(name):
+        return SystematicName(locus=name.upper(), haplotype=None, scheme="ctrg")
+
     return None
 
 
@@ -240,6 +249,77 @@ def _is_feature(name: str) -> bool:
     return "promoter" in lowered or "terminator" in lowered
 
 
+#: Systematic identifiers that denote a panel gene, by species.
+#:
+#: This is a different kind of claim from a :class:`SynonymRule`, which says
+#: two *names* mean one gene. Here an assembly's identifier is mapped to the
+#: gene it annotates, which is a fact about one assembly and is evidenced by
+#: a coordinate rather than by usage.
+#:
+#: **Why it has to exist.** The *C. tropicalis* reference the Keighley 2022
+#: cohort was called against -- MYA-3404, ASM633v3, ``GCF_000006335.3`` --
+#: leaves many genes unnamed, and for those the RefSeq GFF repeats the locus
+#: tag in ``Name=``. ``bcftools csq`` reads that attribute, so a variant in
+#: *FKS1* is reported against ``CTRG_04661``. Unmapped, it matches no panel
+#: gene, no database row and no other isolate's call, and with
+#: ``restrict_to_genes_of_interest`` it is dropped without a word: the panel
+#: would quietly shrink from fifteen genes to the twelve this GFF happens to
+#: name. That is the failure mode of 15b0879 again, moved one layer down.
+#:
+#: Each entry is justified by the gene's interval in that GFF agreeing with
+#: Keighley et al.'s own Table S3, and the agreement is asserted in
+#: ``tests/test_panel_ctropicalis.py`` against the committed interval table.
+#: Entries are confined to genes the panel contains, so that none is
+#: load-bearing for nothing.
+#:
+#: Deliberately absent: ``CTRG_02576`` and ``CTRG_02606``, two further
+#: pleiotropic-drug-resistance ABC transporters. Table S3 labels the first
+#: ``CDR11`` and the second ``CDR1`` -- the same name it gives
+#: ``CTRG_02526``, so both cannot be right, and nothing public settles which.
+#: They stay under their tags. Also absent: ``GSL1`` and ``GSL2``, which
+#: Table S3 identifies as *FKS3* and *FKS2*; this panel carries neither, and
+#: mapping a name into a gene the panel does not have would be curation
+#: nothing checks. Note that *C. albicans* has its own, different GSL1 and
+#: GSL2, which is why nothing here is species-independent.
+#:
+#: One correction is folded in. Table S3's second ``CDR1`` row gives
+#: ``CTRG_02626`` at NW_003020055.1:1242326-1246822. In ASM633v3 that
+#: interval is ``CTRG_02606``, while ``CTRG_02626`` is a 530 bp
+#: Mg-dependent acid phosphatase elsewhere on the contig -- a transposed
+#: digit in the table. Neither is mapped, so the correction changes no
+#: result; it is recorded so the discrepancy is not rediscovered as a bug.
+SYSTEMATIC_ALIASES: dict[str, dict[str, str]] = {
+    "candida tropicalis": {
+        # 1,3-beta-glucan synthase, the echinocandin target. The GFF gives it
+        # no name; its mRNA product reads "1,3-beta-glucan synthase component
+        # GLS1". Table S3: Fks1, CTRG_04661, NW_003020058.1:855888-859730.
+        "ctrg_04661": "FKS1",
+        # Pleiotropic drug resistance family ABC transporter. Table S3: CDR1,
+        # CTRG_02526, NW_003020055.1:1045272-1049726.
+        "ctrg_02526": "CDR1",
+        # MFS transporter. Table S3: FLU1, CTRG_04985,
+        # NW_003020059.1:344080-345867.
+        "ctrg_04985": "FLU1",
+    },
+}
+
+
+def systematic_alias(name: str, species: str) -> str | None:
+    """The panel gene a systematic identifier annotates, if curated.
+
+    >>> systematic_alias("CTRG_04661", "Candida tropicalis")
+    'FKS1'
+    >>> systematic_alias("CTRG_02606", "Candida tropicalis") is None
+    True
+    >>> systematic_alias("CTRG_04661", "Candida albicans") is None
+    True
+    """
+    by_species = SYSTEMATIC_ALIASES.get(species.strip().lower())
+    if not by_species:
+        return None
+    return by_species.get((name or "").strip().lower())
+
+
 def canonical_gene(name: str, species: str) -> str:
     """Resolve a gene name to its canonical form for a species.
 
@@ -253,10 +333,18 @@ def canonical_gene(name: str, species: str) -> str:
     'ERG11'
     >>> canonical_gene("Cyp51A", "Aspergillus fumigatus")
     'Cyp51A'
+    >>> canonical_gene("CTRG_04661", "Candida tropicalis")
+    'FKS1'
     """
     name = (name or "").strip()
     if not name or _is_feature(name):
         return name
+
+    #: Before the synonym rules, because a locus tag is not a name and the
+    #: rules say nothing about it.
+    mapped = systematic_alias(name, species)
+    if mapped is not None:
+        return mapped
 
     lowered = name.lower()
     for rule in RULES:

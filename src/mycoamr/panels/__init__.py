@@ -12,6 +12,7 @@ Two related things live here:
 from mycoamr.panels.genes import (
     KNOWN_PARALOGS,
     RULES,
+    SYSTEMATIC_ALIASES,
     SynonymRule,
     SystematicName,
     ambiguous_attribution,
@@ -23,6 +24,7 @@ from mycoamr.panels.genes import (
     looks_like_systematic_id,
     paralogs_for,
     parse_systematic_name,
+    systematic_alias,
 )
 from mycoamr.panels.panel import (
     ASPERGILLUS_FUMIGATUS,
@@ -59,6 +61,7 @@ __all__ = [
     "QOI",
     "RULES",
     "SDHI",
+    "SYSTEMATIC_ALIASES",
     "Panel",
     "PanelGene",
     "SynonymRule",
@@ -73,4 +76,5 @@ __all__ = [
     "looks_like_systematic_id",
     "paralogs_for",
     "parse_systematic_name",
+    "systematic_alias",
 ]

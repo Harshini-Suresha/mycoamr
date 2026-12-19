@@ -731,3 +731,83 @@ off-scale (`>256`); they are held at 256 and flagged `above_range` rather
 than extrapolated, since the plate cannot separate 256 from 2048 and the
 endpoint is a rank correlation, where the tie is honest and an invented value
 is not.
+
+## What the v1.13 endpoint can actually resolve in this species (2026-12-19)
+
+**Registered while the calling kernels were running and before any VCF
+existed.** Four of the seven Kaggle batches were pushed at 18:00 UTC and none
+had finished; the ordering is checkable in `data/queue_ctropicalis.log` and in
+git history.
+
+The registered endpoint is the *unbuffered* resistance-variant count, and
+`cohort.metrics.resistance_calls` counts only calls carrying a FungAMR record
+whose confidence direction is "resistance". A novel variant in a panel gene is
+reported as novel and is deliberately not counted, which is right -- an
+uncharacterised substitution is not a resistance mutation -- but it decides
+what this cohort can show, and the figure was not looked up before v1.13 was
+written.
+
+FungAMR 070425 holds 188 *C. tropicalis* records, 179 resistance-directed,
+over six genes. After dropping the entries a VCF cannot match -- "Overexpression",
+"Multiple copies", "Large deletion" -- the matchable set is 26 distinct
+substitutions, and for the azoles it is about fourteen: ten in ERG11, two in
+MDR1 and two in ERG3. Keighley et al. report four non-synonymous ERG11 SNPs
+across all 83 isolates, so most isolates will carry no matched resistance
+variant at all and will enter the correlation with an unbuffered count of
+zero.
+
+Put beside the frame limitation recorded above, the primary analysis is
+likely to be a rank correlation between a variable that is zero for most of
+52 isolates and an MIC that takes seven values, 45 of them at 0.5 to 2 mg/L.
+That is a weak test, and saying so now is the point: if it returns a null,
+this entry is why, and the null will not then be attributed to the buffering
+hypothesis. **If it returns nothing interpretable at all -- too few non-zero
+counts for a correlation to be defined -- that is the reportable outcome, and
+the bootstrap and the permutation test will refuse rather than return a
+number.** The library already refuses in that case rather than reporting an
+interval of (0, 0), which is why no guard was added for it here.
+
+Nothing is changed in response. The endpoint, the frames, the test and the
+bootstrap stay as registered; the counting rule stays as the library defines
+it. Loosening it to count novel panel-gene variants would raise the dynamic
+range and would also change the endpoint's meaning from "resistance
+mutations without a wild-type copy" to "panel-gene variants without a
+wild-type copy", with the results in hand. That is not a trade worth making.
+
+## Pipeline departures for the C. tropicalis calling run (2026-12-19)
+
+**Registered before any VCF existed**, alongside the entry above. Neither
+touches an endpoint, a frame, a threshold or the BH family; both are
+parameters of the calling pipeline, recorded because they differ from the
+pipeline every other cohort here was called with.
+
+**A uniform subsample ceiling below the cohort minimum.** The template kernel
+caps each isolate at 7,000,000 read pairs. This cohort's runs carry 4,280,479
+to 10,798,790 pairs, a 2.5-fold spread, so that cap would leave most isolates
+untouched and depth would vary across the cohort by as much as the biology
+does. Heterozygous-site density depends on depth and the endpoint is built
+from it, so the cap is 4,200,000 here -- just below the minimum -- and every
+isolate is downsampled to the same ceiling. At roughly 150 bp paired reads
+that is about 86x over 14.63 Mb, well above the 10x a base needs to count as
+sequenced and above the 41x floor the paper reports. The project's own stated
+reason for a uniform ceiling is that otherwise "the comparison partly
+measures sequencing effort instead of biology"; applying it to this cohort
+means departing from the number, not from the principle.
+
+**No BAMs are retained.** Eighty-three BAMs would not fit Kaggle's working
+disk, and no truth set depends on this cohort. Phase is therefore unresolved
+for every isolate, so the hard unbuffered count is a **lower bound**: two
+heterozygous variants in trans leave no wild-type copy while both genotypes
+still read heterozygous. This is the same limitation the Ford cohort carries
+for all but four isolates, and the v1.3 measured het-step trans prior remains
+the labelled sensitivity for it. It is stated here because for this cohort it
+applies to every isolate without exception.
+
+**Caller.** `bcftools mpileup`/`call` at diploid default and `bcftools csq`
+for consequences, as everywhere else here, rather than the paper's FreeBayes
+at ploidy 2 with min-alt 0.3 and min-depth 10. Keeping this project's caller
+means our zygosity calls are comparable with the Ford cohort's, which is what
+a replication needs; it also means our variant set will not match the
+paper's exactly, and the re-derived heterozygous/homozygous split is
+therefore a sanity check on the panel rather than a reproduction of their
+Table S4.

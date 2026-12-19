@@ -26,6 +26,13 @@ recovered from the public record. See data/validation/ANALYSIS_DEVIATIONS.md,
 entry of 2026-12-19, for the year-based reconstruction used instead and for
 why it yields 52 rather than 50.
 
+Two files are written from the one extraction, so they cannot drift: the MIC
+table above, and the cohort manifest ``mycoamr.cohort`` loads. The manifest's
+``patient`` column carries the isolate identifier, one isolate per patient --
+"all study isolates were the 'first' isolate recovered from the patient", so
+every cluster is a singleton. That is what makes the design cross-sectional
+and it is also what the isolate-cluster bootstrap resamples.
+
 Usage:
     python examples/build_ctropicalis_mic_table.py \\
         --xlsx /path/to/Supplementary_Tables.xlsx \\
@@ -263,21 +270,68 @@ def write(rows: list[Row], out: Path) -> None:
             writer.writerow([getattr(row, n) for n in names])
 
 
+#: Columns ``mycoamr.cohort.manifest`` requires, plus what the report shows.
+MANIFEST_FIELDS = (
+    "run_accession",
+    "isolate",
+    "patient",
+    "fluconazole_mic_ug_ml",
+    "mic_source",
+    "survey_frame",
+    "jurisdiction",
+    "year",
+    "caution",
+    "library_layout",
+)
+
+
+def write_manifest(rows: list[Row], out: Path) -> None:
+    """The cohort manifest, in the format ``python -m mycoamr.cohort`` reads."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="") as fh:
+        writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        writer.writerow(MANIFEST_FIELDS)
+        for row in rows:
+            writer.writerow(
+                (
+                    row.run_accession,
+                    row.isolate_id,
+                    # One isolate per patient: this cohort is cross-sectional,
+                    # so there is no within-patient series to group.
+                    row.isolate_id,
+                    row.fluconazole_mic_ug_ml,
+                    "Keighley 2022 Table S1 (doi:10.3390/jof8090896)",
+                    row.survey_frame,
+                    row.jurisdiction,
+                    row.year,
+                    "MIC reported off-scale; held at the plate limit"
+                    if row.mic_is_censored
+                    else "",
+                    "PAIRED",
+                )
+            )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--xlsx", type=Path, required=True)
     parser.add_argument(
         "--out", type=Path, default=Path("data/keighley2022_ctropicalis_mic.tsv")
     )
+    parser.add_argument(
+        "--manifest", type=Path, default=Path("data/keighley2022_cohort.tsv")
+    )
     args = parser.parse_args(argv)
 
     rows, notes = build(args.xlsx)
     write(rows, args.out)
+    write_manifest(rows, args.manifest)
 
     frames: dict[str, int] = {}
     for row in rows:
         frames[row.survey_frame] = frames.get(row.survey_frame, 0) + 1
     print(f"{len(rows)} isolates joined to ENA runs -> {args.out}")
+    print(f"cohort manifest -> {args.manifest}")
     for frame in sorted(frames):
         print(f"  {frame:17s} {frames[frame]}")
     print(f"  with a numeric MIC: {sum(1 for r in rows if r.fluconazole_mic_ug_ml)}")

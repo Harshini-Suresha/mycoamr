@@ -24,6 +24,7 @@ from mycoamr.panels import (
     AZOLES,
     CANDIDA_TROPICALIS,
     ECHINOCANDINS,
+    SYSTEMATIC_ALIASES,
     are_same_gene,
     canonical_gene,
     explain,
@@ -233,3 +234,90 @@ class TestPanelOnlyIsCaseInsensitive:
             "the casing mismatch this test guards against has gone away; "
             "if FungAMR or the panel was renamed, retire this test"
         )
+
+
+class TestSystematicAliasesMatchTheAssembly:
+    """The locus-tag map, checked against the GFF the cohort is called on.
+
+    ``data/reference/ctropicalis_panel_loci.tsv`` is produced by
+    ``examples/make_ctropicalis_panel_loci.py`` from the RefSeq GFF for
+    ``GCF_000006335.3`` and cross-checked against Keighley et al.'s Table S3.
+    A map entry that does not correspond to a gene in that assembly is a
+    guess, and these tests are what stops one being added.
+    """
+
+    @staticmethod
+    def loci() -> list[dict[str, str]]:
+        import csv
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parents[1] / (
+            "data/reference/ctropicalis_panel_loci.tsv"
+        )
+        with path.open() as fh:
+            return list(csv.DictReader(fh, delimiter="\t"))
+
+    def test_the_table_covers_the_whole_panel(self):
+        rows = self.loci()
+        assert {r["gene"] for r in rows} == CANDIDA_TROPICALIS.names()
+
+    def test_every_gene_is_found_once(self):
+        rows = self.loci()
+        assert len(rows) == len(CANDIDA_TROPICALIS.genes)
+
+    def test_three_genes_reach_the_panel_only_through_a_locus_tag(self):
+        """If this ever reads zero, the GFF changed and the map is dead code."""
+        unnamed = {r["gene"] for r in self.loci() if r["named_in_gff"] == "no"}
+        assert unnamed == {"FKS1", "CDR1", "FLU1"}
+
+    def test_each_mapped_tag_is_that_gene_in_the_assembly(self):
+        rows = {r["locus_tag"]: r for r in self.loci()}
+        for tag, gene in SYSTEMATIC_ALIASES[SPECIES.lower()].items():
+            row = rows.get(tag.upper())
+            assert row is not None, f"{tag} is in no panel-gene row"
+            assert row["gene"] == gene
+
+    def test_the_map_covers_exactly_the_unnamed_genes(self):
+        """No more, no less.
+
+        Fewer and a variant is dropped; more and the map is asserting a
+        name the GFF already supplies, which is where a wrong one would
+        hide.
+        """
+        mapped = set(SYSTEMATIC_ALIASES[SPECIES.lower()].values())
+        unnamed = {r["gene"] for r in self.loci() if r["named_in_gff"] == "no"}
+        assert mapped == unnamed
+
+    def test_the_papers_coordinates_agree_where_it_gives_them(self):
+        rows = self.loci()
+        checked = [r for r in rows if r["table_s3_gene"]]
+        assert len(checked) >= 14
+        assert all(r["table_s3_agrees"] == "yes" for r in checked)
+
+    def test_a_locus_tag_is_recognised_as_systematic(self):
+        """Otherwise the resolver hook in annotate.match never fires."""
+        from mycoamr.panels import looks_like_systematic_id, parse_systematic_name
+
+        assert looks_like_systematic_id("CTRG_04661")
+        assert parse_systematic_name("CTRG_04661").scheme == "ctrg"
+        assert parse_systematic_name("CTRG_04661").haplotype is None
+
+    def test_an_uncurated_tag_keeps_its_identity(self):
+        """The conservative failure: no guessing from the tag's neighbours.
+
+        CTRG_02606 is a real ABC transporter that Table S3 calls CDR1 -- the
+        name it also gives CTRG_02526. Both cannot be right, so neither is
+        assumed.
+        """
+        assert canonical_gene("CTRG_02606", SPECIES) == "CTRG_02606"
+        assert canonical_gene("CTRG_02576", SPECIES) == "CTRG_02576"
+
+    def test_the_map_does_not_leak_to_other_species(self):
+        """C. albicans has its own GSL1/GSL2, and no CTRG tags at all."""
+        for species in ("Candida albicans", "Nakaseomyces glabratus"):
+            assert canonical_gene("CTRG_04661", species) == "CTRG_04661"
+
+    def test_a_mapped_tag_reaches_its_panel_entry(self):
+        for tag in SYSTEMATIC_ALIASES[SPECIES.lower()]:
+            resolved = canonical_gene(tag, SPECIES)
+            assert CANDIDA_TROPICALIS.get(resolved) is not None
