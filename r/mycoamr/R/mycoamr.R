@@ -437,7 +437,7 @@ cohort_report <- function(manifest_path,
 # P(AA), P(Aa) and P(aa). Truths are the matching genotype index, 0, 1 or 2.
 # ---------------------------------------------------------------------------
 
-as_posterior_list <- function(posteriors, truths) {
+as_scoring_inputs <- function(posteriors, truths) {
   posteriors <- as.matrix(posteriors)
   if (ncol(posteriors) != 3L) {
     stop("`posteriors` must have three columns: P(AA), P(Aa), P(aa)",
@@ -450,7 +450,19 @@ as_posterior_list <- function(posteriors, truths) {
   if (!all(truths %in% c(0L, 1L, 2L))) {
     stop("`truths` must be genotype indices 0, 1 or 2", call. = FALSE)
   }
-  lapply(seq_len(nrow(posteriors)), function(i) as.numeric(posteriors[i, ]))
+  # Both sides are coerced here, in one place, and both must stay lists.
+  # A length-1 R vector crosses into Python as a bare scalar, so a single
+  # site previously reached a function that calls len() on its argument and
+  # failed with "object of type 'int' has no len()". The failure is silent
+  # for two or more sites, so coercing at each call site invited exactly one
+  # of them to be forgotten; returning both from one helper removes that.
+  list(
+    posteriors = lapply(
+      seq_len(nrow(posteriors)),
+      function(i) as.numeric(posteriors[i, ])
+    ),
+    truths = as.list(as.integer(truths))
+  )
 }
 
 #' Calibration scores for zygosity posteriors
@@ -464,16 +476,19 @@ as_posterior_list <- function(posteriors, truths) {
 #'   `expected_calibration_error` and `n`. Lower is better throughout.
 #' @export
 calibration_scores <- function(posteriors, truths, bin_width = 0.05) {
-  values <- as_posterior_list(posteriors, truths)
-  truth_list <- as.integer(truths)
+  inputs <- as_scoring_inputs(posteriors, truths)
   bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  table <- bench$reliability_table(values, truth_list, bin_width = bin_width)
+  table <- bench$reliability_table(
+    inputs$posteriors, inputs$truths, bin_width = bin_width
+  )
   list(
-    brier_score = as.numeric(bench$brier_score(values, truth_list)),
-    log_loss = as.numeric(bench$log_loss(values, truth_list)),
+    brier_score =
+      as.numeric(bench$brier_score(inputs$posteriors, inputs$truths)),
+    log_loss =
+      as.numeric(bench$log_loss(inputs$posteriors, inputs$truths)),
     expected_calibration_error =
       as.numeric(bench$expected_calibration_error(table)),
-    n = length(truth_list)
+    n = length(inputs$truths)
   )
 }
 
@@ -494,10 +509,12 @@ reliability_table <- function(posteriors, truths, bin_width = 0.05) {
       bin_width <= 0 || bin_width >= 1) {
     stop("`bin_width` must be a single value in (0, 1)", call. = FALSE)
   }
-  values <- as_posterior_list(posteriors, truths)
+  inputs <- as_scoring_inputs(posteriors, truths)
   bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
   rows <- reticulate::py_to_r(
-    bench$reliability_table(values, as.integer(truths), bin_width = bin_width)
+    bench$reliability_table(
+      inputs$posteriors, inputs$truths, bin_width = bin_width
+    )
   )
   if (length(rows) == 0L) {
     return(data.frame())
