@@ -10,6 +10,83 @@ its first release.
 
 ### Added
 
+- R interface widened from 6 to 16 exports (2026-12-19): the package
+  reached only per-variant annotation, so the cohort layer that computes
+  the registered endpoints, and the calibration machinery, were Python-only.
+  Added `cohort_report` (the same analysis as `python -m mycoamr.cohort`,
+  returning the report structure the JSON records, plan SHA-256 included),
+  `cohort_load_manifest`, `calibration_scores` (Brier, log loss, expected
+  calibration error), `reliability_table`, `zygosity_posterior_from_counts`
+  (the per-site beta-binomial primitive, for counts that never came from a
+  VCF), `benchmark_scenarios`, `simulate_zygosity_counts`,
+  `synthetic_calibration_grid`, `simulate_loh_vcf` and `wilson_interval`.
+  A calibration claim can now be reproduced end to end from R: simulate
+  counts with known truth, score them, check the metrics, without touching
+  Python directly. Each export validates its arguments in R before anything
+  crosses into Python, and is documented by a hand-written `.Rd`
+  (`roxygen2` is not a build dependency). Verified beyond unit tests by
+  running the real Ford cohort through `cohort_report`, which returns
+  primary rho 0.4637248, matching the committed Python value
+  0.46372475716366934. The R suite goes 45 → 121 tests and `R CMD check`
+  on the built tarball is Status: OK. What stays Python-only stays so
+  deliberately: the command-line pipelines, which have no meaning as R
+  calls, and the LOH atlas, which has no Python library API either, living
+  only in `examples/`.
+- Atlas provenance index (2026-12-19): `examples/atlas_provenance.py` maps
+  each of the 12 atlas claims to the 31 artifacts behind it and the script
+  that produced each, with computed SHA-256, size, row count and
+  tracked-status, and a `--check` flag that exits non-zero on any gap. It
+  hashes the *committed* bytes via `git cat-file`, not the working copy:
+  the repository sets `core.autocrlf=input` and several atlas tables were
+  written with CRLF, so git stores LF while the file on disk has CRLF and
+  `git diff` reports no difference — digests taken from disk would not have
+  reproduced from a clone. Writing it surfaced a discrepancy it exists to
+  prevent: the manuscript reports 1,432 recurrent windows and a 3.8% median
+  rate while the committed table holds 1,405 and 3.7%, because 1,432 minus
+  27 mappability-withheld windows is 1,405. Both are correct and the
+  relationship is now stated in both places. Also tracks 11 previously
+  untracked atlas tables by `.gitignore` rule rather than force-add.
+- Intervals on every reported association (2026-12-19): each association in
+  the manuscript now carries an interval. Most already existed in the
+  cohort JSON and had simply never been quoted; two were genuinely missing
+  and were added to the library rather than to a side script. Two of the
+  new intervals cross zero and are reported as such rather than dropped.
+- Tests for the two interval estimators the claims rest on (2026-12-19):
+  18 tests, and `_partial_cluster_ci` extracted from inline code in
+  `cohort/report.py` into a named, parameterised function (resamples, seed,
+  alpha), verified behaviour-identical. `cohort/enrichment.py` coverage
+  rises 81% → 95%. The first clustering test was wrong and proved nothing
+  — it built every isolate identically in both arrangements, so both
+  intervals were degenerate and it compared 0.0 to 0.0; it is now a test
+  that coarser clusters give a wider interval, holding between-unit spread
+  fixed while varying granularity.
+- LOH is spatially concentrated far beyond chance, reported post hoc
+  (2026-12-19): across 42 runs and 1,432 windows, 814 are polymorphic
+  against a null expectation of 1,210-1,367 depending on the model — an
+  obs/exp of 0.60-0.67, p = 0.0002 under all six nulls (label permutation,
+  covariate-matched, block permutation at sizes 3, 5 and 10, and a circular
+  shift), with the observed value falling below the minimum of all 10,000
+  permutations under every one of them; the lowest null minimum is 1161,
+  still 347 windows above the observation. Reported as a discovery, not a
+  confirmation, and outside the BH family, because the protocol registered
+  Control 1 as an upper-tail question and the result is lower-tail: the
+  two-sided switch was made in the 2026-12-14 amendment after the pilot was
+  seen.
+- Measurement of how often a reported resistance variant keeps a wild-type
+  copy (2026-12-18, extended 2026-12-19):
+  `examples/fungamr_zygosity_gap.py` establishes that this is
+  unrepresentable in FungAMR's schema rather than merely absent — 35,792
+  records across 30 columns, none recording zygosity, allele fraction or
+  copy number; free text mentions zygosity in 130 records (0.36%), all in
+  `notes`; 24,602 records (68.7%) concern diploid species. This now opens
+  the abstract as the paper's motivation.
+- Evidence-strength gradient across FungAMR confidence tiers, labelled post
+  hoc (2026-12-18).
+- Caller concordance reported over the union rather than the intersection
+  (2026-12-18), which is the comparison that can disagree.
+- Data provenance recorded per source, and contributors bound to the
+  analysis plan (2026-12-18).
+
 - Packaging and API surface (2026-12-18): the package now ships a
   `py.typed` marker, so the annotations it already carried are visible
   to downstream type checkers instead of being erased to `Any` (PEP
@@ -27,6 +104,44 @@ its first release.
   their types, and the posterior defaults. Names that collide across
   subpackages (`analyse`, `compare`, `Call`) are deliberately not
   flattened. `pandas`/`statsmodels` stay lazily imported.
+- Kaggle wave integrated (2026-12-18): all 19 tracked kernels reached
+  COMPLETE and were downloaded/integrated (the detached watcher had
+  died silently; its handlers were invoked directly and it gained a
+  `--once` mode for cron/launchd scheduling, with tests). Scott
+  full-cohort batches flattened into `results_full/` (64 VCFs; 99/101
+  with the frozen set); atlas E downloaded (8/8) and the C+D+E
+  expansion merge re-run (94 logged, 88 usable, 125,187 rows, 1,401
+  recurrent windows; `data/atlas_expansion_merged/`); matched-
+  substitution v1.5 endpoint integrated at 26/26 (declared untestable
+  by its stratum audit); DeepVariant truth cases (4/4) scored against
+  the bcftools primaries by the new `examples/score_deepvariant_truth.py`
+  (exact GT 0.851–0.901, AF rho 0.939–0.972). ChroQueTas minimum
+  protocol executed locally: assemblies complete, but v1.0.1 scores
+  0/44 protein–isolate combinations (insertion guard trips on the
+  terminal stop from its own extraction);
+  `data/validation/chroqueta_assembly_comparison.{md,json}`. New
+  tests: CLI subcommands/error paths, `python -m mycoamr.cohort`
+  entry point (was 0% covered), DeepVariant-truth scoring, watcher
+  `--once` (930 → 945 tests).
+- Kaggle completion pass (2026-12-17): pushed atlas C3/D3 continuations,
+  a C4 repair (the seven partition-C runs no completed session covered)
+  and a Scott-call-1 repair (three ENA-fetch failures); fixed the
+  ChroQueTas assembly kernel (v1.0.1 ships `FungAMR_db/db-v20250811.tgz`,
+  not a root `FungAMR_db.tgz`; env now includes `seqkit`/`emboss`) and
+  re-pushed it. Downloaded and integrated atlas C2/D2/D-original,
+  Scott-call-1 (9/12), DeepVariant batch4 (4/4) and
+  matched-substitution batch 1 (9/26); created matched-substitution
+  batch-2/-3 kernels. DeepVariant panel C is now four isolates
+  (GT agreement 0.860–0.975); the Scott frozen protocol ran interim at
+  14/17 cases (primary rho -0.442, p=0.109; isolate-120 *ERG251* W145\*
+  truth case passes heterozygous/panel-novel); the atlas expansion
+  interim merge (`data/atlas_expansion_merged/`) covers 47 logged /
+  43 usable runs. `kaggle/watch_downloads.py` downloads and integrates
+  each remaining kernel as it finishes. See `notes/kaggle-status.md`.
+- `merge_atlas.py` now skips exact-duplicate runs shared between a
+  session and its continuation (identical QC record and window rows)
+  and still rejects differing duplicates; `tests/test_merge_atlas.py`
+  updated accordingly.
 - Derived-state comparative benchmark (2026-12-16):
   `mycoamr.benchmark.comparative` scores presence-only, hard-threshold,
   posterior-MAP and `P(no wild-type copy)` classifiers on the derived
@@ -59,31 +174,199 @@ its first release.
   file converted VCF$\to$BCF$\to$mycoamr; core install stays
   compiler-free.
 
+### Changed
+
+- The Python requirement is a floor, not an equality (2026-12-19).
+  `.onLoad` declared `mycoamr==<R package version>`, demanding the two
+  version numbers move in lockstep. It holds today, both being 0.1.0, but
+  it rejects any Python release ahead of the R package, which is the normal
+  state between releases. It is now `mycoamr>=`, because this package wraps
+  the Python API rather than reimplementing it: a newer Python `mycoamr` is
+  fine, R simply does not expose whatever it added. An existing test
+  asserted the `==` form and so had encoded the pin as intended behaviour;
+  it now asserts the floor and that the equality is gone.
+- The novelty claim for the LOH concentration result is withdrawn
+  (2026-12-19). A literature check established that LOH clustering near
+  long repeats is already known (Todd et al. 2019, doi:10.7554/eLife.45954,
+  which reports the MRS on chromosome 7 as a recombination hotspot), so the
+  result is now presented as robust rather than novel. A caution is added
+  that the unique-20-mer mappability covariate correlates with repeat
+  content, so matching on it may partially condition on the cause; a
+  repeat-aware null is the right next control and has not been run. The
+  novelty that does hold — that no published count exists of how often a
+  reported resistance variant is buffered — is claimed instead.
+- The manuscript's description of the R interface is corrected
+  (2026-12-19). It read "annotation, call table and panel/threshold
+  helpers", which undersold it: checking the returned fields showed R
+  already received the complete per-variant payload, including
+  `p_no_wild_type_copy`, the zygosity and LOH posteriors and compound
+  heterozygosity. The stale test count (945) is now 1,006, and
+  "`R CMD check` clean" is qualified: it is clean on the built tarball with
+  a discoverable Python, and errors with `python_not_found` in a bare
+  environment, as any reticulate package would.
+- Scott is reported as untestable rather than contradictory (2026-12-18),
+  with the serial-data ceiling stated; registered as plan v1.9, which also
+  refuses two proposed cohort additions.
+- The cross-sectional replication endpoint is recorded as having no public
+  replication (2026-12-19), registered as plan v1.10. A sweep of all 28
+  ENA studies with >=40 isolates
+  (`examples/cross_sectional_mic_sweep.py`, with a `--check` guard that
+  caught three studies missing from the first pass) found none usable: ENA
+  has no susceptibility field among its 196 returnable `read_run` fields,
+  and every candidate failed on design — laboratory-evolved panels,
+  engineered strains, no per-isolate MIC, or outcome-selected cohorts. The
+  largest two, PRJNA1264048 (378 isolates) and PRJNA689765 (370), carry no
+  phenotype attributes at all. The cause is biological: fluconazole
+  resistance is rare in unselected *C. albicans*, so wide surveys report
+  near-total susceptibility while resistance-enriched studies are small and
+  conditioned on outcome. The registered hypothesis that the weaker design
+  requirement would be easier to satisfy is recorded as wrong.
+
 ### Fixed
 
-- **Found, deliberately NOT fixed — endpoint-affecting.**
-  `zygosity.transitions.compare` reads `getattr(report, "compound", ())`
-  from a `PhaseReport` whose attribute is `compound_genes`, so the
-  fallback always wins and the inner `phase_for` always returns `None`.
-  Every caller therefore evaluates `_buffered` with `phase=None`, which
-  scores a heterozygote as buffered whatever its phase; the trans branch
-  of `Transition.mechanism` is unreachable from a phase report. The
-  defensive `getattr` is what hid it, and strict typing surfaced it.
-  It is left unfixed on purpose: correcting the name changes
-  `buffer_losses`, the pre-registered cohort primary endpoint, because
-  an UNRESOLVED compound het gives `wild_type_copy_remains=None` and so
-  moves `buffered_before` from `True` to `None`, reclassifying a
-  transition from LOST to NOT_COMPARABLE. The Ford/McTaggart inputs hold
-  178 unresolved compound-het genes against 7 cis and 0 trans
-  (`data/validation/trans_search.json`), so the correction can only act
-  through the unresolved path — the trans path the buffering thesis is
-  about is empty in this data either way. To be fixed as a recorded
-  analysis deviation with the endpoint recomputed, not as a cleanup.
-  Rationale is pinned in a comment at the call site.
+- **A single site crashed the R calibration wrappers, and two other
+  length-1 arguments crashed their callees** (2026-12-19). A length-1 R
+  vector crosses into Python as a bare scalar, not a one-element sequence,
+  so anything that iterates it or calls `len()` on it fails — while two or
+  more elements work silently. `calibration_scores` and `reliability_table`
+  failed on one site with "object of type 'int' has no len()";
+  `synthetic_calibration_grid` failed on a single depth with "'int' object
+  is not iterable" and, given a single scenario name, iterated the string
+  character by character so `"well_specified"` became the unknown scenario
+  `"w"`. The `truths` defect had a structural cause: the shared validator
+  returned only the posteriors, so both call sites coerced `truths`
+  themselves and both got it wrong the same way. It now returns both,
+  coerced, in one place that cannot be bypassed. Every argument crossing
+  into Python as a sequence is now exercised with exactly one element
+  (`test-single-value-arguments.R`), including a check that one site and
+  two identical sites agree on the per-site scores and differ only in `n`,
+  so a future regression cannot pass by returning something merely
+  plausible. Probed and found already correct: `priors` and
+  `posterior_priors` (length 3), `results` and `depths_path`, `tract`, and
+  `reps = 1`.
+- **Two reported null models had no committed provenance, and both figures
+  were wrong** (2026-12-19). The six-null table reported block permutation
+  at 3 and 10 windows with null means of 1225.4 and 1209.8, and no
+  committed file contained either figure — they were carried over from
+  working output that was never archived. The atlas provenance index,
+  written three commits earlier for exactly this purpose, covered only the
+  block size 5 the frozen run used and was not consulted when the rows were
+  added; that is the process failure, not the index. Both models are
+  re-run at the frozen run's parameters and committed. That the invocation
+  matches is checkable rather than asserted: the three models independent
+  of block size reproduce the committed values to every recorded decimal
+  place (1366.9478, 1254.6359, 1226.2150), with observed 814, universe
+  1,432 and 42 runs throughout. The true means are 1225.6889 and 1209.6847,
+  so the published cells were wrong by 0.29 and 0.12 and are corrected to
+  1225.7 and 1209.7. The block permutation is stochastic and the discarded
+  run used different draws, so this is sampling noise rather than a coding
+  error; it is recorded because an uncheckable number is a defect whatever
+  its size. Every derived claim survives, re-verified against the committed
+  files: both obs/exp values, both p-values, the abstract's 1,210-to-1,367
+  range, the lowest null minimum of 1161 and the 347-window gap above the
+  observation. The provenance index now covers both files and reports 13
+  claims over 35 artifacts with no gaps.
+- **Cohort reports named a plan version that no longer existed**
+  (2026-12-19). Amending `ANALYSIS_PLAN.md` to v1.11 without re-running the
+  reports left both carrying the v1.10 hash. Regenerated; a key-by-key diff
+  shows exactly two differences, the hash and the timestamp, with every
+  estimate, interval and p-value unchanged. The same slip had been fixed
+  for v1.10 two commits earlier, so a deviations entry now records it as a
+  recurrence rather than a one-off.
+- **The shared-site rate was computed over the intersection** (2026-12-18),
+  which cannot disagree by construction; corrected to the union.
+- **Gene-name resolution in the cohort phase grouping (no endpoint
+  impact).** `cohort.metrics.analyse` called `phase_analyse(variants)`
+  with no `resolve_gene`, so `CompoundHet.gene` held the raw consequence
+  name while `transitions.phase_for` matches on `canonical_gene` — for a
+  gene the annotator and the panel spell differently the two never meet
+  and the phase is dropped silently. The same defect class as the
+  `compound`/`compound_genes` lookup, one layer up; the CLI already
+  passed a resolver. Live, not theoretical: of 5,557 distinct
+  consequence gene names in the Ford VCFs, `canonical_gene` rewrites two
+  and **both are panel genes** — `FCA1` → `FCY1` (flucytosine) and
+  `GSC1` → `FKS1` (echinocandins). Every azole panel gene is spelled
+  identically, which is why the fluconazole analysis never exposed it.
+  Recomputed on identical inputs: **zero differing fields**, the
+  pre-registered primary unchanged to the last digit, because neither
+  affected gene carries a compound het in this cohort. Preventive, not
+  number-changing. `tests/test_phase.py` gains
+  `TestGeneNameResolutionReachesTheTransition`, including a source-level
+  assertion that the cohort passes a resolver, since an omitted argument
+  cannot be caught behaviourally on today's data.
+- **Guard for the silent-`getattr` defect class.**
+  `tests/test_getattr_names_are_real.py` parses the package and asserts
+  that every `getattr(obj, "literal", default)` names an attribute some
+  class actually defines, with a short justified allowlist for
+  third-party objects (`converged` on a statsmodels fit, verified
+  present). A typo in such a literal is invisible to the type checker
+  and to any test whose double repeats the misspelling, which is how the
+  phase bug survived three weeks and four passing tests. Verified by
+  reinstating that bug: the guard fails on `transitions.py:compound`,
+  and passes once reverted. An audit of the suite's five hand-built
+  doubles found no other case — the one structural flag
+  (`FakeAnnotated` carrying `gene`/`mutation`, which the real
+  `AnnotatedCall` lacks) is a false positive, proved by a divergent
+  double showing production reads through `.call` for fake and real
+  alike.
+
+- **Phase lookup in `zygosity.transitions.compare` (endpoint-affecting,
+  recomputed before and after).** `phase_for` read
+  `getattr(report, "compound", ())` from a `PhaseReport` whose attribute
+  has always been `compound_genes`, so the fallback always won and it
+  returned `None` for every gene. Every caller then evaluated `_buffered`
+  with `phase=None`, scoring any heterozygote as buffered whatever its
+  phase, and the `TRANS` branch of `Transition.mechanism` was
+  unreachable — the opposite of the library's central claim. Present
+  since the first commit of the transition measurement (`0e364f4`); the
+  defensive `getattr` is what hid it, and `mypy --strict` surfaced it.
+  Fixed, with a regression test for the TRANS, no-compound-het and
+  UNRESOLVED cases (945 → 948 tests).
+  The combined 12-series cohort was recomputed on identical inputs with
+  the one-line lookup as the only difference. **The pre-registered
+  primary endpoint does not move** (it is `unbuffered_delta`, not
+  `buffer_losses`: rho = 0.0529, p = 0.8728, n = 12, identical to the
+  last digit). One series moves — Ford patient 15, `buffer_losses` 2 → 0
+  — and one secondary, `buffer_losses_vs_log2_fold`, from rho −0.0458
+  (p = 0.873) to rho +0.0875 (p = 0.921): null before, null after, sign
+  now in the predicted direction. The recorded `cohort_combined_v16.json`
+  reproduces exactly from the buggy code (zero differing fields), so it
+  was always reproducible from committed code; the defect was in what
+  that code computed, not in the repository's ability to reproduce it.
+  Recorded artifacts are left at their 2026-12-16 values, with the
+  corrected run written alongside rather than over them. Full record
+  in `data/validation/ANALYSIS_DEVIATIONS.md`, artifacts in
+  `data/validation/phase_fix_recompute/`. The manuscript's "zero in 10
+  of 12 series (patients 14 and 15, with 1 and 2 losses)" was correct for
+  the old numbers and is updated to "zero in 11 of 12 series (patient 14,
+  with 1 loss)", which strengthens the "acquisition dominates loss"
+  reading.
+- **Scott primary endpoint shown to have no exposure variation
+  (post hoc).** `examples/scott_primary_diagnostics.py` reproduces the
+  frozen primary (rho = −0.593, p = 0.0145, n = 17) from the recorded
+  deltas and shows it is not interpretable: leave-one-out is stable
+  (rho ∈ [−0.703, −0.538]), but the exposure's median |delta| is
+  5.2e−06, 8 of 17 cases lie within 1e−6 of zero, and collapsing
+  sub-resolution values to ties gives rho = −0.424 (p = 0.091) at 1e−6
+  and −0.146 (p = 0.586) at 1e−3. Within the 14 cases that did not
+  change, rho = −0.688 — stronger than the full sample. `Delta hard
+  unbuffered` is 0 in all 17. Scott therefore cannot address the
+  predicted direction rather than contradicting it;
+  `data/validation/scott_primary_diagnostics.{md,json}`.
 - Manuscript `[PENDING]` wording for DeepVariant now reflects the
   completed smoke isolate (PASS-only scoring; RefCall/NoCall rows are
   not hom-ref sites) and the truth-set pending-label count (DSY348
   scored; Scott ERG251 W145\* remains pending a VCF).
+- CI lint step (`ruff check .`) failing on 13 findings: implicit
+  string concatenations in `examples/score_deepvariant_truth.py`,
+  unused import/f-string/nested-if in `kaggle/watch_downloads.py`,
+  and executed-kernel notebook style — fixed in code/config (notebook
+  ignores extended with rationale) and the ONT trans-prior notebook's
+  missing `outputs`/`execution_count` fields restored so it is valid
+  nbformat again. `ruff check .` is clean.
+- ChroQueTas assembly kernel argument order: `-f <db>` now precedes
+  `-s Candida_albicans` (the script validates the species against
+  `$FungAMR` at parse time, so `-s` first always failed).
 
 ## [0.1.0] - 2026-12-16
 

@@ -541,3 +541,38 @@ records (68.7%) concern diploid species. Free text mentions zygosity in
 is unrepresentable in the schema rather than merely absent.
 `examples/fungamr_zygosity_gap.py` recomputes every one of those figures,
 free-text mentions included, so the claim can be refuted by running it.
+
+## Two reported null models had no committed provenance (2026-12-19)
+
+The six-null table promoted on 2026-12-19 reported block permutation at
+3 and 10 windows alongside the four models in the frozen 2026-12-15 run.
+Those two rows cited null means of 1225.4 and 1209.8, and **no committed
+file contained either figure.** They were carried over from working output
+that was never archived. The atlas provenance index, written three commits
+earlier for exactly this purpose, covered only the block size 5 the frozen
+run used; it was not consulted when the two rows were added, which is the
+process failure here, not the index.
+
+Both models have been re-run at the frozen run's parameters and committed
+as `atlas_negative_controls_A10k_stratified_gc_matched_v2_bs3.{md,json}`
+and `..._bs10.{md,json}`. That the invocation matches the frozen run is
+checkable rather than asserted: the three models that do not depend on
+block size reproduce the committed values to every recorded decimal place
+(label permutation 1366.9478, covariate-matched 1254.6359, circular shift
+1226.2150), with observed 814, universe 1,432 windows and 42 runs
+throughout.
+
+The regenerated null means are **1225.6889** at 3 windows and **1209.6847**
+at 10. The manuscript's figures were therefore wrong by 0.29 and 0.12, and
+both cells are corrected to 1225.7 and 1209.7. The block permutation is
+stochastic and the discarded run evidently used different draws, so the
+discrepancy is sampling noise and not a coding error; it is reported here
+because an uncheckable number is a defect whatever its size.
+
+Every claim derived from the table survives unchanged, each re-verified
+against the committed files: observed/expected 0.664 and 0.673 for the two
+models, p = 0.0002 for both, the range of null means quoted in the abstract
+(1,210 to 1,367, from 1209.68 and 1366.95), the lowest null minimum across
+the six (1161, from the circular shift) and the gap it leaves above the
+observation (1161 - 814 = 347). The provenance index now carries both files
+and its `--check` passes.

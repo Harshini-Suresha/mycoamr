@@ -702,9 +702,9 @@ windows):
 |---|---:|---:|---:|
 | label permutation | 1366.9 | 0.595 | 0.0002 |
 | covariate-matched (GC, gene density, 20-mer mappability) | 1254.6 | 0.649 | 0.0002 |
-| block permutation, 3 windows | 1225.4 | 0.664 | 0.0002 |
+| block permutation, 3 windows | 1225.7 | 0.664 | 0.0002 |
 | block permutation, 5 windows (~50 kb) | 1222.4 | 0.666 | 0.0002 |
-| block permutation, 10 windows | 1209.8 | 0.673 | 0.0002 |
+| block permutation, 10 windows | 1209.7 | 0.673 | 0.0002 |
 | circular shift | 1226.2 | 0.664 | 0.0002 |
 
 p = 0.0002 is the floor at 10,000 permutations, and it is the floor for a

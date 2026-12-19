@@ -1,6 +1,6 @@
 {
-  "claims": 12,
-  "artifacts": 31,
+  "claims": 13,
+  "artifacts": 35,
   "gaps": [],
   "entries": [
     {
@@ -280,6 +280,44 @@
           "status": "tracked",
           "bytes": 417047,
           "sha256": "4739162999d964e2da8062dcc334ad4e1569dbcf04a49c5f94c033c6fb060ed7",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Block-size sensitivity: null mean 1225.7 at 3 windows and 1209.7 at 10 windows (observed 814, p = 0.0002 for both)",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2_bs3.md",
+          "status": "tracked",
+          "bytes": 8740,
+          "sha256": "613322e6b1bcf9813719a169f9471a870bb5a8cc96005fa80259f3d7dd08a120",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2_bs3.json",
+          "status": "tracked",
+          "bytes": 417047,
+          "sha256": "b371893c4ac9840367995661fdbb02c4d49b06bd8630b17868185e94dd1af53e",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2_bs10.md",
+          "status": "tracked",
+          "bytes": 8743,
+          "sha256": "2746487f7ce31205e00f272d7cad2c238bf6047dd020e26ef82ba9dfbd070459",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2_bs10.json",
+          "status": "tracked",
+          "bytes": 417052,
+          "sha256": "d54c3ca4b65ae45e4cd2d2a88b238f7e760710a936951039db44ce7177042ee7",
           "sha256_of": "index",
           "rows": null
         }

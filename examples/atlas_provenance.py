@@ -148,6 +148,31 @@ CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
         "examples/atlas_negative_controls.py",
     ),
     (
+        (
+            "Block-size sensitivity: null mean 1225.7 at 3 windows and "
+            "1209.7 at 10 windows (observed 814, p = 0.0002 for both)"
+        ),
+        (
+            (
+                "data/validation/"
+                "atlas_negative_controls_A10k_stratified_gc_matched_v2_bs3.md"
+            ),
+            (
+                "data/validation/"
+                "atlas_negative_controls_A10k_stratified_gc_matched_v2_bs3.json"
+            ),
+            (
+                "data/validation/"
+                "atlas_negative_controls_A10k_stratified_gc_matched_v2_bs10.md"
+            ),
+            (
+                "data/validation/"
+                "atlas_negative_controls_A10k_stratified_gc_matched_v2_bs10.json"
+            ),
+        ),
+        "examples/atlas_negative_controls.py",
+    ),
+    (
         "94-run descriptive expansion (partitions C, D, E)",
         (
             "data/atlas_expansion_merged/atlas_windows.tsv.gz",
