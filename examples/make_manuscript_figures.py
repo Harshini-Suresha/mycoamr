@@ -41,55 +41,204 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     args.outdir.mkdir(parents=True, exist_ok=True)
 
-    # --- Graphical abstract: buffered vs unbuffered states ---------------
+    # --- Graphical abstract: the mirror-image failure ---------------------
+    # One message: the two existing approaches are each exactly wrong in the
+    # case the other gets right, and only the joint quantity is right in
+    # both. Numbers are read from the committed benchmark, never typed in.
     from matplotlib.patches import FancyBboxPatch, Rectangle
 
-    fig, ax = plt.subplots(figsize=(10, 3.1))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.25)
-    ax.axis("off")
-    ax.text(3.7, 3.08, "diploid locus — two homologs", fontsize=8,
-            color="#555555", ha="center", va="center")
-    rows = [
-        ("Heterozygous", "one mutated allele", [False, True], "WT kept",
-         "Buffered\nP(no WT) $\\approx$ 0", "#1F7A6D"),
-        ("Homozygous alt", "both copies mutant (e.g. by LOH)",
-         [True, True], "no WT",
-         "Unbuffered\nP(no WT) $\\approx$ 1", "#C0392B"),
-        ("Trans pair", "opposite homologs", [True, True], "both hit",
-         "Unbuffered in trans\nP(no WT) $\\approx$ 1", "#C0392B"),
+    bench = json.loads(
+        (args.validation / "comparative_benchmark.json").read_text()
+    )["synthetic"]["pairs"]
+    METHODS = [
+        ("presence_only", "presence\nonly", "#9AA5B1"),
+        ("hard_threshold", "hard\nthreshold", "#C0392B"),
+        ("posterior_map", "posterior\nMAP", "#E08E45"),
+        ("p_no_wild_type_copy", "P(no WT\ncopy)", "#1F7A6D"),
     ]
-    for i, (label, sub, mutated, mid, outcome, color) in enumerate(rows):
-        y = 2.45 - i * 0.85
-        ax.text(0.1, y, label, fontsize=11, fontweight="bold", color="#14365E", va="center")
-        ax.text(0.1, y - 0.28, sub, fontsize=8, color="#555555", va="center")
-        for j, is_mut in enumerate(mutated):
-            yy = y + 0.16 - j * 0.34
-            ax.add_patch(Rectangle((2.2, yy - 0.11), 3.0, 0.22,
-                                   facecolor="#D64541" if is_mut else "#CCCCCC",
-                                   edgecolor="#333333", linewidth=0.8))
-            if is_mut:
-                if i == 2:  # trans: different variants per homolog
-                    ax.plot(2.7 if j == 0 else 4.4, yy, "o", color="white", markersize=5)
-                else:
-                    ax.plot(3.7, yy, "o", color="white", markersize=5)
-        ax.text(5.45, y, mid, fontsize=9, va="center")
-        ax.annotate("", xy=(6.55, y), xytext=(6.15, y),
-                    arrowprops=dict(arrowstyle="-|>", color="#14365E", lw=1.4))
-        ax.add_patch(FancyBboxPatch((6.7, y - 0.27), 3.1, 0.54,
-                                    boxstyle="round,pad=0.04",
-                                    facecolor="white", edgecolor=color, linewidth=1.4))
-        ax.text(8.25, y, outcome, fontsize=10, fontweight="bold",
-                color=color, ha="center", va="center")
-    ax.add_patch(Rectangle((2.2, 0.13), 0.3, 0.18,
-                           facecolor="#D64541", edgecolor="#333333",
-                           linewidth=0.8))
-    ax.plot(2.35, 0.22, "o", color="white", markersize=5)
-    ax.text(2.58, 0.22, "homolog carrying a variant allele (dot)",
-            fontsize=8, color="#555555", va="center")
-    fig.tight_layout()
-    fig.savefig(args.outdir / "graphical_abstract.png", dpi=350)
-    fig.savefig(args.outdir / "graphical_abstract.pdf")
+    NAVY, SUB = "#14365E", "#555555"
+
+    fig = plt.figure(figsize=(12, 4.0))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.02, 1.0], wspace=0.17)
+    axl, axr = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+
+    axl.set_xlim(0, 10)
+    axl.set_ylim(0, 4.0)
+    axl.axis("off")
+    axl.text(5.0, 3.78, "Two resistance variants, one diploid gene",
+             fontsize=10, fontweight="bold", color=NAVY, ha="center")
+    for i, (name, note, dots, verdict, vcol) in enumerate([
+        ("in cis", "both on one homolog",
+         ([0.9, 1.9], []), "a wild-type copy survives\nBUFFERED", "#1F7A6D"),
+        ("in trans", "one on each homolog",
+         ([0.9], [1.9]), "no wild-type copy left\nUNBUFFERED", "#C0392B"),
+    ]):
+        y = 2.74 - i * 1.58
+        axl.text(0.12, y + 0.62, name, fontsize=11, fontweight="bold",
+                 color=NAVY)
+        axl.text(0.12, y + 0.33, note, fontsize=8, color=SUB)
+        for j in (0, 1):
+            yy = y - j * 0.34
+            axl.add_patch(Rectangle((0.12, yy - 0.12), 2.9, 0.24,
+                                    facecolor="#E9ECEF", edgecolor="#333333",
+                                    linewidth=0.9))
+            for xd in dots[j]:
+                axl.plot(xd, yy, "o", color="#C0392B", markersize=7,
+                         markeredgecolor="white", markeredgewidth=1.0)
+        axl.annotate("", xy=(4.08, y - 0.17), xytext=(3.38, y - 0.17),
+                     arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.5))
+        axl.add_patch(FancyBboxPatch((4.24, y - 0.56), 5.62, 0.80,
+                                     boxstyle="round,pad=0.05",
+                                     facecolor="white", edgecolor=vcol,
+                                     linewidth=1.7))
+        axl.text(7.05, y - 0.16, verdict, fontsize=9.4, fontweight="bold",
+                 color=vcol, ha="center", va="center", linespacing=1.5)
+    axl.plot(0.28, 0.18, "o", color="#C0392B", markersize=6.5,
+             markeredgecolor="white", markeredgewidth=1.0)
+    axl.text(0.50, 0.18, "resistance variant", fontsize=7.8, color=SUB,
+             va="center")
+    axl.add_patch(Rectangle((3.46, 0.10), 0.34, 0.16, facecolor="#E9ECEF",
+                            edgecolor="#333333", linewidth=0.8))
+    axl.text(3.90, 0.18, "one homolog", fontsize=7.8, color=SUB,
+             va="center")
+
+    groups = [("depth60_cis_truth", "truth: in cis\n(buffered)"),
+              ("depth60_trans_truth", "truth: in trans\n(unbuffered)")]
+    width = 0.19
+    for gi, (key, _glabel) in enumerate(groups):
+        for mi, (mkey, _mlabel, colour) in enumerate(METHODS):
+            acc = bench[key][mkey]["accuracy"]
+            x = gi + (mi - 1.5) * width
+            axr.bar(x, acc, width * 0.92, color=colour,
+                    edgecolor="#333333", linewidth=0.6)
+            axr.text(x, acc + 0.028, f"{acc:.2f}", fontsize=7.6,
+                     ha="center", color="#333333", fontweight="bold")
+    axr.set_xticks(range(len(groups)))
+    axr.set_xticklabels([g[1] for g in groups], fontsize=9.2, color=NAVY,
+                        fontweight="bold")
+    axr.set_ylim(0, 1.16)
+    axr.set_yticks([0, 0.5, 1.0])
+    axr.set_ylabel("accuracy recovering the true state", fontsize=8.6)
+    axr.set_title("Each existing approach is exactly wrong\nin the case the "
+                  "other gets right", fontsize=10, fontweight="bold",
+                  color=NAVY, pad=8)
+    axr.axhline(0.5, color="#999999", linestyle=":", linewidth=0.9)
+    axr.tick_params(labelsize=8)
+    for spine in ("top", "right"):
+        axr.spines[spine].set_visible(False)
+    handles = [
+        plt.Rectangle((0, 0), 1, 1, facecolor=c, edgecolor="#333333",
+                      linewidth=0.6)
+        for _, _, c in METHODS
+    ]
+    axr.legend(handles, [m[1].replace("\n", " ") for m in METHODS],
+               fontsize=7.6, ncol=2, loc="upper center",
+               bbox_to_anchor=(0.5, -0.30), frameon=False,
+               columnspacing=1.6, handlelength=1.3)
+    axl.text(
+        0.12, -0.30,
+        "Synthetic truth, depth 60, n = 1,000 per cell.\n"
+        "When phase cannot be resolved, every method\n"
+        "including this one sits at chance (0.50).",
+        fontsize=7.8, color=SUB, style="italic", va="top",
+        linespacing=1.6, clip_on=False,
+    )
+    fig.savefig(args.outdir / "graphical_abstract.png", dpi=350,
+                bbox_inches="tight")
+    fig.savefig(args.outdir / "graphical_abstract.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Architecture: what the library computes, and in what order ------
+    # Drawn from annotate_vcf's own imports rather than from a prose
+    # description, so every box corresponds to a module that exists.
+    NAVY, TEAL, SUB = "#14365E", "#1F7A6D", "#555555"
+    TITLE_STEP, BODY_STEP = 0.30, 0.265
+    fig, ax = plt.subplots(figsize=(13, 4.4))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 4.4)
+    ax.axis("off")
+
+    def stage(x, y, w, h, title, lines, edge=NAVY, face="white", lw=1.3,
+              tsize=9.2):
+        """Box whose body starts below however many lines the title takes."""
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y), w, h,
+                boxstyle="round,pad=0.05",
+                facecolor=face, edgecolor=edge, linewidth=lw,
+            )
+        )
+        n_title = title.count("\n") + 1
+        top = y + h - 0.27
+        ax.text(x + w / 2, top - (n_title - 1) * TITLE_STEP / 2, title,
+                fontsize=tsize, fontweight="bold", color=edge,
+                ha="center", va="center", linespacing=1.45)
+        body = top - (n_title - 1) * TITLE_STEP - 0.36
+        for k, line in enumerate(lines):
+            ax.text(x + w / 2, body - k * BODY_STEP, line, fontsize=7.4,
+                    color=SUB, ha="center", va="center")
+
+    def arrow(x0, y0, x1, y1):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.4))
+
+    MID = 2.15
+    stage(0.08, 1.30, 1.74, 1.70, "Input", [
+        "called VCF (any caller)", "coverage BED",
+        "reference GFF, panel",
+    ])
+    arrow(1.86, MID, 2.16, MID)
+    stage(2.20, 1.30, 1.78, 1.70, "Per-site evidence", [
+        "allele fraction, traced", "to its source field",
+        "(AD / AO / DP), depth",
+    ])
+    arrow(4.02, MID, 4.32, MID)
+
+    ax.add_patch(
+        FancyBboxPatch(
+            (4.36, 0.46), 3.86, 3.48,
+            boxstyle="round,pad=0.06",
+            facecolor="#F4F7FA", edgecolor=NAVY, linewidth=1.7,
+        )
+    )
+    ax.text(6.29, 3.70, "Probabilistic layer", fontsize=9.6,
+            fontweight="bold", color=NAVY, ha="center", va="center")
+    stage(4.50, 2.52, 3.58, 0.96, "Zygosity posterior", [
+        "beta-binomial over allele fraction;",
+        "het, hom-alt, dosage, subclonal",
+    ], lw=1.0)
+    stage(4.50, 1.54, 3.58, 0.84, "LOH posterior", [
+        "coverage-aware two-state Poisson HMM",
+    ], lw=1.0)
+    stage(4.50, 0.60, 3.58, 0.80, "Phase", [
+        "cis / trans compound heterozygosity",
+    ], lw=1.0)
+    arrow(8.26, MID, 8.56, MID)
+
+    stage(8.60, 1.18, 1.86, 1.94, "P(no wild-type\ncopy)", [
+        "the joint quantity that",
+        "presence-only tools",
+        "cannot represent",
+    ], edge=TEAL, lw=1.9)
+
+    arrow(10.50, 2.50, 10.80, 2.92)
+    stage(10.84, 2.26, 2.08, 1.68, "Knowledge join", [
+        "FungAMR records, canonical",
+        "genes, full provenance",
+    ])
+    arrow(11.88, 2.22, 11.88, 1.90)
+    stage(10.84, 0.40, 2.08, 1.46, "Outputs", [
+        "per-variant report",
+        "cohort endpoints",
+        "calibration scores",
+    ])
+
+    ax.text(6.3, 0.12, "one Python library; the same results reachable from "
+            "the command line and, via reticulate, from R",
+            fontsize=7.8, color=SUB, ha="center", va="center", style="italic")
+    fig.savefig(args.outdir / "fig_architecture.png", dpi=350,
+                bbox_inches="tight")
+    fig.savefig(args.outdir / "fig_architecture.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # --- Figure 1: calibration reliability -------------------------------
