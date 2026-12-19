@@ -184,18 +184,20 @@ return missing, never a prior dressed as a measurement.
 Python >=3.10 (CI matrix 3.10-3.12 on Linux/macOS; 1,006 tests); BCF and
 mixed-model extras optional (`mycoamr[bcf]`, `mycoamr[stats]`). R wraps
 the same Python implementation via reticulate with golden-output parity
-tests (10 exported functions, 68 `testthat` tests, `R CMD check` Status:
+tests (16 exported functions, 108 `testthat` tests, `R CMD check` Status:
 OK on the built tarball). The R interface returns the complete
 per-variant payload, not a reduced view, and additionally exposes cohort
-report construction, manifest reading and calibration scoring (Brier,
-log loss, expected calibration error and reliability tables); running the
-Ford cohort from R reproduces the Python primary endpoint exactly
-(rho = 0.4637248). Because reticulate must locate a Python holding
+report construction and manifest reading, calibration scoring (Brier, log
+loss, expected calibration error and reliability tables), the per-site
+beta-binomial posterior, the synthetic count and LOH-VCF generators, the
+calibration grid and the Wilson interval -- so a calibration claim can be
+reproduced end to end from R. Running the Ford cohort from R reproduces
+the Python primary endpoint exactly (rho = 0.4637248). Because reticulate must locate a Python holding
 `mycoamr`, `R CMD check` is clean conditional on that: in an environment
 with no discoverable Python the examples and tests error, as they would
-for any reticulate package. The LOH atlas is deliberately absent from the
-R surface because it has no Python library API either, existing only as
-repository example scripts. FungAMR release `FungAMR_070425` is fetched
+for any reticulate package. What stays Python-only is the command-line
+pipelines, which have no meaning as R calls, and the LOH atlas, which has
+no Python library API either, existing only as repository example scripts. FungAMR release `FungAMR_070425` is fetched
 at runtime (never bundled, CC BY-NC-ND 4.0); its identifier and input
 SHA-256 are recorded in every report. One RefSeq SC5314 Assembly 22
 reference throughout (`data/reference/calb.fa`, `calb.gff`); coordinates

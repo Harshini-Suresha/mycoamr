@@ -70,3 +70,29 @@ pre-registration plan SHA-256.
 
 The LOH atlas is not exposed here. It has no Python library API either,
 existing only as scripts under `examples/`, so there is nothing to wrap.
+
+## Primitives, simulation and benchmarking
+
+The per-site posterior, the synthetic generators and the benchmark helpers
+are exposed too, so a calibration claim can be reproduced entirely from R:
+
+```r
+zygosity_posterior_from_counts(20, 20)          # balanced site -> het
+
+benchmark_scenarios()                            # including misspecified ones
+
+counts <- simulate_zygosity_counts("well_specified", depth = 60, reps = 500)
+posteriors <- t(vapply(seq_len(nrow(counts)), function(i) {
+  p <- zygosity_posterior_from_counts(counts$ref_depth[i], counts$alt_depth[i])
+  c(p$hom_ref, p$het, p$hom_alt)
+}, numeric(3)))
+calibration_scores(posteriors, counts$truth)
+
+synthetic_calibration_grid(depths = c(30L, 100L), reps = 500)
+simulate_loh_vcf("loh.vcf")
+wilson_interval(8, 10)
+```
+
+What remains Python-only is the command-line pipelines, which have no
+meaning as R calls, and the LOH atlas, which has no Python library API
+either.

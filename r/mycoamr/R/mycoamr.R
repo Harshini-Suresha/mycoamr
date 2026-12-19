@@ -1,6 +1,11 @@
 .onLoad <- function(libname, pkgname) {
+  # A floor, not an equality. This package wraps the Python API rather than
+  # reimplementing it, so a newer Python mycoamr is fine -- R simply does not
+  # expose whatever it added. Pinning `==` instead demanded that the two
+  # version numbers move in lockstep and would reject any Python release
+  # ahead of this package, which is the normal state between releases.
   version <- utils::packageVersion(pkgname)
-  reticulate::py_require(sprintf("mycoamr==%s", version))
+  reticulate::py_require(sprintf("mycoamr>=%s", version))
 }
 
 mycoamr_module <- function() {
@@ -503,4 +508,205 @@ reliability_table <- function(posteriors, truths, bin_width = 0.05) {
   })
   names(frame) <- columns
   as.data.frame(frame, stringsAsFactors = FALSE)
+}
+
+# ---------------------------------------------------------------------------
+# Zygosity primitives, simulation and benchmark helpers
+#
+# These close the remaining gap between the Python and R surfaces. What is
+# still absent is absent for a reason, not an oversight: the command-line
+# pipelines, which have no meaning as R calls, and the LOH atlas, which has
+# no Python library API either and lives only in the repository's example
+# scripts.
+# ---------------------------------------------------------------------------
+
+#' Beta-binomial zygosity posterior from read counts
+#'
+#' The per-site primitive the annotation is built on, exposed directly so a
+#' posterior can be computed for counts that did not come from a VCF.
+#'
+#' @param ref_depth Reference-supporting read count.
+#' @param alt_depth Alternate-supporting read count.
+#' @param priors Length-3 numeric vector of priors over homozygous
+#'   reference, heterozygous and homozygous alternate. Must sum to 1.
+#' @param error_rate Per-base sequencing error rate.
+#' @param concentration Beta-binomial concentration; larger is closer to a
+#'   binomial, smaller allows more overdispersion.
+#'
+#' @return A list with `hom_ref`, `het`, `hom_alt` and `most_likely`.
+#' @export
+zygosity_posterior_from_counts <- function(ref_depth,
+                                           alt_depth,
+                                           priors = c(0.6, 0.3, 0.1),
+                                           error_rate = 0.01,
+                                           concentration = 80) {
+  for (name in c("ref_depth", "alt_depth")) {
+    value <- get(name)
+    if (!is.numeric(value) || length(value) != 1L || value < 0) {
+      stop(sprintf("`%s` must be a single non-negative count", name),
+           call. = FALSE)
+    }
+  }
+  if (!is.numeric(priors) || length(priors) != 3L || any(priors < 0)) {
+    stop("`priors` must be three non-negative values", call. = FALSE)
+  }
+  if (abs(sum(priors) - 1) > 1e-6) {
+    stop("`priors` must sum to 1", call. = FALSE)
+  }
+  zyg <- reticulate::import("mycoamr.zygosity", delay_load = TRUE)
+  posterior <- zyg$posterior_from_counts(
+    as.integer(ref_depth),
+    as.integer(alt_depth),
+    priors = priors,
+    error_rate = error_rate,
+    concentration = concentration
+  )
+  list(
+    hom_ref = as.numeric(posterior$hom_ref),
+    het = as.numeric(posterior$het),
+    hom_alt = as.numeric(posterior$hom_alt),
+    most_likely = as.character(posterior$most_likely)
+  )
+}
+
+#' Scenarios available to the synthetic generators
+#'
+#' @return Character vector of scenario names.
+#' @export
+benchmark_scenarios <- function() {
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  # SCENARIOS maps a scenario name to its generative parameters, so the
+  # names are what callers pass, not the values.
+  names(reticulate::py_to_r(bench$SCENARIOS))
+}
+
+#' Simulate read counts with known zygosity
+#'
+#' Generates counts under a named generative scenario, including
+#' misspecified ones, so a scorer can be tested against truth it did not
+#' see.
+#'
+#' @param scenario Scenario name; see [benchmark_scenarios()].
+#' @param depth Total read depth per site.
+#' @param reps Number of sites to simulate.
+#' @param seed Random seed.
+#'
+#' @return A data frame with `truth` (0, 1 or 2), `ref_depth` and
+#'   `alt_depth`, one row per simulated site.
+#' @export
+simulate_zygosity_counts <- function(scenario, depth, reps, seed = 20261214) {
+  if (!is.character(scenario) || length(scenario) != 1L) {
+    stop("`scenario` must be a single scenario name", call. = FALSE)
+  }
+  if (!is.numeric(depth) || length(depth) != 1L || depth < 1) {
+    stop("`depth` must be a single positive depth", call. = FALSE)
+  }
+  if (!is.numeric(reps) || length(reps) != 1L || reps < 1) {
+    stop("`reps` must be a single positive count", call. = FALSE)
+  }
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  rows <- reticulate::py_to_r(
+    bench$simulate_counts(scenario, as.integer(depth), as.integer(reps),
+                          seed = as.integer(seed))
+  )
+  data.frame(
+    truth = vapply(rows, function(r) as.integer(r[[1]]), integer(1)),
+    ref_depth = vapply(rows, function(r) as.integer(r[[2]]), integer(1)),
+    alt_depth = vapply(rows, function(r) as.integer(r[[3]]), integer(1))
+  )
+}
+
+#' Run the synthetic calibration grid
+#'
+#' Scores the zygosity posterior across depths and generative scenarios,
+#' which is how the package's calibration claims are produced.
+#'
+#' @param depths Integer vector of read depths.
+#' @param reps Sites per depth and scenario.
+#' @param scenarios Scenario names; defaults to all of them.
+#' @param seed Random seed.
+#'
+#' @return A nested list keyed by scenario, then by depth.
+#' @export
+synthetic_calibration_grid <- function(depths = c(10L, 30L, 60L, 100L, 200L),
+                                       reps = 2000,
+                                       scenarios = NULL,
+                                       seed = 20261214) {
+  if (!is.numeric(depths) || length(depths) < 1L || any(depths < 1)) {
+    stop("`depths` must be one or more positive depths", call. = FALSE)
+  }
+  if (!is.numeric(reps) || length(reps) != 1L || reps < 1) {
+    stop("`reps` must be a single positive count", call. = FALSE)
+  }
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  arguments <- list(
+    # as.list keeps a single depth a sequence; a length-1 integer vector
+    # would otherwise arrive in Python as a bare int and fail to iterate.
+    depths = as.list(as.integer(depths)),
+    reps = as.integer(reps),
+    seed = as.integer(seed)
+  )
+  if (!is.null(scenarios)) {
+    # as.list again: a single scenario name would otherwise arrive in Python
+    # as a bare string and be iterated character by character, so
+    # "well_specified" became the unknown scenario "w".
+    arguments$scenarios <- as.list(as.character(scenarios))
+  }
+  reticulate::py_to_r(do.call(bench$run_synthetic_grid, arguments))
+}
+
+#' Write a synthetic VCF carrying a loss-of-heterozygosity tract
+#'
+#' @param path Destination VCF path.
+#' @param contig Contig name.
+#' @param length Contig length in bases.
+#' @param tract Length-2 numeric vector giving the LOH tract start and end.
+#' @param het_per_kb Heterozygous sites per kilobase outside the tract.
+#'
+#' @return The path, invisibly.
+#' @export
+simulate_loh_vcf <- function(path,
+                             contig = "NC_032091.1",
+                             length = 8000000,
+                             tract = c(3000000, 5000000),
+                             het_per_kb = 1.0) {
+  if (!is.character(path) || base::length(path) != 1L) {
+    stop("`path` must be a single file path", call. = FALSE)
+  }
+  if (!is.numeric(tract) || base::length(tract) != 2L || tract[1] >= tract[2]) {
+    stop("`tract` must be two values, start before end", call. = FALSE)
+  }
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  bench$simulate_loh_vcf(
+    path,
+    contig = contig,
+    length = as.integer(length),
+    tract = reticulate::tuple(as.integer(tract[1]), as.integer(tract[2])),
+    het_per_kb = het_per_kb
+  )
+  invisible(path)
+}
+
+#' Wilson score interval for a binomial proportion
+#'
+#' @param successes Number of successes.
+#' @param n Number of trials.
+#' @param z Normal quantile; 1.96 for a 95% interval.
+#'
+#' @return Numeric vector of length 2: lower and upper bounds.
+#' @export
+wilson_interval <- function(successes, n, z = 1.96) {
+  if (!is.numeric(successes) || length(successes) != 1L || successes < 0) {
+    stop("`successes` must be a single non-negative count", call. = FALSE)
+  }
+  if (!is.numeric(n) || length(n) != 1L || n < 1) {
+    stop("`n` must be a single positive count", call. = FALSE)
+  }
+  if (successes > n) {
+    stop("`successes` cannot exceed `n`", call. = FALSE)
+  }
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  as.numeric(reticulate::py_to_r(
+    bench$wilson_interval(as.integer(successes), as.integer(n), z = z)
+  ))
 }
