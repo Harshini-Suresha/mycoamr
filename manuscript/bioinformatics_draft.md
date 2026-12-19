@@ -865,7 +865,16 @@ the aggregate is checkable against them.
 mycoamr's contribution is a measurement instrument, not a new
 algorithm or database: calibrated genotype/LOH posteriors joined into
 `P(no wild-type copy)`, inside an importable, provenance-carrying
-library with primary R parity. The manuscript's evidence is ordered
+library with primary R parity. What that instrument measures is not a
+refinement of what existing representations already report. On
+synthetic pairs the two standard representations fail in opposite
+directions and neither is informative: presence-only scores cis pairs
+at 0.000 and trans at 1.000, hard genotype thresholds score cis at
+1.000 and trans at 0.000, and each is a constant rather than a
+detector. The joint quantity is the only one correct in both (0.999
+and 0.992), and where phase cannot be resolved it is at chance with
+everything else (0.497), which is the boundary of the claim rather
+than a caveat on it. The manuscript's evidence is ordered
 accordingly — calibration before claims, a derived-state comparative
 benchmark showing what presence-only and hard-call representations lose
 on known truth and on shared real loci, locked held-out replication for
@@ -910,6 +919,30 @@ source authors published the association themselves, and zygosity there is
 confounded with group (ANALYSIS_PLAN.md v1.8, v1.9). Closing this gap is a
 data-collection problem — it needs serial isolates with primary MIC
 measurement — and not an analysis one.
+
+**What the LOH concentration result does and does not change.** The
+spatial concentration of recurrent LOH is the strongest result here
+and the one we were least entitled to expect: control 1 was registered
+to ask whether recurrently polymorphic windows are *more* numerous
+than chance, and they are a third to two-fifths fewer (33% to 40%
+below the null means), beneath the minimum of 10,000 permutations
+under each of eight null models. Read conservatively it says that
+heterozygosity is lost in preferred places rather than uniformly,
+which is a statement about genome architecture and not about
+resistance. Its interest for this work is conditional and we state the
+condition: *if* LOH recurs at preferred locations, then whether a
+given resistance locus ever loses its wild-type copy is partly a
+property of where that locus sits, not only of how strongly the drug
+selects. That would make buffering status partly predictable from the
+reference genome before any isolate is sequenced, and it is a testable
+claim rather than a demonstrated one: it predicts that panel genes in
+recurrently polymorphic windows should become homozygous less often
+across independent cohorts. We have not tested it, the panel-
+enrichment control was unsupported (Holm-adjusted 1.0), and the result
+remains post hoc, in a direction we did not register, with the repeat
+and mappability caveats recorded in Results. It is offered as a
+hypothesis the instrument makes addressable, not as support for the
+buffering thesis.
 
 The cross-sectional endpoint does not escape this, and we tested that
 rather than assuming it. Unbuffered count against log2 MIC needs only
