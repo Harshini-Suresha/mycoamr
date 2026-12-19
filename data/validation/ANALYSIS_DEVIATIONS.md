@@ -511,3 +511,33 @@ computed in the frozen 2026-12-15 run and sat unreported in
 `atlas_negative_controls_A10k_stratified_gc_matched_v2.json`. No new
 analysis was run for this promotion; every figure comes from that committed
 report.
+
+**2026-12-19 — novelty positioning, and a correction to the LOH claim.**
+No plan amendment accompanies this entry because it registers no endpoint
+and runs no new analysis on cohort data; it corrects how two existing
+results are positioned relative to prior work.
+
+First, a correction. The LOH spatial-concentration result promoted under
+v1.11 is robust but **not novel**, and the Results now say so. Todd et al.
+(2019, eLife, doi:10.7554/eLife.45954) showed that long repeat sequences
+drive CNV, LOH and inversions in *C. albicans*, and the major repeat
+sequences are known interhomolog recombination hotspots. Concentration is
+therefore expected, and our contribution is its magnitude on 42 unselected
+public genomes under six nulls, not the phenomenon. That prior work also
+raises a caution now stated in the manuscript: our mappability covariate
+is built from unique 20-mers, which correlates with repeat content, so
+matching on it may partially condition on the feature that causes the
+concentration. The effect survives the matching, but a repeat-aware null
+is the right next control and has not been run.
+
+Second, the novelty that does hold is narrower and sharper than the
+concentration result. The *mechanism* of a wild-type copy masking a
+resistance allele is textbook (FUR1/5-flucytosine, MDR1, ERG11 G464S).
+What is unpublished is its *magnitude*, and the reason is structural:
+FungAMR release FungAMR_070425 has 35,792 records across 30 columns and
+none records zygosity, allele fraction or copy number, while 24,602
+records (68.7%) concern diploid species. Free text mentions zygosity in
+130 records (0.36%), all in `notes`. The quantity that would close the gap
+is unrepresentable in the schema rather than merely absent.
+`examples/fungamr_zygosity_gap.py` recomputes every one of those figures,
+free-text mentions included, so the claim can be refuted by running it.

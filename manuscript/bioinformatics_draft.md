@@ -37,6 +37,15 @@ Running title: mycoamr
 **Summary:** Fungal antimicrobial-resistance tools typically collapse
 diploid genotypes to hard calls, although zygosity state itself
 determines phenotype in diploid pathogens such as *Candida albicans*.
+**Motivation:** Whether a reported resistance variant leaves a surviving
+wild-type copy decides whether it can act, and in diploid fungi that is
+not recorded. FungAMR, the field's reference database, has 30 columns and
+none for zygosity, allele fraction or copy number; zygosity appears in
+free text for 0.36% of its 35,792 records, while 68.7% of them concern
+diploid species. Resistance calls drawn from it are zygosity-blind by
+construction, and the quantity that would fix this is unrepresentable in
+the schema rather than merely absent.
+
 mycoamr is an importable Python/R library that annotates called
 variants without collapsing genotype: allele fractions traced to their
 source field, beta-binomial zygosity posteriors, extended
@@ -691,6 +700,20 @@ effect size is stable between 0.60 and 0.67 of expectation, so the most
 conservative null — block size 10, which preserves the most spatial
 autocorrelation — still leaves the observation at 67% of expected.
 
+**It is robust, not novel, and the distinction matters.** That LOH
+clusters in the *C. albicans* genome is expected: Todd et al. (2019)
+showed that long repeat sequences drive CNV, LOH and inversions, and the
+major repeat sequences act as hotspots for interhomolog recombination. We
+are not reporting a new phenomenon. What this adds is a measurement of its
+magnitude on 42 unselected public genomes under six null models, where
+the prior work established mechanism on targeted strains. The repeat
+mechanism also supplies the most likely explanation, and a caution: our
+mappability covariate is built from unique 20-mers, which correlates with
+repeat content, so matching on it may partially condition on the very
+feature that causes the concentration. The effect survives that matching,
+which is informative, but a repeat-aware null is the right next control
+and we have not run one.
+
 **What it does not establish.** Windows are not independent beyond one
 block; the mappability covariate is a sequence proxy rather than true
 aligner mappability; local coverage correlation remains uncontrolled; and
@@ -722,6 +745,30 @@ any multiplicity family, and recorded as a deviation**
 `ANALYSIS_DEVIATIONS.md`). It is reported because it bears on the
 instrument's premise from a direction the serial endpoints cannot reach,
 and because it needs no MIC and so is not bound by the ceiling above.
+
+The mechanism this measures is textbook, and we claim no part of it. A
+heterozygous resistance allele masked by its wild-type partner, and
+unmasked when LOH makes it homozygous, is documented for *FUR1* and
+5-flucytosine, for *MDR1*, and for *ERG11* G464S, where heterozygous and
+homozygous strains could not be distinguished on fluconazole agar. What
+has not been published is the *magnitude*: how often a variant reported as
+resistance-conferring is actually observed in a state where it cannot act.
+
+That question cannot be asked of the field's reference database, which is
+the gap this instrument fills. FungAMR release `FungAMR_070425` has 35,792
+records across 30 columns, and **not one column records zygosity, allele
+fraction or copy number**; free text mentions zygosity in 130 records,
+0.36% of the total, all in `notes`. Meanwhile 24,602 records, 68.7% of
+the database, concern diploid species — *C. albicans*, *C. tropicalis*,
+*C. parapsilosis*, *C. dubliniensis*, *C. orthopsilosis* — in which
+zygosity decides whether the reported variant does anything at all. A
+resistance call drawn from FungAMR is therefore zygosity-blind by
+construction rather than by oversight, and the quantity that would close
+the gap, P(no wild-type copy), is not merely unrecorded but unrepresentable
+in the schema. This is a claim about a database and so is cheap to refute:
+`examples/fungamr_zygosity_gap.py` recomputes every figure in this
+paragraph, free-text mentions included, precisely so the claim cannot be
+dismissed by pointing at the notes column.
 
 Across 191 called VCFs, 285 FungAMR-matched resistance-variant
 observations (one per run/gene/mutation) in 157 isolates were classified

@@ -1,0 +1,18 @@
+{
+  "database": "FungAMR_070425.tsv",
+  "records": 35792,
+  "columns": 30,
+  "structured_zygosity_columns": [],
+  "diploid_records": 24602,
+  "diploid_fraction": 0.6874,
+  "free_text_zygosity_mentions_by_column": {
+    "notes": 130,
+    "mutation_composition": 0,
+    "mutation_type": 0,
+    "clinical_outcome": 0,
+    "Verification": 0
+  },
+  "records_mentioning_zygosity_anywhere": 130,
+  "zygosity_mention_fraction": 0.003632,
+  "claim": "FungAMR records no structured zygosity, allele fraction or copy number, and mentions zygosity in free text for a fraction of a percent of records, while the majority of its records concern diploid species in which zygosity determines whether the reported variant can act."
+}
