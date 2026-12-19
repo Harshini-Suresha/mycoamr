@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.11, 2026-12-19. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.12, 2026-12-19. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -914,6 +914,91 @@ about the species. Resistance-panel enrichment stays unsupported in every
 run, so this is about the LOH landscape generally and says nothing about
 resistance loci specifically. It is a description of where LOH falls, not
 a mechanism for why.
+
+## Repeat-aware null for the LOH concentration result, v1.12
+
+**Why this control, and why it was named before it was run.** The v1.11
+section reported LOH concentration against six nulls and stated, in the
+manuscript and in the deviations record, that the unique-20-mer
+mappability covariate correlates with repeat content, so matching on it
+may partially condition on the very feature that causes the
+concentration — and that a repeat-aware null was the right next control
+and had not been run. That sentence fixed the control and its purpose in
+advance of any result, which is the only sense in which this is
+pre-registered: the data were already in hand, so it is a specified
+control on existing data, not a prospective test.
+
+**The covariate.** Not the k-mer proxy but the reference GFF's curated
+repeat annotation: `repeat_region`, `long_terminal_repeat`,
+`mobile_genetic_element` and `centromere`, merged per contig because the
+Major Repeat Sequence is annotated as nested overlapping parts (the MRS
+span plus its HOK, RPS, RB2 and Ca3 components) that would otherwise be
+counted several times in an overlap fraction. This is the annotation
+carrying the MRS that Todd et al. 2019 report as a recombination hotspot,
+and the GFF's own notes describe it as one. 141 merged intervals,
+233,845 bp, with 151 of the 1,432 universe windows overlapping a repeat.
+
+**How far it is from the proxy, stated before the result is read.** If
+the annotation and the k-mer proxy were interchangeable this control
+would restate the covariate-matched null rather than add to it. They are
+not: Spearman rho between distance-to-nearest-repeat and unique-20-mer
+fraction is +0.299, about 9% of shared rank variance. Windows overlapping
+a repeat average 0.8955 unique-20-mer fraction against 0.9845 outside, so
+the proxy does carry repeat signal — the caution was correct — but it is
+far from a substitute for the annotation.
+
+**Two nulls, both at 10,000 permutations on the 42 partition-A runs.**
+Labels are permuted within each run and within strata of: (a) the repeat
+covariates alone, `repeat_bp_fraction` split at zero and
+`repeat_distance_bp` in terciles (edges 16,234 and 54,039 bp); and (b)
+those two added to the three original covariates, a five-way match. Per
+the pre-specified direction of the v1.11 amendment the p is two-sided.
+
+**Registered interpretation, written before the numbers were read.** If
+the concentration were an artefact of the repeat landscape, matching on
+the annotation should pull the null mean down toward the observed 814 and
+raise observed/expected toward 1. If observed/expected stays near the
+0.60-0.67 of the existing nulls, the repeat landscape does not explain
+the concentration. A material attenuation was to be reported as such and
+the finding's strength reduced accordingly.
+
+**Result.** The concentration survives both, with no attenuation:
+
+| null model | null mean | obs/exp | null min | p |
+|---|---:|---:|---:|---:|
+| annotated repeat overlap and distance | 1365.4 | 0.596 | 1332 | 0.0002 |
+| five-way, + GC, gene density, mappability | 1226.0 | 0.664 | 1196 | 0.0002 |
+
+Observed 814 again falls below the minimum of all 10,000 permutations
+under both, by 518 and 382 windows. The five-way obs/exp of 0.664 sits
+inside the 0.60-0.67 band of the pre-existing nulls and is
+indistinguishable from the block permutations' 0.664-0.673, so
+conditioning on the annotated repeat landscape changes the effect size
+not at all.
+
+**The matching is not degenerate, which the numbers have to show.** A
+five-way tercile match could fragment strata until nothing can move,
+which would force the null toward the observation and make a surviving
+effect meaningless. It does not: 81 strata per run, median stratum size
+15, and 99.995% of LOH labels still movable within their stratum. The
+repeat-only match is coarse by construction (3 strata per run, median
+size 476) and sits near the unconstrained label permutation, as expected.
+
+**That the run matches the frozen one is checkable.** The four models
+that do not depend on the new covariates reproduce the committed values
+to every recorded decimal place — label permutation 1366.9478,
+covariate-matched 1254.6359, block permutation 1222.3625, circular shift
+1226.2150 — with observed 814, universe 1,432 windows and 42 runs.
+Artifacts: `atlas_negative_controls_A10k_stratified_gc_matched_v3_repeat.{md,json}`.
+
+**What it still does not establish.** Conditioning on annotated repeats is
+not the same as conditioning on the mechanism: the annotation is of known
+repeat families, so unannotated repeats, segmental duplications and
+fine-scale aligner mappability remain uncontrolled, and a window near an
+MRS is not thereby shown to have recombined through it. The control
+removes the repeat landscape as a sufficient explanation of the
+concentration; it does not establish what the explanation is. The result
+remains post hoc and outside the BH family, as registered in v1.11.
 
 ## Deviations
 

@@ -576,3 +576,49 @@ models, p = 0.0002 for both, the range of null means quoted in the abstract
 the six (1161, from the circular shift) and the gap it leaves above the
 observation (1161 - 814 = 347). The provenance index now carries both files
 and its `--check` passes.
+
+## The repeat-aware null was run, and the result held (2026-12-19)
+
+The v1.11 promotion listed one outstanding control: the unique-20-mer
+mappability covariate correlates with repeat content, so matching on it
+may partially condition on the cause of the concentration, and a
+repeat-aware null had not been run. It has now been run and is registered
+as plan v1.12, with the covariate, both nulls and the interpretation of
+either outcome written down before the numbers were read.
+
+The caution was correct and is now quantified rather than asserted.
+Distance to the nearest annotated repeat correlates with the unique-20-mer
+fraction at Spearman rho +0.299, and windows overlapping an annotated
+repeat average 0.8955 unique 20-mers against 0.9845 outside. The proxy
+does carry repeat signal. It is not a substitute for the annotation,
+though: rho 0.299 is roughly 9% of shared rank variance, which is what
+makes the new null informative rather than a restatement of the
+covariate-matched one.
+
+Matching on the reference's curated repeat annotation instead of the proxy
+does not attenuate the effect. Permuting within strata of annotated repeat
+overlap and distance gives a null mean of 1365.3766 (obs/exp 0.596, null
+min 1332); the five-way match adding GC, gene density and mappability
+gives 1226.0196 (0.664, null min 1196). Both give p = 0.0002, and observed
+814 again falls below the minimum of all 10,000 permutations, by 518 and
+382 windows. The five-way obs/exp sits inside the 0.60-0.67 band of the
+pre-existing nulls and is indistinguishable from the block permutations'
+0.664 to 0.673.
+
+A five-way tercile match can fragment strata until nothing can move, which
+would force the null toward the observation and make survival meaningless,
+so the diagnostics are reported rather than assumed: 81 strata per run,
+median stratum size 15, and 99.995% of LOH labels still movable within
+their stratum. The run reproduces the frozen one on every model that does
+not depend on the new covariates, to all recorded decimals (1366.9478,
+1254.6359, 1222.3625, 1226.2150), with observed 814, universe 1,432 and 42
+runs.
+
+What changed in the manuscript: the abstract and Results now say eight null
+models rather than six, the caution is replaced by the result, and the
+sentence claiming the control had not been run is gone. What has not
+changed: the finding remains post hoc and outside the BH family. The
+control removes the annotated repeat landscape as a sufficient explanation
+of the concentration. It does not identify the explanation, and
+unannotated repeats, segmental duplications and fine-scale aligner
+mappability remain uncontrolled.

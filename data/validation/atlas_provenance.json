@@ -1,6 +1,6 @@
 {
-  "claims": 13,
-  "artifacts": 35,
+  "claims": 14,
+  "artifacts": 37,
   "gaps": [],
   "entries": [
     {
@@ -280,6 +280,28 @@
           "status": "tracked",
           "bytes": 417047,
           "sha256": "4739162999d964e2da8062dcc334ad4e1569dbcf04a49c5f94c033c6fb060ed7",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Repeat-aware nulls (v1.12): annotated-repeat match null mean 1365.4 (obs/exp 0.596) and five-way match 1226.0 (0.664), observed 814, p = 0.0002 for both",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v3_repeat.md",
+          "status": "tracked",
+          "bytes": 8740,
+          "sha256": "444deca3a0238ffacad9c46cf58e84f0f83db5d0f20f5bd4a5143ab588ceff5d",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v3_repeat.json",
+          "status": "tracked",
+          "bytes": 421138,
+          "sha256": "87a178e72df097895a4c68c3248b3db75864a875237b30ea4fc99c8d3968833b",
           "sha256_of": "index",
           "rows": null
         }

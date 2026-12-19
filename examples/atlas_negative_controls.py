@@ -35,6 +35,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from mycoamr.cohort.report import spearman
 from mycoamr.panels import CANDIDA_ALBICANS, canonical_gene
 
 SPECIES = "Candida albicans"
@@ -49,6 +50,19 @@ QUARTILE_LABELS = ("Q1", "Q2", "Q3", "Q4")
 KMER_SIZE = 20
 DEFAULT_BLOCK_SIZE = 5
 MATCHED_COVARIATES = ("gc_fraction", "gene_count", "unique_kmer_fraction")
+# Curated repeat annotation from the reference GFF. The Major Repeat
+# Sequence sits in ``repeat_region``; Todd et al. 2019 (eLife,
+# doi:10.7554/eLife.45954) report long repeats, the MRS included, as drivers
+# of CNV, LOH and inversion, so these are the features a repeat-aware null
+# must condition on rather than the unique-k-mer proxy.
+REPEAT_FEATURE_TYPES = (
+    "repeat_region",
+    "long_terminal_repeat",
+    "mobile_genetic_element",
+    "centromere",
+)
+REPEAT_COVARIATES = ("repeat_bp_fraction", "repeat_distance_bp")
+REPEAT_AND_MATCHED_COVARIATES = MATCHED_COVARIATES + REPEAT_COVARIATES
 
 Window = tuple[str, int, int]
 
@@ -85,6 +99,11 @@ class WindowFeatures:
     gene_bp_fraction: float
     unique_kmer_fraction: float | None
     mean_covered_fraction: float | None = None
+    # Annotated-repeat covariates, from REPEAT_FEATURE_TYPES in the GFF.
+    # ``repeat_distance_bp`` is 0 for a window overlapping a repeat and None
+    # only on a contig with no annotated repeat at all.
+    repeat_bp_fraction: float = 0.0
+    repeat_distance_bp: int | None = None
 
 
 def _sha256(path: Path) -> str:
@@ -492,6 +511,8 @@ def covariate_matched_label_permutation_null(
     permutations: int,
     seed: int,
     n_bins: int = 3,
+    covariates: tuple[str, ...] = MATCHED_COVARIATES,
+    stratified_by: str = "gc_gene_density_mappability",
 ) -> dict[str, Any]:
     """Control 1 with LOH labels permuted only within matched strata.
 
@@ -508,13 +529,13 @@ def covariate_matched_label_permutation_null(
     universe = list(windows)
     bins: dict[str, dict[Window, int]] = {}
     edges: dict[str, list[float]] = {}
-    for covariate in MATCHED_COVARIATES:
+    for covariate in covariates:
         bins[covariate], edges[covariate] = assign_covariate_bins(
             features, covariate, universe, n_bins=n_bins
         )
 
     def stratum(window: Window) -> tuple[int, ...]:
-        return tuple(bins[covariate][window] for covariate in MATCHED_COVARIATES)
+        return tuple(bins[covariate][window] for covariate in covariates)
 
     n_windows = len(windows)
     assessed_counts = [0] * n_windows
@@ -547,10 +568,10 @@ def covariate_matched_label_permutation_null(
                     current[index] += 1
         null.append(_polymorphic_count(current, assessed_counts))
     result = _summarise_null(null, observed, permutations=permutations, seed=seed)
-    result["stratified_by"] = "gc_gene_density_mappability"
+    result["stratified_by"] = stratified_by
     result["method"] = (
         "LOH labels permuted within each run and within each "
-        f"({', '.join(MATCHED_COVARIATES)}) tercile stratum "
+        f"({', '.join(covariates)}) tercile stratum "
         f"({n_bins} value-quantile bins per covariate over the window "
         "universe); per-run and per-stratum LOH counts are fixed, so only "
         "positions within matched windows move. Windows with an undefined "
@@ -562,7 +583,7 @@ def covariate_matched_label_permutation_null(
             "edges": edges[covariate],
             "n_bins": len(edges[covariate]) + 1,
         }
-        for covariate in MATCHED_COVARIATES
+        for covariate in covariates
     }
     stratum_sizes = [
         len(indices)
@@ -819,6 +840,106 @@ def read_fasta(path: Path) -> dict[str, str]:
     return seqs
 
 
+def read_repeat_intervals(gff_path: Path) -> dict[str, list[tuple[int, int]]]:
+    """Merged ``REPEAT_FEATURE_TYPES`` features as 0-based half-open spans.
+
+    Merged because the MRS is annotated as nested and overlapping parts (the
+    MRS span itself plus its HOK, RPS, RB2 and Ca3 components), which would
+    otherwise be counted several times over in an overlap fraction.
+    """
+    intervals: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    with _open_text(gff_path) as source:
+        for line in source:
+            if not line or line.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) < 5 or fields[2] not in REPEAT_FEATURE_TYPES:
+                continue
+            intervals[fields[0]].append((int(fields[3]) - 1, int(fields[4])))
+    return {contig: _merged(spans) for contig, spans in intervals.items()}
+
+
+def repeat_overlap_and_distance(
+    window: Window, merged_repeats: dict[str, list[tuple[int, int]]]
+) -> tuple[float, int | None]:
+    """Repeat overlap fraction and distance in bp to the nearest repeat."""
+    contig, start, end = window
+    spans = merged_repeats.get(contig, [])
+    overlap = 0
+    nearest: int | None = None
+    for span_start, span_end in spans:
+        overlap += max(0, min(span_end, end) - max(span_start, start))
+        if span_end <= start:
+            gap = start - span_end
+        elif span_start >= end:
+            gap = span_start - end
+        else:
+            gap = 0
+        nearest = gap if nearest is None else min(nearest, gap)
+    return (overlap / (end - start) if end > start else 0.0), nearest
+
+
+def repeat_annotation_summary(
+    features: dict[Window, WindowFeatures], gff_path: Path
+) -> dict[str, Any]:
+    """What the repeat annotation covers, and how far it is from the proxy.
+
+    The rank correlation is the point of this block. The manuscript cautions
+    that matching on the unique-k-mer fraction may already condition on
+    repeat content; if that correlation were near 1 the repeat-aware null
+    would restate the covariate-matched one rather than add to it.
+    """
+    merged = read_repeat_intervals(gff_path)
+    distances = [
+        f.repeat_distance_bp
+        for f in features.values()
+        if f.repeat_distance_bp is not None
+    ]
+    kmers = [f.unique_kmer_fraction for f in features.values()]
+    paired = [
+        (f.repeat_distance_bp, f.unique_kmer_fraction)
+        for f in features.values()
+        if f.repeat_distance_bp is not None and f.unique_kmer_fraction is not None
+    ]
+    overlapping = [f for f in features.values() if f.repeat_bp_fraction > 0]
+    inside = [
+        f.unique_kmer_fraction for f in overlapping if f.unique_kmer_fraction is not None
+    ]
+    outside = [
+        f.unique_kmer_fraction
+        for f in features.values()
+        if f.repeat_bp_fraction == 0 and f.unique_kmer_fraction is not None
+    ]
+    return {
+        "feature_types": list(REPEAT_FEATURE_TYPES),
+        "merged_intervals": sum(len(spans) for spans in merged.values()),
+        "annotated_bp": sum(e - s for spans in merged.values() for s, e in spans),
+        "windows_overlapping_repeat": len(overlapping),
+        "windows_total": len(features),
+        "distance_bp_median": (
+            sorted(distances)[len(distances) // 2] if distances else None
+        ),
+        "distance_bp_max": max(distances) if distances else None,
+        "spearman_distance_vs_unique_kmer": (
+            spearman([d for d, _ in paired], [u for _, u in paired])
+            if len(paired) > 2
+            else None
+        ),
+        "mean_unique_kmer_in_repeat_windows": (
+            sum(inside) / len(inside) if inside else None
+        ),
+        "mean_unique_kmer_outside_repeat_windows": (
+            sum(outside) / len(outside) if outside else None
+        ),
+        "note": (
+            "A rank correlation well below 1 is what makes the repeat-aware "
+            "null informative rather than a restatement of the "
+            "covariate-matched null."
+        ),
+        "unique_kmer_values": len([k for k in kmers if k is not None]),
+    }
+
+
 def read_gene_intervals(gff_path: Path) -> dict[str, list[tuple[int, int]]]:
     """All GFF ``gene`` features as 0-based half-open ``(start, end)``."""
     intervals: dict[str, list[tuple[int, int]]] = defaultdict(list)
@@ -1014,6 +1135,7 @@ def window_features(
     merged_by_contig = {
         contig: _merged(intervals) for contig, intervals in gene_intervals.items()
     }
+    merged_repeats = read_repeat_intervals(gff_path)
     window_list = list(windows)
     kmer_fraction = unique_kmer_fractions(seqs, window_list, k=k)
     covered = covered_fractions or {}
@@ -1040,6 +1162,9 @@ def window_features(
             if gs >= end:
                 break
             gene_bp += min(ge, end) - max(gs, start)
+        repeat_fraction, repeat_distance = repeat_overlap_and_distance(
+            window, merged_repeats
+        )
         out[window] = WindowFeatures(
             length_bp=end - start,
             gc_fraction=n_gc / n_acgt if n_acgt else None,
@@ -1047,6 +1172,8 @@ def window_features(
             gene_bp_fraction=gene_bp / (end - start),
             unique_kmer_fraction=kmer_fraction[window],
             mean_covered_fraction=covered.get(window),
+            repeat_bp_fraction=repeat_fraction,
+            repeat_distance_bp=repeat_distance,
         )
     return out
 
@@ -1982,6 +2109,7 @@ def run(
             "kmer_size": KMER_SIZE,
             "block_size": block_size,
             "covariates": covariate_summary,
+            "repeat_annotation": repeat_annotation_summary(features, gff_path),
             "control1_covariate_matched": (
                 covariate_matched_label_permutation_null(
                     per_run,
@@ -1990,6 +2118,37 @@ def run(
                     features,
                     permutations=permutations,
                     seed=seed + 300,
+                )
+            ),
+            # Repeat-aware nulls (v1.12). The first conditions on the
+            # annotated repeat landscape alone, isolating it; the second adds
+            # it to the three original covariates and is the strictest null
+            # here. Both answer the caution that the unique-k-mer proxy is
+            # itself partly a repeat proxy, which it is, but only partly.
+            "control1_repeat_matched": (
+                covariate_matched_label_permutation_null(
+                    per_run,
+                    windows,
+                    observed_polymorphic,
+                    features,
+                    permutations=permutations,
+                    seed=seed + 600,
+                    covariates=REPEAT_COVARIATES,
+                    stratified_by="annotated_repeat_overlap_and_distance",
+                )
+            ),
+            "control1_repeat_and_covariate_matched": (
+                covariate_matched_label_permutation_null(
+                    per_run,
+                    windows,
+                    observed_polymorphic,
+                    features,
+                    permutations=permutations,
+                    seed=seed + 601,
+                    covariates=REPEAT_AND_MATCHED_COVARIATES,
+                    stratified_by=(
+                        "gc_gene_density_mappability_and_annotated_repeat"
+                    ),
                 )
             ),
             "control1_block_permutation": block_label_permutation_null(

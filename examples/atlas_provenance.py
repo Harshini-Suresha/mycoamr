@@ -149,6 +149,24 @@ CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ),
     (
         (
+            "Repeat-aware nulls (v1.12): annotated-repeat match null mean "
+            "1365.4 (obs/exp 0.596) and five-way match 1226.0 (0.664), "
+            "observed 814, p = 0.0002 for both"
+        ),
+        (
+            (
+                "data/validation/"
+                "atlas_negative_controls_A10k_stratified_gc_matched_v3_repeat.md"
+            ),
+            (
+                "data/validation/atlas_negative_controls_A10k_stratified"
+                "_gc_matched_v3_repeat.json"
+            ),
+        ),
+        "examples/atlas_negative_controls.py",
+    ),
+    (
+        (
             "Block-size sensitivity: null mean 1225.7 at 3 windows and "
             "1209.7 at 10 windows (observed 814, p = 0.0002 for both)"
         ),

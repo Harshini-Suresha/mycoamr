@@ -32,6 +32,33 @@ its first release.
   deliberately: the command-line pipelines, which have no meaning as R
   calls, and the LOH atlas, which has no Python library API either, living
   only in `examples/`.
+- Repeat-aware null for the LOH concentration result (2026-12-19),
+  registered as plan v1.12. The v1.11 promotion left one control
+  outstanding: the unique-20-mer mappability covariate correlates with
+  repeat content, so matching on it may partially condition on the cause.
+  The control now matches on the reference GFF's curated repeat annotation
+  instead of the proxy -- merged `repeat_region`, `long_terminal_repeat`,
+  `mobile_genetic_element` and `centromere` features, 141 intervals over
+  233,845 bp, the annotation carrying the MRS that Todd et al. report as a
+  recombination hotspot. The caution was correct and is now quantified:
+  distance to the nearest annotated repeat correlates with the k-mer proxy
+  at Spearman rho 0.299, and windows overlapping a repeat average 0.8955
+  unique 20-mers against 0.9845 outside -- real signal, but about 9% of
+  shared rank variance, which is what makes the annotation-based null
+  informative rather than a restatement. The effect does not attenuate:
+  matching on repeat overlap and distance gives a null mean of 1365.4
+  (obs/exp 0.596), and a five-way match adding the original three
+  covariates gives 1226.0 (0.664), both p = 0.0002, with observed 814 below
+  the minimum of all 10,000 permutations by 518 and 382 windows. The
+  five-way obs/exp is indistinguishable from the block permutations'
+  0.664-0.673. Stratum diagnostics are reported because a five-way tercile
+  match could fragment strata until nothing moves, which would force the
+  null toward the observation: 81 strata per run, median size 15, 99.995%
+  of labels still movable. The manuscript now says eight null models rather
+  than six. The control removes the annotated repeat landscape as a
+  *sufficient* explanation; it does not identify the explanation, and
+  unannotated repeats, segmental duplications and fine-scale aligner
+  mappability remain uncontrolled.
 - Atlas provenance index (2026-12-19): `examples/atlas_provenance.py` maps
   each of the 12 atlas claims to the 31 artifacts behind it and the script
   that produced each, with computed SHA-256, size, row count and

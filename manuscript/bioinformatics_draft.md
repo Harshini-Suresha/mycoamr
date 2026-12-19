@@ -77,8 +77,8 @@ bounded limitation rather than a result. Separately and post hoc, across
 81 public genomes we find LOH to be far more spatially concentrated than
 chance: 814 recurrently polymorphic windows against null means of 1210 to
 1367, the observation falling below the minimum of 10,000 permutations
-under each of six null models including covariate matching and spatial
-block permutation. That direction was opposite to the one registered, so
+under each of eight null models including spatial block permutation and
+matching on the reference's own repeat annotation. That direction was opposite to the one registered, so
 we report it as a discovery rather than a confirmation.
 **Availability and Implementation:** Free under MIT, archived at
 doi:10.5281/zenodo.25265236; Python >= 3.10, with an R
@@ -694,9 +694,11 @@ upper-tail p of 1.0 would hide a strongly rejected null; that was
 disclosed when made and is disclosed here. The result is a discovery, not
 a confirmation, and it is not in the BH family.
 
-**What survives.** The count holds against six distinct null models, each
+**What survives.** The count holds against eight distinct null models, each
 with 10,000 permutations on the 42 partition-A runs (universe 1,432
-windows):
+windows). Six are tabulated here; the two that match on the reference's
+own repeat annotation are reported below, with the reasoning that
+prompted them:
 
 | null model | null mean | observed/expected | p |
 |---|---:|---:|---:|
@@ -709,8 +711,8 @@ windows):
 
 p = 0.0002 is the floor at 10,000 permutations, and it is the floor for a
 specific reason: **the observed 814 falls below the minimum of all 10,000
-permutations under every one of the six nulls.** The lowest null minimum
-across the six is 1161, still 347 windows above the observation. The
+permutations under every one of the eight nulls.** The lowest null minimum
+across all eight is 1161, still 347 windows above the observation. The
 effect size is stable between 0.60 and 0.67 of expectation, so the most
 conservative null — block size 10, which preserves the most spatial
 autocorrelation — still leaves the observation at 67% of expected.
@@ -720,14 +722,36 @@ clusters in the *C. albicans* genome is expected: Todd et al. (2019)
 showed that long repeat sequences drive CNV, LOH and inversions, and the
 major repeat sequences act as hotspots for interhomolog recombination. We
 are not reporting a new phenomenon. What this adds is a measurement of its
-magnitude on 42 unselected public genomes under six null models, where
+magnitude on 42 unselected public genomes under eight null models, where
 the prior work established mechanism on targeted strains. The repeat
-mechanism also supplies the most likely explanation, and a caution: our
-mappability covariate is built from unique 20-mers, which correlates with
-repeat content, so matching on it may partially condition on the very
-feature that causes the concentration. The effect survives that matching,
-which is informative, but a repeat-aware null is the right next control
-and we have not run one.
+mechanism also supplied the most likely explanation, and a caution we have
+now tested. Our mappability covariate is built from unique 20-mers, which
+correlates with repeat content, so matching on it may partially condition
+on the very feature that causes the concentration. We therefore built a
+repeat-aware null from the reference annotation itself — the merged
+`repeat_region`, `long_terminal_repeat`, `mobile_genetic_element` and
+`centromere` features, 141 intervals over 233,845 bp, the annotation that
+carries the MRS — rather than from the k-mer proxy. The two are not
+interchangeable, which is what makes the control informative: distance to
+the nearest annotated repeat correlates with unique-20-mer fraction at
+Spearman rho 0.299, and windows overlapping a repeat average 0.896 unique
+20-mers against 0.985 outside, so the proxy carries repeat signal but is
+no substitute for the annotation.
+
+Permuting within strata of annotated repeat overlap and distance gives a
+null mean of 1365.4 (observed/expected 0.596); adding those two covariates
+to the original three, a five-way match, gives 1226.0 (0.664). Both give
+p = 0.0002, and the observed 814 again falls below the minimum of all
+10,000 permutations, by 518 and 382 windows. The five-way
+observed/expected is indistinguishable from the block permutations'
+0.664-0.673, so conditioning on the annotated repeat landscape does not
+attenuate the effect at all. The five-way match remains able to permute —
+81 strata per run, median stratum size 15, 99.995% of labels movable — so
+this is not a null forced toward the observation by fragmented strata.
+What this removes is the repeat landscape as a *sufficient* explanation of
+the concentration; it does not identify the explanation, and unannotated
+repeats, segmental duplications and fine-scale aligner mappability remain
+uncontrolled.
 
 **What it does not establish.** Windows are not independent beyond one
 block; the mappability covariate is a sequence proxy rather than true
