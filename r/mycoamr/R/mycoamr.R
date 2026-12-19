@@ -312,3 +312,195 @@ annotate_calls_df <- function(...) {
   })
   do.call(rbind, rows)
 }
+
+# ---------------------------------------------------------------------------
+# Cohort analysis
+#
+# The R side previously stopped at per-variant annotation. These wrappers
+# expose the cohort layer, which is where the serial and cross-sectional
+# endpoints are computed. The atlas is deliberately absent: it has no Python
+# library API either, living only in the repository's example scripts, so
+# there is nothing here to wrap and pretending otherwise would be worse than
+# the gap.
+# ---------------------------------------------------------------------------
+
+resistance_index <- function(species, database_path = NULL) {
+  fungamr <- reticulate::import("mycoamr.databases.fungamr", delay_load = TRUE)
+  annotate <- reticulate::import("mycoamr.annotate", delay_load = TRUE)
+  loaded <- fungamr$load(database_path)
+  annotate$ResistanceIndex(loaded[[1]], species)
+}
+
+#' Read a cohort manifest
+#'
+#' @param path Path to the tab-separated cohort manifest.
+#'
+#' @return A data frame with one row per isolate and the columns `run`,
+#'   `isolate`, `patient`, `mic`, `mic_raw`, `mic_source` and `caution`.
+#'   `mic` is `NA` where the manifest records no usable MIC.
+#' @export
+cohort_load_manifest <- function(path) {
+  if (!is.character(path) || length(path) != 1L) {
+    stop("`path` must be a single file path", call. = FALSE)
+  }
+  cohort <- reticulate::import("mycoamr.cohort", delay_load = TRUE)
+  isolates <- cohort$load_manifest(path)
+  field <- function(name, mode) {
+    vapply(isolates, function(i) {
+      value <- reticulate::py_to_r(i[[name]])
+      if (is.null(value)) {
+        if (identical(mode, "character")) NA_character_ else NA_real_
+      } else if (identical(mode, "character")) {
+        as.character(value)
+      } else {
+        as.numeric(value)
+      }
+    }, if (identical(mode, "character")) character(1) else numeric(1),
+    USE.NAMES = FALSE)
+  }
+  data.frame(
+    run = field("run", "character"),
+    isolate = field("isolate", "character"),
+    patient = field("patient", "character"),
+    mic = field("mic", "numeric"),
+    mic_raw = field("mic_raw", "character"),
+    mic_source = field("mic_source", "character"),
+    caution = field("caution", "character"),
+    stringsAsFactors = FALSE
+  )
+}
+
+#' Build a cohort report
+#'
+#' Runs the same cohort analysis as the `python -m mycoamr.cohort`
+#' command: per-isolate metrics, the registered serial and cross-sectional
+#' endpoints, multiplicity correction and the pre-registration plan hash.
+#'
+#' @param manifest_path Path to the cohort manifest.
+#' @param results One or more directories of called VCFs.
+#' @param species Canonical fungal species name.
+#' @param database_path Optional local FungAMR TSV path. When `NULL` the
+#'   release is fetched and cached by the Python library.
+#' @param depths_path Optional coverage directories, matching `results`.
+#' @param min_coverage Minimum usable genome fraction for an isolate.
+#' @param plan_path Optional path to `ANALYSIS_PLAN.md`, whose SHA-256 is
+#'   recorded in the report so results name the plan they were run under.
+#' @param markdown_path Optional path to write the Markdown report to.
+#'
+#' @return A list: the full report structure, as the JSON report records it.
+#' @export
+cohort_report <- function(manifest_path,
+                          results,
+                          species,
+                          database_path = NULL,
+                          depths_path = NULL,
+                          min_coverage = 0.95,
+                          plan_path = NULL,
+                          markdown_path = NULL) {
+  if (!is.character(manifest_path) || length(manifest_path) != 1L) {
+    stop("`manifest_path` must be a single file path", call. = FALSE)
+  }
+  if (!is.character(results) || length(results) < 1L) {
+    stop("`results` must be one or more directory paths", call. = FALSE)
+  }
+  if (!is.character(species) || length(species) != 1L) {
+    stop("`species` must be a single species name", call. = FALSE)
+  }
+  if (!is.numeric(min_coverage) || length(min_coverage) != 1L ||
+      min_coverage < 0 || min_coverage > 1) {
+    stop("`min_coverage` must be a single value in [0, 1]", call. = FALSE)
+  }
+  cohort <- reticulate::import("mycoamr.cohort", delay_load = TRUE)
+  report <- cohort$build_report(
+    manifest_path = manifest_path,
+    results = as.list(results),
+    index = resistance_index(species, database_path),
+    depths_path = if (is.null(depths_path)) NULL else as.list(depths_path),
+    min_coverage = min_coverage,
+    plan_path = plan_path
+  )
+  if (!is.null(markdown_path)) {
+    writeLines(as.character(cohort$render_markdown(report)), markdown_path)
+  }
+  reticulate::py_to_r(report)
+}
+
+# ---------------------------------------------------------------------------
+# Calibration
+#
+# Posteriors are supplied as a three-column matrix, one row per site, giving
+# P(AA), P(Aa) and P(aa). Truths are the matching genotype index, 0, 1 or 2.
+# ---------------------------------------------------------------------------
+
+as_posterior_list <- function(posteriors, truths) {
+  posteriors <- as.matrix(posteriors)
+  if (ncol(posteriors) != 3L) {
+    stop("`posteriors` must have three columns: P(AA), P(Aa), P(aa)",
+         call. = FALSE)
+  }
+  if (nrow(posteriors) != length(truths)) {
+    stop("`posteriors` and `truths` must describe the same number of sites",
+         call. = FALSE)
+  }
+  if (!all(truths %in% c(0L, 1L, 2L))) {
+    stop("`truths` must be genotype indices 0, 1 or 2", call. = FALSE)
+  }
+  lapply(seq_len(nrow(posteriors)), function(i) as.numeric(posteriors[i, ]))
+}
+
+#' Calibration scores for zygosity posteriors
+#'
+#' @param posteriors A three-column matrix or data frame of posteriors,
+#'   one row per site, giving P(AA), P(Aa) and P(aa).
+#' @param truths Integer vector of true genotype indices, 0, 1 or 2.
+#' @param bin_width Reliability-bin width used for the calibration error.
+#'
+#' @return A list with `brier_score`, `log_loss`,
+#'   `expected_calibration_error` and `n`. Lower is better throughout.
+#' @export
+calibration_scores <- function(posteriors, truths, bin_width = 0.05) {
+  values <- as_posterior_list(posteriors, truths)
+  truth_list <- as.integer(truths)
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  table <- bench$reliability_table(values, truth_list, bin_width = bin_width)
+  list(
+    brier_score = as.numeric(bench$brier_score(values, truth_list)),
+    log_loss = as.numeric(bench$log_loss(values, truth_list)),
+    expected_calibration_error =
+      as.numeric(bench$expected_calibration_error(table)),
+    n = length(truth_list)
+  )
+}
+
+#' Reliability table for zygosity posteriors
+#'
+#' Bins predicted probabilities and reports the observed frequency in each
+#' bin, which is what a calibration plot draws.
+#'
+#' @param posteriors A three-column matrix or data frame of posteriors,
+#'   one row per site, giving P(AA), P(Aa) and P(aa).
+#' @param truths Integer vector of true genotype indices, 0, 1 or 2.
+#' @param bin_width Bin width between 0 and 1.
+#'
+#' @return A data frame, one row per occupied bin.
+#' @export
+reliability_table <- function(posteriors, truths, bin_width = 0.05) {
+  if (!is.numeric(bin_width) || length(bin_width) != 1L ||
+      bin_width <= 0 || bin_width >= 1) {
+    stop("`bin_width` must be a single value in (0, 1)", call. = FALSE)
+  }
+  values <- as_posterior_list(posteriors, truths)
+  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
+  rows <- reticulate::py_to_r(
+    bench$reliability_table(values, as.integer(truths), bin_width = bin_width)
+  )
+  if (length(rows) == 0L) {
+    return(data.frame())
+  }
+  columns <- names(rows[[1]])
+  frame <- lapply(columns, function(column) {
+    vapply(rows, function(row) as.numeric(row[[column]]), numeric(1))
+  })
+  names(frame) <- columns
+  as.data.frame(frame, stringsAsFactors = FALSE)
+}

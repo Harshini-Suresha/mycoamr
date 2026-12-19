@@ -41,3 +41,32 @@ coverage is recommended to distinguish an LOH tract from a region with no
 mapped reads. Phasing uses VCF phase when available and reports unresolved
 results otherwise. With a local database file, its SHA-256 digest is recorded
 unless `database_release` is provided explicitly.
+
+## Cohort analysis and calibration
+
+Beyond per-variant annotation, the R interface exposes the cohort layer and
+the calibration scorers:
+
+```r
+report <- cohort_report(
+  manifest_path = "data/ford2015_cohort.tsv",
+  results = c("data/validation/kaggle_batch1/vcf", "data/batch4/vcf"),
+  species = "Candida albicans",
+  plan_path = "ANALYSIS_PLAN.md",
+  markdown_path = "cohort.md"
+)
+report$primary$rho
+
+isolates <- cohort_load_manifest("data/ford2015_cohort.tsv")
+
+posteriors <- rbind(c(0.9, 0.05, 0.05), c(0.1, 0.8, 0.1))
+calibration_scores(posteriors, c(0L, 1L))
+reliability_table(posteriors, c(0L, 1L), bin_width = 0.5)
+```
+
+`cohort_report` runs the same analysis as `python -m mycoamr.cohort` and
+returns the report structure the JSON output records, including the
+pre-registration plan SHA-256.
+
+The LOH atlas is not exposed here. It has no Python library API either,
+existing only as scripts under `examples/`, so there is nothing to wrap.
