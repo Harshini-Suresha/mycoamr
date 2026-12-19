@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.9, 2026-12-18. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.10, 2026-12-19. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -804,6 +804,64 @@ genotypes have not been observed by this project. Nothing in hand qualifies.
   buffering thesis rather than an underpowered null. Both conditions are
   required: the v1.7 lesson is that a signed result over an exposure pinned
   at its numerical floor means nothing.
+
+## Cross-sectional replication ceiling, v1.10 — registered as NOT AVAILABLE
+
+The v1.9 ceiling applies to the *serial* primary, which needs paired
+isolates from one patient. The secondary endpoint that survives its
+interval — unbuffered count against log2 fluconazole MIC, rho = 0.587,
+95% CI 0.295 to 0.806 — is cross-sectional and needs only isolates with
+variable MICs. That is a weaker requirement by design, so before
+accepting the v1.9 ceiling as the end of the matter this amendment asks
+whether an independent cross-sectional replication cohort exists in
+public data.
+
+It does not. `examples/cross_sectional_mic_sweep.py` reproduces the
+search and `data/validation/cross_sectional_mic_sweep/verdict.md` records
+a verdict for every candidate. Three findings, in order of how much they
+constrain any future attempt:
+
+1. **ENA carries no susceptibility field.** Of 196 returnable fields for
+   `read_run`, none is an MIC, antifungal or susceptibility column;
+   `host_phenotype` describes the host, not the isolate. MICs exist only
+   inside publications, so there is no query that returns them and every
+   candidate must be mined paper by paper.
+2. **All 28 studies with 40 or more isolates fail**, on grounds recorded
+   per study: 8 laboratory-evolved adaptor panels, 6 engineered strain
+   sets, 2 unselected clinical surveys with no MIC spread, 2 with no
+   per-isolate MIC, 1 reference strain, 1 with no susceptibility testing
+   at all, 1 serial rather than cross-sectional, 1 genotype-only, 1 of
+   within-host sibling colonies, 1 wrong species, 1 unpublished, 1 with
+   no sample metadata, and 2 that remain unresolved on uninformative
+   titles.
+3. **Studies that do have MIC spread sequence almost nothing.** The one
+   panel with tabulated per-isolate fluconazole MICs spanning 16 to
+   >256 mg/L phenotyped 27 isolates and sequenced 7, and is selected on
+   the outcome: every isolate is azole-resistant, so the susceptible half
+   of the axis is absent.
+
+The cause is biological, not archival, and this is the part worth
+carrying forward. Fluconazole resistance is rare in unselected
+*C. albicans*. A survey large enough to sequence widely therefore reports
+~100% susceptibility and has no spread to correlate against — two
+independent cohorts here, totalling 158 isolates, are 100% susceptible —
+while a study built around resistant isolates is both small and
+conditioned on the outcome. The two requirements, many sequenced isolates
+and variable MICs, are anti-correlated in the public record.
+
+**Registered consequence.** No cross-sectional replication is attempted,
+and the cross-sectional endpoint keeps its existing status: a secondary,
+in the BH family, not promoted. The hypothesis that a weaker design
+requirement would be easier to satisfy is recorded as **wrong**: it is
+weaker in design and harder in practice. Any future attempt needs
+susceptibility testing commissioned alongside sequencing, not mined from
+the archive, which puts it in the same prospective category as the v1.9
+primary.
+
+**Two unresolved candidates.** `PRJNA210804` (44) and `PRJNA635460` (44)
+carry uninformative titles and were not resolved. They are recorded as
+unresolved rather than ruled out. Neither could change the conclusion at
+44 isolates each, but the honest count is 26 of 28 ruled out, not 28.
 
 ## Deviations
 

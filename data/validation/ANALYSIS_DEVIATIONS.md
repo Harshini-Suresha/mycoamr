@@ -416,3 +416,23 @@ Reproducer: `examples/orthogonal_union_concordance.py`, run once per
 scope (`--label genome_wide` and `--label panel`, the latter with
 `--denominator-bp 88413`, because dividing a panel-restricted het count
 by the genome length understates density about 160-fold).
+
+**2026-12-19 — cross-sectional replication search, and a plan-hash bump.**
+ANALYSIS_PLAN.md v1.10 registers the cross-sectional endpoint as having no
+available public replication cohort, after a search reproduced by
+`examples/cross_sectional_mic_sweep.py`. The amendment registers no new
+test and changes no analysis: it records a ceiling and a refusal. The two
+cohort reports were regenerated so their `plan_sha256` names the plan
+version in force (`1635a91b…` → `3a043f5e…`) rather than a version that no
+longer exists. A key-by-key diff of the Ford report before and after shows
+exactly two differences, the generation timestamp and that hash; every
+estimate, interval and p-value is unchanged, which is the evidence that the
+amendment altered nothing it should not have.
+
+This search was prompted by a question about whether the weaker data
+requirement of the cross-sectional endpoint admitted a replication the
+serial primary could not. The answer is no, for a reason recorded in the
+plan and the Discussion: in the public record, many sequenced *C. albicans*
+isolates and variable fluconazole MICs are anti-correlated. The
+expectation that the weaker requirement would be easier to satisfy is
+recorded as wrong.

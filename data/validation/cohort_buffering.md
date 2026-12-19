@@ -1,9 +1,9 @@
 # Cohort analysis
 
-- Generated: 2026-12-19T00:02:13+00:00
+- Generated: 2026-12-19T01:03:41+00:00
 - Isolates expected/analysed: 42/42
 - Coverage rule: >= 95% of 14,282,666 bp
-- Analysis plan SHA-256: 1635a91b254c8280d28d3548bdfec8fad7165c4692527039a82ac2da7d199faf
+- Analysis plan SHA-256: 3a043f5e1359159c906aedce89277a7e45a3f24e0352a703dad29f758f3074c8
 
 ## Series (pre-registered endpoints)
 

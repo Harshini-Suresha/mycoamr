@@ -761,6 +761,42 @@ confounded with group (ANALYSIS_PLAN.md v1.8, v1.9). Closing this gap is a
 data-collection problem — it needs serial isolates with primary MIC
 measurement — and not an analysis one.
 
+The cross-sectional endpoint does not escape this, and we tested that
+rather than assuming it. Unbuffered count against log2 MIC needs only
+isolates with variable MICs, not pairs, so it has a weaker data
+requirement by design and might have admitted an independent replication
+where the serial primary could not. It does not
+(`examples/cross_sectional_mic_sweep.py`, with a per-study verdict in
+`data/validation/cross_sectional_mic_sweep/verdict.md`). ENA carries no
+susceptibility field at all — none of the 196 returnable fields for a run
+is an MIC or antifungal column — so MICs exist only inside publications
+and every candidate must be mined by hand. Of the 28 *C. albicans* WGS
+studies holding 40 or more isolates, 26 are ruled out and 2 remain
+unresolved on uninformative titles: 8 are laboratory-evolved adaptor
+panels and 6 engineered strain sets, which have MIC spread but are not
+independent clinical isolates; others have no susceptibility testing at
+all, no per-isolate MIC, or sibling colonies from one bloodstream
+population rather than independent isolates; the largest candidate of all,
+a 378-isolate genome-wide association study of drug responses, is
+unpublished and deposited no phenotype attributes. Meanwhile the one
+panel with tabulated per-isolate fluconazole MICs spanning 16 to
+>256 mg/L phenotyped 27 isolates and sequenced 7, and every isolate in it
+is azole-resistant, so the susceptible half of the axis is missing.
+
+The cause is biological rather than archival, which is why it constrains
+future work and not merely this manuscript. Fluconazole resistance is
+rare in unselected *C. albicans*, so a survey large enough to sequence
+widely reports near-complete susceptibility and has no spread to
+correlate against — two independent cohorts here, 158 isolates between
+them, are 100% susceptible — while a study built around resistant
+isolates is both small and conditioned on the outcome. Many sequenced
+isolates and variable MICs are anti-correlated in the public record. Our
+expectation that the weaker design requirement would be the easier one to
+satisfy was wrong: it is weaker in design and harder in practice, and
+both endpoints now need susceptibility testing commissioned alongside
+sequencing rather than recovered from the archive (ANALYSIS_PLAN.md
+v1.10).
+
 Scott et al. do not rescue
 that endpoint: MIC is invariant there (100/101 at MIC50 0.5 mg/L),
 so Scott is a separate tolerance (SMG) replication whose

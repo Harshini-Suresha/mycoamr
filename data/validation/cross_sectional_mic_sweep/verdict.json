@@ -1,0 +1,76 @@
+{
+  "question": "Is there a public cohort that could independently replicate the cross-sectional endpoint (unbuffered count vs log2 fluconazole MIC)?",
+  "answer": "No.",
+  "frozen_sweep": {
+    "path": "data/validation/serial_cohort_sweep/ena_calbicans_wgs_2026-12-18.tsv",
+    "sha256": "0b2263c8b621ed4ba64140949d4c0b79bcc84c72296e74637c4a1187bbd8c000",
+    "studies": 192,
+    "isolates": 4441
+  },
+  "ena_has_susceptibility_field": false,
+  "studies_with_40_plus_isolates": 28,
+  "verdicts_by_ground": {
+    "engineered": [
+      "PRJEB11905",
+      "PRJEB60042",
+      "PRJNA659611",
+      "PRJNA674870",
+      "PRJNA836884",
+      "PRJNA973218"
+    ],
+    "genotype only": [
+      "PRJNA1068683"
+    ],
+    "laboratory-evolved": [
+      "PRJEB44292",
+      "PRJEB44567",
+      "PRJEB55985",
+      "PRJEB56030",
+      "PRJEB56404",
+      "PRJEB58197",
+      "PRJNA1071177",
+      "PRJNA741683"
+    ],
+    "no MIC spread": [
+      "PRJNA848263",
+      "PRJNA926612"
+    ],
+    "no metadata": [
+      "PRJNA689765"
+    ],
+    "no per-isolate MIC": [
+      "PRJNA1122128",
+      "PRJNA991137"
+    ],
+    "no susceptibility testing": [
+      "PRJNA432884"
+    ],
+    "reference strain": [
+      "PRJNA394762"
+    ],
+    "serial, not cross-sectional": [
+      "PRJNA257929"
+    ],
+    "unclear": [
+      "PRJNA210804",
+      "PRJNA635460"
+    ],
+    "unpublished": [
+      "PRJNA1264048"
+    ],
+    "within-host populations": [
+      "PRJNA1118730"
+    ],
+    "wrong species": [
+      "PRJNA592373"
+    ]
+  },
+  "studies_without_a_verdict": [],
+  "enriched_but_too_small": [
+    {
+      "accession": "PRJNA1423459",
+      "note": "PMC12925357, azole resistance in ICU and HIV oropharyngeal isolates from Taiwan. Per-isolate fluconazole MICs are tabulated and do span 16 to >256 mg/L, but only 27 isolates were phenotyped and just seven representatives were sequenced. It is also selected on the outcome: every isolate is azole-resistant, so the MIC range is truncated at the top and the susceptible half of the axis is missing."
+    }
+  ],
+  "conclusion": "The two requirements are anti-correlated in the public record. Fluconazole resistance is rare in unselected C. albicans, so studies large enough to sequence widely report ~100% susceptibility and have no MIC spread to correlate against, while studies with real spread are enriched for resistance and sequence only a handful of isolates. The cross-sectional endpoint is therefore not independently replicable on public data today, despite needing no paired isolates."
+}
