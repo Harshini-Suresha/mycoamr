@@ -288,3 +288,73 @@ class TestReportSummary:
         assert report.phased_input
         assert "no phase in the input" not in report.summary
         assert "not resolved for every pair" in report.summary
+
+
+class TestGeneNameResolutionReachesTheTransition:
+    """A gene the annotator and the panel spell differently must still phase.
+
+    ``CompoundHet.gene`` is whatever name the grouping was given, while
+    ``transitions.phase_for`` matches on ``AnnotatedCall.canonical_gene``. If
+    the cohort groups by the raw consequence name, the two never meet for a
+    gene with two names and the phase is dropped in silence -- no error, no
+    refusal, just a heterozygote scored as buffered. In the Ford/McTaggart
+    VCFs the real cases are ``FCA1``/``FCY1`` (flucytosine) and
+    ``GSC1``/``FKS1`` (echinocandins); the azole panel genes are spelled the
+    same, which is why this stayed invisible.
+    """
+
+    def test_without_a_resolver_the_group_keeps_the_annotator_name(self):
+        variants = [
+            het("FCA1", Substitution("A", 1, "T"), pos=100),
+            het("FCA1", Substitution("G", 2, "C"), pos=200),
+        ]
+        report = analyse(variants)
+        assert [c.gene for c in report.compound_genes] == ["FCA1"]
+
+    def test_a_resolver_canonicalises_the_group_name(self):
+        from mycoamr.panels import canonical_gene
+
+        variants = [
+            het("FCA1", Substitution("A", 1, "T"), pos=100),
+            het("FCA1", Substitution("G", 2, "C"), pos=200),
+        ]
+        report = analyse(
+            variants,
+            None,
+            lambda n: canonical_gene(n, "Candida albicans"),
+        )
+        assert [c.gene for c in report.compound_genes] == ["FCY1"], (
+            "the panel calls this gene FCY1; a compound het grouped under the "
+            "annotator's FCA1 can never be matched by canonical_gene"
+        )
+
+    def test_the_cohort_pipeline_resolves_gene_names(self):
+        """The regression: the cohort used to call analyse() with no resolver."""
+        import inspect
+
+        from mycoamr.cohort import metrics
+
+        source = inspect.getsource(metrics.analyse)
+        assert "phase_analyse(variants)" not in source, (
+            "cohort.metrics.analyse must pass a resolve_gene callable to "
+            "phase_analyse, or the phase of any gene whose consequence name "
+            "differs from its panel name is silently lost"
+        )
+        assert "canonical_gene" in source
+
+    def test_two_names_for_one_gene_group_together(self):
+        """FCA1 and FCY1 in one isolate are one gene, not two."""
+        from mycoamr.panels import canonical_gene
+
+        variants = [
+            het("FCA1", Substitution("A", 1, "T"), pos=100),
+            het("FCY1", Substitution("G", 2, "C"), pos=200),
+        ]
+        report = analyse(
+            variants,
+            None,
+            lambda n: canonical_gene(n, "Candida albicans"),
+        )
+        assert len(report.compound_genes) == 1
+        assert report.compound_genes[0].gene == "FCY1"
+        assert report.compound_genes[0].n_variants == 2

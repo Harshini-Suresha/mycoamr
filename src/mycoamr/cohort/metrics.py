@@ -17,6 +17,7 @@ from pathlib import Path
 
 from mycoamr.annotate import AnnotatedCall, ResistanceIndex, annotate
 from mycoamr.model import Zygosity
+from mycoamr.panels import canonical_gene
 from mycoamr.variants import load_coverage, read_vcf, total_covered
 from mycoamr.zygosity import LOHMap, compare, merge_adjacent, scan
 from mycoamr.zygosity import analyse as phase_analyse
@@ -191,7 +192,17 @@ def analyse(
             loh_bp_hmm = hmm.expected_loh_bp
             loh_hmm_false = hmm.expected_false_bp
 
-    phase = phase_analyse(variants)
+    # Resolve gene names to their canonical panel form before grouping, so a
+    # gene the consequence annotator names differently from the panel still
+    # matches. Without this, CompoundHet.gene holds the raw consequence name
+    # while transitions.phase_for matches on AnnotatedCall.canonical_gene, so
+    # the phase is silently dropped for any gene whose two names differ. In
+    # the Ford/McTaggart VCFs that is FCA1 -> FCY1 (flucytosine) and
+    # GSC1 -> FKS1 (echinocandins); ERG11 and the other azole panel genes are
+    # spelled identically, which is why this was invisible.
+    phase = phase_analyse(
+        variants, None, lambda n: canonical_gene(n, species)
+    )
     calls, _ = annotate(variants, index, loh=loh_map)
     resistant = resistance_calls(calls)
     transitions = compare([], resistant, loh_after=loh_map, phase_after=phase)
