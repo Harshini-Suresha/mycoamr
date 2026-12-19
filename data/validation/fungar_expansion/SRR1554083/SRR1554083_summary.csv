@@ -1,0 +1,39 @@
+Gene,Position,Reference,Mutation,Fungicide,Source,Species,Support_Reads,Support_Pairs
+Upc2_Q59QC7,643,A,V,Amphotericin B,unknown,Candida_albicans,30,25
+Upc2_Q59QC7,643,A,V,Fluconazole,clinical,Candida_albicans,30,25
+Upc2_Q59QC7,643,A,V,Itraconazole,clinical,Candida_albicans,30,25
+Upc2_Q59QC7,643,A,V,Terbinafine,unknown,Candida_albicans,30,25
+Upc2_Q59QC7,643,A,V,Voriconazole,clinical,Candida_albicans,30,25
+Cap1_Q5AJU7,140,M,I,Fluconazole,clinical,Candida_albicans,46,37
+Cap1_Q5AJU7,140,M,I,Itraconazole,clinical,Candida_albicans,46,37
+Cap1_Q5AJU7,140,M,I,Ketoconazole,unknown,Candida_albicans,46,37
+Cap1_Q5AJU7,140,M,I,Posaconazole,clinical,Candida_albicans,46,37
+Cap1_Q5AJU7,140,M,I,Voriconazole,clinical,Candida_albicans,46,37
+Mrr1_Q5A4G2,171,S,P,Brefeldin A,unknown,Candida_albicans,9,8
+Mrr1_Q5A4G2,171,S,P,Cerulenin,unknown,Candida_albicans,9,8
+Mrr1_Q5A4G2,171,S,P,Fluconazole,clinical,Candida_albicans,9,8
+Mrr1_Q5A4G2,248,L,V,Brefeldin A,unknown,Candida_albicans,43,39
+Mrr1_Q5A4G2,248,L,V,Cerulenin,unknown,Candida_albicans,43,39
+Mrr1_Q5A4G2,248,L,V,Fluconazole,clinical,Candida_albicans,43,39
+Mrr1_Q5A4G2,341,V,E,Brefeldin A,unknown,Candida_albicans,58,48
+Mrr1_Q5A4G2,341,V,E,Cerulenin,unknown,Candida_albicans,58,48
+Mrr1_Q5A4G2,341,V,E,Fluconazole,clinical,Candida_albicans,58,48
+Mrr1_Q5A4G2,1020,E,Q,Brefeldin A,unknown,Candida_albicans,58,44
+Mrr1_Q5A4G2,1020,E,Q,Cerulenin,unknown,Candida_albicans,58,44
+Mrr1_Q5A4G2,1020,E,Q,Fluconazole,clinical,Candida_albicans,58,44
+Cyp51A_P10613,467,R,K,Fluconazole,clinical,Candida_albicans,54,41
+Cyp51A_P10613,467,R,K,Itraconazole,clinical,Candida_albicans,54,41
+Cyp51A_P10613,467,R,K,Ketoconazole,unknown,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Clotrimazole,unknown,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Fluconazole,clinical,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Isavuconazole,clinical,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Itraconazole,clinical,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Posaconazole,clinical,Candida_albicans,54,41
+Erg11_P10613,467,R,K,Voriconazole,clinical,Candida_albicans,54,41
+Erg16_P10613,467,R,K,Fluconazole,clinical,Candida_albicans,54,41
+Erg11_P10613,238,L,F,Clotrimazole,unknown,Candida_albicans,3,3
+Erg11_P10613,238,L,F,Fluconazole,clinical,Candida_albicans,3,3
+Erg11_P10613,238,L,F,Isavuconazole,clinical,Candida_albicans,3,3
+Erg11_P10613,238,L,F,Itraconazole,clinical,Candida_albicans,3,3
+Erg11_P10613,238,L,F,Posaconazole,clinical,Candida_albicans,3,3
+Erg11_P10613,238,L,F,Voriconazole,clinical,Candida_albicans,3,3

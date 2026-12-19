@@ -1,0 +1,18 @@
+Gene,Position,Reference,Mutation,Fungicide,Source,Species,Support_Reads,Support_Pairs
+Cap1_Q5AJU7,140,M,I,Fluconazole,clinical,Candida_albicans,49,39
+Cap1_Q5AJU7,140,M,I,Itraconazole,clinical,Candida_albicans,49,39
+Cap1_Q5AJU7,140,M,I,Ketoconazole,unknown,Candida_albicans,49,39
+Cap1_Q5AJU7,140,M,I,Posaconazole,clinical,Candida_albicans,49,39
+Cap1_Q5AJU7,140,M,I,Voriconazole,clinical,Candida_albicans,49,39
+Mrr1_Q5A4G2,171,S,P,Brefeldin A,unknown,Candida_albicans,5,4
+Mrr1_Q5A4G2,171,S,P,Cerulenin,unknown,Candida_albicans,5,4
+Mrr1_Q5A4G2,171,S,P,Fluconazole,clinical,Candida_albicans,5,4
+Mrr1_Q5A4G2,248,L,V,Brefeldin A,unknown,Candida_albicans,18,18
+Mrr1_Q5A4G2,248,L,V,Cerulenin,unknown,Candida_albicans,18,18
+Mrr1_Q5A4G2,248,L,V,Fluconazole,clinical,Candida_albicans,18,18
+Mrr1_Q5A4G2,341,V,E,Brefeldin A,unknown,Candida_albicans,50,45
+Mrr1_Q5A4G2,341,V,E,Cerulenin,unknown,Candida_albicans,50,45
+Mrr1_Q5A4G2,341,V,E,Fluconazole,clinical,Candida_albicans,50,45
+Mrr1_Q5A4G2,1020,E,Q,Brefeldin A,unknown,Candida_albicans,31,23
+Mrr1_Q5A4G2,1020,E,Q,Cerulenin,unknown,Candida_albicans,31,23
+Mrr1_Q5A4G2,1020,E,Q,Fluconazole,clinical,Candida_albicans,31,23

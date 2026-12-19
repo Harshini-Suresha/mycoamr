@@ -422,7 +422,7 @@ absolute scan). See `examples/build_ford_loh_truth.py` and
 
 `examples/build_scott2026_manifest.py` builds `data/scott2026_cohort.tsv`
 (101 isolates, 55 cases) from Supplementary Table S1;
-`examples/scott_replication_protocol.md` pre-registers the per-variant
+`data/validation/scott_replication_protocol.md` pre-registers the per-variant
 buffering-vs-SMG analysis before any mycoamr run on a Scott isolate
 (calling pending; the manifest and protocol are the completed parts).
 `examples/scott_bulk_replication.py` recomputes Scott et al.'s bulk

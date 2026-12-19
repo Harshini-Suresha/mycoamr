@@ -1,0 +1,15 @@
+run_accession	specimen	patient	species	role	fluconazole_mic_ug_ml	mic_confidence	day	source	resistance_class	st	mechanism_reported	usable_for_flc_endpoint	caution
+SRR11235432	SP0206	PA0188	Candida albicans	baseline	0.5	table4_flu_column_verified_direct_read	0	blood	azole	918	unknown	yes	
+SRR11235431	SP0369	PA0188	Candida albicans	endpoint	256	table4_flu_column_verified_direct_read	83	pleural_fluid	azole	918	no_nonsynonymous_azole_gene_mutation	yes	mic_reported_as_>=256_censored_needs_a_stated_rule
+SRR11235420	SP2512	PA2062	Candida albicans	baseline	2	table4_flu_column_verified_direct_read	0	blood	azole	726	ERG3:A255T	yes	
+SRR11235415	SP2683	PA2062	Candida albicans	endpoint	256	table4_flu_column_verified_direct_read	55	blood	azole	726		yes	
+SRR11235414	SP1153	PA0909	Candida albicans	baseline		flu_and_vori_cells_empty_verified_in_table4	0	blood	echinocandin	3568	GSC1:S645P	no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty
+SRR11235413	SP1274	PA0909	Candida albicans	endpoint		flu_and_vori_cells_empty_verified_in_table4	55	blood	echinocandin	3568		no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty
+SRR11235412	SP1261	PA1070	Candida albicans	baseline		flu_and_vori_cells_empty_verified_in_table4	0	blood	echinocandin	3570	GSC1:S645P	no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty
+SRR11235411	SP1350	PA1070	Candida albicans	endpoint		flu_and_vori_cells_empty_verified_in_table4	34	peritoneal_fluid	echinocandin	3570		no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty
+SRR11235410	SP4920	PA3104	Candida albicans	baseline		flu_and_vori_cells_empty_verified_in_table4	0	blood	echinocandin	3569	GSC1:S645P	no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty
+SRR11235409	SP5052	PA3104	Candida albicans	endpoint		flu_and_vori_cells_empty_verified_in_table4	39	blood	echinocandin	3569		no	verified: the three values sit in CASP,MICA,ANI; FLU and VORI cells are empty;paper_results_says_SP5012_table4_and_ena_say_SP5052
+SRR11235419	SP4694	PA3762	Candida tropicalis	baseline	1	table4_flu_column_verified_direct_read	0	peritoneal_fluid	azole	975	aneuploidy_supercontig_3.8;ERG11_and_TAC1_copy_gain	no	flc_mic_is_sound_but_no_panel_or_reference_for_this_species
+SRR11235418	SP4785	PA3762	Candida tropicalis	endpoint	32	table4_flu_column_verified_direct_read	28	peritoneal_fluid	azole	975		no	flc_mic_is_sound_but_no_panel_or_reference_for_this_species
+SRR11235417	SP4433	PA3550	Candida tropicalis	baseline		flu_and_vori_cells_empty_verified_in_table4	0	blood	echinocandin	974	CTRG_04661:S30P	no	verified: values are CASP,MICA,ANI; FLU and VORI empty; also no panel
+SRR11235416	SP4501	PA3550	Candida tropicalis	endpoint		flu_and_vori_cells_empty_verified_in_table4	22	blood	echinocandin	974		no	verified: values are CASP,MICA,ANI; FLU and VORI empty; also no panel
