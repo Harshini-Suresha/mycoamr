@@ -68,26 +68,26 @@ any wild-type copy remains — is scored at chance by presence (accuracy
 ~0.50 on carried Aa/aa sites), incompletely by hard genotype thresholds
 (sensitivity 0.83–0.91 for homozygous-alt at depth ≥30), and at
 0.98–1.00 by the posterior, including phase-resolved trans pairs that
-hard calls score as buffered. As applications, a pre-registered
-serial-isolate cohort (Ford 2015 plus the independently registered
-McTaggart 2020 series, 12 series) and LOH atlases (a frozen 90-run
-held-out atlas and a 94-run descriptive expansion) are reported
-with their uncertainty. The pre-registered cross-sectional endpoints are
-positive and survive multiplicity correction — unbuffered variant count
-against log2 MIC rho = 0.587 (95% CI 0.295 to 0.806, adjusted
-p = 0.0012), and resistance loci
-falling in LOH tracts 1.84-fold above expectation (19/47 vs 10.36,
-permutation p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the serial-change primary endpoint is
-null at n = 12 (rho = 0.053) exactly as its ~32% pre-registered power
-anticipated. We show by systematic archive survey that this serial
-endpoint cannot be powered from public data at all, and report it as a
-bounded limitation rather than a result. Separately and post hoc, across
-81 public genomes we find LOH to be far more spatially concentrated than
-chance: 814 recurrently polymorphic windows against null means of 1210 to
-1367, the observation falling below the minimum of 10,000 permutations
-under each of eight null models including spatial block permutation and
-matching on the reference's own repeat annotation. That direction was opposite to the one registered, so
-we report it as a discovery rather than a confirmation.
+hard calls score as buffered. As applications we report LOH atlases (a frozen 90-run held-out atlas and a
+94-run descriptive expansion) and a pre-registered serial-isolate cohort (Ford
+2015 plus the independently registered McTaggart 2020 series, 12 series), each
+with its uncertainty. The strongest result is post hoc, and its direction is
+not the one we registered: across 81 public genomes LOH is far more spatially
+concentrated than chance — 814 recurrently polymorphic windows against null
+means of 1210 to 1367, the observation falling below the minimum of 10,000
+permutations under each of eight null models including spatial block
+permutation and matching on the reference's own repeat annotation. The control
+behind it was registered to ask the opposite question, so we report it as a
+discovery rather than a confirmation. Of the buffering endpoints the library
+was built to test, the pre-registered cross-sectional ones are positive and
+survive multiplicity correction — unbuffered variant count against log2 MIC
+rho = 0.587 (95% CI 0.295 to 0.806, adjusted p = 0.0012), and resistance loci
+falling in LOH tracts 1.84-fold above expectation (19/47 vs 10.36, permutation
+p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the serial-change
+primary endpoint is null at n = 12 (rho = 0.053) exactly as its ~32% pre-
+registered power anticipated. We show by systematic archive survey that this
+serial endpoint cannot be powered from public data at all, and report it as a
+bounded limitation rather than a result.
 **Availability and Implementation:** Free under MIT; Python >= 3.10, with an R
 interface via reticulate returning the full per-variant result -- zygosity
 posterior, LOH HMM posterior, cis/trans compound heterozygosity and
@@ -495,143 +495,7 @@ the homozygous S405F and Y132H reported for DSY289 in 2007, so the material
 sequenced under that name is not the isolate described and its labels are
 excluded as unverifiable rather than scored.
 
-### Ford cohort (Figure 3)
-Primary endpoint (pre-registered hard count): ρ = 0.464,
-permutation p = 0.180, 95% CI (−0.168, 0.887) at n = 10 series —
-underpowered; reported as an effect size, not a null result. Design
-sensitivity at n = 10 gives a critical |ρ| of 0.645 and reaches 80%
-power only at a mean sample ρ ≈ 0.75 (Gaussian-copula simulation;
-`data/validation/cohort_power_sensitivity.md`), so the observed
-effect lies below the detectable range and the interval, not the
-p-value, is the result.
-Probabilistic sensitivity (v1.3 measured het-step trans model):
-ρ = 0.596, p = 0.076, CI (0.006, 0.924).
-Post hoc consecutive-pair sensitivity (27 intervals, 10 patients, 17
-intermediate isolates): pooled ρ = 0.372, patient-cluster bootstrap
-95% CI (−0.180, 0.677), within-patient permutation p = 0.282 — same
-direction as the primary, but no stronger once within-patient
-correlation is respected (only 4 patients contribute >1 interval to
-the timing test), and interval timing is mixed (patient 1's rise
-coincides with its MIC rise; patient 14's precedes it).
-Combined v1.6 primary (Ford + the two pre-registered McTaggart series,
-n = 12, `data/validation/cohort_combined_v16.md`): **ρ = 0.053,
-permutation p = 0.873, 95% CI (−0.570, 0.688)** — the independent series
-do not support the hard-count association. PA0188 rose 512-fold in MIC
-with Δunbuffered −1 (Δexpected +0.102; the published endpoint isolate
-carries no nonsynonymous azole-gene mutation, so its resistance enters
-through a route this panel does not count) and PA2062 rose 128-fold
-with Δunbuffered 0 (Δexpected +0.001). Both McTaggart endpoints fall
-below the 95% coverage rule for genome-wide LOH (0.941, 0.896/0.905), so
-their LOH totals are excluded while locus-level calls, which need no
-genome-wide coverage, are retained; excluding the low-coverage series
-reproduces the Ford-only primary exactly (ρ = 0.464). The probabilistic
-sensitivity on the combined cohort is ρ = 0.466, p = 0.129. As the
-pre-registration stated in advance (~32% power at n = 12), this
-combined null is reported as the estimate it is — an interval spanning
-no effect to a strong one — and it falsifies any claim that the
-hard-count thesis has been validated, rather than rescuing it. Leave-one-series-out on the combined primary gives rho in
-[-0.083, 0.322] (`data/validation/cohort_combined_directional.md`): no
-single series carries the sign. A post hoc locus-level look at the two McTaggart series
-(`data/validation/mctaggart_mechanistic.md`) shows why: PA2062's endpoint
-acquired homozygous *ERG3* A255T (AF 1.0, P(no WT) = 1.0) absent from the
-baseline called VCF, but with no FungAMR record --- the Ford acquisition
-route at a locus a database-matched count cannot see; PA0188's matched
-set is unchanged (baseline already homozygous *ERG11* E266D at MIC 0.5),
-consistent with its published absence of a nonsynonymous azole-gene
-mutation. The combined null therefore bounds the *endpoint definition*
-as much as the biology. Across the 12 series, acquisition dominates loss: buffer losses are
-zero in 11 of 12 series (patient 14, with 1 loss, excepted), so
-Δunbuffered is driven mainly by already-unbuffered alleles
-arriving, not by buffered alleles losing their wild-type copy. Three
-independent instances make the same point at single loci: Ford patient
-9's *ERG11* K143R arrived homozygous (buffer losses 0 across a 1024-fold
-MIC rise); Coste DSY348 carries homozygous *ERG11* S405F prospectively
-confirmed after the zygosity rule was written; and McTaggart PA2062's
-endpoint acquired homozygous *ERG3* A255T (P(no WT) = 1.0, novel to
-FungAMR; previous paragraph). Presence and hard-call representations
-report all three simply as present — and, in the same Ford isolates,
-report buffered heterozygous F126L identically to homozygous K143R.
-Separating acquired-unbuffered from buffered acquisition is the
-measurement this library adds, and it is exercised identically by all
-three cohorts.
-Secondary endpoints (Ford-only unless stated; BH), each with its
-bootstrap interval: endpoint unbuffered vs log2 MIC ρ = 0.587 (95% CI
-0.295 to 0.806, adjusted p = 0.0012); het density ρ = −0.748 (95% CI
-−0.962 to −0.142, adjusted p = 0.033); ΔLOH bp ρ = 0.419 (95% CI −0.367
-to 0.915, adjusted p = 0.297) and buffer losses ρ = 0.233 (95% CI −0.116
-to 0.627, adjusted p = 0.700), both null. On the combined 12-series
-cohort the same first endpoint is ρ = 0.418 (95% CI 0.114 to 0.684,
-adjusted p = 0.024). The probabilistic sensitivity is ρ = 0.596 (95% CI
-0.006 to 0.924) Ford-only and ρ = 0.466 (95% CI −0.135 to 0.870) combined.
-
-Because unbuffered variants are a subset of the matched resistance
-variants, that secondary endpoint admits the reading that it detects
-variant burden rather than zygosity; holding the matched count fixed,
-the partial correlation is ρ = 0.474 (Freedman-Lane permutation
-p = 0.0043, **95% CI 0.041 to 0.762** by bootstrap over isolates,
-n = 37), against ρ = 0.394 for the matched count itself. **The interval
-only just excludes zero, and on the combined 12-series cohort it does
-not: ρ = 0.300, 95% CI −0.055 to 0.632, p = 0.074.** The confounder-adjusted
-association is therefore positive and marginal on the Ford isolates and
-not separable from zero once the other series are included, which is a
-weaker statement than the point estimate alone suggests. This sensitivity
-was added after the results were known and is recorded as such in the
-deviations (ANALYSIS_PLAN.md v1.4); it is not in the BH family and does
-not alter the null primary.
-
-Prediction 3: 19/47 resistance loci in LOH vs 10.36 expected
-(ratio 1.84, permutation p = 0.0007, **95% CI 1.060 to 2.848** by
-isolate-cluster bootstrap; 1.834 with CI 1.046 to 2.846 on the combined
-cohort). Loci within an isolate share its LOH landscape and are not
-independent, so the interval resamples whole isolates; a locus-level
-interval would be too narrow. **Its lower bound sits just above 1.0**, so
-the enrichment survives clustering but is not comfortably clear of no
-enrichment. Mixed model (all 37 isolates
-with MICs, intermediates included): log2(MIC)
-coefficient 0.120 (model 95% CI 0.063–0.178; patient-cluster
-bootstrap CI 0.014–0.195); random-slope fit did not improve on the
-intercept model (loglik −25.76 vs −24.98) and is reported as such.
-Patient 42 (MIC 256→256) shows no unbuffered change, as predicted;
-patient 9 (1024-fold MIC rise) acquired an unbuffered ERG11 mutation.
-
-Alt text: Scatter of log2 MIC fold-change against change in
-unbuffered count for ten patients. Hard-count and expected-probabilistic
-deltas agree closely; the no-change control patient sits at the origin,
-while the 1024-fold-rise patient sits at the far right.
-
-### Scott tolerance replication
-
-The frozen per-variant protocol
-(`data/validation/scott_replication_protocol.md`, SHA-256 recorded in
-the output) was executed on all 35 protocol runs (17/17 serial cases
-usable, no missing isolates;
-`data/validation/scott_buffering_replication.md`). The primary
-endpoint, Δ(expected unbuffered count) vs ΔSMG across serial cases,
-is **negative**: rho = −0.593, 95% CI (−0.830, −0.166), permutation
-p = 0.0145 (n = 17 cases). The direction predicted by the buffering
-thesis is positive — a serial isolate that loses its remaining
-wild-type copies at panel loci should gain tolerance — so the frozen
-primary endpoint does not replicate in Scott et al.; it is reported
-as measured, not reinterpreted. The hard-count analogue is
-inestimable (Δhard unbuffered is zero in every case, so the rank
-correlation is undefined), and the remaining secondaries are null
-after Benjamini–Hochberg correction across the three: ΔLOH bp
-rho = 0.090 (95% CI −0.436 to 0.550, p = 0.735, BH p = 0.735) and
-Δheterozygous density rho = −0.167 (95% CI −0.668 to 0.432,
-p = 0.521, BH p = 0.735). The isolate-120 truth case passes exactly
-as pre-specified: mycoamr reports *ERG251* W145\* as heterozygous
-with zero matched FungAMR records (panel-novel) and
-P(no wild-type copy) ≈ 0 (1.5e-07); the same isolate also carries a
-homozygous *ERG251* R310Q call (P(no WT) ≈ 1.0), reported
-descriptively. Tolerance (SMG) is analysed separately from the Ford
-MIC endpoint throughout; nothing is pooled, and MIC does not vary in
-this cohort (100/101 at 0.5 mg/L), so no MIC replication is attempted
-or claimed. The other 66 manifest isolates were called as a
-separate full-cohort resource under a recorded deviation
-(`data/validation/ANALYSIS_DEVIATIONS.md`, 2026-12-17): 64/66
-complete (two ENA fetch failures); they do not enter these numbers.
-
-### LOH atlas
+### LOH atlas (Figure 3)
 The merged atlas comprises 90 logged runs, 81 usable at ≥90% genome
 coverage (partition A 42/45, partition B 39/45; 3 and 6 excluded,
 respectively), with 115,103 merged window rows. Descriptively, 1,432
@@ -785,6 +649,142 @@ recurrent windows and 3.8% median rate quoted above are the figures
 summary hold 1,405 and 3.7% after it (1,432 − 27 = 1,405); the
 panel-overlap count of 21 is unchanged, all 21 panel windows having been
 retained.
+
+### Ford cohort (Figure 4)
+Primary endpoint (pre-registered hard count): ρ = 0.464,
+permutation p = 0.180, 95% CI (−0.168, 0.887) at n = 10 series —
+underpowered; reported as an effect size, not a null result. Design
+sensitivity at n = 10 gives a critical |ρ| of 0.645 and reaches 80%
+power only at a mean sample ρ ≈ 0.75 (Gaussian-copula simulation;
+`data/validation/cohort_power_sensitivity.md`), so the observed
+effect lies below the detectable range and the interval, not the
+p-value, is the result.
+Probabilistic sensitivity (v1.3 measured het-step trans model):
+ρ = 0.596, p = 0.076, CI (0.006, 0.924).
+Post hoc consecutive-pair sensitivity (27 intervals, 10 patients, 17
+intermediate isolates): pooled ρ = 0.372, patient-cluster bootstrap
+95% CI (−0.180, 0.677), within-patient permutation p = 0.282 — same
+direction as the primary, but no stronger once within-patient
+correlation is respected (only 4 patients contribute >1 interval to
+the timing test), and interval timing is mixed (patient 1's rise
+coincides with its MIC rise; patient 14's precedes it).
+Combined v1.6 primary (Ford + the two pre-registered McTaggart series,
+n = 12, `data/validation/cohort_combined_v16.md`): **ρ = 0.053,
+permutation p = 0.873, 95% CI (−0.570, 0.688)** — the independent series
+do not support the hard-count association. PA0188 rose 512-fold in MIC
+with Δunbuffered −1 (Δexpected +0.102; the published endpoint isolate
+carries no nonsynonymous azole-gene mutation, so its resistance enters
+through a route this panel does not count) and PA2062 rose 128-fold
+with Δunbuffered 0 (Δexpected +0.001). Both McTaggart endpoints fall
+below the 95% coverage rule for genome-wide LOH (0.941, 0.896/0.905), so
+their LOH totals are excluded while locus-level calls, which need no
+genome-wide coverage, are retained; excluding the low-coverage series
+reproduces the Ford-only primary exactly (ρ = 0.464). The probabilistic
+sensitivity on the combined cohort is ρ = 0.466, p = 0.129. As the
+pre-registration stated in advance (~32% power at n = 12), this
+combined null is reported as the estimate it is — an interval spanning
+no effect to a strong one — and it falsifies any claim that the
+hard-count thesis has been validated, rather than rescuing it. Leave-one-series-out on the combined primary gives rho in
+[-0.083, 0.322] (`data/validation/cohort_combined_directional.md`): no
+single series carries the sign. A post hoc locus-level look at the two McTaggart series
+(`data/validation/mctaggart_mechanistic.md`) shows why: PA2062's endpoint
+acquired homozygous *ERG3* A255T (AF 1.0, P(no WT) = 1.0) absent from the
+baseline called VCF, but with no FungAMR record --- the Ford acquisition
+route at a locus a database-matched count cannot see; PA0188's matched
+set is unchanged (baseline already homozygous *ERG11* E266D at MIC 0.5),
+consistent with its published absence of a nonsynonymous azole-gene
+mutation. The combined null therefore bounds the *endpoint definition*
+as much as the biology. Across the 12 series, acquisition dominates loss: buffer losses are
+zero in 11 of 12 series (patient 14, with 1 loss, excepted), so
+Δunbuffered is driven mainly by already-unbuffered alleles
+arriving, not by buffered alleles losing their wild-type copy. Three
+independent instances make the same point at single loci: Ford patient
+9's *ERG11* K143R arrived homozygous (buffer losses 0 across a 1024-fold
+MIC rise); Coste DSY348 carries homozygous *ERG11* S405F prospectively
+confirmed after the zygosity rule was written; and McTaggart PA2062's
+endpoint acquired homozygous *ERG3* A255T (P(no WT) = 1.0, novel to
+FungAMR; previous paragraph). Presence and hard-call representations
+report all three simply as present — and, in the same Ford isolates,
+report buffered heterozygous F126L identically to homozygous K143R.
+Separating acquired-unbuffered from buffered acquisition is the
+measurement this library adds, and it is exercised identically by all
+three cohorts.
+Secondary endpoints (Ford-only unless stated; BH), each with its
+bootstrap interval: endpoint unbuffered vs log2 MIC ρ = 0.587 (95% CI
+0.295 to 0.806, adjusted p = 0.0012); het density ρ = −0.748 (95% CI
+−0.962 to −0.142, adjusted p = 0.033); ΔLOH bp ρ = 0.419 (95% CI −0.367
+to 0.915, adjusted p = 0.297) and buffer losses ρ = 0.233 (95% CI −0.116
+to 0.627, adjusted p = 0.700), both null. On the combined 12-series
+cohort the same first endpoint is ρ = 0.418 (95% CI 0.114 to 0.684,
+adjusted p = 0.024). The probabilistic sensitivity is ρ = 0.596 (95% CI
+0.006 to 0.924) Ford-only and ρ = 0.466 (95% CI −0.135 to 0.870) combined.
+
+Because unbuffered variants are a subset of the matched resistance
+variants, that secondary endpoint admits the reading that it detects
+variant burden rather than zygosity; holding the matched count fixed,
+the partial correlation is ρ = 0.474 (Freedman-Lane permutation
+p = 0.0043, **95% CI 0.041 to 0.762** by bootstrap over isolates,
+n = 37), against ρ = 0.394 for the matched count itself. **The interval
+only just excludes zero, and on the combined 12-series cohort it does
+not: ρ = 0.300, 95% CI −0.055 to 0.632, p = 0.074.** The confounder-adjusted
+association is therefore positive and marginal on the Ford isolates and
+not separable from zero once the other series are included, which is a
+weaker statement than the point estimate alone suggests. This sensitivity
+was added after the results were known and is recorded as such in the
+deviations (ANALYSIS_PLAN.md v1.4); it is not in the BH family and does
+not alter the null primary.
+
+Prediction 3: 19/47 resistance loci in LOH vs 10.36 expected
+(ratio 1.84, permutation p = 0.0007, **95% CI 1.060 to 2.848** by
+isolate-cluster bootstrap; 1.834 with CI 1.046 to 2.846 on the combined
+cohort). Loci within an isolate share its LOH landscape and are not
+independent, so the interval resamples whole isolates; a locus-level
+interval would be too narrow. **Its lower bound sits just above 1.0**, so
+the enrichment survives clustering but is not comfortably clear of no
+enrichment. Mixed model (all 37 isolates
+with MICs, intermediates included): log2(MIC)
+coefficient 0.120 (model 95% CI 0.063–0.178; patient-cluster
+bootstrap CI 0.014–0.195); random-slope fit did not improve on the
+intercept model (loglik −25.76 vs −24.98) and is reported as such.
+Patient 42 (MIC 256→256) shows no unbuffered change, as predicted;
+patient 9 (1024-fold MIC rise) acquired an unbuffered ERG11 mutation.
+
+Alt text: Scatter of log2 MIC fold-change against change in
+unbuffered count for ten patients. Hard-count and expected-probabilistic
+deltas agree closely; the no-change control patient sits at the origin,
+while the 1024-fold-rise patient sits at the far right.
+
+### Scott tolerance replication
+
+The frozen per-variant protocol
+(`data/validation/scott_replication_protocol.md`, SHA-256 recorded in
+the output) was executed on all 35 protocol runs (17/17 serial cases
+usable, no missing isolates;
+`data/validation/scott_buffering_replication.md`). The primary
+endpoint, Δ(expected unbuffered count) vs ΔSMG across serial cases,
+is **negative**: rho = −0.593, 95% CI (−0.830, −0.166), permutation
+p = 0.0145 (n = 17 cases). The direction predicted by the buffering
+thesis is positive — a serial isolate that loses its remaining
+wild-type copies at panel loci should gain tolerance — so the frozen
+primary endpoint does not replicate in Scott et al.; it is reported
+as measured, not reinterpreted. The hard-count analogue is
+inestimable (Δhard unbuffered is zero in every case, so the rank
+correlation is undefined), and the remaining secondaries are null
+after Benjamini–Hochberg correction across the three: ΔLOH bp
+rho = 0.090 (95% CI −0.436 to 0.550, p = 0.735, BH p = 0.735) and
+Δheterozygous density rho = −0.167 (95% CI −0.668 to 0.432,
+p = 0.521, BH p = 0.735). The isolate-120 truth case passes exactly
+as pre-specified: mycoamr reports *ERG251* W145\* as heterozygous
+with zero matched FungAMR records (panel-novel) and
+P(no wild-type copy) ≈ 0 (1.5e-07); the same isolate also carries a
+homozygous *ERG251* R310Q call (P(no WT) ≈ 1.0), reported
+descriptively. Tolerance (SMG) is analysed separately from the Ford
+MIC endpoint throughout; nothing is pooled, and MIC does not vary in
+this cohort (100/101 at 0.5 mg/L), so no MIC replication is attempted
+or claimed. The other 66 manifest isolates were called as a
+separate full-cohort resource under a recorded deviation
+(`data/validation/ANALYSIS_DEVIATIONS.md`, 2026-12-17): 64/66
+complete (two ENA fetch failures); they do not enter these numbers.
 
 ### Evidence strength and the surviving wild-type copy (post hoc)
 
