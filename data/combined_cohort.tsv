@@ -1,0 +1,47 @@
+run_accession	ena_strain_label	isolate	patient	fluconazole_mic_ug_ml	mic_source	isolate_mapping	caution	library_layout	base_count	cohort
+SRR1548194	TWTC1	1	1	0.25	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	2130145146	ford2015
+SRR1548196	TWTC2	2	1	1	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1292530128	ford2015
+SRR1548199	TWTC4	4	1	3	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1500729710	ford2015
+SRR1548200	TWTC6	6	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1902633354	ford2015
+SRR1548320	TWTC11	11	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	999543268	ford2015
+SRR1548198	TWTC3	3	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1715769214	ford2015
+SRR1548201	TWTC5	5	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	2068942984	ford2015
+SRR1548207	TWTC8	8	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	2098634762	ford2015
+SRR1548333	TWTC12	12	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1846529672	ford2015
+SRR1548209	TWTC9	9	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	2244546028	ford2015
+SRR1548205	TWTC7	7	1	4	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1527425020	ford2015
+SRR1554081	TWTC14	14	1	24	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1829606516	ford2015
+SRR1554082	TWTC15	15	1	24	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number	mic_drug_unstated_clotrimazole_treated	PAIRED	2262538774	ford2015
+SRR1553997	TWTC13	13	1	32	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	2229122318	ford2015
+SRR1554083	TWTC16	16	1	96	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1622217560	ford2015
+SRR1554088	TWTC17	17	1	96	Ford 2015 Table 1 (PMC4383195)	inferred_twtc_to_strain_number		PAIRED	1850028918	ford2015
+SRR1542419	412	412	7	0.25	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1759176388	ford2015
+SRR1544065	2307	2307	7	0.75	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1819438442	ford2015
+SRR1554178	2823	2823	9			ena_strain_field		PAIRED	5336768088	ford2015
+SRR1542425	1002	1002	9	0.125	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	3518331970	ford2015
+SRR1544621	3795	3795	9	128	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1404007262	ford2015
+SRR1554292	2440	2440	14	1.5	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1560135082	ford2015
+SRR1554184	580	580	14	1.5	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1485892204	ford2015
+SRR1554289	2501	2501	14	96	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1765507674	ford2015
+SRR1554174	945	945	15	4	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	2079695444	ford2015
+SRR1554177	1619	1619	15	64	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	2041990326	ford2015
+SRR1554304	3281	3281	16			ena_strain_field		PAIRED	1447064976	ford2015
+SRR1544076	3184	3184	16			ena_strain_field		PAIRED	1867233662	ford2015
+SRR1554297	3107	3107	16	4	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1854487866	ford2015
+SRR1554302	3120	3120	16	96	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1963643616	ford2015
+SRR1554300	3119	3119	16	96	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1678161662	ford2015
+SRR1554310	5106	5106	30	0.5	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1663118924	ford2015
+SRR1554308	5108	5108	30	0.75	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1578435474	ford2015
+SRR1542939	1691	1691	42			ena_strain_field		PAIRED	2229328762	ford2015
+SRR1544616	3733	3733	42	256	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1746884688	ford2015
+SRR1544598	3731	3731	42	256	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	2165039434	ford2015
+SRR1554287	1649	1649	43	0.125	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1974098530	ford2015
+SRR1554296	3034	3034	43	0.75	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1747304040	ford2015
+SRR1544628	3917	3917	59	2	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	2176520104	ford2015
+SRR1544681	4617	4617	59	64	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	1539533304	ford2015
+SRR1544691	4639	4639	59	128	Ford 2015 Table 1 (PMC4383195)	ena_strain_field		PAIRED	2572287190	ford2015
+SRR1554307	4018	4018	64			ena_strain_field		PAIRED	2031992336	ford2015
+SRR11235432	SP0206	SP0206	PA0188	0.5	McTaggart 2020 Table 4 (verified by direct read)	ena_sample_alias_to_specimen_id				mctaggart2020
+SRR11235431	SP0369	SP0369	PA0188	256	McTaggart 2020 Table 4 (verified by direct read)	ena_sample_alias_to_specimen_id	mic_reported_as_>=256_censored_needs_a_stated_rule			mctaggart2020
+SRR11235420	SP2512	SP2512	PA2062	2	McTaggart 2020 Table 4 (verified by direct read)	ena_sample_alias_to_specimen_id				mctaggart2020
+SRR11235415	SP2683	SP2683	PA2062	256	McTaggart 2020 Table 4 (verified by direct read)	ena_sample_alias_to_specimen_id				mctaggart2020
