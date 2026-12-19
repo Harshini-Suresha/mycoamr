@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T00:25:28+00:00",
-  "plan_sha256": "618fa4066a379d734897f014d94c8695cf41c32469bea363076a4c8e586b7f9d",
+  "generated": "2026-12-19T00:03:55+00:00",
+  "plan_sha256": "1635a91b254c8280d28d3548bdfec8fad7165c4692527039a82ac2da7d199faf",
   "manifest": "data/combined_cohort.tsv",
   "results": [
     "data/validation/kaggle_batch1/vcf",
@@ -115,7 +115,7 @@
       "endpoint_loh_hmm_false_bp": 1946.312698404718,
       "baseline_coverage": 0.9935119955896189,
       "endpoint_coverage": 0.9928118461917403,
-      "buffer_losses": 2,
+      "buffer_losses": 0,
       "baseline_het_per_mb": 6236.645525017619,
       "endpoint_het_per_mb": 5570.80394922426,
       "het_density_delta": -665.841575793359
@@ -480,14 +480,14 @@
     },
     "buffer_losses_vs_log2_fold": {
       "n": 12,
-      "rho": -0.04577241328138441,
-      "p": 0.8731126887311269,
+      "rho": 0.08749572785196143,
+      "p": 0.9205079492050795,
       "ci": [
-        -0.5025197412701017,
-        0.38573286937609974
+        -0.22727272727272727,
+        0.43768810953240855
       ],
       "note": "",
-      "p_bh": 0.8731126887311269
+      "p_bh": 0.9205079492050795
     },
     "loh_bp_vs_log2_fold": {
       "n": 10,
@@ -557,6 +557,11 @@
       "rho_matched_vs_mic": 0.346615559124825,
       "rho_unbuffered_vs_matched": 0.5079121180234336,
       "partial_rho": 0.2996625946288123,
+      "partial_ci": [
+        -0.05514389504563278,
+        0.6319916721832187
+      ],
+      "partial_ci_method": "bootstrap over isolates, 10,000 resamples, seed 20261218",
       "partial_p": 0.0735926407359264,
       "matched_values": [
         0,
@@ -976,7 +981,7 @@
           "after_expected_unbuffered": 2.000612091042189,
           "expected_unbuffered_delta": 1.287261722185202,
           "loh_delta_bp": 780000,
-          "buffer_losses": 2
+          "buffer_losses": 0
         },
         {
           "patient": "16",
@@ -1252,6 +1257,17 @@
     "observed": 19,
     "expected": 10.360082146722227,
     "ratio": 1.8343309519212203,
+    "ratio_ci": {
+      "ci": [
+        1.0455607037991035,
+        2.845749858830947
+      ],
+      "ratio_analytic": 1.8339622920858123,
+      "resamples": 10000,
+      "seed": 20261218,
+      "clustered_by": "isolate",
+      "note": "isolate-cluster bootstrap; loci within an isolate are not independent, and a locus-level interval would be too narrow"
+    },
     "p": 0.0008999100089991,
     "skipped": 0,
     "rows": [

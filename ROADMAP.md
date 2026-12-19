@@ -283,7 +283,19 @@ inspected, but was not prospectively preregistered.
       held-out replication, not external population validation. Done
       2026-12-15 on the merged 90-run atlas: 590 of 814 A-discovery
       candidates replicate in B (72.5%, `data/validation/atlas_holdout_ab.md`).
-- [ ] Report effect sizes and confidence intervals for biological associations.
+- [x] Report effect sizes and confidence intervals for biological
+      associations. Done 2026-12-19. Most intervals already existed in the
+      cohort JSON and were simply not quoted; they are now in the
+      manuscript. Two were genuinely missing and are computed in the
+      source rather than a side script: the partial correlation
+      (`cohort/report.py`, bootstrap over isolates) and the prediction-3
+      enrichment ratio (`cohort/enrichment.py`, isolate-cluster bootstrap,
+      because loci within an isolate share its LOH landscape). Both are now
+      in the Markdown report as well as the JSON. They qualify the claims:
+      the partial rho's interval only just excludes zero on Ford
+      (0.041-0.762) and does not exclude it on the combined cohort
+      (-0.055-0.632), and the enrichment ratio's lower bound sits just
+      above 1.0 (1.060-2.848).
 - [x] Report a model-conditional, post hoc minimum detectable effect for the
       null cohort analysis; it is not observed power and does not change the
       pre-registered endpoint or test.

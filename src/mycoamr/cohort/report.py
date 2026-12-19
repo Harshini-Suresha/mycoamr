@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+import random
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -366,6 +367,31 @@ def _confounder_sensitivity(
     matched = [r[3] for r in rows]
 
     partial = partial_spearman(unbuffered, log2_mic, matched)
+
+    # Interval for the partial rho. The p-value is a Freedman-Lane
+    # permutation, which tests the null but gives no interval, so the
+    # effect size was previously reported without one. Resampling is over
+    # isolates, the unit the triples are measured on.
+    partial_ci: list[float] | None = None
+    if len(rows) >= 3:
+        rng = random.Random(20261218)
+        draws: list[float] = []
+        for _ in range(10000):
+            picked = [rng.randrange(len(rows)) for _ in range(len(rows))]
+            value = partial_spearman(
+                [unbuffered[i] for i in picked],
+                [log2_mic[i] for i in picked],
+                [matched[i] for i in picked],
+            )
+            if value is not None and not math.isnan(value):
+                draws.append(value)
+        if draws:
+            draws.sort()
+            partial_ci = [
+                draws[int(0.025 * len(draws))],
+                draws[min(len(draws) - 1, int(0.975 * len(draws)))],
+            ]
+
     return {
         "label": "post hoc sensitivity — not pre-registered",
         "endpoint": (
@@ -377,6 +403,10 @@ def _confounder_sensitivity(
         "rho_matched_vs_mic": _nan_to_none(spearman(matched, log2_mic)),
         "rho_unbuffered_vs_matched": _nan_to_none(spearman(unbuffered, matched)),
         "partial_rho": partial,
+        "partial_ci": partial_ci,
+        "partial_ci_method": (
+            "bootstrap over isolates, 10,000 resamples, seed 20261218"
+        ),
         "partial_p": partial_permutation_p(unbuffered, log2_mic, matched),
         "matched_values": sorted({int(m) for m in matched}),
         "unbuffered_values": sorted({int(u) for u in unbuffered}),
@@ -891,6 +921,13 @@ def render_markdown(report: dict[str, Any]) -> str:
             (
                 f"- partial permutation p (Freedman-Lane) = "
                 f"{_fmt(confounder['partial_p'], 4)}"
+                + (
+                    f"; 95% CI ({_fmt(confounder['partial_ci'][0])}, "
+                    f"{_fmt(confounder['partial_ci'][1])}) "
+                    f"[{confounder.get('partial_ci_method', '')}]"
+                    if confounder.get("partial_ci")
+                    else "; no interval"
+                )
             ),
             (
                 f"- matched counts observed: {confounder['matched_values']}; "
@@ -983,7 +1020,14 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"resistance loci: {prediction3['loci']}"),
             (f"- Loci in LOH: {prediction3['observed']}; "
             f"matched-null expected: {_fmt(prediction3['expected'])}; "
-            f"ratio: {_fmt(prediction3['ratio'])}"),
+            f"ratio: {_fmt(prediction3['ratio'])}"
+            + (
+                f"; 95% CI ({_fmt(prediction3['ratio_ci']['ci'][0])}, "
+                f"{_fmt(prediction3['ratio_ci']['ci'][1])}) "
+                f"({prediction3['ratio_ci'].get('note', '')})"
+                if (prediction3.get("ratio_ci") or {}).get("ci")
+                else "; no interval"
+            )),
             (f"- One-sided permutation p = {_fmt(prediction3['p'], 4)} "
             f"({prediction3['permutations']:,} permutations, "
             f"seed {prediction3['seed']})"),

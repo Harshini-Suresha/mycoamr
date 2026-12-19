@@ -122,6 +122,64 @@ def _row_dict(row: LocusRow) -> dict[str, Any]:
     }
 
 
+
+def _ratio_cluster_ci(
+    rows: list[LocusRow],
+    *,
+    resamples: int = 10000,
+    seed: int = 20261218,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Confidence interval for the enrichment ratio, clustered by isolate.
+
+    Loci are not independent: several sit in one isolate and share its LOH
+    landscape, so resampling loci would understate the interval. Whole
+    isolates are resampled instead, as the patient-cluster bootstrap does
+    for the serial endpoints.
+
+    The point estimate here divides by the *analytic* expectation summed
+    over the resampled isolates, not by the permutation null mean used for
+    the headline ratio, because the null mean is not defined per isolate.
+    The two differ in the third decimal; ``ratio_analytic`` is reported so
+    the interval can be read against a matching point estimate rather than
+    against a slightly different one.
+    """
+    usable = [r for r in rows if r.expected is not None and r.loci]
+    if len(usable) < 3:
+        return {
+            "ci": None,
+            "note": "fewer than 3 assayable isolates; no interval",
+        }
+    observed = sum(r.in_loh for r in usable)
+    expected = sum(float(r.expected or 0.0) for r in usable)
+    if expected <= 0:
+        return {"ci": None, "note": "zero expectation; no interval"}
+
+    rng = random.Random(seed)
+    ratios: list[float] = []
+    for _ in range(resamples):
+        picked = [usable[rng.randrange(len(usable))] for _ in range(len(usable))]
+        exp = sum(float(r.expected or 0.0) for r in picked)
+        if exp > 0:
+            ratios.append(sum(r.in_loh for r in picked) / exp)
+    if not ratios:
+        return {"ci": None, "note": "no usable resamples"}
+    ratios.sort()
+    lo = ratios[int((alpha / 2) * len(ratios))]
+    hi = ratios[min(len(ratios) - 1, int((1 - alpha / 2) * len(ratios)))]
+    return {
+        "ci": [lo, hi],
+        "ratio_analytic": observed / expected,
+        "resamples": len(ratios),
+        "seed": seed,
+        "clustered_by": "isolate",
+        "note": (
+            "isolate-cluster bootstrap; loci within an isolate are not "
+            "independent, and a locus-level interval would be too narrow"
+        ),
+    }
+
+
 def enrichment(
     analyses: dict[str, SampleAnalysis],
     isolates: list[Isolate],
@@ -231,6 +289,7 @@ def enrichment(
         "observed": observed_total,
         "expected": expected_total,
         "ratio": ratio,
+        "ratio_ci": _ratio_cluster_ci(rows),
         "p": p_value,
         "skipped": skipped_loci,
         "rows": [_row_dict(row) for row in rows],

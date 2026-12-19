@@ -1,9 +1,9 @@
 # Cohort analysis
 
-- Generated: 2026-12-16T00:25:28+00:00
+- Generated: 2026-12-19T00:03:55+00:00
 - Isolates expected/analysed: 46/46
 - Coverage rule: >= 95% of 14,282,666 bp
-- Analysis plan SHA-256: 618fa4066a379d734897f014d94c8695cf41c32469bea363076a4c8e586b7f9d
+- Analysis plan SHA-256: 1635a91b254c8280d28d3548bdfec8fad7165c4692527039a82ac2da7d199faf
 
 ## Series (pre-registered endpoints)
 
@@ -11,7 +11,7 @@
 |---|---|---:|---|---:|---:|---:|---:|---:|---|
 | 1 | SRR1548194 (1) | 0.250 | SRR1554088 (17) | 96.000 | 384.00 | 1 | 820000 | 0 |  |
 | 14 | SRR1554184 (580) | 1.500 | SRR1554289 (2501) | 96.000 | 64.00 | 1 | 630000 | 1 |  |
-| 15 | SRR1554174 (945) | 4.000 | SRR1554177 (1619) | 64.000 | 16.00 | 2 | 780000 | 2 |  |
+| 15 | SRR1554174 (945) | 4.000 | SRR1554177 (1619) | 64.000 | 16.00 | 2 | 780000 | 0 |  |
 | 16 | SRR1554297 (3107) | 4.000 | SRR1554302 (3120) | 96.000 | 24.00 | 0 | 1620000 | 0 |  |
 | 30 | SRR1554310 (5106) | 0.500 | SRR1554308 (5108) | 0.750 | 1.50 | 1 | 2790000 | 0 |  |
 | 42 | SRR1544598 (3731) | 256.000 | SRR1544616 (3733) | 256.000 | 1.00 | 0 | -50000 | 0 |  |
@@ -45,7 +45,7 @@ _Descriptive only. P*(rho* > 0) is the share of bootstrap resamples landing abov
 | endpoint | n | rho | 95% CI | p | BH-adjusted p |
 |---|---:|---:|---|---:|---:|
 | endpoint_unbuffered_vs_log2_mic | 41 | 0.418 | (0.11429492922424586, 0.683825435468972) | 0.0061 | 0.0244 |
-| buffer_losses_vs_log2_fold | 12 | -0.046 | (-0.5025197412701017, 0.38573286937609974) | 0.8731 | 0.8731 |
+| buffer_losses_vs_log2_fold | 12 | 0.087 | (-0.22727272727272727, 0.43768810953240855) | 0.9205 | 0.9205 |
 | loh_bp_vs_log2_fold | 10 | 0.419 | (-0.3670886075949367, 0.9148674680391871) | 0.2231 | 0.2974 |
 | het_density_vs_log2_fold | 12 | -0.441 | (-0.8494623655913979, 0.2903225806451613) | 0.1530 | 0.2974 |
 
@@ -83,7 +83,7 @@ _Per-variant P(no wild-type copy) from mycoamr.zygosity.buffering, summed per is
 | unbuffered vs matched count | 0.508 |
 | **partial: unbuffered vs log2 MIC, matched held fixed** | **0.300** |
 
-- partial permutation p (Freedman-Lane) = 0.0736
+- partial permutation p (Freedman-Lane) = 0.0736; 95% CI (-0.055, 0.632) [bootstrap over isolates, 10,000 resamples, seed 20261218]
 - matched counts observed: [0, 1, 2, 3]; unbuffered counts: [0, 1, 2]
 
 _Unbuffered variants are a subset of matched resistance variants, so the two necessarily correlate; the partial rho asks whether zygosity carries MIC information beyond the count carried. Permutation is Freedman-Lane: only the part of log2 MIC that the matched count does not explain is shuffled, so the confounder's own association with the MIC is preserved in every permutation. Counts are small integers with heavy ties, so the partial correlation is approximate. Post hoc, added after the results existed; not part of the BH family, and it does not change the primary endpoint._
@@ -116,7 +116,7 @@ _Unbuffered variants are a subset of matched resistance variants, so the two nec
 | 1 | 14 | 16 (96.000) | 17 (96.000) | 0.00 | 0 | 0 |
 | 14 | 0 | 580 (1.500) | 2440 (1.500) | 0.00 | 1 | 1 |
 | 14 | 1 | 2440 (1.500) | 2501 (96.000) | 6.00 | 0 | 0 |
-| 15 | 0 | 945 (4.000) | 1619 (64.000) | 4.00 | 2 | 2 |
+| 15 | 0 | 945 (4.000) | 1619 (64.000) | 4.00 | 2 | 0 |
 | 16 | 0 | 3107 (4.000) | 3119 (96.000) | 4.58 | 0 | 0 |
 | 16 | 1 | 3119 (96.000) | 3120 (96.000) | 0.00 | 0 | 0 |
 | 30 | 0 | 5106 (0.500) | 5108 (0.750) | 0.58 | 1 | 0 |
@@ -151,7 +151,7 @@ _The coverage-aware HMM separates windows that were sequenced from windows that 
 ## Prediction 3: LOH at resistance loci (pre-registered extension)
 
 - Assayable isolates: 30; resistance loci: 50
-- Loci in LOH: 19; matched-null expected: 10.360; ratio: 1.834
+- Loci in LOH: 19; matched-null expected: 10.360; ratio: 1.834; 95% CI (1.046, 2.846) (isolate-cluster bootstrap; loci within an isolate are not independent, and a locus-level interval would be too narrow)
 - One-sided permutation p = 0.0009 (10,000 permutations, seed 20261211)
 
 | run | patient | loci | in LOH | expected | ratio | skipped |

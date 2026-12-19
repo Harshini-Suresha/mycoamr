@@ -57,9 +57,10 @@ McTaggart 2020 series, 12 series) and LOH atlases (a frozen 90-run
 held-out atlas and a 94-run descriptive expansion) are reported
 with their uncertainty. The pre-registered cross-sectional endpoints are
 positive and survive multiplicity correction — unbuffered variant count
-against log2 MIC rho = 0.587 (adjusted p = 0.0012), and resistance loci
+against log2 MIC rho = 0.587 (95% CI 0.295 to 0.806, adjusted
+p = 0.0012), and resistance loci
 falling in LOH tracts 1.84-fold above expectation (19/47 vs 10.36,
-permutation p = 0.0007) — whereas the serial-change primary endpoint is
+permutation p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the serial-change primary endpoint is
 null at n = 12 (rho = 0.053) exactly as its ~32% pre-registered power
 anticipated. We show by systematic archive survey that this serial
 endpoint cannot be powered from public data at all, and report it as a
@@ -513,18 +514,39 @@ report buffered heterozygous F126L identically to homozygous K143R.
 Separating acquired-unbuffered from buffered acquisition is the
 measurement this library adds, and it is exercised identically by all
 three cohorts.
-Secondary endpoints (Ford-only unless stated; BH): endpoint unbuffered vs log2 MIC ρ = 0.587
-(adjusted p = 0.0012); het density ρ = −0.748 (adjusted p = 0.033).
+Secondary endpoints (Ford-only unless stated; BH), each with its
+bootstrap interval: endpoint unbuffered vs log2 MIC ρ = 0.587 (95% CI
+0.295 to 0.806, adjusted p = 0.0012); het density ρ = −0.748 (95% CI
+−0.962 to −0.142, adjusted p = 0.033); ΔLOH bp ρ = 0.419 (95% CI −0.367
+to 0.915, adjusted p = 0.297) and buffer losses ρ = 0.233 (95% CI −0.116
+to 0.627, adjusted p = 0.700), both null. On the combined 12-series
+cohort the same first endpoint is ρ = 0.418 (95% CI 0.114 to 0.684,
+adjusted p = 0.024). The probabilistic sensitivity is ρ = 0.596 (95% CI
+0.006 to 0.924) Ford-only and ρ = 0.466 (95% CI −0.135 to 0.870) combined.
+
 Because unbuffered variants are a subset of the matched resistance
 variants, that secondary endpoint admits the reading that it detects
 variant burden rather than zygosity; holding the matched count fixed,
 the partial correlation is ρ = 0.474 (Freedman-Lane permutation
-p = 0.0043, n = 37), against ρ = 0.394 for the matched count itself.
-This sensitivity was added after the results were known and is recorded
-as such in the deviations (ANALYSIS_PLAN.md v1.4); it is not in the BH
-family and does not alter the null primary.
+p = 0.0043, **95% CI 0.041 to 0.762** by bootstrap over isolates,
+n = 37), against ρ = 0.394 for the matched count itself. **The interval
+only just excludes zero, and on the combined 12-series cohort it does
+not: ρ = 0.300, 95% CI −0.055 to 0.632, p = 0.074.** The confounder-adjusted
+association is therefore positive and marginal on the Ford isolates and
+not separable from zero once the other series are included, which is a
+weaker statement than the point estimate alone suggests. This sensitivity
+was added after the results were known and is recorded as such in the
+deviations (ANALYSIS_PLAN.md v1.4); it is not in the BH family and does
+not alter the null primary.
+
 Prediction 3: 19/47 resistance loci in LOH vs 10.36 expected
-(ratio 1.84, permutation p = 0.0007). Mixed model (all 37 isolates
+(ratio 1.84, permutation p = 0.0007, **95% CI 1.060 to 2.848** by
+isolate-cluster bootstrap; 1.834 with CI 1.046 to 2.846 on the combined
+cohort). Loci within an isolate share its LOH landscape and are not
+independent, so the interval resamples whole isolates; a locus-level
+interval would be too narrow. **Its lower bound sits just above 1.0**, so
+the enrichment survives clustering but is not comfortably clear of no
+enrichment. Mixed model (all 37 isolates
 with MICs, intermediates included): log2(MIC)
 coefficient 0.120 (model 95% CI 0.063–0.178; patient-cluster
 bootstrap CI 0.014–0.195); random-slope fit did not improve on the
