@@ -1063,6 +1063,19 @@ resistance-variant count against log2 fluconazole MIC, Spearman, with the
 isolate-cluster bootstrap. A failure to replicate is a reportable result and
 will be reported; this registration exists so that it is.
 
+**Amendment, 2026-12-19, before any read was downloaded.** The primary frame
+of "the 50" is not recoverable: Table S1, now extracted and committed as
+`data/keighley2022_ctropicalis_mic.tsv`, names no survey, only a jurisdiction
+and a year. The primary frame is therefore the 52 Australian isolates
+isolated in 2001-2004 or 2014-2015, labelled a reconstruction wherever it is
+reported. Registered here and reasoned through in
+`data/validation/ANALYSIS_DEVIATIONS.md` (2026-12-19), which also records the
+more serious thing the extraction revealed: 45 of those 52 sit at an MIC of
+0.5 to 2 mg/L and only three are resistant, because the spread this cohort
+was chosen for lives in the enriched isolates the primary analysis excludes.
+The registered frames are unchanged; the limitation is now on record rather
+than discovered after a null.
+
 **What has not been done.** No read has been downloaded, no variant called
 and no endpoint computed. This section registers a cohort and a plan, not a
 finding, and no claim about replication may be cited from it.

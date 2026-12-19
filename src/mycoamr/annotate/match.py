@@ -543,8 +543,16 @@ def annotate(
         panel_names = panel.names() if panel is not None else frozenset()
         genes_of_interest = frozenset(panel_names | index.genes)
 
+    # Case-insensitively, because panels and FungAMR disagree on casing and a
+    # set difference over raw strings would call a described gene "panel-only".
+    # The C. tropicalis panel says ERG3 while FungAMR says Erg3, so the plain
+    # difference reported five described genes as absent from the database --
+    # the same class of silent name mismatch as the FCA1/FCY1 phase bug.
+    _db_genes_upper = {g.upper() for g in index.genes}
     panel_only = (
-        panel.names() - index.genes if panel is not None else frozenset()
+        frozenset(g for g in panel.names() if g.upper() not in _db_genes_upper)
+        if panel is not None
+        else frozenset()
     )
     ploidy = panel.ploidy if panel is not None else 2
     loh = loh if loh is not None else LOHMap.unassessed()

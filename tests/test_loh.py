@@ -180,10 +180,17 @@ class TestHaploidPanels:
         assert panel.ploidy == 1
         assert panel.is_haploid
 
-    def test_candida_albicans_remains_the_only_diploid(self):
-        """Which is why the diploid case is the underserved one."""
-        diploid = [p for p in PANELS.values() if not p.is_haploid]
-        assert diploid == [CANDIDA_ALBICANS]
+    def test_the_diploids_are_the_two_candida_panels(self):
+        """Which is why the diploid case is the underserved one.
+
+        *C. albicans* was the only one until the *C. tropicalis* panel was
+        added for the cross-sectional replication (ANALYSIS_PLAN.md v1.13).
+        Both are obligate diploids; the other three panels are haploid, so
+        every mechanism below is still a minority of the shipped set.
+        """
+        diploid = {p.species for p in PANELS.values() if not p.is_haploid}
+        assert diploid == {"Candida albicans", "Candida tropicalis"}
+        assert CANDIDA_ALBICANS.ploidy == 2
 
     @pytest.mark.parametrize(
         "species",
@@ -232,7 +239,18 @@ class TestGlabratusFksParalogs:
         assert canonical_gene("Fks1", "Nakaseomyces glabratus") == "Fks1"
 
     def test_saccharomyces_fks_paralogs_protected_too(self):
-        assert set(paralogs_for("Saccharomyces cerevisiae")) == {"Fks1", "Fks2"}
+        assert {"Fks1", "Fks2"} <= set(paralogs_for("Saccharomyces cerevisiae"))
+
+    def test_saccharomyces_mmr1_is_protected_from_the_tropicalis_rule(self):
+        """MMR1 here is a Myo2p receptor, not the MRR1 transcription factor.
+
+        The *C. tropicalis* rule merges MMR1 into MRR1 because Keighley et al.
+        2022 spells it that way. Scoped wrongly, it would merge two unrelated
+        *S. cerevisiae* genes, so both are listed as distinct here.
+        """
+        protected = set(paralogs_for("Saccharomyces cerevisiae"))
+        assert {"Mmr1", "Mrr1"} <= protected
+        assert canonical_gene("Mmr1", "Saccharomyces cerevisiae") == "Mmr1"
 
 
 class TestPanelContent:

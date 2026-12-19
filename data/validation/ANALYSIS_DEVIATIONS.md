@@ -668,3 +668,66 @@ manuscript. And the rating this project has been given for its finding should
 not improve on the strength of this section: a cohort has been identified,
 not analysed. No read has been downloaded, no variant called, no endpoint
 computed.
+
+## The v1.13 primary frame of 50 is not recoverable; it is reconstructed as 52 (2026-12-19)
+
+**Registered before any read was downloaded or any variant called.** No
+endpoint for this cohort existed when this was written, and none exists as of
+this entry; the ordering is checkable in git history, since the MIC table and
+this entry land in the same commit as the panel and before any calling kernel.
+
+Plan v1.13 pre-specifies the primary analysis on "the 50 isolates from the
+two national Australian surveys", on the strength of the paper's sentence
+"50 were from two national Australian surveys [4], 22 were additional
+isolates from Australia spanning 2010-2021 and 10 were from Singapore".
+Supplementary Table S1, now extracted and committed as
+`data/keighley2022_ctropicalis_mic.tsv`, carries no column naming the survey
+an isolate came from. It gives jurisdiction and year of isolation and nothing
+else bearing on provenance. **The exact set of 50 cannot be recovered from
+the public record**, and v1.13 should not have registered a subset it had not
+confirmed was identifiable — the same error of scope as v1.10, caught one
+step earlier this time.
+
+What is used instead, fixed now rather than after seeing a result: the
+Australian isolates whose year of isolation falls in a year covered by one of
+the two surveys the paper cites, taken as the Australian Candidaemia Study of
+2001-2004 (Chen et al. 2006, the paper's reference [14]) and the 2014-2015
+survey (Chapman et al. 2017, its reference [4]). That yields **52**, not 50:
+30 from 2001-2004 and 22 from 2014-2015. The remaining 20 Australian isolates
+fall in 2010, 2012 and 2016-2021, which is the paper's "spanning 2010-2021"
+set at 20 rather than 22.
+
+The two-isolate discrepancy is not explained by anything public, and no
+attempt is made to close it by dropping isolates until the count reads 50.
+Choosing which two to drop would be an unconstrained choice among 52 made
+with the MIC table already in hand, which is exactly the freedom
+pre-registration exists to remove. The frame is therefore 52 and is labelled
+a reconstruction wherever it is reported, never as "the 50".
+
+**A second thing is now on record, and it is the more serious of the two.**
+The reconstructed primary frame has little of the MIC spread the cohort was
+selected for. Of its 52 isolates, 45 sit at a fluconazole MIC of 0.5, 1 or 2
+mg/L, 4 at 4 mg/L, and three above: 32, 64 and 256. Seven distinct MIC values
+across 52 isolates, three of them resistant. The spread that made this cohort
+a candidate is concentrated in precisely the isolates the primary analysis
+excludes: 7 of the 11 enriched isolates (10 Singaporean plus the ATCC
+reference strain) are resistant, against 3 of 52 in the survey frame.
+
+So the registered design has the two properties in opposition. The unselected
+frame is unselected because the authors did not enrich it, and it is
+underpowered for the same reason. The enriched frame has the dynamic range
+and cannot support a claim about an unselected population. This is a property
+of the cohort, not of the analysis, and it was knowable from the paper before
+v1.13 was written; it was not registered there and is registered here.
+Neither frame is dropped and neither is promoted: the primary stays on the 52
+and the secondary on the 83, as registered, and both will be reported with
+this limitation stated beside them.
+
+The whole 83-isolate table reproduces the paper's own counts exactly -- 17
+non-susceptible at MIC >= 4 mg/L and 11 resistant at MIC >= 8 mg/L, against
+the abstract's "11 (13.2%)" and "17 (20.5%)" -- which is the check that the
+extraction and the censored-reading handling are faithful. Two readings are
+off-scale (`>256`); they are held at 256 and flagged `above_range` rather
+than extrapolated, since the plate cannot separate 256 from 2048 and the
+endpoint is a rank correlation, where the tie is honest and an invented value
+is not.

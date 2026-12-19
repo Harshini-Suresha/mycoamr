@@ -16,7 +16,13 @@ species            names                   relationship
 ================== ======================= ==============================
 *C. albicans*      Erg11, Erg16, Cyp51     synonyms — one gene
 *A. flavus*        Cyp51A, Cyp51B, Cyp51C  paralogs — three genes
+*C. tropicalis*    Mrr1, Mmr1              synonyms — one gene
+*S. cerevisiae*    Mrr1, Mmr1              unrelated genes
 ================== ======================= ==============================
+
+The last two rows are the same pair of strings with opposite meanings in two
+species, which is why every rule here carries a species scope rather than a
+global one.
 
 Co-occurrence within a species does not separate them. Neither does string
 similarity. The distinction is biological: budding yeasts carry a single
@@ -112,6 +118,26 @@ RULES: tuple[SynonymRule, ...] = (
         note="GSC1 is the former name for FKS1 (1,3-beta-glucan synthase).",
     ),
     SynonymRule(
+        canonical="MRR1",
+        aliases=frozenset({"mrr1", "mmr1"}),
+        species=frozenset({"candida tropicalis"}),
+        note=(
+            "Keighley et al. 2022 (J Fungi 8:896), the only cross-sectional "
+            "C. tropicalis cohort with per-isolate MICs, spells the "
+            "multidrug-resistance regulator 'MMR1' throughout, while FungAMR "
+            "spells it 'Mrr1' for every species that has it (C. albicans, "
+            "C. parapsilosis, C. lusitaniae) and CGD's C. tropicalis entry is "
+            "MRR1. Without this rule the paper's 28 MMR1 polymorphisms and "
+            "the database's Mrr1 evidence sit in two buckets that never meet "
+            "-- the same failure as the FCA1/FCY1 and GSC1/FKS1 phase bug. "
+            "Scoped to C. tropicalis deliberately: MMR1 in Saccharomyces "
+            "cerevisiae is a real and unrelated gene (a Myo2p receptor for "
+            "mitochondrial inheritance), so a species-independent rule here "
+            "would merge a transcription factor with a mitochondrial "
+            "adaptor."
+        ),
+    ),
+    SynonymRule(
         canonical="FCY1",
         aliases=frozenset({"fcy1", "fca1"}),
         species=frozenset({"candida albicans", "nakaseomyces glabratus"}),
@@ -122,8 +148,9 @@ RULES: tuple[SynonymRule, ...] = (
 #: Names that look like aliases but are distinct genes. Listed explicitly so
 #: that a future broadening of the rules cannot quietly swallow them.
 KNOWN_PARALOGS: dict[str, tuple[str, ...]] = {
+    "candida tropicalis": ("Cdr1", "Cdr2", "Mdr1", "Fks1", "Fks2", "Fks3"),
     "nakaseomyces glabratus": ("Fks1", "Fks2", "Fks3"),
-    "saccharomyces cerevisiae": ("Fks1", "Fks2"),
+    "saccharomyces cerevisiae": ("Fks1", "Fks2", "Mmr1", "Mrr1"),
     "aspergillus fumigatus": ("Cyp51A", "Cyp51B", "Hmg1", "Hmg2"),
     "aspergillus flavus": ("Cyp51A", "Cyp51B", "Cyp51C"),
     "fusarium graminearum": ("Cyp51A", "Cyp51B"),

@@ -463,8 +463,151 @@ NAKASEOMYCES_GLABRATUS = Panel(
 )
 
 
+CANDIDA_TROPICALIS = Panel(
+    species="Candida tropicalis",
+    ploidy=2,
+    note=(
+        "Diploid, and heterozygous enough for zygosity to carry information: "
+        "2-6 heterozygous variants per kb, against 3.2-9.9 in C. albicans and "
+        "0.16-0.95 in C. parapsilosis. That middle position is why this "
+        "species, not C. parapsilosis, was chosen for the cross-sectional "
+        "buffering replication (ANALYSIS_PLAN.md v1.13): a buffering "
+        "hypothesis needs heterozygosity to lose.\n\n"
+        "FungAMR describes only six genes for this species -- ERG11, FKS1, "
+        "MDR1, ERG3, CDR1, CDR2 -- while the clinical literature screens "
+        "fifteen for azoles alone. Nine of the genes below therefore carry "
+        "in_fungamr=False. That is the panel's reason to exist rather than a "
+        "gap in it: a database-driven annotator would report nothing for a "
+        "TAC1 or MRR1 variant in this species, which is the blindness this "
+        "package was written to fix.\n\n"
+        "Gene naming here is a live hazard, not a hypothetical one. Keighley "
+        "et al. 2022 spells MRR1 as 'MMR1' throughout; mycoamr.panels.genes "
+        "carries a species-scoped rule so the two resolve together, because "
+        "MMR1 in S. cerevisiae is an unrelated gene."
+    ),
+    genes=(
+        PanelGene(
+            name="ERG11",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "lanosterol 14-alpha-demethylase; the azole target. The "
+                "dominant route here by evidence weight, and Y132F -- often "
+                "with S154F -- is the substitution that carries the highest "
+                "MICs in the bloodstream cohorts"
+            ),
+            source="FungAMR PMID:36135621 (132 records)",
+        ),
+        PanelGene(
+            name="FKS1",
+            drug_classes=frozenset({ECHINOCANDINS}),
+            role="1,3-beta-glucan synthase; the echinocandin target",
+            source="FungAMR PMID:30895218 (33 records)",
+        ),
+        PanelGene(
+            name="MDR1",
+            drug_classes=frozenset({AZOLES}),
+            role="major facilitator superfamily efflux pump",
+            source="FungAMR PMID:31520783 (9 records)",
+        ),
+        PanelGene(
+            name="ERG3",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="C-5 sterol desaturase; loss can give azole resistance",
+            source="FungAMR PMID:23629718 (7 records)",
+        ),
+        PanelGene(
+            name="CDR1",
+            drug_classes=frozenset({AZOLES}),
+            role="ABC transporter efflux pump",
+            source="FungAMR PMID:10817712 (6 records)",
+        ),
+        PanelGene(
+            name="CDR2",
+            drug_classes=frozenset({AZOLES}),
+            role="ABC transporter efflux pump; paralogue of CDR1",
+            source="FungAMR PMID:39354378 (1 record)",
+        ),
+        PanelGene(
+            name="MRR1",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "transcription factor; gain of function upregulates MDR1. "
+                "Spelled MMR1 by Keighley et al., who found 28 "
+                "non-synonymous polymorphisms in it, second only to CDR1"
+            ),
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="TAC1",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "transcription factor; gain of function upregulates CDR1. "
+                "18 non-synonymous polymorphisms in Keighley et al., who also "
+                "report LOH spanning ERG11/TAC1"
+            ),
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="UPC2",
+            drug_classes=frozenset({AZOLES}),
+            role="transcription factor regulating ERG11 and ergosterol synthesis",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="SNQ2",
+            drug_classes=frozenset({AZOLES}),
+            role="ABC transporter efflux pump; 27 polymorphisms in the cohort",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="TPO3",
+            drug_classes=frozenset({AZOLES}),
+            role="polyamine transporter implicated in azole efflux",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="ERG6",
+            drug_classes=frozenset({AZOLES, POLYENES}),
+            role="sterol 24-C-methyltransferase",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="FLU1",
+            drug_classes=frozenset({AZOLES}),
+            role="major facilitator fluconazole efflux pump",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="STB5",
+            drug_classes=frozenset({AZOLES}),
+            role="transcription factor, partner of MRR1 in MDR1 regulation",
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+        PanelGene(
+            name="YOR1",
+            drug_classes=frozenset({AZOLES}),
+            role=(
+                "ABC transporter; 31 non-synonymous polymorphisms in the "
+                "cohort, the second-highest count after CDR1"
+            ),
+            source="Keighley et al. 2022, J Fungi 8:896 (no FungAMR rows)",
+            in_fungamr=False,
+        ),
+    ),
+)
+
+
 PANELS: dict[str, Panel] = {
     "candida albicans": CANDIDA_ALBICANS,
+    "candida tropicalis": CANDIDA_TROPICALIS,
     "aspergillus fumigatus": ASPERGILLUS_FUMIGATUS,
     "candidozyma auris": CANDIDOZYMA_AURIS,
     "nakaseomyces glabratus": NAKASEOMYCES_GLABRATUS,
