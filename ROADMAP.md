@@ -303,7 +303,23 @@ inspected, but was not prospectively preregistered.
       `data/validation/ANALYSIS_DEVIATIONS.md` collects the dated deviations,
       the exact atlas population/selection rule, and the difference between
       pre-registered rules and post hoc decisions.
-- [ ] Archive both the atlas tables and the code that produces each result.
+- [x] Archive both the atlas tables and the code that produces each
+      result. Done 2026-12-19. `data/validation/atlas_provenance.md`
+      (from `examples/atlas_provenance.py`) maps each of 12 atlas claims
+      in the manuscript to the committed tables behind it and the script
+      that wrote them, 31 artifacts in all, with each artifact's row
+      count and the SHA-256 of its **committed** bytes. Eleven tables
+      were present but untracked, caught by the global `*.tsv` rule, and
+      are now committed under explicit exceptions. Hashing is of the git
+      blob, not the working copy: `core.autocrlf=input` means several
+      atlas tables sit on disk with CRLF while git stores LF and
+      `git diff` hides it, so a working-copy digest would not reproduce
+      from a clone. `--check` exits non-zero if any claimed artifact goes
+      missing or untracked. The exercise also surfaced that the
+      manuscript's 1,432 recurrent windows and 3.8% median rate are the
+      pre-withholding figures while the committed table holds 1,405 and
+      3.7% (1,432 - 27), which is now stated in both the index and the
+      manuscript instead of looking like a mismatch.
 
 The manuscript must explicitly identify what existing tools fail to do:
 zygosity-preserving fungal AMR annotation, phase-aware buffering, coverage-aware

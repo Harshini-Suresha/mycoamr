@@ -1,0 +1,336 @@
+{
+  "claims": 12,
+  "artifacts": 31,
+  "gaps": [],
+  "entries": [
+    {
+      "claim": "90 logged runs, 81 usable at >=90% coverage (A 42/45, B 39/45)",
+      "producer": "examples/merge_atlas.py (partitions from examples/run_atlas_continuation.py)",
+      "artifacts": [
+        {
+          "path": "data/atlas_merged/atlas_summary.md",
+          "status": "tracked",
+          "bytes": 6320,
+          "sha256": "42fa9ed0545a46973daefe85934b9d9ab6d8c626ab7c88b24af6a4f4688bcf07",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/atlas_merged/run_qc_A.tsv",
+          "status": "tracked",
+          "bytes": 1331,
+          "sha256": "7aaf6215ae93286cfa8c195afcf6e70038f992ad06bfe05e1f42d9cd11e6c35f",
+          "sha256_of": "index",
+          "rows": 45
+        },
+        {
+          "path": "data/atlas_merged/run_qc_B.tsv",
+          "status": "tracked",
+          "bytes": 1350,
+          "sha256": "8f2ae148a470bdbe7fc507e004302ad9916a68532c5be1e1866b866d18a8a27b",
+          "sha256_of": "index",
+          "rows": 45
+        },
+        {
+          "path": "data/validation/atlas_partition_manifest.tsv",
+          "status": "tracked",
+          "bytes": 2252,
+          "sha256": "c4cbbeeee39089c2825bf79a29111c3360f41ee8267fc4807d42a630a00f2bbc",
+          "sha256_of": "index",
+          "rows": 90
+        }
+      ]
+    },
+    {
+      "claim": "115,103 merged window rows",
+      "producer": "examples/merge_atlas.py",
+      "artifacts": [
+        {
+          "path": "data/atlas_merged/atlas_windows.tsv.gz",
+          "status": "tracked",
+          "bytes": 904918,
+          "sha256": "9f1843e1c4f0fb92e02ed8cd24954a9ce58764b138cfdc7e8598fab62051a579",
+          "sha256_of": "index",
+          "rows": 115103
+        }
+      ]
+    },
+    {
+      "claim": "1,432 recurrent windows (n_runs >= 5), median LOH rate 3.8%; 2 windows >= 90% LOH; 21 overlapping panel genes. NOTE: the manuscript's 1,432 and 3.8% are BEFORE the mappability withholding; the committed table and summary hold the figures after it, 1,405 windows and 3.7%, because 1,432 - 27 = 1,405. Both are correct and the manuscript states the withholding separately, but a reader comparing the two directly would otherwise read a mismatch. The panel-overlap count, 21, is the same either way, as all 21 panel windows were retained.",
+      "producer": "examples/merge_atlas.py",
+      "artifacts": [
+        {
+          "path": "data/atlas_merged/atlas_recurrent_windows.tsv",
+          "status": "tracked",
+          "bytes": 205854,
+          "sha256": "0bc93a1bcf5ccf20f908d534286cf987a9fdc64eb129a526c8a0e0a1b11fb725",
+          "sha256_of": "index",
+          "rows": 1405
+        },
+        {
+          "path": "data/atlas_merged/atlas_summary.md",
+          "status": "tracked",
+          "bytes": 6320,
+          "sha256": "42fa9ed0545a46973daefe85934b9d9ab6d8c626ab7c88b24af6a4f4688bcf07",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "27 of 1,432 recurrent windows withheld as mappability-suspect, taking windows at >= 70% LOH from 11 to 0",
+      "producer": "examples/merge_atlas.py",
+      "artifacts": [
+        {
+          "path": "data/atlas_merged/atlas_mappability_suspect_windows.tsv",
+          "status": "tracked",
+          "bytes": 4358,
+          "sha256": "e975e5a893b9f422bff0aec643f0fe4c7e4f119c35abb91713cd1449a3874b30",
+          "sha256_of": "index",
+          "rows": 27
+        }
+      ]
+    },
+    {
+      "claim": "590 of 814 A-discovery candidates (72.5%) replicate in held-out B",
+      "producer": "examples/heldout_atlas_validation.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_holdout_ab.md",
+          "status": "tracked",
+          "bytes": 2063,
+          "sha256": "a70efe85ad45af3b8f209c01271997e76c2cb9d2eb768fbd2268612e45c0120e",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_holdout_ab.json",
+          "status": "tracked",
+          "bytes": 242000,
+          "sha256": "7800be00460e8ce44efb9bd0faba1568ea80b202bf02aa9e1638d7542854db0a",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Pilot held-out replication (superseded by the frozen A/B analysis)",
+      "producer": "examples/heldout_atlas_validation.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_holdout_pilot.md",
+          "status": "tracked",
+          "bytes": 1111,
+          "sha256": "06dfcc7a30eb887b4e53344f4ab4b4df389a1120b3198c7f4329fa6dc61211ea",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_holdout_pilot.json",
+          "status": "tracked",
+          "bytes": 176336,
+          "sha256": "a2cc9412304857415a5ddf07a628ce5e3c7d60127c006c9389a2fbf851ae473b",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Partition-A primary: 814 observed vs null mean 1367.0, two-sided p = 0.002 at B=1,000; panel enrichment p = 0.52",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A.md",
+          "status": "tracked",
+          "bytes": 1593,
+          "sha256": "388a613289a7e7b065795263a981021cc45eab325bdd72cf3e2a1eabd39aa226",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A.json",
+          "status": "tracked",
+          "bytes": 2551,
+          "sha256": "54418f6ce46e547f1c365fe5c69c4d9295558142da1ad3933a937a739bd3437a",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_protocol.md",
+          "status": "tracked",
+          "bytes": 12478,
+          "sha256": "e1aed4ea74491f30eb50188b0aa1619299ed20c4162825d4db6dbf05e27e20b3",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Partition-A B=10,000 sensitivity: 814 vs null mean 1366.9, p = 0.0002; panel enrichment p = 0.54",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A10k.md",
+          "status": "tracked",
+          "bytes": 1594,
+          "sha256": "08d4f2abe84bf9e228b57e93558157daee73abf752dfc521a0698f24a2bf743d",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k.json",
+          "status": "tracked",
+          "bytes": 2559,
+          "sha256": "6741cc8ea0bf6339bb097bc4984860dcea6a6e67c510ce70ec5e2c5da055772c",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Full-atlas descriptive re-run: 998 observed vs null mean 1430.9, p = 0.002 (B=1,000) and 0.0002 (B=10,000); panel enrichment p = 0.61",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_full.md",
+          "status": "tracked",
+          "bytes": 1591,
+          "sha256": "7976d87ebae2f0232d3c42dd3739cc652ee35e9c098e75e761c4e3699a045ca9",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_full.json",
+          "status": "tracked",
+          "bytes": 2549,
+          "sha256": "785998ac2dbe6512b4a887ab72910bb0f262192d9ee31ebc825dd0cab0f3aa8c",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_full10k.md",
+          "status": "tracked",
+          "bytes": 1592,
+          "sha256": "30087d5590f8d8a09b1938a7434152f1e58d276c98643482741771e15e9fdd38",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_full10k.json",
+          "status": "tracked",
+          "bytes": 2557,
+          "sha256": "2d8f3bbaa580af481fd45d182c8e1632634dc045a39181b79eb86a88c5b08442",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Coverage-quartile stratification (11/11/10/10 runs)",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified.md",
+          "status": "tracked",
+          "bytes": 5018,
+          "sha256": "e4f06fc1f519af6bf9cb2231131b1b55ef2bfd00883418c812d7f549842224da",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified.json",
+          "status": "tracked",
+          "bytes": 14374,
+          "sha256": "d26df7838b4c44683aaf34ca602d600030abc764f61b14d75818cb820b08a594",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Covariate-matched null mean 1254.6 (observed 814, p = 0.0002); panel enrichment p = 0.67; block permutation null mean 1222.4",
+      "producer": "examples/atlas_negative_controls.py",
+      "artifacts": [
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched.md",
+          "status": "tracked",
+          "bytes": 7633,
+          "sha256": "b15dd9a2b391a208b0a3ace0ea5a38bd1c630aa89b336378177fc3e084820229",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched.json",
+          "status": "tracked",
+          "bytes": 412944,
+          "sha256": "558d94c1f90b1652523e49ae7f05b0c4474717944cf161189e87327da967b272",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2.md",
+          "status": "tracked",
+          "bytes": 8740,
+          "sha256": "7b8618e52ec03e7b56f135fd38969f11f31db51b974ae0d33bfce0ada75437ca",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/atlas_negative_controls_A10k_stratified_gc_matched_v2.json",
+          "status": "tracked",
+          "bytes": 417047,
+          "sha256": "4739162999d964e2da8062dcc334ad4e1569dbcf04a49c5f94c033c6fb060ed7",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "94-run descriptive expansion (partitions C, D, E)",
+      "producer": "examples/merge_atlas.py (partitions from examples/run_atlas_continuation.py)",
+      "artifacts": [
+        {
+          "path": "data/atlas_expansion_merged/atlas_windows.tsv.gz",
+          "status": "tracked",
+          "bytes": 913168,
+          "sha256": "93162392582dbee59ef12adb52ff862804c52b5dbc191458840ec3a09fcd7ad2",
+          "sha256_of": "index",
+          "rows": 125187
+        },
+        {
+          "path": "data/atlas_expansion_merged/atlas_summary.md",
+          "status": "tracked",
+          "bytes": 6238,
+          "sha256": "46efeb0d922c5dd82488ea25eb8f863f8ab2bd4397a8c40d70e065a3c6c67181",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/atlas_expansion_merged/atlas_recurrent_windows.tsv",
+          "status": "tracked",
+          "bytes": 204976,
+          "sha256": "bd3baa7ef8545825de941494ff1f72e3f9a3e6efbc006204824d10726d51515e",
+          "sha256_of": "index",
+          "rows": 1401
+        },
+        {
+          "path": "data/validation/atlas_expansion_manifest.tsv",
+          "status": "tracked",
+          "bytes": 2335,
+          "sha256": "4bb49ef8c56ec795bc9672446e0b6f9177621c45fcbb59aa94d4a706c80d2d3c",
+          "sha256_of": "index",
+          "rows": 90
+        },
+        {
+          "path": "data/validation/atlas_expansion_e_manifest.tsv",
+          "status": "tracked",
+          "bytes": 228,
+          "sha256": "57e5c10518f7f2fcf61421afbf6dad2e56cc5795c80cdfc8173c5e96a1619b0a",
+          "sha256_of": "index",
+          "rows": 8
+        }
+      ]
+    }
+  ],
+  "note": "The claim-to-artifact mapping is curated; hashes, sizes, row counts and tracked status are computed. Hashes are of the COMMITTED bytes (git index, else HEAD), not the working copy: core.autocrlf=input means several atlas tables sit on disk with CRLF while git stores LF, so a working-copy digest would not reproduce from a clone. Row counts are read from the working copy and are unaffected by line endings."
+}

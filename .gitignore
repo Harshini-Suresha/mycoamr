@@ -54,3 +54,11 @@ data/reference/calb.fa.sa
 # Per-observation rows behind the buffered-prevalence analysis. Tracked
 # despite the *.tsv rule: the aggregate is only checkable against the rows.
 !data/validation/buffered_prevalence_observations.tsv
+
+# Atlas provenance: per-partition recurrent-window tables and the partition
+# manifests. Tracked despite the *.tsv rule, so every atlas number in the
+# manuscript resolves to a committed table (see
+# data/validation/ATLAS_PROVENANCE.md).
+!data/atlas_*/atlas_recurrent_windows.tsv
+!data/validation/atlas_partition_manifest.tsv
+!data/validation/atlas_expansion_e_manifest.tsv

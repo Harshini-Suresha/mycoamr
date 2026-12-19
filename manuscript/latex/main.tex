@@ -380,7 +380,7 @@ Panel enrichment (all runs) & --- & one-sided p = 0.52--0.67, Holm 1.0 (unsuppor
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize Windows are not independent beyond one 50~kb block, the mappability covariate is a sequence proxy rather than aligner mappability, and local coverage correlation remains uncontrolled.}
+{\footnotesize Windows are not independent beyond one 50~kb block, the mappability covariate is a sequence proxy rather than aligner mappability, and local coverage correlation remains uncontrolled. Every atlas figure resolves to a committed table and the script that wrote it in `data/validation/atlas\_provenance.md', which records the SHA-256 of each artifact's committed bytes (not its working copy: line-ending normalisation means several atlas tables sit on disk with CRLF while git stores LF, so a working-copy digest would not reproduce from a clone); `examples/atlas\_provenance.py --check' fails if any artifact a claim depends on goes missing or untracked. One difference is recorded there rather than left to be discovered: the 1,432 recurrent windows and 3.8\% median rate are the figures \emph{before} the mappability withholding, while the committed table and summary hold 1,405 and 3.7\% after it ($1{,}432 - 27 = 1{,}405$); the panel-overlap count of 21 is unchanged, all 21 panel windows having been retained.}
 \end{table*}
 
 

@@ -646,6 +646,20 @@ within run and chromosome) likewise gave a null mean of 1222.4
 the mappability covariate is a sequence proxy rather than aligner
 mappability, and local coverage correlation remains uncontrolled.
 
+Every atlas figure above resolves to a committed table and the script
+that wrote it in `data/validation/atlas_provenance.md`, which records the
+SHA-256 of each artifact's committed bytes (not its working copy: this
+repository normalises line endings, so several atlas tables sit on disk
+with CRLF while git stores LF, and a working-copy digest would not
+reproduce from a clone). Running `examples/atlas_provenance.py --check`
+fails if any artifact a claim depends on goes missing or untracked. One
+difference is recorded there rather than left to be discovered: the 1,432
+recurrent windows and 3.8% median rate quoted above are the figures
+*before* the mappability withholding, while the committed table and
+summary hold 1,405 and 3.7% after it (1,432 − 27 = 1,405); the
+panel-overlap count of 21 is unchanged, all 21 panel windows having been
+retained.
+
 ### Evidence strength and the surviving wild-type copy (post hoc)
 
 **Descriptive and post hoc. Not pre-registered, not an endpoint, not in
