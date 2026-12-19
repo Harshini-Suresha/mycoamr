@@ -215,6 +215,41 @@ CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
         ),
         "examples/merge_atlas.py (partitions from examples/run_atlas_continuation.py)",
     ),
+    (
+        (
+            "83 C. tropicalis isolates joined to ENA runs; "
+            "17 non-susceptible, 11 resistant, matching Keighley et al.'s "
+            "own counts"
+        ),
+        (
+            "data/keighley2022_ctropicalis_mic.tsv",
+            "data/keighley2022_cohort.tsv",
+        ),
+        "examples/build_ctropicalis_mic_table.py",
+    ),
+    (
+        (
+            "15 C. tropicalis panel genes located in ASM633v3, 14 confirmed "
+            "against Table S3, 3 reachable only through a locus tag"
+        ),
+        ("data/reference/ctropicalis_panel_loci.tsv",),
+        "examples/make_ctropicalis_panel_loci.py",
+    ),
+    (
+        (
+            "cross-sectional replication endpoint, v1.13 (unbuffered count "
+            "vs log2 fluconazole MIC, 52-isolate survey frame and all 83)"
+        ),
+        (
+            "data/validation/ctropicalis_cross_sectional.md",
+            "data/validation/ctropicalis_cross_sectional.json",
+        ),
+        (
+            "examples/cross_sectional_endpoint.py "
+            "(VCFs from kaggle/make_ctropicalis_kernels.py, "
+            "integrated by kaggle/watch_ctropicalis.py)"
+        ),
+    ),
 )
 
 
