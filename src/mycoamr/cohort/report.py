@@ -325,6 +325,53 @@ def _consecutive_pair_rows(
     return included, excluded
 
 
+
+def _partial_cluster_ci(
+    unbuffered: list[float],
+    log2_mic: list[float],
+    matched: list[float],
+    *,
+    resamples: int = 10000,
+    seed: int = 20261218,
+    alpha: float = 0.05,
+) -> list[float] | None:
+    """Interval for the partial rho, resampling whole isolates.
+
+    The reported p-value is a Freedman-Lane permutation, which tests the
+    null but yields no interval, so the effect size was previously reported
+    without one. Resampling is over isolates, the unit the triples are
+    measured on, and each resample recomputes the partial correlation
+    rather than perturbing the original estimate.
+
+    A resample whose partial correlation is undefined -- a draw with no
+    variation left in one of the three variables, which happens readily at
+    this sample size -- is dropped rather than counted as zero, since
+    counting it would pull the interval toward the null. Returns None when
+    there are too few isolates or when no resample yields a defined value.
+    """
+    if len(unbuffered) < 3:
+        return None
+    rng = random.Random(seed)
+    draws: list[float] = []
+    size = len(unbuffered)
+    for _ in range(resamples):
+        picked = [rng.randrange(size) for _ in range(size)]
+        value = partial_spearman(
+            [unbuffered[i] for i in picked],
+            [log2_mic[i] for i in picked],
+            [matched[i] for i in picked],
+        )
+        if value is not None and not math.isnan(value):
+            draws.append(value)
+    if not draws:
+        return None
+    draws.sort()
+    return [
+        draws[int((alpha / 2) * len(draws))],
+        draws[min(len(draws) - 1, int((1 - alpha / 2) * len(draws)))],
+    ]
+
+
 def _confounder_sensitivity(
     isolates: Sequence[Isolate],
     analyses: dict[str, SampleAnalysis],
@@ -368,29 +415,7 @@ def _confounder_sensitivity(
 
     partial = partial_spearman(unbuffered, log2_mic, matched)
 
-    # Interval for the partial rho. The p-value is a Freedman-Lane
-    # permutation, which tests the null but gives no interval, so the
-    # effect size was previously reported without one. Resampling is over
-    # isolates, the unit the triples are measured on.
-    partial_ci: list[float] | None = None
-    if len(rows) >= 3:
-        rng = random.Random(20261218)
-        draws: list[float] = []
-        for _ in range(10000):
-            picked = [rng.randrange(len(rows)) for _ in range(len(rows))]
-            value = partial_spearman(
-                [unbuffered[i] for i in picked],
-                [log2_mic[i] for i in picked],
-                [matched[i] for i in picked],
-            )
-            if value is not None and not math.isnan(value):
-                draws.append(value)
-        if draws:
-            draws.sort()
-            partial_ci = [
-                draws[int(0.025 * len(draws))],
-                draws[min(len(draws) - 1, int(0.975 * len(draws)))],
-            ]
+    partial_ci = _partial_cluster_ci(unbuffered, log2_mic, matched)
 
     return {
         "label": "post hoc sensitivity — not pre-registered",
