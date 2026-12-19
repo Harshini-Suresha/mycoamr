@@ -436,3 +436,78 @@ plan and the Discussion: in the public record, many sequenced *C. albicans*
 isolates and variable fluconazole MICs are anti-correlated. The
 expectation that the weaker requirement would be easier to satisfy is
 recorded as wrong.
+
+## Gene-name resolution in the cohort phase grouping (recorded 2026-12-19, no endpoint impact)
+
+**What was wrong.** `cohort.metrics.analyse` called
+`phase_analyse(variants)` with no `resolve_gene` callable, so
+`CompoundHet.gene` held the raw consequence-annotator name. But
+`transitions.phase_for` matches a gene by
+`AnnotatedCall.canonical_gene`. For any gene the annotator and the panel
+spell differently the two never meet, and the phase is dropped in
+silence — no error and no refusal, just a heterozygote scored as
+buffered. This is the same defect class as the `compound` /
+`compound_genes` lookup recorded above, one layer up: a name mismatch
+that fails quietly rather than loudly. The CLI already passed a resolver
+(`cli.py`, `--phase`); only the cohort path did not.
+
+**It was live, not theoretical.** Scanning the consequence gene names in
+the Ford serial VCFs, `canonical_gene` rewrites exactly two of 5,557
+distinct names, and **both are panel genes**: `FCA1` -> `FCY1`
+(flucytosine) and `GSC1` -> `FKS1` (echinocandins). Every azole panel
+gene — `ERG11`, `CDR1`, `CDR2`, `MDR1`, `TAC1`, `MRR1` — is spelled
+identically by both, which is why the fluconazole analysis never
+exposed it.
+
+**No endpoint moves.** The combined 12-series cohort was run twice on
+identical inputs with the resolver as the only difference: **zero
+differing fields**, the pre-registered primary identical to the last
+digit (rho = 0.052873499065575896, p = 0.8728127187281272, n = 12) and
+`buffer_losses` unchanged at `[0,1,0,0,0,0,0,0,0,0,0,0]`. The run
+without the resolver also reproduces the committed
+`cohort_combined_v16.json` with zero differing fields.
+
+The reason is specific and worth stating rather than leaving to luck:
+in these isolates neither `FCA1` nor `GSC1` carries two or more
+heterozygous coding variants, so neither appears as a compound-het group
+at all and the resolver has nothing to rename (2,053 and 1,779
+compound-het genes per isolate, none of them these two). The panel genes
+that do carry compound hets here are `CDR1`, `CDR2`, `ERG11`, `FCY2` and
+`MDR1`, all spelled the same either way. The fix is therefore
+**preventive**: it is required for correctness on any cohort that does
+carry a flucytosine or echinocandin compound het, and it changes nothing
+in the published fluconazole results.
+
+**Regression tests.** `tests/test_phase.py` gains
+`TestGeneNameResolutionReachesTheTransition`: that an unresolved group
+keeps the annotator's name, that a resolver canonicalises it
+(`FCA1` -> `FCY1`), that `FCA1` and `FCY1` in one isolate group as one
+gene rather than two, and that `cohort.metrics.analyse` passes a
+resolver at all — the last asserted against the function's source, since
+the defect is an omitted argument and no behavioural test on today's
+data can see it. Verified by reverting the fix: the source assertion
+fails, then passes.
+
+**2026-12-19, POST HOC — Control 1 promoted to a reported finding.**
+ANALYSIS_PLAN.md v1.11 promotes the atlas recurrence label permutation from
+a negative control to a reported result: 814 recurrently polymorphic LOH
+windows against null means of 1209.8 to 1366.9 across six null models, with
+the observation below the minimum of all 10,000 permutations in every one.
+
+Three things keep this honest and are stated in the plan, the Results and
+the abstract rather than only here. The registered question was
+**upper-tail** — whether polymorphic windows are *more* numerous than each
+run's LOH burden predicts — and the observation is lower-tail, the opposite
+direction, so this is a discovery and not a confirmation. The two-sided
+p-value was adopted in the 2026-12-14 protocol amendment *after* the pilot
+returned that direction; that was disclosed when made, but it remains a
+decision taken with the direction known. And the result is not in the BH
+family and changes no endpoint: the serial primary stays null and the
+cross-sectional secondary keeps its status.
+
+Reporting it adds three nulls the manuscript had not previously quoted —
+a circular shift and block permutations at sizes 3 and 10 — which were
+computed in the frozen 2026-12-15 run and sat unreported in
+`atlas_negative_controls_A10k_stratified_gc_matched_v2.json`. No new
+analysis was run for this promotion; every figure comes from that committed
+report.

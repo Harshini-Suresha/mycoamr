@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.10, 2026-12-19. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.11, 2026-12-19. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -862,6 +862,58 @@ primary.
 carry uninformative titles and were not resolved. They are recorded as
 unresolved rather than ruled out. Neither could change the conclusion at
 44 isolates each, but the honest count is 26 of 28 ruled out, not 28.
+
+## Promoting Control 1 to a reported finding, v1.11 — POST HOC
+
+Control 1 of the atlas negative-control protocol was registered to ask
+whether recurrently polymorphic LOH windows are *more numerous* than each
+run's overall LOH burden predicts — an upper-tail question. The answer is
+the opposite and much stronger: 814 observed against a null mean of
+1366.9, in the lower tail. LOH is far more spatially concentrated than
+random placement within runs.
+
+This amendment promotes that from a methods check to a reported result,
+because the evidence behind it is the strongest in the project and
+reporting it only as a control understates what was measured. The
+promotion is registered as **post hoc**, and three things are recorded
+plainly so the promotion cannot be read as a pre-registered confirmation:
+
+1. **The direction was not predicted.** The registered question was
+   upper-tail. The observation is lower-tail. Had the result matched the
+   registered direction it would have been a confirmation; it did not, so
+   it is a discovery.
+2. **The two-sided p was adopted after seeing the pilot.** The 2026-12-14
+   amendment to the protocol switched Control 1 from a one-sided upper
+   tail to two-sided after the pilot returned 814 against 1367, on the
+   stated ground that an upper-tail p of 1.0 would hide a strongly
+   rejected null. That was disclosed at the time and remains disclosed;
+   it is still a decision made with the direction known.
+3. **It is not in the BH family and does not touch the primary.** The
+   serial primary stays null and the cross-sectional secondary keeps its
+   status. Promoting this changes no endpoint.
+
+**Why it is nonetheless worth reporting.** The count survives six
+distinct null models, each with 10,000 permutations: plain label
+permutation (null mean 1366.9), covariate-matched on GC, gene density and
+a unique-20-mer mappability proxy (1254.6), spatial block permutation at
+block sizes 3, 5 and 10 (1225.4, 1222.4, 1209.8) and a circular shift
+(1226.2). Every one gives p = 0.0002, the floor at this permutation
+count, and the reason it is the floor is that **the observed 814 lies
+below the minimum of all 10,000 permutations under every one of the six
+nulls** — the lowest null minimum is 1161, still 347 above the
+observation. The effect size is stable at 0.60 to 0.67 of expected across
+all six, so the most conservative null, block size 10, which preserves
+the most spatial autocorrelation, still leaves the observation at 67% of
+expectation.
+
+**What it does not establish.** Windows remain non-independent beyond one
+block; the mappability covariate is a sequence proxy rather than true
+aligner mappability; local coverage correlation is uncontrolled; and the
+claim is about the sampled public cohort of 42 partition-A runs, not
+about the species. Resistance-panel enrichment stays unsupported in every
+run, so this is about the LOH landscape generally and says nothing about
+resistance loci specifically. It is a description of where LOH falls, not
+a mechanism for why.
 
 ## Deviations
 

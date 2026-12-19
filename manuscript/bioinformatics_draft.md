@@ -64,7 +64,13 @@ permutation p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the ser
 null at n = 12 (rho = 0.053) exactly as its ~32% pre-registered power
 anticipated. We show by systematic archive survey that this serial
 endpoint cannot be powered from public data at all, and report it as a
-bounded limitation rather than a result.
+bounded limitation rather than a result. Separately and post hoc, across
+81 public genomes we find LOH to be far more spatially concentrated than
+chance: 814 recurrently polymorphic windows against null means of 1210 to
+1367, the observation falling below the minimum of 10,000 permutations
+under each of six null models including covariate matching and spatial
+block permutation. That direction was opposite to the one registered, so
+we report it as a discovery rather than a confirmation.
 **Availability and Implementation:** Free under MIT, archived at
 doi:10.5281/zenodo.25265236; Python >= 3.10, with an R interface via
 reticulate (annotation, call table and panel/threshold helpers),
@@ -645,6 +651,54 @@ within run and chromosome) likewise gave a null mean of 1222.4
 (p = 0.0002). Windows are still not independent beyond one block,
 the mappability covariate is a sequence proxy rather than aligner
 mappability, and local coverage correlation remains uncontrolled.
+
+### LOH is spatially concentrated far beyond chance (post hoc)
+
+The control above is the strongest result in this work, and reporting it
+only as a control understates it. We therefore report it as a finding,
+explicitly post hoc, with the reasons it cannot be read as a
+pre-registered confirmation stated first.
+
+**The direction was not predicted.** Control 1 was registered to ask
+whether recurrently polymorphic LOH windows are *more* numerous than each
+run's LOH burden predicts — an upper-tail question. The observation is
+the opposite: 814 polymorphic windows against a null mean of 1366.9, in
+the lower tail, meaning LOH is far more spatially *concentrated* than
+random placement within runs. The switch to a two-sided p was made after
+the pilot returned that direction, on the stated ground that an
+upper-tail p of 1.0 would hide a strongly rejected null; that was
+disclosed when made and is disclosed here. The result is a discovery, not
+a confirmation, and it is not in the BH family.
+
+**What survives.** The count holds against six distinct null models, each
+with 10,000 permutations on the 42 partition-A runs (universe 1,432
+windows):
+
+| null model | null mean | observed/expected | p |
+|---|---:|---:|---:|
+| label permutation | 1366.9 | 0.595 | 0.0002 |
+| covariate-matched (GC, gene density, 20-mer mappability) | 1254.6 | 0.649 | 0.0002 |
+| block permutation, 3 windows | 1225.4 | 0.664 | 0.0002 |
+| block permutation, 5 windows (~50 kb) | 1222.4 | 0.666 | 0.0002 |
+| block permutation, 10 windows | 1209.8 | 0.673 | 0.0002 |
+| circular shift | 1226.2 | 0.664 | 0.0002 |
+
+p = 0.0002 is the floor at 10,000 permutations, and it is the floor for a
+specific reason: **the observed 814 falls below the minimum of all 10,000
+permutations under every one of the six nulls.** The lowest null minimum
+across the six is 1161, still 347 windows above the observation. The
+effect size is stable between 0.60 and 0.67 of expectation, so the most
+conservative null — block size 10, which preserves the most spatial
+autocorrelation — still leaves the observation at 67% of expected.
+
+**What it does not establish.** Windows are not independent beyond one
+block; the mappability covariate is a sequence proxy rather than true
+aligner mappability; local coverage correlation remains uncontrolled; and
+the claim is about this sampled cohort of 42 public runs, not about
+*C. albicans* as a species. Resistance-panel enrichment is unsupported in
+every run, so this concerns the LOH landscape at large and says nothing
+about resistance loci in particular. It describes where LOH falls, not
+why (ANALYSIS_PLAN.md v1.11).
 
 Every atlas figure above resolves to a committed table and the script
 that wrote it in `data/validation/atlas_provenance.md`, which records the
