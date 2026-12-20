@@ -99,7 +99,9 @@ def main(argv: list[str] | None = None) -> int:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.writer(fh, delimiter="\t")
+        # lineterminator is explicit: csv.writer defaults to CRLF, and
+        # every other tracked table in this repository is LF.
+        writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
         writer.writerow(["run", "study", "sample", "base_count", "nominal_depth"])
         for row in chosen:
             writer.writerow([
