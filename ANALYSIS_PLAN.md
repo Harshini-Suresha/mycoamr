@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.13, 2026-12-19. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.14, 2026-12-19. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -1079,6 +1079,62 @@ than discovered after a null.
 **What has not been done.** No read has been downloaded, no variant called
 and no endpoint computed. This section registers a cohort and a plan, not a
 finding, and no claim about replication may be cited from it.
+
+## Cross-sectional replication, v1.14 — two defects in v1.13, repaired before the data
+
+**Recorded 2026-12-19T18:27Z, while all seven calling batches were still
+running and no file matching `data/validation/ctropicalis*` existed in the
+working tree.** That timing is the point of this section: both decisions
+below are free to make now and impossible to make credibly afterwards.
+v1.13 is amended, not reinterpreted.
+
+**Defect 1: the pre-specified primary named a set that does not exist.**
+v1.13 registered "the 50 national-survey isolates", taking 50 from the
+paper's prose. Table S1 does not record which isolates belonged to a
+survey; it records a collection year. `survey_frame` is therefore a
+*reconstruction*: Australian jurisdiction, and a year falling in the
+Australian Candidaemia Study (2001-2004) or the 2014-2015 survey
+(Chapman et al. 2017). That rule yields **52**, as 30 isolates from
+2001-2004 and 22 from 2014-2015. The two isolates of difference cannot be
+identified from Table S1, so the discrepancy is not resolvable and must not
+be papered over by trimming to the paper's number.
+
+The frame is therefore defined by the rule rather than by the count. The
+primary is the **52 isolates the rule selects**, and the registration
+records that the paper reports 50, that we cannot say which two differ, and
+that this is an over-capture of at most two. Choosing the rule over the
+count is what keeps the frame reproducible from the tracked manifest
+(`data/keighley2022_ctropicalis_mic.tsv`, column `survey_frame`) by anyone
+who never reads this plan.
+
+A pre-specified sensitivity splits the frame by survey -- 2001-2004 (n=30)
+against 2014-2015 (n=22) -- because the two differ by a decade in both
+sampling and azole exposure, and a result that exists in only one of them
+is a different claim from one that exists in both. It is registered as a
+sensitivity, not a subgroup hunt: both halves are reported whatever they
+show.
+
+**Defect 2: no rule for censored MICs.** Two of the 83 isolates carry
+fluconazole MICs recorded as above the tested range (`mic_is_censored` =
+`above_range`); the remaining 81 are exact. v1.13 said nothing about them,
+which left the handling to be chosen once the correlation was visible.
+
+Registered now: censored values **take the highest ranks, tied among
+themselves, and are retained**. This is the natural handling for a
+rank-based statistic -- Spearman needs only the order, and ">256" is known
+to exceed every uncensored value in the table, so its rank is known even
+though its value is not. No imputation is performed and no numeric
+substitution (256, 512, twice the maximum) is used anywhere, since each
+would invent a value the assay did not measure and would matter to any
+later parametric re-analysis.
+
+A pre-specified sensitivity drops the two censored isolates entirely. If
+the primary and that sensitivity disagree, both are reported and the
+disagreement is the result.
+
+**Nothing else in v1.13 changes.** The endpoint, the statistic, the
+isolate-cluster bootstrap, the secondary on all 83, and the registration
+that a failure to replicate is reportable all stand as written.
 
 ## Deviations
 

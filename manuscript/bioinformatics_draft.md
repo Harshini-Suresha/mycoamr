@@ -741,7 +741,22 @@ cohort). Loci within an isolate share its LOH landscape and are not
 independent, so the interval resamples whole isolates; a locus-level
 interval would be too narrow. **Its lower bound sits just above 1.0**, so
 the enrichment survives clustering but is not comfortably clear of no
-enrichment. Mixed model (all 37 isolates
+enrichment.
+
+One patient supplies 5 of the 19 observations across 16 serial
+isolates of itself, so we also reduced the cohort to one isolate per
+patient, a rule fixed before running
+(`data/validation/prediction3_sensitivity/`). Over 200 seeded draws
+the magnitude survives -- median ratio 1.73 against 1.84 for the full
+cohort, and 85% of draws above 1.0 -- but the significance does not,
+with median p = 0.071 and only 46.5% of draws reaching p < 0.05 at 11
+isolates instead of 42. Taking each patient's earliest isolate instead
+gives 1 observation against 1.93 expected (ratio 0.52, p = 0.96); with
+fewer than two loci expected that reduction has no power to resolve
+anything, and we report it rather than select the reduction that
+favours us. The honest summary is that the point estimate is not an
+artefact of one patient, and that the p-value is carried by the
+repeated sampling of patients. Mixed model (all 37 isolates
 with MICs, intermediates included): log2(MIC)
 coefficient 0.120 (model 95% CI 0.063–0.178; patient-cluster
 bootstrap CI 0.014–0.195); random-slope fit did not improve on the
@@ -935,10 +950,25 @@ given resistance locus ever loses its wild-type copy is partly a
 property of where that locus sits, not only of how strongly the drug
 selects. That would make buffering status partly predictable from the
 reference genome before any isolate is sequenced, and it is a testable
-claim rather than a demonstrated one: it predicts that panel genes in
-recurrently polymorphic windows should become homozygous less often
-across independent cohorts. We have not tested it, the panel-
-enrichment control was unsupported (Holm-adjusted 1.0), and the result
+claim rather than a demonstrated one: a window's cross-run LOH frequency, measured in the atlas, should
+predict how often a resistance locus lying in that window is found
+homozygous in a cohort the atlas did not see. We state it that way
+rather than by contrasting polymorphic against non-polymorphic
+windows: a polymorphic window has an intermediate LOH rate by
+construction, so the non-polymorphic comparator pools windows that are
+almost never lost with windows that are almost always lost, and no
+direction follows from that contrast. We built that test and could not run it. Every resistance locus
+observed in the serial cohorts falls inside a single 10 kb atlas
+window: 14 distinct positions spanning about 1 kb of ERG11 in the Ford
+cohort, and 15 across the combined cohort. The predictor therefore has
+no variance, and the difference of zero the test returns records an
+empty comparison rather than a failed prediction
+(`data/validation/loh_architecture/`). This also supplies the mundane
+reason the registered panel-enrichment control was unsupported at
+Holm-adjusted 1.0: with observations in one window there is nothing
+for an enrichment test to resolve. Deciding the question needs a
+cohort carrying resistance variants in several genes at once, which is
+a property of the cohort and not of the method. The result meanwhile
 remains post hoc, in a direction we did not register, with the repeat
 and mappability caveats recorded in Results. It is offered as a
 hypothesis the instrument makes addressable, not as support for the

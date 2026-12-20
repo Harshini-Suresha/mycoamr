@@ -1,0 +1,37 @@
+{
+  "design": {
+    "atlas_runs": 42,
+    "cohort_runs": 42,
+    "overlap": [],
+    "seed": 20261220,
+    "windows_with_frequency": 1432
+  },
+  "observations": {
+    "in_loh": 19,
+    "locus_observations": 47,
+    "not_in_loh": 28,
+    "patients": 11,
+    "skipped_not_covered": 0,
+    "unmapped_to_a_window": 0
+  },
+  "one_per_patient": {
+    "difference_median": 0.0,
+    "draws": 200,
+    "fraction_above_zero": 0.29
+  },
+  "primary": {
+    "bootstrap_resamples": 2000,
+    "difference": 0.0,
+    "mean_atlas_frequency_in_loh": 0.11904761904761904,
+    "mean_atlas_frequency_not_in_loh": 0.11904761904761904,
+    "patient_cluster_ci95": [
+      -1.3877787807814457e-17,
+      2.7755575615628914e-17
+    ]
+  },
+  "testable": {
+    "distinct_positions": 14,
+    "distinct_windows_the_loci_fall_in": 1,
+    "note": "The predictor is the atlas frequency of the window a locus falls in. If every locus falls in one window the predictor has no variance and the comparison is empty: a difference of zero then means the test could not be run, not that the prediction failed. Read this field before the primary."
+  }
+}

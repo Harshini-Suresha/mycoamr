@@ -811,3 +811,81 @@ a replication needs; it also means our variant set will not match the
 paper's exactly, and the re-derived heterozygous/homozygous split is
 therefore a sanity check on the panel rather than a reproduction of their
 Table S4.
+
+## v1.13's primary named a set that does not exist (2026-12-19)
+
+Recorded at 18:27Z with all seven calling batches still running and no
+`data/validation/ctropicalis*` file in the working tree, so both decisions
+here precede any sight of the data. Registered as plan v1.14.
+
+v1.13 pre-specified "the 50 national-survey isolates", taking 50 from
+Keighley et al.'s prose. The manifest built from Table S1 has 52 in that
+frame. The cause is not an extraction error: Table S1 records a collection
+year and not survey membership, so `survey_frame` is a reconstruction --
+Australian jurisdiction with a year in the Australian Candidaemia Study
+(2001-2004, n=30) or the 2014-2015 survey (n=22). Which two of the 52 the
+paper excludes cannot be determined from the table.
+
+The frame is now defined by that rule and not by the count, and the primary
+is the 52 isolates it selects. Defining it by the count would have meant
+dropping two isolates chosen by nothing better than the need to reach 50,
+and would have made the frame unreproducible from the tracked manifest. The
+over-capture is at most two isolates and is recorded as a known limitation
+rather than hidden. A pre-specified sensitivity splits 2001-2004 against
+2014-2015, since a result present in only one survey is a different claim
+from one present in both.
+
+v1.13 was also silent on censored MICs. Two isolates are recorded above the
+tested range. Registered now: censored values take the highest ranks, tied
+among themselves, and are retained, which is the natural handling for a
+rank statistic because ">256" has a known rank even though it has no known
+value. No numeric substitution is used. A sensitivity drops the two.
+
+Both gaps were ours, in a plan this session wrote four hours earlier, and
+both were found by reading the built manifest against the registration
+rather than by any check. Nothing verifies that a pre-specified subset
+exists in the data it will be computed on, which is the same class of gap
+as a provenance checker that reads outputs and never inputs.
+
+## Two post hoc analyses of Prediction 3 and the LOH concentration result (2026-12-20)
+
+Both are post hoc and are labelled as such wherever they appear. Neither
+was registered, neither changes a registered endpoint, and neither is
+offered as confirmation.
+
+**One isolate per patient (`data/validation/prediction3_sensitivity/`).**
+Prediction 3's isolate-cluster interval corrects for clustering but leaves
+the point estimate resting on a cohort in which one patient supplies 5 of
+the 19 observations across 16 serial isolates. Two reductions, both fixed
+before running: each patient's earliest isolate, and 200 seeded draws of
+one isolate per patient. The full cohort reproduces exactly (19 observed,
+10.360082146722227 expected, ratio 1.8406037180195105, p = 0.0007), which
+is the check that the reduction harness is the same instrument. Draws give
+a median ratio of 1.73 with 85% above 1.0, but a median p of 0.071 with
+46.5% below 0.05. The earliest-isolate reduction gives 1 observed against
+1.93 expected. We report that reduction even though it is the least
+favourable and has essentially no power at fewer than two expected loci,
+because selecting between reductions after seeing them is the failure this
+file exists to prevent. The reading we take is that the magnitude is not an
+artefact of one patient and the p-value depends on repeated sampling of
+patients.
+
+**The architecture-to-resistance test could not be run
+(`data/validation/loh_architecture/`).** The Discussion predicted that a
+window's cross-run LOH frequency in the atlas should predict how often a
+resistance locus in that window is found homozygous in a cohort the atlas
+did not see. The design is sound and the two sides are genuinely disjoint:
+the frozen partition-A atlas is 42 runs, the Ford cohort is 42 runs, and
+the intersection is empty. The test is nevertheless unrunnable on the data
+in this repository, because every resistance locus observed falls inside
+one 10 kb window -- 14 distinct positions across about 1 kb of ERG11 in
+Ford, 15 across the combined cohort. The predictor has no variance, so the
+difference of zero the test returns is an empty comparison and not a failed
+prediction; the output file states this in a `testable` field placed before
+the primary, so the number cannot be quoted as a null by someone reading
+only the result. This also explains, mundanely, why the registered
+panel-enrichment control came back unsupported at Holm-adjusted 1.0.
+
+Deciding the question needs a cohort with resistance variants in several
+genes at once. That is a property of available cohorts, not of the method,
+and the instrument is committed and ready for one.

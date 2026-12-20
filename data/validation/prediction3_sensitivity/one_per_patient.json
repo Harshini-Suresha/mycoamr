@@ -1,0 +1,30 @@
+{
+  "baseline_one_per_patient": {
+    "expected": 1.9316239316239316,
+    "isolates_with_loci": 9,
+    "loci": 14,
+    "n_isolates": 11,
+    "observed": 1,
+    "p": 0.9616038396160383,
+    "ratio": 0.5204538357447694
+  },
+  "full_cohort": {
+    "expected": 10.360082146722227,
+    "isolates_with_loci": 29,
+    "loci": 47,
+    "observed": 19,
+    "p": 0.0006999300069993001,
+    "ratio": 1.8406037180195105
+  },
+  "random_one_per_patient": {
+    "draws": 200,
+    "fraction_above_1": 0.85,
+    "fraction_p_below_0_05": 0.465,
+    "observed_median": 6.0,
+    "p_median": 0.0712143928035982,
+    "permutations_per_draw": 2000,
+    "ratio_max": 2.948765204570586,
+    "ratio_median": 1.7295339990169751,
+    "ratio_min": 0.0
+  }
+}
