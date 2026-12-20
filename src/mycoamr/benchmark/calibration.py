@@ -201,7 +201,9 @@ def _binomial_posterior(
     n = ref_depth + alt_depth
     k = alt_depth
     if n == 0:
-        total = sum(priors)
+        # fsum: exactly rounded on every supported version, unlike the
+        # builtin, whose float summation changed in CPython 3.12.
+        total = math.fsum(priors)
         return tuple(p / total for p in priors)  # type: ignore[return-value]
 
     def logpmf(p: float) -> float:

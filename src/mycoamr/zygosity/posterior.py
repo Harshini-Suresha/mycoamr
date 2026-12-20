@@ -180,7 +180,10 @@ def _validate_priors(
         raise ValueError(f"priors must have 3 components, got {len(priors)}")
     if any(p < 0.0 or not math.isfinite(p) for p in priors):
         raise ValueError(f"priors must be finite and non-negative, got {priors}")
-    total = sum(priors)
+    # math.fsum for the same reason as in _normalise_weights below: the
+    # builtin changed its float summation in CPython 3.12, and priors pass
+    # through normalisation more than once on the way to a report.
+    total = math.fsum(priors)
     if total <= 0.0:
         raise ValueError("priors must sum to a positive value")
     return tuple(p / total for p in priors)  # type: ignore[return-value]
@@ -579,7 +582,17 @@ def _validate_copy_numbers(copy_numbers: Sequence[int]) -> tuple[int, ...]:
 def _normalise_weights(weights: Sequence[float], *, what: str) -> tuple[float, ...]:
     if any(w < 0.0 or not math.isfinite(w) for w in weights):
         raise ValueError(f"{what} must be finite and non-negative, got {tuple(weights)!r}")
-    total = sum(weights)
+    # math.fsum, not sum: builtin sum over floats is plain left-to-right
+    # addition before CPython 3.12 and Neumaier-compensated from 3.12 on,
+    # so sum((0.6, 0.3, 0.1)) is 0.9999999999999999 on 3.10 and 3.11 and
+    # exactly 1.0 from 3.12. These weights are normalised more than once
+    # on the way to a report, and under the drifting total the second pass
+    # moves a prior by one ULP, which is enough to make an exact-equality
+    # golden comparison pass on one interpreter and fail on another.
+    # fsum is exactly rounded on every version, which makes normalising an
+    # already-normalised vector a genuine no-op and the result identical
+    # across the whole supported range.
+    total = math.fsum(weights)
     if total <= 0.0:
         raise ValueError(f"{what} must sum to a positive value")
     return tuple(w / total for w in weights)

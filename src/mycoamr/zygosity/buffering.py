@@ -187,7 +187,10 @@ def _validate_priors(
         raise ValueError(f"priors must have 3 components, got {len(priors)}")
     if any(p < 0.0 or not math.isfinite(p) for p in priors):
         raise ValueError(f"priors must be finite and non-negative, got {priors}")
-    total = sum(priors)
+    # fsum: exactly rounded on every supported version, unlike the
+    # builtin, whose float summation changed in CPython 3.12. Priors
+    # are normalised more than once on the way to a report.
+    total = math.fsum(priors)
     if total <= 0.0:
         raise ValueError("priors must sum to a positive value")
     return tuple(p / total for p in priors)  # type: ignore[return-value]
@@ -274,7 +277,9 @@ def joint_genotype_posterior(
         else:
             # likelihood ∝ posterior / prior; joint ∝ likelihood * effective prior
             weights.append(post * eff / base)
-    total = sum(weights)
+    # fsum here too: these weights are a product of posteriors and
+    # priors, so the summation error is the one most likely to matter.
+    total = math.fsum(weights)
     if total <= 0.0:
         raise ValueError("joint genotype weights sum to zero; priors and posterior disagree")
     return ZygosityPosterior(*(w / total for w in weights))
