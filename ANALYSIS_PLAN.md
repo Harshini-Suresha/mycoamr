@@ -1529,5 +1529,22 @@ tests panel loci against the genome background, and no panel window moved.
   added with the results in hand, it is evidence about an objection rather
   than a pre-registered test, and the manuscript must report it as such.
 
+- **2026-12-20, after all results existed — Prediction 3 primary NOT
+  re-designated.** Considered promoting the clustering-aware estimate
+  (mixed model / one-per-patient reduction) to primary for Prediction 3.
+  Declined: the pooled permutation test is the registered v1.1 primary,
+  and re-designating after seeing both estimates would spend the
+  protection pre-registration provides. The pooled result stands as
+  primary with the one-per-patient fragility reported beside it. Same
+  date, sensitivities added beside (not inside) registered tests:
+  design-sensitivity MDEs for both longitudinal nulls (n = 10: critical
+  |rho| 0.645, 80% power at mean rho ~0.75; n = 12 combined: critical
+  0.585, 80% at ~0.70; `data/validation/cohort_power_sensitivity*.md`),
+  and window-size sensitivity of the concentration statistic at 20/50 kb
+  by exact re-binning of the committed 10 kb tables (folds 0.482/0.580
+  against 0.595; 5 kb not evaluable from committed tables;
+  `data/validation/window_sensitivity/`). Neither changes any primary,
+  family or threshold above.
+
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.
