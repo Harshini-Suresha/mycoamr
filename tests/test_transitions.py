@@ -326,3 +326,49 @@ class TestTheHeadlineFigure:
     def test_summary_reports_the_change(self):
         r = compare([], [call("ERG11", "K143R", Zygosity.HOMOZYGOUS_ALT)])
         assert "0 -> 1 unbuffered" in r.summary()
+
+
+class TestMechanismAndReportRendering:
+    """Direct-construction coverage for the describe/summary branches."""
+
+    def _transition(self, **overrides):
+        from mycoamr.zygosity.transitions import Transition
+
+        fields = {
+            "gene": "ERG11",
+            "mutation": "Y132F",
+            "zygosity_before": Zygosity.HETEROZYGOUS,
+            "zygosity_after": Zygosity.HETEROZYGOUS,
+            "buffered_before": True,
+            "buffered_after": False,
+            "phase_after": Phase.TRANS,
+        }
+        fields.update(overrides)
+        return Transition(**fields)
+
+    def test_trans_second_mutation_mechanism(self):
+        t = self._transition()
+        assert "second mutation in trans" in t.mechanism
+        assert "buffer lost" in t.describe()
+
+    def test_unchanged_transition_has_no_mechanism(self):
+        t = self._transition(buffered_after=True, phase_after=None)
+        assert t.mechanism == ""
+        assert "ERG11 Y132F" in t.describe()
+
+    def test_report_lists_and_summary_branches(self):
+        from mycoamr.zygosity.transitions import TransitionReport
+
+        lost = self._transition()
+        acquired = self._transition(
+            zygosity_before=None,
+            zygosity_after=Zygosity.HOMOZYGOUS_ALT,
+            buffered_before=None,
+            phase_after=None,
+        )
+        report = TransitionReport(transitions=[lost, acquired])
+        assert report.unbuffered == [lost, acquired]
+        assert report.losses == [lost]
+        assert "acquired already unbuffered" in report.summary()
+        assert report.caveat == ""
+        assert "[acquired]" in acquired.describe()

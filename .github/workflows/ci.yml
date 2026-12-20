@@ -21,8 +21,8 @@ jobs:
           cache: pip
       - name: Install built package and development tools
         run: python -m pip install ".[dev,stats]"
-      - name: Test
-        run: pytest -q
+      - name: Test (with coverage gate, fail_under=90 in pyproject.toml)
+        run: pytest -q --cov
       - name: Type check
         run: mypy src
       - name: Lint

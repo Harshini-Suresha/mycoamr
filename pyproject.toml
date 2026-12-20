@@ -30,6 +30,9 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-cov",
+    # Property-based tests for the statistical core (tests/test_properties.py):
+    # the subtle failure modes there are quantifier-shaped, not example-shaped.
+    "hypothesis>=6.0",
     "ruff",
     "mypy",
     "build>=1.2",
@@ -92,6 +95,18 @@ ignore = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "src"]
+
+[tool.coverage.run]
+source = ["src/mycoamr"]
+branch = false
+
+[tool.coverage.report]
+# Fail CI on a coverage regression. Raised toward 95 as the gaps close;
+# per-module numbers are reported in CI (coverage report) so a healthy
+# average cannot hide a hollow statistical core.
+fail_under = 90
+show_missing = true
+skip_covered = false
 
 [tool.mypy]
 # The package ships py.typed, so downstream users consume these annotations
