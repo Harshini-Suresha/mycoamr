@@ -386,6 +386,17 @@ a derived copy. See [`LICENSE`](LICENSE).
 
 Explicit scope decisions, stated so they are not discovered by reviewers:
 
+- **R package scope is annotation, cohort and calibration — deliberately
+  not full parity.** The R package exports 16 functions (per-variant
+  annotation/reporting with posteriors and P(no wild-type copy), cohort
+  report/manifest, calibration scorers, panel/threshold helpers, synthetic
+  generators and benchmark helpers) against the Python top-level surface
+  of 40 names (`mycoamr.__all__`). The LOH atlas is not wrapped because it
+  has no Python library API — it exists only as `examples/` scripts — so
+  there is nothing to wrap; CLI entry points likewise stay Python-only.
+  This boundary is pinned by `tests/test_r_scope_boundary.py`: changing
+  it means changing the NAMESPACE, both READMEs and that test together.
+
 - **BCF needs the optional `pysam` extra.** The default parser is pure
   Python (text VCF/VCF.gz); with `pip install mycoamr[bcf]`, `.bcf` paths
   are converted via pysam and read by the same parser (parity-tested).
