@@ -271,7 +271,7 @@ def render_markdown(report: dict[str, object]) -> str:
 {mde_text}
 
 The simulation uses a Gaussian copula and fixes the empirical endpoint
-margins, preserving the ties in the ten observed series. The table shows
+margins, preserving the ties in the {report["n"]} observed series. The table shows
 selected points from the model-based power curve:
 
 | Latent Gaussian correlation | Mean sample Spearman rho | Estimated power |
