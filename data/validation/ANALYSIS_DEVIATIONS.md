@@ -928,3 +928,33 @@ form of evidence this project has produced. It does not connect the result
 to resistance: that remains untestable on every cohort in this repository,
 for the reason recorded above. And it exhausts partition B, which has now
 answered two questions and will answer no more.
+
+## The architecture test needs an atlas in the cohort's own assembly (2026-12-20)
+
+Recorded on finding it, before the C. tropicalis calls landed, so that the
+expectation is corrected in advance rather than after a null.
+
+The entry above said the architecture-to-resistance test needs a cohort
+with resistance variants in several genes at once. That is necessary and
+not sufficient, and stating only half of it implied the C. tropicalis
+cohort would settle the question. It will not.
+
+The frozen atlas is C. albicans on the NC_0320xx contigs of ASM18296v3.
+The C. tropicalis panel sits on the NW_0030200xx contigs of ASM633v3.
+There is no correspondence between window coordinates across assemblies,
+so an atlas from one species cannot supply a predictor for a cohort in
+another, however many genes that cohort's variants span. Deciding the
+question needs both a multi-window cohort and an LOH atlas built on that
+cohort's own reference, and no C. tropicalis atlas exists.
+
+`examples/loh_architecture_predicts_loss.py` now refuses a pairing whose
+atlas and cohort share no contig, naming an example contig from each.
+Without that check the run completes and reports zero locus observations,
+which is indistinguishable from a cohort that genuinely has no covered
+resistance loci -- the same shape of silent non-answer as the
+single-window degeneracy, which is why it is a refusal and not a warning.
+
+This closes nothing. It corrects what closing it would require, which is
+either a C. tropicalis atlas built from runs outside the Keighley cohort,
+or a further C. albicans cohort whose resistance variants span more than
+the one ERG11 window.

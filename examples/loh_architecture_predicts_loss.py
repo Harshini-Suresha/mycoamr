@@ -134,6 +134,29 @@ def main(argv: list[str] | None = None) -> int:
                 "in_loh": bool(in_loh),
             })
 
+    # The atlas and the cohort must be the same assembly. They are not
+    # interchangeable across species: the C. albicans atlas is on NC_0320xx
+    # contigs and the C. tropicalis panel is on NW_0030200xx, so pairing
+    # them would map every locus to nothing while still producing a
+    # plausible-looking report of zero observations. Refusing is the only
+    # safe behaviour, because the failure is otherwise indistinguishable
+    # from a cohort that genuinely has no covered resistance loci.
+    cohort_contigs = {
+        str(chrom)
+        for analysis in analyses.values()
+        for chrom, _pos in resistance_loci(analysis.calls)
+    }
+    shared = cohort_contigs & set(by_contig)
+    if cohort_contigs and not shared:
+        raise SystemExit(
+            "atlas and cohort are different assemblies: no contig is shared. "
+            f"atlas has e.g. {sorted(by_contig)[:2]}, "
+            f"the cohort has e.g. {sorted(cohort_contigs)[:2]}. "
+            "This test needs an LOH atlas built on the same reference as "
+            "the cohort; there is no cross-species correspondence between "
+            "window coordinates."
+        )
+
     hit = [p["atlas_loh_frequency"] for p in points if p["in_loh"]]
     miss = [p["atlas_loh_frequency"] for p in points if not p["in_loh"]]
 

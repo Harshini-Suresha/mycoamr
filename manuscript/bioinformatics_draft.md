@@ -982,9 +982,14 @@ empty comparison rather than a failed prediction
 (`data/validation/loh_architecture/`). This also supplies the mundane
 reason the registered panel-enrichment control was unsupported at
 Holm-adjusted 1.0: with observations in one window there is nothing
-for an enrichment test to resolve. Deciding the question needs a
-cohort carrying resistance variants in several genes at once, which is
-a property of the cohort and not of the method. The result meanwhile
+for an enrichment test to resolve. Deciding the question needs two things we do not have together: a
+cohort carrying resistance variants in several genes at once, and an
+LOH atlas built on the same assembly as that cohort. The C. tropicalis
+cohort supplies the first and not the second, since its panel sits on
+a different reference and no C. tropicalis atlas exists, so it will
+not decide this either; the script refuses a cross-assembly pairing
+rather than reporting the empty result such a pairing produces. Both
+are properties of the available data and not of the method. The result meanwhile
 remains post hoc, in a direction we did not register, with the repeat
 and mappability caveats recorded in Results. It is offered as a
 hypothesis the instrument makes addressable, not as support for the
