@@ -1,0 +1,263 @@
+"""Download, merge and test the C. tropicalis LOH atlas as its kernels finish.
+
+Four kernels, ``mycoamr-c-tropicalis-loh-atlas-{1..4}``, built by
+``make_ctropicalis_atlas_kernels.py`` over the 39 runs frozen under
+ANALYSIS_PLAN.md v1.16/v1.17. This script carries their output to the one
+thing the atlas was registered for: the architecture-to-resistance test.
+
+Written separately from ``watch_downloads.py`` rather than as four more
+handlers in it. That loop died silently on 2026-12-18 and its own docstring
+now recommends ``--once`` under an external scheduler; a single-pass script
+with a state file survives terminal closes and reboots, and can be re-run
+without repeating finished work.
+
+Three stages, each skipped when already done:
+
+1. **Download.** Any kernel in a terminal state is fetched to
+   ``data/ctropicalis_atlas_<n>/``. ERROR output is fetched too, because the
+   log is how a failure gets diagnosed, and a kernel that errored after
+   calling some runs still has usable per-run tables.
+2. **Merge.** Once every kernel has landed *and* carries ``run_qc.tsv``, the
+   four directories merge into ``data/ctropicalis_atlas_merged/`` as one
+   partition. There is deliberately no A/B split: the atlas is registered as
+   not a replication of the LOH concentration result, so it has no second
+   partition to hold anything back for.
+
+   ``--gff`` is not passed. It annotates windows with gene names, which this
+   atlas does not need: the architecture test reads window LOH frequencies
+   and the cohort's own calls, never the atlas annotation. Skipping it also
+   avoids fetching an ASM633v3 GFF no other step here wants.
+3. **Test.** ``examples/loh_architecture_predicts_loss.py`` runs against the
+   merged atlas and the Keighley cohort, and this script prints
+   ``testable.distinct_windows_the_loci_fall_in`` **before** any difference
+   or interval.
+
+That order is the point. Plan v1.16 registers the test as *not evaluable*
+below three distinct windows or ten covered locus observations, and the
+C. albicans attempt landed on exactly one window. A zero difference from a
+degenerate predictor is not a null result, and printing the window count
+first is what stops it being read as one.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import subprocess
+import sys
+import time
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+STATE = REPO / "data" / "ctropicalis_atlas_integration_state.json"
+MERGED = REPO / "data" / "ctropicalis_atlas_merged"
+KERNELS = {
+    n: f"harshinisuresha/mycoamr-c-tropicalis-loh-atlas-{n}" for n in range(1, 5)
+}
+TERMINAL = ("COMPLETE", "ERROR", "FAILED", "CANCEL_ACKNOWLEDGED")
+COHORT_RESULTS = REPO / "data" / "ctropicalis" / "vcf"
+MIN_WINDOWS = 3          # plan v1.16: below this the test is not evaluable
+MIN_OBSERVATIONS = 10    # plan v1.16
+
+
+def log(message: str) -> None:
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    print(f"[{stamp}] {message}", flush=True)
+
+
+def status(kernel: str) -> str:
+    try:
+        result = subprocess.run(
+            ["kaggle", "kernels", "status", kernel],
+            capture_output=True, text=True, timeout=90,
+        )
+    except Exception as err:  # a status failure is a wait, not a crash
+        log(f"status {kernel} failed: {err!r}")
+        return "UNKNOWN"
+    out = (result.stdout + result.stderr).strip()
+    for token in ("RUNNING", "QUEUED", "COMPLETE", "ERROR",
+                  "CANCEL_ACKNOWLEDGED"):
+        if token in out:
+            return token
+    if "404" in out or "Not Found" in out or "Cannot access" in out:
+        return "NOTFOUND"
+    return "UNKNOWN"
+
+
+def download(kernel: str, dest: pathlib.Path) -> bool:
+    dest.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        ["kaggle", "kernels", "output", kernel, "-p", str(dest)],
+        capture_output=True, text=True, timeout=7200, cwd=REPO,
+    )
+    tail = (result.stdout + result.stderr).strip().splitlines()[-2:]
+    log(f"download {kernel} rc={result.returncode} :: {' | '.join(tail)}")
+    return result.returncode == 0
+
+
+def run(cmd: list[str]) -> bool:
+    log(f"run: {' '.join(cmd)}")
+    result = subprocess.run(cmd, capture_output=True, text=True,
+                            timeout=86400, cwd=REPO)
+    if result.returncode != 0:
+        log(f"rc={result.returncode} stderr={result.stderr.strip()[-600:]}")
+    return result.returncode == 0
+
+
+def load_state() -> dict[str, object]:
+    if STATE.exists():
+        return json.loads(STATE.read_text())
+    return {"downloaded": [], "merged": False, "tested": False}
+
+
+def save_state(state: dict[str, object]) -> None:
+    STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+
+
+def kernel_dir(index: int) -> pathlib.Path:
+    return REPO / "data" / f"ctropicalis_atlas_{index}"
+
+
+def _landed(index: int) -> bool:
+    """A kernel has landed when its QC table is on disk."""
+    return (kernel_dir(index) / "run_qc.tsv").exists()
+
+
+def merge() -> bool:
+    """Merge the four kernel directories as one partition.
+
+    They carry the label ``T`` between them, not one label each: a partition
+    may span several directories, and these four are one atlas split only by
+    Kaggle's twelve-hour limit, not by design. Labelling them T1..T4 would
+    produce four single-partition atlases of ten runs apiece and a recurrence
+    threshold that means nothing.
+    """
+    args: list[str] = [".venv/bin/python", "examples/merge_atlas.py"]
+    for index in sorted(KERNELS):
+        args += ["--partition", f"T={kernel_dir(index).relative_to(REPO)}"]
+    args += ["--out-dir", str(MERGED.relative_to(REPO))]
+    return run(args)
+
+
+def architecture_test() -> bool:
+    windows = MERGED / "atlas.windows.tsv.gz"
+    if not windows.exists():
+        alternatives = sorted(MERGED.glob("*windows*.tsv.gz"))
+        if not alternatives:
+            log(f"no merged windows table under {MERGED}")
+            return False
+        windows = alternatives[0]
+    args = [
+        ".venv/bin/python", "examples/loh_architecture_predicts_loss.py",
+        "--atlas", str(windows.relative_to(REPO)),
+        "--manifest", "data/keighley2022_cohort.tsv",
+        "--results", str(COHORT_RESULTS.relative_to(REPO)),
+        "--bootstrap", "2000",
+        "--json", "data/validation/loh_architecture/ctropicalis.json",
+    ]
+    return run(args)
+
+
+def verdict(payload: dict[str, object]) -> tuple[str, str]:
+    """Return (verdict, reason) for an architecture-test payload.
+
+    Separated from printing so it can be tested. The three outcomes are the
+    ones plan v1.16 registered before the data, and the order of the checks
+    is part of the registration: the window count is examined first, because
+    a degenerate predictor produces a difference of zero that is
+    indistinguishable from a null unless the window count is read before it.
+    """
+    testable = payload.get("testable") or {}
+    observations_block = payload.get("observations") or {}
+    windows = testable.get("distinct_windows_the_loci_fall_in")  # type: ignore[union-attr]
+    observations = observations_block.get("locus_observations")  # type: ignore[union-attr]
+
+    if windows is None or windows < MIN_WINDOWS:
+        return "not_evaluable", (
+            f"fewer than {MIN_WINDOWS} distinct windows ({windows}). The "
+            "predictor has no variance, so any difference it reports is "
+            "empty. This is not a null result and must not be reported as one."
+        )
+    if observations is None or observations < MIN_OBSERVATIONS:
+        return "not_evaluable", (
+            f"fewer than {MIN_OBSERVATIONS} covered locus observations "
+            f"({observations})."
+        )
+    return "evaluable", (
+        "the registered primary and its interval stand as reported"
+    )
+
+
+def report() -> None:
+    """Print the window count before anything else, as v1.16 requires."""
+    path = REPO / "data" / "validation" / "loh_architecture" / "ctropicalis.json"
+    if not path.exists():
+        log("no architecture-test output to report yet")
+        return
+    payload = json.loads(path.read_text())
+    testable = payload.get("testable") or {}
+    log(
+        "distinct windows the loci fall in: "
+        f"{testable.get('distinct_windows_the_loci_fall_in')}"
+    )
+    observations = payload.get("observations") or {}
+    log(f"covered locus observations: {observations.get('locus_observations')}")
+    outcome, reason = verdict(payload)
+    if outcome == "not_evaluable":
+        log(f"NOT EVALUABLE under plan v1.16: {reason}")
+    else:
+        log(reason)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true",
+                        help="a single pass, for an external scheduler")
+    parser.add_argument("--interval", type=int, default=300)
+    parser.add_argument("--report-only", action="store_true",
+                        help="print the registered read-order and exit")
+    args = parser.parse_args(argv)
+
+    if args.report_only:
+        report()
+        return 0
+
+    while True:
+        state = load_state()
+        downloaded = set(state["downloaded"])  # type: ignore[arg-type]
+
+        for index, kernel in sorted(KERNELS.items()):
+            if index in downloaded or _landed(index):
+                downloaded.add(index)
+                continue
+            current = status(kernel)
+            log(f"atlas {index}: {current}")
+            if current in TERMINAL and download(kernel, kernel_dir(index)):
+                downloaded.add(index)
+
+        state["downloaded"] = sorted(downloaded)
+        save_state(state)
+
+        landed = [n for n in KERNELS if _landed(n)]
+        if len(landed) == len(KERNELS):
+            if not state["merged"]:
+                log(f"all {len(KERNELS)} kernels landed; merging")
+                if merge():
+                    state["merged"] = True
+                    save_state(state)
+            if state["merged"] and not state["tested"]:
+                if architecture_test():
+                    state["tested"] = True
+                    save_state(state)
+                report()
+                return 0
+        else:
+            log(f"{len(landed)} of {len(KERNELS)} kernels landed")
+
+        if args.once:
+            return 0
+        time.sleep(args.interval)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
