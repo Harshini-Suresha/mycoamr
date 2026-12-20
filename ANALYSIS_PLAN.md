@@ -5,7 +5,9 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.17, 2026-12-20. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.18, 2026-12-20. (v1.18 registers the Bridge B head-to-head:
+does P(no wild-type copy) predict MIC better than a binary genotype call.
+v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -1307,6 +1309,92 @@ polymorphism is partly a statement about its coverage.
 Nothing else in v1.16 changes: the exclusions, the one-run-per-study rule,
 the tie-break, the absence of a seed, the processing parameters, and the
 registered three-way decision rule for the architecture test all stand.
+
+## P(no wild-type copy) predicts MIC, v1.18 — registered before the head-to-head is run
+
+**The question.** Does this library's distinctive output — the per-variant
+joint probability `P(no wild-type copy)`, summed over matched resistance
+calls (`expected_unbuffered`) — predict log2 MIC better than the genotype
+representations other tools emit? Calibration of that quantity on synthetic
+truth (ECE 0.0013 at depth 60; beta-binomial held-out log-loss 0.0156 against
+0.0664 for the binomial) is a technical virtue; this test asks whether it is
+also a clinical one. It is independent of the v1.16 architecture test, which
+is registered and running and is not touched by anything here.
+
+**What was already known when this was registered (stated, not hidden).**
+This is not a blind registration. The cross-sectional endpoint on the Ford
+cohort (unbuffered hard count against log2 endpoint MIC, rho = 0.418 in the
+combined report's sensitivity block) and the calibration figures above were
+known before this section was written, and they motivated it. What has *not*
+been computed is the registered head-to-head below: no model in this section
+has been fitted to any cohort's MICs, and no predictor defined here has been
+compared against any other on held-out or in-sample fit. Freezing the
+predictors, models and decision rule now is what separates the comparison
+from a search over whichever representation happens to win.
+
+**Cohorts (in order).**
+
+1. *C. tropicalis* (Keighley et al. 2022, PRJNA865384): the 52-isolate
+   national-survey frame primary of v1.14, with all 83 as the labelled
+   enrichment-affected secondary (v1.14). Censored MICs (`above_range`, at
+   the assay ceiling) enter the primary at their stated ceiling value — the
+   highest tied rank on the log2 scale, per v1.14 — with a sensitivity that
+   excludes them.
+2. *C. albicans* matched-substitution cohort (`data/matched_substitution_cohort.tsv`,
+   v1.5's cohort): secondary, run only if its per-isolate MIC is a single
+   numeric fluconazole value; otherwise declared not evaluable for the
+   drug in question rather than averaged over summaries.
+
+**Predictors (per isolate, computed from matched calls without MIC).**
+
+- (i) `p_no_wt`: sum of `P(no wild-type copy)` over matched resistance calls
+  (`IsolateMetrics.expected_unbuffered`); isolates whose buffering was not
+  assessed for every matched call are excluded, never imputed.
+- (ii) `binary`: count of matched resistance variants present, zygosity-blind
+  — the resistant/susceptible genotype call a presence-based tool emits.
+- (iii) `af_sum`: sum of measured allele fractions over matched calls
+  carrying a measured fraction; calls without one contribute nothing and are
+  counted and reported.
+
+The hard `unbuffered` count (hom-alt or LOH calls) is reported descriptively
+beside all three; it is not a primary comparator, because it is a
+thresholded version of (i) rather than an independent representation.
+
+**Registered comparison.** For each cohort, nested OLS on log2 MIC:
+reduced `~ binary`, full `~ binary + p_no_wt`. Primary evidence is the
+increment: (a) Freedman-Lane permutation p for the `p_no_wt` coefficient
+(10,000 permutations, seed 20261220), (b) isolate-bootstrap 95% CI for that
+coefficient (10,000 resamples over isolates; one isolate per patient in the
+Keighley frame, so isolate resampling is patient resampling), (c) delta-AIC
+(full minus reduced), and (d) leave-one-isolate-out CV RMSE of both models.
+The (iii) comparison (`~ af_sum` reduced, `~ af_sum + p_no_wt` full, same
+inference) is secondary. Spearman rho of each predictor against log2 MIC is
+reported for continuity with v1.13/v1.14 and decides nothing.
+
+**Decision rule, fixed now.**
+
+- *Positive:* Freedman-Lane p < 0.05, bootstrap CI for the `p_no_wt`
+  coefficient excludes zero, and delta-AIC < -2, in the primary frame.
+  Holm-adjusted across the two cohorts' primary comparisons.
+- *Null branch, registered in advance:* if the increment is not positive by
+  that rule, the manuscript reports that `P(no wild-type copy)` did not beat
+  a binary genotype call on these cohorts — a publishable negative meaning
+  ploidy-awareness at this depth and panel size is not worth its complexity
+  for MIC prediction, whatever its calibration virtues.
+- *Not evaluable:* fewer than 10 isolates with MIC and all three predictors,
+  or a constant predictor, in which case no model is fitted and the reason
+  is reported. The *C. tropicalis* VCFs are not yet integrated in this
+  working tree (see `examples/atlas_provenance.py` gaps); if they have not
+  landed, cohort 1 is not evaluable and this test waits rather than
+  substituting another cohort after the fact.
+
+**Freeze.** This section and `examples/p_no_wt_predicts_mic.py` are committed
+before the script is run on real cohort tables; the script records this
+plan's SHA-256 in its output, as the cohort report does. Synthetic-data
+smoke tests of the script are not the analysis and may run at any time.
+Nothing here changes any endpoint, threshold or family in v1.0-v1.17; this
+is a new family of two primary comparisons (one per cohort), Holm-corrected
+within it.
 
 ## Deviations
 
