@@ -1,0 +1,40 @@
+{
+  "scales_variants": [
+    1000,
+    10000,
+    100000
+  ],
+  "results": {
+    "1000": {
+      "parse_s_best3": 0.0044211249996806146,
+      "posterior_s_best3": 0.003187083999364404,
+      "hmm_s_best3": 0.0005330000003596069,
+      "parse_rss_mb_delta": 0.421875,
+      "posterior_rss_mb_delta": 0.0,
+      "hmm_rss_mb_delta": 0.1875,
+      "per_1000_parse_s": 0.0044211249996806146,
+      "per_1000_posterior_s": 0.003187083999364404
+    },
+    "10000": {
+      "parse_s_best3": 0.04558074999931705,
+      "posterior_s_best3": 0.032487082999978156,
+      "hmm_s_best3": 0.007597915999213001,
+      "parse_rss_mb_delta": 3.328125,
+      "posterior_rss_mb_delta": 0.0,
+      "hmm_rss_mb_delta": 0.0,
+      "per_1000_parse_s": 0.004558074999931705,
+      "per_1000_posterior_s": 0.0032487082999978155
+    },
+    "100000": {
+      "parse_s_best3": 0.47806587499962916,
+      "posterior_s_best3": 0.3334242920000179,
+      "hmm_s_best3": 0.03477850000035687,
+      "parse_rss_mb_delta": 34.25,
+      "posterior_rss_mb_delta": 0.0,
+      "hmm_rss_mb_delta": 0.0,
+      "per_1000_parse_s": 0.004780658749996292,
+      "per_1000_posterior_s": 0.0033342429200001788
+    }
+  },
+  "repeats_best_of": 3
+}
