@@ -106,6 +106,4 @@ data/validation/orthogonal/*/*.gvcf.gz.tbi
 !workflow/test/expected/*.tsv
 
 # macOS Finder metadata
-data/../.DS_Store
 .DS_Store
-**/.DS_Store
