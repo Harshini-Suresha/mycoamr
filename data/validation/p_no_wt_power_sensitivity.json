@@ -1,0 +1,72 @@
+{
+  "alpha": 0.05,
+  "cohort": "albicans_matched_substitution",
+  "collinearity": {
+    "mean_abs_difference_in_copies": 0.07999717843218007,
+    "pearson_p_no_wt_vs_binary": 0.9411765004543361,
+    "r2_of_p_no_wt_on_binary": 0.8858132050074712,
+    "sd_of_the_identifying_part": 0.27590627761133596,
+    "variance_inflation_factor": 8.757580069266586
+  },
+  "input": "/private/tmp/claude-501/s/264532984395/scratchpad/ms_input.tsv",
+  "input_sha256": "b0e0fd36e4f3bc0df718f692e8b905d622c5959dd4062fc533b1ba6e54698a06",
+  "mde_b2_at_80_percent": 4.415384615384616,
+  "n": 25,
+  "not_observed_power": "the observed coefficient is deliberately not used; observed power restates the p-value",
+  "observed_b2_for_reference_only": 1.2562633580144793,
+  "permutations_per_simulation": 499,
+  "post_hoc": true,
+  "power_curve": [
+    {
+      "b2": 0.0,
+      "power": 0.045
+    },
+    {
+      "b2": 0.5,
+      "power": 0.06
+    },
+    {
+      "b2": 1.0,
+      "power": 0.1075
+    },
+    {
+      "b2": 1.5,
+      "power": 0.1075
+    },
+    {
+      "b2": 2.0,
+      "power": 0.305
+    },
+    {
+      "b2": 3.0,
+      "power": 0.4475
+    },
+    {
+      "b2": 4.0,
+      "power": 0.7325
+    },
+    {
+      "b2": 5.0,
+      "power": 0.895
+    },
+    {
+      "b2": 6.0,
+      "power": 0.9775
+    },
+    {
+      "b2": 8.0,
+      "power": 0.9975
+    },
+    {
+      "b2": 10.0,
+      "power": 1.0
+    },
+    {
+      "b2": 12.0,
+      "power": 1.0
+    }
+  ],
+  "residual_sigma_log2_mic": 2.040268751229429,
+  "simulations_per_point": 400,
+  "target_power": 0.8
+}

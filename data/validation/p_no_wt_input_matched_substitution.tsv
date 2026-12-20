@@ -1,0 +1,26 @@
+run	cohort	frame	log2_mic	mic_censored	p_no_wt	binary	af_sum
+SRR11347407	albicans_matched_substitution	all	1.0		1.9999931773825652	2	2.0
+SRR11347408	albicans_matched_substitution	all	0.0		1.9999997258946707	2	2.0
+SRR11347413	albicans_matched_substitution	all	1.0		1.9999983122878575	2	2.0
+SRR12130697	albicans_matched_substitution	all	2.0		1.0000124866461328	2	1.4285714285714286
+SRR12969466	albicans_matched_substitution	all	8.0		3.9999999863431057	4	4.0
+SRR12969469	albicans_matched_substitution	all	0.0		0.99999999977233	1	1.0
+SRR12969475	albicans_matched_substitution	all	-1.0		0.9999999967586434	1	1.0
+SRR12969476	albicans_matched_substitution	all	8.0		2.999999998996116	3	3.0
+SRR12969478	albicans_matched_substitution	all	8.0		2.9999999436821048	3	3.0
+SRR13587587	albicans_matched_substitution	all	5.0		1.9999999999001226	2	2.0
+SRR13587591	albicans_matched_substitution	all	4.0		1.9999999999694538	2	2.0
+SRR13587609	albicans_matched_substitution	all	5.0		1.9999999965632873	2	1.990566037735849
+SRR13587615	albicans_matched_substitution	all	6.0		1.9999999918154718	2	1.9807532155084666
+SRR13587617	albicans_matched_substitution	all	8.0		1.9999999996526556	2	2.0
+SRR13587623	albicans_matched_substitution	all	6.0		3.9999999760404474	4	3.958526610644258
+SRR13587668	albicans_matched_substitution	all	4.0		1.9999999996910096	2	1.9928057553956835
+SRR13587728	albicans_matched_substitution	all	5.0		1.9999999966413444	2	1.990566037735849
+SRR13587756	albicans_matched_substitution	all	5.0		2.000067075643432	3	2.5315315315315314
+SRR13587758	albicans_matched_substitution	all	5.0		1.9999999809222964	2	1.9823008849557522
+SRR13587791	albicans_matched_substitution	all	5.0		1.99999998580022	2	1.9794736842105263
+SRR13587793	albicans_matched_substitution	all	5.0		3.9999999106094863	4	3.951429105174668
+SRR13587848	albicans_matched_substitution	all	4.0		1.9999999997746611	2	1.9930555555555556
+SRR13587870	albicans_matched_substitution	all	4.0		1.9999999999156515	2	2.0
+SRR13587873	albicans_matched_substitution	all	3.0		1.9999999999327798	2	2.0
+SRR13587889	albicans_matched_substitution	all	4.0		1.9999999985596526	2	1.9914529914529915

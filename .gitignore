@@ -26,6 +26,9 @@ htmlcov/
 # readable for anyone to recompute the 40-run selection.
 !data/ctropicalis_atlas_manifest.tsv
 !data/ctropicalis_ena_snapshot.tsv
+# The v1.18 design matrix, tracked because the manuscript quotes a design
+# sensitivity computed from it; an uncheckable input is not provenance.
+!data/validation/p_no_wt_input_matched_substitution.tsv
 !data/truth_set.tsv
 
 # local alignment/read intermediates; keep summaries and reports only

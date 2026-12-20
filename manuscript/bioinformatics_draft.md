@@ -106,10 +106,13 @@ serial endpoint cannot be powered from public data at all, and report it as a
 bounded limitation rather than a result. A further pre-registered endpoint asked whether P(no wild-type copy)
 predicts fluconazole MIC better than the binary resistant/susceptible
 call other tools emit; on the only cohort with both calls and MICs (n
-= 25) it does not (Freedman-Lane p = 0.419, delta-AIC +1.24 favouring
-the simpler model, leave-one-isolate-out RMSE unchanged), and we
-report that null rather than the larger cohort it is registered to be
-re-asked on.
+= 25) it does not (Freedman-Lane p = 0.419, delta-AIC +1.24 favouring the simpler model, leave-one-isolate-out RMSE unchanged).
+That endpoint is underpowered rather than decisive: holding its real
+design matrix, 80% power is reached only at an increment 3.5 times the
+one observed, because the summed probability has an R^2 of 0.886 on
+the binary call it is tested against, so we report it as a bounded
+limitation and register the better-identified call-level test for the
+larger cohort rather than claiming a negative.
 **Availability and Implementation:** Free under MIT; Python >= 3.10, with an R
 interface via reticulate returning the full per-variant result -- zygosity
 posterior, LOH HMM posterior, cis/trans compound heterozygosity and
@@ -934,16 +937,43 @@ wild-type copy) and a binary call are near-collinear at n = 25 and the
 increment is barely identified. An interval that wide is not weak
 evidence of an effect; it is the absence of an identifiable one.
 
-**What this does and does not establish.** It does not establish that
-P(no wild-type copy) is uninformative about resistance. The minimum
-detectable increment at n = 25 has not been computed, so this is a
-null result and not evidence of absence, and we decline to present it
-as the latter. What it does establish is that the claim was
-registered, run once, and reported whichever way it fell - and that on
-the only cohort available, the instrument's distinctive output did not
-outperform the simple call. A reader entitled to ask whether ploidy-
-awareness is worth its cost should read this paragraph before the
-calibration results, not after.
+**What this does and does not establish, quantified.** It does not
+establish that P(no wild-type copy) is uninformative about resistance,
+and the design sensitivity says how far it falls short. Holding the
+real design matrix - the same 25 isolates and the same two predictors,
+so the collinearity is carried rather than assumed away - and
+simulating under the registered alternative, the registered test
+reaches 80% power only at an increment of b2 = 4.4, against an
+observed 1.26: the cohort could detect an effect *3.5 times larger
+than the one estimated*, and nothing smaller. In interpretable units
+it could detect only a shift of 1.22 in log2(MIC) per standard
+deviation of the identifying part of the predictor, a 2.3-fold change
+in MIC per standard deviation. The simulation is calibrated: at a true
+increment of zero it rejects 4.5% of the time against a nominal 5%
+(`examples/p_no_wt_power_sensitivity.py`, 400 simulations of 499
+permutations per grid point; post hoc, and deliberately not observed
+power).
+
+The reason is visible in the predictors rather than in the sample size
+alone. Summed to one value per isolate, P(no wild-type copy) has an
+R^2 of 0.886 on the binary count it is tested against, a variance
+inflation factor of 8.8, and the two differ by a mean of 0.08 copies;
+the identifying part has a standard deviation of 0.28 on a scale where
+the residual spread of log2(MIC) is 2.04. **The honest conclusion is
+therefore not that P(no wild-type copy) adds nothing, but that this
+cohort cannot answer the question** - the registered endpoint was
+underpowered by a factor of three and a half, and we report it as a
+bounded limitation rather than as a negative result about the
+instrument. The identical out-of-sample error points the same way and
+is subject to the same limit: at n = 25 with an identifying signal
+that small, leave-one-isolate-out error could not have separated the
+models either.
+
+What the test does establish is procedural: the claim was registered,
+run once, and reported whichever way it fell. A reader entitled to ask
+whether ploidy-awareness is worth its cost should read this paragraph
+before the calibration results, not after - and should read it as a
+question still open, not as one answered in the negative.
 
 The design fault is identifiable and has been registered rather than
 repaired in place. Summing P(no wild-type copy) to one value per

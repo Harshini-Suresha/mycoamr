@@ -1002,3 +1002,50 @@ call-level model with cluster-robust inference for the C. tropicalis cohort,
 whose VCFs do not yet exist. It is registered for that cohort only:
 re-testing this cohort under a design chosen after seeing this null would be
 post hoc, and is not done.
+
+## Design sensitivity for the v1.18 null: it was underpowered 3.5-fold (2026-12-20T22:46:52Z)
+
+**Post hoc, and deliberately not observed power.** The v1.18 entry above said
+this computation was outstanding and was the right next step. It is now done,
+and it changes how that null should be read.
+
+Method follows `examples/cohort_power_sensitivity.py`, which did the same for
+the serial-cohort nulls: simulate under a known alternative, run the
+registered test unchanged, count rejections. The real design matrix is held
+fixed -- the same 25 isolates, the same binary call, the same summed P(no
+wild-type copy) -- so the collinearity between the predictors is carried into
+every simulation instead of being assumed away.
+
+Before computing anything, the design matrix was rebuilt from the cohort VCFs
+and checked against the committed result: Freedman-Lane p, delta-AIC,
+coefficient and LOIO RMSE all reproduce to ten decimal places. Without that
+check the sensitivity would describe some other design.
+
+**Result.** 80% power is reached only at an increment of b2 = 4.415384615384616,
+against an observed 1.2562633580144793. The cohort could detect an effect 3.5
+times larger than the one estimated, and nothing smaller. In interpretable
+units: a shift of 1.218 in log2 MIC per standard deviation of the identifying
+part of the predictor, a 2.33-fold change in MIC per standard deviation.
+
+**Calibration.** At a true increment of zero the test rejects 0.045 of the
+time against a nominal 0.05, so the curve is not shifted.
+
+**Why, and it is not mainly the sample size.** Summed to one value per
+isolate, P(no wild-type copy) has an R^2 of 0.8858132050074712 on the binary
+count it is tested against, a variance inflation factor of 8.757580069266586,
+and the two differ by a mean of 0.07999717843218007 copies. The identifying
+part has a standard deviation of 0.27590627761133596 against a residual
+log2 MIC spread of 2.0403. There is very little in the probabilistic
+quantity that the integer count does not already carry, in this cohort.
+
+**Consequence for the manuscript.** The Results subsection and the abstract
+previously presented the endpoint as a null. Both now present it as
+underpowered by a factor of three and a half and as a bounded limitation,
+with the explicit statement that the honest conclusion is not that P(no
+wild-type copy) adds nothing but that this cohort cannot answer the question.
+The identical out-of-sample error is subject to the same limit and is no
+longer offered as independent support for a negative.
+
+This strengthens rather than weakens the case for v1.19's call-level design,
+which was registered before this computation was run: summing to one value
+per isolate is exactly what destroys the identifying variation measured here.
