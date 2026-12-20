@@ -1,0 +1,149 @@
+{
+  "source": "data/atlas_merged/atlas_A.windows.tsv.gz",
+  "source_sha256": "0b874ed34cb443ccef89cd7afea35ec40b310bd65cb929887aa133b4f3f3c482",
+  "permutations": 10000,
+  "full_suite": true,
+  "scales": {
+    "20000": {
+      "rebinned_table": "data/validation/window_sensitivity/atlas_A_20000.tsv.gz",
+      "rows": 29600,
+      "windows_with_missing_constituent": 6,
+      "window_universe": {
+        "runs": 42,
+        "windows": 718,
+        "polymorphic_windows": 270
+      },
+      "primary": {
+        "observed": 270,
+        "null_mean": 559.6875,
+        "null_median": 560.0,
+        "null_q95": 573,
+        "null_min": 529,
+        "null_max": 589,
+        "fold_over_null_mean": 0.4824120603015075,
+        "p": 0.00019998000199980003,
+        "p_upper": 1.0,
+        "p_lower": 9.999000099990002e-05,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261214
+      },
+      "fold_over_null_mean": 0.4824120603015075,
+      "nulls": {
+        "primary_label_permutation": {
+          "observed": 270,
+          "null_mean": 559.6875,
+          "fold": 0.4824120603015075,
+          "p": 0.00019998000199980003
+        },
+        "control1_covariate_matched": {
+          "observed": 270,
+          "null_mean": 485.0168,
+          "fold": 0.5566817479312057,
+          "p": 0.00019998000199980003
+        },
+        "control1_repeat_matched": {
+          "observed": 270,
+          "null_mean": 557.53,
+          "fold": 0.48427887288576404,
+          "p": 0.00019998000199980003
+        },
+        "control1_repeat_and_covariate_matched": {
+          "observed": 270,
+          "null_mean": 455.7375,
+          "fold": 0.5924463095531968,
+          "p": 0.00019998000199980003
+        },
+        "control1_block_permutation": {
+          "observed": 270,
+          "null_mean": 447.0175,
+          "fold": 0.6040031989799057,
+          "p": 0.00019998000199980003
+        },
+        "control1_circular_shift": {
+          "observed": 270,
+          "null_mean": 449.1324,
+          "fold": 0.6011590346187449,
+          "p": 0.00019998000199980003
+        }
+      }
+    },
+    "50000": {
+      "rebinned_table": "data/validation/window_sensitivity/atlas_A_50000.tsv.gz",
+      "rows": 11626,
+      "windows_with_missing_constituent": 39,
+      "window_universe": {
+        "runs": 42,
+        "windows": 288,
+        "polymorphic_windows": 40
+      },
+      "primary": {
+        "observed": 40,
+        "null_mean": 68.9987,
+        "null_median": 69.0,
+        "null_q95": 76,
+        "null_min": 54,
+        "null_max": 84,
+        "fold_over_null_mean": 0.5797210672085126,
+        "p": 0.00019998000199980003,
+        "p_upper": 1.0,
+        "p_lower": 9.999000099990002e-05,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261214
+      },
+      "fold_over_null_mean": 0.5797210672085126,
+      "nulls": {
+        "primary_label_permutation": {
+          "observed": 40,
+          "null_mean": 68.9987,
+          "fold": 0.5797210672085126,
+          "p": 0.00019998000199980003
+        },
+        "control1_covariate_matched": {
+          "observed": 40,
+          "null_mean": 71.9708,
+          "fold": 0.5557809556097751,
+          "p": 0.00019998000199980003
+        },
+        "control1_repeat_matched": {
+          "observed": 40,
+          "null_mean": 70.34,
+          "fold": 0.5686664771111742,
+          "p": 0.00019998000199980003
+        },
+        "control1_repeat_and_covariate_matched": {
+          "observed": 40,
+          "null_mean": 69.677,
+          "fold": 0.5740775291703144,
+          "p": 0.00019998000199980003
+        },
+        "control1_block_permutation": {
+          "observed": 40,
+          "null_mean": 67.7748,
+          "fold": 0.5901898640792743,
+          "p": 0.00019998000199980003
+        },
+        "control1_circular_shift": {
+          "observed": 40,
+          "null_mean": 70.9507,
+          "fold": 0.563771745733305,
+          "p": 0.00019998000199980003
+        }
+      }
+    },
+    "10000": {
+      "fold_over_null_mean": 0.5954872600109529,
+      "note": "committed 10 kb primary (atlas_negative_controls_A10k.json)"
+    }
+  },
+  "not_evaluable": {
+    "5000": "5 kb windows cannot be derived from committed 10 kb per-run tables; requires re-calling from reads (see workflow/)."
+  },
+  "sanity_10kb_reaggregation": {
+    "rows": 59528,
+    "polymorphic_windows": 814,
+    "expected_committed": 814,
+    "matches": true
+  }
+}

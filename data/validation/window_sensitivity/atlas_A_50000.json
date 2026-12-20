@@ -1,0 +1,3235 @@
+{
+  "generated": "2026-12-20T18:50:28+00:00",
+  "protocol": {
+    "path": null,
+    "sha256": null
+  },
+  "inputs": {
+    "atlas": "data/validation/window_sensitivity/atlas_A_50000.tsv.gz",
+    "atlas_sha256": "a02579c253da4b1c463ec9068b4774968abbd30f3b4977659809fc423f4b49f8",
+    "gff": "data/reference/calb.gff",
+    "gff_sha256": "18c30038a4bac1aec2af44c6889aaf538e8e783dc40a4e9e24b678850e72abac",
+    "qc": "data/atlas_merged/run_qc_A.tsv",
+    "qc_sha256": "7aaf6215ae93286cfa8c195afcf6e70038f992ad06bfe05e1f42d9cd11e6c35f",
+    "fasta": "data/reference/calb.fa",
+    "fasta_sha256": "9f067c1baa920a90179c8addc517bad246b55acac94701b08e13872bb1f65e91"
+  },
+  "parameters": {
+    "min_recurrent_runs": 5,
+    "min_assessed_runs": 3,
+    "min_loh_runs": 2,
+    "min_het_runs": 2,
+    "permutations": 10000,
+    "seed": 20261214,
+    "stratify_coverage_quartiles": true,
+    "min_usable_coverage_for_stratification": 0.9,
+    "gc_matched": true,
+    "kmer_size": 20,
+    "block_size": 5,
+    "control1_covariate_bins": 3,
+    "control2_covariate_bins": 4
+  },
+  "window_universe": {
+    "runs": 42,
+    "windows": 288,
+    "polymorphic_windows": 40
+  },
+  "recurrence_permutation": {
+    "observed": 40,
+    "null_mean": 68.9987,
+    "null_median": 69.0,
+    "null_q95": 76,
+    "null_min": 54,
+    "null_max": 84,
+    "fold_over_null_mean": 0.5797210672085126,
+    "p": 0.00019998000199980003,
+    "p_upper": 1.0,
+    "p_lower": 9.999000099990002e-05,
+    "two_sided": true,
+    "permutations": 10000,
+    "seed": 20261214
+  },
+  "panel_enrichment": {
+    "panel_genes": [
+      "CDR1",
+      "CDR2",
+      "ERG11",
+      "ERG251",
+      "ERG3",
+      "ERG6",
+      "FCY1",
+      "FCY2",
+      "FKS1",
+      "FUR1",
+      "MDR1",
+      "MRR1",
+      "TAC1",
+      "UPC2"
+    ],
+    "panel_genes_in_annotation": [
+      "CDR1",
+      "CDR2",
+      "ERG11",
+      "ERG251",
+      "ERG3",
+      "ERG6",
+      "FCY1",
+      "FCY2",
+      "FKS1",
+      "FUR1",
+      "MDR1",
+      "MRR1",
+      "TAC1",
+      "UPC2"
+    ],
+    "panel_windows": 16,
+    "non_panel_recurrent_windows": 272,
+    "panel_loh_rate": 0.03353658536585366,
+    "non_panel_loh_rate": 0.02260711030082042,
+    "observed_rate_delta": 0.01092947506503324,
+    "null_mean_rate_delta": 0.015198109660659122,
+    "p_rate_delta": 0.5878412158784122,
+    "p_rate_delta_holm": 1.0,
+    "panel_polymorphic_windows": 3,
+    "null_mean_polymorphic": 3.0109,
+    "p_polymorphic": 0.627037296270373,
+    "p_polymorphic_holm": 1.0,
+    "matching": {
+      "exact": 14,
+      "adjacent_runs": 2,
+      "same_contig": 0,
+      "skipped": 0
+    },
+    "permutations": 10000,
+    "seed": 20261215,
+    "panel_gene_hits": {
+      "CDR1": 2,
+      "CDR2": 2,
+      "ERG11": 1,
+      "ERG251": 1,
+      "ERG3": 1,
+      "ERG6": 1,
+      "FCY1": 1,
+      "FCY2": 1,
+      "FKS1": 1,
+      "FUR1": 1,
+      "MDR1": 1,
+      "MRR1": 1,
+      "TAC1": 1,
+      "UPC2": 1
+    }
+  },
+  "coverage_stratification": {
+    "method": "Sensitivity stratification (2026-12-15 amendment; frozen B=1000 primary unchanged): usable atlas runs (genome_coverage >= 0.90 in the QC table) are assigned to quartiles by rank of genome_coverage, sorting by (genome_coverage, run) with run id as deterministic tie-breaker and splitting into four contiguous blocks whose sizes differ by at most one (remainder to earlier quartiles). Control 1 per quartile recomputes the polymorphic statistic on that subset's runs/windows and permutes LOH labels within runs of the subset only (seeds seed+101..seed+104 for Q1..Q4). The stratified combined Control 1 keeps the full-set statistic and permutes labels within each run in Q1..Q4 block order (seed+200); labels never cross run or quartile boundaries, so its null distribution is in principle the same as the primary within-run permuter (only RNG stream/order differs). Control 2 per-quartile rates are descriptive only: window classification (recurrent, panel overlap) is fixed from the full set and only the run subset changes; no per-quartile test is performed.",
+    "min_coverage": 0.9,
+    "quartiles": {
+      "Q1": {
+        "runs": [
+          "SRR8324560",
+          "ERR2708447",
+          "ERR10226908",
+          "SRR392814",
+          "SRR852112",
+          "SRR30328801",
+          "SRR317501",
+          "SRR16959077",
+          "SRR630037",
+          "SRR629743",
+          "SRR35899097"
+        ],
+        "n_runs": 11,
+        "coverage_min": 0.9237,
+        "coverage_max": 0.991,
+        "coverage_by_run": {
+          "SRR8324560": 0.9237,
+          "ERR2708447": 0.9343,
+          "ERR10226908": 0.9552,
+          "SRR392814": 0.9598,
+          "SRR852112": 0.9803,
+          "SRR30328801": 0.9811,
+          "SRR317501": 0.9882,
+          "SRR16959077": 0.9895,
+          "SRR630037": 0.9902,
+          "SRR629743": 0.9908,
+          "SRR35899097": 0.991
+        }
+      },
+      "Q2": {
+        "runs": [
+          "ERR10180445",
+          "SRR35566963",
+          "SRR543729",
+          "SRR326143",
+          "SRR5083827",
+          "SRR393521",
+          "SRR538781",
+          "SRR6348608",
+          "SRR326091",
+          "SRR326150",
+          "SRR22908978"
+        ],
+        "n_runs": 11,
+        "coverage_min": 0.9924,
+        "coverage_max": 0.9957,
+        "coverage_by_run": {
+          "ERR10180445": 0.9924,
+          "SRR35566963": 0.9929,
+          "SRR543729": 0.9935,
+          "SRR326143": 0.9945,
+          "SRR5083827": 0.9945,
+          "SRR393521": 0.995,
+          "SRR538781": 0.9951,
+          "SRR6348608": 0.9951,
+          "SRR326091": 0.9952,
+          "SRR326150": 0.9952,
+          "SRR22908978": 0.9957
+        }
+      },
+      "Q3": {
+        "runs": [
+          "SRR543725",
+          "SRR35658626",
+          "SRR538773",
+          "SRR27719076",
+          "SRR326095",
+          "SRR326125",
+          "SRR848046",
+          "SRR326115",
+          "SRR326126",
+          "ERR14839482"
+        ],
+        "n_runs": 10,
+        "coverage_min": 0.9957,
+        "coverage_max": 0.9972,
+        "coverage_by_run": {
+          "SRR543725": 0.9957,
+          "SRR35658626": 0.9962,
+          "SRR538773": 0.9964,
+          "SRR27719076": 0.9965,
+          "SRR326095": 0.9965,
+          "SRR326125": 0.9965,
+          "SRR848046": 0.9969,
+          "SRR326115": 0.997,
+          "SRR326126": 0.997,
+          "ERR14839482": 0.9972
+        }
+      },
+      "Q4": {
+        "runs": [
+          "SRR27336629",
+          "SRR12994860",
+          "SRR34371565",
+          "ERR12723997",
+          "SRR19792883",
+          "SRR22538153",
+          "SRR24605262",
+          "SRR27696301",
+          "SRR31914808",
+          "SRR9192551"
+        ],
+        "n_runs": 10,
+        "coverage_min": 0.9976,
+        "coverage_max": 1.0,
+        "coverage_by_run": {
+          "SRR27336629": 0.9976,
+          "SRR12994860": 0.9986,
+          "SRR34371565": 0.9993,
+          "ERR12723997": 1.0,
+          "SRR19792883": 1.0,
+          "SRR22538153": 1.0,
+          "SRR24605262": 1.0,
+          "SRR27696301": 1.0,
+          "SRR31914808": 1.0,
+          "SRR9192551": 1.0
+        }
+      }
+    },
+    "control1_by_quartile": [
+      {
+        "observed": 5,
+        "null_mean": 0.603,
+        "null_median": 0.0,
+        "null_q95": 2,
+        "null_min": 0,
+        "null_max": 5,
+        "fold_over_null_mean": 8.291873963515755,
+        "p": 0.00039996000399960006,
+        "p_upper": 0.00019998000199980003,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261315,
+        "quartile": "Q1",
+        "runs": [
+          "SRR8324560",
+          "ERR2708447",
+          "ERR10226908",
+          "SRR392814",
+          "SRR852112",
+          "SRR30328801",
+          "SRR317501",
+          "SRR16959077",
+          "SRR630037",
+          "SRR629743",
+          "SRR35899097"
+        ],
+        "n_runs": 11,
+        "windows": 288
+      },
+      {
+        "observed": 16,
+        "null_mean": 6.2415,
+        "null_median": 6.0,
+        "null_q95": 10,
+        "null_min": 0,
+        "null_max": 14,
+        "fold_over_null_mean": 2.563486341424337,
+        "p": 0.00019998000199980003,
+        "p_upper": 9.999000099990002e-05,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261316,
+        "quartile": "Q2",
+        "runs": [
+          "ERR10180445",
+          "SRR35566963",
+          "SRR543729",
+          "SRR326143",
+          "SRR5083827",
+          "SRR393521",
+          "SRR538781",
+          "SRR6348608",
+          "SRR326091",
+          "SRR326150",
+          "SRR22908978"
+        ],
+        "n_runs": 11,
+        "windows": 288
+      },
+      {
+        "observed": 4,
+        "null_mean": 0.3759,
+        "null_median": 0.0,
+        "null_q95": 1,
+        "null_min": 0,
+        "null_max": 4,
+        "fold_over_null_mean": 10.641127959563713,
+        "p": 0.0005999400059994001,
+        "p_upper": 0.00029997000299970003,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261317,
+        "quartile": "Q3",
+        "runs": [
+          "SRR543725",
+          "SRR35658626",
+          "SRR538773",
+          "SRR27719076",
+          "SRR326095",
+          "SRR326125",
+          "SRR848046",
+          "SRR326115",
+          "SRR326126",
+          "ERR14839482"
+        ],
+        "n_runs": 10,
+        "windows": 288
+      },
+      {
+        "observed": 28,
+        "null_mean": 24.9205,
+        "null_median": 25.0,
+        "null_q95": 30,
+        "null_min": 14,
+        "null_max": 38,
+        "fold_over_null_mean": 1.1235729620192212,
+        "p": 0.4303569643035696,
+        "p_upper": 0.2151784821517848,
+        "p_lower": 0.8649135086491351,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261318,
+        "quartile": "Q4",
+        "runs": [
+          "SRR27336629",
+          "SRR12994860",
+          "SRR34371565",
+          "ERR12723997",
+          "SRR19792883",
+          "SRR22538153",
+          "SRR24605262",
+          "SRR27696301",
+          "SRR31914808",
+          "SRR9192551"
+        ],
+        "n_runs": 10,
+        "windows": 288
+      }
+    ],
+    "control1_stratified_combined": {
+      "observed": 40,
+      "null_mean": 69.0997,
+      "null_median": 69.0,
+      "null_q95": 76,
+      "null_min": 54,
+      "null_max": 86,
+      "fold_over_null_mean": 0.57887371435766,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261414,
+      "stratified_by": "coverage_quartile",
+      "method": "LOH labels permuted within each run (per-run LOH counts fixed), runs iterated in Q1-Q4 quartile blocks; labels never cross run or quartile boundaries. Statistic is the combined full-set polymorphic count, so the null distribution is the same in principle as the primary within-run permuter; only the RNG stream/order differs.",
+      "quartile_order": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    "control2_panel_rates_by_quartile_descriptive": [
+      {
+        "quartile": "Q1",
+        "runs": [
+          "SRR8324560",
+          "ERR2708447",
+          "ERR10226908",
+          "SRR392814",
+          "SRR852112",
+          "SRR30328801",
+          "SRR317501",
+          "SRR16959077",
+          "SRR630037",
+          "SRR629743",
+          "SRR35899097"
+        ],
+        "n_runs": 11,
+        "descriptive_only": true,
+        "panel_windows_assessed": 16,
+        "panel_windows_in_recurrent_set": 16,
+        "panel_assessed": 162,
+        "panel_loh": 2,
+        "panel_loh_rate": 0.012345679012345678,
+        "non_panel_windows_assessed": 272,
+        "non_panel_windows_in_recurrent_set": 272,
+        "non_panel_assessed": 2657,
+        "non_panel_loh": 24,
+        "non_panel_loh_rate": 0.009032743695897629,
+        "observed_rate_delta": 0.0033129353164480495
+      },
+      {
+        "quartile": "Q2",
+        "runs": [
+          "ERR10180445",
+          "SRR35566963",
+          "SRR543729",
+          "SRR326143",
+          "SRR5083827",
+          "SRR393521",
+          "SRR538781",
+          "SRR6348608",
+          "SRR326091",
+          "SRR326150",
+          "SRR22908978"
+        ],
+        "n_runs": 11,
+        "descriptive_only": true,
+        "panel_windows_assessed": 16,
+        "panel_windows_in_recurrent_set": 16,
+        "panel_assessed": 175,
+        "panel_loh": 7,
+        "panel_loh_rate": 0.04,
+        "non_panel_windows_assessed": 272,
+        "non_panel_windows_in_recurrent_set": 272,
+        "non_panel_assessed": 2916,
+        "non_panel_loh": 74,
+        "non_panel_loh_rate": 0.025377229080932786,
+        "observed_rate_delta": 0.014622770919067215
+      },
+      {
+        "quartile": "Q3",
+        "runs": [
+          "SRR543725",
+          "SRR35658626",
+          "SRR538773",
+          "SRR27719076",
+          "SRR326095",
+          "SRR326125",
+          "SRR848046",
+          "SRR326115",
+          "SRR326126",
+          "ERR14839482"
+        ],
+        "n_runs": 10,
+        "descriptive_only": true,
+        "panel_windows_assessed": 16,
+        "panel_windows_in_recurrent_set": 16,
+        "panel_assessed": 159,
+        "panel_loh": 1,
+        "panel_loh_rate": 0.006289308176100629,
+        "non_panel_windows_assessed": 272,
+        "non_panel_windows_in_recurrent_set": 272,
+        "non_panel_assessed": 2682,
+        "non_panel_loh": 16,
+        "non_panel_loh_rate": 0.005965697240865026,
+        "observed_rate_delta": 0.0003236109352356036
+      },
+      {
+        "quartile": "Q4",
+        "runs": [
+          "SRR27336629",
+          "SRR12994860",
+          "SRR34371565",
+          "ERR12723997",
+          "SRR19792883",
+          "SRR22538153",
+          "SRR24605262",
+          "SRR27696301",
+          "SRR31914808",
+          "SRR9192551"
+        ],
+        "n_runs": 10,
+        "descriptive_only": true,
+        "panel_windows_assessed": 16,
+        "panel_windows_in_recurrent_set": 16,
+        "panel_assessed": 160,
+        "panel_loh": 12,
+        "panel_loh_rate": 0.075,
+        "non_panel_windows_assessed": 272,
+        "non_panel_windows_in_recurrent_set": 272,
+        "non_panel_assessed": 2715,
+        "non_panel_loh": 134,
+        "non_panel_loh_rate": 0.04935543278084715,
+        "observed_rate_delta": 0.02564456721915285
+      }
+    ]
+  },
+  "gc_matched_sensitivity": {
+    "method": "Sensitivity analyses (2026-12-15 amendment; frozen primary unchanged) matching on GC fraction, gene density (GFF gene count overlapping the window) and a sequence-derived mappability proxy (fraction of singleton 20-mers, not aligner mappability), computed from the reference FASTA and GFF over the atlas window universe. Control 1 covariate-matched: LOH labels permuted within each run and within each (GC, gene-count, unique-kmer) tercile stratum (seed+300). Control 1 block permutation: contiguous blocks of 5 assessed windows per run/chromosome have their LOH counts shuffled among same-size blocks and re-placed within the block (seed+400), preserving short tracts because windows are not independent; block sizes 3 and 10 windows (seed+401/+402) are reported as a sensitivity to that choice. Control 1 circular shift: LOH labels rotated by a random offset within each run and chromosome (seed+500), preserving tract lengths and spacing exactly (one wrap seam per run-by-chromosome) with no arbitrary block size. Control 2 GC-matched: donor tiers add exact window length and covariate quartiles to the primary (chromosome, n_runs) match, widening exact_covariates -> exact_no_mappability -> exact_no_gene_density -> exact_gc_only -> exact -> adjacent_runs_gc -> adjacent_runs -> same_contig -> skipped (seed+300, reported as seed+301). Mean covered_bp fraction is reported descriptively only and is never a matching covariate.",
+    "kmer_size": 20,
+    "block_size": 5,
+    "covariates": {
+      "gc_fraction": {
+        "min": 0.29179465558433215,
+        "median": 0.33426343047828283,
+        "max": 0.41984434628444367,
+        "panel_mean": 0.3286905265662344,
+        "non_panel_mean": 0.3354931720052512,
+        "smd_panel_vs_non_panel": -0.2865601498509872
+      },
+      "gene_count": {
+        "min": 1,
+        "median": 22.0,
+        "max": 36,
+        "panel_mean": 22.0,
+        "non_panel_mean": 22.393382352941178,
+        "smd_panel_vs_non_panel": -0.08202022960203172
+      },
+      "gene_bp_fraction": {
+        "min": 0.10954280454127033,
+        "median": 0.64053,
+        "max": 0.895769517344151,
+        "panel_mean": 0.64255,
+        "non_panel_mean": 0.6304984578545535,
+        "smd_panel_vs_non_panel": 0.1262830761572691
+      },
+      "unique_kmer_fraction": {
+        "min": 0.39644351464435146,
+        "median": 0.9895080178559226,
+        "max": 0.9991396730757688,
+        "panel_mean": 0.990090778213109,
+        "non_panel_mean": 0.9741363904640515,
+        "smd_panel_vs_non_panel": 0.3216310644919849
+      },
+      "mean_covered_fraction": {
+        "min": 0.9304498009191912,
+        "median": 0.9894575725900117,
+        "max": 0.997930476190476,
+        "panel_mean": 0.9882582629079931,
+        "non_panel_mean": 0.9870284324740273,
+        "smd_panel_vs_non_panel": 0.1377503322775916
+      }
+    },
+    "repeat_annotation": {
+      "feature_types": [
+        "repeat_region",
+        "long_terminal_repeat",
+        "mobile_genetic_element",
+        "centromere"
+      ],
+      "merged_intervals": 141,
+      "annotated_bp": 233845,
+      "windows_overlapping_repeat": 109,
+      "windows_total": 288,
+      "distance_bp_median": 12956,
+      "distance_bp_max": 266254,
+      "spearman_distance_vs_unique_kmer": 0.4448558674214825,
+      "mean_unique_kmer_in_repeat_windows": 0.9592107214294436,
+      "mean_unique_kmer_outside_repeat_windows": 0.9846512962112985,
+      "note": "A rank correlation well below 1 is what makes the repeat-aware null informative rather than a restatement of the covariate-matched null.",
+      "unique_kmer_values": 288
+    },
+    "control1_covariate_matched": {
+      "observed": 40,
+      "null_mean": 71.9708,
+      "null_median": 72.0,
+      "null_q95": 78,
+      "null_min": 58,
+      "null_max": 85,
+      "fold_over_null_mean": 0.5557809556097751,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261514,
+      "stratified_by": "gc_gene_density_mappability",
+      "method": "LOH labels permuted within each run and within each (gc_fraction, gene_count, unique_kmer_fraction) tercile stratum (3 value-quantile bins per covariate over the window universe); per-run and per-stratum LOH counts are fixed, so only positions within matched windows move. Windows with an undefined covariate form their own (-1) stratum.",
+      "covariate_bins": {
+        "gc_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.32473748708204153,
+            0.34209561497896623
+          ],
+          "n_bins": 3
+        },
+        "gene_count": {
+          "n_bins_requested": 3,
+          "edges": [
+            20.0,
+            24.0
+          ],
+          "n_bins": 3
+        },
+        "unique_kmer_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.982390944047753,
+            0.9939667521235915
+          ],
+          "n_bins": 3
+        }
+      },
+      "strata_diagnostics": {
+        "mean_strata_per_run": 27.0,
+        "median_stratum_size": 9.0,
+        "min_stratum_size": 1,
+        "movable_fraction": 0.9997419576810597
+      }
+    },
+    "control1_repeat_matched": {
+      "observed": 40,
+      "null_mean": 70.34,
+      "null_median": 70.0,
+      "null_q95": 77,
+      "null_min": 55,
+      "null_max": 85,
+      "fold_over_null_mean": 0.5686664771111742,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261814,
+      "stratified_by": "annotated_repeat_overlap_and_distance",
+      "method": "LOH labels permuted within each run and within each (repeat_bp_fraction, repeat_distance_bp) tercile stratum (3 value-quantile bins per covariate over the window universe); per-run and per-stratum LOH counts are fixed, so only positions within matched windows move. Windows with an undefined covariate form their own (-1) stratum.",
+      "covariate_bins": {
+        "repeat_bp_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.0,
+            0.004973333333333334
+          ],
+          "n_bins": 3
+        },
+        "repeat_distance_bp": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.0,
+            36741.333333333336
+          ],
+          "n_bins": 3
+        }
+      },
+      "strata_diagnostics": {
+        "mean_strata_per_run": 3.0,
+        "median_stratum_size": 95.0,
+        "min_stratum_size": 59,
+        "movable_fraction": 1.0
+      }
+    },
+    "control1_repeat_and_covariate_matched": {
+      "observed": 40,
+      "null_mean": 69.677,
+      "null_median": 70.0,
+      "null_q95": 75,
+      "null_min": 59,
+      "null_max": 81,
+      "fold_over_null_mean": 0.5740775291703144,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261815,
+      "stratified_by": "gc_gene_density_mappability_and_annotated_repeat",
+      "method": "LOH labels permuted within each run and within each (gc_fraction, gene_count, unique_kmer_fraction, repeat_bp_fraction, repeat_distance_bp) tercile stratum (3 value-quantile bins per covariate over the window universe); per-run and per-stratum LOH counts are fixed, so only positions within matched windows move. Windows with an undefined covariate form their own (-1) stratum.",
+      "covariate_bins": {
+        "gc_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.32473748708204153,
+            0.34209561497896623
+          ],
+          "n_bins": 3
+        },
+        "gene_count": {
+          "n_bins_requested": 3,
+          "edges": [
+            20.0,
+            24.0
+          ],
+          "n_bins": 3
+        },
+        "unique_kmer_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.982390944047753,
+            0.9939667521235915
+          ],
+          "n_bins": 3
+        },
+        "repeat_bp_fraction": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.0,
+            0.004973333333333334
+          ],
+          "n_bins": 3
+        },
+        "repeat_distance_bp": {
+          "n_bins_requested": 3,
+          "edges": [
+            0.0,
+            36741.333333333336
+          ],
+          "n_bins": 3
+        }
+      },
+      "strata_diagnostics": {
+        "mean_strata_per_run": 71.54761904761905,
+        "median_stratum_size": 3,
+        "min_stratum_size": 1,
+        "movable_fraction": 0.960089454670566
+      }
+    },
+    "control1_block_permutation": {
+      "observed": 40,
+      "null_mean": 67.7748,
+      "null_median": 68.0,
+      "null_q95": 74,
+      "null_min": 54,
+      "null_max": 81,
+      "fold_over_null_mean": 0.5901898640792743,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261614,
+      "stratified_by": "spatial_block",
+      "block_size": 5,
+      "method": "Contiguous blocks of 5 assessed windows (per run and chromosome, coordinate order) have their LOH counts shuffled among blocks of the same size and re-placed at random within the block; per-run LOH burden and within-block clustering are preserved. Windows are still permuted within blocks, so tract structure longer than one block is not preserved."
+    },
+    "control1_circular_shift": {
+      "observed": 40,
+      "null_mean": 70.9507,
+      "null_median": 71.0,
+      "null_q95": 77,
+      "null_min": 56,
+      "null_max": 86,
+      "fold_over_null_mean": 0.563771745733305,
+      "p": 0.00019998000199980003,
+      "p_upper": 1.0,
+      "p_lower": 9.999000099990002e-05,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261714,
+      "stratified_by": "circular_shift",
+      "method": "LOH labels circularly shifted by an independent random offset within each run and chromosome (assessed windows in coordinate order); per-run-by-chromosome LOH counts, tract lengths and spacing are preserved on the circle (one wrap seam per run-by-chromosome), and only cross-run alignment is broken."
+    },
+    "control1_block_size_sensitivity": [
+      {
+        "observed": 40,
+        "null_mean": 68.3682,
+        "null_median": 68.0,
+        "null_q95": 74,
+        "null_min": 54,
+        "null_max": 82,
+        "fold_over_null_mean": 0.5850673266226111,
+        "p": 0.00019998000199980003,
+        "p_upper": 1.0,
+        "p_lower": 9.999000099990002e-05,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261615,
+        "stratified_by": "spatial_block",
+        "block_size": 3,
+        "method": "Contiguous blocks of 3 assessed windows (per run and chromosome, coordinate order) have their LOH counts shuffled among blocks of the same size and re-placed at random within the block; per-run LOH burden and within-block clustering are preserved. Windows are still permuted within blocks, so tract structure longer than one block is not preserved."
+      },
+      {
+        "observed": 40,
+        "null_mean": 56.7781,
+        "null_median": 57.0,
+        "null_q95": 62,
+        "null_min": 44,
+        "null_max": 68,
+        "fold_over_null_mean": 0.704496980349818,
+        "p": 0.00019998000199980003,
+        "p_upper": 1.0,
+        "p_lower": 9.999000099990002e-05,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261616,
+        "stratified_by": "spatial_block",
+        "block_size": 10,
+        "method": "Contiguous blocks of 10 assessed windows (per run and chromosome, coordinate order) have their LOH counts shuffled among blocks of the same size and re-placed at random within the block; per-run LOH burden and within-block clustering are preserved. Windows are still permuted within blocks, so tract structure longer than one block is not preserved."
+      }
+    ],
+    "control2_panel_enrichment_gc_matched": {
+      "panel_genes": [
+        "CDR1",
+        "CDR2",
+        "ERG11",
+        "ERG251",
+        "ERG3",
+        "ERG6",
+        "FCY1",
+        "FCY2",
+        "FKS1",
+        "FUR1",
+        "MDR1",
+        "MRR1",
+        "TAC1",
+        "UPC2"
+      ],
+      "panel_genes_in_annotation": [
+        "CDR1",
+        "CDR2",
+        "ERG11",
+        "ERG251",
+        "ERG3",
+        "ERG6",
+        "FCY1",
+        "FCY2",
+        "FKS1",
+        "FUR1",
+        "MDR1",
+        "MRR1",
+        "TAC1",
+        "UPC2"
+      ],
+      "panel_windows": 16,
+      "non_panel_recurrent_windows": 272,
+      "panel_loh_rate": 0.03353658536585366,
+      "non_panel_loh_rate": 0.02260711030082042,
+      "observed_rate_delta": 0.01092947506503324,
+      "null_mean_rate_delta": 0.026830466613702527,
+      "p_rate_delta": 1.0,
+      "p_rate_delta_holm": 1.0,
+      "panel_polymorphic_windows": 3,
+      "null_mean_polymorphic": 3.8318,
+      "p_polymorphic": 1.0,
+      "p_polymorphic_holm": 1.0,
+      "matching": {
+        "exact_covariates": 3,
+        "exact_no_mappability": 5,
+        "exact_no_gene_density": 3,
+        "exact_gc_only": 1,
+        "exact": 2,
+        "adjacent_runs_gc": 1,
+        "adjacent_runs": 1,
+        "same_contig": 0,
+        "skipped": 0
+      },
+      "matching_covariates": {
+        "gc_fraction": {
+          "edges": [
+            0.3182379391453658,
+            0.33426343047828283,
+            0.347027238735531
+          ],
+          "n_bins": 4
+        },
+        "gene_count": {
+          "edges": [
+            19.0,
+            22.0,
+            26.0
+          ],
+          "n_bins": 4
+        },
+        "unique_kmer_fraction": {
+          "edges": [
+            0.9776959326252157,
+            0.9895080178559226,
+            0.9952229834644263
+          ],
+          "n_bins": 4
+        }
+      },
+      "matching_includes_window_length": true,
+      "covariate_balance": {
+        "gc_fraction": {
+          "panel_mean": 0.3286905265662344,
+          "donor_pool_mean": 0.3313722524167258,
+          "smd_panel_vs_donor_pools": -0.20912315423612984
+        },
+        "gene_count": {
+          "panel_mean": 22.0,
+          "donor_pool_mean": 21.15625,
+          "smd_panel_vs_donor_pools": 0.03772547486084453
+        },
+        "unique_kmer_fraction": {
+          "panel_mean": 0.990090778213109,
+          "donor_pool_mean": 0.9814602557623096,
+          "smd_panel_vs_donor_pools": 0.3268158078685957
+        },
+        "gene_bp_fraction": {
+          "panel_mean": 0.64255,
+          "donor_pool_mean": 0.6265156246557106,
+          "smd_panel_vs_donor_pools": 0.08241987290461676
+        }
+      },
+      "permutations": 10000,
+      "seed": 20261515,
+      "panel_gene_hits": {
+        "CDR1": 2,
+        "CDR2": 2,
+        "ERG11": 1,
+        "ERG251": 1,
+        "ERG3": 1,
+        "ERG6": 1,
+        "FCY1": 1,
+        "FCY2": 1,
+        "FKS1": 1,
+        "FUR1": 1,
+        "MDR1": 1,
+        "MRR1": 1,
+        "TAC1": 1,
+        "UPC2": 1
+      }
+    },
+    "window_features": {
+      "NC_032089.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.40246819287279156,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.5974,
+        "unique_kmer_fraction": 0.8721243091041819,
+        "mean_covered_fraction": 0.9774956521739131
+      },
+      "NC_032089.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3601688135050804,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.7707,
+        "unique_kmer_fraction": 0.9948354552005765,
+        "mean_covered_fraction": 0.997930476190476
+      },
+      "NC_032089.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3176054084326746,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.60332,
+        "unique_kmer_fraction": 0.9878205128205129,
+        "mean_covered_fraction": 0.9868421621621619
+      },
+      "NC_032089.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32005601680504153,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.63928,
+        "unique_kmer_fraction": 0.9939312610158628,
+        "mean_covered_fraction": 0.988401904761905
+      },
+      "NC_032089.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34384687693753874,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.71752,
+        "unique_kmer_fraction": 0.9853685874982486,
+        "mean_covered_fraction": 0.9947566666666665
+      },
+      "NC_032089.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3459,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.56044,
+        "unique_kmer_fraction": 0.9888157499849943,
+        "mean_covered_fraction": 0.9935057142857145
+      },
+      "NC_032089.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32957864831339284,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.66144,
+        "unique_kmer_fraction": 0.9842961413950496,
+        "mean_covered_fraction": 0.990842380952381
+      },
+      "NC_032089.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33406,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.65768,
+        "unique_kmer_fraction": 0.9931774074148176,
+        "mean_covered_fraction": 0.9946590476190473
+      },
+      "NC_032089.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33201976355744034,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.4948,
+        "unique_kmer_fraction": 0.9937541288811482,
+        "mean_covered_fraction": 0.9915814285714285
+      },
+      "NC_032089.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30284422753820306,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.65026,
+        "unique_kmer_fraction": 0.9804613134005331,
+        "mean_covered_fraction": 0.9747870000000001
+      },
+      "NC_032089.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32418,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.63678,
+        "unique_kmer_fraction": 0.9926972249454793,
+        "mean_covered_fraction": 0.9881980000000002
+      },
+      "NC_032089.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33524,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.606,
+        "unique_kmer_fraction": 0.99733898881575,
+        "mean_covered_fraction": 0.9930657142857148
+      },
+      "NC_032089.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3492625722919293,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.6668,
+        "unique_kmer_fraction": 0.9974365649970961,
+        "mean_covered_fraction": 0.9934661904761901
+      },
+      "NC_032089.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34678,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.68438,
+        "unique_kmer_fraction": 0.9976391028590864,
+        "mean_covered_fraction": 0.9962404761904763
+      },
+      "NC_032089.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35016,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.70232,
+        "unique_kmer_fraction": 0.9948180308517236,
+        "mean_covered_fraction": 0.9955799999999998
+      },
+      "NC_032089.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33384670773661895,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.66962,
+        "unique_kmer_fraction": 0.9962153827669757,
+        "mean_covered_fraction": 0.9922995238095235
+      },
+      "NC_032089.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30051450421412984,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.55972,
+        "unique_kmer_fraction": 0.9858937314391203,
+        "mean_covered_fraction": 0.9797873684210527
+      },
+      "NC_032089.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30766614652102586,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.6297,
+        "unique_kmer_fraction": 0.9734732019051064,
+        "mean_covered_fraction": 0.9782347368421052
+      },
+      "NC_032089.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35016,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.69954,
+        "unique_kmer_fraction": 0.9966987455232988,
+        "mean_covered_fraction": 0.9955133333333337
+      },
+      "NC_032089.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33460015201824217,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.73518,
+        "unique_kmer_fraction": 0.9965756853635581,
+        "mean_covered_fraction": 0.9915866666666666
+      },
+      "NC_032089.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3153189191351481,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.61892,
+        "unique_kmer_fraction": 0.9866639967961554,
+        "mean_covered_fraction": 0.9872004878048779
+      },
+      "NC_032089.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32278582286582924,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.42684,
+        "unique_kmer_fraction": 0.9914495684735377,
+        "mean_covered_fraction": 0.9912390476190479
+      },
+      "NC_032089.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35632,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.8056,
+        "unique_kmer_fraction": 0.9959984794221804,
+        "mean_covered_fraction": 0.9968100000000002
+      },
+      "NC_032089.1:1150000-1200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33488,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.7256,
+        "unique_kmer_fraction": 0.9944578939997198,
+        "mean_covered_fraction": 0.9910828571428573
+      },
+      "NC_032089.1:1200000-1250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31832636652733054,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.6232,
+        "unique_kmer_fraction": 0.9893516943215708,
+        "mean_covered_fraction": 0.9872820512820514
+      },
+      "NC_032089.1:1250000-1300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30498328227921595,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.64208,
+        "unique_kmer_fraction": 0.9605509198753392,
+        "mean_covered_fraction": 0.9796389999999997
+      },
+      "NC_032089.1:1300000-1350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.29687845915430594,
+        "gene_count": 9,
+        "gene_bp_fraction": 0.3242,
+        "unique_kmer_fraction": 0.9827788096584027,
+        "mean_covered_fraction": 0.9660437837837837
+      },
+      "NC_032089.1:1350000-1400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31298,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.70248,
+        "unique_kmer_fraction": 0.9876353014145375,
+        "mean_covered_fraction": 0.9817370731707318
+      },
+      "NC_032089.1:1400000-1450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34338542813119083,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.67524,
+        "unique_kmer_fraction": 0.9967332705373069,
+        "mean_covered_fraction": 0.9909580952380951
+      },
+      "NC_032089.1:1450000-1500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35912309477137255,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.70202,
+        "unique_kmer_fraction": 0.9960565297461766,
+        "mean_covered_fraction": 0.9934000000000002
+      },
+      "NC_032089.1:1500000-1550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3468016161939433,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.55652,
+        "unique_kmer_fraction": 0.9952500250526105,
+        "mean_covered_fraction": 0.9912828571428569
+      },
+      "NC_032089.1:1550000-1600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33679596493334935,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.46324,
+        "unique_kmer_fraction": 0.9935452832458004,
+        "mean_covered_fraction": 0.9901009756097563
+      },
+      "NC_032089.1:1600000-1650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3233464669293386,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.6919,
+        "unique_kmer_fraction": 0.993054582574408,
+        "mean_covered_fraction": 0.9877273684210529
+      },
+      "NC_032089.1:1650000-1700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30012630565969645,
+        "gene_count": 11,
+        "gene_bp_fraction": 0.32676,
+        "unique_kmer_fraction": 0.7603759913046979,
+        "mean_covered_fraction": 0.9614460606060604
+      },
+      "NC_032089.1:1700000-1750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3134444866996257,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.59266,
+        "unique_kmer_fraction": 0.9946497274767554,
+        "mean_covered_fraction": 0.9861589473684211
+      },
+      "NC_032089.1:1750000-1800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3622872457449149,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.77824,
+        "unique_kmer_fraction": 0.9957166589940153,
+        "mean_covered_fraction": 0.9955980952380954
+      },
+      "NC_032089.1:1800000-1850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.359094363774551,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.58842,
+        "unique_kmer_fraction": 0.9898480206643839,
+        "mean_covered_fraction": 0.9925338095238094
+      },
+      "NC_032089.1:1850000-1900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35122,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.6861,
+        "unique_kmer_fraction": 0.9973790040215281,
+        "mean_covered_fraction": 0.9952261904761905
+      },
+      "NC_032089.1:1900000-1950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3340333613344534,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.70656,
+        "unique_kmer_fraction": 0.9921106906149256,
+        "mean_covered_fraction": 0.9874257142857141
+      },
+      "NC_032089.1:1950000-2000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.292989298929893,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.55336,
+        "unique_kmer_fraction": 0.9803807615230461,
+        "mean_covered_fraction": 0.9810355555555557
+      },
+      "NC_032089.1:2000000-2050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34266685333706676,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.64568,
+        "unique_kmer_fraction": 0.9975580953143451,
+        "mean_covered_fraction": 0.9942695238095237
+      },
+      "NC_032089.1:2050000-2100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3371,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.6849,
+        "unique_kmer_fraction": 0.9991396730757688,
+        "mean_covered_fraction": 0.9960666666666665
+      },
+      "NC_032089.1:2100000-2150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35186,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.63078,
+        "unique_kmer_fraction": 0.9974390268301955,
+        "mean_covered_fraction": 0.9926352380952381
+      },
+      "NC_032089.1:2150000-2200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3341600496029762,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.63004,
+        "unique_kmer_fraction": 0.9957148578293953,
+        "mean_covered_fraction": 0.9925161904761904
+      },
+      "NC_032089.1:2200000-2250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32365294611784473,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.45918,
+        "unique_kmer_fraction": 0.9971566448409123,
+        "mean_covered_fraction": 0.9886302439024389
+      },
+      "NC_032089.1:2250000-2300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32362,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.5713,
+        "unique_kmer_fraction": 0.9942378103679398,
+        "mean_covered_fraction": 0.986527142857143
+      },
+      "NC_032089.1:2300000-2350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33325330612408216,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.54518,
+        "unique_kmer_fraction": 0.9965612934362934,
+        "mean_covered_fraction": 0.9882085714285715
+      },
+      "NC_032089.1:2350000-2400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3347600856051363,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.74804,
+        "unique_kmer_fraction": 0.9961566947574915,
+        "mean_covered_fraction": 0.9886189999999997
+      },
+      "NC_032089.1:2400000-2450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3392267845356907,
+        "gene_count": 31,
+        "gene_bp_fraction": 0.65304,
+        "unique_kmer_fraction": 0.9968375332759553,
+        "mean_covered_fraction": 0.9952766666666665
+      },
+      "NC_032089.1:2450000-2500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35392,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.69494,
+        "unique_kmer_fraction": 0.9926572097397011,
+        "mean_covered_fraction": 0.9948985714285715
+      },
+      "NC_032089.1:2500000-2550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34496759740779265,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.64382,
+        "unique_kmer_fraction": 0.9926510342617993,
+        "mean_covered_fraction": 0.9878780952380953
+      },
+      "NC_032089.1:2550000-2600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3343668113535895,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.57516,
+        "unique_kmer_fraction": 0.9860715860355125,
+        "mean_covered_fraction": 0.9918895238095238
+      },
+      "NC_032089.1:2600000-2650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32758,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.66922,
+        "unique_kmer_fraction": 0.9960184870250696,
+        "mean_covered_fraction": 0.9936766666666667
+      },
+      "NC_032089.1:2650000-2700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31712,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.71812,
+        "unique_kmer_fraction": 0.9953782437326184,
+        "mean_covered_fraction": 0.9879023809523811
+      },
+      "NC_032089.1:2700000-2750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3105925673917829,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.75196,
+        "unique_kmer_fraction": 0.9934810951760105,
+        "mean_covered_fraction": 0.9852040000000002
+      },
+      "NC_032089.1:2750000-2800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.299891952459082,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.70428,
+        "unique_kmer_fraction": 0.9851765789948118,
+        "mean_covered_fraction": 0.9768560975609757
+      },
+      "NC_032089.1:2800000-2850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33311991036235217,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.646,
+        "unique_kmer_fraction": 0.9979554611236946,
+        "mean_covered_fraction": 0.9848856410256411
+      },
+      "NC_032089.1:2850000-2900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31800636012720257,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.57586,
+        "unique_kmer_fraction": 0.9861692119853486,
+        "mean_covered_fraction": 0.9896968421052632
+      },
+      "NC_032089.1:2900000-2950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30552274956462555,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.53094,
+        "unique_kmer_fraction": 0.9811680237455377,
+        "mean_covered_fraction": 0.9808528205128206
+      },
+      "NC_032089.1:2950000-3000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3120985974670375,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.55756,
+        "unique_kmer_fraction": 0.9909759961497584,
+        "mean_covered_fraction": 0.9847585714285714
+      },
+      "NC_032089.1:3000000-3050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3307466149322986,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.711,
+        "unique_kmer_fraction": 0.992734332779568,
+        "mean_covered_fraction": 0.9901295238095238
+      },
+      "NC_032089.1:3050000-3100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34494689893797875,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.65014,
+        "unique_kmer_fraction": 0.9912331618662557,
+        "mean_covered_fraction": 0.9948085714285714
+      },
+      "NC_032089.1:3100000-3150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35562,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.69426,
+        "unique_kmer_fraction": 0.9926772173425902,
+        "mean_covered_fraction": 0.9954980952380952
+      },
+      "NC_032089.1:3150000-3188341": {
+        "length_bp": 38341,
+        "gc_fraction": 0.40501801472507964,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.7219164862679638,
+        "unique_kmer_fraction": 0.9498937300743889,
+        "mean_covered_fraction": 0.9793686190298172
+      },
+      "NC_032090.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.39675578251727245,
+        "gene_count": 34,
+        "gene_bp_fraction": 0.75244,
+        "unique_kmer_fraction": 0.9236035888736741,
+        "mean_covered_fraction": 0.9858657142857146
+      },
+      "NC_032090.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3550542021680867,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.77774,
+        "unique_kmer_fraction": 0.9976381104883907,
+        "mean_covered_fraction": 0.997244761904762
+      },
+      "NC_032090.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34830089805388326,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.70054,
+        "unique_kmer_fraction": 0.9942751911605748,
+        "mean_covered_fraction": 0.9978899999999998
+      },
+      "NC_032090.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33600128061469503,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.65992,
+        "unique_kmer_fraction": 0.9590692458648724,
+        "mean_covered_fraction": 0.9932542857142856
+      },
+      "NC_032090.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3096095375260042,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.65738,
+        "unique_kmer_fraction": 0.9842194853309302,
+        "mean_covered_fraction": 0.982784
+      },
+      "NC_032090.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35016,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.71516,
+        "unique_kmer_fraction": 0.9978591864908666,
+        "mean_covered_fraction": 0.9970161904761907
+      },
+      "NC_032090.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3170458186478693,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.4985,
+        "unique_kmer_fraction": 0.9831052610457883,
+        "mean_covered_fraction": 0.983070769230769
+      },
+      "NC_032090.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31875825099011884,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.6978,
+        "unique_kmer_fraction": 0.9853156239357334,
+        "mean_covered_fraction": 0.984293658536585
+      },
+      "NC_032090.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3033242659412753,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.58606,
+        "unique_kmer_fraction": 0.9831190676438785,
+        "mean_covered_fraction": 0.9786136842105263
+      },
+      "NC_032090.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3374467489349787,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.72946,
+        "unique_kmer_fraction": 0.9895918816677008,
+        "mean_covered_fraction": 0.9926823809523813
+      },
+      "NC_032090.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34756571148264725,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.69502,
+        "unique_kmer_fraction": 0.9967190928291673,
+        "mean_covered_fraction": 0.9644887179487179
+      },
+      "NC_032090.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35452,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.66166,
+        "unique_kmer_fraction": 0.9985794601948741,
+        "mean_covered_fraction": 0.9938980952380954
+      },
+      "NC_032090.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.356,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.7028,
+        "unique_kmer_fraction": 0.9987395210179868,
+        "mean_covered_fraction": 0.9951690476190477
+      },
+      "NC_032090.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34528690573811477,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.6743,
+        "unique_kmer_fraction": 0.987109945757691,
+        "mean_covered_fraction": 0.9905576190476189
+      },
+      "NC_032090.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3496409784587075,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.5634,
+        "unique_kmer_fraction": 0.9941550902758317,
+        "mean_covered_fraction": 0.9940619047619049
+      },
+      "NC_032090.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33481428113992956,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.63126,
+        "unique_kmer_fraction": 0.9803929446743541,
+        "mean_covered_fraction": 0.9881712195121951
+      },
+      "NC_032090.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32273290931637266,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.74148,
+        "unique_kmer_fraction": 0.9918904307082357,
+        "mean_covered_fraction": 0.992062857142857
+      },
+      "NC_032090.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33978,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.74954,
+        "unique_kmer_fraction": 0.9913167003461315,
+        "mean_covered_fraction": 0.9925114285714285
+      },
+      "NC_032090.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31961113778204514,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.67714,
+        "unique_kmer_fraction": 0.9820888345721556,
+        "mean_covered_fraction": 0.9852004878048777
+      },
+      "NC_032090.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2946530375467584,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.5892,
+        "unique_kmer_fraction": 0.9792406281966424,
+        "mean_covered_fraction": 0.9727194594594593
+      },
+      "NC_032090.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32573591591833445,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.65136,
+        "unique_kmer_fraction": 0.9740875176446864,
+        "mean_covered_fraction": 0.9778909523809522
+      },
+      "NC_032090.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33194,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.74488,
+        "unique_kmer_fraction": 0.9944578939997198,
+        "mean_covered_fraction": 0.991882380952381
+      },
+      "NC_032090.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32739964397863874,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.55526,
+        "unique_kmer_fraction": 0.9937322279626737,
+        "mean_covered_fraction": 0.9885633333333332
+      },
+      "NC_032090.1:1150000-1200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34156,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.72316,
+        "unique_kmer_fraction": 0.9964586542886297,
+        "mean_covered_fraction": 0.9958980952380956
+      },
+      "NC_032090.1:1200000-1250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34232,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.69694,
+        "unique_kmer_fraction": 0.9958384185990676,
+        "mean_covered_fraction": 0.9944171428571429
+      },
+      "NC_032090.1:1250000-1300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33914,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.6862,
+        "unique_kmer_fraction": 0.996518677097297,
+        "mean_covered_fraction": 0.9911239024390246
+      },
+      "NC_032090.1:1300000-1350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31609264370574824,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.52924,
+        "unique_kmer_fraction": 0.9898079734086221,
+        "mean_covered_fraction": 0.9872905263157892
+      },
+      "NC_032090.1:1350000-1400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.29984910974751033,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.54058,
+        "unique_kmer_fraction": 0.9755384956376312,
+        "mean_covered_fraction": 0.9702443243243242
+      },
+      "NC_032090.1:1400000-1450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32492,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.66732,
+        "unique_kmer_fraction": 0.9886156739561033,
+        "mean_covered_fraction": 0.9877500000000001
+      },
+      "NC_032090.1:1450000-1500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35634,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.68884,
+        "unique_kmer_fraction": 0.9921570196674736,
+        "mean_covered_fraction": 0.9943104761904761
+      },
+      "NC_032090.1:1500000-1550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3592,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.75588,
+        "unique_kmer_fraction": 0.9969188291550789,
+        "mean_covered_fraction": 0.9962990476190475
+      },
+      "NC_032090.1:1550000-1600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3422468449368987,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.70258,
+        "unique_kmer_fraction": 0.9978383138848301,
+        "mean_covered_fraction": 0.9957390476190475
+      },
+      "NC_032090.1:1600000-1650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3539,
+        "gene_count": 32,
+        "gene_bp_fraction": 0.71636,
+        "unique_kmer_fraction": 0.9956783577759548,
+        "mean_covered_fraction": 0.99455
+      },
+      "NC_032090.1:1650000-1700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31961428972374806,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.53674,
+        "unique_kmer_fraction": 0.9742203825751486,
+        "mean_covered_fraction": 0.9859451612903228
+      },
+      "NC_032090.1:1700000-1750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30370933536072986,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.58548,
+        "unique_kmer_fraction": 0.9912836131928024,
+        "mean_covered_fraction": 0.9796370731707316
+      },
+      "NC_032090.1:1750000-1800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3083108310831083,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.72054,
+        "unique_kmer_fraction": 0.9798542133931433,
+        "mean_covered_fraction": 0.9785415789473687
+      },
+      "NC_032090.1:1800000-1850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33659346373854954,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.48048,
+        "unique_kmer_fraction": 0.958190664984682,
+        "mean_covered_fraction": 0.9786252380952382
+      },
+      "NC_032090.1:1850000-1900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33464,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.54718,
+        "unique_kmer_fraction": 0.9824533322662612,
+        "mean_covered_fraction": 0.9795660000000002
+      },
+      "NC_032090.1:1900000-1950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34202,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.56076,
+        "unique_kmer_fraction": 0.9975790800504192,
+        "mean_covered_fraction": 0.9957014634146342
+      },
+      "NC_032090.1:1950000-2000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34064,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.61018,
+        "unique_kmer_fraction": 0.9678277745543307,
+        "mean_covered_fraction": 0.9926642857142854
+      },
+      "NC_032090.1:2000000-2050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.311826020847088,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.5337,
+        "unique_kmer_fraction": 0.981565712224738,
+        "mean_covered_fraction": 0.9798194871794872
+      },
+      "NC_032090.1:2050000-2100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2958805994037973,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.57496,
+        "unique_kmer_fraction": 0.9699134634735359,
+        "mean_covered_fraction": 0.9809174358974361
+      },
+      "NC_032090.1:2100000-2150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31825573691501535,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.46462,
+        "unique_kmer_fraction": 0.8517465311390772,
+        "mean_covered_fraction": 0.9814166666666667
+      },
+      "NC_032090.1:2150000-2200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.374727494549891,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.7228,
+        "unique_kmer_fraction": 0.8868517443606013,
+        "mean_covered_fraction": 0.9816233333333332
+      },
+      "NC_032090.1:2200000-2231883": {
+        "length_bp": 31883,
+        "gc_fraction": 0.4005836942195443,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.8154502399397798,
+        "unique_kmer_fraction": 0.904384742111266,
+        "mean_covered_fraction": 0.9698331548533853
+      },
+      "NC_032091.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.4048772674488448,
+        "gene_count": 31,
+        "gene_bp_fraction": 0.66786,
+        "unique_kmer_fraction": 0.8976570624579433,
+        "mean_covered_fraction": 0.9825765714285712
+      },
+      "NC_032091.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.356462775533064,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.66968,
+        "unique_kmer_fraction": 0.9944054541808702,
+        "mean_covered_fraction": 0.9966871428571432
+      },
+      "NC_032091.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33114,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.66894,
+        "unique_kmer_fraction": 0.997138912786859,
+        "mean_covered_fraction": 0.9929171428571425
+      },
+      "NC_032091.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3452938117524701,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.59878,
+        "unique_kmer_fraction": 0.9937125808453976,
+        "mean_covered_fraction": 0.9921090476190477
+      },
+      "NC_032091.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2989073672370852,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.62486,
+        "unique_kmer_fraction": 0.9835251046025104,
+        "mean_covered_fraction": 0.9693328205128205
+      },
+      "NC_032091.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3060767292075049,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.65406,
+        "unique_kmer_fraction": 0.9763607588597071,
+        "mean_covered_fraction": 0.9770590243902436
+      },
+      "NC_032091.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3233321991153099,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.62964,
+        "unique_kmer_fraction": 0.9952690241359955,
+        "mean_covered_fraction": 0.9870505263157893
+      },
+      "NC_032091.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31630632612652254,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.66156,
+        "unique_kmer_fraction": 0.9864093993314785,
+        "mean_covered_fraction": 0.9827623809523812
+      },
+      "NC_032091.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33053322132885316,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.62874,
+        "unique_kmer_fraction": 0.9894115292233787,
+        "mean_covered_fraction": 0.9917833333333335
+      },
+      "NC_032091.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3232846569313863,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.66456,
+        "unique_kmer_fraction": 0.9951934631098294,
+        "mean_covered_fraction": 0.98467
+      },
+      "NC_032091.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2979534510433387,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.61324,
+        "unique_kmer_fraction": 0.9775655844808524,
+        "mean_covered_fraction": 0.9744729411764709
+      },
+      "NC_032091.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31465887953277194,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.64156,
+        "unique_kmer_fraction": 0.9937522527934639,
+        "mean_covered_fraction": 0.9854361904761905
+      },
+      "NC_032091.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35456709134182685,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.6825,
+        "unique_kmer_fraction": 0.9857889153539761,
+        "mean_covered_fraction": 0.9915057142857148
+      },
+      "NC_032091.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35258115486929215,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.70938,
+        "unique_kmer_fraction": 0.9955129103984295,
+        "mean_covered_fraction": 0.9929166666666669
+      },
+      "NC_032091.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33442,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.51608,
+        "unique_kmer_fraction": 0.9930173465917048,
+        "mean_covered_fraction": 0.9912271428571429
+      },
+      "NC_032091.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35127025405081014,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.66474,
+        "unique_kmer_fraction": 0.9955203792611639,
+        "mean_covered_fraction": 0.9940590476190477
+      },
+      "NC_032091.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3456269125382508,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.62058,
+        "unique_kmer_fraction": 0.992894457676988,
+        "mean_covered_fraction": 0.9952892682926832
+      },
+      "NC_032091.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34443377735109404,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.62136,
+        "unique_kmer_fraction": 0.9660199034861137,
+        "mean_covered_fraction": 0.9883499999999998
+      },
+      "NC_032091.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35044,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.67786,
+        "unique_kmer_fraction": 0.9982793461515376,
+        "mean_covered_fraction": 0.9966561904761905
+      },
+      "NC_032091.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33808,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.585,
+        "unique_kmer_fraction": 0.9941377723534943,
+        "mean_covered_fraction": 0.9908095238095237
+      },
+      "NC_032091.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35911591159115913,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.74798,
+        "unique_kmer_fraction": 0.9846033559872497,
+        "mean_covered_fraction": 0.9937542857142858
+      },
+      "NC_032091.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32269808565541797,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.6675,
+        "unique_kmer_fraction": 0.9771540994137958,
+        "mean_covered_fraction": 0.9876619047619046
+      },
+      "NC_032091.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33354,
+        "gene_count": 10,
+        "gene_bp_fraction": 0.53928,
+        "unique_kmer_fraction": 0.9656869610451971,
+        "mean_covered_fraction": 0.9915233333333335
+      },
+      "NC_032091.1:1150000-1200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.29477792082394594,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.64182,
+        "unique_kmer_fraction": 0.9820021363645525,
+        "mean_covered_fraction": 0.9729561111111108
+      },
+      "NC_032091.1:1200000-1250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30404376402693173,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.49694,
+        "unique_kmer_fraction": 0.9805003310128995,
+        "mean_covered_fraction": 0.9794648648648645
+      },
+      "NC_032091.1:1250000-1300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31214,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.5096,
+        "unique_kmer_fraction": 0.9811328304755808,
+        "mean_covered_fraction": 0.9816705263157894
+      },
+      "NC_032091.1:1300000-1350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31758,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.69398,
+        "unique_kmer_fraction": 0.9903963506132331,
+        "mean_covered_fraction": 0.9807414285714285
+      },
+      "NC_032091.1:1350000-1400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3349134913491349,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.56346,
+        "unique_kmer_fraction": 0.99241043715081,
+        "mean_covered_fraction": 0.9898028571428571
+      },
+      "NC_032091.1:1400000-1450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3521736516144549,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.66742,
+        "unique_kmer_fraction": 0.9764174814275015,
+        "mean_covered_fraction": 0.988216666666667
+      },
+      "NC_032091.1:1450000-1500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3430068601372027,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.61452,
+        "unique_kmer_fraction": 0.9933147855327156,
+        "mean_covered_fraction": 0.9904128571428574
+      },
+      "NC_032091.1:1500000-1550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3298929892989299,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.62562,
+        "unique_kmer_fraction": 0.998577553391834,
+        "mean_covered_fraction": 0.9943390476190478
+      },
+      "NC_032091.1:1550000-1600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31512,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.56166,
+        "unique_kmer_fraction": 0.9902963125987876,
+        "mean_covered_fraction": 0.9891953846153846
+      },
+      "NC_032091.1:1600000-1650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3125337601280384,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.59854,
+        "unique_kmer_fraction": 0.9652900176253806,
+        "mean_covered_fraction": 0.9786174358974359
+      },
+      "NC_032091.1:1650000-1700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34506690133802675,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.75102,
+        "unique_kmer_fraction": 0.9879305858569685,
+        "mean_covered_fraction": 0.9934066666666669
+      },
+      "NC_032091.1:1700000-1750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34863486348634865,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.63526,
+        "unique_kmer_fraction": 0.9946690181774456,
+        "mean_covered_fraction": 0.9963452380952385
+      },
+      "NC_032091.1:1750000-1799298": {
+        "length_bp": 49298,
+        "gc_fraction": 0.39378914937463017,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.6016674104426143,
+        "unique_kmer_fraction": 0.9122622246104245,
+        "mean_covered_fraction": 0.9304498009191912
+      },
+      "NC_032092.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.39769521637356703,
+        "gene_count": 32,
+        "gene_bp_fraction": 0.81842,
+        "unique_kmer_fraction": 0.9692149717115992,
+        "mean_covered_fraction": 0.9950257142857145
+      },
+      "NC_032092.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35627562756275627,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.73204,
+        "unique_kmer_fraction": 0.9976553106212425,
+        "mean_covered_fraction": 0.9956990476190475
+      },
+      "NC_032092.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3395867917358347,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.66056,
+        "unique_kmer_fraction": 0.9960769400132103,
+        "mean_covered_fraction": 0.9941590476190479
+      },
+      "NC_032092.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3248,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.72594,
+        "unique_kmer_fraction": 0.989375962865889,
+        "mean_covered_fraction": 0.9863380952380952
+      },
+      "NC_032092.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31809908594515673,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.60192,
+        "unique_kmer_fraction": 0.9856373069449731,
+        "mean_covered_fraction": 0.9895560975609755
+      },
+      "NC_032092.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.306122857200008,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.56086,
+        "unique_kmer_fraction": 0.9786637283381749,
+        "mean_covered_fraction": 0.97544243902439
+      },
+      "NC_032092.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30359214368574744,
+        "gene_count": 35,
+        "gene_bp_fraction": 0.67712,
+        "unique_kmer_fraction": 0.9867844055986064,
+        "mean_covered_fraction": 0.9800270000000001
+      },
+      "NC_032092.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34148,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.63742,
+        "unique_kmer_fraction": 0.9874952481943139,
+        "mean_covered_fraction": 0.9945700000000001
+      },
+      "NC_032092.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3366,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.68858,
+        "unique_kmer_fraction": 0.9977191332706429,
+        "mean_covered_fraction": 0.9944361904761907
+      },
+      "NC_032092.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30916,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.51642,
+        "unique_kmer_fraction": 0.9917968828154698,
+        "mean_covered_fraction": 0.9782014634146343
+      },
+      "NC_032092.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31946472506150864,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.64078,
+        "unique_kmer_fraction": 0.9900998035993427,
+        "mean_covered_fraction": 0.9810416216216217
+      },
+      "NC_032092.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.328,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.56942,
+        "unique_kmer_fraction": 0.9954382665412856,
+        "mean_covered_fraction": 0.9904719047619046
+      },
+      "NC_032092.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3405,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.6403,
+        "unique_kmer_fraction": 0.9867949820931954,
+        "mean_covered_fraction": 0.99490380952381
+      },
+      "NC_032092.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3406085582251385,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.6769,
+        "unique_kmer_fraction": 0.9833563660397765,
+        "mean_covered_fraction": 0.987933333333333
+      },
+      "NC_032092.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32744619569565564,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.46608,
+        "unique_kmer_fraction": 0.9936296800817324,
+        "mean_covered_fraction": 0.9879342857142858
+      },
+      "NC_032092.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3324418885224805,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.61046,
+        "unique_kmer_fraction": 0.9844850484968004,
+        "mean_covered_fraction": 0.9875514285714285
+      },
+      "NC_032092.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2932612396114949,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.62146,
+        "unique_kmer_fraction": 0.9466089466089466,
+        "mean_covered_fraction": 0.9686254054054054
+      },
+      "NC_032092.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31773265719268007,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.48818,
+        "unique_kmer_fraction": 0.974824414883983,
+        "mean_covered_fraction": 0.9764800000000002
+      },
+      "NC_032092.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33881355254210166,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.56518,
+        "unique_kmer_fraction": 0.9968763140505796,
+        "mean_covered_fraction": 0.9943742857142855
+      },
+      "NC_032092.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3621544861794472,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.60154,
+        "unique_kmer_fraction": 0.9959952744238201,
+        "mean_covered_fraction": 0.9864346341463415
+      },
+      "NC_032092.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34255370214808595,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.60804,
+        "unique_kmer_fraction": 0.992814107568206,
+        "mean_covered_fraction": 0.9943523809523812
+      },
+      "NC_032092.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33198,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.72568,
+        "unique_kmer_fraction": 0.9957383805846222,
+        "mean_covered_fraction": 0.9916552380952381
+      },
+      "NC_032092.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3122798591098303,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.62004,
+        "unique_kmer_fraction": 0.9880942836526898,
+        "mean_covered_fraction": 0.9827541463414635
+      },
+      "NC_032092.1:1150000-1200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3054993894016136,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.61542,
+        "unique_kmer_fraction": 0.9125277983691623,
+        "mean_covered_fraction": 0.9745557142857141
+      },
+      "NC_032092.1:1200000-1250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3468477478198256,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.61172,
+        "unique_kmer_fraction": 0.8400240384615385,
+        "mean_covered_fraction": 0.9885547619047615
+      },
+      "NC_032092.1:1250000-1300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3371362235298827,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.59702,
+        "unique_kmer_fraction": 0.9894800120228434,
+        "mean_covered_fraction": 0.9939604878048778
+      },
+      "NC_032092.1:1300000-1350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33848,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.684,
+        "unique_kmer_fraction": 0.9936175746783777,
+        "mean_covered_fraction": 0.9930523809523812
+      },
+      "NC_032092.1:1350000-1400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35112,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.82648,
+        "unique_kmer_fraction": 0.9986794982093196,
+        "mean_covered_fraction": 0.9974090476190478
+      },
+      "NC_032092.1:1400000-1450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3025542246032224,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.56536,
+        "unique_kmer_fraction": 0.9821015585721468,
+        "mean_covered_fraction": 0.979327
+      },
+      "NC_032092.1:1450000-1500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3360734429377175,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.6328,
+        "unique_kmer_fraction": 0.9953745419595122,
+        "mean_covered_fraction": 0.98651
+      },
+      "NC_032092.1:1500000-1550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3510870217404348,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.58342,
+        "unique_kmer_fraction": 0.9949160345069153,
+        "mean_covered_fraction": 0.9971333333333335
+      },
+      "NC_032092.1:1550000-1600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.38969823100936524,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.83212,
+        "unique_kmer_fraction": 0.9553403554171805,
+        "mean_covered_fraction": 0.9905843902439024
+      },
+      "NC_032092.1:1600000-1603259": {
+        "length_bp": 3259,
+        "gc_fraction": 0.39759036144578314,
+        "gene_count": 1,
+        "gene_bp_fraction": 0.10954280454127033,
+        "unique_kmer_fraction": 0.39644351464435146,
+        "mean_covered_fraction": 0.9571784119191299
+      },
+      "NC_032093.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3888488632724944,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.76582,
+        "unique_kmer_fraction": 0.96417004048583,
+        "mean_covered_fraction": 0.9875433333333334
+      },
+      "NC_032093.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33002,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.7054,
+        "unique_kmer_fraction": 0.9940377343390489,
+        "mean_covered_fraction": 0.9920463414634149
+      },
+      "NC_032093.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32236,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.4776,
+        "unique_kmer_fraction": 0.9962185630539605,
+        "mean_covered_fraction": 0.9911858536585365
+      },
+      "NC_032093.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32964637170973676,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.56322,
+        "unique_kmer_fraction": 0.9800925276882098,
+        "mean_covered_fraction": 0.9893590476190478
+      },
+      "NC_032093.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32662,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.41702,
+        "unique_kmer_fraction": 0.9942178027650507,
+        "mean_covered_fraction": 0.992177142857143
+      },
+      "NC_032093.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3391471317705416,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.5552,
+        "unique_kmer_fraction": 0.998278519526793,
+        "mean_covered_fraction": 0.9949857142857143
+      },
+      "NC_032093.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32916,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.7104,
+        "unique_kmer_fraction": 0.9909165482883495,
+        "mean_covered_fraction": 0.9918152380952383
+      },
+      "NC_032093.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30289211568462737,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.6655,
+        "unique_kmer_fraction": 0.9638373280470955,
+        "mean_covered_fraction": 0.9793103030303032
+      },
+      "NC_032093.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33733373337333733,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.6595,
+        "unique_kmer_fraction": 0.9976178083837131,
+        "mean_covered_fraction": 0.9881287179487179
+      },
+      "NC_032093.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3564580372690699,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.59462,
+        "unique_kmer_fraction": 0.9964116031513742,
+        "mean_covered_fraction": 0.9892480952380952
+      },
+      "NC_032093.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33273302117100895,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.60694,
+        "unique_kmer_fraction": 0.9861255914668378,
+        "mean_covered_fraction": 0.9858463414634142
+      },
+      "NC_032093.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3094323772950918,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.68062,
+        "unique_kmer_fraction": 0.9833603652309726,
+        "mean_covered_fraction": 0.9730257142857145
+      },
+      "NC_032093.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32820625650052004,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.71954,
+        "unique_kmer_fraction": 0.989306954484471,
+        "mean_covered_fraction": 0.9905385714285715
+      },
+      "NC_032093.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3201328053122125,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.58792,
+        "unique_kmer_fraction": 0.9907121982465271,
+        "mean_covered_fraction": 0.9853931707317075
+      },
+      "NC_032093.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3201485049167168,
+        "gene_count": 13,
+        "gene_bp_fraction": 0.55672,
+        "unique_kmer_fraction": 0.9403095822082981,
+        "mean_covered_fraction": 0.9665787096774193
+      },
+      "NC_032093.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3339933597343894,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.54058,
+        "unique_kmer_fraction": 0.994413407821229,
+        "mean_covered_fraction": 0.9902070000000002
+      },
+      "NC_032093.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3318866377327547,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.61582,
+        "unique_kmer_fraction": 0.9939152538980405,
+        "mean_covered_fraction": 0.993464761904762
+      },
+      "NC_032093.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.29179465558433215,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.36478,
+        "unique_kmer_fraction": 0.9792577078760296,
+        "mean_covered_fraction": 0.9686247368421054
+      },
+      "NC_032093.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33458669173383465,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.60134,
+        "unique_kmer_fraction": 0.9977782670482976,
+        "mean_covered_fraction": 0.9938747619047616
+      },
+      "NC_032093.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3384667693353867,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.621,
+        "unique_kmer_fraction": 0.9978383138848301,
+        "mean_covered_fraction": 0.9942410810810811
+      },
+      "NC_032093.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34441087613293053,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.67128,
+        "unique_kmer_fraction": 0.9966949763640733,
+        "mean_covered_fraction": 0.9949147619047619
+      },
+      "NC_032093.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31736,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.60648,
+        "unique_kmer_fraction": 0.9879554230607631,
+        "mean_covered_fraction": 0.9862120000000001
+      },
+      "NC_032093.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33714,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.6929,
+        "unique_kmer_fraction": 0.9978992016966447,
+        "mean_covered_fraction": 0.9958204761904761
+      },
+      "NC_032093.1:1150000-1190845": {
+        "length_bp": 40845,
+        "gc_fraction": 0.4014630793401414,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.6761659933896438,
+        "unique_kmer_fraction": 0.8318989662372053,
+        "mean_covered_fraction": 0.9705924837801445
+      },
+      "NC_032094.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.38403780309552893,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.63462,
+        "unique_kmer_fraction": 0.8631243878550441,
+        "mean_covered_fraction": 0.9880784999999997
+      },
+      "NC_032094.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35086806944555565,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.70454,
+        "unique_kmer_fraction": 0.9894471254931015,
+        "mean_covered_fraction": 0.9951102439024391
+      },
+      "NC_032094.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34174,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.67876,
+        "unique_kmer_fraction": 0.9964986694944079,
+        "mean_covered_fraction": 0.9945876190476196
+      },
+      "NC_032094.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3313719603722606,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.50282,
+        "unique_kmer_fraction": 0.9949831433616952,
+        "mean_covered_fraction": 0.9827092682926831
+      },
+      "NC_032094.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3181845458364171,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.6298,
+        "unique_kmer_fraction": 0.9738055154721822,
+        "mean_covered_fraction": 0.9812613793103451
+      },
+      "NC_032094.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.306755215938869,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.66692,
+        "unique_kmer_fraction": 0.9840006415782826,
+        "mean_covered_fraction": 0.9799317073170737
+      },
+      "NC_032094.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31426,
+        "gene_count": 14,
+        "gene_bp_fraction": 0.51998,
+        "unique_kmer_fraction": 0.9758508233128589,
+        "mean_covered_fraction": 0.9832295
+      },
+      "NC_032094.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35466709334186686,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.70338,
+        "unique_kmer_fraction": 0.9959168151157903,
+        "mean_covered_fraction": 0.9940919047619046
+      },
+      "NC_032094.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33539341573662945,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.64646,
+        "unique_kmer_fraction": 0.996015298051701,
+        "mean_covered_fraction": 0.9936990476190476
+      },
+      "NC_032094.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3032460649212984,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.5941,
+        "unique_kmer_fraction": 0.980564840575649,
+        "mean_covered_fraction": 0.9770345
+      },
+      "NC_032094.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3336800208012481,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.65728,
+        "unique_kmer_fraction": 0.99665585325804,
+        "mean_covered_fraction": 0.9938080952380952
+      },
+      "NC_032094.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.328253130125205,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.61532,
+        "unique_kmer_fraction": 0.942832542400032,
+        "mean_covered_fraction": 0.9874280952380953
+      },
+      "NC_032094.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32565723660517787,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.74128,
+        "unique_kmer_fraction": 0.9979657603222558,
+        "mean_covered_fraction": 0.9896290476190478
+      },
+      "NC_032094.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32461246124612464,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.71798,
+        "unique_kmer_fraction": 0.9952139696016982,
+        "mean_covered_fraction": 0.9904509523809524
+      },
+      "NC_032094.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3233028550849323,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.6448,
+        "unique_kmer_fraction": 0.9445787501510939,
+        "mean_covered_fraction": 0.9849000000000001
+      },
+      "NC_032094.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34052724217937436,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.60308,
+        "unique_kmer_fraction": 0.9269954509929661,
+        "mean_covered_fraction": 0.9867482051282053
+      },
+      "NC_032094.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32946,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.65108,
+        "unique_kmer_fraction": 0.9763510133850863,
+        "mean_covered_fraction": 0.9812661904761905
+      },
+      "NC_032094.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3305128820611298,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.5221,
+        "unique_kmer_fraction": 0.8026957097298273,
+        "mean_covered_fraction": 0.9700605405405408
+      },
+      "NC_032094.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3254306464197827,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.61214,
+        "unique_kmer_fraction": 0.9191403896364732,
+        "mean_covered_fraction": 0.9743015384615384
+      },
+      "NC_032094.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3512863187022518,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.648,
+        "unique_kmer_fraction": 0.8927045578796039,
+        "mean_covered_fraction": 0.9715365714285712
+      },
+      "NC_032094.1:1000000-1033292": {
+        "length_bp": 33292,
+        "gc_fraction": 0.41984434628444367,
+        "gene_count": 14,
+        "gene_bp_fraction": 0.8190255917337499,
+        "unique_kmer_fraction": 0.9252415715021355,
+        "mean_covered_fraction": 0.9776222515919739
+      },
+      "NC_032095.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3959433509361498,
+        "gene_count": 32,
+        "gene_bp_fraction": 0.82178,
+        "unique_kmer_fraction": 0.9790807542939505,
+        "mean_covered_fraction": 0.9943900000000001
+      },
+      "NC_032095.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.36148,
+        "gene_count": 30,
+        "gene_bp_fraction": 0.80182,
+        "unique_kmer_fraction": 0.9985394449890959,
+        "mean_covered_fraction": 0.9972785714285716
+      },
+      "NC_032095.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31805088814210275,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.48948,
+        "unique_kmer_fraction": 0.9909532215357458,
+        "mean_covered_fraction": 0.988692380952381
+      },
+      "NC_032095.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3009660193203864,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.53768,
+        "unique_kmer_fraction": 0.9822661676107364,
+        "mean_covered_fraction": 0.9813778378378377
+      },
+      "NC_032095.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3385812595022806,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.48014,
+        "unique_kmer_fraction": 0.8390343666038417,
+        "mean_covered_fraction": 0.9780309523809523
+      },
+      "NC_032095.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30574064069471957,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.60824,
+        "unique_kmer_fraction": 0.9731071907727428,
+        "mean_covered_fraction": 0.9829226315789474
+      },
+      "NC_032095.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31244,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.64344,
+        "unique_kmer_fraction": 0.9895360236890018,
+        "mean_covered_fraction": 0.9849100000000003
+      },
+      "NC_032095.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33368669493559483,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.61242,
+        "unique_kmer_fraction": 0.9948116987179487,
+        "mean_covered_fraction": 0.9893526829268292
+      },
+      "NC_032095.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3556142245689828,
+        "gene_count": 18,
+        "gene_bp_fraction": 0.48776,
+        "unique_kmer_fraction": 0.997798150446375,
+        "mean_covered_fraction": 0.9970682926829271
+      },
+      "NC_032095.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32881315252610105,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.59694,
+        "unique_kmer_fraction": 0.9865040748082737,
+        "mean_covered_fraction": 0.9844679999999999
+      },
+      "NC_032095.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31663266530661227,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.66018,
+        "unique_kmer_fraction": 0.9639975170701428,
+        "mean_covered_fraction": 0.9877913043478259
+      },
+      "NC_032095.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.323879432765966,
+        "gene_count": 14,
+        "gene_bp_fraction": 0.5091,
+        "unique_kmer_fraction": 0.7613829851164841,
+        "mean_covered_fraction": 0.9792369696969696
+      },
+      "NC_032095.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35544,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.71568,
+        "unique_kmer_fraction": 0.9702086792981333,
+        "mean_covered_fraction": 0.9950066666666666
+      },
+      "NC_032095.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33761350454018163,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.70668,
+        "unique_kmer_fraction": 0.9883674368317783,
+        "mean_covered_fraction": 0.9925576190476191
+      },
+      "NC_032095.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3345067605408433,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.57966,
+        "unique_kmer_fraction": 0.9777439451912098,
+        "mean_covered_fraction": 0.9898064999999999
+      },
+      "NC_032095.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3151241173764327,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.54796,
+        "unique_kmer_fraction": 0.9281515218394495,
+        "mean_covered_fraction": 0.9785370731707318
+      },
+      "NC_032095.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3051444115529242,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.7223,
+        "unique_kmer_fraction": 0.9196809683172682,
+        "mean_covered_fraction": 0.9728636842105262
+      },
+      "NC_032095.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34876,
+        "gene_count": 32,
+        "gene_bp_fraction": 0.74752,
+        "unique_kmer_fraction": 0.9898761529381165,
+        "mean_covered_fraction": 0.993451904761905
+      },
+      "NC_032095.1:900000-949511": {
+        "length_bp": 49511,
+        "gc_fraction": 0.37809244462425406,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.47878249277938234,
+        "unique_kmer_fraction": 0.8813763084257435,
+        "mean_covered_fraction": 0.9345344840965696
+      },
+      "NC_032096.1:0-50000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.391891080188207,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.65044,
+        "unique_kmer_fraction": 0.8878761928064595,
+        "mean_covered_fraction": 0.9884161904761903
+      },
+      "NC_032096.1:50000-100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34676,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.661,
+        "unique_kmer_fraction": 0.9954182589383966,
+        "mean_covered_fraction": 0.9937847619047622
+      },
+      "NC_032096.1:100000-150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3224238301958509,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.72944,
+        "unique_kmer_fraction": 0.9943092700583149,
+        "mean_covered_fraction": 0.9904680952380954
+      },
+      "NC_032096.1:150000-200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3494409664579875,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.7677,
+        "unique_kmer_fraction": 0.9974377965049943,
+        "mean_covered_fraction": 0.9975090476190479
+      },
+      "NC_032096.1:200000-250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3045060901218024,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.59702,
+        "unique_kmer_fraction": 0.9729989391725546,
+        "mean_covered_fraction": 0.9853906666666666
+      },
+      "NC_032096.1:250000-300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33082,
+        "gene_count": 16,
+        "gene_bp_fraction": 0.56656,
+        "unique_kmer_fraction": 0.9953182209239511,
+        "mean_covered_fraction": 0.9901199999999998
+      },
+      "NC_032096.1:300000-350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3256795407724464,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.69586,
+        "unique_kmer_fraction": 0.985537148694938,
+        "mean_covered_fraction": 0.9868133333333331
+      },
+      "NC_032096.1:350000-400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33233988078569426,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.75804,
+        "unique_kmer_fraction": 0.9944102738765452,
+        "mean_covered_fraction": 0.9914795238095241
+      },
+      "NC_032096.1:400000-450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35099403976159044,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.6519,
+        "unique_kmer_fraction": 0.9820187821629522,
+        "mean_covered_fraction": 0.9916647619047616
+      },
+      "NC_032096.1:450000-500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3445737829513181,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.60596,
+        "unique_kmer_fraction": 0.9658196672073046,
+        "mean_covered_fraction": 0.9899455000000001
+      },
+      "NC_032096.1:500000-550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3376205144617354,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.62424,
+        "unique_kmer_fraction": 0.9637329591018444,
+        "mean_covered_fraction": 0.9896895238095238
+      },
+      "NC_032096.1:550000-600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3016720668826753,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.49496,
+        "unique_kmer_fraction": 0.9902922337870296,
+        "mean_covered_fraction": 0.9833341463414632
+      },
+      "NC_032096.1:600000-650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30565833950037,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.50472,
+        "unique_kmer_fraction": 0.967508663688628,
+        "mean_covered_fraction": 0.9788805000000002
+      },
+      "NC_032096.1:650000-700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33502010120607234,
+        "gene_count": 21,
+        "gene_bp_fraction": 0.57622,
+        "unique_kmer_fraction": 0.9919681128069543,
+        "mean_covered_fraction": 0.9912257142857144
+      },
+      "NC_032096.1:700000-750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33672,
+        "gene_count": 31,
+        "gene_bp_fraction": 0.7602,
+        "unique_kmer_fraction": 0.9965586923030751,
+        "mean_covered_fraction": 0.9941485714285715
+      },
+      "NC_032096.1:750000-800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.362648618251928,
+        "gene_count": 25,
+        "gene_bp_fraction": 0.67794,
+        "unique_kmer_fraction": 0.9982312979860916,
+        "mean_covered_fraction": 0.9887600000000002
+      },
+      "NC_032096.1:800000-850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3449606976418585,
+        "gene_count": 20,
+        "gene_bp_fraction": 0.64154,
+        "unique_kmer_fraction": 0.939046856227473,
+        "mean_covered_fraction": 0.9933185714285718
+      },
+      "NC_032096.1:850000-900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.340779772399423,
+        "gene_count": 17,
+        "gene_bp_fraction": 0.5432,
+        "unique_kmer_fraction": 0.9342475104400899,
+        "mean_covered_fraction": 0.9908652380952381
+      },
+      "NC_032096.1:900000-950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35472128327699665,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.7681,
+        "unique_kmer_fraction": 0.9976971905724984,
+        "mean_covered_fraction": 0.9962157142857148
+      },
+      "NC_032096.1:950000-1000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3450938037521501,
+        "gene_count": 31,
+        "gene_bp_fraction": 0.7002,
+        "unique_kmer_fraction": 0.9895716573258607,
+        "mean_covered_fraction": 0.9917600000000005
+      },
+      "NC_032096.1:1000000-1050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3133032581453634,
+        "gene_count": 29,
+        "gene_bp_fraction": 0.68338,
+        "unique_kmer_fraction": 0.9829449578143833,
+        "mean_covered_fraction": 0.9826529729729732
+      },
+      "NC_032096.1:1050000-1100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2940621676399173,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.51804,
+        "unique_kmer_fraction": 0.9772984327031831,
+        "mean_covered_fraction": 0.9755754285714285
+      },
+      "NC_032096.1:1100000-1150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32332406425670673,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.60522,
+        "unique_kmer_fraction": 0.9749582973249995,
+        "mean_covered_fraction": 0.9864619512195123
+      },
+      "NC_032096.1:1150000-1200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34372,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.62578,
+        "unique_kmer_fraction": 0.9947580080430564,
+        "mean_covered_fraction": 0.9951933333333335
+      },
+      "NC_032096.1:1200000-1250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35086,
+        "gene_count": 36,
+        "gene_bp_fraction": 0.73442,
+        "unique_kmer_fraction": 0.9933774834437086,
+        "mean_covered_fraction": 0.99478
+      },
+      "NC_032096.1:1250000-1300000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3266926692669267,
+        "gene_count": 14,
+        "gene_bp_fraction": 0.43508,
+        "unique_kmer_fraction": 0.9954726657184639,
+        "mean_covered_fraction": 0.9910019047619049
+      },
+      "NC_032096.1:1300000-1350000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33103324132965317,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.50058,
+        "unique_kmer_fraction": 0.9356084867894315,
+        "mean_covered_fraction": 0.9856004761904762
+      },
+      "NC_032096.1:1350000-1400000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.30910327445842417,
+        "gene_count": 15,
+        "gene_bp_fraction": 0.36936,
+        "unique_kmer_fraction": 0.8789020991639434,
+        "mean_covered_fraction": 0.9763543589743591
+      },
+      "NC_032096.1:1400000-1450000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3004820674894485,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.51978,
+        "unique_kmer_fraction": 0.9807002424995491,
+        "mean_covered_fraction": 0.9775675000000004
+      },
+      "NC_032096.1:1450000-1500000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31273382014604384,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.63916,
+        "unique_kmer_fraction": 0.9802929961870359,
+        "mean_covered_fraction": 0.985067027027027
+      },
+      "NC_032096.1:1500000-1550000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33821382138213824,
+        "gene_count": 11,
+        "gene_bp_fraction": 0.64076,
+        "unique_kmer_fraction": 0.9890578969518428,
+        "mean_covered_fraction": 0.9907557142857144
+      },
+      "NC_032096.1:1550000-1600000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35086063186647654,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.7082,
+        "unique_kmer_fraction": 0.9421589169151422,
+        "mean_covered_fraction": 0.9839371428571427
+      },
+      "NC_032096.1:1600000-1650000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34865984746882317,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.63046,
+        "unique_kmer_fraction": 0.9172282981556964,
+        "mean_covered_fraction": 0.9742395238095237
+      },
+      "NC_032096.1:1650000-1700000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3294047023511756,
+        "gene_count": 23,
+        "gene_bp_fraction": 0.53338,
+        "unique_kmer_fraction": 0.9943507352057374,
+        "mean_covered_fraction": 0.9869685714285713
+      },
+      "NC_032096.1:1700000-1750000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35190445706969675,
+        "gene_count": 14,
+        "gene_bp_fraction": 0.40336,
+        "unique_kmer_fraction": 0.9777393820066701,
+        "mean_covered_fraction": 0.9918326829268289
+      },
+      "NC_032096.1:1750000-1800000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3852,
+        "gene_count": 31,
+        "gene_bp_fraction": 0.76888,
+        "unique_kmer_fraction": 0.9927572477541465,
+        "mean_covered_fraction": 0.9952342857142854
+      },
+      "NC_032096.1:1800000-1850000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3720423225393524,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.67988,
+        "unique_kmer_fraction": 0.9934743879736574,
+        "mean_covered_fraction": 0.9967871428571426
+      },
+      "NC_032096.1:1850000-1900000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.39003115264797505,
+        "gene_count": 28,
+        "gene_bp_fraction": 0.70254,
+        "unique_kmer_fraction": 0.9504419766571596,
+        "mean_covered_fraction": 0.9906861904761907
+      },
+      "NC_032096.1:1900000-1950000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.3384667693353867,
+        "gene_count": 26,
+        "gene_bp_fraction": 0.62658,
+        "unique_kmer_fraction": 0.9854886811713136,
+        "mean_covered_fraction": 0.9827625641025639
+      },
+      "NC_032096.1:1950000-2000000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.32722,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.58242,
+        "unique_kmer_fraction": 0.9754506712550769,
+        "mean_covered_fraction": 0.9948684999999999
+      },
+      "NC_032096.1:2000000-2050000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.2993795036028823,
+        "gene_count": 22,
+        "gene_bp_fraction": 0.57782,
+        "unique_kmer_fraction": 0.9634516135510172,
+        "mean_covered_fraction": 0.9701494736842102
+      },
+      "NC_032096.1:2050000-2100000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.31802,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.54288,
+        "unique_kmer_fraction": 0.9859946779776315,
+        "mean_covered_fraction": 0.9899126829268293
+      },
+      "NC_032096.1:2100000-2150000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.34032,
+        "gene_count": 19,
+        "gene_bp_fraction": 0.6324,
+        "unique_kmer_fraction": 0.9943378483823853,
+        "mean_covered_fraction": 0.9922423809523808
+      },
+      "NC_032096.1:2150000-2200000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.33158,
+        "gene_count": 24,
+        "gene_bp_fraction": 0.60576,
+        "unique_kmer_fraction": 0.9792921310097837,
+        "mean_covered_fraction": 0.9926080952380956
+      },
+      "NC_032096.1:2200000-2250000": {
+        "length_bp": 50000,
+        "gc_fraction": 0.35132702654053083,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.67496,
+        "unique_kmer_fraction": 0.9874502111647084,
+        "mean_covered_fraction": 0.995592380952381
+      },
+      "NC_032096.1:2250000-2286237": {
+        "length_bp": 36237,
+        "gc_fraction": 0.40666740258306655,
+        "gene_count": 27,
+        "gene_bp_fraction": 0.895769517344151,
+        "unique_kmer_fraction": 0.975450804959545,
+        "mean_covered_fraction": 0.9923223697956707
+      }
+    }
+  }
+}
