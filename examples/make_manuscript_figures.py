@@ -9,8 +9,10 @@ Requires matplotlib (dev-only; not a package dependency). Reads:
   data/validation/comparative_benchmark.json           (Fig. 2C)
   data/validation/cohort_combined_v16.json             (Fig. 3, 12 series)
   data/validation/atlas_holdout_ab.json                (Fig. 4)
+  data/validation/atlas_negative_controls_{A10k,B10k_...}.json
+                                                    (concentration figure)
 Writes manuscript/figures/fig{1,2,3,4}_*.png at 350 dpi and .pdf
-(vector, for the LaTeX manuscript).
+(vector, for the LaTeX manuscript), plus fig_concentration.*.
 """
 
 from __future__ import annotations
@@ -447,11 +449,64 @@ def main(argv: list[str] | None = None) -> int:
     fig.savefig(args.outdir / "fig4_atlas.pdf")
     plt.close(fig)
 
+    # --- Concentration figure: observed vs the null range, both partitions
+    # on shared axes, so the lead result reads without a single number.
+    # The per-permutation null distribution is not stored; the committed
+    # JSONs carry its mean/min/max, which is what is drawn (band = full
+    # range of 10,000 permutations, line = mean, point = observed).
+    partitions = [
+        ("A. Partition A (discovery, 42 runs)", "atlas_negative_controls_A10k.json"),
+        (
+            "B. Partition B (held-out replication, 39 runs)",
+            "atlas_negative_controls_B10k_stratified_gc_matched_v3_repeat.json",
+        ),
+    ]
+    fig, axes = plt.subplots(
+        1, 2, figsize=(9, 3.4), sharex=True, sharey=True
+    )
+    for ax, (title, fname) in zip(axes, partitions, strict=True):
+        payload = json.loads((args.validation / fname).read_text())
+        perm = payload["recurrence_permutation"]
+        ax.axvspan(perm["null_min"], perm["null_max"], color="tab:blue", alpha=0.18)
+        ax.axvline(perm["null_mean"], color="tab:blue", lw=2)
+        ax.plot(
+            perm["observed"],
+            0.5,
+            marker="o",
+            ms=10,
+            color="tab:red",
+            zorder=5,
+        )
+        ax.set_ylim(0, 1)
+        ax.set_yticks([])
+        ax.set_title(title, fontsize=11)
+        ax.set_xlabel("Recurrently polymorphic windows")
+        ax.annotate(
+            f"observed {perm['observed']:,}\nnull mean {perm['null_mean']:,.0f} "
+            f"(fold {perm['fold_over_null_mean']:.3f})\n"
+            f"below all 10,000 permutations",
+            xy=(perm["observed"], 0.5),
+            xytext=(0.04, 0.72),
+            textcoords="axes fraction",
+            fontsize=10,
+            color="tab:red",
+        )
+        ax.grid(axis="x", alpha=0.3)
+    fig.suptitle(
+        "LOH concentration: observed polymorphic windows vs label-permutation null",
+        fontsize=12,
+    )
+    fig.tight_layout()
+    fig.savefig(args.outdir / "fig_concentration.png", dpi=350)
+    fig.savefig(args.outdir / "fig_concentration.pdf")
+    plt.close(fig)
+
     for name in (
         "fig1_calibration.png",
         "fig2_missed_calls.png",
         "fig3_cohort.png",
         "fig4_atlas.png",
+        "fig_concentration.png",
     ):
         print(f"wrote {args.outdir / name}")
     return 0

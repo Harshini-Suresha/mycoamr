@@ -66,7 +66,10 @@ acceptance, when the submitted version will be archived and its DOI
 cited. I should be explicit that the existing record,
 doi:10.5281/zenodo.25265236, is *not* that version: it archives v0.1.0 of
 16 December 2026, deposited during a brief public window, and the
-submitted analysis is 48 commits beyond it, twelve of them to the library.
+submitted analysis is well beyond it (56 commits beyond v0.1.0 at the time
+of writing, several of them to the library; the submitted commit will be
+identified by an immutable tag recorded here at submission — see
+`docs/SUBMISSION_FREEZE.md` for the freeze procedure).
 It is cited for permanence only and should not be used to reproduce the
 results. I am glad to grant repository access at the submitted commit to
 editors and reviewers on request.
