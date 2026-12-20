@@ -235,7 +235,20 @@ def main(argv: list[str] | None = None) -> int:
             current = status(kernel)
             log(f"atlas {index}: {current}")
             if current in TERMINAL and download(kernel, kernel_dir(index)):
-                downloaded.add(index)
+                # Only a kernel that produced run_qc.tsv counts as downloaded.
+                # An ERROR kernel's output is fetched for diagnosis but must
+                # NOT be marked done: marking it would skip the re-pushed
+                # kernel's real output forever, and because the merge gate
+                # waits on run_qc.tsv the loop would then block for good.
+                # Observed on atlas 3, whose ten runs all failed with "no
+                # FASTQ URLs" from an ENA metadata outage.
+                if _landed(index):
+                    downloaded.add(index)
+                else:
+                    log(
+                        f"atlas {index}: output fetched but no run_qc.tsv; "
+                        "left unmarked so a re-push is picked up"
+                    )
 
         state["downloaded"] = sorted(downloaded)
         save_state(state)
