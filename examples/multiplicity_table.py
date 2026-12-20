@@ -34,6 +34,13 @@ NON_TEST_HEADINGS = {
 
 #: (keyword, family, correction) -- first match wins, ordered most specific first.
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.20 registers a design sensitivity, not a hypothesis: it adds no
+    # test to any family and so takes no correction. It is listed because
+    # this table is an inventory of every plan section, and a section
+    # missing from it would look like an unaccounted test.
+    ("v1.20", "C. tropicalis atlas / architecture test",
+     "no hypothesis; design sensitivity reported with the primary"),
+    ("v1.19", "Bridge B (P(no WT) vs binary/AF)", "single cohort primary; no correction"),
     ("v1.18", "Bridge B (P(no WT) vs binary/AF)", "Holm across 2 cohort primaries"),
     ("v1.16", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
     ("v1.17", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),

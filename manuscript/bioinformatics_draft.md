@@ -779,7 +779,36 @@ isolates instead of 42. Taking each patient's earliest isolate instead
 gives 1 observation against 1.93 expected (ratio 0.52, p = 0.96); with
 fewer than two loci expected that reduction has no power to resolve
 anything, and we report it rather than select the reduction that
-favours us. The honest summary is that the point estimate is not an
+favours us.
+
+That claim is now quantified rather than asserted, by the same design-
+sensitivity method used for the serial-cohort nulls: simulate under a
+known true ratio, run the registered Bernoulli test unchanged, count
+rejections (`examples/prediction3_power_sensitivity.py`; post hoc, and
+not observed power - the observed ratio does not set the alternative).
+The per-locus probabilities are taken from the real designs. **The
+full cohort reaches 80% power at a ratio of 1.75, so the observed 1.84
+was detected with 89.5% power** - an adequately powered detection
+rather than a fortunate one. The earliest-isolate reduction reaches
+80% power only at a ratio of **5.5**, and at the observed 1.84 it has
+**21.7%** power: it could not have found this effect however real, and
+its p = 0.96 is therefore uninformative about whether the effect
+exists. A random one-per-patient draw retaining 20 loci rather than 14
+reaches 80% power at 2.08 and has 66.2% power at 1.84. At a true ratio
+of 1.0 every design rejects 3.3-3.5% of the time against a nominal 5%,
+slightly conservative as a discrete statistic should be.
+
+That reframes the draw distribution. Individual draws carry roughly
+20-66% power at the full-cohort ratio depending on how many loci they
+retain, so **46.5% of draws reaching p < 0.05 is close to what a real
+effect of that size would produce** - it is consistent with the full-
+cohort estimate rather than evidence against it. **What it is not is a
+resolution of the clustering question.** An underpowered reduction
+cannot adjudicate whether the full-cohort estimate is inflated by
+repeated loci within patients; it can only fail to, which is what it
+did. The concern stands unresolved rather than answered, and a cohort
+with more patients, not more isolates per patient, is what would
+settle it. The honest summary is that the point estimate is not an
 artefact of one patient, and that the p-value is carried by the
 repeated sampling of patients. Mixed model (all 37 isolates
 with MICs, intermediates included): log2(MIC)

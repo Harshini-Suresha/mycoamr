@@ -5,8 +5,10 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.18, 2026-12-20. (v1.18 registers the Bridge B head-to-head:
-does P(no wild-type copy) predict MIC better than a binary genotype call.
+**Version:** 1.20, 2026-12-20. (v1.20 registers, before the data, the design sensitivity for the architecture test; v1.19 registers the call-level extension of
+Bridge B for the C. tropicalis primary frame, before any C. tropicalis VCF
+existed; v1.18 registers the isolate-level head-to-head: does P(no
+wild-type copy) predict MIC better than a binary genotype call.
 v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
@@ -1395,6 +1397,134 @@ smoke tests of the script are not the analysis and may run at any time.
 Nothing here changes any endpoint, threshold or family in v1.0-v1.17; this
 is a new family of two primary comparisons (one per cohort), Holm-corrected
 within it.
+
+## Call-level Bridge B, v1.19 — registered for the unrun primary
+
+**The question.** v1.18 tests P(no wild-type copy) as a per-isolate sum. On
+the C. albicans matched-substitution cohort (v1.18's secondary) that sum was
+nearly redundant with the binary count -- Spearman 0.83, 92% of isolates
+within 0.05 -- because when every call is homozygous P(no WT) is the count.
+The increment is identified at the level of individual calls, where a
+heterozygous call's P(no WT) sits below 1. This section asks, per call,
+whether P(no WT) explains MIC beyond the hard genotype call.
+
+**What was known when this was registered (stated, not hidden).** The
+C. albicans v1.18 secondary result above, and the structural reason for it.
+**No C. tropicalis VCF exists** in the working tree at registration, so the
+cohort this section applies to is unrun.
+
+**Cohort.** C. tropicalis cohort 1 only, reconstructed national-survey frame
+primary (v1.14), isolates carrying a fluconazole MIC and assessable
+buffering, as in v1.18. Censored MICs at their ceiling value; the
+`--exclude-censored` sensitivity applies. The C. albicans cohort is not
+analysed here: its v1.18 result is known, and re-testing it under a new
+design after seeing it would be post hoc.
+
+**Unit and model.** One row per matched resistance call with an assessed
+P(no WT); the isolate's log2 MIC is the outcome, repeated across its calls,
+with inference clustered by isolate (one isolate per patient in this frame).
+
+- reduced: `log2_mic ~ 1 + hard_het` (hard_het = the call's zygosity is
+  heterozygous, i.e. the binary genotype call says a wild-type copy remains)
+- full: `log2_mic ~ 1 + hard_het + p_no_wt_call`
+
+**Inference.** CR1 cluster-robust standard errors by isolate; Freedman-Lane
+permutation (10,000, seed 20261221) that sign-flips reduced-model residuals
+at the isolate level; isolate bootstrap (10,000) for the increment
+coefficient's 95% CI; delta-AIC from the unclustered fits, reported with the
+caveat that AIC ignores clustering. The sign-flip, not within-isolate
+residual permutation, because MIC is constant within an isolate: permuting
+residuals inside one preserves every cluster's residual total, so the
+between-isolate increment is invisible to it (synthetic tests caught this:
+a real effect returned p = 0.79 under within-isolate permutation). Sign
+flipping whole clusters is valid under symmetry and copes with unequal
+cluster sizes.
+
+**Secondary (descriptive, not in the decision rule).** AUC for fluconazole
+resistance (log2 MIC >= 3, i.e. >= 8 mg/L) against three isolate-level
+scores -- sum of P(no WT), matched count, sum of measured AF -- with a
+paired isolate bootstrap for AUC(P-sum) - AUC(count).
+
+**Decision rule, fixed now.**
+
+- *Positive:* Freedman-Lane p < 0.05, bootstrap CI for the increment
+  excludes zero, and delta-AIC < -2.
+- *Null branch, registered in advance:* report that P(no WT) does not
+  explain MIC beyond the hard genotype call at the call level either.
+- *Not evaluable:* fewer than 10 isolates; fewer than 3 heterozygous calls
+  with P(no WT) < 0.95 (without them the increment is not identified); or
+  Spearman(hard_het, p) > 0.95 (predictors collinear). The collinearity
+  figure is reported either way, because it is the quantity that made
+  v1.18's secondary null uninformative rather than negative.
+
+Nothing here changes v1.18: its isolate-level test, cohorts and Holm family
+stand as registered. v1.19 is a single cohort, so no multiplicity
+correction is applied to its primary; the secondary is descriptive.
+
+## Design sensitivity for the architecture test, v1.20 — registered before its result exists
+
+**Registered 2026-12-20T23:47:40Z, before the data.** The C. tropicalis atlas is still
+calling (one of four kernels landed, one errored and is re-queued) and none
+of the cohort's VCFs exist, so no architecture-test result is on disk and
+none can be. This section is registered now for one reason: every power
+analysis in this paper so far has been post hoc, written after a null and
+carrying that caveat. This one is not, and will not be.
+
+**Why it is registered rather than computed.** The numeric answer depends on
+the realised design -- how many covered resistance loci the cohort yields,
+how many distinct atlas windows they fall in, and the spread of window
+frequencies across them. None of that is knowable before the calls. What is
+fixable in advance, and is fixed here, is the method, the target, and the
+obligation to report the number whichever way the test falls.
+
+**The quantity.** The v1.16 primary is the difference in mean atlas LOH
+frequency between resistance loci found in an LOH tract and those not, with
+an isolate-cluster bootstrap 95% interval. Power is therefore the
+probability that interval excludes zero.
+
+**Method, identical in form to the three sensitivity analyses already in the
+repository** (`cohort_power_sensitivity.py`,
+`p_no_wt_power_sensitivity.py`, `prediction3_power_sensitivity.py`):
+hold the realised design fixed -- the
+same loci, the same window frequencies, the same isolate clustering -- and
+simulate only the outcome, assigning each locus to LOH with a probability
+that rises with its window frequency under a known true effect. Run the
+registered bootstrap unchanged. Count the fraction of simulations whose
+interval excludes zero. Sweep the true effect; report the value reaching 80%
+power at the registered alpha.
+
+Holding the real design is the point, exactly as it was for v1.18: there the
+sensitivity showed the obstacle was collinearity between the predictors
+rather than sample size, which no assumed design would have revealed.
+
+**Pre-specified reporting, and this is the part that binds.**
+
+- The sensitivity is computed and reported **in the same commit as the
+  architecture-test result**, not afterwards, whether the result is
+  supported, unsupported or not evaluable.
+- If the primary is **unsupported**, the minimum detectable difference is
+  reported beside it in the Results, and the interval is not described as
+  evidence of no architectural effect unless the observed difference lies
+  above that threshold.
+- If the primary is **supported**, the power at the observed effect is
+  reported too, so a reader can see whether it was an adequately powered
+  detection -- as was done for Prediction 3's full cohort, which turned out
+  to carry 89.5% power at its observed ratio.
+- If the test is **not evaluable** under v1.16's three-way rule (fewer than
+  three distinct windows, or fewer than ten covered locus observations), no
+  sensitivity is computed, because there is no design to be sensitive about.
+  The not-evaluable declaration stands alone and is not supplemented with a
+  power number that would imply a test occurred.
+
+**Calibration check, required before the number is quoted.** At a true effect
+of zero the simulated interval must exclude zero no more than the nominal
+rate, within simulation error. If it does not, the sensitivity is not
+reported and the discrepancy is recorded here instead. The three existing
+sensitivities each passed this check (0.045, 0.045, and 0.033--0.035 against
+nominal 0.05) and it is cheap enough that there is no excuse for skipping it.
+
+**No stopping rule.** The sensitivity is computed once, on the realised
+design, when the architecture test is run.
 
 ## Deviations
 

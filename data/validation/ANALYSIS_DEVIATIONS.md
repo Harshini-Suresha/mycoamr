@@ -1049,3 +1049,48 @@ longer offered as independent support for a negative.
 This strengthens rather than weakens the case for v1.19's call-level design,
 which was registered before this computation was run: summing to one value
 per isolate is exactly what destroys the identifying variation measured here.
+
+## Design sensitivity for Prediction 3's one-per-patient reduction (2026-12-20T23:46:26Z)
+
+**Post hoc, and not observed power.** The manuscript already said the
+earliest-isolate reduction "has no power to resolve anything". That was
+asserted from the expected count being under two. It is now measured, and
+the measurement says more than the assertion did.
+
+Method as for the serial-cohort nulls and the v1.18 head-to-head: simulate
+under a known true ratio, run the registered test unchanged, count
+rejections. The registered test is a Bernoulli design -- each covered locus
+in LOH with probability equal to its chromosome's covered LOH fraction,
+statistic the summed count -- so the alternative is the same design with
+those probabilities multiplied by a true ratio and capped at 1. That ratio
+is exactly the quantity the test reports, so the sensitivity is exact rather
+than approximate. Per-locus probabilities come from the real designs via the
+same private coverage helpers the registered test uses.
+
+**Results, 80% power:**
+
+- full cohort, 42 isolates, 47 loci: ratio 1.748. The observed 1.84 therefore
+  carried 89.5% power -- an adequately powered detection, not a fortunate one.
+- earliest-isolate reduction, 11 isolates, 14 loci: ratio 5.52, and only
+  21.7% power at the observed 1.84.
+- a random one-per-patient draw, 11 isolates but 20 loci: ratio 2.08, 66.2%
+  power at 1.84.
+
+**Calibration.** At a true ratio of 1.0 the designs reject 0.033 to 0.035
+against a nominal 0.05, slightly conservative as a discrete statistic should
+be.
+
+**What this changes.** The earliest-isolate reduction's p = 0.96 is
+uninformative: that design could not have found the effect however real.
+More usefully, individual draws carry roughly 20-66% power at the
+full-cohort ratio depending on how many loci they retain, so the 46.5% of
+draws reaching p < 0.05 is close to what a real effect of that size would
+produce. The draw distribution is consistent with the full-cohort estimate
+rather than evidence against it, and the manuscript now says so.
+
+**What this does not change.** An underpowered reduction cannot adjudicate
+whether the full-cohort estimate is inflated by repeated loci within
+patients. It can only fail to adjudicate, which is what it did. The
+clustering concern stands unresolved rather than answered; settling it needs
+more patients, not more isolates per patient. The manuscript states this
+explicitly so the new numbers cannot be read as a clearance.
