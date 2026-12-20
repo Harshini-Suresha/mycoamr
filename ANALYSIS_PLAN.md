@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.16, 2026-12-20. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.17, 2026-12-20. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -1270,6 +1270,43 @@ with an isolate-cluster bootstrap interval.
 A secondary, pre-specified: one locus observation per patient over seeded
 draws, as for Prediction 3. No stopping rule; the test is run once when the
 atlas is complete.
+
+## C. tropicalis atlas eligibility, v1.17 — floor corrected before any fetch
+
+**Recorded 2026-12-20T18:11:17Z. Still no FASTQ fetched and no atlas artifact in the
+working tree.** v1.16 was written an hour earlier in this session and set
+the depth floor at 20x without checking it against the subsampling the
+pipeline performs. The two disagree.
+
+Every atlas kernel subsamples to a uniform ceiling of 3,000,000 read pairs,
+which exists so that heterozygous-site density -- the quantity a
+polymorphic window is defined from -- does not track sequencing effort. At
+about 150 bp paired that ceiling needs roughly 900 Mb of bases, or about
+62x over 14.6 Mb. A run admitted at 20x cannot reach the ceiling, so it is
+not subsampled, so it enters the atlas at whatever depth it has while every
+other run enters at the same one. That is precisely the confound the
+ceiling removes, reintroduced by the eligibility rule beneath it.
+
+The floor is therefore raised to 900 Mb of bases, stated in bases rather
+than fold-coverage because that is the quantity the ceiling is defined in
+and converting through an assumed read length is what produced the mismatch.
+
+Effect, computed before any fetch: one study, PRJNA1168696, has no run that
+reaches the floor and drops out in full; its selected run was the only one
+below it, at 21.3x against a median of 164x. The manifest becomes 39 runs
+across 39 studies, against 40 and 40. Every remaining run subsamples to
+exactly 3,000,000 pairs, so depth is uniform across the atlas by
+construction rather than by later stratification.
+
+This is a change of threshold, not a backfill: the one-run-per-study rule
+is re-applied under the corrected floor, and no study contributes a second
+run. PRJNA1168696 is dropped rather than admitted shallow, because an atlas
+of 39 uniform runs is worth more than one of 40 where one run's window
+polymorphism is partly a statement about its coverage.
+
+Nothing else in v1.16 changes: the exclusions, the one-run-per-study rule,
+the tie-break, the absence of a seed, the processing parameters, and the
+registered three-way decision rule for the architecture test all stand.
 
 ## Deviations
 

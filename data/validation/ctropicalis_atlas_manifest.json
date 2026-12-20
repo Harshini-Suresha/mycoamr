@@ -1,0 +1,16 @@
+{
+  "cohort_runs_excluded": 83,
+  "cohort_study_excluded": "PRJNA865384",
+  "eligible_runs": 929,
+  "eligible_studies": 39,
+  "genome_bp": 14600000,
+  "min_bases": 900000000,
+  "min_bases_rationale": "matches the 3,000,000 read-pair subsampling ceiling at 150 bp paired; see plan v1.17",
+  "plan_version": "1.16",
+  "selected_runs": 39,
+  "selection": "one run per study, greatest base_count, ties by ascending accession; no random seed; failures are not backfilled",
+  "shares_a_study_with_the_cohort": [],
+  "snapshot": "data/ctropicalis_ena_snapshot.tsv",
+  "snapshot_rows": 1060,
+  "snapshot_sha256": "b160092396637c3a1382aeee70dd596fcd68e8e8338576b76873c94a957bf5fb"
+}
