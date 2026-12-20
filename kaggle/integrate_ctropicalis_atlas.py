@@ -140,13 +140,15 @@ def merge() -> bool:
 
 
 def architecture_test() -> bool:
-    windows = MERGED / "atlas.windows.tsv.gz"
+    # merge_atlas.py writes atlas_<LABEL>.windows.tsv.gz per partition and
+    # atlas_windows.tsv.gz combined. The per-partition file is the one the
+    # negative controls were run on, and with a single partition the two hold
+    # the same rows; it is named explicitly rather than globbed, because a
+    # glob here would silently pick whichever sorted first.
+    windows = MERGED / "atlas_T.windows.tsv.gz"
     if not windows.exists():
-        alternatives = sorted(MERGED.glob("*windows*.tsv.gz"))
-        if not alternatives:
-            log(f"no merged windows table under {MERGED}")
-            return False
-        windows = alternatives[0]
+        log(f"no merged windows table at {windows}")
+        return False
     args = [
         ".venv/bin/python", "examples/loh_architecture_predicts_loss.py",
         "--atlas", str(windows.relative_to(REPO)),
