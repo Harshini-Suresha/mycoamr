@@ -17,7 +17,7 @@ import argparse
 import importlib.util
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from mycoamr.annotate import ResistanceIndex
@@ -143,7 +143,7 @@ def main() -> int:
         }
 
     payload = {
-        "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "species": SPECIES,
         "settings": {
             "fungar_version": "2.0.3",

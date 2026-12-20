@@ -67,7 +67,7 @@ import re
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from mycoamr.databases import fungamr
@@ -840,7 +840,7 @@ def main() -> int:
     )
     summary.update(
         {
-            "fetched_at": datetime.now(UTC).date().isoformat(),
+            "fetched_at": datetime.now(timezone.utc).date().isoformat(),
             "fungamr_sha256": _sha256(fungamr_path),
             "fungamr_release": fungamr.RELEASE,
             "ena_query": ena_url,

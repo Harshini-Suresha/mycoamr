@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 EUROPE_PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
@@ -328,7 +328,7 @@ def main() -> int:
             )
 
     payload = {
-        "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "databases": {
             "europe_pmc": EUROPE_PMC,
             "pubmed": PUBMED,

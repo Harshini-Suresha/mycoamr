@@ -45,8 +45,25 @@ def test_declared_runs_match_committed_summary():
     )
     assert set(summary["runs"]) == set(module.RUNS)
     assert set(module.PRIMARY) == set(module.RUNS)
-    for path in module.PRIMARY.values():
-        assert path.exists(), path
+
+
+def test_declared_primary_vcfs_are_present_when_the_data_is() -> None:
+    """Every declared primary VCF exists, once the bulk inputs are fetched.
+
+    The VCFs live under a gitignored calling directory, so a fresh
+    checkout does not have them and this check has nothing to verify
+    there. It is skipped only when *none* of them is present, which is
+    the signal that the data was never fetched. If some exist and others
+    do not, the declaration is wrong and the test says so rather than
+    skipping, since that is the failure worth catching.
+    """
+    module = _load_module()
+    paths = list(module.PRIMARY.values())
+    assert paths, "no primary VCFs are declared"
+    if not any(path.exists() for path in paths):
+        pytest.skip("bulk calling outputs not fetched in this checkout")
+    missing = sorted(str(path) for path in paths if not path.exists())
+    assert not missing, "declared but absent: " + "; ".join(missing)
 
 
 def test_score_writes_concordance_for_synthetic_vcfs(tmp_path, monkeypatch):

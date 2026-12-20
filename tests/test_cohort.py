@@ -186,6 +186,10 @@ def _slope_rows():
 
 
 def test_mixed_effects_random_slope_and_bootstrap():
+    # statsmodels is an optional extra (mycoamr[stats]). Without it the
+    # library correctly reports the model as unavailable, so asserting a
+    # fitted result here would be testing the extra, not the wiring.
+    pytest.importorskip("statsmodels")
     result = mixed_effects(_slope_rows(), random_slope=True, n_bootstrap=25)
     assert result["available"] is True
     slope = result["random_slope"]

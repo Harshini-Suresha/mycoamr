@@ -1,9 +1,18 @@
-test_that("panel_species lists the four curated panels", {
+test_that("panel_species exposes one species per registered Python panel", {
   skip_if_not(reticulate::py_available(initialize = TRUE))
   species <- panel_species()
   expect_true(is.character(species))
   expect_true("Candida albicans" %in% species)
-  expect_length(species, 4L)
+  # The count comes from the Python registry rather than a literal. This
+  # test previously hardcoded 4 and broke the moment a fifth panel was
+  # added on the Python side, which is a failure of the test and not of
+  # the package. Asking Python for the registry size keeps the parity
+  # claim without duplicating the key-to-species mapping here, so the
+  # check still fails if R drops or doubles a panel.
+  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
+  expect_length(species, length(reticulate::py_to_r(panels$PANELS)))
+  expect_identical(anyDuplicated(species), 0L)
+  expect_true(all(nzchar(species)))
 })
 
 test_that("panel_genes returns the species panel and errors when absent", {
