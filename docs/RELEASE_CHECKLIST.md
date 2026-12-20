@@ -34,10 +34,15 @@ done from `gh`).
 git switch main && git merge copilot/ci-validation-2026-12-12
 git push origin main
 
-# 2. Make the repository public (effectively irreversible)
+# 2. Make the repository public. NOTE: already done once, on 2026-12-10,
+#    and reversed on 2026-12-18 (see "Visibility history" below). Going
+#    public is effectively irreversible in the sense that matters: the
+#    code can be copied and the DOI cannot be withdrawn.
 gh repo edit Harshini-Suresha/mycoamr --visibility public
 
 # 3. Enable Zenodo-GitHub integration at zenodo.org first, then tag:
+#    ALREADY DONE — doi:10.5281/zenodo.25265236 was minted on 2026-12-16
+#    and remains publicly resolvable. Do not re-run for the same version.
 git tag v0.1.0 && git push origin v0.1.0   # mints the Zenodo DOI
 
 # 4. TestPyPI, then PyPI (version numbers are permanent)
@@ -56,10 +61,37 @@ git tag v0.1.0 && git push origin v0.1.0   # mints the Zenodo DOI
 2. Decide the public-release version tag (`v0.1.0` for a first public
    release while the API moves, per `ROADMAP.md` §2 — `v1.0.0` only when
    the validation programme in `ROADMAP.md` Phase 3 is complete).
-3. Make the GitHub repository public (currently private) — irreversible
-   in effect, hence gated on the author.
-4. Enable Zenodo–GitHub integration, then push the tag to mint the DOI;
-   cite the DOI in `CITATION.cff` before PyPI.
+3. Make the GitHub repository public (currently private again — see
+   "Visibility history" below) — irreversible in effect, hence gated on
+   the author.
+4. ~~Enable Zenodo–GitHub integration, then push the tag to mint the
+   DOI; cite the DOI in `CITATION.cff` before PyPI.~~ **Done
+   2026-12-16**: doi:10.5281/zenodo.25265236, cited in `CITATION.cff`.
+
+## Visibility history
+
+| Date | Change |
+|---|---|
+| 2026-12-10 | Repository created public. |
+| 2026-12-16 | Zenodo DOI `10.5281/zenodo.25265236` minted. |
+| 2026-12-18 | Returned to **private**, pending the open analysis items. |
+
+Two consequences of that sequence, both permanent:
+
+- **The Zenodo record stays public.** Zenodo is independent of GitHub and
+  a DOI is permanent by design, so returning the repository to private
+  does not retract the archived snapshot; it still resolves (HTTP 200).
+  Restricting the record itself is a request to Zenodo, not a GitHub
+  setting. That snapshot predates the `[Unreleased]` changelog entries.
+- **The code was publicly visible for eight days.** At the point of
+  going private there were 0 forks, 0 stars and 0 watchers, so there is
+  no evidence it was copied, but public visibility cannot be undone.
+
+Until the repository is public again, the manuscript, cover letter and
+`CITATION.cff` promise reviewer access on request and cite the DOI as the
+citable copy rather than a public URL. Keep those three in step with the
+visibility: if the repository is made public at acceptance, revert that
+wording to a plain public URL.
 5. TestPyPI upload + clean install from TestPyPI, then PyPI
    (`twine upload dist/*`). PyPI version numbers are permanent.
 6. R distribution (r-universe/CRAN) from the verified source package.

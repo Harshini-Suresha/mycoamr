@@ -9,6 +9,19 @@ waiting for a free session slot at preparation time. Until it completes,
 the decision below stands for the read-based comparison; the kernel's
 output, when it lands, is an assembly-level concordance check only.
 
+**Update 2026-12-18 (executed locally):** the kernel run failed on all
+four isolates because its command placed `-s` before `-f` (the script
+validates the species against `$FungAMR` at parse time); the notebook is
+fixed. Re-run locally on the kernel's MEGAHIT assemblies, ChroQueTas
+v1.0.1 completes but scores **0 of 44** protein–isolate combinations:
+its insertion guard (`check_InDels_mafft` = 0 gaps required) trips on
+the terminal stop codon its own miniprot extraction includes
+(extracted = reference + 1 aa), so every protein is unscored and zero
+mutations are reported — including ERG11 K143R, which is verifiably
+present in the extracted Cyp51 sequences. Full record:
+`data/validation/chroqueta_assembly_comparison.md`. The scope decision
+below is unchanged for the read-based comparison.
+
 Decision: **not run** in the current read-based comparison. This is an
 input-incompatibility scope-out, not a negative result and not evidence that
 ChroQueTas is less accurate.

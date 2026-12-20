@@ -1,7 +1,10 @@
 {
-  "claims": 15,
-  "artifacts": 38,
-  "gaps": [],
+  "claims": 18,
+  "artifacts": 43,
+  "gaps": [
+    "data/validation/ctropicalis_cross_sectional.md: missing from the working tree",
+    "data/validation/ctropicalis_cross_sectional.json: missing from the working tree"
+  ],
   "entries": [
     {
       "claim": "90 logged runs, 81 usable at >=90% coverage (A 42/45, B 39/45)",
@@ -402,6 +405,56 @@
           "sha256": "57e5c10518f7f2fcf61421afbf6dad2e56cc5795c80cdfc8173c5e96a1619b0a",
           "sha256_of": "index",
           "rows": 8
+        }
+      ]
+    },
+    {
+      "claim": "83 C. tropicalis isolates joined to ENA runs; 17 non-susceptible, 11 resistant, matching Keighley et al.'s own counts",
+      "producer": "examples/build_ctropicalis_mic_table.py",
+      "artifacts": [
+        {
+          "path": "data/keighley2022_ctropicalis_mic.tsv",
+          "status": "tracked",
+          "bytes": 9224,
+          "sha256": "7dc139fbf48d0d190dbabe1c96eef305f6012bd5a76adc0c1ba6fc54b1de1af5",
+          "sha256_of": "index",
+          "rows": 83
+        },
+        {
+          "path": "data/keighley2022_cohort.tsv",
+          "status": "tracked",
+          "bytes": 10886,
+          "sha256": "62301c115fdb84a1488bfceb643cf65f196c36372c1f61326d95c2090bb71dbc",
+          "sha256_of": "index",
+          "rows": 83
+        }
+      ]
+    },
+    {
+      "claim": "15 C. tropicalis panel genes located in ASM633v3, 14 confirmed against Table S3, 3 reachable only through a locus tag",
+      "producer": "examples/make_ctropicalis_panel_loci.py",
+      "artifacts": [
+        {
+          "path": "data/reference/ctropicalis_panel_loci.tsv",
+          "status": "tracked",
+          "bytes": 1079,
+          "sha256": "197a3a8810d64658433f92c384b71c6b2b947c75d2e607eb90de597d0c562379",
+          "sha256_of": "index",
+          "rows": 15
+        }
+      ]
+    },
+    {
+      "claim": "cross-sectional replication endpoint, v1.13 (unbuffered count vs log2 fluconazole MIC, 52-isolate survey frame and all 83)",
+      "producer": "examples/cross_sectional_endpoint.py (VCFs from kaggle/make_ctropicalis_kernels.py, integrated by kaggle/watch_ctropicalis.py)",
+      "artifacts": [
+        {
+          "path": "data/validation/ctropicalis_cross_sectional.md",
+          "status": "MISSING"
+        },
+        {
+          "path": "data/validation/ctropicalis_cross_sectional.json",
+          "status": "MISSING"
         }
       ]
     }

@@ -8,7 +8,18 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-unreleased-orange)
+![repository](https://img.shields.io/badge/repository-private-lightgrey)
 ![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25265236.svg)
+
+> **Repository visibility.** This repository is **private**. It was public
+> between 10 and 18 December 2026 and was returned to private on
+> 2026-12-18, pending resolution of the open analysis items. The Zenodo
+> record `10.5281/zenodo.25265236` was deposited while it was public and
+> **remains publicly resolvable**: Zenodo is independent of GitHub, and a
+> DOI is permanent by design, so the badge above still points to a live
+> archived snapshot. Treat that snapshot, not this repository, as what is
+> currently citable, and note that it predates the fixes in
+> [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
 
 > **Status: preparing the v1.0.0 release.** The library works
 > end to end — VCF reading, gene-name resolution, zygosity, LOH, compound
@@ -405,10 +416,10 @@ Explicit scope decisions, stated so they are not discovered by reviewers:
 
 | Item | Why it matters | Recorded in |
 |---|---|---|
-| DeepVariant orthogonal validation | A third orthogonal caller for genotype concordance; not yet scored | Manuscript draft `[PENDING]` (Kaggle kernel v9) |
-| Scott per-variant SMG execution | The tolerance (SMG) replication primary endpoint; bulk heterozygosity replication is done, per-variant calling/annotation is not | `data/validation/scott_replication_protocol.md` |
-| 1 published variant label pending a VCF | Would grow the labelled truth subset beyond its current 18 evaluable locus–isolate combinations (Scott *ERG251* W145\*) | Manuscript draft, Discussion |
-| Atlas expansion partitions C/D | Frozen manifest only (2,037 eligible runs in 97 further studies); no expansion run has been executed, and none may be inspected before registration | `ROADMAP.md` §8 |
+| DeepVariant orthogonal validation | A third orthogonal caller for genotype concordance; scored on all four batch4 isolates 2026-12-17 (GT agreement 0.860–0.975; `data/validation/comparative_benchmark.md` §C) — now integrated, listed here for provenance | Manuscript draft, Results (orthogonal callers) |
+| Scott per-variant SMG execution | The tolerance (SMG) replication primary endpoint; bulk heterozygosity replication is done; per-variant protocol executed 17/17 (primary rho = −0.593, p = 0.0145, but the exposure sits at its numerical floor — median |Δ| = 5.2e-06, hard count unchanged in all 17 — so the signed result cannot address the predicted direction; see `scott_primary_diagnostics.md`); full-cohort wave 64/66 in `results_full/`, two ENA fetch failures outstanding | `data/validation/scott_replication_protocol.md`; `data/validation/scott_buffering_replication.md` |
+| 1 published variant label pending a VCF | Would grow the labelled truth subset beyond its current 18 evaluable locus–isolate combinations (Scott *ERG251* W145\*) — scored 2026-12-17 as the isolate-120 truth case (heterozygous, panel-novel), but still outside the 18-combination FungAMR truth subset | Manuscript draft, Discussion; `data/validation/scott_buffering_replication.md` |
+| Atlas expansion partitions C/D/E | Frozen manifest (2,037 eligible runs in 97 further studies); calling complete and merged 2026-12-18 at 94 logged / 88 usable runs (1,401 recurrent windows, descriptive only) in `data/atlas_expansion_merged/` | `ROADMAP.md` §8 |
 
 The 90-run A/B atlas itself is **complete**: 90 logged runs, 81 usable
 at ≥90% genome coverage (partition A 42/45, partition B 39/45), merged

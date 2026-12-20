@@ -46,6 +46,34 @@ data/reference/calb.fa.sa
 !data/atlas_merged_partial/*.tsv
 !data/coste2007_cohort.tsv
 
+# Bulk calling outputs and download staging (regenerable from the
+# tracked kernels/manifests; summaries and QC tables are committed).
+# Listed explicitly so `git status` stays meaningful and an accidental
+# `git add .` cannot sweep gigabytes of VCF/FASTQ into history.
+data/kaggle_downloads/
+data/scott2026/calling/results/
+data/scott2026/calling/results_full/
+data/matched_substitution/vcf/
+data/mctaggart2020/vcf/
+data/validation/chroqueta_assembly/ChroQueTas/
+data/validation/chroqueta_assembly/SRR154*/
+data/validation/chroqueta_assembly/*.fastq.gz
+data/validation/chroqueta_assembly/mycoamr-chroqueta-assembly-comparison.log
+data/validation/deepvariant_batch4/*.vcf.gz
+data/validation/deepvariant_batch4/*.vcf.gz.tbi
+data/validation/deepvariant_batch4/*.gvcf.gz
+data/validation/deepvariant_batch4/*.gvcf.gz.tbi
+data/validation/deepvariant_truth/*.vcf.gz
+data/validation/deepvariant_truth/*.vcf.gz.tbi
+data/validation/deepvariant_truth/*.gvcf.gz
+data/validation/deepvariant_truth/*.gvcf.gz.tbi
+data/validation/deepvariant_truth/*.log
+data/validation/deepvariant_truth/ref/
+data/validation/orthogonal/*/*.vcf.gz
+data/validation/orthogonal/*/*.vcf.gz.tbi
+data/validation/orthogonal/*/*.gvcf.gz
+data/validation/orthogonal/*/*.gvcf.gz.tbi
+
 # Frozen ENA query result behind the v1.9 serial-cohort ceiling. Tracked
 # despite the *.tsv rule above: ANALYSIS_PLAN.md pins its SHA-256, so the
 # evidence has to travel with the plan.

@@ -59,8 +59,18 @@ as scope decisions (single FungAMR adapter in v1, no BCF, no
 chromosome-level CNV, tolerance not modelled, phase limited to
 fragment length) for reviewers to assess rather than discover.
 
-Availability: MIT-licensed code and supplementary artifacts at
-https://github.com/Harshini-Suresha/mycoamr; submitted version archived at doi:10.5281/zenodo.25265236. Contact: Harshini Suresha, King's College London
+Availability: MIT-licensed code and supplementary artifacts. The source
+repository (https://github.com/Harshini-Suresha/mycoamr) is private
+pending resolution of the open analysis items and will be made public at
+acceptance, when the submitted version will be archived and its DOI
+cited. I should be explicit that the existing record,
+doi:10.5281/zenodo.25265236, is *not* that version: it archives v0.1.0 of
+16 December 2026, deposited during a brief public window, and the
+submitted analysis is 48 commits beyond it, twelve of them to the library.
+It is cited for permanence only and should not be used to reproduce the
+results. I am glad to grant repository access at the submitted commit to
+editors and reviewers on request.
+Contact: Harshini Suresha, King's College London
 harshinisuresha7@gmail.com.
 
 Declarations: no specific funding was received for this work; the

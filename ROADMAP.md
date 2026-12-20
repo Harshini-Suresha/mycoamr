@@ -387,7 +387,7 @@ From `notes/source-findings.md`; no source question is left undecided.
 ### Future improvement checklist
 
 - [x] Add random‑slope for time in the cohort mixed‑effects model and report bootstrap intervals. (Slope fit reported alongside intercept model; patient-cluster bootstrap CIs in cohort report, 2026-12-15.)
-- [ ] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance.
+- [x] Increase GATK orthogonal validation to include a third caller (DeepVariant) and recompute concordance. (Done 2026-12-17: four-isolate batch COMPLETE and scored PASS-only in `data/validation/comparative_benchmark.md` §C — GT exact agreement 0.860–0.975, posterior-MAP vs bcftools GT 0.983–0.993, ECE 0.003–0.011.)
 - [x] Run 10 000‑permutation negative controls for both atlas Controls and stratify by coverage quartile. (Done 2026-12-15 on partition A as a sensitivity beside the frozen B=1,000 primary: `atlas_negative_controls_A10k.*` Control 1 two-sided p=0.0002, Control 2 p=0.5396 Holm 1.0; coverage-quartile stratification in `atlas_negative_controls_A10k_stratified.*`; GC/gene-density/mappability-matched and spatial-block sensitivities in `atlas_negative_controls_A10k_stratified_gc_matched.*`.)
 - [ ] Submit the OSF registration draft (retrospective registration;
       draft finalized 2026-12-15 in `docs/OSF_REGISTRATION_DRAFT.md`,
