@@ -1,0 +1,35 @@
+"""The multiplicity table must track ANALYSIS_PLAN.md, not drift from it."""
+
+import csv
+from pathlib import Path
+
+from examples.multiplicity_table import PLAN, plan_sections
+
+REPO = Path(__file__).resolve().parents[1]
+TABLE = REPO / "data/validation/multiplicity_table.tsv"
+
+#: Pinned at introduction (2026-12-20, plan v1.18). A new test-bearing
+#: plan section must update this count AND regenerate the table, in the
+#: same change.
+EXPECTED_TEST_SECTIONS = 24
+
+
+def test_table_matches_programmatic_count_from_the_plan():
+    rows = plan_sections(PLAN)
+    assert len(rows) == EXPECTED_TEST_SECTIONS
+    committed = list(csv.DictReader(TABLE.open(encoding="utf-8"), delimiter="\t"))
+    assert len(committed) == len(rows)
+    assert [r["plan_section"] for r in committed] == [r["plan_section"] for r in rows]
+
+
+def test_every_family_states_its_correction():
+    for row in plan_sections(PLAN):
+        assert row["family"] and row["correction"]
+        assert row["correction"] != "see plan section"
+
+
+def test_bridge_b_is_a_named_family():
+    rows = plan_sections(PLAN)
+    bridge_b = [r for r in rows if r["plan_version"] == "v1.18"]
+    assert len(bridge_b) == 1
+    assert "Holm" in bridge_b[0]["correction"]

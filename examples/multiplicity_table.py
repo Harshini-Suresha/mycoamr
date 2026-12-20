@@ -1,0 +1,122 @@
+"""Paper-level multiplicity account, derived from ANALYSIS_PLAN.md.
+
+The plan corrects within families (BH, Holm) section by section, but no
+single document stated how many hypotheses the paper tests in total or
+how the families sit together. This script enumerates every test-bearing
+section heading of the plan, assigns each to its family with the
+correction that section registers, and writes the supplement table
+(``data/validation/multiplicity_table.tsv``). The family assignment is
+curated (it takes judgement); the enumeration is computed, and
+``tests/test_multiplicity_table.py`` pins the count so a new plan section
+without a table row fails CI.
+
+Usage:
+    python examples/multiplicity_table.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+PLAN = REPO / "ANALYSIS_PLAN.md"
+
+#: Headings that register no hypothesis test.
+NON_TEST_HEADINGS = {
+    "Question",
+    "Data and inclusion",
+    "Before registering any further endpoint — checklist",
+    "Deviations",
+}
+
+#: (keyword, family, correction) -- first match wins, ordered most specific first.
+FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    ("v1.18", "Bridge B (P(no WT) vs binary/AF)", "Holm across 2 cohort primaries"),
+    ("v1.16", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
+    ("v1.17", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
+    ("v1.15", "LOH concentration (partition B)", "single test, unadjusted"),
+    ("v1.12", "LOH concentration (repeat-aware null)", "outside BH; permutation floor"),
+    ("v1.11", "LOH concentration (partition A)", "outside BH; post hoc promotion"),
+    ("v1.14", "Cross-sectional replication (C. tropicalis)", "BH within cross-sectional family"),
+    ("v1.13", "Cross-sectional replication (C. tropicalis)", "BH within cross-sectional family"),
+    ("v1.10", "Cross-sectional replication ceiling", "not available; no test run"),
+    ("v1.9", "Serial-cohort ceiling / prospective primary", "no test run"),
+    ("v1.8", "Coste matched-substitution replication", "not runnable; no test run"),
+    ("v1.7", "Fluconazole tolerance (Scott)", "BH within tolerance family"),
+    ("v1.6", "McTaggart series (combined cohort)", "combined primary; see serial family"),
+    ("v1.5", "Matched-substitution endpoint", "own family"),
+    ("v1.3", "Probabilistic buffering sensitivity", "outside BH (sensitivity)"),
+    ("v1.2", "Probabilistic buffering sensitivity", "outside BH (sensitivity)"),
+    ("v1.1", "Prediction 3 (enrichment)", "own permutation test"),
+    ("All-timepoints", "Serial-cohort sensitivity", "outside BH (post hoc)"),
+    ("Mixed-effects", "Serial-cohort model", "secondary; patient-cluster bootstrap"),
+    ("Orthogonal", "Orthogonal validation", "pre-specified subset; descriptive"),
+    ("Synthetic calibration", "Calibration", "pre-specified grid; descriptive"),
+    ("Truth set", "Labelled truth set", "error rates; descriptive"),
+    ("Secondary endpoints", "Serial cohort (Ford)", "BH across 4 secondaries"),
+    ("Primary endpoint", "Serial cohort (Ford)", "single primary; unadjusted"),
+)
+
+
+def plan_sections(plan: Path = PLAN) -> list[dict[str, str]]:
+    """Every test-bearing ``##`` section of the plan, with family assignment."""
+    headings = [
+        line[3:].strip()
+        for line in plan.read_text(encoding="utf-8").splitlines()
+        if line.startswith("## ")
+    ]
+    rows = []
+    for heading in headings:
+        if heading in NON_TEST_HEADINGS:
+            continue
+        match = re.search(r"v(\d+\.\d+)", heading)
+        version = f"v{match.group(1)}" if match else "v1.0"
+        family, correction = "Registered analysis", "see plan section"
+        for keyword, fam, corr in FAMILY_RULES:
+            if keyword in heading:
+                family, correction = fam, corr
+                break
+        rows.append(
+            {
+                "plan_section": heading,
+                "plan_version": version,
+                "family": family,
+                "correction": correction,
+            }
+        )
+    return rows
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=REPO / "data/validation/multiplicity_table.tsv",
+    )
+    args = parser.parse_args()
+    rows = plan_sections()
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["plan_section", "plan_version", "family", "correction"],
+            delimiter="\t",
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+    families = sorted({r["family"] for r in rows})
+    print(f"{len(rows)} test-bearing plan sections in {len(families)} families")
+    for family in families:
+        n = sum(r["family"] == family for r in rows)
+        print(f"  {family}: {n}")
+    print(f"wrote {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

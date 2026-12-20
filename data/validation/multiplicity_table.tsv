@@ -1,0 +1,25 @@
+plan_section	plan_version	family	correction
+Primary endpoint (one test)	v1.0	Serial cohort (Ford)	single primary; unadjusted
+Secondary endpoints (reported, multiplicity-corrected)	v1.0	Serial cohort (Ford)	BH across 4 secondaries
+Pre-registered extension, v1.1 (prediction 3)	v1.1	Prediction 3 (enrichment)	own permutation test
+Probabilistic buffering sensitivity, v1.2	v1.2	Probabilistic buffering sensitivity	outside BH (sensitivity)
+Measured het-step trans prior, v1.3	v1.3	Probabilistic buffering sensitivity	outside BH (sensitivity)
+All-timepoints sensitivity (post hoc, 2026-12-15)	v1.0	Serial-cohort sensitivity	outside BH (post hoc)
+Mixed-effects model (secondary)	v1.0	Serial-cohort model	secondary; patient-cluster bootstrap
+Orthogonal validation (pre-specified subset)	v1.0	Orthogonal validation	pre-specified subset; descriptive
+Synthetic calibration (pre-specified grid)	v1.0	Calibration	pre-specified grid; descriptive
+Truth set and error rates	v1.0	Labelled truth set	error rates; descriptive
+Matched-substitution zygosity endpoint, v1.5	v1.5	Matched-substitution endpoint	own family
+McTaggart 2020 series, v1.6 (registered before calling)	v1.6	McTaggart series (combined cohort)	combined primary; see serial family
+Fluconazole tolerance endpoint, v1.7 (registered before computing)	v1.7	Fluconazole tolerance (Scott)	BH within tolerance family
+Coste matched-substitution replication, v1.8 — registered and declared NOT RUNNABLE	v1.8	Coste matched-substitution replication	not runnable; no test run
+Serial-cohort data ceiling and a prospective primary, v1.9	v1.9	Serial-cohort ceiling / prospective primary	no test run
+Cross-sectional replication ceiling, v1.10 — registered as NOT AVAILABLE	v1.10	Cross-sectional replication ceiling	not available; no test run
+Promoting Control 1 to a reported finding, v1.11 — POST HOC	v1.11	LOH concentration (partition A)	outside BH; post hoc promotion
+Repeat-aware null for the LOH concentration result, v1.12	v1.12	LOH concentration (repeat-aware null)	outside BH; permutation floor
+Cross-sectional replication, v1.13 — a cohort exists, in another species	v1.13	Cross-sectional replication (C. tropicalis)	BH within cross-sectional family
+Cross-sectional replication, v1.14 — two defects in v1.13, repaired before the data	v1.14	Cross-sectional replication (C. tropicalis)	BH within cross-sectional family
+LOH concentration in partition B, v1.15 — a confirmatory test, registered before it is run	v1.15	LOH concentration (partition B)	single test, unadjusted
+A C. tropicalis LOH atlas, v1.16 — registered before any run is called	v1.16	C. tropicalis atlas / architecture test	own family; three-way decision rule
+C. tropicalis atlas eligibility, v1.17 — floor corrected before any fetch	v1.17	C. tropicalis atlas / architecture test	own family; three-way decision rule
+P(no wild-type copy) predicts MIC, v1.18 — registered before the head-to-head is run	v1.18	Bridge B (P(no WT) vs binary/AF)	Holm across 2 cohort primaries
