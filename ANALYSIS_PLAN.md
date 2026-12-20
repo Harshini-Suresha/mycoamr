@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.15, 2026-12-20. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.16, 2026-12-20. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -1199,6 +1199,77 @@ beside B's for description, and no test is performed on their agreement.
 **No stopping rule and no second attempt.** The run happens once, at the
 stated seed. If it fails to execute, the failure is recorded and the
 parameters are not adjusted to make it run.
+
+## A C. tropicalis LOH atlas, v1.16 — registered before any run is called
+
+**Registered 2026-12-20T18:08:40Z.** No C. tropicalis atlas exists in the working tree and
+none has ever been built. The architecture-to-resistance hypothesis this
+atlas is meant to make testable already has a direction on record, so the
+design and the decision rule are fixed here, before the first FASTQ is
+fetched. Without that order a reader cannot distinguish this from choosing
+an atlas that gives the wanted answer.
+
+**Why it is needed.** The frozen atlas is C. albicans on the NC_0320xx
+contigs of ASM18296v3. The Keighley cohort is C. tropicalis on the
+NW_0030200xx contigs of ASM633v3. Window coordinates do not correspond
+across assemblies, so the existing atlas cannot supply a predictor for that
+cohort at all, and the test is currently unrunnable for that reason as much
+as for the single-window degeneracy recorded in the deviations file.
+
+**Independence by construction.** ENA holds 1,060 paired Illumina WGS runs
+for taxon 5482. Excluding the 83 cohort accessions and rows without FASTQ
+leaves 977; requiring at least 20x nominal depth
+(base_count / 14.6 Mb) leaves 957 across 40 studies. The cohort
+occupies exactly one study, PRJNA865384, and no eligible study overlaps it.
+That study is excluded in full, so no atlas run shares a study with any
+cohort isolate, which is a stronger guarantee than the A/B split of the
+C. albicans atlas gave.
+
+**Selection, deterministic and seedless.** One run per eligible study --
+the design the C. albicans atlas used, which avoids counting one study's
+population structure many times. Within a study the run with the greatest
+base_count is taken, ties broken by ascending accession. No random
+seed is involved, so the manifest is a pure function of the ENA snapshot,
+which is itself frozen as a tracked file alongside it. The expected size is
+40 runs; a study whose chosen run fails to fetch or fails QC is not
+replaced by a second run from that study, since that would reintroduce the
+dependence the rule exists to avoid.
+
+**Processing identical to the C. albicans atlas**, so that the two are
+comparable: bwa-mem2 to ASM633v3 from the NCBI FTP path already used by
+the cohort kernels, bcftools calling, 10 kb windows, and the same QC
+thresholds -- run coverage fraction 0.9, assessable coverage fraction 0.8,
+minimum assessed runs 3, minimum LOH observations 2, minimum heterozygous
+observations 2.
+
+**What this atlas is and is not for.** It exists to supply a per-window
+cross-run LOH frequency for the architecture test. It is **not** registered
+as a replication of the LOH concentration result: at roughly 40 runs
+against 42 and 39 it would be a third sample of a statistic that has
+already been confirmed once, and the concentration statistic is not
+computed on it under this plan. If that is ever wanted it needs its own
+registration.
+
+**The architecture test on it, registered now.** Primary: every resistance
+locus observation in the Keighley cohort whose position is covered
+contributes the atlas LOH frequency of the window it falls in, and whether
+that locus sits in an LOH tract in that isolate. The statistic is the
+difference in mean atlas frequency between loci found in LOH and loci not,
+with an isolate-cluster bootstrap interval.
+
+- *Supported*: the difference is positive and its 95% interval excludes
+  zero.
+- *Not supported*: the interval includes zero. Reported either way, in
+  Results.
+- *Not evaluable*: the cohort's covered resistance loci fall in fewer than
+  three distinct atlas windows, or fewer than 10 locus observations survive
+  coverage filtering. Both thresholds are set now. This is the outcome the
+  C. albicans attempt met, at one window, and it must be declared rather
+  than reported as a null.
+
+A secondary, pre-specified: one locus observation per patient over seeded
+draws, as for Prediction 3. No stopping rule; the test is run once when the
+atlas is complete.
 
 ## Deviations
 
