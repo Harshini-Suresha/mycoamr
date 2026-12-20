@@ -1,0 +1,11 @@
+# Default profile: ENA runs listed here, SC5314 reference from NCBI.
+# Values are the Kaggle kernels' frozen parameters.
+read_pair_cap: 3000000
+window: 10000
+min_depth: 10
+min_fraction: 0.8
+min_qual: 30
+min_var_dp: 10
+threads: 4
+results: results
+runs: []

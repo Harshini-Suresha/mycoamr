@@ -1,0 +1,216 @@
+"""mycoamr calling pipeline: fetch -> subsample -> align -> call -> window.
+
+The portable replacement for the Kaggle kernels in ``kaggle/``. Every
+parameter that the kernels froze is a config value with the kernel's value
+as default (3,000,000-pair uniform subsample ceiling with the shared
+Park-Miller stream, seed 42; bwa-mem2-compatible ``bwa mem``; samtools
+sort; bcftools mpileup/call at -q 20 -Q 20, QUAL>=30, DP>=10; 10 kb windows
+assessable at >=80% of bases at >=10x). ``workflow/scripts/windows_from_vcf.py``
+reproduces the kernels' window reduction exactly.
+
+Profiles:
+  default   download runs listed in config["runs"] from ENA, reference from
+            NCBI (GCF_000182965.3 unless config says otherwise).
+  test      local synthetic fixture in workflow/test/data (one 60 kb
+            contig, two runs), no network. See workflow/README.md.
+
+Run:  snakemake --cores 4 --snakefile workflow/Snakefile --configfile workflow/config.yaml
+Test: snakemake --cores 2 --snakefile workflow/Snakefile --configfile workflow/test/config.yaml
+"""
+
+from pathlib import Path
+
+RUNS = config["runs"]  # list of {run, study, r1, r2} (local paths) or {run, study} (ENA)
+RESULTS = Path(config.get("results", "results"))
+REF_DIR = RESULTS / "ref"
+OUT = RESULTS / "windows"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def local_fastq(run_info: dict, mate: int) -> str:
+    key = f"r{mate}"
+    if key in run_info:
+        return str(run_info[key])
+    return str(RESULTS / "fastq" / f"{run_info['run']}_{mate}.fastq.gz")
+
+
+rule all:
+    input:
+        [str(OUT / f"{r['run']}.windows.tsv") for r in RUNS],
+        [str(OUT / f"{r['run']}.qc.json") for r in RUNS],
+
+
+rule fetch_reference:
+    output:
+        fasta=REF_DIR / "ref.fa",
+    params:
+        url=config.get(
+            "reference_url",
+            "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/182/965/"
+            "GCF_000182965.3_ASM18296v3/GCF_000182965.3_ASM18296v3_genomic.fna.gz",
+        ),
+    shell:
+        """
+        mkdir -p {REF_DIR}
+        curl -fLsS --retry 3 --retry-delay 5 -o {REF_DIR}/ref.fa.gz {params.url}
+        gzip -t {REF_DIR}/ref.fa.gz
+        gunzip -f {REF_DIR}/ref.fa.gz
+        """
+
+
+rule index_reference:
+    input:
+        fasta=str(RESULTS / "ref" / "ref.fa") if config.get("local_reference") is None else config["local_reference"],
+    output:
+        fai=REF_DIR / "ref.fa.fai",
+        bwt=REF_DIR / "ref.fa.bwt",
+    shell:
+        """
+        cp {input.fasta} {REF_DIR}/ref.fa 2>/dev/null || true
+        bwa index {REF_DIR}/ref.fa
+        samtools faidx {REF_DIR}/ref.fa
+        """
+
+
+rule fetch_fastq:
+    output:
+        r1=RESULTS / "fastq" / "{run}_1.fastq.gz",
+        r2=RESULTS / "fastq" / "{run}_2.fastq.gz",
+    params:
+        accession=lambda wildcards: [
+            r for r in RUNS if r["run"] == wildcards.run and "r1" not in r
+        ],
+    run:
+        import subprocess
+
+        if not params.accession:
+            raise ValueError("fetch_fastq used for a run with local FASTQs")
+        run = wildcards.run
+        api = (
+            "https://www.ebi.ac.uk/ena/portal/api/filereport"
+            f"?accession={run}&result=read_run&fields=fastq_ftp&format=tsv"
+        )
+        txt = subprocess.run(
+            ["curl", "-s", "--max-time", "60", api], capture_output=True, text=True, check=True
+        ).stdout
+        import re
+
+        urls = [
+            "https://" + u.strip()
+            for u in re.split(r"[;\t\n]", txt)
+            if re.fullmatch(r"ftp\.sra\.ebi\.ac\.uk/.+\.fastq\.gz", u.strip())
+        ]
+        if len(urls) < 2:
+            raise RuntimeError(f"ENA lists no FASTQ pair for {run}")
+        for mate, url in ((1, urls[0]), (2, urls[1])):
+            dest = RESULTS / "fastq" / f"{run}_{mate}.fastq.gz"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                ["curl", "-fLsS", "--retry", "3", "--retry-delay", "5", "-o", str(dest), url],
+                check=True,
+            )
+            subprocess.run(["gzip", "-t", str(dest)], check=True)
+
+
+rule subsample:
+    input:
+        r1=lambda wildcards: local_fastq(
+            [r for r in RUNS if r["run"] == wildcards.run][0], 1
+        ),
+        r2=lambda wildcards: local_fastq(
+            [r for r in RUNS if r["run"] == wildcards.run][0], 2
+        ),
+    output:
+        r1=RESULTS / "fastq" / "{run}_1.cap.fastq.gz",
+        r2=RESULTS / "fastq" / "{run}_2.cap.fastq.gz",
+    params:
+        cap=config.get("read_pair_cap", 3_000_000),
+    shell:
+        """
+        n1=$(gunzip -c {input.r1} | wc -l)
+        pairs=$(( n1 / 4 ))
+        if [ "$pairs" -le {params.cap} ]; then keep=10000; else keep=$(( {params.cap} * 10000 / pairs )); fi
+        for m in 1 2; do
+          src={input.r1}; dst={output.r1}
+          if [ "$m" = 2 ]; then src={input.r2}; dst={output.r2}; fi
+          gunzip -c $src | awk -v t=$keep -v seed=42 \
+            'NR%4==1 {{seed=(seed*48271)%2147483647; keep=(seed%10000)<t}} keep' \
+            | gzip > $dst
+        done
+        """
+
+
+rule align:
+    input:
+        r1=RESULTS / "fastq" / "{run}_1.cap.fastq.gz",
+        r2=RESULTS / "fastq" / "{run}_2.cap.fastq.gz",
+        bwt=REF_DIR / "ref.fa.bwt",
+    output:
+        bam=RESULTS / "bam" / "{run}.bam",
+    params:
+        threads=config.get("threads", 4),
+    shell:
+        """
+        mkdir -p {RESULTS}/bam
+        bwa mem -t {params.threads} -R '@RG\\tID:{wildcards.run}\\tSM:{wildcards.run}' \
+            {REF_DIR}/ref.fa {input.r1} {input.r2} 2>/dev/null \
+          | samtools sort -@ 2 -o {output.bam} -
+        samtools index {output.bam}
+        """
+
+
+rule depth:
+    input:
+        bam=RESULTS / "bam" / "{run}.bam",
+    output:
+        depth=RESULTS / "depth" / "{run}.depth.tsv",
+    shell:
+        """
+        mkdir -p {RESULTS}/depth
+        samtools depth -a {input.bam} > {output.depth}
+        """
+
+
+rule call:
+    input:
+        bam=RESULTS / "bam" / "{run}.bam",
+    output:
+        vcf=RESULTS / "vcf" / "{run}.filt.vcf",
+    params:
+        min_qual=config.get("min_qual", 30),
+        min_var_dp=config.get("min_var_dp", 10),
+    shell:
+        """
+        mkdir -p {RESULTS}/vcf
+        bcftools mpileup -f {REF_DIR}/ref.fa -a AD,DP -q 20 -Q 20 -Ou {input.bam} 2>/dev/null \
+          | bcftools call -mv -Ov -o {RESULTS}/vcf/{wildcards.run}.raw.vcf 2>/dev/null
+        bcftools filter -i 'QUAL>={params.min_qual} && FORMAT/DP>={params.min_var_dp}' \
+          -s LOWQUAL -Ov -o {output.vcf} {RESULTS}/vcf/{wildcards.run}.raw.vcf 2>/dev/null
+        """
+
+
+rule windows:
+    input:
+        vcf=RESULTS / "vcf" / "{run}.filt.vcf",
+        depth=RESULTS / "depth" / "{run}.depth.tsv",
+        fai=REF_DIR / "ref.fa.fai",
+    output:
+        windows=OUT / "{run}.windows.tsv",
+        qc=OUT / "{run}.qc.json",
+    params:
+        study=lambda wildcards: [
+            r.get("study", "") for r in RUNS if r["run"] == wildcards.run
+        ][0],
+        window=config.get("window", 10_000),
+        min_depth=config.get("min_depth", 10),
+        min_fraction=config.get("min_fraction", 0.8),
+        scripts_dir=config.get("scripts_dir", "workflow/scripts"),
+    shell:
+        """
+        python {params.scripts_dir}/windows_from_vcf.py \
+          --vcf {input.vcf} --depth {input.depth} --fai {input.fai} \
+          --run {wildcards.run} --study {params.study} \
+          --window {params.window} --min-depth {params.min_depth} \
+          --min-fraction {params.min_fraction} \
+          --out {output.windows} --qc {output.qc}
+        """

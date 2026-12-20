@@ -1,0 +1,21 @@
+# Test profile: local synthetic fixture, no network.
+# Usage (from repo root): snakemake --cores 2 --profile workflow/test
+read_pair_cap: 3000000
+window: 10000
+min_depth: 10
+min_fraction: 0.8
+min_qual: 30
+min_var_dp: 10
+threads: 2
+results: workflow/test/results
+local_reference: workflow/test/data/ref.fa
+scripts_dir: workflow/scripts
+runs:
+  - run: TEST1
+    study: SYNTHETIC
+    r1: workflow/test/data/TEST1_1.fastq.gz
+    r2: workflow/test/data/TEST1_2.fastq.gz
+  - run: TEST2
+    study: SYNTHETIC
+    r1: workflow/test/data/TEST2_1.fastq.gz
+    r2: workflow/test/data/TEST2_2.fastq.gz

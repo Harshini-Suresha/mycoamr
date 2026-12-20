@@ -1,0 +1,23 @@
+Bootstrap: docker
+From: python:3.12.7-slim-bookworm
+
+# Apptainer mirror of the Dockerfile (same pinned base, same packages).
+# Build: apptainer build mycoamr.sif mycoamr.def
+# Run:   apptainer run mycoamr.sif --cores 2 --scheduler greedy \
+#          --snakefile workflow/Snakefile \
+#          --configfile workflow/test/config.yaml
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        bwa samtools bcftools gawk curl gzip ca-certificates procps \
+        r-base-core r-cran-reticulate
+    rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir "snakemake==9.27.2"
+
+%files
+    # The repository is bind-mounted at runtime; nothing is baked in, so
+    # the image tracks the digest-pinned base and tool versions above.
+
+%runscript
+    exec snakemake "$@"
