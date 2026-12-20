@@ -32,7 +32,7 @@ REPO = Path(__file__).resolve().parent.parent
 TRUTH_DIR = REPO / "data" / "validation" / "deepvariant_truth"
 RUNS = ("SRR33436583", "SRR33614964", "SRR33614966", "SRR33614967")
 PRIMARY = {
-    "SRR33436583": REPO / "data/scott2026/calling/results/SRR33436583.csq.vcf",
+    "SRR33436583": REPO / "data/scott2026/calling/results/SRR33436583.csq.vcf.gz",
     "SRR33614964": REPO / "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
     "SRR33614966": REPO / "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
     "SRR33614967": REPO / "data/coste2007/vcf/SRR33614967.csq.vcf.gz",

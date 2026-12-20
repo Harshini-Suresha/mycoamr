@@ -1,6 +1,6 @@
 {
   "run": "SRR33436583",
-  "primary": "data/scott2026/calling/results/SRR33436583.csq.vcf",
+  "primary": "data/scott2026/calling/results/SRR33436583.csq.vcf.gz",
   "deepvariant": "data/validation/deepvariant_truth/SRR33436583.deepvariant.vcf.gz",
   "comparisons": {
     "primary_vs_deepvariant": {
