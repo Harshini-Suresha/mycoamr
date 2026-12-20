@@ -1,0 +1,86 @@
+# Atlas negative controls
+
+Protocol: `data/validation/atlas_negative_controls_protocol.md` (SHA-256 `e1aed4ea74491f30eb50188b0aa1619299ed20c4162825d4db6dbf05e27e20b3`)
+
+- Input atlas: `data/atlas_merged/atlas_B.windows.tsv.gz` (SHA-256 `26756204d02991755d05fb6fa85c0d9d2eb8e99a3ffc35d45ac737c62d78408c`)
+- Runs: 39; windows: 1,432; polymorphic windows: 699
+- Permutations: 10,000; seed: 20261214
+
+## Control 1 — recurrence label permutation
+
+- Observed polymorphic windows: 699
+- Null mean: 1351.6; median: 1352.0; 95th percentile: 1,364
+- Observed / null mean: 0.52
+- Two-sided permutation p = 0.0002 (upper 1.0000; lower 0.0001)
+- Direction: lower tail (spatial concentration)
+
+## Control 2 — resistance-panel window enrichment
+
+- Panel genes in annotation: CDR1, CDR2, ERG11, ERG251, ERG3, ERG6, FCY1, FCY2, FKS1, FUR1, MDR1, MRR1, TAC1, UPC2
+- Panel windows: 19 of 1,432 recurrent windows
+- Weighted LOH rate, panel: 11.47%; non-panel: 11.10%; difference: 0.0037
+- Matched-null mean difference: 0.0180; one-sided p = 0.6531 (Holm 1.0000)
+- Polymorphic panel windows: 8; matched-null mean: 9.50; p = 0.8378 (Holm 1.0000)
+- Matching: 19 exact `(chromosome, n_runs)`, 0 adjacent-run, 0 same-chromosome, 0 skipped
+
+## Coverage-quartile stratification (sensitivity)
+
+Sensitivity stratification (2026-12-15 amendment; frozen B=1000 primary unchanged): usable atlas runs (genome_coverage >= 0.90 in the QC table) are assigned to quartiles by rank of genome_coverage, sorting by (genome_coverage, run) with run id as deterministic tie-breaker and splitting into four contiguous blocks whose sizes differ by at most one (remainder to earlier quartiles). Control 1 per quartile recomputes the polymorphic statistic on that subset's runs/windows and permutes LOH labels within runs of the subset only (seeds seed+101..seed+104 for Q1..Q4). The stratified combined Control 1 keeps the full-set statistic and permutes labels within each run in Q1..Q4 block order (seed+200); labels never cross run or quartile boundaries, so its null distribution is in principle the same as the primary within-run permuter (only RNG stream/order differs). Control 2 per-quartile rates are descriptive only: window classification (recurrent, panel overlap) is fixed from the full set and only the run subset changes; no per-quartile test is performed.
+
+- QC input: `data/atlas_merged/run_qc_B.tsv` (SHA-256 `8f2ae148a470bdbe7fc507e004302ad9916a68532c5be1e1866b866d18a8a27b`); usable runs have genome_coverage >= 0.90
+- Seeds: primary Control 1 uses the run seed; per-quartile Control 1 uses seed+101..seed+104 for Q1..Q4; the stratified combined Control 1 uses seed+200; Control 2 uses seed+1 as reported in its own section.
+- Stratified combined Control 1 method: LOH labels permuted within each run (per-run LOH counts fixed), runs iterated in Q1-Q4 quartile blocks; labels never cross run or quartile boundaries. Statistic is the combined full-set polymorphic count, so the null distribution is the same in principle as the primary within-run permuter; only the RNG stream/order differs.
+- Stratified combined Control 1: observed 699; null mean 1351.5; two-sided p = 0.0002 (upper 1.0000; lower 0.0001); seed: 20261414
+
+Per-quartile Control 1 (statistic recomputed within each quartile subset):
+
+| quartile | runs | coverage range | windows | observed polymorphic | null mean | two-sided p | lower p | upper p | seed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Q1 | 10 | 0.9753--0.9937 | 1,432 | 133 | 114.4 | 0.0102 | 0.9967 | 0.0051 | 20261315 |
+| Q2 | 10 | 0.9937--0.9965 | 1,432 | 277 | 273.4 | 0.7205 | 0.6803 | 0.3603 | 20261316 |
+| Q3 | 10 | 0.9965--0.9993 | 1,432 | 456 | 639.4 | 0.0002 | 0.0001 | 1.0000 | 20261317 |
+| Q4 | 9 | 0.9993--1.0000 | 1,432 | 164 | 681.5 | 0.0002 | 0.0001 | 1.0000 | 20261318 |
+
+Per-quartile Control 2 weighted LOH rates (descriptive only; window classification fixed from the full recurrent set, no new test):
+
+| quartile | panel rate (loh/assessed) | non-panel rate (loh/assessed) | delta | panel windows assessed | non-panel windows assessed |
+|---|---|---|---:|---:|---:|
+| Q1 | 3.68% (7/190) | 4.89% (682/13,956) | -0.0120 | 19 | 1,413 |
+| Q2 | 8.42% (16/190) | 8.17% (1,149/14,061) | 0.0025 | 19 | 1,413 |
+| Q3 | 14.74% (28/190) | 14.69% (2,071/14,102) | 0.0005 | 19 | 1,413 |
+| Q4 | 19.88% (34/171) | 17.17% (2,183/12,715) | 0.0271 | 19 | 1,413 |
+
+Quartile run membership (coverage-sorted, run-id tie-break; full run lists are in the JSON output):
+
+- Q1: 10 runs, coverage 0.9753--0.9937
+- Q2: 10 runs, coverage 0.9937--0.9965
+- Q3: 10 runs, coverage 0.9965--0.9993
+- Q4: 9 runs, coverage 0.9993--1.0000
+
+## GC/gene-density/mappability-matched sensitivity
+
+Sensitivity analyses (2026-12-15 amendment; frozen primary unchanged) matching on GC fraction, gene density (GFF gene count overlapping the window) and a sequence-derived mappability proxy (fraction of singleton 20-mers, not aligner mappability), computed from the reference FASTA and GFF over the atlas window universe. Control 1 covariate-matched: LOH labels permuted within each run and within each (GC, gene-count, unique-kmer) tercile stratum (seed+300). Control 1 block permutation: contiguous blocks of 5 assessed windows per run/chromosome have their LOH counts shuffled among same-size blocks and re-placed within the block (seed+400), preserving short tracts because windows are not independent; block sizes 3 and 10 windows (seed+401/+402) are reported as a sensitivity to that choice. Control 1 circular shift: LOH labels rotated by a random offset within each run and chromosome (seed+500), preserving tract lengths and spacing exactly (one wrap seam per run-by-chromosome) with no arbitrary block size. Control 2 GC-matched: donor tiers add exact window length and covariate quartiles to the primary (chromosome, n_runs) match, widening exact_covariates -> exact_no_mappability -> exact_no_gene_density -> exact_gc_only -> exact -> adjacent_runs_gc -> adjacent_runs -> same_contig -> skipped (seed+300, reported as seed+301). Mean covered_bp fraction is reported descriptively only and is never a matching covariate.
+
+- FASTA input: `data/reference/calb.fa` (SHA-256 `9f067c1baa920a90179c8addc517bad246b55acac94701b08e13872bb1f65e91`); unique-kmer size k = 20; block size = 5 windows
+- Control 1 covariate-matched: observed 699; null mean 1243.3; two-sided p = 0.0002 (upper 1.0000; lower 0.0001); seed: 20261514
+- Control 1 block permutation: observed 699; null mean 1135.5; two-sided p = 0.0002 (upper 1.0000; lower 0.0001); seed: 20261614
+- Control 1 block-size sensitivity: block 3: null mean 1139.4, two-sided p = 0.0002 (seed 20261615); block 10: null mean 1119.2, two-sided p = 0.0002 (seed 20261616)
+- Control 1 circular shift: observed 699; null mean 1140.6; two-sided p = 0.0002 (upper 1.0000; lower 0.0001); seed: 20261714
+- Control 1 covariate-matched strata: 27.0 strata/run, median size 42.0, movable fraction 1.000
+- Control 2 GC-matched: weighted LOH rate difference 0.0037; matched-null mean 0.0312; one-sided p = 0.8637 (Holm 1.0000); polymorphic p = 0.9974 (Holm 1.0000); seed: 20261515
+- Control 2 GC-matched matching tiers: exact_covariates 18, exact_no_mappability 1, exact_no_gene_density 0, exact_gc_only 0, exact 0, adjacent_runs_gc 0, adjacent_runs 0, same_contig 0, skipped 0
+- Control 2 covariate balance (SMD, panel vs matched donor pools; donor-pool mean weights each panel window equally): gc_fraction -0.087, gene_count -0.018, unique_kmer_fraction -0.716, gene_bp_fraction 0.306
+
+Window covariates over recurrent windows (panel vs non-panel means are descriptive):
+
+| covariate | min | median | max | panel mean | non-panel mean | SMD (panel vs non-panel) |
+|---|---:|---:|---:|---:|---:|---:|
+| gc_fraction | 0.2465 | 0.3345 | 0.4601 | 0.3286 | 0.3348 | -0.216 |
+| gene_count | 0.0000 | 5.0000 | 12.0000 | 5.1053 | 4.9965 | 0.059 |
+| gene_bp_fraction | 0.0000 | 0.6634 | 1.0000 | 0.6710 | 0.6304 | 0.220 |
+| unique_kmer_fraction | 0.0964 | 0.9947 | 1.0000 | 0.9761 | 0.9751 | 0.011 |
+| mean_covered_fraction | 0.8357 | 0.9969 | 1.0000 | 0.9950 | 0.9928 | 0.192 |
+
+## Limits
+
+Windows are not independent; the circular-shift sensitivity preserves tract lengths and spacing exactly (one wrap seam per run-by-chromosome) and the block-permutation sensitivity preserves tracts of up to 5 consecutive windows (3/10-window sensitivities agree), and the matched sensitivity additionally stratifies on GC, gene density and unique-kmer mappability (a sequence proxy, not aligner mappability). Fine-scale aligner mappability and local coverage correlation remain uncontrolled. The cohort-level matched-position test for resistance variants (Prediction 3) is separate and is not replaced by these controls.

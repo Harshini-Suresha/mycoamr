@@ -77,8 +77,24 @@ concentrated than chance — 814 recurrently polymorphic windows against null
 means of 1210 to 1367, the observation falling below the minimum of 10,000
 permutations under each of eight null models including spatial block
 permutation and matching on the reference's own repeat annotation. The control
-behind it was registered to ask the opposite question, so we report it as a
-discovery rather than a confirmation. Of the buffering endpoints the library
+behind it was registered to ask the opposite question, so on partition
+A we report it as a discovery rather than a confirmation. We then
+registered a confirmatory test before running it -- plan v1.15,
+committed ahead of the run so that the order is recoverable from the
+repository's history rather than asserted here -- and ran it once on
+the held-out partition B, 39 usable runs this statistic had never
+seen. It replicates: **699 recurrently polymorphic windows against a
+null mean of 1351.6, a fold of 0.517 over that mean against 0.595 on
+partition A**, the observation again falling below the minimum of
+10,000 permutations, and every null variant the protocol defines
+agreeing at the permutation floor across null means from 1135 to 1352 
+(`data/validation/atlas_negative_controls_B10k_stratified_gc_matched_v
+3_repeat.json`). Counts are not comparable across the partitions,
+which carry 42 and 39 usable runs, so the registration fixed the
+comparison as each partition against its own null and set the
+underpowered thresholds in advance. Partition B has now answered two
+questions, this one and whether partition A's candidate windows
+reappear in it, and we put it to no further use. Of the buffering endpoints the library
 was built to test, the pre-registered cross-sectional ones are positive and
 survive multiplicity correction — unbuffered variant count against log2 MIC
 rho = 0.587 (95% CI 0.295 to 0.806, adjusted p = 0.0012), and resistance loci

@@ -889,3 +889,42 @@ panel-enrichment control came back unsupported at Holm-adjusted 1.0.
 Deciding the question needs a cohort with resistance variants in several
 genes at once. That is a property of available cohorts, not of the method,
 and the instrument is committed and ready for one.
+
+## Outcome of the registered partition-B confirmation (2026-12-20)
+
+Registered in plan v1.15 and committed before the run. The verdict below is
+the one the registered rule returns, not a reading chosen afterwards.
+
+**Confirmed.** Partition B, 39 usable runs and 1432 windows, both above the
+underpowered thresholds the registration set in advance (20 runs, 500
+windows), gives 699 recurrently polymorphic windows against a null mean of
+1351.6182 under the primary repeat-aware, coverage-stratified, GC-matched
+null. The fold over the null mean is 0.5171578778681731, against
+0.5954872600109529 on partition A. Lower-tail p is 9.999000099990002e-05,
+the floor of 10,000 permutations, and the observation of 699 falls below
+the null minimum of 1321. Every null variant the artifact reports agrees,
+across null means from 1135.4651 to 1351.6182 and folds from 0.5171 to
+0.6156, each at the same permutation floor.
+
+The registration forbade comparing counts across partitions, and we do not:
+699 is not 814 and was never expected to be, since the partitions carry 39
+and 42 usable runs and therefore different assessed-run totals. What
+replicates is the depression of the count relative to that partition's own
+null, and the magnitude of that depression is close in the two samples
+without any test being performed on their agreement.
+
+The panel-enrichment control on B is null exactly as on A: rate delta
+0.0037385563701353153 against a null mean of 0.017989163657584708, p 0.653
+and Holm-adjusted 1.0; 8 panel polymorphic windows against a null mean of
+9.4976, p 0.838 and Holm 1.0. That is the expected result given the
+single-window degeneracy recorded in the entry above, and it is further
+reason to read the unsupported panel enrichment as uninformative rather
+than as evidence of no relationship.
+
+**What this does and does not change.** It moves the concentration result
+from a post hoc discovery in one sample to a finding that was predicted in
+advance and then observed in an independent one, which is the strongest
+form of evidence this project has produced. It does not connect the result
+to resistance: that remains untestable on every cohort in this repository,
+for the reason recorded above. And it exhausts partition B, which has now
+answered two questions and will answer no more.
