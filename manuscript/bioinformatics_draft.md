@@ -103,7 +103,13 @@ p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the serial-change
 primary endpoint is null at n = 12 (rho = 0.053) exactly as its ~32% pre-
 registered power anticipated. We show by systematic archive survey that this
 serial endpoint cannot be powered from public data at all, and report it as a
-bounded limitation rather than a result.
+bounded limitation rather than a result. A further pre-registered endpoint asked whether P(no wild-type copy)
+predicts fluconazole MIC better than the binary resistant/susceptible
+call other tools emit; on the only cohort with both calls and MICs (n
+= 25) it does not (Freedman-Lane p = 0.419, delta-AIC +1.24 favouring
+the simpler model, leave-one-isolate-out RMSE unchanged), and we
+report that null rather than the larger cohort it is registered to be
+re-asked on.
 **Availability and Implementation:** Free under MIT; Python >= 3.10, with an R
 interface via reticulate returning the full per-variant result -- zygosity
 posterior, LOH HMM posterior, cis/trans compound heterozygosity and
@@ -890,6 +896,64 @@ whose signed confidence points away from resistance, so variants
 catalogued as non-resistant are not counted. Per-observation rows are
 deposited (`data/validation/buffered_prevalence_observations.tsv`) so
 the aggregate is checkable against them.
+
+### Does P(no wild-type copy) predict MIC? A registered test, and a null
+
+**Pre-registered and run once.** Registered as `ANALYSIS_PLAN.md`
+v1.18 (plan SHA-256 `6c146cb0...d18f35`) before the analysis was run,
+with the decision rule and the null branch fixed in advance. Unlike
+the subsection above, this is an endpoint: it asks whether the
+quantity this instrument exists to produce earns its complexity.
+
+The preceding result shows that a wild-type copy often remains where
+presence-based annotation reports none. That is a statement about
+annotation, not about phenotype. The registered question is the harder
+one: does P(no wild-type copy) predict fluconazole MIC *better than
+the binary resistant/susceptible call that other tools already emit*?
+If it does not, the probabilistic machinery is a more careful way of
+saying what a simpler method already says.
+
+It does not, in the one cohort that could be tested. The matched-
+substitution set (v1.5, n = 25, balanced across zygosities by
+construction) is the only cohort holding both calls and MICs at
+registration; the C. tropicalis survey cohort was still being called
+and remains unanalysed. Adding P(no wild-type copy) to a binary-
+genotype model of log2(MIC) did not meet the registered positive rule:
+Freedman-Lane p = 0.419 (Holm-adjusted 0.419), and delta-AIC = +1.24
+*favouring the reduced model*. Leave-one-isolate-out error is
+unchanged to three decimal places - RMSE 2.143 with the binary call
+alone against 2.145 with P(no wild-type copy) added - so the extra
+predictor bought no out-of-sample accuracy at all. The pre-specified
+secondary, substituting allele fraction for the binary call, was more
+clearly null (p = 0.976, delta-AIC = +2.00).
+
+**The positive point estimate must not be read as encouraging.** The
+added coefficient is 1.256, but its isolate-bootstrap 95% interval
+runs from 0.116 to 2.2x10^6 - seven orders of magnitude, because P(no
+wild-type copy) and a binary call are near-collinear at n = 25 and the
+increment is barely identified. An interval that wide is not weak
+evidence of an effect; it is the absence of an identifiable one.
+
+**What this does and does not establish.** It does not establish that
+P(no wild-type copy) is uninformative about resistance. The minimum
+detectable increment at n = 25 has not been computed, so this is a
+null result and not evidence of absence, and we decline to present it
+as the latter. What it does establish is that the claim was
+registered, run once, and reported whichever way it fell - and that on
+the only cohort available, the instrument's distinctive output did not
+outperform the simple call. A reader entitled to ask whether ploidy-
+awareness is worth its cost should read this paragraph before the
+calibration results, not after.
+
+The design fault is identifiable and has been registered rather than
+repaired in place. Summing P(no wild-type copy) to one value per
+isolate discards the within-isolate variation that identifies the
+increment, which is also why the interval above is uninformative.
+`ANALYSIS_PLAN.md` v1.19 registers a call-level model with cluster-
+robust inference for the C. tropicalis cohort, whose variants are not
+yet called. It is registered for that cohort only: re-testing the
+matched-substitution set under a design chosen after seeing this null
+would be post hoc, and is not done.
 
 ## Discussion
 

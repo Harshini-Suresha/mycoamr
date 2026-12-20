@@ -1,0 +1,39 @@
+{
+  "plan": "ANALYSIS_PLAN.md v1.18",
+  "plan_sha256": "6c146cb0401499cb30313bacaa447276fa301dfb2dd86c589b3a37ce36d18f35",
+  "exclude_censored": false,
+  "cohorts": {
+    "albicans_matched_substitution": {
+      "n_input": 25,
+      "n_used": 25,
+      "exclude_censored": false,
+      "status": "evaluated",
+      "primary_binary_plus_p_no_wt": {
+        "n": 25,
+        "coef_extra": 1.2562633580144793,
+        "coef_extra_ci95": [
+          0.11638737137638569,
+          2209686.6770124636
+        ],
+        "delta_aic_full_minus_reduced": 1.235537252880242,
+        "freedman_lane_p": 0.4193580641935806,
+        "loio_rmse_reduced": 2.1430451658241334,
+        "loio_rmse_full": 2.144672011211142
+      },
+      "secondary_af_plus_p_no_wt": {
+        "n": 25,
+        "coef_extra": 0.10551572784797787,
+        "coef_extra_ci95": [
+          -53.223109019288344,
+          19.03930379286368
+        ],
+        "delta_aic_full_minus_reduced": 1.998670485846958,
+        "freedman_lane_p": 0.9759024097590241,
+        "loio_rmse_reduced": 2.1115124679393533,
+        "loio_rmse_full": 2.1271852180629365
+      },
+      "primary_positive_rule": false,
+      "primary_freedman_lane_p_holm": 0.4193580641935806
+    }
+  }
+}

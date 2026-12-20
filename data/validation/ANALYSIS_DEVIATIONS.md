@@ -958,3 +958,47 @@ This closes nothing. It corrects what closing it would require, which is
 either a C. tropicalis atlas built from runs outside the Keighley cohort,
 or a further C. albicans cohort whose resistance variants span more than
 the one ERG11 window.
+
+## Outcome of the registered v1.18 head-to-head: null (2026-12-20T22:31:25Z)
+
+Recorded because v1.18 committed to reporting this branch whichever way it
+fell, and because the result was on disk while the manuscript was silent
+about it -- a gap found in review, not by the analysis.
+
+**Registered question.** Does P(no wild-type copy) predict log2 fluconazole
+MIC better than the binary resistant/susceptible call other tools emit?
+Plan v1.18, SHA-256 6c146cb0401499cb30313bacaa447276fa301dfb2dd86c589b3a37ce36d18f35.
+
+**Cohort.** The matched-substitution set only (v1.5, n = 25, balanced across
+zygosities by construction). It was the sole cohort holding both calls and
+MICs when the test was run; the C. tropicalis survey cohort was still being
+called and is unanalysed.
+
+**Outcome: the primary did not meet its registered positive rule.**
+
+- primary, binary genotype + P(no WT): Freedman-Lane p = 0.4193580641935806
+  (Holm 0.4193580641935806), delta-AIC = +1.235537252880242 favouring the
+  reduced model, LOIO RMSE 2.1430451658241334 reduced against
+  2.144672011211142 full
+- secondary, allele fraction + P(no WT): p = 0.9759024097590241,
+  delta-AIC = +1.998670485846958, LOIO RMSE 2.1115124679393533 against
+  2.1271852180629365
+- primary_positive_rule: false
+
+**The positive coefficient is not evidence.** coef_extra = 1.2562633580144793
+with an isolate-bootstrap 95% interval of 0.11638737137638569 to
+2209686.6770124636. Seven orders of magnitude: at n = 25 the two predictors
+are near-collinear and the increment is not identified. Reporting the point
+estimate without that interval would misrepresent the result.
+
+**What is not claimed.** The minimum detectable increment at n = 25 has not
+been computed, so this is a null and not evidence of absence. That
+computation is outstanding and is the right next step; the machinery built
+for the longitudinal nulls applies.
+
+**No repair in place.** Summing to one value per isolate discards the
+within-isolate variation that identifies the increment. v1.19 registers a
+call-level model with cluster-robust inference for the C. tropicalis cohort,
+whose VCFs do not yet exist. It is registered for that cohort only:
+re-testing this cohort under a design chosen after seeing this null would be
+post hoc, and is not done.
