@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.14, 2026-12-19. (v1.5 adds the matched-substitution zygosity
+**Version:** 1.15, 2026-12-20. (v1.5 adds the matched-substitution zygosity
 endpoint; v1.6 adds the two verified McTaggart series. Both were registered
 before the isolates they apply to were called. v1.9 registers no test on
 data in hand: it refuses two additions that would have failed the
@@ -1135,6 +1135,70 @@ disagreement is the result.
 **Nothing else in v1.13 changes.** The endpoint, the statistic, the
 isolate-cluster bootstrap, the secondary on all 83, and the registration
 that a failure to replicate is reportable all stand as written.
+
+## LOH concentration in partition B, v1.15 — a confirmatory test, registered before it is run
+
+**Registered 2026-12-20T17:06:38Z. No negative-control artifact for partition B exists in
+the working tree at registration time, and none has ever been produced.**
+The direction of this result is already known from partition A, so without
+a registration written first there would be no way for a reader to tell a
+confirmatory test from a second look. This section is committed before the
+run.
+
+**The question.** The concentration result -- 814 recurrently polymorphic
+windows against a null mean of 1366.9478, a fold of 0.5955 over that mean,
+lower-tail p = 9.999e-05 -- was computed on partition A alone (42 usable
+runs). Partition B is 39 usable runs from the frozen A/B split
+(`data/validation/atlas_partition_manifest.tsv`, selection seed 20261212)
+and has never been used for this statistic. The question is whether the
+under-dispersion reproduces in a sample the result was not found in.
+
+**This is partition B's second use, and that is a cost.** B has already
+answered one question: whether A's 814 candidate windows reappear in it,
+which 590 of them do (replication fraction 0.7248157248157249,
+`data/validation/atlas_holdout_ab.json`). That asked *which windows*. This
+asks whether the *count* is itself depressed. They are different questions
+on the same validation sample, and each further use erodes what makes B a
+holdout. We record the cost rather than claim there is none. After this,
+B has answered two questions and should answer no more.
+
+**What will be run,** identical to the partition-A primary except for the
+two input files:
+
+    examples/atlas_negative_controls.py \
+      --atlas data/atlas_merged/atlas_B.windows.tsv.gz \
+      --qc data/atlas_merged/run_qc_B.tsv \
+      --permutations 10000 --seed 20261214 \
+      --stratify-coverage-quartiles --gc-matched
+
+with `min_recurrent_runs 5`, `min_assessed_runs 3`, `min_loh_runs 2`,
+`min_het_runs 2`, `block_size 5`, `kmer_size 20`, and the same reference
+GFF and FASTA. The primary null is the repeat-aware, coverage-stratified,
+GC-matched one of plan v1.12. The remaining nulls are reported as
+sensitivities.
+
+**The decision rule, fixed now.**
+
+- *Confirmed*: B's observed polymorphic-window count falls below B's own
+  null mean with lower-tail p < 0.05 under the primary null.
+- *Contradicted*: the observed count is at or above B's null mean, or the
+  lower-tail p is >= 0.05. This outcome is reportable and will be reported
+  in the manuscript's Results, not relegated to a supplement.
+- *Inconclusive*: fewer than 20 usable runs survive QC in B, or the window
+  universe is under 500 windows, in which case the test is underpowered and
+  no verdict is drawn. Both thresholds are set now, before the counts are
+  known.
+
+**Counts are not compared across partitions.** B has 39 usable runs against
+A's 42, so its assessed-run totals, and therefore its polymorphic-window
+count, are not on A's scale. 814 is not a number B is expected to
+reproduce. The comparison is B's observation against B's own null: the fold
+over null mean and the tail probability. A's fold of 0.5955 is reported
+beside B's for description, and no test is performed on their agreement.
+
+**No stopping rule and no second attempt.** The run happens once, at the
+stated seed. If it fails to execute, the failure is recorded and the
+parameters are not adjusted to make it run.
 
 ## Deviations
 
