@@ -52,3 +52,75 @@ jobs:
         run: |
           R CMD build r/mycoamr
           R CMD check --no-manual mycoamr_0.1.0.tar.gz
+
+  reproduce-from-clean-clone:
+    # actions/checkout is a clean clone by construction. The provenance
+    # script hashes committed bytes, so this fails if any claimed artifact
+    # is missing, untracked, or only reproducible from the working tree.
+    # The two C. tropicalis cross-sectional outputs are allow-listed as
+    # PENDING until their kernels land (Bridge A); remove the flags then.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package
+        run: python -m pip install ".[dev,stats]"
+      - name: Provenance check from clean clone
+        run: |
+          python examples/atlas_provenance.py --check \
+            --allow-missing data/validation/ctropicalis_cross_sectional.md \
+            --allow-missing data/validation/ctropicalis_cross_sectional.json
+      - name: Window-size sanity (10 kb re-aggregation reproduces 814)
+        run: |
+          python -c "
+          from pathlib import Path
+          from examples.window_size_sensitivity import aggregate, read_contig_lengths, read_rows, write_rows
+          from examples.atlas_negative_controls import read_per_run, window_counts
+          rows = read_rows(Path('data/atlas_merged/atlas_A.windows.tsv.gz'))
+          lengths = read_contig_lengths(Path('data/reference/calb.fa.fai'))
+          out, _ = aggregate(rows, 10_000, lengths)
+          write_rows(out, Path('/tmp/atlas_A_10000.tsv.gz'))
+          per_run, _ = read_per_run(Path('/tmp/atlas_A_10000.tsv.gz'))
+          observed = sum(v.polymorphic for v in window_counts(per_run).values())
+          assert observed == 814, observed
+          print('10 kb re-aggregation reproduces 814 polymorphic windows')
+          "
+
+  benchmark:
+    # Characterisation + catastrophe check. The strict 25% regression gate
+    # (--check-baseline default) is a same-machine check; CI runners differ
+    # from the baseline machine, so CI fails only beyond 3x, which catches
+    # algorithmic blow-ups without flaking on runner heterogeneity.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: python -m pip install ".[dev,stats]"
+      - name: Benchmark against committed baseline (3x catastrophe threshold)
+        run: python examples/performance_benchmark.py --check-baseline --factor 3.0
+
+  workflow-test:
+    # The container is the pinned environment; the fixture diff inside it
+    # is the authoritative byte-for-byte check (workflow/README.md).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container
+        run: docker build -t mycoamr .
+      - name: Run workflow test fixture and diff against committed goldens
+        run: |
+          docker run --rm --entrypoint sh mycoamr -c '
+            snakemake --cores 2 --scheduler greedy \
+              --snakefile workflow/Snakefile \
+              --configfile workflow/test/config.yaml &&
+            diff workflow/test/expected/TEST1.windows.tsv workflow/test/results/windows/TEST1.windows.tsv &&
+            diff workflow/test/expected/TEST2.windows.tsv workflow/test/results/windows/TEST2.windows.tsv &&
+            echo "workflow test: window tables byte-identical"
+          '
