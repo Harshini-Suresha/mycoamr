@@ -1,0 +1,28 @@
+{
+  "replicates": 200,
+  "refusals": 20,
+  "windows_scored": 36000,
+  "pit_histogram_10_bins": [
+    3522,
+    3597,
+    3522,
+    3634,
+    3628,
+    3554,
+    3709,
+    3503,
+    3627,
+    3704
+  ],
+  "pit_chi2_uniformity": 13.629999999999999,
+  "pit_chi2_p": 0.13610895673214443,
+  "ece": 0.0020518316010795074,
+  "expected_loh_bp_error_mean": -4103.66320215898,
+  "expected_loh_bp_error_sd": 45646.96630189493,
+  "generative": {
+    "contig_bp": 2000000,
+    "window": 10000,
+    "lambda_buffered_per_window": 50.0,
+    "residual_rate": 0.02
+  }
+}
