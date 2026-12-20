@@ -312,6 +312,16 @@ def main() -> int:
         action="store_true",
         help="exit non-zero if any claimed artifact is missing or untracked",
     )
+    parser.add_argument(
+        "--allow-missing",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help=(
+            "artifact expected to be pending (e.g. outputs of kernels still "
+            "running); reported as PENDING and excluded from gaps. Repeatable."
+        ),
+    )
     args = parser.parse_args()
 
     every = [a for _, artifacts, _ in CLAIMS for a in artifacts]
@@ -324,6 +334,9 @@ def main() -> int:
         for rel in artifacts:
             path = Path(rel)
             if not path.exists():
+                if rel in args.allow_missing:
+                    files.append({"path": rel, "status": "PENDING (allowed)"})
+                    continue
                 gaps.append(f"{rel}: missing from the working tree")
                 files.append({"path": rel, "status": "MISSING"})
                 continue

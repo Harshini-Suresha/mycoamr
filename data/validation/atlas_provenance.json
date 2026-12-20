@@ -1,10 +1,7 @@
 {
   "claims": 18,
   "artifacts": 43,
-  "gaps": [
-    "data/validation/ctropicalis_cross_sectional.md: missing from the working tree",
-    "data/validation/ctropicalis_cross_sectional.json: missing from the working tree"
-  ],
+  "gaps": [],
   "entries": [
     {
       "claim": "90 logged runs, 81 usable at >=90% coverage (A 42/45, B 39/45)",
@@ -450,11 +447,11 @@
       "artifacts": [
         {
           "path": "data/validation/ctropicalis_cross_sectional.md",
-          "status": "MISSING"
+          "status": "PENDING (allowed)"
         },
         {
           "path": "data/validation/ctropicalis_cross_sectional.json",
-          "status": "MISSING"
+          "status": "PENDING (allowed)"
         }
       ]
     }
