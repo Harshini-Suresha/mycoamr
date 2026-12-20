@@ -104,3 +104,8 @@ data/validation/orthogonal/*/*.gvcf.gz.tbi
 .hypothesis/
 !data/validation/multiplicity_table.tsv
 !workflow/test/expected/*.tsv
+
+# macOS Finder metadata
+data/../.DS_Store
+.DS_Store
+**/.DS_Store
