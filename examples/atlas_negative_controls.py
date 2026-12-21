@@ -30,6 +30,7 @@ import json
 import random
 import statistics
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -306,7 +307,11 @@ def _label_permutation_null_ordered(
 
 
 def _summarise_null(
-    null: list[int], observed: int, *, permutations: int, seed: int
+    null: Sequence[float | int],
+    observed: float | int,
+    *,
+    permutations: int,
+    seed: int,
 ) -> dict[str, Any]:
     """Two-sided permutation summary shared by every Control 1 permuter."""
     mean = statistics.fmean(null) if null else 0.0

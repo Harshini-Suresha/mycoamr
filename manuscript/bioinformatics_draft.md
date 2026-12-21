@@ -73,9 +73,11 @@ hard calls score as buffered. As applications we report LOH atlases (a frozen 90
 2015 plus the independently registered McTaggart 2020 series, 12 series), each
 with its uncertainty. The strongest result is post hoc, and its direction is
 not the one we registered: across 81 public genomes LOH is far more spatially
-concentrated than chance — 814 recurrently polymorphic windows against null
-means of 1210 to 1367, the observation falling below the minimum of 10,000
-permutations under each of eight null models including spatial block
+concentrated than chance — 787 recurrently polymorphic windows once 27
+windows withheld as unmappable rDNA-arm repeats are excluded (814 before;
+1.9% of windows carrying 11.6% of LOH observations), against null means of
+1160 to 1309, the observation falling below the minimum of 10,000
+permutations under each null model rerun net of them, including spatial block
 permutation and matching on the reference's own repeat annotation. The control
 behind it was registered to ask the opposite question, so on partition
 A we report it as a discovery rather than a confirmation. We then
@@ -616,6 +618,21 @@ effect size is stable between 0.60 and 0.67 of expectation, so the most
 conservative null — block size 10, which preserves the most spatial
 autocorrelation — still leaves the observation at 67% of expected.
 
+**Net of the unmappable rDNA arm, the count falls and the effect size does
+not.** Twenty-seven of the 814 concentrated windows are the withheld
+mappability-suspect windows (next section): 1.9% of the universe carrying
+11.6% of all LOH observations. Re-running the control suite with those 27
+removed from the universe (1,405 windows,
+`data/validation/atlas_negative_controls_A10k_net_of_mappability_suspects.md`)
+gives 787 observed against null means of 1160 to 1309 across the same nulls
+(label permutation 1308.7, fold 0.601; repeat-and-covariate matched 1160.4,
+fold 0.678; block permutation 1185.7; circular shift 1190.6). Every null
+again places the observation below its own 10,000-permutation minimum (the
+lowest null minimum is 1,118). The rDNA arm therefore did not create the
+concentration - the fold is unchanged at 0.601 against 0.595 - but it
+contributed a disproportionate share of the LOH observations, and the
+headline count is 787, not 814, once it is removed.
+
 **It is robust, not novel, and the distinction matters.** That LOH
 clusters in the *C. albicans* genome is expected: Todd et al. (2019)
 showed that long repeat sequences drive CNV, LOH and inversions, and the
@@ -674,6 +691,79 @@ recurrent windows and 3.8% median rate quoted above are the figures
 summary hold 1,405 and 3.7% after it (1,432 − 27 = 1,405); the
 panel-overlap count of 21 is unchanged, all 21 panel windows having been
 retained.
+
+### Where the concentration is, and is not (post hoc)
+
+The concentration result says that LOH clusters; it does not say where.
+We tested the 814 concentrated windows for coincidence with identifiable
+genomic features on the same partition-A atlas and the same reference
+annotation (`examples/atlas_feature_coincidence.py`;
+`data/validation/atlas_feature_coincidence.md` and `.json`, with input
+and script provenance in the JSON). The classes were the annotated
+centromeres (8 intervals), major repeat sequences (the GFF
+`repeat_region` features, 11 merged intervals carrying the MRS that
+Todd et al. report as an interhomolog recombination hotspot), long
+terminal repeats (127), mobile genetic elements (12), the union of those
+four, the 27 windows withheld as mappability-suspect (the rDNA arm), and
+a derived subtelomere class (the first and last 50 kb of each chromosome,
+16 ends, 800 kb). For each class we counted how many concentrated
+windows it carries against a within-contig rotation null that preserves
+each contig's label pattern, LOH-count distribution and spatial
+autocorrelation exactly (10,000 permutations), and compared the
+assessed-weighted LOH rate inside the class with the rate outside. Two
+further nulls shuffled the same vectors within strata of unique-20-mer
+and GC terciles (72 strata), and within those plus covered-fraction
+terciles (183 strata). The statistics were Holm-corrected within that
+family. The analysis is post hoc and descriptive, and the classes and
+the direction were chosen after the concentration was seen.
+
+**No annotated class carries the concentration.** The union of the four
+GFF classes overlaps 151 windows (10.5% of the universe) but holds only
+65 of the 814 concentrated ones, against 87.3 expected
+(observed/expected 0.74, Holm p = 0.0068; overlap-weighted 0.35, Holm
+p = 0.0042). The major repeat sequence is the strongest departure, and
+it is in the opposite direction from the hotspot hypothesis: 2 of 814
+against 13.6 expected (0.15, Holm p = 0.0042; weighted 0.02), with a
+0.96% LOH rate inside against 10.78% outside (difference -9.8 pp; Holm
+p = 0.0042 under the mappability/GC-matched null, and p = 0.0096
+uncorrected under the coverage-inclusive one). All 11 MRS instances sit
+at 0-7% LOH, nine of them at exactly zero, and 41 of 42 isolates have a
+lower LOH rate at the MRS than elsewhere. Centromeres are similarly
+LOH-poor (3.55% against 10.68%; Holm p = 0.0084 matched, 0.021
+coverage-matched).
+
+**The 27 mappability-suspect windows are the exception the headline
+needed.** All 27 are concentrated; they are 1.9% of the universe and
+carry 11.6% of all LOH observations (64.6% against 9.6% LOH), and every
+one of the 42 isolates is LOH-positive there. Neither covariate explains
+them: measured against the assembly these windows look *more* unique
+than average (unique-20-mer fraction 0.989 against 0.975), because the
+rDNA array is collapsed in the assembly while reads from its many copies
+still multi-map, and their covered fraction is unremarkable (0.993
+against 0.986). This is a mappability failure that neither the k-mer
+proxy nor the coverage rule detects - only the withholding list does.
+
+**The one class where LOH is elevated is derived, not annotated: the
+subtelomeric 50 kb.** LOH there is 22.1% against 9.9% elsewhere
+(+12.2 pp; positive in all 42 isolates, median per-run difference
++9.7 pp). It is significant under both matched nulls (Holm p = 0.0042
+each) but not under the primary rotation null (Holm p = 0.081): two of
+three nulls, not three. The gradient, stated as measured rather than as
+a plateau, is 13.8% within 10 kb of a chromosome end, rising to a peak
+of 29.7% at 40-50 kb and then falling, 23-28% through 90 kb, 17.6% at
+90-100 kb, 15.7% at 100-200 kb and 7.9% beyond 200 kb; the LOH rate
+also declines with distance to the nearest chromosome end at Spearman rho = -0.32 under the rotation null
+(p = 0.035). It is a broad telomere-proximal elevation that peaks about
+40-50 kb in and falls at the tips, not a plateau to the end.
+
+Two sequence associations frame the reading: LOH rate rises with
+unique-20-mer fraction (rho 0.37) and with GC (0.29), both at the
+permutation floor, which is the direction the paralog-artefact caution
+predicts. None of this identifies a mechanism. It establishes what the
+concentration is not - not the annotated repeat landscape, not
+centromeres, and specifically not the MRS hotspot - and that its one
+positive feature is telomere-proximal, which is a lead a targeted test
+can now follow.
 
 ### Ford cohort (Figure 4)
 Primary endpoint (pre-registered hard count): ρ = 0.464,
@@ -988,7 +1078,30 @@ alone. Summed to one value per isolate, P(no wild-type copy) has an
 R^2 of 0.886 on the binary count it is tested against, a variance
 inflation factor of 8.8, and the two differ by a mean of 0.08 copies;
 the identifying part has a standard deviation of 0.28 on a scale where
-the residual spread of log2(MIC) is 2.04. **The honest conclusion is
+the residual spread of log2(MIC) is 2.04.
+
+**That mean of 0.08 is two isolates, and naming them turns the caveat
+into a design specification.** Summed per isolate, the difference
+between P(no wild-type copy) and the binary count is -0.999988 in
+SRR12130697 and -0.999933 in SRR13587756; the other 23 isolates differ
+by less than 10^-4, most of them by exactly zero, so the mean absolute
+deviation is exactly 2/25. In this cohort the probabilistic endpoint is
+never higher than the count, and it is one copy lower in each of these
+two isolates. The cohort therefore asks whether reclassifying two
+isolates improves MIC prediction, not whether a probabilistic measure
+does. This is a property of the cohort's composition, not of its size,
+and more isolates of the same kind would not fix it: P(no wild-type
+copy) departs from the count only where a resistance call retains a
+wild-type copy - a heterozygous resistance allele, an intermediate
+allele fraction, or LOH covering part of the locus - and a cohort
+assembled around resistant isolates is enriched for the opposite,
+saturated homozygous calls where the posterior is 1 and the method
+reduces to counting. A cohort selected for discordance would put
+identifying variation in most isolates. That is a selection criterion,
+not a resource ask, and it is what the registered call-level design
+(v1.19) is for.
+
+**The honest conclusion is
 therefore not that P(no wild-type copy) adds nothing, but that this
 cohort cannot answer the question** - the registered endpoint was
 underpowered by a factor of three and a half, and we report it as a
@@ -1083,7 +1196,12 @@ below the null means), beneath the minimum of 10,000 permutations
 under each of eight null models. Read conservatively it says that
 heterozygosity is lost in preferred places rather than uniformly,
 which is a statement about genome architecture and not about
-resistance. Its interest for this work is conditional and we state the
+resistance. Where those places are is now partly measured: not the
+annotated repeats or the centromeres, and least of all the MRS
+recombination hotspot, the most LOH-poor class tested (0.96% against
+10.78%); the one positive feature is telomere-proximal, at 22% against
+10% and higher in every isolate. That narrows the architecture claim
+without identifying its mechanism. Its interest for this work is conditional and we state the
 condition: *if* LOH recurs at preferred locations, then whether a
 given resistance locus ever loses its wild-type copy is partly a
 property of where that locus sits, not only of how strongly the drug
