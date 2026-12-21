@@ -910,11 +910,161 @@ def per_instance_summary(
                         "polymorphic": sum(
                             1 for w in members if counts[w].polymorphic
                         ),
+                        "assessed": assessed,
+                        "loh": loh,
                         "loh_rate": loh / assessed if assessed else None,
                     }
                 )
         out[feature_class] = instances
     return out
+
+
+def loh_modes(
+    counts: dict[Window, Any],
+    masks: dict[str, dict[Window, tuple[float, int | None]]],
+    windows: list[Window],
+) -> dict[str, Any]:
+    """Split each class's LOH observations into universal and mixed windows.
+
+    A *universal* LOH window is LOH in every run that assessed it (zero
+    heterozygous runs): no isolate retains heterozygosity there. A *mixed*
+    window is LOH in some runs and heterozygous in others. Universal LOH can
+    be fixed homozygosity -- including divergence from a haploid reference
+    of a diploid genome -- rather than recurrent rearrangement, and the two
+    readings carry different weight. ``polymorphic`` windows are the subset
+    of mixed ones meeting the atlas recurrence rule.
+    """
+    out: dict[str, Any] = {}
+    for feature_class in sorted(masks):
+        inside = [w for w in windows if masks[feature_class][w][0] > 0]
+        universal = [w for w in inside if counts[w].loh > 0 and counts[w].het == 0]
+        mixed = [w for w in inside if counts[w].loh > 0 and counts[w].het > 0]
+        loh_total = sum(counts[w].loh for w in inside)
+        universal_loh = sum(counts[w].loh for w in universal)
+        out[feature_class] = {
+            "windows": len(inside),
+            "universal_loh_windows": len(universal),
+            "mixed_loh_windows": len(mixed),
+            "loh_observations": loh_total,
+            "loh_share_universal": (
+                universal_loh / loh_total if loh_total else None
+            ),
+        }
+    return out
+
+
+def loh_tracts(
+    per_run: dict[str, dict[Window, bool]],
+    windows: list[Window],
+    *,
+    near_bp: int = 200_000,
+) -> dict[str, Any]:
+    """LOH tract lengths near contig ends versus the interior.
+
+    A tract is a run of coordinate-adjacent LOH windows within one run and
+    contig. Long tracts at the ends would point to whole-arm loss or
+    break-induced replication; isolated 10-kb windows would point to local
+    LOH. Distance is from the tract to the nearest contig end, using the
+    window grid's own extent as the contig length.
+    """
+    by_contig = _groups_by_contig(windows)
+    lengths = {contig: max(w[2] for w in ws) for contig, ws in by_contig.items()}
+    near: list[int] = []
+    interior: list[int] = []
+    for observations in per_run.values():
+        for contig, contig_windows in by_contig.items():
+            ordered = [w for w in contig_windows if w in observations]
+            tract_start: int | None = None
+            tract_end = 0
+            for window in ordered:
+                if observations[window]:
+                    if tract_start is not None and window[1] == tract_end:
+                        tract_end = window[2]
+                        continue
+                    if tract_start is not None:
+                        _record_tract(
+                            tract_start, tract_end, lengths[contig], near_bp, near, interior
+                        )
+                    tract_start, tract_end = window[1], window[2]
+                elif tract_start is not None:
+                    _record_tract(
+                        tract_start, tract_end, lengths[contig], near_bp, near, interior
+                    )
+                    tract_start = None
+            if tract_start is not None:
+                _record_tract(
+                    tract_start, tract_end, lengths[contig], near_bp, near, interior
+                )
+
+    def _summarise(values: list[int]) -> dict[str, Any]:
+        ordered = sorted(values)
+        return {
+            "tracts": len(values),
+            "median_bp": statistics.median(ordered) if ordered else None,
+            "total_loh_bp": sum(values),
+            "fraction_ge_100kb": (
+                sum(1 for value in values if value >= 100_000) / len(values)
+                if values
+                else None
+            ),
+            "max_bp": max(values) if values else None,
+        }
+
+    return {
+        "near_bp": near_bp,
+        "near_contig_end": _summarise(near),
+        "interior": _summarise(interior),
+    }
+
+
+def _record_tract(
+    start: int,
+    end: int,
+    contig_length: int,
+    near_bp: int,
+    near: list[int],
+    interior: list[int],
+) -> None:
+    distance = min(start, max(contig_length - end, 0))
+    (near if distance <= near_bp else interior).append(end - start)
+
+
+def leave_one_instance_out_burden(
+    counts: dict[Window, Any],
+    instances: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """LOH-burden difference with each feature instance omitted in turn.
+
+    Uses the per-instance assessed and LOH totals, so it answers whether a
+    class's burden survives dropping any single locus (for the subtelomere
+    class, any one chromosome end).
+    """
+    inside_loh = sum(entry["loh"] for entry in instances)
+    inside_assessed = sum(entry["assessed"] for entry in instances)
+    total_loh = sum(value.loh for value in counts.values())
+    total_assessed = sum(value.assessed for value in counts.values())
+    outside_loh = total_loh - inside_loh
+    outside_assessed = total_assessed - inside_assessed
+    if not inside_assessed or not outside_assessed:
+        return {"observed": None, "by_omitted_instance": {}, "min": None, "max": None}
+    outside_rate = outside_loh / outside_assessed
+    observed = inside_loh / inside_assessed - outside_rate
+    by_omitted: dict[str, float | None] = {}
+    for entry in instances:
+        remaining = inside_assessed - entry["assessed"]
+        key = f"{entry['contig']}:{entry['start']}-{entry['end']}"
+        by_omitted[key] = (
+            (inside_loh - entry["loh"]) / remaining - outside_rate
+            if remaining
+            else None
+        )
+    defined = [value for value in by_omitted.values() if value is not None]
+    return {
+        "observed": observed,
+        "by_omitted_instance": by_omitted,
+        "min": min(defined) if defined else None,
+        "max": max(defined) if defined else None,
+    }
 
 
 def contig_summary(
@@ -1110,6 +1260,13 @@ def run(
         {**intervals, **derived_intervals}, counts, recurrent
     )
     run_burden = per_run_burden(per_run, masks)
+    modes = loh_modes(counts, masks, recurrent)
+    tracts = loh_tracts(per_run, recurrent)
+    instance_sensitivity = {
+        name: leave_one_instance_out_burden(counts, entries)
+        for name, entries in instances.items()
+        if len(entries) > 1
+    }
 
     feature_summary = {}
     for feature_class, by_contig in intervals.items():
@@ -1173,6 +1330,9 @@ def run(
         "distance_bands": distance_bands(counts, recurrent, masks),
         "telomere_decay": decay,
         "per_run_burden": run_burden,
+        "loh_modes": modes,
+        "loh_tracts": tracts,
+        "instance_burden_sensitivity": instance_sensitivity,
         "jackknife": jackknife,
         "feature_instances": instances,
         "covariates": covariates,
@@ -1469,6 +1629,70 @@ def render_markdown(report: dict[str, Any]) -> str:
             lines.append(
                 f"| {label} | {entry['windows']:,} | {entry['polymorphic']:,} | "
                 f"{_pct(entry['loh_rate'])} |"
+            )
+    if report.get("instance_burden_sensitivity", {}).get("subtelomere_50kb"):
+        entry = report["instance_burden_sensitivity"]["subtelomere_50kb"]
+        lines += [
+            "",
+            (
+                f"Omitting any single chromosome end leaves the subtelomeric "
+                f"LOH-burden difference between {_fmt(entry['min'], 4)} and "
+                f"{_fmt(entry['max'], 4)} (observed {_fmt(entry['observed'], 4)})."
+            ),
+        ]
+    if report.get("loh_modes"):
+        lines += [
+            "",
+            "## LOH mode: universal versus mixed (descriptive)",
+            "",
+            (
+                "A *universal* LOH window is LOH in every run that assessed it "
+                "(zero heterozygous runs); a *mixed* window is LOH in some runs "
+                "and heterozygous in others. Universal LOH can be fixed "
+                "homozygosity -- including divergence from a haploid reference "
+                "of a diploid genome -- rather than recurrent rearrangement, so "
+                "the split says which reading a class's LOH supports."
+            ),
+            "",
+            (
+                "| class | windows | universal LOH | mixed LOH | LOH obs | "
+                "share from universal |"
+            ),
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for name, entry in report["loh_modes"].items():
+            lines.append(
+                f"| {name} | {entry['windows']:,} | "
+                f"{entry['universal_loh_windows']:,} | "
+                f"{entry['mixed_loh_windows']:,} | "
+                f"{entry['loh_observations']:,} | "
+                f"{_pct(entry['loh_share_universal'])} |"
+            )
+    if report.get("loh_tracts"):
+        tracts = report["loh_tracts"]
+        lines += [
+            "",
+            "## LOH tract lengths near chromosome ends versus interior",
+            "",
+            (
+                "A tract is a run of coordinate-adjacent LOH windows within one "
+                f"run and contig; near is within {tracts['near_bp']:,} bp of a "
+                "contig end. Long end tracts would point to whole-arm loss or "
+                "break-induced replication, isolated windows to local LOH."
+            ),
+            "",
+            (
+                "| region | tracts | median bp | total LOH bp | "
+                "fraction >= 100 kb | max bp |"
+            ),
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for label, key in (("near contig end", "near_contig_end"), ("interior", "interior")):
+            entry = tracts[key]
+            lines.append(
+                f"| {label} | {entry['tracts']:,} | {_fmt(entry['median_bp'], 0)} | "
+                f"{entry['total_loh_bp']:,} | "
+                f"{_pct(entry['fraction_ge_100kb'])} | {_fmt(entry['max_bp'], 0)} |"
             )
     lines += [
         "",

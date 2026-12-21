@@ -14,6 +14,9 @@ from examples.atlas_feature_coincidence import (
     fasta_covariates,
     joint_strata,
     leave_one_contig_out,
+    leave_one_instance_out_burden,
+    loh_modes,
+    loh_tracts,
     per_instance_summary,
     per_run_burden,
     read_contig_lengths,
@@ -387,3 +390,43 @@ def test_burden_reports_shares(tmp_path: Path) -> None:
         burden = entry["loh_burden"]
         assert burden["window_share"] is not None
         assert burden["loh_share"] is None or 0.0 <= burden["loh_share"] <= 1.0
+
+
+def test_loh_modes_split_universal_and_mixed(tmp_path: Path) -> None:
+    per_run, windows = read_per_run(_fixture_atlas(tmp_path))
+    counts = window_counts(per_run)
+    universe = sorted(windows)
+    masks = _masks(universe, read_feature_intervals(_fixture_gff(tmp_path)))
+    modes = loh_modes(counts, masks, universe)
+    mrs = modes["major_repeat_sequence"]
+    # Window 1 is LOH in half the runs and het in half: mixed.
+    # Window 2 is LOH in every run: universal.
+    assert mrs["universal_loh_windows"] == 1
+    assert mrs["mixed_loh_windows"] == 1
+    assert mrs["loh_share_universal"] == 8 / 12
+
+
+def test_loh_tracts_are_near_the_contig_end(tmp_path: Path) -> None:
+    per_run, windows = read_per_run(_fixture_atlas(tmp_path))
+    tracts = loh_tracts(per_run, sorted(windows))
+    # Four runs carry LOH from 10 kb (window 1) and merge into a 20-kb tract;
+    # the other four start at 20 kb and carry a 10-kb tract.
+    assert tracts["near_contig_end"]["tracts"] == 8
+    assert tracts["near_contig_end"]["median_bp"] == 15_000
+    assert tracts["near_contig_end"]["max_bp"] == 20_000
+    assert tracts["interior"]["tracts"] == 0
+
+
+def test_leave_one_instance_out_burden(tmp_path: Path) -> None:
+    per_run, windows = read_per_run(_fixture_atlas(tmp_path))
+    counts = window_counts(per_run)
+    universe = sorted(windows)
+    intervals = read_feature_intervals(_fixture_gff(tmp_path))
+    instances = per_instance_summary(intervals, counts, universe)
+    entry = leave_one_instance_out_burden(
+        counts, instances["major_repeat_sequence"]
+    )
+    assert entry["observed"] is not None
+    # The only MRS instance covers all LOH windows, so omitting it leaves
+    # nothing to compute a rate from.
+    assert entry["min"] is None and entry["max"] is None

@@ -754,7 +754,16 @@ of 29.7% at 40-50 kb and then falling, 23-28% through 90 kb, 17.6% at
 90-100 kb, 15.7% at 100-200 kb and 7.9% beyond 200 kb; the LOH rate
 also declines with distance to the nearest chromosome end at Spearman rho = -0.32 under the rotation null
 (p = 0.035). It is a broad telomere-proximal elevation that peaks about
-40-50 kb in and falls at the tips, not a plateau to the end.
+40-50 kb in and falls at the tips, not a plateau to the end. Three further checks narrow its
+reading. Omitting any single chromosome end leaves the burden
+difference at 0.093-0.137, so it is not the rDNA arm (observed 0.122).
+No LOH window in the class is LOH in every assessing run - each carries
+at least one heterozygous run - and het-call density there is 3.9 per kb
+against 5.8 outside, lower but not the near-absence (0.1 against 5.8)
+of the rDNA arm. And the LOH tracts near chromosome ends are longer than
+interior ones (median 20 kb against 10 kb; 4.6% of them at least 100 kb
+against 1.75%), which points to a larger-scale event - whole-arm loss or
+break-induced replication - rather than local point LOH.
 
 Two sequence associations frame the reading: LOH rate rises with
 unique-20-mer fraction (rho 0.37) and with GC (0.29), both at the

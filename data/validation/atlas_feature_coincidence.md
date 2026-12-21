@@ -199,6 +199,31 @@ LOH rate by distance from the window to the nearest contig end, so the scale is 
 | 100-200 kb | 160 | 116 | 15.72% |
 | beyond 200 kb | 1,096 | 563 | 7.89% |
 
+Omitting any single chromosome end leaves the subtelomeric LOH-burden difference between 0.0928 and 0.1367 (observed 0.1220).
+
+## LOH mode: universal versus mixed (descriptive)
+
+A *universal* LOH window is LOH in every run that assessed it (zero heterozygous runs); a *mixed* window is LOH in some runs and heterozygous in others. Universal LOH can be fixed homozygosity -- including divergence from a haploid reference of a diploid genome -- rather than recurrent rearrangement, so the split says which reading a class's LOH supports.
+
+| class | windows | universal LOH | mixed LOH | LOH obs | share from universal |
+|---|---:|---:|---:|---:|---:|
+| any_annotated_feature | 151 | 0 | 91 | 490 | 0.00% |
+| centromere | 11 | 0 | 9 | 16 | 0.00% |
+| ltr | 117 | 0 | 80 | 440 | 0.00% |
+| major_repeat_sequence | 23 | 0 | 2 | 9 | 0.00% |
+| mappability_suspect | 27 | 0 | 27 | 733 | 0.00% |
+| mge | 15 | 0 | 6 | 35 | 0.00% |
+| subtelomere_50kb | 88 | 0 | 69 | 793 | 0.00% |
+
+## LOH tract lengths near chromosome ends versus interior
+
+A tract is a run of coordinate-adjacent LOH windows within one run and contig; near is within 200,000 bp of a contig end. Long end tracts would point to whole-arm loss or break-induced replication, isolated windows to local LOH.
+
+| region | tracts | median bp | total LOH bp | fraction >= 100 kb | max bp |
+|---|---:|---:|---:|---:|---:|
+| near contig end | 1,042 | 20000 | 28,730,781 | 4.61% | 330,000 |
+| interior | 1,485 | 10,000 | 34,250,000 | 1.75% | 250,000 |
+
 ## Per-run consistency (descriptive)
 
 For each class, the LOH-rate difference (inside minus outside) is recomputed per isolate and then summarised across isolates. The pooled burden could be carried by a few isolates; this counts them instead.
