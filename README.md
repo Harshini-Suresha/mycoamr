@@ -7,7 +7,7 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
-![status](https://img.shields.io/badge/status-unreleased-orange)
+![status](https://img.shields.io/badge/status-v1.0.0-green)
 ![repository](https://img.shields.io/badge/repository-private-lightgrey)
 ![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25265236.svg)
 
@@ -18,15 +18,15 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 > **remains publicly resolvable**: Zenodo is independent of GitHub, and a
 > DOI is permanent by design, so the badge above still points to a live
 > archived snapshot. Treat that snapshot, not this repository, as what is
-> currently citable, and note that it predates the fixes in
-> [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
+> currently citable, and note that it predates the
+> fixes in the `1.0.0` section of [CHANGELOG.md](CHANGELOG.md).
 
-> **Status: preparing the v1.0.0 release.** The library works
-> end to end — VCF reading, gene-name resolution, zygosity, LOH, compound
+> **Status: v1.0.0, the submission release.** The library works end to
+> end — VCF reading, gene-name resolution, zygosity, LOH, compound
 > heterozygosity, annotation against FungAMR, and reporting — and has been
 > run on real sequencing data from public isolates, where it reproduced a
-> published LOH finding from raw reads. Public release and journal submission
-> remain in progress; the API should be treated as pre-release.
+> published LOH finding from raw reads. The version reported in the
+> manuscript is tagged `v1.0.0`.
 >
 > Read [CHANGELOG.md](CHANGELOG.md) for what exists and, in particular, for
 > the known limits, and [STRATEGY.md](STRATEGY.md) for what is still missing

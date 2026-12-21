@@ -8,6 +8,12 @@ its first release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+The submission release: the version reported in the manuscript.
+Everything below under 1.0.0 was previously listed as Unreleased.
+
+
 ### Added
 
 - R interface widened from 6 to 16 exports (2026-12-19): the package
