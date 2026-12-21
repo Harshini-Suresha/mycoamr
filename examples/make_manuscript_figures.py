@@ -11,8 +11,10 @@ Requires matplotlib (dev-only; not a package dependency). Reads:
   data/validation/atlas_holdout_ab.json                (Fig. 4)
   data/validation/atlas_negative_controls_{A10k,B10k_...}.json
                                                     (concentration figure)
+  data/validation/atlas_feature_coincidence.json    (feature figure)
 Writes manuscript/figures/fig{1,2,3,4}_*.png at 350 dpi and .pdf
-(vector, for the LaTeX manuscript), plus fig_concentration.*.
+(vector, for the LaTeX manuscript), plus fig_concentration.* and
+fig_features.*.
 """
 
 from __future__ import annotations
@@ -501,12 +503,78 @@ def main(argv: list[str] | None = None) -> int:
     fig.savefig(args.outdir / "fig_concentration.pdf")
     plt.close(fig)
 
+    # --- Feature figure: where the concentration is, and is not ---------
+    # Panel A: the LOH burden (rate inside a class minus outside) per class,
+    # observed bar against the primary-null mean tick. Panel B: the telomere
+    # decay, so the scale is visible rather than assumed by a 50-kb cutoff.
+    features = json.loads(
+        (args.validation / "atlas_feature_coincidence.json").read_text()
+    )
+    entries = features["coincidence"]
+    names = sorted(entries, key=lambda name: entries[name]["loh_burden"]["observed"])
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    rows = list(range(len(names)))
+    deltas = [entries[name]["loh_burden"]["observed"] for name in names]
+    nulls = [entries[name]["loh_burden"]["null_mean"] for name in names]
+    axes[0].barh(
+        rows,
+        deltas,
+        color=["#2a9d8f" if delta > 0 else "#c0392b" for delta in deltas],
+        alpha=0.85,
+    )
+    axes[0].plot(nulls, rows, "k|", ms=14, mew=1.6, label="primary null mean")
+    axes[0].set_yticks(rows, [name.replace("_", " ") for name in names], fontsize=9)
+    axes[0].axvline(0, color="k", lw=0.8)
+    axes[0].set_xlabel("LOH rate inside class minus outside")
+    axes[0].set_title("A. LOH burden at feature classes")
+    axes[0].legend(loc="lower right", fontsize=8)
+    axes[0].grid(axis="x", alpha=0.3)
+    for row, name in enumerate(names):
+        holm = entries[name]["loh_burden"]["p_holm"]
+        axes[0].text(
+            0.98,
+            row,
+            f"Holm {holm:.3f}" if holm < 1 else "ns",
+            transform=axes[0].get_yaxis_transform(),
+            ha="right",
+            va="center",
+            fontsize=8,
+            color="#555555",
+        )
+    decay = features["telomere_decay"]
+
+    def _midpoint(label: str) -> float:
+        if label.startswith("beyond"):
+            return 250_000.0
+        low, high = label.replace(" kb", "").split("-")
+        return (float(low) + float(high)) / 2 * 1000
+
+    axes[1].plot(
+        [_midpoint(label) for label in decay],
+        [decay[label]["loh_rate"] * 100 for label in decay],
+        marker="o",
+        color="#14365e",
+    )
+    axes[1].set_xscale("log")
+    axes[1].set_xlabel("distance to nearest chromosome end (bp)")
+    axes[1].set_ylabel("assessed-weighted LOH rate (%)")
+    axes[1].set_title("B. Telomere-proximal decay")
+    axes[1].grid(alpha=0.3)
+    fig.suptitle(
+        "Where the LOH concentration is, and is not (post hoc)", fontsize=12
+    )
+    fig.tight_layout()
+    fig.savefig(args.outdir / "fig_features.png", dpi=350)
+    fig.savefig(args.outdir / "fig_features.pdf")
+    plt.close(fig)
+
     for name in (
         "fig1_calibration.png",
         "fig2_missed_calls.png",
         "fig3_cohort.png",
         "fig4_atlas.png",
         "fig_concentration.png",
+        "fig_features.png",
     ):
         print(f"wrote {args.outdir / name}")
     return 0

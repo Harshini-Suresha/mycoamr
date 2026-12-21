@@ -1,0 +1,4869 @@
+{
+  "generated": "2026-12-21T20:22:31+00:00",
+  "inputs": {
+    "atlas": "data/validation/window_sensitivity/atlas_A_50000.tsv.gz",
+    "atlas_sha256": "a02579c253da4b1c463ec9068b4774968abbd30f3b4977659809fc423f4b49f8",
+    "gff": "data/reference/calb.gff",
+    "gff_sha256": "18c30038a4bac1aec2af44c6889aaf538e8e783dc40a4e9e24b678850e72abac",
+    "fasta": "data/reference/calb.fa",
+    "fasta_sha256": "9f067c1baa920a90179c8addc517bad246b55acac94701b08e13872bb1f65e91"
+  },
+  "parameters": {
+    "min_recurrent_runs": 5,
+    "permutations": 10000,
+    "seed": 20261221,
+    "null": "within-contig circular shift of (polymorphic label, LOH count, assessed count), one independent offset per contig",
+    "matched_null": "shuffle of the same vector within (contig, unique-20-mer tercile, GC tercile) strata (3 bins each)",
+    "matched_null_coverage": "shuffle within (contig, unique-20-mer tercile, GC tercile, covered-fraction tercile) strata",
+    "post_hoc": true
+  },
+  "window_universe": {
+    "runs": 42,
+    "windows": 288,
+    "polymorphic_windows": 40
+  },
+  "matched_strata": {
+    "mappability_gc": {
+      "strata": 65,
+      "median_size": 4,
+      "min_size": 1,
+      "movable_fraction": 0.9618055555555556
+    },
+    "mappability_gc_coverage": {
+      "strata": 118,
+      "median_size": 2.0,
+      "min_size": 1,
+      "movable_fraction": 0.8125
+    }
+  },
+  "feature_classes": {
+    "centromere": {
+      "gff_types": [
+        "centromere"
+      ],
+      "intervals": 8,
+      "annotated_bp": 26782,
+      "windows_overlapping": 8,
+      "windows_total": 288,
+      "names": [
+        "NC_032089.1:1562956-1565886(CEN1)",
+        "NC_032090.1:1927152-1930112(CEN2)",
+        "NC_032091.1:823239-826388(CEN3)",
+        "NC_032092.1:992472-996110(CEN4)",
+        "NC_032093.1:468679-471709(CEN5)",
+        "NC_032094.1:979800-983554(CEN6)",
+        "NC_032095.1:425805-428706(CEN7)",
+        "NC_032096.1:1743086-1747506(CENR)"
+      ]
+    },
+    "major_repeat_sequence": {
+      "gff_types": [
+        "repeat_region"
+      ],
+      "intervals": 11,
+      "annotated_bp": 114723,
+      "windows_overlapping": 15,
+      "windows_total": 288,
+      "names": [
+        "NC_032089.1:1680753-1695375(HOK-1/MRS-1/Ca3-1/RPS-1/RB2-1)",
+        "NC_032090.1:2141569-2155565(HOK-2/MRS-2/Ca3-2/RPS-2/RB2-2)",
+        "NC_032091.1:888801-890999(RB2-3)",
+        "NC_032092.1:847362-851103(RB2-4a)",
+        "NC_032092.1:1194458-1208712(HOK-4/MRS-4/Ca3-4/RPS-4/RB2-4)",
+        "NC_032093.1:371304-373069(RB2-5a)",
+        "NC_032093.1:723050-730604(HOK-5/MRS-5/Ca3-5/RB2-5)",
+        "NC_032094.1:860519-875163(RB2-6/MRS-6/RPS-6/HOK-6/Ca3-6)",
+        "NC_032095.1:228341-242081(RB2-7a/MRS-7a/RPS-7a/HOK-7a/Ca3-7b)",
+        "NC_032095.1:575230-589521(HOK-7b/MRS-7b/Ca3-7a/RPS-7b/RB2-7b)",
+        "NC_032096.1:1346413-1360331(RB2-R/MRS-R/RPS-R/HOK-R/Ca3-R)"
+      ]
+    },
+    "ltr": {
+      "gff_types": [
+        "long_terminal_repeat"
+      ],
+      "intervals": 127,
+      "annotated_bp": 45171,
+      "windows_overlapping": 92,
+      "windows_total": 288,
+      "names": [
+        "NC_032089.1:42184-42535(beta-1b)",
+        "NC_032089.1:45877-46165(beta-1c)",
+        "NC_032089.1:222174-222644(eta-1a)",
+        "NC_032089.1:248196-248443(iota-1b)",
+        "NC_032089.1:277079-277390(vau-1a)",
+        "NC_032089.1:280114-280310(phi-1a)",
+        "NC_032089.1:403855-404243(alpha-1a)",
+        "NC_032089.1:536618-537011(beta-1a)",
+        "NC_032089.1:804910-805357(kereru-1a)",
+        "NC_032089.1:1021252-1021532(kappa-1a)",
+        "NC_032089.1:1054896-1055176(gamma-1a)",
+        "NC_032089.1:1292107-1292383(rho-1b)",
+        "NC_032089.1:1305352-1305538(chi-1b)",
+        "NC_032089.1:1807940-1808139(tui-1a)",
+        "NC_032089.1:1815155-1815435(pi-1a)",
+        "NC_032089.1:1902361-1902868(moa-1a)",
+        "NC_032089.1:2516254-2516502(iota-1a)",
+        "NC_032089.1:2590634-2591142(zeta-1a)",
+        "NC_032089.1:2886988-2887196(koppa-1a)",
+        "NC_032089.1:2910582-2910867(tara-1a)",
+        "NC_032089.1:3098829-3099021(chi-1a)",
+        "NC_032089.1:3178193-3178575(san-1a)",
+        "NC_032089.1:3186763-3187306(rho-1a/gamma-1c)",
+        "NC_032089.1:3187382-3187662(gamma-1b)",
+        "NC_032090.1:4610-4885(rho-2a)",
+        "NC_032090.1:177043-177321(toroa-2a)",
+        "NC_032090.1:216653-216847(phi-2a)",
+        "NC_032090.1:654848-655318(psi-2b)",
+        "NC_032090.1:734773-735140(theta-2a)",
+        "NC_032090.1:969234-969484(iota-2a)",
+        "NC_032090.1:1012282-1012752(psi-2a)",
+        "NC_032090.1:1024057-1024452(beta-2a)",
+        "NC_032090.1:1301938-1302134(phi-2b)",
+        "NC_032090.1:1333265-1333550(tara-2a)",
+        "NC_032090.1:1416765-1417044(pi-2a)",
+        "NC_032090.1:1442304-1442585(gamma-2a)",
+        "NC_032090.1:1459172-1459492(sampi-2a)",
+        "NC_032090.1:1665115-1665397(nu-2b)",
+        "NC_032090.1:1669344-1669626(nu-2a)",
+        "NC_032090.1:1859863-1860028(weka-2a)",
+        "NC_032090.1:1886825-1887213(alpha-2a)",
+        "NC_032090.1:1929400-1929880(epsilon-2a)",
+        "NC_032090.1:2168466-2168889(zeta-2a)",
+        "NC_032090.1:2168946-2169210(upsilon-a)",
+        "NC_032091.1:14097-14372(rho-3a)",
+        "NC_032091.1:14552-14751(tui-3a)",
+        "NC_032091.1:295754-295881(huia-3a)",
+        "NC_032091.1:359520-359831(vau-3a)",
+        "NC_032091.1:521442-521719(rho-3c)",
+        "NC_032091.1:822166-822666(zeta-3a)",
+        "NC_032091.1:1157877-1158196(sampi-3a)",
+        "NC_032091.1:1272916-1273124(koppa-3a)",
+        "NC_032091.1:1646853-1647384(kahu-3a)",
+        "NC_032091.1:1787497-1787772(rho-3b)",
+        "NC_032092.1:207524-207772(iota-4a)",
+        "NC_032092.1:319300-319633(sampi-4b)",
+        "NC_032092.1:357462-357827(theta-4a)",
+        "NC_032092.1:464035-464356(upsilon-4a)",
+        "NC_032092.1:585745-586225(epsilon-4a)",
+        "NC_032092.1:637036-637544(zeta-4a)",
+        "NC_032092.1:673854-674235(san-4b)",
+        "NC_032092.1:680368-680749(san-4a)",
+        "NC_032092.1:1060887-1061404(lambda-4a)",
+        "NC_032092.1:1178538-1179047(zeta-4b)",
+        "NC_032092.1:1193788-1193984(phi-4a)",
+        "NC_032092.1:1262532-1262723(chi-4a)",
+        "NC_032092.1:1315320-1315692(theta-4b)",
+        "NC_032092.1:1405637-1405961(sampi-4a)",
+        "NC_032093.1:2259-2534(rho-5a)",
+        "NC_032093.1:167362-167556(chi-5a)",
+        "NC_032093.1:306589-306837(iota-5a)",
+        "NC_032093.1:360262-360732(eta-5a)",
+        "NC_032093.1:500672-501142(psi-5a)",
+        "NC_032093.1:534777-535088(vau-5a)",
+        "NC_032093.1:641115-641313(phi-5a)",
+        "NC_032093.1:728878-729070(chi-5b)",
+        "NC_032093.1:812440-812708(omicron-5a)",
+        "NC_032093.1:1171697-1171945(iota-5b)",
+        "NC_032094.1:5901-6176(rho-6a)",
+        "NC_032094.1:240312-240819(moa-6b)",
+        "NC_032094.1:244865-245372(moa-6a)",
+        "NC_032094.1:325447-325956(zeta-6b)",
+        "NC_032094.1:556992-557501(episemon-6a)",
+        "NC_032094.1:780279-780963(omega-6a)",
+        "NC_032094.1:888470-888978(zeta-6a)",
+        "NC_032094.1:1027904-1028066(weka-6a)",
+        "NC_032094.1:1028226-1028505(kappa-6a)",
+        "NC_032094.1:1032199-1032389(chi-6a)",
+        "NC_032095.1:256948-257318(theta-7a)",
+        "NC_032095.1:521428-521898(eta-7b)",
+        "NC_032095.1:528451-528921(eta-7a)",
+        "NC_032095.1:553909-554189(gamma-7b)",
+        "NC_032095.1:560049-560329(gamma-7a)",
+        "NC_032095.1:608191-608466(rho-7a)",
+        "NC_032095.1:674418-674888(psi-7a)",
+        "NC_032095.1:755982-756190(koppa-7a)",
+        "NC_032095.1:779110-779580(psi-7b)",
+        "NC_032095.1:835101-835881(mu-7a)",
+        "NC_032095.1:942474-942855(san-7a)",
+        "NC_032096.1:210577-211047(psi-Rb)",
+        "NC_032096.1:215253-215723(psi-Ra)",
+        "NC_032096.1:418978-419257(nu-Ra)",
+        "NC_032096.1:420341-420720(xi-Rb)",
+        "NC_032096.1:426949-427334(alpha-Rc)",
+        "NC_032096.1:440333-440612(nu-Rb)",
+        "NC_032096.1:543914-544161(iota-Ra)",
+        "NC_032096.1:625675-626183(zeta-Rb)",
+        "NC_032096.1:646297-646628(whio-Ra)",
+        "NC_032096.1:961439-961827(alpha-Rb)",
+        "NC_032096.1:1097805-1098313(zeta-Ra)",
+        "NC_032096.1:1109239-1110019(mu-Ra)",
+        "NC_032096.1:1474213-1474683(psi-Rd)",
+        "NC_032096.1:1611104-1611635(kahu-Ra)",
+        "NC_032096.1:1924074-1924545(eta-Rb)",
+        "NC_032096.1:1939418-1939682(upsilon-Ra)",
+        "NC_032096.1:1947151-1947431(pi-Ra)",
+        "NC_032096.1:1967923-1968641(pi-Rb/psi-Rc)",
+        "NC_032096.1:1970974-1971482(zeta-Rc)",
+        "NC_032096.1:1998694-1999081(xi-Ra)",
+        "NC_032096.1:2035070-2035355(tara-Ra)",
+        "NC_032096.1:2103235-2103766(kahu-Rb)",
+        "NC_032096.1:2150190-2150471(gamma-Ra)",
+        "NC_032096.1:2154103-2154302(tui-Ra)",
+        "NC_032096.1:2154426-2154758(theta-Ra)",
+        "NC_032096.1:2169122-2169458(titi-Ra)",
+        "NC_032096.1:2182160-2182630(eta-Ra)",
+        "NC_032096.1:2243531-2243920(alpha-Ra)"
+      ]
+    },
+    "mge": {
+      "gff_types": [
+        "mobile_genetic_element"
+      ],
+      "intervals": 12,
+      "annotated_bp": 53591,
+      "windows_overlapping": 12,
+      "windows_total": 288,
+      "names": [
+        "NC_032089.1:42184-46165(Tca8-1)",
+        "NC_032089.1:3181662-3185887(Zorro2-1)",
+        "NC_032090.1:332955-334120(Tca16-2)",
+        "NC_032090.1:1665084-1669626(Tca3-2)",
+        "NC_032091.1:1585155-1587102(Tca17-3)",
+        "NC_032092.1:673854-680749(Tca4-4)",
+        "NC_032094.1:240312-245372(Tca13-6)",
+        "NC_032095.1:521428-528921(Tca11-7)",
+        "NC_032095.1:553909-560329(Tca2-7)",
+        "NC_032096.1:210577-215723(Tca9-R)",
+        "NC_032096.1:646297-647253(Tca12-R)",
+        "NC_032096.1:1128992-1134753(Zorro3-R)"
+      ]
+    }
+  },
+  "derived_classes": {
+    "any_annotated_feature": "union of the annotated GFF classes",
+    "mappability_suspect": "27 windows withheld as mappability-suspect in `data/atlas_merged/atlas_mappability_suspect_windows.tsv` (unmappable repeat array, not biology)",
+    "subtelomere_50kb": "first and last 50,000 bp of each FASTA contig (telomere-proximal; derived, not annotated)"
+  },
+  "coincidence": {
+    "any_annotated_feature": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 14.8528,
+        "null_median": 15.0,
+        "null_q95": 19,
+        "null_min": 6,
+        "null_max": 24,
+        "fold_over_null_mean": 0.336636863083055,
+        "p": 0.00019998000199980003,
+        "p_upper": 1.0,
+        "p_lower": 9.999000099990002e-05,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 14.844822737013812,
+        "observed_over_expected": 0.3368177639153003,
+        "windows_overlapping": 109,
+        "p_holm": 0.004199580041995801
+      },
+      "coincidence_weighted": {
+        "observed": 0.10032,
+        "null_mean": 0.5983334515319766,
+        "null_median": 0.5746876298196361,
+        "null_q95": 1.0435599999999998,
+        "null_min": 0.0483983196072863,
+        "null_max": 1.7159000000000002,
+        "fold_over_null_mean": 0.16766570503979022,
+        "p": 0.0045995400459954,
+        "p_upper": 0.9978002199780022,
+        "p_lower": 0.0022997700229977,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 0.6000771436937952,
+        "observed_over_expected": 0.16717850538761875,
+        "p_holm": 0.0827917208279172
+      },
+      "loh_burden": {
+        "observed": -0.01773197835157772,
+        "null_mean": -0.0010946903469826286,
+        "null_median": -0.001050872255341253,
+        "null_q95": 0.00884756557780925,
+        "null_min": -0.022288409226761063,
+        "null_max": 0.021529503534858205,
+        "fold_over_null_mean": 16.198168185600256,
+        "p": 0.0037996200379962005,
+        "p_upper": 0.9982001799820018,
+        "p_lower": 0.0018998100189981002,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.011983082706766917,
+        "rate_out": 0.02971506105834464,
+        "loh_share": 0.18888888888888888,
+        "window_share": 0.3784722222222222,
+        "p_holm": 0.07219278072192781
+      }
+    },
+    "centromere": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 1.1483,
+        "null_median": 1.0,
+        "null_q95": 3,
+        "null_min": 0,
+        "null_max": 5,
+        "fold_over_null_mean": 0.0,
+        "p": 0.5511448855114488,
+        "p_upper": 1.0,
+        "p_lower": 0.2755724427557244,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 1.1471520224309126,
+        "observed_over_expected": 0.0,
+        "windows_overlapping": 8,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.07869612,
+        "null_median": 0.06298,
+        "null_q95": 0.2094,
+        "null_min": 0.0,
+        "null_max": 0.35841999999999996,
+        "fold_over_null_mean": 0.0,
+        "p": 0.5511448855114488,
+        "p_upper": 1.0,
+        "p_lower": 0.2755724427557244,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 0.0784722579691158,
+        "observed_over_expected": 0.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.02388746350526409,
+        "null_mean": 0.0004162280714065436,
+        "null_median": -0.002202363553736819,
+        "null_q95": 0.038289273252742645,
+        "null_min": -0.023914968999114262,
+        "null_max": 0.092503387949452,
+        "fold_over_null_mean": -57.39032310949643,
+        "p": 0.06619338066193381,
+        "p_upper": 0.9699030096990301,
+        "p_lower": 0.033096690330966905,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.0,
+        "rate_out": 0.02388746350526409,
+        "loh_share": 0.0,
+        "window_share": 0.027777777777777776,
+        "p_holm": 0.9267073292670733
+      }
+    },
+    "ltr": {
+      "coincidence": {
+        "observed": 4,
+        "null_mean": 12.4222,
+        "null_median": 12.0,
+        "null_q95": 17,
+        "null_min": 4,
+        "null_max": 23,
+        "fold_over_null_mean": 0.3220041538535847,
+        "p": 0.0005999400059994001,
+        "p_upper": 1.0,
+        "p_lower": 0.00029997000299970003,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 12.396439076115849,
+        "observed_over_expected": 0.3226733076683915,
+        "windows_overlapping": 92,
+        "p_holm": 0.011998800119988001
+      },
+      "coincidence_weighted": {
+        "observed": 0.06138,
+        "null_mean": 0.13086531579018584,
+        "null_median": 0.12880675117145263,
+        "null_q95": 0.1927183196072863,
+        "null_min": 0.02604,
+        "null_max": 0.2544583196072863,
+        "fold_over_null_mean": 0.4690318410908015,
+        "p": 0.0217978202179782,
+        "p_upper": 0.9892010798920108,
+        "p_lower": 0.0108989101089891,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 0.1305962780014148,
+        "observed_over_expected": 0.4699980806446494,
+        "p_holm": 0.35356464353564643
+      },
+      "loh_burden": {
+        "observed": -0.01578413810040817,
+        "null_mean": -0.00136264494967704,
+        "null_median": -0.001458018065379844,
+        "null_q95": 0.00934720142845688,
+        "null_min": -0.02327952044019785,
+        "null_max": 0.022426583845479204,
+        "fold_over_null_mean": 11.583456207098676,
+        "p": 0.0207979202079792,
+        "p_upper": 0.9897010298970103,
+        "p_lower": 0.0103989601039896,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.012297372833985467,
+        "rate_out": 0.02808151093439364,
+        "loh_share": 0.16296296296296298,
+        "window_share": 0.3194444444444444,
+        "p_holm": 0.35356464353564643
+      }
+    },
+    "major_repeat_sequence": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 1.8905,
+        "null_median": 2.0,
+        "null_q95": 4,
+        "null_min": 0,
+        "null_max": 7,
+        "fold_over_null_mean": 0.0,
+        "p": 0.2715728427157284,
+        "p_upper": 1.0,
+        "p_lower": 0.1357864213578642,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 1.9237006898834699,
+        "observed_over_expected": 0.0,
+        "windows_overlapping": 15,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.285538158,
+        "null_median": 0.27836,
+        "null_q95": 0.6800200000000001,
+        "null_min": 0.0,
+        "null_max": 1.2207199999999998,
+        "fold_over_null_mean": 0.0,
+        "p": 0.2715728427157284,
+        "p_upper": 1.0,
+        "p_lower": 0.1357864213578642,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 0.2894362092810253,
+        "observed_over_expected": 0.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.024436600597339125,
+        "null_mean": -0.0034631352504286028,
+        "null_median": -0.0057289902724467524,
+        "null_q95": 0.025110440801860506,
+        "null_min": -0.024536532170119956,
+        "null_max": 0.06779909415757775,
+        "fold_over_null_mean": 7.056207404638561,
+        "p": 0.029397060293970604,
+        "p_upper": 0.9856014398560144,
+        "p_lower": 0.014698530146985302,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.0,
+        "rate_out": 0.024436600597339125,
+        "loh_share": 0.0,
+        "window_share": 0.052083333333333336,
+        "p_holm": 0.44095590440955906
+      }
+    },
+    "mappability_suspect": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 1.5125,
+        "null_median": 1.0,
+        "null_q95": 5,
+        "null_min": 0,
+        "null_max": 5,
+        "fold_over_null_mean": 3.3057851239669422,
+        "p": 0.2623737626237376,
+        "p_upper": 0.1311868813118688,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 1.5217391304347827,
+        "observed_over_expected": 3.2857142857142856,
+        "windows_overlapping": 7,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 4.42788310290587,
+        "null_mean": 1.2156636112260948,
+        "null_median": 0.8,
+        "null_q95": 4.0,
+        "null_min": 0.0,
+        "null_max": 4.42788310290587,
+        "fold_over_null_mean": 3.642358841719374,
+        "p": 0.08599140085991401,
+        "p_upper": 0.042995700429957005,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 1.2234528484577978,
+        "observed_over_expected": 3.6191693929907975,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": 0.13640523019932968,
+        "null_mean": 0.01481235213872757,
+        "null_median": -0.016280087979198346,
+        "null_q95": 0.12928438780110152,
+        "null_min": -0.023824230124415424,
+        "null_max": 0.14716437227909165,
+        "fold_over_null_mean": 9.208883837070818,
+        "p": 0.0837916208379162,
+        "p_upper": 0.0418958104189581,
+        "p_lower": 0.9787021297870213,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.15625,
+        "rate_out": 0.019844769800670313,
+        "loh_share": 0.16666666666666666,
+        "window_share": 0.024305555555555556,
+        "p_holm": 1.0
+      }
+    },
+    "mge": {
+      "coincidence": {
+        "observed": 1,
+        "null_mean": 1.9053,
+        "null_median": 2.0,
+        "null_q95": 4,
+        "null_min": 0,
+        "null_max": 7,
+        "fold_over_null_mean": 0.5248517293864483,
+        "p": 0.791920807919208,
+        "p_upper": 0.887011298870113,
+        "p_lower": 0.395960403959604,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 1.891565479079781,
+        "observed_over_expected": 0.5286626400511842,
+        "windows_overlapping": 12,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.03894,
+        "null_mean": 0.1558078242414126,
+        "null_median": 0.13852,
+        "null_q95": 0.38117999999999996,
+        "null_min": 0.0,
+        "null_max": 0.6974353522339011,
+        "fold_over_null_mean": 0.2499232640567869,
+        "p": 0.44695530446955306,
+        "p_upper": 0.8288171182881712,
+        "p_lower": 0.22347765223477653,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 0.15456618939217828,
+        "observed_over_expected": 0.2519309051554488,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.005065645249310396,
+        "null_mean": 0.004206287303967602,
+        "null_median": 0.0035086346971066606,
+        "null_q95": 0.033930192133154895,
+        "null_min": -0.024256580720510287,
+        "null_max": 0.07149682463959336,
+        "fold_over_null_mean": -1.2043031973902971,
+        "p": 0.6513348665133487,
+        "p_upper": 0.6744325567443256,
+        "p_lower": 0.32566743325667435,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.01832460732984293,
+        "rate_out": 0.023390252579153326,
+        "loh_share": 0.025925925925925925,
+        "window_share": 0.041666666666666664,
+        "p_holm": 1.0
+      }
+    },
+    "subtelomere_50kb": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 3.4556,
+        "null_median": 3.0,
+        "null_q95": 7,
+        "null_min": 0,
+        "null_max": 12,
+        "fold_over_null_mean": 1.4469267276305129,
+        "p": 0.5811418858114189,
+        "p_upper": 0.29057094290570945,
+        "p_lower": 0.8398160183981602,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected_contig_preserving": 3.441456067292738,
+        "observed_over_expected": 1.4528734065558793,
+        "windows_overlapping": 24,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 2.29908,
+        "null_mean": 2.550538612,
+        "null_median": 2.33416,
+        "null_q95": 5.2893,
+        "null_min": 0.0,
+        "null_max": 9.29908,
+        "fold_over_null_mean": 0.9014096039099682,
+        "p": 0.9827017298270173,
+        "p_upper": 0.5095490450954905,
+        "p_lower": 0.49135086491350866,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "expected": 2.540448890422491,
+        "observed_over_expected": 0.90498966882095,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": 0.03219713056830838,
+        "null_mean": 0.0006749597585691301,
+        "null_median": -0.0012553664044448881,
+        "null_q95": 0.029135295905020165,
+        "null_min": -0.02535211267605634,
+        "null_max": 0.07141305318744673,
+        "fold_over_null_mean": 47.702296558485436,
+        "p": 0.072992700729927,
+        "p_upper": 0.0364963503649635,
+        "p_lower": 0.9636036396360363,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261221,
+        "rate_in": 0.05279831045406547,
+        "rate_out": 0.020601179885757093,
+        "loh_share": 0.18518518518518517,
+        "window_share": 0.08333333333333333,
+        "p_holm": 0.948905109489051
+      }
+    }
+  },
+  "coincidence_matched": {
+    "any_annotated_feature": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 9.0904,
+        "null_median": 9.0,
+        "null_q95": 12,
+        "null_min": 2,
+        "null_max": 16,
+        "fold_over_null_mean": 0.5500308017248966,
+        "p": 0.062993700629937,
+        "p_upper": 0.9933006699330067,
+        "p_lower": 0.0314968503149685,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 9.087445887445888,
+        "observed_over_expected": 0.5502096036585366,
+        "windows_overlapping": 109,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.10032,
+        "null_mean": 0.20712821051180544,
+        "null_median": 0.20435762981963607,
+        "null_q95": 0.33152,
+        "null_min": 0.019455259639272082,
+        "null_max": 0.4688800000000001,
+        "fold_over_null_mean": 0.48433769476457766,
+        "p": 0.1341865813418658,
+        "p_upper": 0.933006699330067,
+        "p_lower": 0.0670932906709329,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 0.20729560602694352,
+        "observed_over_expected": 0.4839465819982734,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.01773197835157772,
+        "null_mean": -0.013140038781264667,
+        "null_median": -0.0132608522232658,
+        "null_q95": -0.005067525932860046,
+        "null_min": -0.028712517878873328,
+        "null_max": 0.004020872790654308,
+        "fold_over_null_mean": 1.3494616451863395,
+        "p": 0.34756524347565243,
+        "p_upper": 0.8263173682631737,
+        "p_lower": 0.17378262173782622,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.011983082706766917,
+        "rate_out": 0.02971506105834464,
+        "loh_share": 0.18888888888888888,
+        "window_share": 0.3784722222222222,
+        "p_holm": 1.0
+      }
+    },
+    "centromere": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 1.719,
+        "null_median": 2.0,
+        "null_q95": 3,
+        "null_min": 0,
+        "null_max": 4,
+        "fold_over_null_mean": 0.0,
+        "p": 0.1897810218978102,
+        "p_upper": 1.0,
+        "p_lower": 0.0948905109489051,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 1.7222222222222223,
+        "observed_over_expected": 0.0,
+        "windows_overlapping": 8,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.109599106,
+        "null_median": 0.11722,
+        "null_q95": 0.21058,
+        "null_min": 0.0,
+        "null_max": 0.2686,
+        "fold_over_null_mean": 0.0,
+        "p": 0.1897810218978102,
+        "p_upper": 1.0,
+        "p_lower": 0.0948905109489051,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 0.10974444444444445,
+        "observed_over_expected": 0.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.02388746350526409,
+        "null_mean": 0.014027575155851332,
+        "null_median": 0.01319002523288364,
+        "null_q95": 0.05139696643912801,
+        "null_min": -0.02391285094322912,
+        "null_max": 0.08623533840915261,
+        "fold_over_null_mean": -1.702893282685418,
+        "p": 0.1361863813618638,
+        "p_upper": 0.9323067693230677,
+        "p_lower": 0.0680931906809319,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.0,
+        "rate_out": 0.02388746350526409,
+        "loh_share": 0.0,
+        "window_share": 0.027777777777777776,
+        "p_holm": 1.0
+      }
+    },
+    "ltr": {
+      "coincidence": {
+        "observed": 4,
+        "null_mean": 7.6263,
+        "null_median": 8.0,
+        "null_q95": 11,
+        "null_min": 1,
+        "null_max": 14,
+        "fold_over_null_mean": 0.5245007408572965,
+        "p": 0.08139186081391861,
+        "p_upper": 0.9911008899110089,
+        "p_lower": 0.040695930406959305,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 7.622366522366523,
+        "observed_over_expected": 0.5247714063949416,
+        "windows_overlapping": 92,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.06138,
+        "null_mean": 0.07425940851180546,
+        "null_median": 0.07304000000000001,
+        "null_q95": 0.1164,
+        "null_min": 0.00416,
+        "null_max": 0.15656000000000003,
+        "fold_over_null_mean": 0.8265619297282991,
+        "p": 0.652934706529347,
+        "p_upper": 0.6737326267373263,
+        "p_lower": 0.3264673532646735,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 0.07409859015392763,
+        "observed_over_expected": 0.8283558414875796,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.01578413810040817,
+        "null_mean": -0.011771124148859743,
+        "null_median": -0.011894881721759573,
+        "null_q95": -0.003471517517200571,
+        "null_min": -0.026599547479548073,
+        "null_max": 0.005496618961512604,
+        "fold_over_null_mean": 1.34092019596422,
+        "p": 0.43555644435556445,
+        "p_upper": 0.7826217378262174,
+        "p_lower": 0.21777822217778223,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.012297372833985467,
+        "rate_out": 0.02808151093439364,
+        "loh_share": 0.16296296296296298,
+        "window_share": 0.3194444444444444,
+        "p_holm": 1.0
+      }
+    },
+    "major_repeat_sequence": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 0.1983,
+        "null_median": 0.0,
+        "null_q95": 1,
+        "null_min": 0,
+        "null_max": 1,
+        "fold_over_null_mean": 0.0,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 0.8017198280171983,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 0.2,
+        "observed_over_expected": 0.0,
+        "windows_overlapping": 15,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.014226042000000001,
+        "null_median": 0.0,
+        "null_q95": 0.07174,
+        "null_min": 0.0,
+        "null_max": 0.07174,
+        "fold_over_null_mean": 0.0,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 0.8017198280171983,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 0.014348,
+        "observed_over_expected": 0.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.024436600597339125,
+        "null_mean": -0.019220687614156667,
+        "null_median": -0.02257629420874908,
+        "null_q95": -0.004790800137767809,
+        "null_min": -0.024500907441016333,
+        "null_max": -0.0021258921782247794,
+        "fold_over_null_mean": 1.2713697391003207,
+        "p": 0.1865813418658134,
+        "p_upper": 0.9128087191280871,
+        "p_lower": 0.0932906709329067,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.0,
+        "rate_out": 0.024436600597339125,
+        "loh_share": 0.0,
+        "window_share": 0.052083333333333336,
+        "p_holm": 1.0
+      }
+    },
+    "mappability_suspect": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 1.7225,
+        "null_median": 2.0,
+        "null_q95": 3,
+        "null_min": 0,
+        "null_max": 5,
+        "fold_over_null_mean": 2.902757619738752,
+        "p": 0.006399360063993601,
+        "p_upper": 0.0031996800319968005,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 1.7222222222222223,
+        "observed_over_expected": 2.9032258064516125,
+        "windows_overlapping": 7,
+        "p_holm": 0.11518848115188482
+      },
+      "coincidence_weighted": {
+        "observed": 4.42788310290587,
+        "null_mean": 1.4564106333305737,
+        "null_median": 1.4,
+        "null_q95": 2.8,
+        "null_min": 0.0,
+        "null_max": 4.42788310290587,
+        "fold_over_null_mean": 3.0402710620012594,
+        "p": 0.003999600039996,
+        "p_upper": 0.001999800019998,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 1.4573073562013041,
+        "observed_over_expected": 3.038400296316234,
+        "p_holm": 0.07999200079992
+      },
+      "loh_burden": {
+        "observed": 0.13640523019932968,
+        "null_mean": 0.015590647937624937,
+        "null_median": 0.015216733767896586,
+        "null_q95": 0.06370594919123801,
+        "null_min": -0.023824230124415424,
+        "null_max": 0.13532414279804347,
+        "fold_over_null_mean": 8.749170063044186,
+        "p": 0.00019998000199980003,
+        "p_upper": 9.999000099990002e-05,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.15625,
+        "rate_out": 0.019844769800670313,
+        "loh_share": 0.16666666666666666,
+        "window_share": 0.024305555555555556,
+        "p_holm": 0.004199580041995801
+      }
+    },
+    "mge": {
+      "coincidence": {
+        "observed": 1,
+        "null_mean": 0.5395,
+        "null_median": 0.0,
+        "null_q95": 2,
+        "null_min": 0,
+        "null_max": 2,
+        "fold_over_null_mean": 1.8535681186283597,
+        "p": 0.9679032096790321,
+        "p_upper": 0.48395160483951605,
+        "p_lower": 0.9444055594440556,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 0.5428571428571429,
+        "observed_over_expected": 1.8421052631578945,
+        "windows_overlapping": 12,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.03894,
+        "null_mean": 0.018773174,
+        "null_median": 0.0,
+        "null_q95": 0.062240000000000004,
+        "null_min": 0.0,
+        "null_max": 0.062240000000000004,
+        "fold_over_null_mean": 2.074236354491787,
+        "p": 0.7933206679332067,
+        "p_upper": 0.39666033396660333,
+        "p_lower": 0.9444055594440556,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 0.01890457142857143,
+        "observed_over_expected": 2.0598192425112596,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.005065645249310396,
+        "null_mean": -0.014182900371584145,
+        "null_median": -0.01681565328787929,
+        "null_q95": -0.00039453989327085937,
+        "null_min": -0.024178382734843736,
+        "null_max": 0.008932431773483084,
+        "fold_over_null_mean": 0.3571656795573044,
+        "p": 0.3521647835216478,
+        "p_upper": 0.1760823917608239,
+        "p_lower": 0.824017598240176,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.01832460732984293,
+        "rate_out": 0.023390252579153326,
+        "loh_share": 0.025925925925925925,
+        "window_share": 0.041666666666666664,
+        "p_holm": 1.0
+      }
+    },
+    "subtelomere_50kb": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 3.2234,
+        "null_median": 3.0,
+        "null_q95": 5,
+        "null_min": 1,
+        "null_max": 7,
+        "fold_over_null_mean": 1.55115716324378,
+        "p": 0.22077792220777923,
+        "p_upper": 0.11038896110388961,
+        "p_lower": 0.987001299870013,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected_contig_preserving": 3.236111111111111,
+        "observed_over_expected": 1.5450643776824033,
+        "windows_overlapping": 24,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 2.29908,
+        "null_mean": 1.300982624,
+        "null_median": 1.28504,
+        "null_q95": 2.29908,
+        "null_min": 0.00978,
+        "null_max": 3.48218,
+        "fold_over_null_mean": 1.7671873225571997,
+        "p": 0.1321867813218678,
+        "p_upper": 0.0660933906609339,
+        "p_lower": 0.9623037696230377,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "expected": 1.3145506111111112,
+        "observed_over_expected": 1.7489474962525215,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": 0.03219713056830838,
+        "null_mean": 0.0032326214407335614,
+        "null_median": 0.0018797578812582566,
+        "null_q95": 0.02014828850988396,
+        "null_min": -0.013972981925668341,
+        "null_max": 0.03539983282251324,
+        "fold_over_null_mean": 9.96006837132221,
+        "p": 0.0051994800519948,
+        "p_upper": 0.0025997400259974,
+        "p_lower": 0.9975002499750025,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261222,
+        "rate_in": 0.05279831045406547,
+        "rate_out": 0.020601179885757093,
+        "loh_share": 0.18518518518518517,
+        "window_share": 0.08333333333333333,
+        "p_holm": 0.0987901209879012
+      }
+    }
+  },
+  "coincidence_matched_coverage": {
+    "any_annotated_feature": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 7.5361,
+        "null_median": 8.0,
+        "null_q95": 10,
+        "null_min": 2,
+        "null_max": 13,
+        "fold_over_null_mean": 0.6634731492416501,
+        "p": 0.18018198180181982,
+        "p_upper": 0.976002399760024,
+        "p_lower": 0.09009099090090991,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 7.533333333333333,
+        "observed_over_expected": 0.6637168141592921,
+        "windows_overlapping": 109,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.10032,
+        "null_mean": 0.21211881200000002,
+        "null_median": 0.21420000000000003,
+        "null_q95": 0.31288000000000005,
+        "null_min": 0.0713,
+        "null_max": 0.3925200000000001,
+        "fold_over_null_mean": 0.47294249413390077,
+        "p": 0.0831916808319168,
+        "p_upper": 0.9585041495850415,
+        "p_lower": 0.0415958404159584,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 0.21165333333333336,
+        "observed_over_expected": 0.4739826130779891,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.01773197835157772,
+        "null_mean": -0.015130519913826393,
+        "null_median": -0.015130444873261002,
+        "null_q95": -0.008659664046607382,
+        "null_min": -0.02671107273706691,
+        "null_max": -0.002826988273199705,
+        "fold_over_null_mean": 1.1719345040730618,
+        "p": 0.5147485251474853,
+        "p_upper": 0.7427257274272573,
+        "p_lower": 0.25737426257374263,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.011983082706766917,
+        "rate_out": 0.02971506105834464,
+        "loh_share": 0.18888888888888888,
+        "window_share": 0.3784722222222222,
+        "p_holm": 1.0
+      }
+    },
+    "centromere": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 1.7086,
+        "null_median": 2.0,
+        "null_q95": 3,
+        "null_min": 0,
+        "null_max": 4,
+        "fold_over_null_mean": 0.0,
+        "p": 0.19118088191180882,
+        "p_upper": 1.0,
+        "p_lower": 0.09559044095590441,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 1.7,
+        "observed_over_expected": 0.0,
+        "windows_overlapping": 8,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.10832332200000001,
+        "null_median": 0.11722,
+        "null_q95": 0.2094,
+        "null_min": 0.0,
+        "null_max": 0.2686,
+        "fold_over_null_mean": 0.0,
+        "p": 0.19118088191180882,
+        "p_upper": 1.0,
+        "p_lower": 0.09559044095590441,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 0.10778,
+        "observed_over_expected": 0.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.02388746350526409,
+        "null_mean": 0.01008068720367079,
+        "null_median": 0.00776241721290832,
+        "null_q95": 0.043905812180103136,
+        "null_min": -0.02390861595678739,
+        "null_max": 0.05453425816786049,
+        "fold_over_null_mean": -2.3696264969481136,
+        "p": 0.1563843615638436,
+        "p_upper": 0.9294070592940706,
+        "p_lower": 0.0781921807819218,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.0,
+        "rate_out": 0.02388746350526409,
+        "loh_share": 0.0,
+        "window_share": 0.027777777777777776,
+        "p_holm": 1.0
+      }
+    },
+    "ltr": {
+      "coincidence": {
+        "observed": 4,
+        "null_mean": 5.8291,
+        "null_median": 6.0,
+        "null_q95": 8,
+        "null_min": 1,
+        "null_max": 11,
+        "fold_over_null_mean": 0.6862122797687464,
+        "p": 0.3521647835216478,
+        "p_upper": 0.9507049295070493,
+        "p_lower": 0.1760823917608239,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 5.833333333333334,
+        "observed_over_expected": 0.6857142857142856,
+        "windows_overlapping": 92,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.06138,
+        "null_mean": 0.07467244999999999,
+        "null_median": 0.07264,
+        "null_q95": 0.10414,
+        "null_min": 0.03236,
+        "null_max": 0.1361,
+        "fold_over_null_mean": 0.8219899039069966,
+        "p": 0.415958404159584,
+        "p_upper": 0.7932206779322067,
+        "p_lower": 0.207979202079792,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 0.07473333333333333,
+        "observed_over_expected": 0.8213202497769848,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.01578413810040817,
+        "null_mean": -0.014655147707803412,
+        "null_median": -0.014683045126948117,
+        "null_q95": -0.00798630082847818,
+        "null_min": -0.025893722288530256,
+        "null_max": -0.0021744882845986593,
+        "fold_over_null_mean": 1.07703712136614,
+        "p": 0.7961203879612039,
+        "p_upper": 0.6022397760223978,
+        "p_lower": 0.39806019398060194,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.012297372833985467,
+        "rate_out": 0.02808151093439364,
+        "loh_share": 0.16296296296296298,
+        "window_share": 0.3194444444444444,
+        "p_holm": 1.0
+      }
+    },
+    "major_repeat_sequence": {
+      "coincidence": {
+        "observed": 0,
+        "null_mean": 0.0,
+        "null_median": 0.0,
+        "null_q95": 0,
+        "null_min": 0,
+        "null_max": 0,
+        "fold_over_null_mean": null,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 0.0,
+        "observed_over_expected": null,
+        "windows_overlapping": 15,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.0,
+        "null_mean": 0.0,
+        "null_median": 0.0,
+        "null_q95": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "fold_over_null_mean": null,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 0.0,
+        "observed_over_expected": null,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.024436600597339125,
+        "null_mean": -0.02197313412127976,
+        "null_median": -0.02262338668208829,
+        "null_q95": -0.01910880262438491,
+        "null_min": -0.024505354873842804,
+        "null_max": -0.01892073555164716,
+        "fold_over_null_mean": 1.112112658233567,
+        "p": 0.24377562243775622,
+        "p_upper": 0.8822117788221178,
+        "p_lower": 0.12188781121887811,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.0,
+        "rate_out": 0.024436600597339125,
+        "loh_share": 0.0,
+        "window_share": 0.052083333333333336,
+        "p_holm": 1.0
+      }
+    },
+    "mappability_suspect": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 3.7499,
+        "null_median": 4.0,
+        "null_q95": 5,
+        "null_min": 2,
+        "null_max": 5,
+        "fold_over_null_mean": 1.3333688898370624,
+        "p": 0.37736226377362264,
+        "p_upper": 0.18868113188681132,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 3.75,
+        "observed_over_expected": 1.3333333333333333,
+        "windows_overlapping": 7,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 4.42788310290587,
+        "null_mean": 3.063775872174849,
+        "null_median": 3.0278831029058697,
+        "null_q95": 4.42788310290587,
+        "null_min": 1.2000000000000002,
+        "null_max": 4.42788310290587,
+        "fold_over_null_mean": 1.4452372783269871,
+        "p": 0.18838116188381163,
+        "p_upper": 0.09419058094190581,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 3.0639415514529347,
+        "observed_over_expected": 1.445159128706665,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": 0.13640523019932968,
+        "null_mean": 0.07192849457821289,
+        "null_median": 0.06519680621704788,
+        "null_q95": 0.13640523019932968,
+        "null_min": 0.0224717518276788,
+        "null_max": 0.13640523019932968,
+        "fold_over_null_mean": 1.8964004599179636,
+        "p": 0.1217878212178782,
+        "p_upper": 0.0608939106089391,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.15625,
+        "rate_out": 0.019844769800670313,
+        "loh_share": 0.16666666666666666,
+        "window_share": 0.024305555555555556,
+        "p_holm": 1.0
+      }
+    },
+    "mge": {
+      "coincidence": {
+        "observed": 1,
+        "null_mean": 1.0,
+        "null_median": 1.0,
+        "null_q95": 1,
+        "null_min": 1,
+        "null_max": 1,
+        "fold_over_null_mean": 1.0,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 1.0,
+        "observed_over_expected": 1.0,
+        "windows_overlapping": 12,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 0.03894,
+        "null_mean": 0.03894,
+        "null_median": 0.03894,
+        "null_q95": 0.03894,
+        "null_min": 0.03894,
+        "null_max": 0.03894,
+        "fold_over_null_mean": 1.0,
+        "p": 1.0,
+        "p_upper": 1.0,
+        "p_lower": 1.0,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 0.03894,
+        "observed_over_expected": 1.0,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": -0.005065645249310396,
+        "null_mean": -0.0036461702040734294,
+        "null_median": -0.003946176848980385,
+        "null_q95": -0.0005140451712134682,
+        "null_min": -0.007486921713116001,
+        "null_max": 0.002433480503131767,
+        "fold_over_null_mean": 1.3893057552966555,
+        "p": 0.3601639836016398,
+        "p_upper": 0.8205179482051795,
+        "p_lower": 0.1800819918008199,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.01832460732984293,
+        "rate_out": 0.023390252579153326,
+        "loh_share": 0.025925925925925925,
+        "window_share": 0.041666666666666664,
+        "p_holm": 1.0
+      }
+    },
+    "subtelomere_50kb": {
+      "coincidence": {
+        "observed": 5,
+        "null_mean": 3.3471,
+        "null_median": 3.0,
+        "null_q95": 5,
+        "null_min": 1,
+        "null_max": 6,
+        "fold_over_null_mean": 1.4938304801171163,
+        "p": 0.25137486251374863,
+        "p_upper": 0.12568743125687432,
+        "p_lower": 0.9863013698630136,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected_contig_preserving": 3.35,
+        "observed_over_expected": 1.4925373134328357,
+        "windows_overlapping": 24,
+        "p_holm": 1.0
+      },
+      "coincidence_weighted": {
+        "observed": 2.29908,
+        "null_mean": 1.420995408,
+        "null_median": 1.28504,
+        "null_q95": 2.29908,
+        "null_min": 0.00978,
+        "null_max": 3.2990799999999996,
+        "fold_over_null_mean": 1.617936262887628,
+        "p": 0.23477652234776522,
+        "p_upper": 0.11738826117388261,
+        "p_lower": 0.9542045795420458,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "expected": 1.421841,
+        "observed_over_expected": 1.6169740498410161,
+        "p_holm": 1.0
+      },
+      "loh_burden": {
+        "observed": 0.03219713056830838,
+        "null_mean": 0.006304348501340102,
+        "null_median": 0.005918129854273431,
+        "null_q95": 0.02300026708163037,
+        "null_min": -0.012652103026610177,
+        "null_max": 0.03564595437581263,
+        "fold_over_null_mean": 5.107130508642456,
+        "p": 0.014998500149985002,
+        "p_upper": 0.007499250074992501,
+        "p_lower": 0.994000599940006,
+        "two_sided": true,
+        "permutations": 10000,
+        "seed": 20261225,
+        "rate_in": 0.05279831045406547,
+        "rate_out": 0.020601179885757093,
+        "loh_share": 0.18518518518518517,
+        "window_share": 0.08333333333333333,
+        "p_holm": 0.31496850314968505
+      }
+    }
+  },
+  "covariate_association": {
+    "unique_kmer_fraction": {
+      "observed": 0.2276550076810841,
+      "null_mean": -0.04337536045065729,
+      "null_median": -0.044528019849631034,
+      "null_q95": 0.047411214964869934,
+      "null_min": -0.22790983206814083,
+      "null_max": 0.1717771354532896,
+      "fold_over_null_mean": -5.2484868209927305,
+      "p": 0.00019998000199980003,
+      "p_upper": 9.999000099990002e-05,
+      "p_lower": 1.0,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261223,
+      "windows_used": 288,
+      "p_holm": 0.0005999400059994001
+    },
+    "gc_fraction": {
+      "observed": 0.20981366781938676,
+      "null_mean": 0.009199930264860651,
+      "null_median": 0.009528805693712748,
+      "null_q95": 0.10616417244519992,
+      "null_min": -0.2154115758903809,
+      "null_max": 0.24238714396726313,
+      "fold_over_null_mean": 22.806006326023468,
+      "p": 0.000999900009999,
+      "p_upper": 0.0004999500049995,
+      "p_lower": 0.9996000399960004,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261224,
+      "windows_used": 288,
+      "p_holm": 0.001999800019998
+    },
+    "distance_to_contig_end_bp": {
+      "observed": -0.17528017375903285,
+      "null_mean": -0.006061668000444993,
+      "null_median": -0.003621038295611431,
+      "null_q95": 0.16249217670417973,
+      "null_min": -0.3150340442791894,
+      "null_max": 0.27453113373446925,
+      "fold_over_null_mean": 28.91616197821546,
+      "p": 0.12118788121187882,
+      "p_upper": 0.9395060493950604,
+      "p_lower": 0.06059394060593941,
+      "two_sided": true,
+      "permutations": 10000,
+      "seed": 20261226,
+      "windows_used": 288,
+      "p_holm": 0.12118788121187882
+    }
+  },
+  "distance": {
+    "any_annotated_feature": {
+      "polymorphic": {
+        "windows": 40,
+        "median": 36326.0,
+        "q1": 9001,
+        "q3": 65247,
+        "within": {
+          "10000": 11,
+          "50000": 25
+        }
+      },
+      "other": {
+        "windows": 248,
+        "median": 8772.5,
+        "q1": 0,
+        "q3": 44643,
+        "within": {
+          "10000": 127,
+          "50000": 193
+        }
+      }
+    },
+    "centromere": {
+      "polymorphic": {
+        "windows": 40,
+        "median": 583042.0,
+        "q1": 375805,
+        "q3": 879800,
+        "within": {
+          "10000": 0,
+          "50000": 0
+        }
+      },
+      "other": {
+        "windows": 248,
+        "median": 431957.0,
+        "q1": 192472,
+        "q3": 862956,
+        "within": {
+          "10000": 10,
+          "50000": 24
+        }
+      }
+    },
+    "ltr": {
+      "polymorphic": {
+        "windows": 40,
+        "median": 44469.5,
+        "q1": 14035,
+        "q3": 89981,
+        "within": {
+          "10000": 9,
+          "50000": 23
+        }
+      },
+      "other": {
+        "windows": 248,
+        "median": 19007.5,
+        "q1": 0,
+        "q3": 65115,
+        "within": {
+          "10000": 111,
+          "50000": 172
+        }
+      }
+    },
+    "major_repeat_sequence": {
+      "polymorphic": {
+        "windows": 40,
+        "median": 693515.5,
+        "q1": 409001,
+        "q3": 941569,
+        "within": {
+          "10000": 1,
+          "50000": 1
+        }
+      },
+      "other": {
+        "windows": 248,
+        "median": 359760.0,
+        "q1": 124837,
+        "q3": 791569,
+        "within": {
+          "10000": 17,
+          "50000": 36
+        }
+      }
+    },
+    "mappability_suspect": {
+      "polymorphic": {
+        "windows": 10,
+        "median": 0.0,
+        "q1": 0,
+        "q3": 650000,
+        "within": {
+          "10000": 6,
+          "50000": 6
+        }
+      },
+      "other": {
+        "windows": 36,
+        "median": 875000.0,
+        "q1": 400000,
+        "q3": 1350000,
+        "within": {
+          "10000": 3,
+          "50000": 3
+        }
+      }
+    },
+    "mge": {
+      "polymorphic": {
+        "windows": 39,
+        "median": 235155,
+        "q1": 85155,
+        "q3": 535155,
+        "within": {
+          "10000": 2,
+          "50000": 7
+        }
+      },
+      "other": {
+        "windows": 225,
+        "median": 365880,
+        "q1": 135155,
+        "q3": 735155,
+        "within": {
+          "10000": 13,
+          "50000": 25
+        }
+      }
+    },
+    "subtelomere_50kb": {
+      "polymorphic": {
+        "windows": 40,
+        "median": 142767.5,
+        "q1": 0,
+        "q3": 450000,
+        "within": {
+          "10000": 11,
+          "50000": 13
+        }
+      },
+      "other": {
+        "windows": 248,
+        "median": 400000.0,
+        "q1": 186237,
+        "q3": 700000,
+        "within": {
+          "10000": 22,
+          "50000": 27
+        }
+      }
+    }
+  },
+  "distance_bands": {
+    "any_annotated_feature": {
+      "overlap": {
+        "windows": 109,
+        "polymorphic": 5,
+        "loh_rate": 0.011983082706766917
+      },
+      "1-10 kb": {
+        "windows": 29,
+        "polymorphic": 6,
+        "loh_rate": 0.03663613655287261
+      },
+      "10-50 kb": {
+        "windows": 80,
+        "polymorphic": 14,
+        "loh_rate": 0.026299694189602447
+      },
+      "beyond 50 kb": {
+        "windows": 70,
+        "polymorphic": 15,
+        "loh_rate": 0.030700241462573302
+      }
+    },
+    "centromere": {
+      "overlap": {
+        "windows": 8,
+        "polymorphic": 0,
+        "loh_rate": 0.0
+      },
+      "1-10 kb": {
+        "windows": 2,
+        "polymorphic": 0,
+        "loh_rate": 0.011904761904761904
+      },
+      "10-50 kb": {
+        "windows": 14,
+        "polymorphic": 0,
+        "loh_rate": 0.0
+      },
+      "beyond 50 kb": {
+        "windows": 264,
+        "polymorphic": 40,
+        "loh_rate": 0.025217961938689415
+      }
+    },
+    "ltr": {
+      "overlap": {
+        "windows": 92,
+        "polymorphic": 4,
+        "loh_rate": 0.012297372833985467
+      },
+      "1-10 kb": {
+        "windows": 28,
+        "polymorphic": 5,
+        "loh_rate": 0.03267411865864144
+      },
+      "10-50 kb": {
+        "windows": 75,
+        "polymorphic": 14,
+        "loh_rate": 0.02643603133159269
+      },
+      "beyond 50 kb": {
+        "windows": 93,
+        "polymorphic": 17,
+        "loh_rate": 0.028003140539125882
+      }
+    },
+    "major_repeat_sequence": {
+      "overlap": {
+        "windows": 15,
+        "polymorphic": 0,
+        "loh_rate": 0.0
+      },
+      "1-10 kb": {
+        "windows": 3,
+        "polymorphic": 1,
+        "loh_rate": 0.05084745762711865
+      },
+      "10-50 kb": {
+        "windows": 19,
+        "polymorphic": 0,
+        "loh_rate": 0.0026845637583892616
+      },
+      "beyond 50 kb": {
+        "windows": 251,
+        "polymorphic": 39,
+        "loh_rate": 0.025721578637345376
+      }
+    },
+    "mappability_suspect": {
+      "overlap": {
+        "windows": 9,
+        "polymorphic": 6,
+        "loh_rate": 0.13043478260869565
+      },
+      "1-10 kb": {
+        "windows": 0,
+        "polymorphic": 0,
+        "loh_rate": null
+      },
+      "10-50 kb": {
+        "windows": 1,
+        "polymorphic": 1,
+        "loh_rate": 0.047619047619047616
+      },
+      "beyond 50 kb": {
+        "windows": 36,
+        "polymorphic": 3,
+        "loh_rate": 0.015037593984962405
+      }
+    },
+    "mge": {
+      "overlap": {
+        "windows": 12,
+        "polymorphic": 1,
+        "loh_rate": 0.01832460732984293
+      },
+      "1-10 kb": {
+        "windows": 3,
+        "polymorphic": 1,
+        "loh_rate": 0.016
+      },
+      "10-50 kb": {
+        "windows": 17,
+        "polymorphic": 5,
+        "loh_rate": 0.05157593123209169
+      },
+      "beyond 50 kb": {
+        "windows": 232,
+        "polymorphic": 32,
+        "loh_rate": 0.023373876255949232
+      }
+    },
+    "subtelomere_50kb": {
+      "overlap": {
+        "windows": 32,
+        "polymorphic": 11,
+        "loh_rate": 0.0585480093676815
+      },
+      "1-10 kb": {
+        "windows": 1,
+        "polymorphic": 0,
+        "loh_rate": 0.0
+      },
+      "10-50 kb": {
+        "windows": 15,
+        "polymorphic": 4,
+        "loh_rate": 0.04715447154471545
+      },
+      "beyond 50 kb": {
+        "windows": 240,
+        "polymorphic": 25,
+        "loh_rate": 0.0171345995045417
+      }
+    }
+  },
+  "telomere_decay": {
+    "0-10 kb": {
+      "windows": 17,
+      "polymorphic": 2,
+      "loh_rate": 0.02878787878787879
+    },
+    "10-20 kb": {
+      "windows": 0,
+      "polymorphic": 0,
+      "loh_rate": null
+    },
+    "20-30 kb": {
+      "windows": 0,
+      "polymorphic": 0,
+      "loh_rate": null
+    },
+    "30-40 kb": {
+      "windows": 4,
+      "polymorphic": 1,
+      "loh_rate": 0.07453416149068323
+    },
+    "40-50 kb": {
+      "windows": 11,
+      "polymorphic": 8,
+      "loh_rate": 0.09565217391304348
+    },
+    "50-60 kb": {
+      "windows": 1,
+      "polymorphic": 0,
+      "loh_rate": 0.0
+    },
+    "60-70 kb": {
+      "windows": 0,
+      "polymorphic": 0,
+      "loh_rate": null
+    },
+    "70-80 kb": {
+      "windows": 0,
+      "polymorphic": 0,
+      "loh_rate": null
+    },
+    "80-90 kb": {
+      "windows": 4,
+      "polymorphic": 1,
+      "loh_rate": 0.05454545454545454
+    },
+    "90-100 kb": {
+      "windows": 11,
+      "polymorphic": 3,
+      "loh_rate": 0.044444444444444446
+    },
+    "100-200 kb": {
+      "windows": 32,
+      "polymorphic": 6,
+      "loh_rate": 0.03440187646598905
+    },
+    "beyond 200 kb": {
+      "windows": 208,
+      "polymorphic": 19,
+      "loh_rate": 0.014508264954215722
+    }
+  },
+  "per_run_burden": {
+    "any_annotated_feature": {
+      "runs": 42,
+      "median_delta": 0.0,
+      "fraction_positive": 0.09523809523809523
+    },
+    "centromere": {
+      "runs": 42,
+      "median_delta": -0.0036297760210803687,
+      "fraction_positive": 0.0
+    },
+    "ltr": {
+      "runs": 42,
+      "median_delta": 0.0,
+      "fraction_positive": 0.11904761904761904
+    },
+    "major_repeat_sequence": {
+      "runs": 42,
+      "median_delta": -0.0037174721189591076,
+      "fraction_positive": 0.0
+    },
+    "mappability_suspect": {
+      "runs": 42,
+      "median_delta": 0.0,
+      "fraction_positive": 0.4523809523809524
+    },
+    "mge": {
+      "runs": 42,
+      "median_delta": 0.0,
+      "fraction_positive": 0.11904761904761904
+    },
+    "subtelomere_50kb": {
+      "runs": 42,
+      "median_delta": 0.0,
+      "fraction_positive": 0.42857142857142855
+    }
+  },
+  "loh_modes": {
+    "any_annotated_feature": {
+      "windows": 109,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 15,
+      "loh_observations": 51,
+      "loh_share_universal": 0.0
+    },
+    "centromere": {
+      "windows": 8,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 0,
+      "loh_observations": 0,
+      "loh_share_universal": null
+    },
+    "ltr": {
+      "windows": 92,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 14,
+      "loh_observations": 44,
+      "loh_share_universal": 0.0
+    },
+    "major_repeat_sequence": {
+      "windows": 15,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 0,
+      "loh_observations": 0,
+      "loh_share_universal": null
+    },
+    "mappability_suspect": {
+      "windows": 7,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 5,
+      "loh_observations": 45,
+      "loh_share_universal": 0.0
+    },
+    "mge": {
+      "windows": 12,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 1,
+      "loh_observations": 7,
+      "loh_share_universal": 0.0
+    },
+    "subtelomere_50kb": {
+      "windows": 24,
+      "universal_loh_windows": 0,
+      "mixed_loh_windows": 7,
+      "loh_observations": 50,
+      "loh_share_universal": 0.0
+    }
+  },
+  "loh_tracts": {
+    "near_bp": 200000,
+    "near_contig_end": {
+      "tracts": 108,
+      "median_bp": 50000.0,
+      "total_loh_bp": 7880490,
+      "fraction_ge_100kb": 0.2962962962962963,
+      "max_bp": 300000
+    },
+    "interior": {
+      "tracts": 82,
+      "median_bp": 50000.0,
+      "total_loh_bp": 5450000,
+      "fraction_ge_100kb": 0.1951219512195122,
+      "max_bp": 200000
+    }
+  },
+  "instance_burden_sensitivity": {
+    "centromere": {
+      "observed": -0.02388746350526409,
+      "by_omitted_instance": {
+        "NC_032089.1:1562956-1565886": -0.02388746350526409,
+        "NC_032090.1:1927152-1930112": -0.02388746350526409,
+        "NC_032091.1:823239-826388": -0.02388746350526409,
+        "NC_032092.1:992472-996110": -0.02388746350526409,
+        "NC_032093.1:468679-471709": -0.02388746350526409,
+        "NC_032094.1:979800-983554": -0.02388746350526409,
+        "NC_032095.1:425805-428706": -0.02388746350526409,
+        "NC_032096.1:1743086-1747506": -0.02388746350526409
+      },
+      "min": -0.02388746350526409,
+      "max": -0.02388746350526409
+    },
+    "major_repeat_sequence": {
+      "observed": -0.024436600597339125,
+      "by_omitted_instance": {
+        "NC_032089.1:1680753-1695375": -0.024436600597339125,
+        "NC_032090.1:2141569-2155565": -0.024436600597339125,
+        "NC_032091.1:888801-890999": -0.024436600597339125,
+        "NC_032092.1:847362-851103": -0.024436600597339125,
+        "NC_032092.1:1194458-1208712": -0.024436600597339125,
+        "NC_032093.1:371304-373069": -0.024436600597339125,
+        "NC_032093.1:723050-730604": -0.024436600597339125,
+        "NC_032094.1:860519-875163": -0.024436600597339125,
+        "NC_032095.1:228341-242081": -0.024436600597339125,
+        "NC_032095.1:575230-589521": -0.024436600597339125,
+        "NC_032096.1:1346413-1360331": -0.024436600597339125
+      },
+      "min": -0.024436600597339125,
+      "max": -0.024436600597339125
+    },
+    "ltr": {
+      "observed": -0.01106508775084689,
+      "by_omitted_instance": {
+        "NC_032089.1:42184-42535": -0.010985516943798079,
+        "NC_032089.1:45877-46165": -0.010985516943798079,
+        "NC_032089.1:222174-222644": -0.011125910879222656,
+        "NC_032089.1:248196-248443": -0.011125910879222656,
+        "NC_032089.1:277079-277390": -0.011125910879222656,
+        "NC_032089.1:280114-280310": -0.011125910879222656,
+        "NC_032089.1:403855-404243": -0.010919213896998597,
+        "NC_032089.1:536618-537011": -0.010926217679040902,
+        "NC_032089.1:804910-805357": -0.010933215675224432,
+        "NC_032089.1:1021252-1021532": -0.010922716511700473,
+        "NC_032089.1:1054896-1055176": -0.010919213896998597,
+        "NC_032089.1:1292107-1292383": -0.010926217679040902,
+        "NC_032089.1:1305352-1305538": -0.010936712505859193,
+        "NC_032089.1:1807940-1808139": -0.010919213896998597,
+        "NC_032089.1:1815155-1815435": -0.010919213896998597,
+        "NC_032089.1:1902361-1902868": -0.010919213896998597,
+        "NC_032089.1:2516254-2516502": -0.010919213896998597,
+        "NC_032089.1:2590634-2591142": -0.010919213896998597,
+        "NC_032089.1:2886988-2887196": -0.010933215675224432,
+        "NC_032089.1:2910582-2910867": -0.01092971739991682,
+        "NC_032089.1:3098829-3099021": -0.010919213896998597,
+        "NC_032089.1:3178193-3178575": -0.010940207892715822,
+        "NC_032089.1:3186763-3187306": -0.010940207892715822,
+        "NC_032089.1:3187382-3187662": -0.010940207892715822,
+        "NC_032090.1:4610-4885": -0.010919213896998597,
+        "NC_032090.1:177043-177321": -0.010919213896998597,
+        "NC_032090.1:216653-216847": -0.010926217679040902,
+        "NC_032090.1:654848-655318": -0.011125910879222656,
+        "NC_032090.1:734773-735140": -0.010919213896998597,
+        "NC_032090.1:969234-969484": -0.010936712505859193,
+        "NC_032090.1:1012282-1012752": -0.010919213896998597,
+        "NC_032090.1:1024057-1024452": -0.010919213896998597,
+        "NC_032090.1:1301938-1302134": -0.010933215675224432,
+        "NC_032090.1:1333265-1333550": -0.010933215675224432,
+        "NC_032090.1:1416765-1417044": -0.010926217679040902,
+        "NC_032090.1:1442304-1442585": -0.010926217679040902,
+        "NC_032090.1:1459172-1459492": -0.010919213896998597,
+        "NC_032090.1:1665115-1665397": -0.010957663201590494,
+        "NC_032090.1:1669344-1669626": -0.010957663201590494,
+        "NC_032090.1:1859863-1860028": -0.010995938455832382,
+        "NC_032090.1:1886825-1887213": -0.010995938455832382,
+        "NC_032090.1:1929400-1929880": -0.010922716511700473,
+        "NC_032090.1:2168466-2168889": -0.010919213896998597,
+        "NC_032090.1:2168946-2169210": -0.010919213896998597,
+        "NC_032091.1:14097-14372": -0.010943701836688299,
+        "NC_032091.1:14552-14751": -0.010943701836688299,
+        "NC_032091.1:295754-295881": -0.010922716511700473,
+        "NC_032091.1:359520-359831": -0.010919213896998597,
+        "NC_032091.1:521442-521719": -0.01094719433866987,
+        "NC_032091.1:822166-822666": -0.010922716511700473,
+        "NC_032091.1:1157877-1158196": -0.010940207892715822,
+        "NC_032091.1:1272916-1273124": -0.011139741904055495,
+        "NC_032091.1:1646853-1647384": -0.011549424072091991,
+        "NC_032091.1:1787497-1787772": -0.010943701836688299,
+        "NC_032092.1:207524-207772": -0.010922716511700473,
+        "NC_032092.1:319300-319633": -0.010926217679040902,
+        "NC_032092.1:357462-357827": -0.011125910879222656,
+        "NC_032092.1:464035-464356": -0.010922716511700473,
+        "NC_032092.1:585745-586225": -0.010919213896998597,
+        "NC_032092.1:637036-637544": -0.010919213896998597,
+        "NC_032092.1:673854-674235": -0.01100287898564873,
+        "NC_032092.1:680368-680749": -0.01100287898564873,
+        "NC_032092.1:1060887-1061404": -0.010919213896998597,
+        "NC_032092.1:1178538-1179047": -0.010919213896998597,
+        "NC_032092.1:1193788-1193984": -0.010919213896998597,
+        "NC_032092.1:1262532-1262723": -0.010922716511700473,
+        "NC_032092.1:1315320-1315692": -0.010919213896998597,
+        "NC_032092.1:1405637-1405961": -0.010926217679040902,
+        "NC_032093.1:2259-2534": -0.010919213896998597,
+        "NC_032093.1:167362-167556": -0.010919213896998597,
+        "NC_032093.1:306589-306837": -0.010919213896998597,
+        "NC_032093.1:360262-360732": -0.010950685399553035,
+        "NC_032093.1:500672-501142": -0.010922716511700473,
+        "NC_032093.1:534777-535088": -0.010922716511700473,
+        "NC_032093.1:641115-641313": -0.010919213896998597,
+        "NC_032093.1:728878-729070": -0.010957663201590494,
+        "NC_032093.1:812440-812708": -0.010919213896998597,
+        "NC_032093.1:1171697-1171945": -0.010926217679040902,
+        "NC_032094.1:5901-6176": -0.010926217679040902,
+        "NC_032094.1:240312-240819": -0.010964635249926004,
+        "NC_032094.1:244865-245372": -0.010964635249926004,
+        "NC_032094.1:325447-325956": -0.010926217679040902,
+        "NC_032094.1:556992-557501": -0.010919213896998597,
+        "NC_032094.1:780279-780963": -0.01092971739991682,
+        "NC_032094.1:888470-888978": -0.010936712505859193,
+        "NC_032094.1:1027904-1028066": -0.010919213896998597,
+        "NC_032094.1:1028226-1028505": -0.010919213896998597,
+        "NC_032094.1:1032199-1032389": -0.010919213896998597,
+        "NC_032095.1:256948-257318": -0.011139741904055495,
+        "NC_032095.1:521428-521898": -0.010985516943798079,
+        "NC_032095.1:528451-528921": -0.010985516943798079,
+        "NC_032095.1:553909-554189": -0.010950685399553035,
+        "NC_032095.1:560049-560329": -0.010950685399553035,
+        "NC_032095.1:608191-608466": -0.010919213896998597,
+        "NC_032095.1:674418-674888": -0.011125910879222656,
+        "NC_032095.1:755982-756190": -0.010922716511700473,
+        "NC_032095.1:779110-779580": -0.010922716511700473,
+        "NC_032095.1:835101-835881": -0.011139741904055495,
+        "NC_032095.1:942474-942855": -0.010933215675224432,
+        "NC_032096.1:210577-211047": -0.010961149944526117,
+        "NC_032096.1:215253-215723": -0.010961149944526117,
+        "NC_032096.1:418978-419257": -0.010919213896998597,
+        "NC_032096.1:420341-420720": -0.010919213896998597,
+        "NC_032096.1:426949-427334": -0.010919213896998597,
+        "NC_032096.1:440333-440612": -0.010919213896998597,
+        "NC_032096.1:543914-544161": -0.010919213896998597,
+        "NC_032096.1:625675-626183": -0.010926217679040902,
+        "NC_032096.1:646297-646628": -0.010926217679040902,
+        "NC_032096.1:961439-961827": -0.010919213896998597,
+        "NC_032096.1:1097805-1098313": -0.010943701836688299,
+        "NC_032096.1:1109239-1110019": -0.010922716511700473,
+        "NC_032096.1:1474213-1474683": -0.011143196090414222,
+        "NC_032096.1:1611104-1611635": -0.010919213896998597,
+        "NC_032096.1:1924074-1924545": -0.01092971739991682,
+        "NC_032096.1:1939418-1939682": -0.01092971739991682,
+        "NC_032096.1:1947151-1947431": -0.01092971739991682,
+        "NC_032096.1:1967923-1968641": -0.010926217679040902,
+        "NC_032096.1:1970974-1971482": -0.010926217679040902,
+        "NC_032096.1:1998694-1999081": -0.010926217679040902,
+        "NC_032096.1:2035070-2035355": -0.011139741904055495,
+        "NC_032096.1:2103235-2103766": -0.013192880701463253,
+        "NC_032096.1:2150190-2150471": -0.012779486737015133,
+        "NC_032096.1:2154103-2154302": -0.012779486737015133,
+        "NC_032096.1:2154426-2154758": -0.012779486737015133,
+        "NC_032096.1:2169122-2169458": -0.012779486737015133,
+        "NC_032096.1:2182160-2182630": -0.012779486737015133,
+        "NC_032096.1:2243531-2243920": -0.013192880701463253
+      },
+      "min": -0.013192880701463253,
+      "max": -0.010919213896998597
+    },
+    "mge": {
+      "observed": -0.005065645249310396,
+      "by_omitted_instance": {
+        "NC_032089.1:42184-46165": -0.003891645336813493,
+        "NC_032089.1:3181662-3185887": -0.003159038706320956,
+        "NC_032090.1:332955-334120": -0.0029820893138472054,
+        "NC_032090.1:1665084-1669626": -0.0034472326361333835,
+        "NC_032091.1:1585155-1587102": -0.023390252579153326,
+        "NC_032092.1:673854-680749": -0.004159483348384094,
+        "NC_032094.1:240312-245372": -0.0035602242505414286,
+        "NC_032095.1:521428-528921": -0.003891645336813493,
+        "NC_032095.1:553909-560329": -0.003332945988895445,
+        "NC_032096.1:210577-215723": -0.00350388894278969,
+        "NC_032096.1:646297-647253": -0.002922416321843386,
+        "NC_032096.1:1128992-1134753": -0.0028623933416166703
+      },
+      "min": -0.023390252579153326,
+      "max": -0.0028623933416166703
+    },
+    "subtelomere_50kb": {
+      "observed": 0.03219713056830838,
+      "by_omitted_instance": {
+        "NC_032089.1:0-50000": 0.03351137422679702,
+        "NC_032089.1:3138341-3188341": 0.03578547143760309,
+        "NC_032090.1:0-50000": 0.034647438898773295,
+        "NC_032090.1:2181883-2231883": 0.03617749914089412,
+        "NC_032091.1:0-50000": 0.03422338151775167,
+        "NC_032091.1:1749298-1799298": 0.02537583160849578,
+        "NC_032092.1:0-50000": 0.034647438898773295,
+        "NC_032092.1:1553259-1603259": 0.036870084482059,
+        "NC_032093.1:0-50000": 0.034647438898773295,
+        "NC_032093.1:1140845-1190845": 0.037202288322335395,
+        "NC_032094.1:0-50000": 0.03452561173497058,
+        "NC_032094.1:983292-1033292": 0.036870084482059,
+        "NC_032095.1:0-50000": 0.02691263226893904,
+        "NC_032095.1:899511-949511": 0.02668832415115179,
+        "NC_032096.1:0-50000": 0.034647438898773295,
+        "NC_032096.1:2236237-2286237": 0.0118437795580436
+      },
+      "min": 0.0118437795580436,
+      "max": 0.037202288322335395
+    }
+  },
+  "jackknife": {
+    "any_annotated_feature": {
+      "by_dropped_contig": {
+        "NC_032089.1": 0.344060621999882,
+        "NC_032090.1": 0.4166535319220728,
+        "NC_032091.1": 0.268380579150997,
+        "NC_032092.1": 0.360357093971545,
+        "NC_032093.1": 0.34654462951617476,
+        "NC_032094.1": 0.36491114837803246,
+        "NC_032095.1": 0.376906902942689,
+        "NC_032096.1": 0.18295283436121565
+      },
+      "min": 0.18295283436121565,
+      "max": 0.4166535319220728
+    },
+    "centromere": {
+      "by_dropped_contig": {
+        "NC_032089.1": 0.0,
+        "NC_032090.1": 0.0,
+        "NC_032091.1": 0.0,
+        "NC_032092.1": 0.0,
+        "NC_032093.1": 0.0,
+        "NC_032094.1": 0.0,
+        "NC_032095.1": 0.0,
+        "NC_032096.1": 0.0
+      },
+      "min": 0.0,
+      "max": 0.0
+    },
+    "ltr": {
+      "by_dropped_contig": {
+        "NC_032089.1": 0.3301640589238255,
+        "NC_032090.1": 0.4037324993979734,
+        "NC_032091.1": 0.3192698825266148,
+        "NC_032092.1": 0.3427836985455742,
+        "NC_032093.1": 0.33273886551130016,
+        "NC_032094.1": 0.35098682784019986,
+        "NC_032095.1": 0.35928312011828184,
+        "NC_032096.1": 0.10946225069023122
+      },
+      "min": 0.10946225069023122,
+      "max": 0.4037324993979734
+    },
+    "major_repeat_sequence": {
+      "by_dropped_contig": {
+        "NC_032089.1": 0.0,
+        "NC_032090.1": 0.0,
+        "NC_032091.1": 0.0,
+        "NC_032092.1": 0.0,
+        "NC_032093.1": 0.0,
+        "NC_032094.1": 0.0,
+        "NC_032095.1": 0.0,
+        "NC_032096.1": 0.0
+      },
+      "min": 0.0,
+      "max": 0.0
+    },
+    "mappability_suspect": {
+      "by_dropped_contig": {
+        "NC_032089.1": 3.2857142857142856,
+        "NC_032090.1": 3.2857142857142856,
+        "NC_032091.1": 3.2857142857142856,
+        "NC_032092.1": 3.2857142857142856,
+        "NC_032093.1": 3.2857142857142856,
+        "NC_032094.1": 3.2857142857142856,
+        "NC_032095.1": 3.2857142857142856,
+        "NC_032096.1": null
+      },
+      "min": 3.2857142857142856,
+      "max": 3.2857142857142856
+    },
+    "mge": {
+      "by_dropped_contig": {
+        "NC_032089.1": 0.5375432345994656,
+        "NC_032090.1": 0.6510374605559821,
+        "NC_032091.1": 0.0,
+        "NC_032092.1": 0.5461617499057382,
+        "NC_032093.1": 0.5286626400511841,
+        "NC_032094.1": 0.571850650726631,
+        "NC_032095.1": 0.6346079624108554,
+        "NC_032096.1": 0.8068475108299302
+      },
+      "min": 0.0,
+      "max": 0.8068475108299302
+    },
+    "subtelomere_50kb": {
+      "by_dropped_contig": {
+        "NC_032089.1": 1.4729358058865343,
+        "NC_032090.1": 1.7193222079704003,
+        "NC_032091.1": 1.638366568862936,
+        "NC_032092.1": 1.533912715360428,
+        "NC_032093.1": 1.5076334190917111,
+        "NC_032094.1": 1.6595391458871247,
+        "NC_032095.1": 1.0108593735600326,
+        "NC_032096.1": 1.07554554688192
+      },
+      "min": 1.0108593735600326,
+      "max": 1.7193222079704003
+    }
+  },
+  "feature_instances": {
+    "centromere": [
+      {
+        "contig": "NC_032089.1",
+        "start": 1562956,
+        "end": 1565886,
+        "names": [
+          "CEN1"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1927152,
+        "end": 1930112,
+        "names": [
+          "CEN2"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 823239,
+        "end": 826388,
+        "names": [
+          "CEN3"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 992472,
+        "end": 996110,
+        "names": [
+          "CEN4"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 468679,
+        "end": 471709,
+        "names": [
+          "CEN5"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 979800,
+        "end": 983554,
+        "names": [
+          "CEN6"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 425805,
+        "end": 428706,
+        "names": [
+          "CEN7"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1743086,
+        "end": 1747506,
+        "names": [
+          "CENR"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      }
+    ],
+    "major_repeat_sequence": [
+      {
+        "contig": "NC_032089.1",
+        "start": 1680753,
+        "end": 1695375,
+        "names": [
+          "HOK-1",
+          "MRS-1",
+          "Ca3-1",
+          "RPS-1",
+          "RB2-1"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 2141569,
+        "end": 2155565,
+        "names": [
+          "HOK-2",
+          "MRS-2",
+          "Ca3-2",
+          "RPS-2",
+          "RB2-2"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 84,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 888801,
+        "end": 890999,
+        "names": [
+          "RB2-3"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 847362,
+        "end": 851103,
+        "names": [
+          "RB2-4a"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 77,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1194458,
+        "end": 1208712,
+        "names": [
+          "HOK-4",
+          "MRS-4",
+          "Ca3-4",
+          "RPS-4",
+          "RB2-4"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 84,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 371304,
+        "end": 373069,
+        "names": [
+          "RB2-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 723050,
+        "end": 730604,
+        "names": [
+          "HOK-5",
+          "MRS-5",
+          "Ca3-5",
+          "RB2-5"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 31,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 860519,
+        "end": 875163,
+        "names": [
+          "RB2-6",
+          "MRS-6",
+          "RPS-6",
+          "HOK-6",
+          "Ca3-6"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 37,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 228341,
+        "end": 242081,
+        "names": [
+          "RB2-7a",
+          "MRS-7a",
+          "RPS-7a",
+          "HOK-7a",
+          "Ca3-7b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 575230,
+        "end": 589521,
+        "names": [
+          "HOK-7b",
+          "MRS-7b",
+          "Ca3-7a",
+          "RPS-7b",
+          "RB2-7b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1346413,
+        "end": 1360331,
+        "names": [
+          "RB2-R",
+          "MRS-R",
+          "RPS-R",
+          "HOK-R",
+          "Ca3-R"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 81,
+        "loh": 0,
+        "loh_rate": 0.0
+      }
+    ],
+    "ltr": [
+      {
+        "contig": "NC_032089.1",
+        "start": 42184,
+        "end": 42535,
+        "names": [
+          "beta-1b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 45877,
+        "end": 46165,
+        "names": [
+          "beta-1c"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 222174,
+        "end": 222644,
+        "names": [
+          "eta-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 248196,
+        "end": 248443,
+        "names": [
+          "iota-1b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 277079,
+        "end": 277390,
+        "names": [
+          "vau-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 280114,
+        "end": 280310,
+        "names": [
+          "phi-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 403855,
+        "end": 404243,
+        "names": [
+          "alpha-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 536618,
+        "end": 537011,
+        "names": [
+          "beta-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 804910,
+        "end": 805357,
+        "names": [
+          "kereru-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1021252,
+        "end": 1021532,
+        "names": [
+          "kappa-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1054896,
+        "end": 1055176,
+        "names": [
+          "gamma-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1292107,
+        "end": 1292383,
+        "names": [
+          "rho-1b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1305352,
+        "end": 1305538,
+        "names": [
+          "chi-1b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 37,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1807940,
+        "end": 1808139,
+        "names": [
+          "tui-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1815155,
+        "end": 1815435,
+        "names": [
+          "pi-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 1902361,
+        "end": 1902868,
+        "names": [
+          "moa-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 2516254,
+        "end": 2516502,
+        "names": [
+          "iota-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 2590634,
+        "end": 2591142,
+        "names": [
+          "zeta-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 2886988,
+        "end": 2887196,
+        "names": [
+          "koppa-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 2910582,
+        "end": 2910867,
+        "names": [
+          "tara-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3098829,
+        "end": 3099021,
+        "names": [
+          "chi-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3178193,
+        "end": 3178575,
+        "names": [
+          "san-1a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 36,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3186763,
+        "end": 3187306,
+        "names": [
+          "rho-1a",
+          "gamma-1c"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 36,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3187382,
+        "end": 3187662,
+        "names": [
+          "gamma-1b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 36,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 4610,
+        "end": 4885,
+        "names": [
+          "rho-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 177043,
+        "end": 177321,
+        "names": [
+          "toroa-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 216653,
+        "end": 216847,
+        "names": [
+          "phi-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 654848,
+        "end": 655318,
+        "names": [
+          "psi-2b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 734773,
+        "end": 735140,
+        "names": [
+          "theta-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 969234,
+        "end": 969484,
+        "names": [
+          "iota-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 37,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1012282,
+        "end": 1012752,
+        "names": [
+          "psi-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1024057,
+        "end": 1024452,
+        "names": [
+          "beta-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1301938,
+        "end": 1302134,
+        "names": [
+          "phi-2b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1333265,
+        "end": 1333550,
+        "names": [
+          "tara-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1416765,
+        "end": 1417044,
+        "names": [
+          "pi-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1442304,
+        "end": 1442585,
+        "names": [
+          "gamma-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1459172,
+        "end": 1459492,
+        "names": [
+          "sampi-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1665115,
+        "end": 1665397,
+        "names": [
+          "nu-2b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 31,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1669344,
+        "end": 1669626,
+        "names": [
+          "nu-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 31,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1859863,
+        "end": 1860028,
+        "names": [
+          "weka-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 20,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1886825,
+        "end": 1887213,
+        "names": [
+          "alpha-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 20,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1929400,
+        "end": 1929880,
+        "names": [
+          "epsilon-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 2168466,
+        "end": 2168889,
+        "names": [
+          "zeta-2a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 2168946,
+        "end": 2169210,
+        "names": [
+          "upsilon-a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 14097,
+        "end": 14372,
+        "names": [
+          "rho-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 14552,
+        "end": 14751,
+        "names": [
+          "tui-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 295754,
+        "end": 295881,
+        "names": [
+          "huia-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 359520,
+        "end": 359831,
+        "names": [
+          "vau-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 521442,
+        "end": 521719,
+        "names": [
+          "rho-3c"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 34,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 822166,
+        "end": 822666,
+        "names": [
+          "zeta-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1157877,
+        "end": 1158196,
+        "names": [
+          "sampi-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 36,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1272916,
+        "end": 1273124,
+        "names": [
+          "koppa-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 1,
+        "loh_rate": 0.02631578947368421
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1646853,
+        "end": 1647384,
+        "names": [
+          "kahu-3a"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 39,
+        "loh": 3,
+        "loh_rate": 0.07692307692307693
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1787497,
+        "end": 1787772,
+        "names": [
+          "rho-3b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 207524,
+        "end": 207772,
+        "names": [
+          "iota-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 319300,
+        "end": 319633,
+        "names": [
+          "sampi-4b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 357462,
+        "end": 357827,
+        "names": [
+          "theta-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 464035,
+        "end": 464356,
+        "names": [
+          "upsilon-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 585745,
+        "end": 586225,
+        "names": [
+          "epsilon-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 637036,
+        "end": 637544,
+        "names": [
+          "zeta-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 673854,
+        "end": 674235,
+        "names": [
+          "san-4b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 18,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 680368,
+        "end": 680749,
+        "names": [
+          "san-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 18,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1060887,
+        "end": 1061404,
+        "names": [
+          "lambda-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1178538,
+        "end": 1179047,
+        "names": [
+          "zeta-4b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1193788,
+        "end": 1193984,
+        "names": [
+          "phi-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1262532,
+        "end": 1262723,
+        "names": [
+          "chi-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1315320,
+        "end": 1315692,
+        "names": [
+          "theta-4b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1405637,
+        "end": 1405961,
+        "names": [
+          "sampi-4a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 2259,
+        "end": 2534,
+        "names": [
+          "rho-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 167362,
+        "end": 167556,
+        "names": [
+          "chi-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 306589,
+        "end": 306837,
+        "names": [
+          "iota-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 360262,
+        "end": 360732,
+        "names": [
+          "eta-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 500672,
+        "end": 501142,
+        "names": [
+          "psi-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 534777,
+        "end": 535088,
+        "names": [
+          "vau-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 641115,
+        "end": 641313,
+        "names": [
+          "phi-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 728878,
+        "end": 729070,
+        "names": [
+          "chi-5b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 31,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 812440,
+        "end": 812708,
+        "names": [
+          "omicron-5a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 1171697,
+        "end": 1171945,
+        "names": [
+          "iota-5b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 5901,
+        "end": 6176,
+        "names": [
+          "rho-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 240312,
+        "end": 240819,
+        "names": [
+          "moa-6b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 29,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 244865,
+        "end": 245372,
+        "names": [
+          "moa-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 29,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 325447,
+        "end": 325956,
+        "names": [
+          "zeta-6b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 556992,
+        "end": 557501,
+        "names": [
+          "episemon-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 780279,
+        "end": 780963,
+        "names": [
+          "omega-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 888470,
+        "end": 888978,
+        "names": [
+          "zeta-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 37,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 1027904,
+        "end": 1028066,
+        "names": [
+          "weka-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 1028226,
+        "end": 1028505,
+        "names": [
+          "kappa-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 1032199,
+        "end": 1032389,
+        "names": [
+          "chi-6a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 256948,
+        "end": 257318,
+        "names": [
+          "theta-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 1,
+        "loh_rate": 0.02631578947368421
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 521428,
+        "end": 521898,
+        "names": [
+          "eta-7b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 528451,
+        "end": 528921,
+        "names": [
+          "eta-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 553909,
+        "end": 554189,
+        "names": [
+          "gamma-7b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 560049,
+        "end": 560329,
+        "names": [
+          "gamma-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 608191,
+        "end": 608466,
+        "names": [
+          "rho-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 674418,
+        "end": 674888,
+        "names": [
+          "psi-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 1,
+        "loh_rate": 0.023809523809523808
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 755982,
+        "end": 756190,
+        "names": [
+          "koppa-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 779110,
+        "end": 779580,
+        "names": [
+          "psi-7b"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 835101,
+        "end": 835881,
+        "names": [
+          "mu-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 1,
+        "loh_rate": 0.02631578947368421
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 942474,
+        "end": 942855,
+        "names": [
+          "san-7a"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 210577,
+        "end": 211047,
+        "names": [
+          "psi-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 30,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 215253,
+        "end": 215723,
+        "names": [
+          "psi-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 30,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 418978,
+        "end": 419257,
+        "names": [
+          "nu-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 420341,
+        "end": 420720,
+        "names": [
+          "xi-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 426949,
+        "end": 427334,
+        "names": [
+          "alpha-Rc"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 440333,
+        "end": 440612,
+        "names": [
+          "nu-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 543914,
+        "end": 544161,
+        "names": [
+          "iota-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 625675,
+        "end": 626183,
+        "names": [
+          "zeta-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 646297,
+        "end": 646628,
+        "names": [
+          "whio-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 961439,
+        "end": 961827,
+        "names": [
+          "alpha-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1097805,
+        "end": 1098313,
+        "names": [
+          "zeta-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1109239,
+        "end": 1110019,
+        "names": [
+          "mu-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1474213,
+        "end": 1474683,
+        "names": [
+          "psi-Rd"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 37,
+        "loh": 1,
+        "loh_rate": 0.02702702702702703
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1611104,
+        "end": 1611635,
+        "names": [
+          "kahu-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1924074,
+        "end": 1924545,
+        "names": [
+          "eta-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1939418,
+        "end": 1939682,
+        "names": [
+          "upsilon-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1947151,
+        "end": 1947431,
+        "names": [
+          "pi-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1967923,
+        "end": 1968641,
+        "names": [
+          "pi-Rb",
+          "psi-Rc"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1970974,
+        "end": 1971482,
+        "names": [
+          "zeta-Rc"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1998694,
+        "end": 1999081,
+        "names": [
+          "xi-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2035070,
+        "end": 2035355,
+        "names": [
+          "tara-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 38,
+        "loh": 1,
+        "loh_rate": 0.02631578947368421
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2103235,
+        "end": 2103766,
+        "names": [
+          "kahu-Rb"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 11,
+        "loh_rate": 0.2619047619047619
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2150190,
+        "end": 2150471,
+        "names": [
+          "gamma-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 9,
+        "loh_rate": 0.21428571428571427
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2154103,
+        "end": 2154302,
+        "names": [
+          "tui-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 9,
+        "loh_rate": 0.21428571428571427
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2154426,
+        "end": 2154758,
+        "names": [
+          "theta-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 9,
+        "loh_rate": 0.21428571428571427
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2169122,
+        "end": 2169458,
+        "names": [
+          "titi-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 9,
+        "loh_rate": 0.21428571428571427
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2182160,
+        "end": 2182630,
+        "names": [
+          "eta-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 9,
+        "loh_rate": 0.21428571428571427
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2243531,
+        "end": 2243920,
+        "names": [
+          "alpha-Ra"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 11,
+        "loh_rate": 0.2619047619047619
+      }
+    ],
+    "mge": [
+      {
+        "contig": "NC_032089.1",
+        "start": 42184,
+        "end": 46165,
+        "names": [
+          "Tca8-1"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3181662,
+        "end": 3185887,
+        "names": [
+          "Zorro2-1"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 36,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 332955,
+        "end": 334120,
+        "names": [
+          "Tca16-2"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 39,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 1665084,
+        "end": 1669626,
+        "names": [
+          "Tca3-2"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 31,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1585155,
+        "end": 1587102,
+        "names": [
+          "Tca17-3"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 39,
+        "loh": 7,
+        "loh_rate": 0.1794871794871795
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 673854,
+        "end": 680749,
+        "names": [
+          "Tca4-4"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 18,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 240312,
+        "end": 245372,
+        "names": [
+          "Tca13-6"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 29,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 521428,
+        "end": 528921,
+        "names": [
+          "Tca11-7"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 553909,
+        "end": 560329,
+        "names": [
+          "Tca2-7"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 33,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 210577,
+        "end": 215723,
+        "names": [
+          "Tca9-R"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 30,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 646297,
+        "end": 647253,
+        "names": [
+          "Tca12-R"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 1128992,
+        "end": 1134753,
+        "names": [
+          "Zorro3-R"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 41,
+        "loh": 0,
+        "loh_rate": 0.0
+      }
+    ],
+    "subtelomere_50kb": [
+      {
+        "contig": "NC_032089.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 23,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032089.1",
+        "start": 3138341,
+        "end": 3188341,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 78,
+        "loh": 1,
+        "loh_rate": 0.01282051282051282
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032090.1",
+        "start": 2181883,
+        "end": 2231883,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 84,
+        "loh": 1,
+        "loh_rate": 0.011904761904761904
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 35,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032091.1",
+        "start": 1749298,
+        "end": 1799298,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 1,
+        "assessed": 77,
+        "loh": 10,
+        "loh_rate": 0.12987012987012986
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032092.1",
+        "start": 1553259,
+        "end": 1603259,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 77,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032093.1",
+        "start": 1140845,
+        "end": 1190845,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 82,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 40,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032094.1",
+        "start": 983292,
+        "end": 1033292,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 0,
+        "assessed": 77,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 1,
+        "assessed": 42,
+        "loh": 7,
+        "loh_rate": 0.16666666666666666
+      },
+      {
+        "contig": "NC_032095.1",
+        "start": 899511,
+        "end": 949511,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 1,
+        "assessed": 80,
+        "loh": 9,
+        "loh_rate": 0.1125
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 0,
+        "end": 50000,
+        "names": [
+          "left"
+        ],
+        "windows": 1,
+        "polymorphic": 0,
+        "assessed": 42,
+        "loh": 0,
+        "loh_rate": 0.0
+      },
+      {
+        "contig": "NC_032096.1",
+        "start": 2236237,
+        "end": 2286237,
+        "names": [
+          "right"
+        ],
+        "windows": 2,
+        "polymorphic": 2,
+        "assessed": 84,
+        "loh": 22,
+        "loh_rate": 0.2619047619047619
+      }
+    ]
+  },
+  "covariates": {
+    "any_annotated_feature": {
+      "inside": {
+        "gc_fraction": 0.3333672801577316,
+        "unique_kmer_fraction": 0.9592107214294436,
+        "het_per_kb_covered": 5.996602165572775,
+        "hom_per_kb_covered": 2.2275117692431903,
+        "mean_covered_fraction": 0.9837662118584772
+      },
+      "outside": {
+        "gc_fraction": 0.3361796518061192,
+        "unique_kmer_fraction": 0.9846512962112985,
+        "het_per_kb_covered": 5.4649243409017085,
+        "hom_per_kb_covered": 2.2142139400038583,
+        "mean_covered_fraction": 0.9891248533345768
+      },
+      "windows_inside": 109,
+      "windows_outside": 179
+    },
+    "centromere": {
+      "inside": {
+        "gc_fraction": 0.35023255015763105,
+        "unique_kmer_fraction": 0.9805834736101313,
+        "het_per_kb_covered": 6.566432449356985,
+        "hom_per_kb_covered": 2.3375238596557506,
+        "mean_covered_fraction": 0.9896514979674796
+      },
+      "outside": {
+        "gc_fraction": 0.334683324318668,
+        "unique_kmer_fraction": 0.9748638673883956,
+        "het_per_kb_covered": 5.6328229578984566,
+        "hom_per_kb_covered": 2.2156475765219077,
+        "mean_covered_fraction": 0.9870237637704408
+      },
+      "windows_inside": 8,
+      "windows_outside": 280
+    },
+    "ltr": {
+      "inside": {
+        "gc_fraction": 0.3336008585867599,
+        "unique_kmer_fraction": 0.9644916090496692,
+        "het_per_kb_covered": 5.690511211788336,
+        "hom_per_kb_covered": 2.2145950532563083,
+        "mean_covered_fraction": 0.9839909891800724
+      },
+      "outside": {
+        "gc_fraction": 0.3358260827576845,
+        "unique_kmer_fraction": 0.9799659317605215,
+        "het_per_kb_covered": 5.64511171963338,
+        "hom_per_kb_covered": 2.221046613555443,
+        "mean_covered_fraction": 0.9885545654841663
+      },
+      "windows_inside": 92,
+      "windows_outside": 196
+    },
+    "major_repeat_sequence": {
+      "inside": {
+        "gc_fraction": 0.32380233728134056,
+        "unique_kmer_fraction": 0.8840499950848695,
+        "het_per_kb_covered": 8.734887567698163,
+        "hom_per_kb_covered": 2.1440462226156773,
+        "mean_covered_fraction": 0.9770816168461974
+      },
+      "outside": {
+        "gc_fraction": 0.3357368357189303,
+        "unique_kmer_fraction": 0.9800212481002151,
+        "het_per_kb_covered": 5.498786934502406,
+        "hom_per_kb_covered": 2.222977181903929,
+        "mean_covered_fraction": 0.9876470387793784
+      },
+      "windows_inside": 15,
+      "windows_outside": 273
+    },
+    "mappability_suspect": {
+      "inside": {
+        "gc_fraction": 0.3448001712084263,
+        "unique_kmer_fraction": 0.9833521465600635,
+        "het_per_kb_covered": 0.14316314965934177,
+        "hom_per_kb_covered": 1.0869308243249514,
+        "mean_covered_fraction": 0.9914727105668459
+      },
+      "outside": {
+        "gc_fraction": 0.3348739858079327,
+        "unique_kmer_fraction": 0.9748152513584033,
+        "het_per_kb_covered": 5.79502114829883,
+        "hom_per_kb_covered": 2.24698105888675,
+        "mean_covered_fraction": 0.9869877468522967
+      },
+      "windows_inside": 7,
+      "windows_outside": 281
+    },
+    "mge": {
+      "inside": {
+        "gc_fraction": 0.33267166766520845,
+        "unique_kmer_fraction": 0.9473040232735886,
+        "het_per_kb_covered": 6.664773549616785,
+        "hom_per_kb_covered": 2.154658953983702,
+        "mean_covered_fraction": 0.9835026409095716
+      },
+      "outside": {
+        "gc_fraction": 0.33522148984965794,
+        "unique_kmer_fraction": 0.9762279071679301,
+        "het_per_kb_covered": 5.62550802340717,
+        "hom_per_kb_covered": 2.2212155458723917,
+        "mean_covered_fraction": 0.9872530222773492
+      },
+      "windows_inside": 12,
+      "windows_outside": 276
+    },
+    "subtelomere_50kb": {
+      "inside": {
+        "gc_fraction": 0.38428166598292446,
+        "unique_kmer_fraction": 0.9096363178804431,
+        "het_per_kb_covered": 3.782309241205941,
+        "hom_per_kb_covered": 2.1334719231190062,
+        "mean_covered_fraction": 0.9804894017588842
+      },
+      "outside": {
+        "gc_fraction": 0.3306455728291587,
+        "unique_kmer_fraction": 0.9809669660170499,
+        "het_per_kb_covered": 5.808628764029929,
+        "hom_per_kb_covered": 2.22589189413553,
+        "mean_covered_fraction": 0.9876974249895836
+      },
+      "windows_inside": 24,
+      "windows_outside": 264
+    }
+  },
+  "by_contig": {
+    "NC_032089.1": {
+      "windows": 64,
+      "polymorphic": 1,
+      "loh_rate": 0.005397070161912105,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 1,
+      "ltr_windows": 18,
+      "mge_windows": 2,
+      "any_annotated_feature_windows": 20,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032090.1": {
+      "windows": 45,
+      "polymorphic": 8,
+      "loh_rate": 0.020959735245449532,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 2,
+      "ltr_windows": 14,
+      "mge_windows": 2,
+      "any_annotated_feature_windows": 16,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032091.1": {
+      "windows": 36,
+      "polymorphic": 12,
+      "loh_rate": 0.06643835616438357,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 1,
+      "ltr_windows": 9,
+      "mge_windows": 1,
+      "any_annotated_feature_windows": 11,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032092.1": {
+      "windows": 33,
+      "polymorphic": 2,
+      "loh_rate": 0.00450112528132033,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 4,
+      "ltr_windows": 12,
+      "mge_windows": 1,
+      "any_annotated_feature_windows": 16,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032093.1": {
+      "windows": 24,
+      "polymorphic": 1,
+      "loh_rate": 0.004140786749482402,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 2,
+      "ltr_windows": 9,
+      "mge_windows": 0,
+      "any_annotated_feature_windows": 10,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032094.1": {
+      "windows": 21,
+      "polymorphic": 3,
+      "loh_rate": 0.013079667063020214,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 1,
+      "ltr_windows": 7,
+      "mge_windows": 1,
+      "any_annotated_feature_windows": 8,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032095.1": {
+      "windows": 19,
+      "polymorphic": 3,
+      "loh_rate": 0.03753351206434316,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 2,
+      "ltr_windows": 8,
+      "mge_windows": 2,
+      "any_annotated_feature_windows": 10,
+      "mappability_suspect_windows": 0,
+      "subtelomere_50kb_windows": 3
+    },
+    "NC_032096.1": {
+      "windows": 46,
+      "polymorphic": 10,
+      "loh_rate": 0.03844100373731981,
+      "centromere_windows": 1,
+      "major_repeat_sequence_windows": 2,
+      "ltr_windows": 15,
+      "mge_windows": 3,
+      "any_annotated_feature_windows": 18,
+      "mappability_suspect_windows": 7,
+      "subtelomere_50kb_windows": 3
+    }
+  }
+}

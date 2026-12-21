@@ -763,7 +763,11 @@ against 5.8 outside, lower but not the near-absence (0.1 against 5.8)
 of the rDNA arm. And the LOH tracts near chromosome ends are longer than
 interior ones (median 20 kb against 10 kb; 4.6% of them at least 100 kb
 against 1.75%), which points to a larger-scale event - whole-arm loss or
-break-induced replication - rather than local point LOH.
+break-induced replication - rather than local point LOH. Re-binning the atlas to 20 and 50 kb leaves every
+direction unchanged (MRS coincidence 0.00 at both sizes; subtelomeric
+burden +9.2 and +3.2 pp). At 20 kb both survive the matched null (Holm
+p = 0.007 and 0.004); at 50 kb the classes shrink to a handful of
+windows and nothing there is significant.
 
 Two sequence associations frame the reading: LOH rate rises with
 unique-20-mer fraction (rho 0.37) and with GC (0.29), both at the
