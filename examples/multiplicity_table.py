@@ -34,6 +34,10 @@ NON_TEST_HEADINGS = {
 
 #: (keyword, family, correction) -- first match wins, ordered most specific first.
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.21 registers one directional prediction tested across feature
+    # classes; Holm within that family, as the script applies it.
+    ("v1.21", "C. tropicalis telomere-proximal LOH",
+     "single registered prediction; Holm across its classes"),
     # v1.20 registers a design sensitivity, not a hypothesis: it adds no
     # test to any family and so takes no correction. It is listed because
     # this table is an inventory of every plan section, and a section

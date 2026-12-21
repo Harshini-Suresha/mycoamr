@@ -220,22 +220,52 @@ def union_mask(
     return union
 
 
-def contig_end_intervals(fasta_path: Path, flank: int) -> dict[str, list[tuple[int, int]]]:
+def contig_end_intervals(
+    fasta_path: Path,
+    flank: int,
+    terminal_ends: dict[str, set[str]] | None = None,
+) -> dict[str, list[tuple[int, int]]]:
     """First and last ``flank`` bp of each contig as merged half-open spans.
 
     The C. albicans assembly is chromosome-level, so a contig end is a
-    telomere and these are the subtelomeric regions.
+    telomere and these are the subtelomeric regions. When ``terminal_ends``
+    is given (contig -> {"left", "right"} sides known to be chromosome-
+    terminal), only those ends are returned and unmapped ends are excluded:
+    a scaffold end that is an assembly break is not subtelomeric.
     """
     seqs = read_fasta(fasta_path)
-    return {
-        contig: _merged(
-            [
+    out: dict[str, list[tuple[int, int]]] = {}
+    for contig, sequence in seqs.items():
+        if terminal_ends is None:
+            spans = [
                 (0, min(flank, len(sequence))),
                 (max(len(sequence) - flank, 0), len(sequence)),
             ]
-        )
-        for contig, sequence in seqs.items()
-    }
+        else:
+            allowed = terminal_ends.get(contig, set())
+            spans = []
+            if "left" in allowed:
+                spans.append((0, min(flank, len(sequence))))
+            if "right" in allowed:
+                spans.append((max(len(sequence) - flank, 0), len(sequence)))
+        if spans:
+            out[contig] = _merged(spans)
+    return out
+
+
+def read_terminal_ends(path: Path) -> dict[str, set[str]]:
+    """Contig -> sides classified ``terminal`` in the scaffold-end table."""
+    ends: dict[str, set[str]] = defaultdict(set)
+    with _open_text(path) as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        required = {"scaffold", "side", "class"}
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"{path} is missing columns: {sorted(missing)}")
+        for row in reader:
+            if row["class"].strip() == "terminal":
+                ends[row["scaffold"].strip()].add(row["side"].strip())
+    return dict(ends)
 
 
 def fasta_covariates(
@@ -1122,6 +1152,7 @@ def run(
     *,
     fasta_path: Path | None = None,
     suspects_path: Path | None = None,
+    terminal_ends_path: Path | None = None,
     permutations: int = DEFAULT_PERMUTATIONS,
     seed: int = DEFAULT_SEED,
 ) -> dict[str, Any]:
@@ -1174,7 +1205,14 @@ def run(
         inputs["fasta"] = str(fasta_path)
         inputs["fasta_sha256"] = _sha256(fasta_path)
         gc, kmer = fasta_covariates(fasta_path, recurrent)
-        ends = contig_end_intervals(fasta_path, SUBTELOMERE_FLANK_BP)
+        terminal_ends = None
+        if terminal_ends_path is not None:
+            terminal_ends = read_terminal_ends(terminal_ends_path)
+            inputs["terminal_ends"] = str(terminal_ends_path)
+            inputs["terminal_ends_sha256"] = _sha256(terminal_ends_path)
+        ends = contig_end_intervals(
+            fasta_path, SUBTELOMERE_FLANK_BP, terminal_ends
+        )
         subtelomere_class = f"subtelomere_{SUBTELOMERE_FLANK_BP // 1000}kb"
         masks[subtelomere_class] = {
             window: repeat_overlap_and_distance(window, ends)
@@ -1183,6 +1221,12 @@ def run(
         derived_classes[subtelomere_class] = (
             f"first and last {SUBTELOMERE_FLANK_BP:,} bp of each FASTA contig "
             "(telomere-proximal; derived, not annotated)"
+            if terminal_ends is None
+            else (
+                f"first and last {SUBTELOMERE_FLANK_BP:,} bp of contig ends "
+                "classified chromosome-terminal in `"
+                f"{terminal_ends_path}`"
+            )
         )
         derived_intervals[subtelomere_class] = {
             contig: [
@@ -1813,6 +1857,15 @@ def main() -> int:
     parser.add_argument("--gff", type=Path, default=Path("data/reference/calb.gff"))
     parser.add_argument("--fasta", type=Path, default=Path("data/reference/calb.fa"))
     parser.add_argument(
+        "--terminal-ends",
+        type=Path,
+        default=None,
+        help=(
+            "scaffold-end classification TSV; when given, the subtelomere "
+            "class is restricted to ends classified terminal"
+        ),
+    )
+    parser.add_argument(
         "--mappability-suspects",
         type=Path,
         default=Path("data/atlas_merged/atlas_mappability_suspect_windows.tsv"),
@@ -1842,6 +1895,7 @@ def main() -> int:
         args.gff,
         fasta_path=None if args.no_fasta else args.fasta,
         suspects_path=args.mappability_suspects,
+        terminal_ends_path=args.terminal_ends,
         permutations=args.permutations,
         seed=args.seed,
     )

@@ -22,6 +22,7 @@ from examples.atlas_feature_coincidence import (
     read_contig_lengths,
     read_feature_intervals,
     read_suspect_windows,
+    read_terminal_ends,
     read_window_sites,
     run,
     telomere_decay,
@@ -430,3 +431,19 @@ def test_leave_one_instance_out_burden(tmp_path: Path) -> None:
     # The only MRS instance covers all LOH windows, so omitting it leaves
     # nothing to compute a rate from.
     assert entry["min"] is None and entry["max"] is None
+
+
+def test_terminal_ends_restrict_the_subtelomere_class(tmp_path: Path) -> None:
+    fasta = _fixture_fasta(tmp_path)
+    table = tmp_path / "ends.tsv"
+    table.write_text(
+        "scaffold\tside\tclass\nchr1\tleft\tterminal\nchr1\tright\tinterior\n",
+        encoding="utf-8",
+    )
+    assert read_terminal_ends(table) == {"chr1": {"left"}}
+    assert contig_end_intervals(fasta, 10_000) == {
+        "chr1": [(0, 10_000), (30_000, 40_000)]
+    }
+    assert contig_end_intervals(fasta, 10_000, {"chr1": {"left"}}) == {
+        "chr1": [(0, 10_000)]
+    }

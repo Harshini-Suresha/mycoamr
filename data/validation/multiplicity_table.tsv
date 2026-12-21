@@ -25,3 +25,4 @@ C. tropicalis atlas eligibility, v1.17 — floor corrected before any fetch	v1.1
 P(no wild-type copy) predicts MIC, v1.18 — registered before the head-to-head is run	v1.18	Bridge B (P(no WT) vs binary/AF)	Holm across 2 cohort primaries
 Call-level Bridge B, v1.19 — registered for the unrun primary	v1.19	Bridge B (P(no WT) vs binary/AF)	single cohort primary; no correction
 Design sensitivity for the architecture test, v1.20 — registered before its result exists	v1.20	C. tropicalis atlas / architecture test	no hypothesis; design sensitivity reported with the primary
+Telomere-proximal LOH in C. tropicalis, v1.21 — registered before its result exists	v1.21	C. tropicalis telomere-proximal LOH	single registered prediction; Holm across its classes

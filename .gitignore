@@ -110,3 +110,7 @@ data/validation/orthogonal/*/*.gvcf.gz.tbi
 
 # macOS Finder metadata
 .DS_Store
+
+# C. tropicalis scaffold-end classification (plan v1.21): the table is the
+# fixed end classes the registration depends on.
+!data/validation/ctropicalis_scaffold_ends.tsv

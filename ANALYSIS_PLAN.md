@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.20, 2026-12-20. (v1.20 registers, before the data, the design sensitivity for the architecture test; v1.19 registers the call-level extension of
+**Version:** 1.21, 2026-12-21. (v1.21 registers, before the C. tropicalis atlas is merged, the telomere-proximal LOH prediction in that species, with the scaffold-end classification fixed before any LOH quantity is read; v1.20 registers, before the data, the design sensitivity for the architecture test; v1.19 registers the call-level extension of
 Bridge B for the C. tropicalis primary frame, before any C. tropicalis VCF
 existed; v1.18 registers the isolate-level head-to-head: does P(no
 wild-type copy) predict MIC better than a binary genotype call.
@@ -1525,6 +1525,61 @@ nominal 0.05) and it is cheap enough that there is no excuse for skipping it.
 
 **No stopping rule.** The sensitivity is computed once, on the realised
 design, when the architecture test is run.
+
+## Telomere-proximal LOH in C. tropicalis, v1.21 — registered before its result exists
+
+**Registered 2026-12-21T21:00:30Z, before the data.** The C. tropicalis atlas is still
+calling and no subtelomere statistic has been computed on any of its windows.
+
+**What motivated it, and what is post hoc about it.** The C. albicans feature analysis
+(`data/validation/atlas_feature_coincidence.md`) found LOH depleted from every annotated
+repeat class and from the MRS recombination hotspot, and elevated in the subtelomeric
+50 kb (22.1% against 9.9%, positive in all 42 isolates). That observation is post hoc,
+significant under two of three nulls, and has no independent replication: partition B
+has answered its registered questions and is spent. This is a directional prediction in a
+different species, registered in advance, so a positive result here is confirmation
+rather than a second description.
+
+**The reference problem, resolved before registration.** ASM633v3 (MYA-3404) has 24
+supercontigs with no chromosome assignment (`chromosome=Unknown` in its GFF) and no
+detectable terminal tandem repeat, so a scaffold end is not evidence of a telomere. Ends
+are classified by exact-anchor mapping to the chromosome-level C. tropicalis assembly
+GCA_049862575.1 (strain 37, seven chromosomes),
+`examples/classify_ctropicalis_ends.py`, artifact
+`data/validation/ctropicalis_scaffold_ends.{tsv,json}`. An end is *terminal* when its
+mapped position is within 100 kb of a chromosome end, *interior* otherwise, and
+*unmapped* when no unique anchor is found. The classification is fixed before any LOH
+quantity is read: 8 terminal, 15 interior and 25 unmapped ends (the terminal
+ends are NW_003020038.1:left, 055.1:left, 056.1:right, 057.1:left, 061.1:left,
+039.1:left and both ends of 041.1).
+
+**The prediction.** Over the merged 39-run C. tropicalis atlas, windows in the terminal
+50 kb of *terminal* ends will carry a higher assessed-weighted LOH rate than windows
+outside them (positive `loh_burden` in `examples/atlas_feature_coincidence.py`), and the
+LOH rate will decline with distance from the mapped chromosome terminus. The first is the
+primary; the second is descriptive.
+
+**The test, and the decision rule.**
+
+- The class is the terminal 50 kb of the 8 terminal ends only. Interior and unmapped ends
+  are excluded, not merged, because their ends are assembly breaks.
+- Primary statistic: `loh_burden` (rate inside minus rate outside). Primary null: the
+  within-contig rotation. Holm correction across the classes in that run, as the script
+  does.
+- **Confirmed**: burden > 0 and primary Holm p < 0.05.
+- **Consistent but not confirmed**: burden > 0 and both matched-null Holm p < 0.05 while
+  the primary does not reach it --- the pattern the C. albicans observation itself shows.
+  Reported with exactly that label.
+- **Contradicted**: burden <= 0. Reported in Results, not relegated to a supplement.
+- **Not evaluable**: fewer than 25 windows in the class with at least 10 assessed runs, or
+  fewer than 20 usable runs after QC. No verdict is drawn, and the thresholds are set now.
+
+**What it cannot establish.** It is a different species on a different assembly; a
+positive result localises LOH to telomere-proximal regions in one more genome and does
+not identify a mechanism. A negative result counts against a general telomere-proximal
+mechanism rather than against the C. albicans observation, which stands on its own data.
+The scaffold-end classification depends on strain 37 as a mapping reference and on the
+100-kb flank; both are fixed here and are not tuned after the result.
 
 ## Deviations
 
