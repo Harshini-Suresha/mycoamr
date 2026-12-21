@@ -7,10 +7,11 @@ tagged commit in the manuscript or cover letter until every box is ticked.
 
 The Zenodo record (doi:10.5281/zenodo.25265236) archives v0.1.0 (16 Dec
 2026) and predates the submitted analysis. At the time of writing HEAD
-(`16b964c`) is 56 commits beyond v0.1.0 — the manuscript previously said
-27 and the cover letter 48; both counts were stale the moment they were
-written, which is exactly why the freeze below cites a tag name and a SHA
-recorded at freeze time instead of a commit count.
+has grown far beyond v0.1.0 (76 at the last count, and every commit adds
+to it) — the manuscript has quoted 27, then 56, and the cover letter 48;
+each count was stale the moment it was written, which is exactly why
+neither document quotes one any more, and why the freeze below cites a
+tag name and a SHA recorded at freeze time instead.
 
 ## Blockers (as of 2026-12-20)
 

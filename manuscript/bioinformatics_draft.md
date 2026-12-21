@@ -1108,10 +1108,14 @@ Holm-adjusted 1.0: with observations in one window there is nothing
 for an enrichment test to resolve. Deciding the question needs two things we do not have together: a
 cohort carrying resistance variants in several genes at once, and an
 LOH atlas built on the same assembly as that cohort. The C. tropicalis
-cohort supplies the first and not the second, since its panel sits on
-a different reference and no C. tropicalis atlas exists, so it will
-not decide this either; the script refuses a cross-assembly pairing
-rather than reporting the empty result such a pairing produces. Both
+cohort supplies the first, and the second is now registered rather
+than absent: plan v1.16 registers a C. tropicalis LOH atlas on
+ASM633v3 --- the same assembly the cohort is called against --- with
+the architecture test's three-way decision rule fixed in advance, and
+v1.20 registers its design sensitivity before any result exists.
+That test is pending its kernels; until it reports, the question is
+undecided for this cohort too. For any pairing across assemblies the
+script refuses rather than reporting the empty result it would produce. Both
 are properties of the available data and not of the method. The result meanwhile
 remains post hoc, in a direction we did not register, with the repeat
 and mappability caveats recorded in Results. It is offered as a
