@@ -85,3 +85,27 @@ def test_all_frame_keeps_enriched_and_censored_rows(tmp_path):
 def test_join_rows_refuses_an_unknown_frame(tmp_path):
     with pytest.raises(ValueError, match="frame must be"):
         join_rows([], {}, frame="no-such-frame")
+
+
+def test_refusal_writes_nothing(tmp_path):
+    """An empty results dir exits non-zero and leaves no files behind."""
+    from examples.build_p_no_wt_input import main
+
+    empty = tmp_path / "vcf"
+    empty.mkdir()
+    manifest = _mic_table(tmp_path / "m.tsv")
+    out = tmp_path / "out.tsv"
+    calls = tmp_path / "calls.tsv"
+    with pytest.raises(SystemExit):
+        main(
+            [
+                "--results", str(empty),
+                "--manifest", str(manifest),
+                "--mic-table", str(tmp_path / "absent.tsv"),
+                "--frame", "all",
+                "--out", str(out),
+                "--calls-out", str(calls),
+            ]
+        )
+    assert not out.exists()
+    assert not calls.exists()

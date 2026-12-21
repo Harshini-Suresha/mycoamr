@@ -189,8 +189,6 @@ def calls_metrics(
     from mycoamr.databases import fungamr
     from mycoamr.model import Zygosity
 
-    records, _ = fungamr.load()
-    index = ResistanceIndex(list(records), species=species)
     vcf_paths = list(results)
     found: list[tuple[str, pathlib.Path]] = []
     with manifest.open(newline="") as handle:
@@ -199,6 +197,12 @@ def calls_metrics(
             vcf = find_vcf(vcf_paths, run) if run else None
             if vcf is not None:
                 found.append((run, vcf))
+    if not found:
+        # Refuse before loading the database or writing anything: a dry run
+        # on an empty results directory must leave no files behind.
+        return []
+    records, _ = fungamr.load()
+    index = ResistanceIndex(list(records), species=species)
     out: list[dict[str, Any]] = []
     call_rows: list[dict[str, Any]] = []
     for run, vcf in found:
