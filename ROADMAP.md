@@ -136,7 +136,7 @@ separate lists. Complete the three phases below before submission.
 
 The current source builds Python `0.1.0` wheel and sdist distributions. A
 fresh-environment install passed with 599 tests before the four held-out and
-power-sensitivity checks were added; the current tree has 929 passing tests.
+power-sensitivity checks were added; the current tree has 1,187 passing tests.
 Wheel/sdist builds, Twine, `pip check`, Ruff, mypy, R package check and
 Python/R golden-output comparison also pass locally. Hosted CI passes on the private verification branch. The
 API remains pre-release because scientific validation is incomplete. No public

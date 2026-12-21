@@ -1,11 +1,11 @@
 # Cover letter — Bioinformatics (Oxford) submission
 
-**Status:** draft. Bracketed items require the author (public URL, archive
-DOI, affiliation/contact, declarations). Do not submit with brackets
-unfilled: *Bioinformatics* requires the software to be freely available
-at a stable URL and the submitted version archived (Zenodo/Figshare/
-Software Heritage/CRAN/Bioconductor) with the URL in the Availability
-section at submission, plus a cover letter.
+**Status:** content complete. Two actions remain with the author before
+sending, because *Bioinformatics* requires the software to be freely
+available at a stable URL and the submitted version archived (Zenodo/
+Figshare/Software Heritage/CRAN/Bioconductor): make the repository public
+and archive the submitted tag, then put that DOI in the Availability
+section (procedure in `docs/SUBMISSION_FREEZE.md`).
 
 ---
 
@@ -13,8 +13,7 @@ Dear Editors,
 
 We submit “mycoamr: ploidy-aware probabilistic annotation of fungal
 antimicrobial-resistance variants” for consideration as an Original
-Paper [author to confirm article type against current guidelines;
-Application Note fallback is described in the draft].
+Paper.
 
 Fungal AMR interpretation tools are pipelines, workflows or web
 portals whose outputs collapse diploid genotypes to hard calls or
@@ -78,13 +77,15 @@ Contact: Harshini Suresha, King's College London
 harshinisuresha7@gmail.com.
 
 Declarations: no specific funding was received for this work; the
-author declares no competing interests; H.S. is the sole author
-(conceived and designed the study, developed the software, performed
-the analyses, interpreted the results, and wrote the manuscript).
-[Author to confirm KCL Read-and-Publish APC eligibility before
-submitting.]
+authors declare no competing interests. H.S. conceived and designed the
+study, developed the software, performed the analyses, interpreted the
+results, and wrote the manuscript; K.S.H. and S.K.C. contributed to the
+study design and revised the manuscript. All authors read and approved
+the final manuscript.
 
 Yours faithfully,
-Harshini Suresha
+
+Harshini Suresha (corresponding author)
 King's College London
 harshinisuresha7@gmail.com
+on behalf of all authors: Kavitha S H and Sunil K C, PES University, RR Campus

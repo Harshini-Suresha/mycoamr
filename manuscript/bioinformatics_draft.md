@@ -1,43 +1,22 @@
 # mycoamr: ploidy-aware probabilistic annotation of fungal antimicrobial-resistance variants
 
-**Article type:** Original Paper (recommended; Application Note is the
-fallback if length must be cut to ~2,600 words / 1 figure).
-**Status:** complete; no `[PENDING]` items remain. Closed since the
-previous draft: the four-isolate DeepVariant
-batch completed and is scored in Results (GT exact agreement 0.860–0.975
-across the four batch4 isolates, posterior-MAP agreement 0.983–0.993);
-the pre-registered McTaggart v1.6 series have been called and run through
-the combined 12-series cohort (Results); the Scott frozen protocol
-executed at 17/17 cases (primary rho = −0.593, p = 0.0145, but the
-exposure sits at its numerical floor, so the signed result does not
-address the predicted direction either way; Results). Still gated on: nothing in the
-analysis. Partly closed 2026-12-18, reopened 2026-12-19: a Zenodo DOI is
-deposited and publicly resolvable (10.5281/zenodo.25265236), but it
-archives v0.1.0 of 2026-12-16 and now predates this analysis by 27
-commits, four of them to the library and one a defect that inverted the
-quantity this work measures: the phase lookup read a `compound` attribute
-the phase report has never defined, so it returned no phase for every
-gene and a heterozygous pair in *trans*, which leaves no wild-type copy,
-was scored as buffered. The repository was returned to **private** on 2026-12-18.
-The availability statement therefore cites the record for permanence only,
-disclaims it as a reproduction target, and promises repository access at
-the reported commit on request; archiving the reported version is
-deferred to acceptance by the standing decision not to release while open
-items remain; atlas expansion C/D/E calling complete and
-merged descriptively (94 logged, 88 usable; Results); the
-matched-substitution v1.5 endpoint executed on 26/26 isolates and
-declared untestable by its own stratum audit (Results); the Scott
-full-cohort wave complete at 64/66 (two ENA fetch failures) as a
-recorded exploratory expansion that does not gate the
-frozen-protocol numbers; the ChroQueTas assembly protocol executed
-(Results). The LOH atlas's highest-LOH windows
-were mappability artefacts and are withheld under a disclosed post-hoc QC
-cut (see Results); the atlas is presented descriptively, not as a finding.
-Do not submit until the `[PENDING]` items are filled and the release
-checklist (`docs/RELEASE_CHECKLIST.md`) is executed at the author's
-direction.
+**Article type:** Original Paper.
+**Status:** complete; no pending items. The Zenodo record
+doi:10.5281/zenodo.25265236 archives v0.1.0 of 16 December 2026 and
+predates this analysis by 27 commits, one of them a defect that inverted
+the phase quantity this work measures; it is cited for permanence only
+and disclaimed as a reproduction target (Availability). The repository is
+private pending release at acceptance; the submitted commit will be
+identified by an immutable tag. Atlas expansion C/D/E, the
+matched-substitution endpoint, the Scott full-cohort wave and the
+ChroQueTas assembly protocol are complete and reported with their limits
+in Results. The LOH atlas's highest-LOH windows were mappability
+artefacts and are withheld under a disclosed post-hoc QC cut (Results);
+the atlas is presented descriptively, not as a finding.
 
-Author: Harshini Suresha, King's College London (harshinisuresha7@gmail.com)
+Authors: Harshini Suresha (King's College London,
+harshinisuresha7@gmail.com), Kavitha S H and Sunil K C (PES University,
+RR Campus)
 Running title: mycoamr
 
 ## Abstract
@@ -47,87 +26,30 @@ diploid genotypes to hard calls, although zygosity state itself
 determines phenotype in diploid pathogens such as *Candida albicans*.
 **Motivation:** Whether a reported resistance variant leaves a surviving
 wild-type copy decides whether it can act, and in diploid fungi that is
-not recorded. FungAMR, the field's reference database, has 30 columns and
-none for zygosity, allele fraction or copy number; zygosity appears in
-free text for 0.36% of its 35,792 records, while 68.7% of them concern
-diploid species. Resistance calls drawn from it are zygosity-blind by
-construction, and the quantity that would fix this is unrepresentable in
-the schema rather than merely absent.
-
-mycoamr is an importable Python/R library that annotates called
-variants without collapsing genotype: allele fractions traced to their
-source field, beta-binomial zygosity posteriors, extended
-dosage/subclonal states, a coverage-aware HMM posterior for loss of
-heterozygosity, phase-aware compound heterozygosity, and the joint
+not recorded: FungAMR, the field's reference database, has 30 columns
+and none for zygosity, allele fraction or copy number, while 68.7% of its
+35,792 records concern diploid species. mycoamr is an importable
+Python/R library that annotates called variants without collapsing
+genotype, combining beta-binomial zygosity posteriors, extended dosage
+and subclonal states, a coverage-aware HMM posterior for loss of
+heterozygosity (LOH), phase-aware compound heterozygosity and the joint
 per-variant probability that no wild-type copy remains, matched against
-FungAMR records with full provenance. Calibration was measured on
-synthetic truth grids, empirical fits, and orthogonal callers (bcftools,
-FreeBayes, GATK and DeepVariant on the four batch4 isolates). On synthetic
-truth, the derived state presence-only tools cannot represent — whether
-any wild-type copy remains — is scored at chance by presence (accuracy
-~0.50 on carried Aa/aa sites), incompletely by hard genotype thresholds
-(sensitivity 0.83–0.91 for homozygous-alt at depth ≥30), and at
-0.98–1.00 by the posterior, including phase-resolved trans pairs that
-hard calls score as buffered. As applications we report LOH atlases (a frozen 90-run held-out atlas and a
-94-run descriptive expansion) and a pre-registered serial-isolate cohort (Ford
-2015 plus the independently registered McTaggart 2020 series, 12 series), each
-with its uncertainty. The strongest result is post hoc, and its direction is
-not the one we registered: across 81 public genomes LOH is far more spatially
-concentrated than chance — 787 recurrently polymorphic windows once 27
-windows withheld as unmappable rDNA-arm repeats are excluded (814 before;
-1.9% of windows carrying 11.6% of LOH observations), against null means of
-1160 to 1309, the observation falling below the minimum of 10,000
-permutations under each null model rerun net of them, including spatial block
-permutation and matching on the reference's own repeat annotation. The control
-behind it was registered to ask the opposite question, so on partition
-A we report it as a discovery rather than a confirmation. We then
-registered a confirmatory test before running it -- plan v1.15,
-committed ahead of the run so that the order is recoverable from the
-repository's history rather than asserted here -- and ran it once on
-the held-out partition B, 39 usable runs this statistic had never
-seen. It replicates: **699 recurrently polymorphic windows against a
-null mean of 1351.6, a fold of 0.517 over that mean against 0.595 on
-partition A**, the observation again falling below the minimum of
-10,000 permutations, and every null variant the protocol defines
-agreeing at the permutation floor across null means from 1135 to 1352 
-(`data/validation/atlas_negative_controls_B10k_stratified_gc_matched_v
-3_repeat.json`). Counts are not comparable across the partitions,
-which carry 42 and 39 usable runs, so the registration fixed the
-comparison as each partition against its own null and set the
-underpowered thresholds in advance. Partition B has now answered two
-questions, this one and whether partition A's candidate windows
-reappear in it, and we put it to no further use. Of the buffering endpoints the library
-was built to test, the pre-registered cross-sectional ones are positive and
-survive multiplicity correction — unbuffered variant count against log2 MIC
-rho = 0.587 (95% CI 0.295 to 0.806, adjusted p = 0.0012), and resistance loci
-falling in LOH tracts 1.84-fold above expectation (19/47 vs 10.36, permutation
-p = 0.0007, isolate-cluster 95% CI 1.06 to 2.85) — whereas the serial-change
-primary endpoint is null at n = 12 (rho = 0.053) exactly as its ~32% pre-
-registered power anticipated. We show by systematic archive survey that this
-serial endpoint cannot be powered from public data at all, and report it as a
-bounded limitation rather than a result. A further pre-registered endpoint asked whether P(no wild-type copy)
-predicts fluconazole MIC better than the binary resistant/susceptible
-call other tools emit; on the only cohort with both calls and MICs (n
-= 25) it does not (Freedman-Lane p = 0.419, delta-AIC +1.24 favouring the simpler model, leave-one-isolate-out RMSE unchanged).
-That endpoint is underpowered rather than decisive: holding its real
-design matrix, 80% power is reached only at an increment 3.5 times the
-one observed, because the summed probability has an R^2 of 0.886 on
-the binary call it is tested against, so we report it as a bounded
-limitation and register the better-identified call-level test for the
-larger cohort rather than claiming a negative.
-**Availability and Implementation:** Free under MIT; Python >= 3.10, with an R
-interface via reticulate returning the full per-variant result -- zygosity
-posterior, LOH HMM posterior, cis/trans compound heterozygosity and
-P(no wild-type copy) -- plus cohort analysis, calibration scoring and
-panel/threshold helpers, parity-tested in CI. The source repository
-(https://github.com/Harshini-Suresha/mycoamr) is private pending
-resolution of the open analysis items and will be made public at
-acceptance, with the version reported here archived then. The existing
-record doi:10.5281/zenodo.25265236 archives v0.1.0 of 16 December 2026 and
-*predates this analysis*, so it is cited for permanence rather than as the
-version that produced these results; repository access at the reported
-commit is available to editors and reviewers on request.
-Contact: harshinisuresha7@gmail.com
+FungAMR with full provenance. **Results:** On synthetic truth,
+presence-only representations score at chance (~0.50) on whether any
+wild-type copy remains at carried Aa/aa sites, hard genotype thresholds
+miss 9–17% of hom-alt sites at depth ≥30, and the posterior scores
+0.98–1.00, including phase-resolved trans pairs that hard calls score as
+buffered. Calibration is measured on synthetic grids, empirical fits and
+orthogonal callers (bcftools, FreeBayes, GATK, DeepVariant; pooled ECE
+0.006 well-specified). Applications include a frozen 90-run held-out LOH
+atlas with negative controls, which replicates in its held-out partition
+and shows LOH far more spatially concentrated than chance, and a
+pre-registered 12-series serial-isolate cohort whose combined primary
+endpoint is null (rho = 0.053), reported as such, while two
+cross-sectional secondaries are positive (unbuffered count vs log2 MIC
+rho = 0.587). **Availability and Implementation:** Free under MIT; Python
+≥3.10, with a parity-tested R interface via reticulate. Contact:
+harshinisuresha7@gmail.com
 **Supplementary Information:** Supplementary tables and calibration
 artifacts are deposited with the code repository.
 
@@ -218,10 +140,11 @@ return missing, never a prior dressed as a measurement.
 
 ### Software and reproducibility
 
-Python >=3.10 (CI matrix 3.10-3.12 on Linux/macOS; 1,006 tests); BCF and
+Python >=3.10 (CI matrix 3.10-3.12 on Linux/macOS; 1,189 tests, 1,187
+passing and 2 skipped); BCF and
 mixed-model extras optional (`mycoamr[bcf]`, `mycoamr[stats]`). R wraps
 the same Python implementation via reticulate with golden-output parity
-tests (16 exported functions, 108 `testthat` tests, `R CMD check` Status:
+tests (16 exported functions, 123 `testthat` expectations in 40 tests, `R CMD check` Status:
 OK on the built tarball). The R interface returns the complete
 per-variant payload, not a reduced view, and additionally exposes cohort
 report construction and manifest reading, calibration scoring (Brier, log

@@ -114,3 +114,18 @@ data/validation/orthogonal/*/*.gvcf.gz.tbi
 # C. tropicalis scaffold-end classification (plan v1.21): the table is the
 # fixed end classes the registration depends on.
 !data/validation/ctropicalis_scaffold_ends.tsv
+
+# Bulky per-run calling outputs and downloaded references: regenerable from
+# the tracked manifests and ENA/SRA accessions, and archived with the release
+# rather than in git.
+data/ctropicalis/vcf/
+data/matched_substitution/vcf/
+data/mctaggart2020/vcf/
+data/reference/ctropicalis/
+data/reference/ctropicalis_chromlevel/
+data/ctropicalis_atlas_*/
+
+# Operational logs and supervisor state from the Kaggle queue.
+data/**/*.log
+data/**/*_state.json
+data/**/*heartbeat

@@ -4,7 +4,7 @@ A standing record of where `mycoamr` is and what is actually load-bearing
 from here. ROADMAP.md is the engineering checklist; this is the argument for
 why the work matters and what is still missing from that argument.
 
-Last updated 16 December 2026.
+Last updated 21 December 2026.
 
 ---
 
@@ -12,7 +12,7 @@ Last updated 16 December 2026.
 
 **Built and verified**
 
-- A working library: 929 tests, `mypy` and `ruff` clean, four species panels
+- A working library: 1,187 passing tests, `mypy` and `ruff` clean, four species panels
   (*C. albicans*, *A. fumigatus*, *C. auris*, *N. glabratus*), 40,398
   FungAMR records indexed, CGD identifier resolution, SnpEff/VEP/bcftools
   annotation formats.
@@ -652,7 +652,7 @@ none.
 
 ### What is already done
 
-- The library, 929 tests, `mypy` and `ruff` clean.
+- The library, 1,187 passing tests, `mypy` and `ruff` clean.
 - `mycoamr.zygosity.compare`, which produces `unbuffered_after` — the
   quantity step 5 correlates. Built, tested, and already corrected once by
   real data: see §4b.
