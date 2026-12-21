@@ -10,6 +10,12 @@ authors:
   - family-names: Suresha
     given-names: Harshini
     affiliation: "King's College London"
+  - family-names: S H
+    given-names: Kavitha
+    affiliation: "PES University, RR Campus"
+  - family-names: K C
+    given-names: Sunil
+    affiliation: "PES University, RR Campus"
 repository-code: "https://github.com/Harshini-Suresha/mycoamr"
 doi: "10.5281/zenodo.25265236"
 license: MIT

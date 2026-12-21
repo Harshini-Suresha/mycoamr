@@ -9,7 +9,11 @@ description = "Ploidy-aware annotation of fungal antimicrobial resistance varian
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Harshini Suresha" }]
+authors = [
+    { name = "Harshini Suresha" },
+    { name = "Kavitha S H" },
+    { name = "Sunil K C" },
+]
 keywords = ["bioinformatics", "fungal", "antimicrobial-resistance", "candida", "zygosity"]
 classifiers = [
     "Development Status :: 4 - Beta",
