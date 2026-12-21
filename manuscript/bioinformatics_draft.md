@@ -1,13 +1,14 @@
 # mycoamr: ploidy-aware probabilistic annotation of fungal antimicrobial-resistance variants
 
 **Article type:** Original Paper.
-**Status:** complete; no pending items. The Zenodo record
-doi:10.5281/zenodo.25265236 archives v0.1.0 of 16 December 2026 and
-predates this analysis by 27 commits, one of them a defect that inverted
-the phase quantity this work measures; it is cited for permanence only
-and disclaimed as a reproduction target (Availability). The repository is
-private pending release at acceptance; the submitted commit will be
-identified by an immutable tag. Atlas expansion C/D/E, the
+**Status:** complete; no pending items. The concept DOI
+10.5281/zenodo.25265235 resolves to the latest archived version; the
+currently archived one is doi:10.5281/zenodo.25265236 (v0.1.0 of 16
+December 2026), which predates this analysis by 27 commits, one of them a
+defect that inverted the phase quantity this work measures, so it is cited
+for permanence only and disclaimed as a reproduction target
+(Availability). The repository is public and the submitted commit is tag
+v1.0.0. Atlas expansion C/D/E, the
 matched-substitution endpoint, the Scott full-cohort wave and the
 ChroQueTas assembly protocol are complete and reported with their limits
 in Results. The LOH atlas's highest-LOH windows were mappability

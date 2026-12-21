@@ -8,18 +8,16 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-v1.0.0-green)
-![repository](https://img.shields.io/badge/repository-private-lightgrey)
+![repository](https://img.shields.io/badge/repository-public-brightgreen)
 ![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25265236.svg)
 
-> **Repository visibility.** This repository is **private**. It was public
-> between 10 and 18 December 2026 and was returned to private on
-> 2026-12-18, pending resolution of the open analysis items. The Zenodo
-> record `10.5281/zenodo.25265236` was deposited while it was public and
-> **remains publicly resolvable**: Zenodo is independent of GitHub, and a
-> DOI is permanent by design, so the badge above still points to a live
-> archived snapshot. Treat that snapshot, not this repository, as what is
-> currently citable, and note that it predates the
-> fixes in the `1.0.0` section of [CHANGELOG.md](CHANGELOG.md).
+> **Repository and archive.** The repository is public, and the version
+> reported in the manuscript is tag `v1.0.0`. The concept DOI
+> `10.5281/zenodo.25265235` always resolves to the latest archived version;
+> the currently archived one is `10.5281/zenodo.25265236` (v0.1.0, 16
+> December 2026), a snapshot that predates this release and the fixes in
+> the `1.0.0` section of [CHANGELOG.md](CHANGELOG.md). Cite the concept DOI,
+> or the version DOI minted for `v1.0.0` once it appears.
 
 > **Status: v1.0.0, the submission release.** The library works end to
 > end — VCF reading, gene-name resolution, zygosity, LOH, compound

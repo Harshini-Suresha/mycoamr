@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: >-
-  If you use mycoamr, please cite the software. Note that the repository at
-  repository-code is currently PRIVATE (returned to private on 2026-12-18
-  pending resolution of the open analysis items); cite the Zenodo DOI below,
-  which remains publicly resolvable and is the archived snapshot.
+  If you use mycoamr, please cite the software. The concept DOI below always
+  resolves to the latest archived version; the currently archived one is
+  v0.1.0, which predates the v1.0.0 release reported in the manuscript
+  (tag v1.0.0 of the public repository).
 title: "mycoamr: ploidy-aware fungal antimicrobial resistance annotation"
 type: software
 authors:
@@ -17,7 +17,7 @@ authors:
     given-names: Sunil
     affiliation: "PES University, RR Campus"
 repository-code: "https://github.com/Harshini-Suresha/mycoamr"
-doi: "10.5281/zenodo.25265236"
+doi: "10.5281/zenodo.25265235"
 license: MIT
 version: 1.0.0
 date-released: "2026-12-21"

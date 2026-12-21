@@ -1,11 +1,11 @@
 # Cover letter — Bioinformatics (Oxford) submission
 
-**Status:** content complete. Two actions remain with the author before
-sending, because *Bioinformatics* requires the software to be freely
-available at a stable URL and the submitted version archived (Zenodo/
-Figshare/Software Heritage/CRAN/Bioconductor): make the repository public
-and archive the submitted tag, then put that DOI in the Availability
-section (procedure in `docs/SUBMISSION_FREEZE.md`).
+**Status:** content complete. The repository is public and the submitted
+version is tagged v1.0.0. One action remains with the author, because
+*Bioinformatics* requires the submitted version archived (Zenodo/
+Figshare/Software Heritage/CRAN/Bioconductor): archive the v1.0.0 tag and
+put its DOI in the letter and the Availability section (procedure in
+`docs/SUBMISSION_FREEZE.md`).
 
 ---
 
@@ -59,20 +59,17 @@ chromosome-level CNV, tolerance not modelled, phase limited to
 fragment length) for reviewers to assess rather than discover.
 
 Availability: MIT-licensed code and supplementary artifacts. The source
-repository (https://github.com/Harshini-Suresha/mycoamr) is private
-pending resolution of the open analysis items and will be made public at
-acceptance, when the submitted version will be archived and its DOI
-cited. I should be explicit that the existing record,
-doi:10.5281/zenodo.25265236, is *not* that version: it archives v0.1.0 of
-16 December 2026, deposited during a brief public window, and the
-submitted analysis is well beyond it (dozens of commits, several of
-them to the library; the submitted commit will be identified by an
-immutable tag recorded here at submission rather than by a count, which
-goes stale within hours — see `docs/SUBMISSION_FREEZE.md` for the
-freeze procedure).
+repository (https://github.com/Harshini-Suresha/mycoamr) is public, and
+the submitted version is tag v1.0.0. I should be explicit that the
+existing record, doi:10.5281/zenodo.25265236, is *not* that version: it
+archives v0.1.0 of 16 December 2026, and the submitted analysis is well
+beyond it (dozens of commits, several of them to the library). The
+concept DOI 10.5281/zenodo.25265235 resolves to the latest archived
+version; the submitted version is identified by the immutable tag v1.0.0
+rather than by a count, which goes stale within hours (see
+`docs/SUBMISSION_FREEZE.md` for the freeze procedure).
 It is cited for permanence only and should not be used to reproduce the
-results. I am glad to grant repository access at the submitted commit to
-editors and reviewers on request.
+results.
 Contact: Harshini Suresha, King's College London
 harshinisuresha7@gmail.com.
 

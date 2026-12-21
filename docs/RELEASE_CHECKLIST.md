@@ -56,14 +56,19 @@ git tag v0.1.0 && git push origin v0.1.0   # mints the Zenodo DOI
 
 ## Remaining gated steps (require the author, in order)
 
-1. Merge the working branch to `main` and push (`main` currently trails
-   the CI-validation branch; do not tag from the side branch).
-2. Decide the public-release version tag (`v0.1.0` for a first public
-   release while the API moves, per `ROADMAP.md` §2 — `v1.0.0` only when
-   the validation programme in `ROADMAP.md` Phase 3 is complete).
-3. Make the GitHub repository public (currently private again — see
-   "Visibility history" below) — irreversible in effect, hence gated on
-   the author.
+1. ~~Merge the working branch to `main` and push.~~ **Done 2026-12-21**
+   (fast-forward to `5452757`).
+2. ~~Decide the public-release version tag.~~ **Done 2026-12-21**:
+   `v1.0.0`, the version reported in the manuscript; metadata bumped in
+   `pyproject.toml`, `__init__.py`, `CITATION.cff` and `.zenodo.json`.
+3. ~~Make the GitHub repository public.~~ **Done 2026-12-21** (see
+   "Visibility history" below).
+3b. **Open:** archive the `v1.0.0` tag on Zenodo. The tag is pushed
+   (`refs/tags/v1.0.0` on origin) but no new version DOI has appeared on
+   the Zenodo record; if it does not appear, re-enable the GitHub–Zenodo
+   integration at zenodo.org. The concept DOI
+   `10.5281/zenodo.25265235` resolves to the latest archived version either
+   way.
 4. ~~Enable Zenodo–GitHub integration, then push the tag to mint the
    DOI; cite the DOI in `CITATION.cff` before PyPI.~~ **Done
    2026-12-16**: doi:10.5281/zenodo.25265236, cited in `CITATION.cff`.
@@ -75,6 +80,7 @@ git tag v0.1.0 && git push origin v0.1.0   # mints the Zenodo DOI
 | 2026-12-10 | Repository created public. |
 | 2026-12-16 | Zenodo DOI `10.5281/zenodo.25265236` minted. |
 | 2026-12-18 | Returned to **private**, pending the open analysis items. |
+| 2026-12-21 | Made **public** again; `main` pushed and `v1.0.0` tagged. |
 
 Two consequences of that sequence, both permanent:
 
@@ -87,11 +93,10 @@ Two consequences of that sequence, both permanent:
   going private there were 0 forks, 0 stars and 0 watchers, so there is
   no evidence it was copied, but public visibility cannot be undone.
 
-Until the repository is public again, the manuscript, cover letter and
-`CITATION.cff` promise reviewer access on request and cite the DOI as the
-citable copy rather than a public URL. Keep those three in step with the
-visibility: if the repository is made public at acceptance, revert that
-wording to a plain public URL.
+The repository is public again (2026-12-21), so the manuscript, cover
+letter and `CITATION.cff` now cite the public URL and the concept DOI, and
+no longer promise access on request. Keep those three in step with the
+visibility.
 5. TestPyPI upload + clean install from TestPyPI, then PyPI
    (`twine upload dist/*`). PyPI version numbers are permanent.
 6. R distribution (r-universe/CRAN) from the verified source package.
