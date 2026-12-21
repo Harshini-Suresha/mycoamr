@@ -118,9 +118,34 @@ def kernel_dir(index: int) -> pathlib.Path:
     return REPO / "data" / f"ctropicalis_atlas_{index}"
 
 
+#: runs each kernel is registered to carry, from the frozen manifest split.
+EXPECTED_RUNS = {1: 10, 2: 10, 3: 10, 4: 9}
+
+
+def _rows_landed(index: int) -> int:
+    """How many runs this kernel actually produced QC rows for."""
+    path = kernel_dir(index) / "run_qc.tsv"
+    if not path.exists():
+        return 0
+    lines = [row for row in path.read_text().splitlines() if row.strip()]
+    return max(len(lines) - 1, 0)
+
+
 def _landed(index: int) -> bool:
-    """A kernel has landed when its QC table is on disk."""
-    return (kernel_dir(index) / "run_qc.tsv").exists()
+    """A kernel has landed only with every run the manifest gave it.
+
+    Presence of run_qc.tsv is not enough, and assuming it was would have
+    produced a wrong atlas quietly. Kernel 1 was cancelled with six of its
+    ten runs written and kernel 4 reported COMPLETE with six of nine, so at
+    one point three of four kernels looked "landed" while the atlas held 22
+    of 39 runs. Merging that would have published a 22-run atlas under a
+    plan that registers 39, with nothing in the output saying so.
+
+    A short kernel is therefore not landed. It is re-pushed, and only a
+    genuine data failure -- a run ENA does not have -- justifies accepting
+    fewer, which is a decision for the plan and not for this script.
+    """
+    return _rows_landed(index) >= EXPECTED_RUNS[index]
 
 
 def merge() -> bool:
@@ -246,8 +271,9 @@ def main(argv: list[str] | None = None) -> int:
                     downloaded.add(index)
                 else:
                     log(
-                        f"atlas {index}: output fetched but no run_qc.tsv; "
-                        "left unmarked so a re-push is picked up"
+                        f"atlas {index}: output fetched with "
+                        f"{_rows_landed(index)} of {EXPECTED_RUNS[index]} "
+                        "runs; left unmarked so a re-push is picked up"
                     )
 
         state["downloaded"] = sorted(downloaded)
