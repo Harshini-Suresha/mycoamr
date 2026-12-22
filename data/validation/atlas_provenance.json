@@ -62,7 +62,7 @@
         {
           "path": "data/atlas_merged/atlas_recurrent_windows.tsv",
           "status": "tracked",
-          "bytes": 205854,
+          "bytes": 204448,
           "sha256": "0bc93a1bcf5ccf20f908d534286cf987a9fdc64eb129a526c8a0e0a1b11fb725",
           "sha256_of": "index",
           "rows": 1405
@@ -84,7 +84,7 @@
         {
           "path": "data/atlas_merged/atlas_mappability_suspect_windows.tsv",
           "status": "tracked",
-          "bytes": 4358,
+          "bytes": 4330,
           "sha256": "e975e5a893b9f422bff0aec643f0fe4c7e4f119c35abb91713cd1449a3874b30",
           "sha256_of": "index",
           "rows": 27
@@ -382,7 +382,7 @@
         {
           "path": "data/atlas_expansion_merged/atlas_recurrent_windows.tsv",
           "status": "tracked",
-          "bytes": 204976,
+          "bytes": 203574,
           "sha256": "bd3baa7ef8545825de941494ff1f72e3f9a3e6efbc006204824d10726d51515e",
           "sha256_of": "index",
           "rows": 1401

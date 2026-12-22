@@ -31,7 +31,7 @@ Produced by `examples/merge_atlas.py`.
 
 | artifact | status | rows | bytes | sha256 (committed) |
 |---|---|---:|---:|---|
-| `data/atlas_merged/atlas_recurrent_windows.tsv` | tracked | 1405 | 205854 | `0bc93a1bcf5ccf20…` |
+| `data/atlas_merged/atlas_recurrent_windows.tsv` | tracked | 1405 | 204448 | `0bc93a1bcf5ccf20…` |
 | `data/atlas_merged/atlas_summary.md` | tracked | - | 6320 | `42fa9ed0545a4697…` |
 
 ## 27 of 1,432 recurrent windows withheld as mappability-suspect, taking windows at >= 70% LOH from 11 to 0
@@ -40,7 +40,7 @@ Produced by `examples/merge_atlas.py`.
 
 | artifact | status | rows | bytes | sha256 (committed) |
 |---|---|---:|---:|---|
-| `data/atlas_merged/atlas_mappability_suspect_windows.tsv` | tracked | 27 | 4358 | `e975e5a893b9f422…` |
+| `data/atlas_merged/atlas_mappability_suspect_windows.tsv` | tracked | 27 | 4330 | `e975e5a893b9f422…` |
 
 ## 590 of 814 A-discovery candidates (72.5%) replicate in held-out B
 
@@ -146,7 +146,7 @@ Produced by `examples/merge_atlas.py (partitions from examples/run_atlas_continu
 |---|---|---:|---:|---|
 | `data/atlas_expansion_merged/atlas_windows.tsv.gz` | tracked | 125187 | 913168 | `93162392582dbee5…` |
 | `data/atlas_expansion_merged/atlas_summary.md` | tracked | - | 6238 | `46efeb0d922c5dd8…` |
-| `data/atlas_expansion_merged/atlas_recurrent_windows.tsv` | tracked | 1401 | 204976 | `bd3baa7ef8545825…` |
+| `data/atlas_expansion_merged/atlas_recurrent_windows.tsv` | tracked | 1401 | 203574 | `bd3baa7ef8545825…` |
 | `data/validation/atlas_expansion_manifest.tsv` | tracked | 90 | 2335 | `4bb49ef8c56ec795…` |
 | `data/validation/atlas_expansion_e_manifest.tsv` | tracked | 8 | 228 | `57e5c10518f7f2fc…` |
 
