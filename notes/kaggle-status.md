@@ -664,3 +664,37 @@ done.
   full-length reads, the primaries on capped reads. Reports stay
   outside `data/validation/orthogonal/` because they carry no
   FreeBayes comparison, which `summarize_orthogonal.py` requires.
+
+## 2026-12-22 - 5-kb sensitivity kernel (A-5kb-1) COMPLETE
+
+`mycoamr-loh-atlas-a-5kb-1` finished (COMPLETE 2026-12-22). Output pulled to
+`data/atlas_a_5kb_1/` and compared against the committed 10-kb tables of the
+same runs by `examples/window_size_sensitivity_5kb.py`
+(`data/validation/window_sensitivity/window_size_sensitivity_5kb.{json,md}`).
+
+- **7 of 23 runs completed; 16 failed on ENA "no FASTQ URLs"** (the portal
+  returned no URLs for the run, not a cut transfer): ERR10180445,
+  ERR10430872, ERR12723997, ERR14839482, ERR570064, SRR12994860,
+  SRR19792883, SRR22538153, SRR22908978, SRR24605262, SRR27336629,
+  SRR27696301, SRR30328801, SRR317501, SRR31914808, SRR326091. One
+  completed run, ERR263535, is excluded at 67.5% genome coverage, leaving
+  6 usable.
+- What the 6 runs show at 5 kb:
+  - LOH calls inflate mechanically: median 3.43x more LOH windows per run
+    than at 10 kb (range 2.36-5.89).
+  - Parent/child agreement is exact where both halves exist: every 10-kb
+    LOH window (679) has both 5-kb halves LOH, and no window has two LOH
+    halves without a 10-kb LOH call. 700 windows have exactly one LOH
+    half: the finer scale calls LOH that the 10-kb call cannot see.
+  - Recurrence at matched n (windows seen in all 6 usable runs): at
+    5 kb, 31 windows reach >= 70% LOH and 12 of them have zero het in
+    every run, all on NC_032096.1; at 10 kb, 8 reach >= 70% LOH and none
+    is het-free. The ChrR rDNA region keeps near-zero heterozygosity
+    (median het/kb 0.00 at 5 kb against 5.40 genome-wide), so the
+    rDNA/mappability artefact documented above is not a window-size
+    artefact - it is present, and more visible, at 5 kb.
+- The concentration permutation was not re-run: it needs the full
+  partition, and 6 runs cannot support it. This sensitivity establishes
+  window-size behaviour, not a re-measured fold-over-null. Completing it
+  needs a re-push of 5kb-1 for the 16 ENA failures and a push of the local
+  `kaggle/loh_atlas_a_5kb_2`, which has never been pushed.

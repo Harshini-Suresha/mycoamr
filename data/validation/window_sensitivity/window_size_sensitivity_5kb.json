@@ -1,0 +1,93 @@
+{
+  "source": {
+    "atlas_5kb": "data/atlas_a_5kb_1",
+    "atlas_10kb": "data/atlas_a",
+    "kernel": "mycoamr-loh-atlas-a-5kb-1",
+    "assigned": 23,
+    "completed": 7,
+    "failed": 16
+  },
+  "min_run_coverage": 0.9,
+  "runs": [
+    "ERR10226908",
+    "ERR2708447",
+    "SRR16959077",
+    "SRR27719076",
+    "SRR326095",
+    "SRR326115"
+  ],
+  "loh_by_run": {
+    "ERR10226908": {
+      "5kb": 509,
+      "10kb": 216
+    },
+    "ERR2708447": {
+      "5kb": 165,
+      "10kb": 28
+    },
+    "SRR16959077": {
+      "5kb": 415,
+      "10kb": 127
+    },
+    "SRR27719076": {
+      "5kb": 728,
+      "10kb": 249
+    },
+    "SRR326095": {
+      "5kb": 151,
+      "10kb": 42
+    },
+    "SRR326115": {
+      "5kb": 118,
+      "10kb": 30
+    }
+  },
+  "loh_ratio_median_5kb_over_10kb": 3.431477315335583,
+  "parent_child_agreement": {
+    "parent_0_halves_0": 6775,
+    "parent_0_halves_1": 700,
+    "parent_1_halves_2": 679,
+    "parent_without_both_halves": 250
+  },
+  "recurrence": {
+    "5kb": {
+      "window": 5000,
+      "observed_in_all_runs": 2859,
+      "loh_ge_70pct": 31,
+      "loh_ge_70pct_het_free": 12,
+      "loh_ge_70pct_het_free_contigs": [
+        "NC_032096.1"
+      ],
+      "polymorphic": 536
+    },
+    "10kb": {
+      "window": 10000,
+      "observed_in_all_runs": 1432,
+      "loh_ge_70pct": 8,
+      "loh_ge_70pct_het_free": 0,
+      "loh_ge_70pct_het_free_contigs": [],
+      "polymorphic": 172
+    }
+  },
+  "recurrence_5kb_het_free_parents": 12,
+  "recurrence_5kb_het_free_parents_high_at_10kb": 6,
+  "rdna_region": {
+    "contig": "NC_032096.1",
+    "start": 1850000,
+    "end": 2300000,
+    "5kb": {
+      "window": 5000,
+      "region_windows": 515,
+      "region_loh": 299,
+      "region_median_het_per_kb": 0.0,
+      "genome_median_het_per_kb": 5.4
+    },
+    "10kb": {
+      "window": 10000,
+      "region_windows": 260,
+      "region_loh": 116,
+      "region_median_het_per_kb": 0.1,
+      "genome_median_het_per_kb": 5.6
+    }
+  }
+}
