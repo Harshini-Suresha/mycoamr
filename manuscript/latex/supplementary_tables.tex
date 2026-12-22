@@ -24,6 +24,7 @@ The Python package requires Python $\ge$3.10 (CI matrix 3.10--3.12 on Linux/macO
 \begin{table*}[t]
 \caption{FUNGAR expansion loci resolved by zygosity state (`data/validation/comparative\_benchmark.md` \S B).}
 \label{tab:s1}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Isolate & FUNGAR loci & Shared & Resistance-matched shared & Het & Hom-alt & Note \\
@@ -39,7 +40,7 @@ SRR1554289 & 4 & 4 & 1 & 0 & 1 & ERG11 V437I hom-by-LOH \\
 \midrule
 Total & 43 & 39 & 9 & 4 & 5 & \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \begin{table*}[t]
@@ -75,6 +76,7 @@ SRR33614964 & ERG11 S405F & Fluconazole & 1 & 1 & TP \\
 \begin{table*}[t]
 \caption{Atlas negative controls on frozen partition A (descriptive sensitivities beside the B=1,000 primary).}
 \label{tab:s3}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
 Control & Observed vs null & Result \\
@@ -85,7 +87,7 @@ GC/gene-density/mappability-matched B=10,000 & 814 vs 1254.6 & two-sided p = 0.0
 Spatial-block (5-window) permutation B=10,000 & 814 vs 1222.4 & two-sided p = 0.0002 \\
 Panel enrichment (all runs) & --- & one-sided p = 0.52--0.67, Holm 1.0 (unsupported) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \vspace{2pt}
 {\footnotesize Windows are not independent beyond one 50~kb block, the mappability covariate is a sequence proxy rather than aligner mappability, and local coverage correlation remains uncontrolled.}
@@ -98,6 +100,7 @@ Panel enrichment (all runs) & --- & one-sided p = 0.52--0.67, Holm 1.0 (unsuppor
 \caption{Top retained recurrent atlas windows after mappability withholding (27 withheld windows listed in `atlas\_mappability\_suspect\_windows.tsv`). Rate = runs with LOH / assessed runs of 81 usable ($\ge$90\% coverage).}
 \label{tab:s4}
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lllcl}
 \toprule
 Contig & Window (bp) & LOH rate & n\_LOH assessed & Resistance-panel gene \\
@@ -116,7 +119,7 @@ NC\_032091.1 & 1670000--1680000 & 0.531 & 43/81 & --- \\
 \multicolumn{5}{l}{Highest retained rate 0.654 (65\%); no retained window reaches $\ge$70\%. Top panel-overlapping retained windows:} \\
 \multicolumn{5}{l}{NC\_032091.1:1330000--1340000 (rate 0.469, MRR1); NC\_032091.1:1040000--1050000 (0.370, CDR2); NC\_032091.1:1050000--1060000 (0.358, CDR2)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 
@@ -143,6 +146,7 @@ NC\_032092.1:318065 & S14N & 0/1 & 20--52, 20--46 & $\sim$10$^{-35}$ \\
 \caption{\textbf{Capability matrix (bounded prior-art search, December 2026; see `notes/prior-art-search.md`).} ``Retained output'' means the quantity in the tool's own output at the version examined. TheiaEuk, MycoSNP-NF, Pathogenwatch and FunResDB entries summarise the 2026 review \citep{gadorwhyte2026}; FUNGAR and ChroQueTas entries are from their documented outputs and the local comparisons in Results. No priority claim is made beyond this search.}
 \label{tab:capability}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Tool & Input & Het preserved & AF retained & cis/trans phase & LOH & Posterior \\
@@ -155,7 +159,7 @@ MycoSNP-NF & reads (workflow) & \checkmark (haplotype-aware calling) & --- & ---
 Pathogenwatch & reads (web) & --- & --- & --- & --- & --- \\
 FunResDB & web resource & --- & --- & --- & --- & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \begin{figure*}[t]
@@ -230,6 +234,7 @@ DSY2323 & 1/1 & 0, 114 & 1.00 & 32 \\
 \begin{table*}[t]
 \caption{\textbf{Serial-cohort series endpoints} (combined v1.6; `data/validation/cohort\_combined\_v16.md`). McTaggart endpoint MICs are $\ge$256 entered as 256 (censoring rule registered before calling).}
 \label{tab:cohort}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrl}
 \toprule
 Patient (cohort) & MIC fold-change & $\Delta$unbuffered (hard) & $\Delta$expected & Note \\
@@ -249,7 +254,7 @@ PA2062 (McTaggart) & 128$\times$ & 0 & +0.001 & LOH missing (coverage rule) \\
 \midrule
 \multicolumn{5}{l}{Combined primary (n=12): $\rho$ = 0.053, p = 0.873, 95\% CI ($-$0.570, 0.688); probabilistic $\rho$ = 0.466, p = 0.129.} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 

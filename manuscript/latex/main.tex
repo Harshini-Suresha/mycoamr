@@ -5,6 +5,12 @@
 \usepackage{array}
 \newcommand{\societylogo}{}
 
+% Long file paths inside \texttt{} are unbreakable tokens, and in the narrow
+% two-column measure they ran up to 148pt past the column edge. Let TeX stretch
+% a line rather than overflow it.
+\usepackage[htt]{hyphenat}  % allow hyphenation inside \texttt{} paths
+\setlength{\emergencystretch}{3em}
+\tolerance=1200
 \begin{document}
 
 \journaltitle{Bioinformatics}
