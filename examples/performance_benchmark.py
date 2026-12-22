@@ -136,6 +136,40 @@ def render(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+#: Cells whose measured time is below this are not gated. The multiplier is
+#: the catastrophe check, but applied to a few milliseconds it measures the
+#: runner's scheduler, not this code: the n=1,000 cells have baselines of
+#: 0.5-4.4 ms, and ordinary CI jitter of ~10 ms is already a 3x "regression"
+#: there. The threshold is on the MEASURED time, not the baseline, so a cell
+#: that genuinely blows up from 4 ms to seconds is still caught -- keying it
+#: to the baseline would exempt those cells forever.
+MIN_GATED_SECONDS = 0.020
+
+
+def find_regressions(
+    report: dict[str, Any],
+    baseline: dict[str, Any],
+    factor: float,
+    min_seconds: float = MIN_GATED_SECONDS,
+) -> list[str]:
+    """Cells that regressed beyond ``factor``, ignoring sub-millisecond noise.
+
+    A cell fails only if it is both slower than ``factor`` x its baseline and
+    slower than ``min_seconds`` in absolute terms.
+    """
+    failures: list[str] = []
+    for n in SCALES:
+        for key in ("parse_s_best3", "posterior_s_best3", "hmm_s_best3"):
+            base = baseline["results"][str(n)][key]
+            now = report["results"][str(n)][key]
+            if now > base * factor and now > min_seconds:
+                failures.append(
+                    f"{n} {key}: {now:.3f}s vs baseline {base:.3f}s "
+                    f"(>{factor:.2f}x regression)"
+                )
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("data/validation/performance_benchmark.md"))
@@ -148,6 +182,14 @@ def main() -> int:
         help="regression factor vs baseline (1.25 same-machine; CI uses a "
         "larger factor because runner CPUs differ from the baseline machine)",
     )
+    parser.add_argument(
+        "--min-seconds",
+        type=float,
+        default=MIN_GATED_SECONDS,
+        help="do not gate cells measured faster than this (default "
+        "%(default)ss); the multiplier alone turns runner jitter into a "
+        "regression at millisecond scale",
+    )
     args = parser.parse_args()
     report = benchmark()
     print(render(report))
@@ -155,16 +197,9 @@ def main() -> int:
         if not args.baseline.exists():
             raise SystemExit(f"no baseline at {args.baseline}")
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
-        failures = []
-        for n in SCALES:
-            for key in ("parse_s_best3", "posterior_s_best3", "hmm_s_best3"):
-                base = baseline["results"][str(n)][key]
-                now = report["results"][str(n)][key]
-                if now > base * args.factor:
-                    failures.append(
-                        f"{n} {key}: {now:.3f}s vs baseline {base:.3f}s "
-                        f"(>{args.factor:.2f}x regression)"
-                    )
+        failures = find_regressions(
+            report, baseline, args.factor, args.min_seconds
+        )
         if failures:
             print("\n".join(failures))
             return 1
