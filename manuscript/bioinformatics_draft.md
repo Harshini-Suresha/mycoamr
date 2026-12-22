@@ -26,9 +26,13 @@ Running title: mycoamr
 diploid genotypes to hard calls, although zygosity itself determines
 phenotype in *Candida albicans*. **Motivation:** Whether a resistance
 variant leaves a surviving wild-type copy decides whether it can act, and
-in diploid fungi that is not recorded: FungAMR, the field's reference
-database, has 30 columns and none for zygosity, allele fraction or copy
-number, while 68.7% of its 35,792 records concern diploid species.
+no database records it: FungAMR, the field's reference resource, has 30
+columns and none for zygosity, allele fraction or copy number, while 68.7%
+of its 35,792 records concern diploid species. Zygosity *has* been described
+in a 1,153-isolate population survey (Jay *et al.* 2026, preprint), which
+reports common Erg11 and Fks1 substitutions as predominantly homozygous but
+sets zygosity aside in its predictive models; what is missing is a
+calibrated per-variant quantity rather than the observation.
 mycoamr is an importable Python/R library that annotates called variants
 without collapsing genotype, combining beta-binomial zygosity posteriors,
 extended dosage states, a coverage-aware HMM for loss of heterozygosity
@@ -975,9 +979,33 @@ The mechanism this measures is textbook, and we claim no part of it. A
 heterozygous resistance allele masked by its wild-type partner, and
 unmasked when LOH makes it homozygous, is documented for *FUR1* and
 5-flucytosine, for *MDR1*, and for *ERG11* G464S, where heterozygous and
-homozygous strains could not be distinguished on fluconazole agar. What
-has not been published is the *magnitude*: how often a variant reported as
-resistance-conferring is actually observed in a state where it cannot act.
+homozygous strains could not be distinguished on fluconazole agar.
+
+The magnitude has begun to be published, and by the group that maintains the
+database we rely on. Jay *et al.* (bioRxiv 10.64898/2026.10.28.762049,
+posted 28 October 2026; preprint, not peer reviewed) genotype 1,153
+*C. albicans* isolates and report that common Erg11 and Fks1 substitutions
+are predominantly homozygous with their genes frequently overlapping LOH
+tracts, while *UPC2* A643V and G648D are exclusively heterozygous with no
+gene-overlapping LOH; their Extended Data Fig. 5b/5c give per-carrier
+heterozygous and homozygous proportions, and gene-level LOH overlap, for 49
+high-confidence substitutions. We therefore do not claim that the
+distribution of resistance variants across zygosity states is unexamined,
+and this work should be read as quantifying and calibrating a signal that
+has been described rather than as establishing that the signal exists.
+
+Three things that paper does not do are what this instrument is for. Its
+predictive models set zygosity aside deliberately -- an isolate counts as a
+carrier "regardless of zygosity or the number of variants present" -- so the
+quantity is described but not used to predict. Zygosity enters as a
+two-level genotype code rather than a posterior with a stated uncertainty,
+and gene-level LOH overlap "did not require the entire gene or the
+substitution itself to lie within the tract", so a carrier can be counted as
+LOH-overlapping while the substitution's own site retains heterozygosity.
+And the joint per-variant probability that **no wild-type copy remains** --
+across zygosity, dosage, phase and compound heterozygosity together -- is
+not computed there, nor, to our knowledge, anywhere else. That quantity, and
+its calibration, is the contribution we claim.
 
 That question cannot be asked of the field's reference database, which is
 the gap this instrument fills. FungAMR release `FungAMR_070425` has 35,792
@@ -1384,6 +1412,7 @@ the results, and wrote the manuscript.
 - Després PC et al. (2025) *Genetics* — allele-specific CRISPR induction of LOH. doi:10.1093/genetics/iyaf154
 - Gador-Whyte et al. (2026) *Microbial Genomics* 12(5):001710 — fungal AMR databases/tools review.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
+- Jay et al. (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049 [AUTHOR LIST TO VERIFY: only the first author's surname was read; complete initials and co-authors from the preprint before submission.]
 
 **Supplementary Table S4. Top retained recurrent atlas windows** (after
 withholding 27 mappability-suspect windows, listed in
