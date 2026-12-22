@@ -121,8 +121,7 @@ recorded, and every cohort report embeds the SHA-256 of
 \texttt{ANALYSIS\_PLAN.md}, so a later edit cannot pass as the original
 registration. The pipeline is deposited as a containerised Snakemake
 workflow that must reproduce the committed window tables byte-for-byte,
-checked in CI inside the pinned image. Supplementary Methods give the full
-environment, extras and parity inventory.
+checked in CI. Supplementary Methods give the full inventory.
 
 \subsection{Derived-state comparative benchmark}
 Because no compared tool emits zygosity, phase or LOH posteriors,
@@ -323,21 +322,24 @@ copies. \textbf{That 0.08 is two isolates}: the difference is $-0.999988$ in
 SRR12130697 and $-0.999933$ in SRR13587756, while the other 23 differ by
 less than $10^{-4}$, most by exactly zero, so the mean absolute deviation is
 exactly $2/25$. The cohort therefore asks whether reclassifying two isolates
-improves MIC prediction, not whether a probabilistic measure does. More
-isolates of the same kind would not fix it: P(no wild-type copy) departs
-from the count only where a resistance call retains a wild-type copy, and a
-cohort assembled around resistant isolates is enriched for the opposite,
-saturated homozygous calls where the posterior is 1 and the method reduces
-to counting. \textbf{The honest conclusion is not that P(no wild-type copy)
+improves MIC prediction, not whether a probabilistic measure does. More isolates of the same kind would not fix it: the two differ only where
+a resistance call retains a wild-type copy, and a cohort assembled around
+resistant isolates is enriched for the opposite. \textbf{The honest conclusion is not that P(no wild-type copy)
 adds nothing, but that this cohort cannot answer the question.}
 
 What the test establishes is procedural: the claim was registered, run once
 and reported whichever way it fell. The design fault is registered rather
 than repaired in place --- summing per isolate discards the within-isolate
-variation that identifies the increment --- and v1.19 registers a call-level
-model for the \emph{C. tropicalis} cohort, now called (80 of 83) but not yet
-analysed under this endpoint. Re-testing the matched-substitution set under
-a design chosen after seeing this null would be post hoc, and is not done.
+variation that identifies the increment --- and v1.19 registered a call-level
+model for the \emph{C. tropicalis} cohort before any of its reads existed.
+That cohort is now called, and \textbf{the endpoint has been run once and is
+not evaluable} under its own registered rule. The variation it needs exists --- 12 of 18
+matched calls are heterozygous with P(no WT) between 0.027 and 0.885 ---
+but only 2 of their 10 isolates fall inside the registered survey frame, the
+other 8 being the azole-resistant isolates the authors added, which that
+frame excludes: \textbf{the identifying variation and the
+population frame are in different isolates}. The all-isolate frame would clear the threshold; running it now, having
+seen both, is the move pre-registration prevents.
 
 \subsection{LOH is spatially concentrated, and where (post hoc)}
 Negative control 1 returned the strongest result here, in the direction it
@@ -360,8 +362,7 @@ lowest minimum being 1161.
 
 \textbf{Robust, not novel.} \citet{todd2019} showed long repeats drive CNV,
 LOH and inversions, with the major repeat sequences as recombination
-hotspots; we add its magnitude on 42 unselected public genomes under eight
-nulls, not the phenomenon. Because our mappability covariate is built from
+hotspots; we add its magnitude under eight nulls, not the phenomenon. Because our mappability covariate is built from
 unique 20-mers and so partly conditions on repeat content, we added a
 repeat-aware null from the annotation itself (141 intervals, 233,845~bp),
 not interchangeable with it ($\rho$ = 0.299). Permuting within strata of repeat overlap and distance
@@ -516,10 +517,8 @@ The frozen per-variant protocol was executed on all 35 protocol runs (17 of
 17 serial cases usable). \textbf{The primary endpoint is negative}:
 $\Delta$(expected unbuffered count) against $\Delta$SMG gives
 $\rho = -0.593$, 95\% CI ($-0.830$, $-0.166$), permutation $p = 0.0145$
-($n = 17$). The thesis predicts a positive direction --- an isolate losing its
-remaining wild-type copies should gain tolerance --- so the frozen primary
-does not replicate here, and is reported as measured rather than
-reinterpreted. The hard-count analogue is inestimable, and both secondaries are null after
+($n = 17$). The thesis predicts a positive direction, so the frozen primary does not
+replicate here, and is reported as measured rather than reinterpreted. The hard-count analogue is inestimable, and both secondaries are null after
 BH correction. The isolate-120 truth case passes as pre-specified.
 MIC does not vary here (100/101 at 0.5~mg/L), so no MIC replication is
 claimed.
@@ -601,9 +600,8 @@ H.S. conceived and designed the study, developed the software, performed the ana
 \section*{Data and code availability}
 Source, tests, the containerised workflow and every validation artifact are
 at \url{https://github.com/Harshini-Suresha/mycoamr} under MIT, with the
-submitted version tagged and archived. Atlas window tables, per-run QC,
-truth-set labels, the pre-registration (\texttt{ANALYSIS\_PLAN.md}), the
-deviations log and all report JSON are deposited with it; every report
-embeds the plan's SHA-256.
+submitted version tagged and archived. Atlas window tables, per-run QC, truth-set labels, the pre-registration
+(\texttt{ANALYSIS\_PLAN.md}), the deviations log and all report JSON are
+deposited with it.
 
 \end{document}

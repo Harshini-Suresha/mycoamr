@@ -1133,3 +1133,36 @@ number is the less trustworthy one. The manuscript says which to prefer
 rather than leaving a reader to pick.
 
 No plan version was changed in response to this result.
+
+## 2026-12-22 — v1.19's call-level endpoint ran, and is not evaluable
+
+The C. tropicalis cohort finished calling (80 of 83 isolates; three produced
+no VCF), which unblocked the call-level Bridge B endpoint registered in
+ANALYSIS_PLAN.md v1.19 before any C. tropicalis VCF existed. It was built
+and run once, as registered: national-survey primary frame, per-call rows,
+CR1 cluster-robust errors by isolate, Freedman-Lane sign-flip at the isolate
+level, 10,000 permutations and 10,000 bootstrap resamples, seed 20261221.
+
+**Result: not evaluable**, under v1.19's own registered three-way rule
+(fewer than 10 isolates). The joined design holds 2 isolates and 3 calls.
+
+The reason is worth recording, because it is a property of the cohort rather
+than of the method. Eighteen matched resistance calls exist across the 80
+called isolates, in 10 isolates, and they are well identified for this test:
+12 of the 18 are heterozygous with P(no WT) below 0.95, spanning 0.027 to
+0.885, so the increment v1.18 could not identify at the isolate level is
+identified here. But only 2 of those 10 isolates fall inside the registered
+national-survey frame. The other 8 are the azole-resistant isolates the
+authors added, which that frame excludes by construction. The identifying
+variation and the population frame are in different isolates.
+
+The all-isolate frame would hold 10 isolates and 18 calls, which clears the
+threshold exactly. It is NOT run here. Swapping to it after seeing the
+registered frame return not-evaluable, and after seeing the alternative's n,
+is the flexibility pre-registration exists to remove; the manuscript refuses
+the same move for the serial-cohort primary. Deciding this endpoint needs
+either a registration written before that frame's result is known, or a
+cohort whose population frame itself carries resistance calls.
+
+No plan version was changed in response to this result. Artifacts:
+`data/validation/p_no_wt_predicts_mic_calls_ctropicalis.{json,md}`.

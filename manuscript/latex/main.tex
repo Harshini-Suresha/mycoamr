@@ -320,10 +320,26 @@ and should read it as a question still open, not as one answered in the negative
 The design fault is identifiable and has been registered rather than repaired in place.
 Summing P(no wild-type copy) to one value per isolate discards the within-isolate
 variation that identifies the increment, which is also why the interval above is
-uninformative. \texttt{ANALYSIS\_PLAN.md} v1.19 registers a call-level model with
-cluster-robust inference for the \emph{C. tropicalis} cohort, whose variants are not yet
-called. It is registered for that cohort only: re-testing the matched-substitution set
-under a design chosen after seeing this null would be post hoc, and is not done.
+uninformative. \texttt{ANALYSIS\_PLAN.md} v1.19 registered a call-level model with
+cluster-robust inference for the \emph{C. tropicalis} cohort, before any of that cohort's
+reads existed. That cohort has since been called (80 of 83 isolates), and the endpoint has
+now been run once, as registered. \textbf{It is not evaluable} under v1.19's own three-way
+rule: the joined design holds 2 isolates and 3 calls, against a registered minimum of 10
+isolates. The reason is a property of the cohort, not of the method. Eighteen matched
+resistance calls exist across the 80 called isolates, and they are well identified for this
+test --- 12 of the 18 are heterozygous with P(no wild-type copy) between 0.027 and 0.885, so
+the increment the isolate-level design could not identify is identified here. But those 18
+calls sit in 10 isolates, and only 2 of those 10 fall inside the registered national-survey
+frame; the other 8 are the azole-resistant isolates the authors added, which that frame
+excludes by construction. \textbf{The identifying variation and the population frame are in
+different isolates.} The all-isolate frame would hold 10 isolates and 18 calls, clearing the
+threshold exactly, and it is deliberately not run: swapping frames after seeing the
+registered one return not-evaluable, and after seeing the alternative's size, is the
+flexibility pre-registration exists to remove, and we refuse it here for the same reason we
+refuse it for the serial-cohort primary. Settling this needs either a registration written
+before that frame's result is known, or a cohort whose population frame itself carries
+resistance calls. Re-testing the matched-substitution set under a design chosen after seeing
+this null would equally be post hoc, and is not done.
 
 \subsection{LOH is spatially concentrated far beyond chance (post hoc)}
 
