@@ -228,7 +228,13 @@ def test_mixed_effects_random_slope_and_bootstrap():
     bootstrap = result["bootstrap"]
     n = bootstrap["n_successful"]
     assert isinstance(n, int)
-    assert 0 <= n <= 25, n
+    # A floor, not a range. `0 <= n <= 25` is true of zero, so it passed even
+    # if every resample failed and the reported interval rested on nothing.
+    # The CI matrix was observed at 10, 19 and 25 successes, so 10 is the
+    # lowest value this code has actually produced where the fit converged:
+    # it tolerates the platform variation that motivated loosening this
+    # assertion, and still fails if the bootstrap collapses.
+    assert 10 <= n <= 25, f"bootstrap collapsed to {n} of 25 resamples"
     if n >= 2:
         assert (
             bootstrap["log2_mic_ci_low"]

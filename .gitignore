@@ -20,6 +20,12 @@ htmlcov/
 !data/atlas_continuation/*/run_qc.tsv
 !data/atlas_continuation/*/windows/*.tsv
 !data/atlas_merged*/**/*.tsv
+# The mappability-suspect window tables are named by committed feature-
+# coincidence reports, so a clone that cannot read them cannot check the
+# rDNA-arm exclusion the manuscript relies on. Tracked by rule so the next
+# one the generator writes is not silently ignored (see
+# tests/test_report_manifests_are_tracked.py).
+!data/validation/*mappability_suspect_windows.tsv
 !data/ford2015_cohort.tsv
 # C. tropicalis atlas inputs, tracked for the same reason (plan v1.16):
 # the manifest is a pure function of the snapshot, so both must be
