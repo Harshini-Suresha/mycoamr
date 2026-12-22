@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
 
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        from matplotlib.patches import Patch
     except ImportError as exc:
         raise SystemExit(
             "matplotlib is required for manuscript figures "
@@ -347,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
         (args.validation / "missed_calls_benchmark.json").read_text()
     )
     rows = missed["per_isolate"]
-    labels = [r["isolate"].replace("SRR", "") for r in rows]
+    labels = [r["isolate"] for r in rows]
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.2), gridspec_kw={"width_ratios": [3, 2, 2]})
     x = range(len(rows))
     width = 0.35
@@ -366,7 +367,12 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].set_xticks(list(x))
     axes[0].set_xticklabels(labels, rotation=30, ha="right")
     axes[0].set_title("A. Hard-call collapses per isolate")
-    axes[0].legend(fontsize=8)
+    # Headroom so the legend does not sit on the tallest bar.
+    axes[0].set_ylim(0, max(
+        max(r["gt_vs_map_disagreements"] / r["n_measured"] * 100 for r in rows),
+        max(r["uncertain_het_gt"] / r["n_measured"] * 100 for r in rows),
+    ) * 1.32)
+    axes[0].legend(fontsize=8, loc="upper left")
     axes[0].grid(axis="y", alpha=0.3)
     axes[1].bar(labels, [r["invisible_unbuffered_candidates"] for r in rows], color="#cf222e")
     axes[1].set_title("B. Invisible unbuffered candidates")
@@ -389,12 +395,29 @@ def main(argv: list[str] | None = None) -> int:
         pair_trans["hard_threshold"]["accuracy"] * 100,
         pair_trans["p_no_wild_type_copy"]["accuracy"] * 100,
     ]
-    axes[2].bar(labels_c, values_c, color=["#999999", "#4a6fa5", "#2a9d8f", "#2a9d8f", "#cf222e", "#2a9d8f"])
-    axes[2].set_ylim(0, 105)
+    bars_c = axes[2].bar(
+        labels_c,
+        values_c,
+        color=["#999999", "#4a6fa5", "#2a9d8f", "#2a9d8f", "#cf222e", "#2a9d8f"],
+    )
+    axes[2].set_ylim(0, 112)
     axes[2].set_ylabel("derived-state accuracy (%)")
     axes[2].set_title("C. Synthetic truth: any WT copy left?")
     axes[2].grid(axis="y", alpha=0.3)
-    plt.setp(axes[2].get_xticklabels(), rotation=20, ha="right", fontsize=8)
+    # The trans-pair hard-call bar is 0.000, so it renders as nothing at all:
+    # the one number a reader must not miss was the one with no mark on the
+    # page. Every bar carries its value, and the zero gets an explicit tick.
+    for bar, value in zip(bars_c, values_c, strict=True):
+        axes[2].text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 2,
+            f"{value:.1f}",
+            ha="center",
+            va="bottom",
+            fontsize=7,
+        )
+    axes[2].axhline(0, color="k", lw=0.8)
+    plt.setp(axes[2].get_xticklabels(), rotation=30, ha="right", fontsize=7)
     fig.tight_layout()
     fig.savefig(args.outdir / "fig2_missed_calls.png", dpi=350)
     fig.savefig(args.outdir / "fig2_missed_calls.pdf")
@@ -607,8 +630,14 @@ def main(argv: list[str] | None = None) -> int:
         pooled_deltas,
         height=height,
         color=["#2a9d8f" if delta > 0 else "#c0392b" for delta in pooled_deltas],
-        label="pooled (130 runs)",
     )
+    # One barh call with a list of colours legends only its FIRST colour, so
+    # the teal (higher-inside) bars had no legend entry at all and the swatch
+    # claimed the whole pooled series was red. Two proxy handles instead.
+    pooled_handles = [
+        Patch(facecolor="#2a9d8f", label="pooled (130 runs), higher inside"),
+        Patch(facecolor="#c0392b", label="pooled (130 runs), lower inside"),
+    ]
     axes[0].plot(
         [pooled_entries[name]["loh_burden"]["null_mean"] for name in names],
         upper,
@@ -621,7 +650,18 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].axvline(0, color="k", lw=0.8)
     axes[0].set_xlabel("LOH rate inside class minus outside")
     axes[0].set_title("A. LOH burden at feature classes")
-    axes[0].legend(loc="lower right", fontsize=8, framealpha=0.95)
+    handles, _ = axes[0].get_legend_handles_labels()
+    # Four entries cover a row's p-value wherever they sit inside the axes
+    # (bottom-right hid the major repeat sequence, centre-right hid "any
+    # annotated feature"), so the legend goes below the panel instead.
+    axes[0].legend(
+        handles=handles + pooled_handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.16),
+        ncol=2,
+        fontsize=7,
+        framealpha=0.95,
+    )
     axes[0].grid(axis="x", alpha=0.3)
     for row, name in enumerate(names):
         holm = pooled_entries[name]["loh_burden"]["p_holm"]
@@ -639,7 +679,7 @@ def main(argv: list[str] | None = None) -> int:
         axes[0].text(
             max(0.0, max(ends)) + 0.012,
             row,
-            f"Holm {holm:.3f}" if holm < 1 else "ns",
+            f"pooled Holm {holm:.3f}" if holm < 1 else "pooled ns",
             ha="left",
             va="center",
             fontsize=8,
