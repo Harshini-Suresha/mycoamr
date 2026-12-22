@@ -13,12 +13,23 @@ each count was stale the moment it was written, which is exactly why
 neither document quotes one any more, and why the freeze below cites a
 tag name and a SHA recorded at freeze time instead.
 
-## Blockers (as of 2026-12-20)
+## Blockers (as of 2026-12-22)
 
-- Working tree is dirty: manuscript figure PDFs modified, `C. tropicalis`
-  atlas kernel outputs/logs untracked (Bridge A still running), plus the
-  v1.18/window-sensitivity/power artefacts from this round uncommitted.
-  Tagging HEAD now would label a commit that contains none of that.
+- **No independent statistical review has been obtained.** Nobody outside
+  the author and the assistant that helped build the analysis has assessed
+  the inference, so internal consistency between the code and the records
+  is not evidence of correctness. This is the one gating item neither can
+  close from inside. The brief and the request are prepared:
+  `docs/INDEPENDENT_STATISTICAL_REVIEW.md` and
+  `docs/review_request_draft.md`. The brief states, before the review
+  rather than after it, what changes depending on the answers -- including
+  restructuring the Results if the balance between the null primary and the
+  positive secondaries is judged indefensible. Submitting before this is
+  answered forfeits that commitment.
+- ~~Working tree is dirty~~ **cleared 2026-12-22**: the tree is clean, CI is
+  green on all 10 jobs on `main`, and the clean-clone provenance job passes
+  (18 claims, 43 artifacts, no gaps). The figure PDFs and the atlas kernel
+  outputs referred to here have since been committed.
 - The two `data/validation/ctropicalis_cross_sectional.*` outputs are
   still missing (see `examples/atlas_provenance.py`); the analysis they
   belong to has not landed.
