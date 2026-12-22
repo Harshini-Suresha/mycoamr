@@ -983,6 +983,40 @@ def loh_modes(
     return out
 
 
+def _loh_tract_runs(
+    ordered: list[Window], observations: dict[Window, bool]
+) -> list[tuple[int, int, bool, bool]]:
+    """(start, end, anchored_left, anchored_right) for each LOH run.
+
+    Anchored means the run includes the first (or last) *assessed* window of
+    the run on that contig, so a terminal gap in coverage does not hide an
+    end-anchored tract.
+    """
+    if not ordered:
+        return []
+    first_start = ordered[0][1]
+    last_end = ordered[-1][2]
+    runs: list[tuple[int, int]] = []
+    current: tuple[int, int] | None = None
+    for window in ordered:
+        if observations[window]:
+            if current is not None and window[1] == current[1]:
+                current = (current[0], window[2])
+            else:
+                if current is not None:
+                    runs.append(current)
+                current = (window[1], window[2])
+        elif current is not None:
+            runs.append(current)
+            current = None
+    if current is not None:
+        runs.append(current)
+    return [
+        (start, end, start == first_start, end == last_end)
+        for start, end in runs
+    ]
+
+
 def loh_tracts(
     per_run: dict[str, dict[Window, bool]],
     windows: list[Window],
@@ -995,36 +1029,33 @@ def loh_tracts(
     contig. Long tracts at the ends would point to whole-arm loss or
     break-induced replication; isolated 10-kb windows would point to local
     LOH. Distance is from the tract to the nearest contig end, using the
-    window grid's own extent as the contig length.
+    window grid's own extent as the contig length. Tracts that include the
+    terminal assessed window are *anchored*: they run to the chromosome end
+    rather than stopping short of it, which is the signature a break-induced
+    event predicts and a local conversion does not.
     """
     by_contig = _groups_by_contig(windows)
     lengths = {contig: max(w[2] for w in ws) for contig, ws in by_contig.items()}
     near: list[int] = []
     interior: list[int] = []
+    anchored: list[int] = []
+    unanchored: list[int] = []
     for observations in per_run.values():
         for contig, contig_windows in by_contig.items():
             ordered = [w for w in contig_windows if w in observations]
-            tract_start: int | None = None
-            tract_end = 0
-            for window in ordered:
-                if observations[window]:
-                    if tract_start is not None and window[1] == tract_end:
-                        tract_end = window[2]
-                        continue
-                    if tract_start is not None:
-                        _record_tract(
-                            tract_start, tract_end, lengths[contig], near_bp, near, interior
-                        )
-                    tract_start, tract_end = window[1], window[2]
-                elif tract_start is not None:
-                    _record_tract(
-                        tract_start, tract_end, lengths[contig], near_bp, near, interior
-                    )
-                    tract_start = None
-            if tract_start is not None:
-                _record_tract(
-                    tract_start, tract_end, lengths[contig], near_bp, near, interior
-                )
+            for start, end, anchored_left, anchored_right in _loh_tract_runs(
+                ordered, observations
+            ):
+                length = end - start
+                distance = min(start, max(lengths[contig] - end, 0))
+                if distance > near_bp:
+                    interior.append(length)
+                    continue
+                near.append(length)
+                if anchored_left or anchored_right:
+                    anchored.append(length)
+                else:
+                    unanchored.append(length)
 
     def _summarise(values: list[int]) -> dict[str, Any]:
         ordered = sorted(values)
@@ -1044,19 +1075,12 @@ def loh_tracts(
         "near_bp": near_bp,
         "near_contig_end": _summarise(near),
         "interior": _summarise(interior),
+        "terminal_anchored_near_end": _summarise(anchored),
+        "not_anchored_near_end": _summarise(unanchored),
+        "anchored_share_of_near_loh_bp": (
+            sum(anchored) / sum(near) if near else None
+        ),
     }
-
-
-def _record_tract(
-    start: int,
-    end: int,
-    contig_length: int,
-    near_bp: int,
-    near: list[int],
-    interior: list[int],
-) -> None:
-    distance = min(start, max(contig_length - end, 0))
-    (near if distance <= near_bp else interior).append(end - start)
 
 
 def leave_one_instance_out_burden(
@@ -1731,13 +1755,22 @@ def render_markdown(report: dict[str, Any]) -> str:
             ),
             "|---|---:|---:|---:|---:|---:|",
         ]
-        for label, key in (("near contig end", "near_contig_end"), ("interior", "interior")):
+        for label, key in (
+            ("near contig end", "near_contig_end"),
+            ("terminal-anchored, near end", "terminal_anchored_near_end"),
+            ("not anchored, near end", "not_anchored_near_end"),
+            ("interior", "interior"),
+        ):
             entry = tracts[key]
             lines.append(
                 f"| {label} | {entry['tracts']:,} | {_fmt(entry['median_bp'], 0)} | "
                 f"{entry['total_loh_bp']:,} | "
                 f"{_pct(entry['fraction_ge_100kb'])} | {_fmt(entry['max_bp'], 0)} |"
             )
+        lines.append(
+            f"\nTerminal-anchored tracts carry "
+            f"{_pct(tracts['anchored_share_of_near_loh_bp'])} of near-end LOH bp."
+        )
     lines += [
         "",
         "## Per-run consistency (descriptive)",

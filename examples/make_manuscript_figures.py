@@ -505,24 +505,49 @@ def main(argv: list[str] | None = None) -> int:
 
     # --- Feature figure: where the concentration is, and is not ---------
     # Panel A: the LOH burden (rate inside a class minus outside) per class,
-    # observed bar against the primary-null mean tick. Panel B: the telomere
-    # decay, so the scale is visible rather than assumed by a 50-kb cutoff.
+    # partition A against the pooled A+expansion atlas, with the pooled
+    # primary-null mean tick. Panel B: the telomere decay for both, so the
+    # scale is visible rather than assumed by a 50-kb cutoff and the shape is
+    # seen to repeat.
     features = json.loads(
         (args.validation / "atlas_feature_coincidence.json").read_text()
     )
-    entries = features["coincidence"]
-    names = sorted(entries, key=lambda name: entries[name]["loh_burden"]["observed"])
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.2))
-    rows = list(range(len(names)))
-    deltas = [entries[name]["loh_burden"]["observed"] for name in names]
-    nulls = [entries[name]["loh_burden"]["null_mean"] for name in names]
-    axes[0].barh(
-        rows,
-        deltas,
-        color=["#2a9d8f" if delta > 0 else "#c0392b" for delta in deltas],
-        alpha=0.85,
+    pooled = json.loads(
+        (args.validation / "atlas_feature_coincidence_pooled.json").read_text()
     )
-    axes[0].plot(nulls, rows, "k|", ms=14, mew=1.6, label="primary null mean")
+    entries = features["coincidence"]
+    pooled_entries = pooled["coincidence"]
+    names = sorted(
+        entries, key=lambda name: pooled_entries[name]["loh_burden"]["observed"]
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.2))
+    rows = list(range(len(names)))
+    height = 0.38
+    lower = [row - height / 2 for row in rows]
+    upper = [row + height / 2 for row in rows]
+    axes[0].barh(
+        lower,
+        [entries[name]["loh_burden"]["observed"] for name in names],
+        height=height,
+        color="#9fb3c8",
+        label="partition A (42 runs)",
+    )
+    pooled_deltas = [pooled_entries[name]["loh_burden"]["observed"] for name in names]
+    axes[0].barh(
+        upper,
+        pooled_deltas,
+        height=height,
+        color=["#2a9d8f" if delta > 0 else "#c0392b" for delta in pooled_deltas],
+        label="pooled (130 runs)",
+    )
+    axes[0].plot(
+        [pooled_entries[name]["loh_burden"]["null_mean"] for name in names],
+        upper,
+        "k|",
+        ms=12,
+        mew=1.6,
+        label="pooled null mean",
+    )
     axes[0].set_yticks(rows, [name.replace("_", " ") for name in names], fontsize=9)
     axes[0].axvline(0, color="k", lw=0.8)
     axes[0].set_xlabel("LOH rate inside class minus outside")
@@ -530,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].legend(loc="lower right", fontsize=8)
     axes[0].grid(axis="x", alpha=0.3)
     for row, name in enumerate(names):
-        holm = entries[name]["loh_burden"]["p_holm"]
+        holm = pooled_entries[name]["loh_burden"]["p_holm"]
         axes[0].text(
             0.98,
             row,
@@ -541,7 +566,6 @@ def main(argv: list[str] | None = None) -> int:
             fontsize=8,
             color="#555555",
         )
-    decay = features["telomere_decay"]
 
     def _midpoint(label: str) -> float:
         if label.startswith("beyond"):
@@ -549,16 +573,23 @@ def main(argv: list[str] | None = None) -> int:
         low, high = label.replace(" kb", "").split("-")
         return (float(low) + float(high)) / 2 * 1000
 
-    axes[1].plot(
-        [_midpoint(label) for label in decay],
-        [decay[label]["loh_rate"] * 100 for label in decay],
-        marker="o",
-        color="#14365e",
-    )
+    for label, payload, color in (
+        ("A (42 runs)", features, "#9fb3c8"),
+        ("pooled (130 runs)", pooled, "#14365e"),
+    ):
+        decay = payload["telomere_decay"]
+        axes[1].plot(
+            [_midpoint(band) for band in decay],
+            [decay[band]["loh_rate"] * 100 for band in decay],
+            marker="o",
+            color=color,
+            label=label,
+        )
     axes[1].set_xscale("log")
     axes[1].set_xlabel("distance to nearest chromosome end (bp)")
     axes[1].set_ylabel("assessed-weighted LOH rate (%)")
     axes[1].set_title("B. Telomere-proximal decay")
+    axes[1].legend(fontsize=8)
     axes[1].grid(alpha=0.3)
     fig.suptitle(
         "Where the LOH concentration is, and is not (post hoc)", fontsize=12

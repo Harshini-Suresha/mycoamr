@@ -416,6 +416,9 @@ def test_loh_tracts_are_near_the_contig_end(tmp_path: Path) -> None:
     assert tracts["near_contig_end"]["median_bp"] == 15_000
     assert tracts["near_contig_end"]["max_bp"] == 20_000
     assert tracts["interior"]["tracts"] == 0
+    # No tract includes the first or last assessed window of the contig.
+    assert tracts["terminal_anchored_near_end"]["tracts"] == 0
+    assert tracts["anchored_share_of_near_loh_bp"] == 0
 
 
 def test_leave_one_instance_out_burden(tmp_path: Path) -> None:

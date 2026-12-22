@@ -545,7 +545,9 @@ mappability-suspect windows (next section): 1.9% of the universe carrying
 11.6% of all LOH observations. Re-running the control suite with those 27
 removed from the universe (1,405 windows,
 `data/validation/atlas_negative_controls_A10k_net_of_mappability_suspects.md`)
-gives 787 observed against null means of 1160 to 1309 across the same nulls
+gives 787 observed against null means of 1160 to 1309 across the nulls rerun
+net of them (block size 5; the 3- and 10-window block sensitivities were not
+rerun)
 (label permutation 1308.7, fold 0.601; repeat-and-covariate matched 1160.4,
 fold 0.678; block permutation 1185.7; circular shift 1190.6). Every null
 again places the observation below its own 10,000-permutation minimum (the
@@ -588,7 +590,11 @@ this is not a null forced toward the observation by fragmented strata.
 What this removes is the repeat landscape as a *sufficient* explanation of
 the concentration; it does not identify the explanation, and unannotated
 repeats, segmental duplications and fine-scale aligner mappability remain
-uncontrolled.
+uncontrolled. The feature-coincidence test below sharpens this into a direction:
+concentrated windows are *depleted* from every annotated repeat class,
+most sharply from the MRS itself (2 against 13.6 expected), so the
+repeat landscape is not merely insufficient as an explanation but
+inverted.
 
 **What it does not establish.** Windows are not independent beyond one
 block; the mappability covariate is a sequence proxy rather than true
@@ -683,12 +689,40 @@ at least one heterozygous run - and het-call density there is 3.9 per kb
 against 5.8 outside, lower but not the near-absence (0.1 against 5.8)
 of the rDNA arm. And the LOH tracts near chromosome ends are longer than
 interior ones (median 20 kb against 10 kb; 4.6% of them at least 100 kb
-against 1.75%), which points to a larger-scale event - whole-arm loss or
-break-induced replication - rather than local point LOH. Re-binning the atlas to 20 and 50 kb leaves every
+against 1.75%), but they do not run from the telomere: only 7.3% of end-proximal LOH bp
+lies in tracts anchored at a chromosome end (a tract including the
+terminal assessed window). Whole-arm loss or
+break-induced replication is therefore not the explanation - the
+elevation is carried by internal tracts lying near the ends, which is
+a narrower mechanism question than a terminal event would pose. Re-binning the atlas to 20 and 50 kb leaves every
 direction unchanged (MRS coincidence 0.00 at both sizes; subtelomeric
 burden +9.2 and +3.2 pp). At 20 kb both survive the matched null (Holm
 p = 0.007 and 0.004); at 50 kb the classes shrink to a handful of
 windows and nothing there is significant.
+
+**The same pattern in 88 independent runs.** The feature test was
+defined on partition A, and the 94-run descriptive expansion (88 usable
+runs, disjoint from both A and B) had never been used for it. Rerunning
+it there reproduces every direction. The MRS carries 1 of 15.2 expected
+concentrated windows (Holm p = 0.0042) and no isolate has a higher LOH
+rate there than elsewhere (median -13.8 pp), the annotated union is
+depleted (71 against 98.5, Holm p = 0.0042), and the subtelomeric burden
+is larger, not smaller: +19.1 pp, positive in 87 of 88 isolates, Holm
+p = 0.027 under the primary null and 0.0042 under both matched nulls -
+significant under all three, where partition A was not. The sequence
+associations repeat as well (unique-20-mer fraction rho 0.35, GC 0.26,
+distance to contig end -0.34). This is out-of-sample replication, not a
+pre-registered confirmation: the classes and the direction were chosen
+on partition A, and the expansion had already been used descriptively for
+the concentration. Terminal anchoring stays a minority there (9.7% of end-proximal LOH bp
+against 7.3% in A), so the exclusion of whole-arm or break-induced events
+replicates as well. Pooling the two partitions (130 disjoint runs) gives
+the combined estimate: MRS -11.7 pp (Holm p = 0.0042 under the primary
+and matched nulls, 0.187 coverage-matched), subtelomeric +16.9 pp (Holm
+p = 0.0196, 0.0042 and 0.0042 - all three), annotated union 88 against
+113.8 (Holm 0.0042). Of the 130 isolates, 129 are positive at the
+subtelomere and 129 negative at the MRS. What this establishes is that
+the localization is not a property of one partition's 42 runs.
 
 Two sequence associations frame the reading: LOH rate rises with
 unique-20-mer fraction (rho 0.37) and with GC (0.29), both at the
@@ -1134,8 +1168,12 @@ resistance. Where those places are is now partly measured: not the
 annotated repeats or the centromeres, and least of all the MRS
 recombination hotspot, the most LOH-poor class tested (0.96% against
 10.78%); the one positive feature is telomere-proximal, at 22% against
-10% and higher in every isolate. That narrows the architecture claim
-without identifying its mechanism. Its interest for this work is conditional and we state the
+10% and higher in every isolate. That narrows the architecture claim without identifying its mechanism:
+the end-proximal LOH tracts are internal rather than running from the
+telomere, so whole-arm loss or break-induced replication is not the
+explanation either; the telomere-proximal elevation replicates in 88
+independent runs; and the independent-species prediction is registered in
+advance (plan v1.21) rather than suggested by the result. Its interest for this work is conditional and we state the
 condition: *if* LOH recurs at preferred locations, then whether a
 given resistance locus ever loses its wild-type copy is partly a
 property of where that locus sits, not only of how strongly the drug

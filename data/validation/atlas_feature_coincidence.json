@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T19:53:07+00:00",
+  "generated": "2026-12-21T23:51:11+00:00",
   "inputs": {
     "atlas": "data/atlas_merged/atlas_A.windows.tsv.gz",
     "atlas_sha256": "0b874ed34cb443ccef89cd7afea35ec40b310bd65cb929887aa133b4f3f3c482",
@@ -2020,7 +2020,22 @@
       "total_loh_bp": 34250000,
       "fraction_ge_100kb": 0.017508417508417508,
       "max_bp": 250000
-    }
+    },
+    "terminal_anchored_near_end": {
+      "tracts": 59,
+      "median_bp": 13292,
+      "total_loh_bp": 2090781,
+      "fraction_ge_100kb": 0.11864406779661017,
+      "max_bp": 216237
+    },
+    "not_anchored_near_end": {
+      "tracts": 983,
+      "median_bp": 20000,
+      "total_loh_bp": 26640000,
+      "fraction_ge_100kb": 0.04170905391658189,
+      "max_bp": 330000
+    },
+    "anchored_share_of_near_loh_bp": 0.07277146416590624
   },
   "instance_burden_sensitivity": {
     "centromere": {

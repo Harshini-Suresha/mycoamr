@@ -222,7 +222,11 @@ A tract is a run of coordinate-adjacent LOH windows within one run and contig; n
 | region | tracts | median bp | total LOH bp | fraction >= 100 kb | max bp |
 |---|---:|---:|---:|---:|---:|
 | near contig end | 1,042 | 20000 | 28,730,781 | 4.61% | 330,000 |
+| terminal-anchored, near end | 59 | 13,292 | 2,090,781 | 11.86% | 216,237 |
+| not anchored, near end | 983 | 20,000 | 26,640,000 | 4.17% | 330,000 |
 | interior | 1,485 | 10,000 | 34,250,000 | 1.75% | 250,000 |
+
+Terminal-anchored tracts carry 7.28% of near-end LOH bp.
 
 ## Per-run consistency (descriptive)
 
