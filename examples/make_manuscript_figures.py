@@ -109,12 +109,21 @@ def main(argv: list[str] | None = None) -> int:
     groups = [("depth60_cis_truth", "truth: in cis\n(buffered)"),
               ("depth60_trans_truth", "truth: in trans\n(unbuffered)")]
     width = 0.19
+    STUB = 0.022  # shortest bar that is still visible at this figure size
     for gi, (key, _glabel) in enumerate(groups):
         for mi, (mkey, _mlabel, colour) in enumerate(METHODS):
             acc = bench[key][mkey]["accuracy"]
             x = gi + (mi - 1.5) * width
             axr.bar(x, acc, width * 0.92, color=colour,
                     edgecolor="#333333", linewidth=0.6)
+            if acc < STUB:
+                # A bar this short renders as nothing, so the "0.00" above
+                # it could not be attributed to a method: three of the eight
+                # cells vanished. The test is on height, not on == 0:
+                # posterior MAP scores 0.001 in the trans cell, prints as
+                # "0.00" and was just as invisible as a true zero.
+                axr.bar(x, STUB, width * 0.92, color=colour, alpha=0.45,
+                        edgecolor="#333333", linewidth=0.6, hatch="////")
             axr.text(x, acc + 0.028, f"{acc:.2f}", fontsize=7.6,
                      ha="center", color="#333333", fontweight="bold")
     axr.set_xticks(range(len(groups)))
@@ -258,8 +267,27 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].plot(
         [r["mean_confidence"] for r in ws],
         [r["accuracy"] for r in ws],
-        "o-",
-        label="synthetic (known truth)",
+        "-",
+        color="#0969da",
+        linewidth=1.0,
+        alpha=0.55,
+        zorder=2,
+    )
+    # Marker area tracks bin size. Panel B already drops bins under n=20;
+    # panel A kept them at equal visual weight, so bins of n=1, 3 and 11
+    # (accuracy 0.000, 0.667, 0.455) read as strongly as the n=9,618 bin at
+    # 0.998. Nothing is removed -- hiding them would be cherry-picking --
+    # but the eye now weights them as the data does.
+    axes[0].scatter(
+        [r["mean_confidence"] for r in ws],
+        [r["accuracy"] for r in ws],
+        s=[max(14.0, min(190.0, 14.0 + 26.0 * math.log10(r["n"] + 1) ** 2))
+           for r in ws],
+        color="#0969da",
+        edgecolor="white",
+        linewidth=0.6,
+        zorder=3,
+        label="synthetic (known truth), area \u221d bin n",
     )
     proxy = zyg["concordance"]["SRR1544621"]["primary_to_freebayes"][
         "reliability_vs_other_gt"
@@ -274,19 +302,35 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].set_xlabel("mean predicted confidence")
     axes[0].set_ylabel("observed accuracy")
     axes[0].set_title("A. Zygosity posterior (synthetic)")
-    axes[0].legend()
+    # Upper left: above the diagonal and left of where any data starts.
+    # "best" put the box over the synthetic curve at ~(0.72, 0.85), and
+    # lower right covers the line's descent to the n=1 bin.
+    axes[0].legend(loc="upper left", fontsize=8, framealpha=0.95)
     axes[0].grid(alpha=0.3)
     colors = ["#888888", "#1a7f37", "#0969da", "#cf222e"]
+    # eps_true 0.0, 0.02 and 0.08 each have only their two extreme bins at
+    # n>=20, so they are collinear and coincide at (0,0) and (1,1): drawn
+    # identically, only the last one painted is visible and the others look
+    # like missing data. Distinct markers and dash patterns keep them
+    # legible where they overlap.
+    styles = [("o", (0, (1, 1.6))), ("^", (0, (5, 2))), ("s", (0, (3, 1.4))),
+              ("D", "solid")]
     axes[1].plot([0, 1], [0, 1], "--", color="#999999", label="perfect")
     for color, (scenario, metrics) in zip(colors, buf["synthetic_loh"].items(), strict=False):
         rows = [r for r in metrics["reliability"] if r["n"] >= 20]
         if rows:
+            marker, dash = styles[list(buf["synthetic_loh"]).index(scenario)]
             axes[1].plot(
                 [r["mean_predicted"] for r in rows],
                 [r["observed_frequency"] for r in rows],
-                "o-",
+                marker=marker,
+                linestyle=dash,
+                linewidth=1.6,
+                markersize=6,
+                markeredgecolor="white",
+                markeredgewidth=0.5,
                 color=color,
-                label=scenario,
+                label=f"{scenario} ({len(rows)} bins)",
             )
     axes[1].set_xlabel("mean predicted P(no wild-type copy)")
     axes[1].set_ylabel("observed frequency (aa)")
@@ -367,16 +411,26 @@ def main(argv: list[str] | None = None) -> int:
         for s in series
     ]
     ford = [str(s["patient"]).isdigit() for s in series]
+    # Open circles, drawn over the filled squares. Both series share an x
+    # and both are 0 for most series, so filled markers hid 11 of the 12
+    # primary points behind the probabilistic ones -- the primary endpoint
+    # was the least visible thing in its own figure.
     ax.scatter(
         [f for f, keep in zip(folds, ford, strict=True) if keep],
         [h for h, keep in zip(hard, ford, strict=True) if keep],
+        s=130,
+        facecolors="none",
+        edgecolors="#0969da",
+        linewidths=1.8,
         label="Ford hard Δunbuffered (primary)",
-        zorder=3,
+        zorder=5,
     )
     ax.scatter(
         [f for f, keep in zip(folds, ford, strict=True) if keep],
         [e for e, keep in zip(expected, ford, strict=True) if keep],
         marker="s",
+        s=42,
+        color="#e8912d",
         label="Ford expected Δunbuffered (probabilistic)",
         zorder=3,
     )
@@ -409,7 +463,22 @@ def main(argv: list[str] | None = None) -> int:
     ax.set_xlabel("log2 MIC fold-change (endpoint/baseline)")
     ax.set_ylabel("Δunbuffered (hard count / expected)")
     ax.set_title("Serial cohorts: zygosity transitions vs MIC change (n=12 series)")
-    ax.legend(fontsize=8)
+    # The figure plotted the primary endpoint's data without ever stating
+    # the endpoint's result. This paper's whole position is that the null is
+    # reported rather than buried, so the figure should say so on its face.
+    primary = cohort["primary"]
+    ax.text(
+        0.015, 0.975,
+        "Pre-registered primary: NULL\n"
+        f"Spearman ρ = {primary['rho']:.3f}, p = {primary['p']:.3f}, "
+        f"n = {primary['n']}\n"
+        f"95% CI {primary['ci'][0]:.3f} to {primary['ci'][1]:.3f}",
+        transform=ax.transAxes, va="top", ha="left", fontsize=8.4,
+        color="#333333", linespacing=1.5,
+        bbox={"boxstyle": "round,pad=0.45", "facecolor": "#f6f8fa",
+              "edgecolor": "#aaaaaa", "linewidth": 0.8},
+    )
+    ax.legend(fontsize=8, loc="lower left", framealpha=0.95)
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(args.outdir / "fig3_cohort.png", dpi=350)
@@ -552,16 +621,26 @@ def main(argv: list[str] | None = None) -> int:
     axes[0].axvline(0, color="k", lw=0.8)
     axes[0].set_xlabel("LOH rate inside class minus outside")
     axes[0].set_title("A. LOH burden at feature classes")
-    axes[0].legend(loc="lower right", fontsize=8)
+    axes[0].legend(loc="lower right", fontsize=8, framealpha=0.95)
     axes[0].grid(axis="x", alpha=0.3)
     for row, name in enumerate(names):
         holm = pooled_entries[name]["loh_burden"]["p_holm"]
+        # Pinned to the right edge these collided with the legend, which
+        # hid "Holm 0.004" on the bottom row completely. Placing each label
+        # just past its own bar also stops a short bar's p-value sitting an
+        # axis-width away from the bar it describes.
+        ends = [
+            pooled_entries[name]["loh_burden"]["observed"],
+            entries[name]["loh_burden"]["observed"],
+        ]
+        # Always to the RIGHT of zero, left-aligned. Placing a negative
+        # bar's label past its own (leftward) end ran it straight into the
+        # category name on the y-axis.
         axes[0].text(
-            0.98,
+            max(0.0, max(ends)) + 0.012,
             row,
             f"Holm {holm:.3f}" if holm < 1 else "ns",
-            transform=axes[0].get_yaxis_transform(),
-            ha="right",
+            ha="left",
             va="center",
             fontsize=8,
             color="#555555",
@@ -588,7 +667,12 @@ def main(argv: list[str] | None = None) -> int:
     axes[1].set_xscale("log")
     axes[1].set_xlabel("distance to nearest chromosome end (bp)")
     axes[1].set_ylabel("assessed-weighted LOH rate (%)")
-    axes[1].set_title("B. Telomere-proximal decay")
+    # Not "decay": the manuscript was corrected to say this rises to a peak
+    # about 40-50 kb in and falls at the tips, 13.8% within 10 kb against
+    # 29.7% at 40-50 kb. A panel titled "decay" invites a reviewer to plot
+    # it and find the shape contradicts the caption.
+    axes[1].set_title("B. Telomere-proximal gradient (peak 40-50 kb)",
+                      fontsize=10)
     axes[1].legend(fontsize=8)
     axes[1].grid(alpha=0.3)
     fig.suptitle(
