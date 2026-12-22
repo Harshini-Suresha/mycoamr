@@ -1,0 +1,79 @@
+{
+  "genes_pooled_across_studies": [
+    "Erg11",
+    "Erg3",
+    "Fks1",
+    "Tac1"
+  ],
+  "isolates_with_2_or_more_genes": 19,
+  "isolates_with_3_or_more_genes": 0,
+  "joined_runs": 63,
+  "max_genes_in_one_study": 2,
+  "min_windows_required": 3,
+  "studies": {
+    "PRJNA1264048": {
+      "genes": [
+        "Tac1"
+      ],
+      "runs": 2,
+      "runs_with_mic": 2
+    },
+    "PRJNA257929": {
+      "genes": [
+        "Erg11"
+      ],
+      "runs": 15,
+      "runs_with_mic": 15
+    },
+    "PRJNA613282": {
+      "genes": [],
+      "runs": 5,
+      "runs_with_mic": 5
+    },
+    "PRJNA664290": {
+      "genes": [
+        "Erg11",
+        "Erg3"
+      ],
+      "runs": 5,
+      "runs_with_mic": 5
+    },
+    "PRJNA689765": {
+      "genes": [
+        "Erg11",
+        "Tac1"
+      ],
+      "runs": 16,
+      "runs_with_mic": 16
+    },
+    "PRJNA892132": {
+      "genes": [],
+      "runs": 5,
+      "runs_with_mic": 5
+    },
+    "PRJNA893091": {
+      "genes": [
+        "Erg11"
+      ],
+      "runs": 1,
+      "runs_with_mic": 1
+    },
+    "PRJNA926612": {
+      "genes": [
+        "Erg11",
+        "Fks1"
+      ],
+      "runs": 6,
+      "runs_with_mic": 6
+    },
+    "PRJNA991137": {
+      "genes": [
+        "Erg11",
+        "Fks1"
+      ],
+      "runs": 8,
+      "runs_with_mic": 8
+    }
+  },
+  "verdict": "no public cohort reaches the registered minimum"
+}

@@ -260,6 +260,42 @@ PA2062 (McTaggart) & 128$\times$ & 0 & +0.001 & LOH missing (coverage rule) \\
 
 \section*{Supplementary Results}
 
+\subsection*{No public cohort can decide the architecture test}
+The architecture test's predictor is the atlas LOH frequency of the window a
+resistance locus falls in, and plan v1.16 declares it not evaluable below
+three distinct windows. We therefore asked what the public archive can
+supply, joining FungAMR resistance records to ENA \emph{C. albicans} WGS runs
+(\texttt{examples/survey\_multigene\_cohorts.py}; CNV and aneuploidy records
+excluded, since a whole-chromosome duplication has no locus to place in a
+window). Across 63 joined runs the most any single study carries is
+\textbf{two} genes; pooling every study gives four (Erg11, Erg3, Fks1, Tac1); 19 isolates carry
+variants in two genes and \textbf{none carries three}. This bounds what is
+reachable from the archive by this route, not what exists: a curated
+database's silence is not nature's, and runs whose strain labels do not match
+are invisible to the join.
+
+\begin{table}[h]
+\caption{\textbf{Resistance genes per public study} joinable to a FungAMR
+record, point mutations only.}
+\label{tab:multigene}
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+Study & Runs & With MIC & Genes & Genes \\
+\midrule
+PRJNA1264048 & 2 & 2 & 1 & Tac1 \\
+PRJNA257929 & 15 & 15 & 1 & Erg11 \\
+PRJNA613282 & 5 & 5 & 0 & --- \\
+PRJNA664290 & 5 & 5 & 2 & Erg11, Erg3 \\
+PRJNA689765 & 16 & 16 & 2 & Erg11, Tac1 \\
+PRJNA892132 & 5 & 5 & 0 & --- \\
+PRJNA893091 & 1 & 1 & 1 & Erg11 \\
+PRJNA926612 & 6 & 6 & 2 & Erg11, Fks1 \\
+PRJNA991137 & 8 & 8 & 2 & Erg11, Fks1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection*{LOH concentration: every null, and the feature classes}
 The body reports the concentration result and its headline counts; the detail
 of the nulls, the repeat-aware control and the feature-coincidence analysis is
