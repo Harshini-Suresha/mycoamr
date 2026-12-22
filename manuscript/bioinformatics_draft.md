@@ -42,7 +42,11 @@ phase-resolved trans pairs that hard calls score as buffered. Calibration
 is measured on synthetic grids, empirical fits and orthogonal callers
 (ECE 0.006 well-specified). Applications include a frozen 90-run
 held-out LOH atlas, which replicates held-out and shows LOH far more
-spatially concentrated than chance, and a pre-registered 12-series
+spatially concentrated than chance - telomere-proximal, and surviving
+removal of an unmappable rDNA arm we identify and quantify rather than
+leave for a reader to find (1.9% of windows carrying 11.6% of LOH
+observations; 787 concentrated windows against null means of 1160-1309
+with them excluded) - and a pre-registered 12-series
 serial-isolate cohort whose combined primary endpoint is null
 (rho = 0.053), reported as such, while two cross-sectional secondaries
 are positive (unbuffered count vs MIC rho = 0.587). **Availability and
