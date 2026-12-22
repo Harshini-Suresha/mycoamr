@@ -9,6 +9,10 @@
 \usepackage{amssymb}
 \usepackage{url}
 \usepackage[numbers,sort&compress]{natbib}
+% Alt text is carried for accessibility but not printed; the OUP class
+% defines this and article does not, so a moved float would otherwise
+% fail with an undefined control sequence and vanish from the document.
+\providecommand{\figalttext}[2][]{\relax}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \title{Supplementary Material\\

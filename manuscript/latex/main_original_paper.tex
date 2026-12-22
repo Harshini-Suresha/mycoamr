@@ -33,7 +33,7 @@
 \textbf{Motivation:} Fungal antimicrobial-resistance tools typically collapse diploid genotypes to hard calls, although zygosity itself determines phenotype in \textit{Candida albicans}. Whether a resistance variant leaves a surviving wild-type copy decides whether it can act, and in diploid fungi that is not recorded: FungAMR, the field's reference database, has 30 columns and none for zygosity, allele fraction or copy number, while 68.7\% of its 35,792 records concern diploid species. mycoamr is an importable Python/R library that annotates called variants without collapsing genotype, combining beta-binomial zygosity posteriors, extended dosage states, a coverage-aware HMM for loss of heterozygosity (LOH), phase-aware compound heterozygosity and the joint per-variant probability that no wild-type copy remains, matched against FungAMR with full provenance. \textbf{Results:} On synthetic truth, presence-only representations score at chance ($\sim$0.50) on whether any wild-type copy remains, hard thresholds miss 9--17\% of hom-alt sites at depth $\ge$30, and the posterior scores 0.98--1.00, including phase-resolved trans pairs that hard calls score as buffered. Calibration is measured on synthetic grids, empirical fits and orthogonal callers (ECE 0.006 well-specified). Applications include a frozen 90-run held-out LOH atlas, which replicates held-out and shows LOH far more spatially concentrated than chance --- telomere-proximal, and surviving removal of an unmappable rDNA arm we identify and quantify rather than leave for a reader to find (1.9\% of windows carrying 11.6\% of LOH observations; 787 concentrated windows against null means of 1160--1309 with them excluded) --- and a pre-registered 12-series serial cohort whose combined primary endpoint is null ($\rho$ = 0.053), reported as such, while a cross-sectional secondary is positive ($\rho$ = 0.587). A pre-registered replication in a second species (\emph{C. tropicalis}, 80 isolates) is positive in both frames ($\rho$ = 0.245, $p$ = 0.039 in the reconstructed population frame; 0.285 in the enrichment-affected one), but the unbuffered count is binary there, so it supports the premise without quantifying it.
 \textbf{Availability and implementation:} Source, tests and all validation artifacts are at \url{https://github.com/Harshini-Suresha/mycoamr} under the MIT licence, with the submitted version tagged and archived (archive DOI added during production). Python $\ge$3.10 with a parity-tested R interface via reticulate.\\
 \textbf{Contact:} harshinisuresha7@gmail.com\\
-\textbf{Supplementary information:} Supplementary Methods, Results, Figures~S1--S5 and Tables~S1--S9 are available at \textit{Bioinformatics} online.
+\textbf{Supplementary information:} Supplementary Methods, Results, Figures~S1--S6 and Tables~S1--S9 are available at \textit{Bioinformatics} online.
 }
 
 \keywords{\textit{Candida albicans}, antifungal resistance, diploidy, loss of heterozygosity, variant annotation, calibration}
@@ -195,7 +195,8 @@ concordance only, and ChroQueTas requires assembled input.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig2_missed_calls.pdf}
-\caption{\textbf{Missed calls and derived-state comparison.} A: GT-versus-posterior-MAP disagreement and uncertain het-call percentages per isolate. B: counts of invisible unbuffered candidates (panel het variants with P(no WT) $\ge$0.5 through a same-gene partner), highest in the susceptible progenitor isolate. C: derived-state accuracy on synthetic truth (depth 60, well-specified): presence-only at chance on single sites, hard GT blind to phase-resolved trans pairs, posterior/P(no WT) near-perfect with phase known. \textbf{Alt text:} Three bar-chart panels per isolate/site. Left: GT-versus-posterior disagreement and uncertain het-call percentages. Middle: counts of invisible unbuffered candidates, highest in the susceptible progenitor isolate. Right: derived-state accuracy bars showing presence-only near 50\%, hard GT near 95\% on single sites but 0\% on trans pairs, and posterior/P(no WT) near 100\% throughout.}
+\caption{\textbf{Missed calls and derived-state comparison.} A: GT-versus-posterior-MAP disagreement and uncertain het-call percentages per isolate. B: counts of invisible unbuffered candidates (panel het variants with P(no WT) $\ge$0.5 through a same-gene partner), highest in the susceptible progenitor isolate. C: derived-state accuracy on synthetic truth (depth 60, well-specified): presence-only at chance on single sites, hard GT blind to phase-resolved trans pairs, posterior/P(no WT) near-perfect with phase known.}
+\figalttext{Three bar-chart panels per isolate/site. Left: GT-versus-posterior disagreement and uncertain het-call percentages. Middle: counts of invisible unbuffered candidates, highest in the susceptible progenitor isolate. Right: derived-state accuracy bars showing presence-only near 50\%, hard GT near 95\% on single sites but 0\% on trans pairs, and posterior/P(no WT) near 100\% throughout.}
 \label{fig:missed}
 \end{figure*}
 
@@ -235,17 +236,17 @@ own posterior MAP matches the bcftools genotype at 98.3--99.3\%.
 
 \textbf{The union denominator, and what the shared-site rate hides.} The
 shared-site rate omits most of the disagreement, so we report it beside a
-union rate counting a site reported by one caller only as a disagreement
-about whether a variant is present at all. bcftools and FreeBayes agree on
+union rate counting a site only one caller reports as a disagreement about
+whether a variant is present at all. bcftools and FreeBayes agree on
 99.848\% of shared sites but \textbf{53.9\% of the union}; against
 DeepVariant, 18.4\% and 15.4\%, since it reports far fewer PASS variants
 here. Concordance is therefore high \emph{given} that two callers both
 report a site and modest over the set either reports, and only the second
 constrains how many variants a pipeline might miss.
 \textbf{Disagreement concentrates where the posterior is least confident}:
-mean maximum posterior is 0.9585 for sites one caller reported, 0.9833 for
-two and 0.9921 for all three, reproduced independently in panel intervals
-(0.9471, 0.9706, 0.9817).
+mean maximum posterior rises from 0.9585 for sites one caller reported to
+0.9921 for all three, reproduced independently in panel intervals
+(Supplementary Results).
 
 \subsection{Labelled truth set}
 Eighteen evaluable locus--isolate combinations (11 TP / 1 FP / 2 FN / 4 TN;
@@ -352,71 +353,32 @@ pilot returned that direction. It is a discovery, not a confirmation, and
 not in the BH family.
 
 \textbf{What survives.} The count holds against eight nulls, each 10,000
-permutations on the 42 partition-A runs (universe 1,432 windows): label
-permutation (1366.9, observed/expected 0.595), covariate matching on GC,
-gene density and a unique-20-mer proxy (0.649), spatial block permutation at
-3, 5 and 10 windows (0.664, 0.666, 0.673) and a circular shift (0.664).
-Every one gives $p = 0.0002$, the floor, because \textbf{the observed 814
-falls below the minimum of all 10,000 permutations under every null}, the
-lowest minimum being 1161.
+permutations on the 42 partition-A runs (universe 1,432 windows), including a
+repeat-aware null built from the annotation itself. Every one gives
+$p = 0.0002$, the floor, because \textbf{the observed 814 falls below the
+minimum of all 10,000 permutations under every null}, the lowest minimum being
+1161. \citet{todd2019} showed long repeats drive CNV, LOH and inversions, with
+the major repeat sequences as recombination hotspots; we add its magnitude, not
+the phenomenon. Twenty-seven of the 814 are withheld mappability-suspect
+windows --- 1.9\% of the universe carrying 11.6\% of all LOH observations ---
+and excluding them gives 787 against null means of 1160--1309, each below its
+own permutation minimum. The rDNA arm did not create the concentration (0.601
+against 0.595), but \textbf{the headline count is 787, not 814}.
 
-\textbf{Robust, not novel.} \citet{todd2019} showed long repeats drive CNV,
-LOH and inversions, with the major repeat sequences as recombination
-hotspots; we add its magnitude under eight nulls, not the phenomenon. Because our mappability covariate is built from
-unique 20-mers and so partly conditions on repeat content, we added a
-repeat-aware null from the annotation itself (141 intervals, 233,845~bp),
-not interchangeable with it ($\rho$ = 0.299). Permuting within strata of repeat overlap and distance
-gives 1365.4 (0.596); a five-way match gives 1226.0 (0.664), both at
-$p = 0.0002$, the observation again below all 10,000 permutations and
-99.995\% of labels still movable. This removes the repeat landscape as a
-\emph{sufficient} explanation but identifies none; unannotated repeats,
-segmental duplications and fine-scale mappability remain uncontrolled.
-
-\textbf{Net of the unmappable rDNA arm, the count falls and the effect size
-does not.} Twenty-seven of the 814 are withheld mappability-suspect windows:
-1.9\% of the universe carrying 11.6\% of all LOH observations. Excluding
-them gives 787 against null means of 1160--1309 (label permutation 1308.7,
-fold 0.601), each below its own permutation minimum --- so the rDNA arm did
-not create the concentration (0.601 against 0.595), but \textbf{the headline
-count is 787, not 814}.
-
-\textbf{Where it is, and is not} (Figure~\ref{fig:features})\textbf{.} The
-814 windows were tested for coincidence with annotated centromeres, major
-repeat sequences, long terminal repeats, mobile elements, their union, the
-27 suspect windows and a derived subtelomere class (first and last 50~kb),
-against a within-contig rotation null preserving each contig's label
-pattern, LOH-count distribution and spatial autocorrelation exactly, plus
-two stratified nulls, Holm-corrected. Classes and direction were chosen
-after the concentration was seen. \textbf{No annotated class carries it}:
-the union holds 65 against 87.3 expected (0.74, Holm $p = 0.0068$), and the
-MRS is the strongest departure, opposite to the hotspot hypothesis --- 2
-against 13.6 expected (Holm $p = 0.0042$), 0.96\% LOH inside against 10.78\%
-outside, 41 of 42 isolates lower there. Centromeres are similarly LOH-poor
-(3.55\% against 10.68\%). The 27 suspect windows are the exception: all
-concentrated (64.6\% against 9.6\%), every isolate LOH-positive, and
-\emph{more} unique than average (0.989 against 0.975), because the rDNA
-array is collapsed in the assembly while reads from its copies still
-multi-map. Only the withholding list detects this.
-
-\textbf{The one elevated class is derived, not annotated: the subtelomeric
-50~kb.} LOH is 22.1\% against 9.9\% ($+12.2$~pp; positive in all 42
-isolates, median $+9.7$~pp), significant under both matched nulls (Holm
-$p = 0.0042$) but not the primary rotation null ($p = 0.081$): two of three
-nulls, not three. The gradient, stated as measured rather than as a plateau,
-is 13.8\% within 10~kb of an end, peaking at 29.7\% at 40--50~kb, then
-15.7\% at 100--200~kb and 7.9\% beyond ($\rho = -0.32$ with distance). End-proximal tracts are longer but \textbf{do not run from the telomere}: only 7.3\% of
-end-proximal LOH bp lies in tracts anchored at a chromosome end, excluding
-whole-arm loss and break-induced replication.
-
-\textbf{The same pattern in 88 independent runs.} The test was defined on
-partition A; the 94-run expansion (88 usable, disjoint from A and B) had
-never been used for it, and every direction reproduces: the MRS carries 1 of
-15.2 expected with no isolate higher, the union is depleted (71 against
-98.5), and the subtelomeric burden is larger ($+19.1$~pp, positive in 87 of
-88, significant under all three nulls where partition A was not). Pooled
-across 130 disjoint runs it is $+16.9$~pp under all three, 129 of 130
-isolates positive at the subtelomere and 129 negative at the MRS.
-Out-of-sample replication, not pre-registered confirmation.
+\textbf{Where it is, and is not} (Supplementary Figure~S6)\textbf{.} Classes
+and direction were chosen after the concentration was seen. \textbf{No
+annotated class carries it}: the union holds 65 against 87.3 expected (Holm
+$p = 0.0068$), and the major repeat sequence is the strongest departure,
+opposite to the hotspot hypothesis --- 2 against 13.6 expected (Holm
+$p = 0.0042$), 41 of 42 isolates lower there. \textbf{The one elevated class is
+derived, not annotated: the subtelomeric 50~kb}, at 22.1\% against 9.9\%
+($+12.2$~pp, positive in all 42 isolates), significant under both matched nulls
+but not the primary rotation null ($p = 0.081$): two of three nulls, not three.
+Every direction reproduces in the 88-run expansion, disjoint from A and B, and
+pools to $+16.9$~pp across 130 runs --- out-of-sample replication, not
+pre-registered confirmation. Supplementary Results give each null and its fold,
+the remaining feature classes, the distance gradient and the per-partition
+numbers.
 
 \textbf{What it does not establish.} Windows are not independent beyond one
 block; the mappability covariate is a sequence proxy; local coverage
@@ -425,12 +387,9 @@ the species. Resistance-panel enrichment is unsupported throughout, so this
 concerns the LOH landscape at large, not resistance loci, and describes
 where LOH falls, not why.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../figures/fig_features.pdf}
-\caption{\textbf{Where the LOH concentration is, and is not.} \textbf{A:} assessed-weighted LOH rate inside each feature class minus the rate outside it, for partition A (grey bars, 42 runs) and the pooled A+expansion atlas (teal where LOH is higher inside the class, red where lower; 130 runs), against the pooled primary rotation-null mean (ticks). Each annotated $p$ is Holm-adjusted and applies to the pooled analysis. \textbf{B:} LOH rate by distance to the nearest chromosome end, for both partitions, so the shape is seen to repeat. The annotated repeat classes are LOH-poor --- the major repeat sequence most of all --- and the only positive class is the derived telomere-proximal one. \textbf{Alt text:} Left panel, paired horizontal bars per class; every class except the mappability-suspect and subtelomere classes is negative or near zero, with the major repeat sequence the most negative, and the two partitions agree class by class. Right panel, two lines rising from about 14--17\% at the chromosome tip to a peak near 30--37\% around 40--50 kb and falling to about 8\% beyond 200 kb.}
-\label{fig:features}
-\end{figure*}
+
+
+
 
 \subsection{Serial cohorts}
 \textbf{The pre-registered primary is null on the independent series.}
@@ -458,14 +417,13 @@ cannot see.
 \textbf{Secondaries (Ford-only, BH-adjusted).} Endpoint unbuffered against
 $\log_2$ MIC $\rho$ = 0.587 (CI 0.295--0.806, $p$ = 0.0012); het density
 $\rho = -0.748$ ($p$ = 0.033); $\Delta$LOH bp and buffer losses both null.
-Because unbuffered variants are a subset of matched resistance variants,
-that first endpoint admits the reading that it detects variant burden rather
-than zygosity; holding the matched count fixed the partial correlation is
-$\rho$ = 0.474 (Freedman--Lane $p$ = 0.0043, CI 0.041--0.762, $n = 37$).
-\textbf{That interval only just excludes zero, and on the combined cohort it
-does not: $\rho$ = 0.300, CI $-$0.055--0.632, $p$ = 0.074.} This sensitivity
-was added after the results were known, is recorded as such, is not in the
-BH family and does not alter the null primary.
+Because unbuffered variants are a subset of matched resistance variants, that
+first endpoint admits the reading that it detects variant burden rather than
+zygosity; holding the matched count fixed gives $\rho$ = 0.474 (Freedman--Lane
+$p$ = 0.0043, $n = 37$). \textbf{That interval only just excludes zero, and on
+the combined cohort it does not: $\rho$ = 0.300, $p$ = 0.074.} Added after the
+results were known, recorded as such, not in the BH family, and it does not
+alter the null primary.
 \end{sloppypar}
 
 \textbf{Prediction 3, and what its fragility means.} 19 of 47 resistance
@@ -473,13 +431,11 @@ loci fall in LOH against 10.36 expected (ratio 1.84, $p$ = 0.0007, CI
 1.060--2.848). One patient supplies 5 of the 19 across 16 serial isolates,
 so we also reduced to one isolate per patient, a rule fixed before running:
 over 200 seeded draws the magnitude survives (median ratio 1.73, 85\% above
-1.0) but the significance does not (46.5\% below 0.05). Design sensitivity
-quantifies what that reduction could detect: \textbf{the full cohort reaches
-80\% power at a ratio of 1.75, so the observed 1.84 was an adequately
-powered detection at 89.5\%}, while the earliest-isolate reduction reaches
-80\% power only at \textbf{5.5} and has \textbf{21.7\%} power at 1.84 --- it
-could not have found this effect however real, so its $p = 0.96$ is
-uninformative. \textbf{It is not a resolution of the clustering question}:
+1.0) but the significance does not (46.5\% below 0.05). Design sensitivity quantifies what that reduction could detect:
+\textbf{the full cohort reaches 80\% power at a ratio of 1.75, so the observed
+1.84 was an adequately powered detection at 89.5\%}, while the earliest-isolate
+reduction reaches 80\% power only at \textbf{5.5} and has \textbf{21.7\%} power
+at 1.84, so its $p = 0.96$ is uninformative. \textbf{It is not a resolution of the clustering question}:
 an underpowered reduction cannot adjudicate whether the full-cohort estimate
 is inflated by repeated loci within patients, only fail to. More patients,
 not more isolates per patient, would settle it. We considered re-designating

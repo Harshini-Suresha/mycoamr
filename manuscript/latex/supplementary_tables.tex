@@ -260,6 +260,80 @@ PA2062 (McTaggart) & 128$\times$ & 0 & +0.001 & LOH missing (coverage rule) \\
 
 \section*{Supplementary Results}
 
+\subsection*{LOH concentration: every null, and the feature classes}
+The body reports the concentration result and its headline counts; the detail
+of the nulls, the repeat-aware control and the feature-coincidence analysis is
+given here in full.
+
+\textbf{What survives.} The count holds against eight nulls, each 10,000
+permutations on the 42 partition-A runs (universe 1,432 windows): label
+permutation (1366.9, observed/expected 0.595), covariate matching on GC,
+gene density and a unique-20-mer proxy (0.649), spatial block permutation at
+3, 5 and 10 windows (0.664, 0.666, 0.673) and a circular shift (0.664).
+Every one gives $p = 0.0002$, the floor, because \textbf{the observed 814
+falls below the minimum of all 10,000 permutations under every null}, the
+lowest minimum being 1161.
+
+\textbf{Robust, not novel.} \citet{todd2019} showed long repeats drive CNV,
+LOH and inversions, with the major repeat sequences as recombination
+hotspots; we add its magnitude under eight nulls, not the phenomenon. Because our mappability covariate is built from
+unique 20-mers and so partly conditions on repeat content, we added a
+repeat-aware null from the annotation itself (141 intervals, 233,845~bp),
+not interchangeable with it ($\rho$ = 0.299). Permuting within strata of repeat overlap and distance
+gives 1365.4 (0.596); a five-way match gives 1226.0 (0.664), both at
+$p = 0.0002$, the observation again below all 10,000 permutations and
+99.995\% of labels still movable. This removes the repeat landscape as a
+\emph{sufficient} explanation but identifies none; unannotated repeats,
+segmental duplications and fine-scale mappability remain uncontrolled.
+
+\textbf{Net of the unmappable rDNA arm, the count falls and the effect size
+does not.} Twenty-seven of the 814 are withheld mappability-suspect windows:
+1.9\% of the universe carrying 11.6\% of all LOH observations. Excluding
+them gives 787 against null means of 1160--1309 (label permutation 1308.7,
+fold 0.601), each below its own permutation minimum --- so the rDNA arm did
+not create the concentration (0.601 against 0.595), but \textbf{the headline
+count is 787, not 814}.
+
+\textbf{Where it is, and is not} (Figure~\ref{fig:features})\textbf{.} The
+814 windows were tested for coincidence with annotated centromeres, major
+repeat sequences, long terminal repeats, mobile elements, their union, the
+27 suspect windows and a derived subtelomere class (first and last 50~kb),
+against a within-contig rotation null preserving each contig's label
+pattern, LOH-count distribution and spatial autocorrelation exactly, plus
+two stratified nulls, Holm-corrected. Classes and direction were chosen
+after the concentration was seen. \textbf{No annotated class carries it}:
+the union holds 65 against 87.3 expected (0.74, Holm $p = 0.0068$), and the
+MRS is the strongest departure, opposite to the hotspot hypothesis --- 2
+against 13.6 expected (Holm $p = 0.0042$), 0.96\% LOH inside against 10.78\%
+outside, 41 of 42 isolates lower there. Centromeres are similarly LOH-poor
+(3.55\% against 10.68\%). The 27 suspect windows are the exception: all
+concentrated (64.6\% against 9.6\%), every isolate LOH-positive, and
+\emph{more} unique than average (0.989 against 0.975), because the rDNA
+array is collapsed in the assembly while reads from its copies still
+multi-map. Only the withholding list detects this.
+
+\textbf{The one elevated class is derived, not annotated: the subtelomeric
+50~kb.} LOH is 22.1\% against 9.9\% ($+12.2$~pp; positive in all 42
+isolates, median $+9.7$~pp), significant under both matched nulls (Holm
+$p = 0.0042$) but not the primary rotation null ($p = 0.081$): two of three
+nulls, not three. The gradient, stated as measured rather than as a plateau,
+is 13.8\% within 10~kb of an end, peaking at 29.7\% at 40--50~kb, then
+15.7\% at 100--200~kb and 7.9\% beyond ($\rho = -0.32$ with distance). End-proximal tracts are longer but \textbf{do not run from the telomere}: only 7.3\% of
+end-proximal LOH bp lies in tracts anchored at a chromosome end, excluding
+whole-arm loss and break-induced replication.
+
+\textbf{The same pattern in 88 independent runs.} The test was defined on
+partition A; the 94-run expansion (88 usable, disjoint from A and B) had
+never been used for it, and every direction reproduces: the MRS carries 1 of
+15.2 expected with no isolate higher, the union is depleted (71 against
+98.5), and the subtelomeric burden is larger ($+19.1$~pp, positive in 87 of
+88, significant under all three nulls where partition A was not). Pooled
+across 130 disjoint runs it is $+16.9$~pp under all three, 129 of 130
+isolates positive at the subtelomere and 129 negative at the MRS.
+Out-of-sample replication, not pre-registered confirmation.
+
+
+
 \subsection*{Evidence strength and the surviving wild-type copy (post hoc)}
 \textbf{Descriptive and post hoc: not pre-registered, not an endpoint, not
 in any multiplicity family, and recorded as a deviation.} The mechanism is
@@ -314,3 +388,11 @@ labels are excluded as unverifiable rather than scored.
 \caption{\textbf{Calibration.} Left: observed accuracy versus mean predicted confidence for the zygosity posterior on synthetic data (marker area $\propto$ bin $n$) and on real sites scored against another caller's genotype. The heavily populated bins sit on the diagonal; the sparse mid-confidence bins, some holding a single site, scatter widely and contribute almost nothing to the pooled ECE of 0.006. No bin is removed. Right: observed hom-alt frequency versus predicted P(no wild-type copy) at synthetic LOH sites for four true residual-het rates, showing bins with $n \ge 20$ (count per series in the legend). At residual-het rates of 0--0.08 only the two extreme bins reach that size and both lie on the diagonal. At $\varepsilon_{\mathrm{true}} = 0.2$ two intermediate bins fall well below it (predicted 0.199 and 0.692 against observed 0.027 and 0.125, $n = 37$ and 24): the joint is overconfident in the mid-range, where few sites land. Brier stays $\le$0.0053 because over 98\% of sites fall in the extreme bins, so the Brier score understates this mid-range miscalibration. \textbf{Alt text:} Two reliability panels. Left: observed accuracy against mean predicted confidence; large bins lie on the perfect-calibration diagonal while small mid-confidence bins scatter above and below it. Right: observed hom-alt frequency against predicted P(no wild-type copy) for four true residual-het rates; three series lie on the diagonal at their two extreme bins, while the highest residual-het series dips well below the diagonal at two intermediate bins.}
 \label{fig:calibration}
 \end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_features.pdf}
+\caption{\textbf{Where the LOH concentration is, and is not.} \textbf{A:} assessed-weighted LOH rate inside each feature class minus the rate outside it, for partition A (grey bars, 42 runs) and the pooled A+expansion atlas (teal where LOH is higher inside the class, red where lower; 130 runs), against the pooled primary rotation-null mean (ticks). Each annotated $p$ is Holm-adjusted and applies to the pooled analysis. \textbf{B:} LOH rate by distance to the nearest chromosome end, for both partitions, so the shape is seen to repeat. The annotated repeat classes are LOH-poor --- the major repeat sequence most of all --- and the only positive class is the derived telomere-proximal one.}
+\figalttext{Left panel, paired horizontal bars per class; every class except the mappability-suspect and subtelomere classes is negative or near zero, with the major repeat sequence the most negative, and the two partitions agree class by class. Right panel, two lines rising from about 14--17\% at the chromosome tip to a peak near 30--37\% around 40--50 kb and falling to about 8\% beyond 200 kb.}
+\label{fig:features}
+\end{figure}

@@ -157,7 +157,8 @@ Because no compared tool emits the same quantities, we benchmark the \textit{der
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig2_missed_calls.pdf}
-\caption{\textbf{Missed calls and derived-state comparison.} A: GT-versus-posterior-MAP disagreement and uncertain het-call percentages per isolate. B: counts of invisible unbuffered candidates (panel het variants with P(no WT) $\ge$0.5 through a same-gene partner), highest in the susceptible progenitor isolate. C: derived-state accuracy on synthetic truth (depth 60, well-specified): presence-only at chance on single sites, hard GT blind to phase-resolved trans pairs, posterior/P(no WT) near-perfect with phase known. \textbf{Alt text:} Three bar-chart panels per isolate/site. Left: GT-versus-posterior disagreement and uncertain het-call percentages. Middle: counts of invisible unbuffered candidates, highest in the susceptible progenitor isolate. Right: derived-state accuracy bars showing presence-only near 50\%, hard GT near 95\% on single sites but 0\% on trans pairs, and posterior/P(no WT) near 100\% throughout.}
+\caption{\textbf{Missed calls and derived-state comparison.} A: GT-versus-posterior-MAP disagreement and uncertain het-call percentages per isolate. B: counts of invisible unbuffered candidates (panel het variants with P(no WT) $\ge$0.5 through a same-gene partner), highest in the susceptible progenitor isolate. C: derived-state accuracy on synthetic truth (depth 60, well-specified): presence-only at chance on single sites, hard GT blind to phase-resolved trans pairs, posterior/P(no WT) near-perfect with phase known.}
+\figalttext{Three bar-chart panels per isolate/site. Left: GT-versus-posterior disagreement and uncertain het-call percentages. Middle: counts of invisible unbuffered candidates, highest in the susceptible progenitor isolate. Right: derived-state accuracy bars showing presence-only near 50\%, hard GT near 95\% on single sites but 0\% on trans pairs, and posterior/P(no WT) near 100\% throughout.}
 \label{fig:missed}
 \end{figure*}
 
@@ -240,7 +241,8 @@ The merged atlas comprises 90 logged runs, 81 usable at $\ge$90\% genome coverag
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig4_atlas.pdf}
-\caption{\textbf{LOH atlas held-out replication.} A: 590 of 814 A-discovery recurrent-window candidates (72.5\%) meet the same rule in held-out partition B. B: usable runs per partition at the $\ge$90\% genome-coverage gate (42/45 in A, 39/45 in B). Held-out replication within the sampled public cohort, not external population validation. \textbf{Alt text:} Two bar charts. Left: 814 A-discovery candidate windows and 590 replicated in held-out B (72.5\%). Right: usable runs per partition, 42 of 45 in A and 39 of 45 in B at the 90\% coverage gate.}
+\caption{\textbf{LOH atlas held-out replication.} A: 590 of 814 A-discovery recurrent-window candidates (72.5\%) meet the same rule in held-out partition B. B: usable runs per partition at the $\ge$90\% genome-coverage gate (42/45 in A, 39/45 in B). Held-out replication within the sampled public cohort, not external population validation.}
+\figalttext{Two bar charts. Left: 814 A-discovery candidate windows and 590 replicated in held-out B (72.5\%). Right: usable runs per partition, 42 of 45 in A and 39 of 45 in B at the 90\% coverage gate.}
 \label{fig:atlas}
 \end{figure*}
 
@@ -362,14 +364,16 @@ Negative control 1 (Supplementary Table~\ref{tab:s3}) returned the strongest res
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig_concentration.pdf}
-\caption{\textbf{LOH concentration, both partitions on shared axes.} Recurrently polymorphic windows observed (red point) against the label-permutation null (blue band = full range of 10,000 permutations; line = null mean). Partition A: 814 observed vs null mean 1366.9 (fold 0.595). Partition B, held out under plan v1.15: 699 vs 1351.6 (fold 0.517). In both partitions the observation falls below the minimum of all 10,000 permutations. Counts are not comparable across partitions (42 vs 39 usable runs); each is read against its own null. \textbf{Alt text:} Two horizontal panels sharing a count axis from about 500 to 1500 polymorphic windows. In each, a shaded null band sits at high counts with its mean line, and a single red point for the observed count sits far to its left, below the band.}
+\caption{\textbf{LOH concentration, both partitions on shared axes.} Recurrently polymorphic windows observed (red point) against the label-permutation null (blue band = full range of 10,000 permutations; line = null mean). Partition A: 814 observed vs null mean 1366.9 (fold 0.595). Partition B, held out under plan v1.15: 699 vs 1351.6 (fold 0.517). In both partitions the observation falls below the minimum of all 10,000 permutations. Counts are not comparable across partitions (42 vs 39 usable runs); each is read against its own null.}
+\figalttext{Two horizontal panels sharing a count axis from about 500 to 1500 polymorphic windows. In each, a shaded null band sits at high counts with its mean line, and a single red point for the observed count sits far to its left, below the band.}
 \label{fig:concentration}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig_features.pdf}
-\caption{\textbf{Where the LOH concentration is, and is not.} \textbf{A:} assessed-weighted LOH rate inside each feature class minus the rate outside it, for partition A (grey bars, 42 runs) and the pooled A+expansion atlas (teal where LOH is higher inside the class, red where lower; 130 runs), against the pooled primary rotation-null mean (ticks). Each annotated $p$ is Holm-adjusted and applies to the pooled analysis. \textbf{B:} LOH rate by distance to the nearest chromosome end, for both partitions, so the shape is seen to repeat. The annotated repeat classes are LOH-poor --- the major repeat sequence most of all --- and the only positive class is the derived telomere-proximal one. \textbf{Alt text:} Left panel, paired horizontal bars per class; every class except the mappability-suspect and subtelomere classes is negative or near zero, with the major repeat sequence the most negative, and the two partitions agree class by class. Right panel, two lines rising from about 14--17\% at the chromosome tip to a peak near 30--37\% around 40--50 kb and falling to about 8\% beyond 200 kb.}
+\caption{\textbf{Where the LOH concentration is, and is not.} \textbf{A:} assessed-weighted LOH rate inside each feature class minus the rate outside it, for partition A (grey bars, 42 runs) and the pooled A+expansion atlas (teal where LOH is higher inside the class, red where lower; 130 runs), against the pooled primary rotation-null mean (ticks). Each annotated $p$ is Holm-adjusted and applies to the pooled analysis. \textbf{B:} LOH rate by distance to the nearest chromosome end, for both partitions, so the shape is seen to repeat. The annotated repeat classes are LOH-poor --- the major repeat sequence most of all --- and the only positive class is the derived telomere-proximal one.}
+\figalttext{Left panel, paired horizontal bars per class; every class except the mappability-suspect and subtelomere classes is negative or near zero, with the major repeat sequence the most negative, and the two partitions agree class by class. Right panel, two lines rising from about 14--17\% at the chromosome tip to a peak near 30--37\% around 40--50 kb and falling to about 8\% beyond 200 kb.}
 \label{fig:features}
 \end{figure*}
 
@@ -406,7 +410,8 @@ That reframes the draw distribution. Individual draws carry roughly 20--66\% pow
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig3_cohort.pdf}
-\caption{\textbf{Serial cohorts.} log\(_2\) MIC fold-change against change in unbuffered count for the 12 series (10 Ford, 2 McTaggart). Hard-count (circles/X) and expected-probabilistic (squares) deltas agree closely; the no-change control patient 42 sits at the origin, patient 9 (1024-fold rise) at far right, and the McTaggart endpoints (red X) show large MIC rises with no hard-count increase. \textbf{Alt text:} Scatter of log2 MIC fold-change against change in unbuffered count for twelve patients. Hard-count and expected-probabilistic deltas agree closely; the no-change control patient sits at the origin, while the 1024-fold-rise patient sits at the far right and the two McTaggart series show large MIC rises with zero or negative hard-count change.}
+\caption{\textbf{Serial cohorts.} log\(_2\) MIC fold-change against change in unbuffered count for the 12 series (10 Ford, 2 McTaggart). Hard-count (circles/X) and expected-probabilistic (squares) deltas agree closely; the no-change control patient 42 sits at the origin, patient 9 (1024-fold rise) at far right, and the McTaggart endpoints (red X) show large MIC rises with no hard-count increase.}
+\figalttext{Scatter of log2 MIC fold-change against change in unbuffered count for twelve patients. Hard-count and expected-probabilistic deltas agree closely; the no-change control patient sits at the origin, while the 1024-fold-rise patient sits at the far right and the two McTaggart series show large MIC rises with zero or negative hard-count change.}
 \label{fig:cohort}
 \end{figure*}
 
