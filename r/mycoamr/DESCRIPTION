@@ -17,5 +17,9 @@ Imports:
     reticulate (>= 1.41)
 Suggests:
     jsonlite,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    ggplot2
+VignetteBuilder: knitr
 RoxygenNote: 7.3.2
