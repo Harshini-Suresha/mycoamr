@@ -124,6 +124,51 @@ def kernel_dir(index: int) -> pathlib.Path:
     return REPO / "data" / f"ctropicalis_atlas_{index}"
 
 
+#: Kaggle caps CPU notebook execution at 12 hours, so a kernel still RUNNING
+#: well past that has hung rather than being slow. Atlas 3 sat RUNNING for
+#: 27h45m across 2026-12-21/22 and nothing noticed, because this loop logged
+#: each status every five minutes with no notion of a run taking too long.
+#: The half hour of margin keeps a legitimately finishing run from being
+#: re-pushed out from under itself.
+RUNNING_CAP_SECONDS = 12.5 * 3600
+#: A kernel that dies on startup would otherwise be re-pushed forever.
+MAX_REPUSHES = 2
+
+
+def source_dir(index: int) -> pathlib.Path:
+    return REPO / "kaggle" / f"ctropicalis_atlas_{index}"
+
+
+def check_hung(index: int, state: dict[str, object], current: str) -> None:
+    """Re-push a kernel that has been RUNNING past Kaggle's execution cap."""
+    seen = state.setdefault("running_since", {})
+    tries = state.setdefault("repushes", {})
+    key, now = str(index), time.time()
+    if current != "RUNNING":
+        seen.pop(key, None)       # a terminal or queued status resets the clock
+        return
+    if key not in seen:
+        seen[key] = now
+        return
+    stuck = now - float(seen[key])
+    if stuck < RUNNING_CAP_SECONDS:
+        return
+    done = int(tries.get(key, 0))
+    if done >= MAX_REPUSHES:
+        log(f"atlas {index}: RUNNING {stuck / 3600:.1f}h, past the "
+            f"{RUNNING_CAP_SECONDS / 3600:.1f}h cap, already re-pushed {done} "
+            "times; leaving it alone for a human")
+        return
+    log(f"atlas {index}: RUNNING {stuck / 3600:.1f}h, past the "
+        f"{RUNNING_CAP_SECONDS / 3600:.1f}h cap; re-pushing")
+    if run(["kaggle", "kernels", "push", "-p", str(source_dir(index))]):
+        tries[key] = done + 1
+        seen[key] = now
+        log(f"atlas {index}: re-pushed ({tries[key]} of {MAX_REPUSHES})")
+    else:
+        log(f"atlas {index}: re-push failed; retrying next pass")
+
+
 #: runs each kernel is registered to carry, from the frozen manifest split.
 EXPECTED_RUNS = {1: 10, 2: 10, 3: 10, 4: 9}
 
@@ -265,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             current = status(kernel)
             log(f"atlas {index}: {current}")
+            check_hung(index, state, current)
             if current in TERMINAL and download(kernel, kernel_dir(index)):
                 # Only a kernel that produced run_qc.tsv counts as downloaded.
                 # An ERROR kernel's output is fetched for diagnosis but must
