@@ -50,6 +50,12 @@ import time
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 STATE = REPO / "data" / "ctropicalis_atlas_integration_state.json"
+# Written at the end of every pass. The supervisor wrapper writes a heartbeat
+# of its own, and that one went stale at 15:43 on 2026-12-22 when the wrapper
+# stopped while THIS loop kept running and polling correctly -- which read as
+# a dead integrator and prompted a needless restart. A stale file here now
+# means this loop is actually gone.
+HEARTBEAT = REPO / "data" / "ctropicalis_integration_heartbeat"
 MERGED = REPO / "data" / "ctropicalis_atlas_merged"
 KERNELS = {
     n: f"harshinisuresha/mycoamr-c-tropicalis-loh-atlas-{n}" for n in range(1, 5)
@@ -294,6 +300,13 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         else:
             log(f"{len(landed)} of {len(KERNELS)} kernels landed")
+
+        try:
+            HEARTBEAT.write_text(
+                time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n"
+            )
+        except OSError as exc:  # never let observability kill the integration
+            log(f"heartbeat not written: {exc}")
 
         if args.once:
             return 0
