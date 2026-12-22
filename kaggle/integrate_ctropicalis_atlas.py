@@ -60,6 +60,17 @@ MERGED = REPO / "data" / "ctropicalis_atlas_merged"
 KERNELS = {
     n: f"harshinisuresha/mycoamr-c-tropicalis-loh-atlas-{n}" for n in range(1, 5)
 }
+#: Repair kernels: a parent that completed short of its manifest, re-run for
+#: only the runs it lost. Atlas 4 reported COMPLETE with "7 logged, 2 failed",
+#: both of them curl exit 7 -- ENA refusing the connection, which resume
+#: cannot fix. Re-pushing the parent would repeat a 9.5-hour run of nine to
+#: recover two, so the two are fetched by their own kernel and counted
+#: alongside the parent's seven. A repair's output lands in its OWN directory:
+#: downloading it over the parent would overwrite run_qc.tsv with two rows and
+#: make the shortfall worse rather than better.
+REPAIRS = {
+    4: "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-4-repair",
+}
 TERMINAL = ("COMPLETE", "ERROR", "FAILED", "CANCEL_ACKNOWLEDGED")
 COHORT_RESULTS = REPO / "data" / "ctropicalis" / "vcf"
 MIN_WINDOWS = 3          # plan v1.16: below this the test is not evaluable
@@ -124,6 +135,10 @@ def kernel_dir(index: int) -> pathlib.Path:
     return REPO / "data" / f"ctropicalis_atlas_{index}"
 
 
+def repair_dir(index: int) -> pathlib.Path:
+    return REPO / "data" / f"ctropicalis_atlas_{index}_repair"
+
+
 #: Kaggle caps CPU notebook execution at 12 hours, so a kernel still RUNNING
 #: well past that has hung rather than being slow. Atlas 3 sat RUNNING for
 #: 27h45m across 2026-12-21/22 and nothing noticed, because this loop logged
@@ -173,13 +188,30 @@ def check_hung(index: int, state: dict[str, object], current: str) -> None:
 EXPECTED_RUNS = {1: 10, 2: 10, 3: 10, 4: 9}
 
 
+def _runs_landed(index: int) -> set[str]:
+    """Distinct run accessions this kernel produced QC rows for.
+
+    Counted as a set across the parent directory and any repair directory,
+    because a repair may legitimately re-run an accession the parent already
+    wrote; counting lines would then double it and report a kernel as landed
+    while the atlas was still short.
+    """
+    found: set[str] = set()
+    for directory in (kernel_dir(index), repair_dir(index)):
+        path = directory / "run_qc.tsv"
+        if not path.exists():
+            continue
+        rows = [row for row in path.read_text().splitlines() if row.strip()]
+        for row in rows[1:]:
+            accession = row.split("\t")[0].strip()
+            if accession:
+                found.add(accession)
+    return found
+
+
 def _rows_landed(index: int) -> int:
     """How many runs this kernel actually produced QC rows for."""
-    path = kernel_dir(index) / "run_qc.tsv"
-    if not path.exists():
-        return 0
-    lines = [row for row in path.read_text().splitlines() if row.strip()]
-    return max(len(lines) - 1, 0)
+    return len(_runs_landed(index))
 
 
 def _landed(index: int) -> bool:
@@ -211,6 +243,10 @@ def merge() -> bool:
     args: list[str] = [".venv/bin/python", "examples/merge_atlas.py"]
     for index in sorted(KERNELS):
         args += ["--partition", f"T={kernel_dir(index).relative_to(REPO)}"]
+        # A repair carries the same label: it is the same atlas, split only
+        # by which runs ENA refused on the day.
+        if repair_dir(index).exists() and (repair_dir(index) / "run_qc.tsv").exists():
+            args += ["--partition", f"T={repair_dir(index).relative_to(REPO)}"]
     args += ["--out-dir", str(MERGED.relative_to(REPO))]
     return run(args)
 
@@ -311,6 +347,15 @@ def main(argv: list[str] | None = None) -> int:
             current = status(kernel)
             log(f"atlas {index}: {current}")
             check_hung(index, state, current)
+            # A repair is fetched whenever it is terminal, regardless of the
+            # parent's status, and into its own directory. Its rows then count
+            # towards the parent through _runs_landed.
+            repair = REPAIRS.get(index)
+            if repair:
+                repair_status = status(repair)
+                log(f"atlas {index} repair: {repair_status}")
+                if repair_status in TERMINAL:
+                    download(repair, repair_dir(index))
             if current in TERMINAL and download(kernel, kernel_dir(index)):
                 # Only a kernel that produced run_qc.tsv counts as downloaded.
                 # An ERROR kernel's output is fetched for diagnosis but must
