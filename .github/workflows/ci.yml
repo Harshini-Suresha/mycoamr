@@ -73,6 +73,19 @@ jobs:
           python examples/atlas_provenance.py --check \
             --allow-missing data/validation/ctropicalis_cross_sectional.md \
             --allow-missing data/validation/ctropicalis_cross_sectional.json
+      - name: Build the reference index
+        # data/reference/calb.fa is tracked; its .fai is derived and is
+        # ignored on purpose, so a clean clone has the FASTA and not the
+        # index. Building it is exactly what a reproducer would do, and
+        # samtools faidx on the committed FASTA yields an index that is
+        # byte-for-byte the one the committed analysis used -- verified
+        # locally against data/reference/calb.fa.fai before this step was
+        # added. Previously this job failed here with FileNotFoundError.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends samtools
+          samtools faidx data/reference/calb.fa
+          cat data/reference/calb.fa.fai
       - name: Window-size sanity (10 kb re-aggregation reproduces 814)
         run: |
           python -c "
