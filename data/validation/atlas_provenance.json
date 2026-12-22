@@ -447,11 +447,19 @@
       "artifacts": [
         {
           "path": "data/validation/ctropicalis_cross_sectional.md",
-          "status": "PENDING (allowed)"
+          "status": "tracked",
+          "bytes": 1654,
+          "sha256": "317e0c5cf706ad7043d67fce105a8de667f25e43b84aaff87a76b0a51f6b4dce",
+          "sha256_of": "index",
+          "rows": null
         },
         {
           "path": "data/validation/ctropicalis_cross_sectional.json",
-          "status": "PENDING (allowed)"
+          "status": "tracked",
+          "bytes": 1940,
+          "sha256": "699c5ceddce2cc12830b56765f0f4e1de4f5f16b91f424b08133358b37da9c94",
+          "sha256_of": "index",
+          "rows": null
         }
       ]
     }

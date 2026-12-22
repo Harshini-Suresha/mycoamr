@@ -173,7 +173,7 @@ Produced by `examples/cross_sectional_endpoint.py (VCFs from kaggle/make_ctropic
 
 | artifact | status | rows | bytes | sha256 (committed) |
 |---|---|---:|---:|---|
-| `data/validation/ctropicalis_cross_sectional.md` | PENDING (allowed) | - | - | `-…` |
-| `data/validation/ctropicalis_cross_sectional.json` | PENDING (allowed) | - | - | `-…` |
+| `data/validation/ctropicalis_cross_sectional.md` | tracked | - | 1654 | `317e0c5cf706ad70…` |
+| `data/validation/ctropicalis_cross_sectional.json` | tracked | - | 1940 | `699c5ceddce2cc12…` |
 
 The claim-to-artifact mapping is curated; hashes, sizes, row counts and tracked status are computed. Hashes are of the COMMITTED bytes (git index, else HEAD), not the working copy: core.autocrlf=input means several atlas tables sit on disk with CRLF while git stores LF, so a working-copy digest would not reproduce from a clone. Row counts are read from the working copy and are unaffected by line endings.

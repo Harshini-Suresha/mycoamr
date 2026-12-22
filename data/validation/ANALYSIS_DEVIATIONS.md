@@ -1094,3 +1094,42 @@ patients. It can only fail to adjudicate, which is what it did. The
 clustering concern stands unresolved rather than answered; settling it needs
 more patients, not more isolates per patient. The manuscript states this
 explicitly so the new numbers cannot be read as a clearance.
+
+## Outcome of the registered cross-sectional replication in C. tropicalis (2026-12-22T15:00:58Z)
+
+Pre-registered in ANALYSIS_PLAN.md v1.13 before any read was downloaded,
+plan SHA-256 f7eebe185306b5661ebcdf045dce336fc3de236bca104f7c9678bf1dea44acd0.
+The endpoint ran automatically once the seventh and last calling batch
+landed; the watcher refused to run it on a partial cohort, which is what it
+was written to refuse.
+
+**Primary (reconstructed national survey):** n = 50, Spearman rho
+0.24517758770611356, p = 0.03899610038996101 (two-sided permutation, 10,000
+permutations), patient-cluster bootstrap 95% CI
+[0.222526394546687, 0.4645161130531693], 6335 valid resamples, unbuffered
+counts observed [0, 1], 7 distinct MIC values.
+
+**Secondary (all isolates):** n = 80, rho 0.28459608635000666,
+p = 0.004299570042995701, CI [0.15235376195318917, 0.427987182754483],
+9584 valid resamples, unbuffered counts observed [0, 1, 2], 9 distinct MIC
+values.
+
+80 of 83 isolates analysed. SRR20760354, SRR20760412 and SRR20760338
+produced no VCF and are excluded rather than zero-filled. The survey frame
+reconstructs to 52 isolates, of which 50 survive calling.
+
+**Both frames are positive, and this is the only positive pre-registered
+cross-species replication in the work.** Three qualifications are recorded
+with it, two of which v1.13 stated before the result existed: the unbuffered
+count is binary ({0,1}) across the primary, exactly as v1.13 predicted when
+it called the primary a weak test; the survey frame is a reconstruction by
+year because Table S1 names no survey; and -- not anticipated -- 37% of
+bootstrap resamples were discarded for having no variation in the binary
+predictor, so the primary CI's lower bound is narrower than the data
+support and is quoted with that attached.
+
+The enrichment-affected secondary carries the smaller p, so the stronger
+number is the less trustworthy one. The manuscript says which to prefer
+rather than leaving a reader to pick.
+
+No plan version was changed in response to this result.

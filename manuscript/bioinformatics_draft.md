@@ -881,6 +881,51 @@ unbuffered count for ten patients. Hard-count and expected-probabilistic
 deltas agree closely; the no-change control patient sits at the origin,
 while the 1024-fold-rise patient sits at the far right.
 
+### Cross-sectional replication in *C. tropicalis*: the registered primary holds, weakly
+
+Registered in `ANALYSIS_PLAN.md` v1.13 before any read was downloaded
+(plan SHA-256 `f7eebe18...`), with the direction fixed in advance so
+that a failure to replicate would be reportable. It is reported here
+the way it came out. Of 83 isolates, 80 were called; three produced no
+VCF (SRR20760354, SRR20760412, SRR20760338) and are excluded, not
+zero-filled.
+
+**Both frames are positive.** The reconstructed national-survey
+primary gives Spearman rho = 0.245 at n = 50 (p = 0.039, two-sided
+permutation, 10,000 permutations; patient-cluster bootstrap 95% CI
+0.223-0.465). The all-isolate secondary gives rho = 0.285 at n = 80 (p
+= 0.004; CI 0.152-0.428). This is the only positive pre-registered
+cross-species replication in this work.
+
+**Three reasons it is weak evidence, two of them registered before the
+result.** First, v1.13 predicted that most isolates would enter the
+correlation at zero, and they did: the unbuffered count takes only the
+values {0,1} across the 50 primary isolates, so a rank correlation
+designed for a count is carried by a binary split against 7 distinct
+MIC values. Second, the survey frame is a reconstruction by year of
+isolation - Table S1 names no survey - which yields 52 isolates, of
+which 50 survive calling. Both limitations were stated in advance
+rather than after the fact. Third, and not anticipated: **6,335 of
+10,000 bootstrap resamples were valid**, so 37% were discarded for
+having no variation in the binary predictor. Degenerate resamples do
+not drop out at random, and that CI's lower bound (0.223, against a
+point estimate of 0.245) is narrower than the data support.
+
+**The cleaner frame is the weaker one.** The secondary's smaller p is
+the less trustworthy number: Keighley et al. added azole-resistant
+Singaporean isolates deliberately, and enrichment inflates precisely
+this correlation, with 7 of their 11 resistant isolates sitting in the
+enriched group. The marginal primary (p = 0.039) is the frame closer
+to a population sample. A reader who wants one number from this
+subsection should take the weaker one.
+
+**What it establishes.** That the buffering premise is not specific to
+*C. albicans*, in the one species where an independent public cohort
+with per-isolate MICs exists at all. **What it does not.** An effect
+size worth quoting, a dose-response in the count, or anything about
+architecture: a binary predictor cannot separate one unbuffered locus
+from several, which is the quantity the method exists to estimate.
+
 ### Scott tolerance replication
 
 The frozen per-variant protocol

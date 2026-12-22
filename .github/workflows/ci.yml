@@ -70,9 +70,13 @@ jobs:
         run: python -m pip install ".[dev,stats]"
       - name: Provenance check from clean clone
         run: |
-          python examples/atlas_provenance.py --check \
-            --allow-missing data/validation/ctropicalis_cross_sectional.md \
-            --allow-missing data/validation/ctropicalis_cross_sectional.json
+        # The two --allow-missing exemptions for the C. tropicalis
+        # cross-sectional result are gone: the endpoint has run, both
+        # artifacts are tracked, and the manuscript quotes them. Left in
+        # place they would let those exact files be deleted without the
+        # provenance check noticing, which is the failure the check exists
+        # to catch.
+        run: python examples/atlas_provenance.py --check
       - name: Build the reference index
         # data/reference/calb.fa is tracked; its .fai is derived and is
         # ignored on purpose, so a clean clone has the FASTA and not the
