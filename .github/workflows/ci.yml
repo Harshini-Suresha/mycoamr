@@ -69,7 +69,6 @@ jobs:
       - name: Install package
         run: python -m pip install ".[dev,stats]"
       - name: Provenance check from clean clone
-        run: |
         # The two --allow-missing exemptions for the C. tropicalis
         # cross-sectional result are gone: the endpoint has run, both
         # artifacts are tracked, and the manuscript quotes them. Left in
