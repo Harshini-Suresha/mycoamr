@@ -113,7 +113,7 @@ separate lists. Complete the three phases below before submission.
 
 ### Phase 1 — complete the Python library release
 
-- [ ] Make the repository public and add a complete contributor/release setup.
+- [x] Make the repository public and add a complete contributor/release setup. (Done 2026-12-22: `gh repo view` reports the repository PUBLIC; CONTRIBUTING.md, LICENSE, CITATION.cff, CHANGELOG.md, docs/RELEASE_CHECKLIST.md and the CI/release workflows are in place.)
 - [ ] Publish a stable `v1.0.0` release, not an indefinite development build.
 - [ ] Publish the package on PyPI and verify `pip install mycoamr` in a clean
       Python environment.
