@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-loh-atlas-a-5kb-1-repair-1",
+ "title": "mycoamr loh atlas a 5kb 1 repair 1",
+ "code_file": "loh_atlas_a_5kb_1_repair_1.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
