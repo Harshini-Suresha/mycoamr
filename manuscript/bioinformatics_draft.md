@@ -1359,8 +1359,19 @@ than absent: plan v1.16 registers a C. tropicalis LOH atlas on
 ASM633v3 --- the same assembly the cohort is called against --- with
 the architecture test's three-way decision rule fixed in advance, and
 v1.20 registers its design sensitivity before any result exists.
-That test is pending its kernels; until it reports, the question is
-undecided for this cohort too. For any pairing across assemblies the
+**That test has now been run, once, on the completed atlas, and is not
+evaluable.** The atlas side is adequate --- 34 runs across 34 distinct
+studies, no run shared with the cohort --- but across 83 isolates the cohort
+carries covered resistance loci at only two distinct positions, falling in
+**one** 10-kb atlas window against the registered floor of three. The primary
+difference of 0.0, with identical mean atlas frequencies of 0.0294 inside and
+outside LOH, is the degenerate value a comparison returns when both arms are
+the same window; v1.16 fixed in advance that this outcome is declared and not
+reported as a null, because the *C. albicans* attempt met it first. So the
+architecture question is undecided on two cohorts rather than one, and we
+claim nothing either way. Deciding it needs a cohort whose isolates carry
+resistance variants across several genes, which neither the Ford serial
+cohort nor the Keighley survey supplies. For any pairing across assemblies the
 script refuses rather than reporting the empty result it would produce. Both
 are properties of the available data and not of the method. The result meanwhile
 remains post hoc, in a direction we did not register, with the repeat

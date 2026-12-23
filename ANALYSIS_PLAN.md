@@ -1275,6 +1275,19 @@ A secondary, pre-specified: one locus observation per patient over seeded
 draws, as for Prediction 3. No stopping rule; the test is run once when the
 atlas is complete.
 
+**Result, 2026-12-23 — NOT EVALUABLE, declared.** Run once on the completed
+atlas (34 runs across 34 distinct studies, cohort overlap empty). The
+cohort's covered resistance loci fall in **1 distinct atlas window** against
+the floor of 3, from 10 locus observations at 2 distinct positions across 10
+of 83 isolates. The primary difference of 0.0, with identical means of 0.0294
+in and out of LOH, is the degenerate value a comparison returns when both
+arms are one window; it is not a null and is not quoted as one. This is the
+same outcome the *C. albicans* attempt met, which is why v1.16 fixed the
+declaration rule in advance. The cause is the cohort, not the atlas: 83
+isolates carry resistance loci at two positions. The architecture question is
+**undecided on two cohorts**, and no claim either way is made. Full
+accounting: `data/validation/ctropicalis_architecture_v1_16_verdict.md`.
+
 ## C. tropicalis atlas eligibility, v1.17 — floor corrected before any fetch
 
 **Recorded 2026-12-20T18:11:17Z. Still no FASTQ fetched and no atlas artifact in the
