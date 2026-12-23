@@ -106,21 +106,32 @@ def ena_fastq_urls(run: str) -> list[str]:
     paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
     if len(paths) != 2:
         raise SystemExit(f"{run}: expected a read pair, ENA gave {paths}")
-    return [f"https://{p}" for p in paths]
+    # Two schemes, FTP first. The atlas kernels fetched ENA from Kaggle over
+    # plain FTP and succeeded; switching to HTTPS here produced rc=52 (empty
+    # reply) and rc=7 (failed to connect) from Kaggle workers, so HTTPS to
+    # EBI appears unreliable from that network. Each path is tried as FTP,
+    # then HTTPS.
+    return [(f"ftp://{p}", f"https://{p}") for p in paths]
 
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
     urls = ena_fastq_urls(run)
-    for mate, u in zip((1, 2), urls):
+    for mate, schemes in zip((1, 2), urls):
         dest = reads / f"{run}_{mate}.fastq.gz"
         if dest.exists() and dest.stat().st_size > 1_000_000:
             print(f"  {dest.name}: already present"); continue
-        r = subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "10",
-                            "--max-time", "3600", "-o", str(dest), u],
-                           capture_output=True, text=True)
-        if r.returncode != 0 or not dest.exists() or dest.stat().st_size < 1_000_000:
-            raise SystemExit(f"could not fetch {u} (rc={r.returncode})")
-        print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB", flush=True)
+        codes = []
+        for u in schemes:
+            r = subprocess.run(["curl", "-fsSL", "--retry", "8", "--retry-delay", "15",
+                                "--retry-all-errors", "--max-time", "3600",
+                                "-o", str(dest), u],
+                               capture_output=True, text=True)
+            codes.append(f"{u.split(':')[0]}=rc{r.returncode}")
+            if r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000:
+                break
+        else:
+            raise SystemExit(f"could not fetch {run} mate {mate}: {'; '.join(codes)}")
+        print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB ({codes[-1]})", flush=True)
 
 print("=== 5. snippy with TheiaEuk's exact defaults ===", flush=True)
 # From tasks/gene_typing/variant_detection/task_snippy_variants.wdl:
