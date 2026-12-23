@@ -281,7 +281,8 @@ ECE 0.309, which is a stated boundary); integration with routine workflows.
 - [ ] Data availability statement naming repository and DOIs
 - [ ] At least four suggested reviewers
 - [ ] Confirm the "< 3500 words" limit: pyhgf plainly exceeds it
-- [ ] **Before submission: confirm `pip install mycoamr` resolves on PyPI.**
-      The abstract and Availability section both assert it. As of
-      2026-12-23 the package was built and validated but NOT yet
-      uploaded, so this claim is pending, not true.
+- [x] `pip install mycoamr` resolves on PyPI. **Published 2026-12-23**,
+      version 1.0.0 (wheel + sdist), MIT, requires-python >= 3.10.
+      Verified by installing from the index into a clean venv: imports,
+      reports 1.0.0, reproduces Listing 1 exactly (2.11e-05), and the
+      `mycoamr` CLI entry point runs.

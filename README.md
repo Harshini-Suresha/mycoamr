@@ -6,6 +6,7 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![mypy](https://img.shields.io/badge/mypy-clean-brightgreen)
 ![ruff](https://img.shields.io/badge/ruff-clean-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![PyPI](https://img.shields.io/pypi/v/mycoamr)](https://pypi.org/project/mycoamr/)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-v1.0.0-green)
 ![repository](https://img.shields.io/badge/repository-public-brightgreen)
