@@ -88,3 +88,55 @@ MycoSNP-NF, `task_snippy_variants.wdl` and
 `workflows/theiaeuk/wf_theiaeuk_illumina_pe.wdl` for TheiaEuk. Both at their
 default branches, so a future reader should pin a commit if the claim is
 re-checked.
+
+## Running MycoSNP-NF in 2026: four distinct incompatibilities
+
+Recorded because a reader reproducing this comparison will hit them, and
+because one of the four is a real defect in the pipeline rather than
+ecosystem drift. Attempted on macOS arm64 with conda 25.7.0.
+
+1. **Config will not parse on current Nextflow.** `nextflow.config` defines
+   Groovy functions (`def check_max(obj, type)`, line 241). Nextflow 26.10.9
+   rejects this: `Unexpected input: '('`. Upstream change, not their fault.
+
+2. **Bioconda channels.** A conda install with only the `defaults` channel
+   yields `nucmer: command not found` (exit 127) and the log's own hint to
+   configure conda-forge and bioconda. Local environment, not their fault.
+   Worth noting that every required package (mummer, bwa, samtools, bcftools,
+   gatk4, picard, seqtk) does have osx-arm64 builds, so Apple Silicon is not
+   the obstacle it is often assumed to be.
+
+3. **The conda profile does not enable conda.** This one *is* a defect. The
+   profile sets only `params.enable_conda = true`:
+
+   ```
+   conda {
+       params.enable_conda    = true
+       docker.enabled         = false
+       ...
+   }
+   ```
+
+   Nextflow 22.08 and later require `conda.enabled = true` for a process's
+   `conda` directive to take effect. Without it every module's directive --
+   including `conda (params.enable_conda ? "bioconda::mummer=3.23" : null)`
+   in `modules/nf-core/modules/nucmer/main.nf` -- is silently ignored, and
+   `.command.run` contains no environment activation at all. So `-profile
+   conda` cannot work on any Nextflow from 22.08 onward, and the pipeline is
+   effectively container-only unless the runtime is forced with
+   `-with-conda`. The failure is silent: tools are simply absent from PATH.
+
+4. **Nextflow 23.x versus modern conda.** Pinning back to 23.10.1 to satisfy
+   (1) then fails because Nextflow 23.10.1 invokes `conda create --mkdir`,
+   and conda 25.7.0 removed `--mkdir` (`error: unrecognized arguments`).
+   Nextflow 24.10.5 resolves both: it still parses the legacy config and no
+   longer passes the flag.
+
+**Working invocation:** Nextflow 24.10.5, `-profile conda -with-conda true`,
+conda-forge and bioconda configured with strict priority. The pipeline itself
+was not modified; patching a tool while benchmarking it would invalidate the
+comparison.
+
+None of this bears on the ploidy finding above, which was read from source
+and confirmed three times independently. It is recorded as a reproducibility
+observation only, and point 3 is the only one that is the project's own.
