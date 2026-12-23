@@ -1581,6 +1581,26 @@ mechanism rather than against the C. albicans observation, which stands on its o
 The scaffold-end classification depends on strain 37 as a mapping reference and on the
 100-kb flank; both are fixed here and are not tuned after the result.
 
+**Result, 2026-12-23 — NOT CONFIRMED.** Single attempt on the frozen cohort
+(39 runs with QC, 34 usable). LOH rate inside the terminal 50 kb 7.42%
+against 2.98% outside, `loh_burden` +0.04443, 1.895x the rotation-null mean,
+positive in 25 of 34 isolates. Primary rotation null p = 0.2908, Holm 1.0;
+matched mappability/GC null p = 0.4462, Holm 1.0. The thresholds for *not
+evaluable* were cleared (42 of 42 class windows at >= 10 assessed runs, 34
+usable runs >= 20), so a verdict is owed.
+
+**The rule as drafted does not cover this outcome, and that is a defect in
+the registration, not in the data.** *Confirmed* needed the primary Holm
+below 0.05; *consistent but not confirmed* needed both matched nulls below
+0.05; *contradicted* needed a non-positive burden. A positive burden reaching
+no threshold satisfies none of them. Recorded as **not confirmed** — the
+direction replicated, the registered test did not — rather than resolved by
+taking whichever neighbouring label reads more favourably. The cause is
+power: 42 windows of 1,465, a null spanning -0.0124 to +0.0863 against an
+observed +0.0444. **No cross-species confirmation may be claimed on this
+evidence**, and the *C. albicans* subtelomeric result is untouched by it.
+Full accounting: `data/validation/ctropicalis_telomere_v1_21_verdict.md`.
+
 ## Deviations
 
 **2026-12-15, AFTER the atlas results existed — mappability withholding.**

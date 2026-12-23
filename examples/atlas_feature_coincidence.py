@@ -208,6 +208,14 @@ def union_mask(
 ) -> dict[Window, tuple[float, int | None]]:
     """Union of the class masks: maximum overlap fraction, nearest distance."""
     classes = sorted(masks)
+    # An assembly can annotate none of these classes. The C. tropicalis
+    # reference (ASM633v3) carries only gene/mRNA/CDS/exon/tRNA/region, with
+    # no centromere, repeat_region, long_terminal_repeat or
+    # mobile_genetic_element, so this was handed an empty dict and died on
+    # classes[0]. The union of no classes is empty, which is the honest
+    # answer: there is no annotated landscape here to sit on.
+    if not classes:
+        return {}
     union: dict[Window, tuple[float, int | None]] = {}
     for window in masks[classes[0]]:
         fraction = max(masks[name][window][0] for name in classes)
@@ -755,7 +763,17 @@ def per_run_burden(
         for run in sorted(per_run):
             loh_in = assessed_in = loh_out = assessed_out = 0
             for window, is_loh in per_run[run].items():
-                if masks[feature_class][window][0] > 0:
+                # The masks are keyed on the recurrent window set (assessed
+                # >= MIN_RECURRENT_RUNS); a run can assess a window that does
+                # not clear that bar. Such a window is outside the universe
+                # this statistic is defined over, so it is skipped. It must
+                # NOT fall through to the "outside" arm: that would pad the
+                # comparison set with windows never assessed for class
+                # membership and bias the burden downward.
+                entry = masks[feature_class].get(window)
+                if entry is None:
+                    continue
+                if entry[0] > 0:
                     assessed_in += 1
                     loh_in += int(is_loh)
                 else:
@@ -1189,12 +1207,13 @@ def run(
     )
     intervals = read_feature_intervals(gff_path)
     masks = window_class_masks(recurrent, intervals)
-    derived_classes = {
-        "any_annotated_feature": "union of the annotated GFF classes",
-    }
-    masks["any_annotated_feature"] = union_mask(
-        {name: mask for name, mask in masks.items()}
-    )
+    derived_classes: dict[str, str] = {}
+    annotated = union_mask({name: mask for name, mask in masks.items()})
+    if annotated:
+        derived_classes["any_annotated_feature"] = (
+            "union of the annotated GFF classes"
+        )
+        masks["any_annotated_feature"] = annotated
     if suspects_path is not None and suspects_path.exists():
         suspects = read_suspect_windows(suspects_path)
         suspect_spans: dict[str, list[tuple[int, int]]] = defaultdict(list)
