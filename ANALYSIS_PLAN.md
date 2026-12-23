@@ -1614,6 +1614,101 @@ observed +0.0444. **No cross-species confirmation may be claimed on this
 evidence**, and the *C. albicans* subtelomeric result is untouched by it.
 Full accounting: `data/validation/ctropicalis_telomere_v1_21_verdict.md`.
 
+## Dominance class and zygosity, v1.22 — registered before any new isolate is fetched
+
+### Why this is being registered now
+
+An exploratory measurement over 81 *C. albicans* isolates
+(`data/validation/zygosity_of_resistance_calls.md`) found that resistance-gene
+calls are heterozygous 64.5% of the time (95% CI 60.3-68.6, the 55-isolate set
+excluding the one constructed cohort), and that per-gene fractions span 22.5%
+to 91.7%. A mechanistic reading was proposed: resistance that requires loss of
+the wild-type copy should drive its locus toward homozygosity, while resistance
+that one altered copy already confers should leave the locus at baseline.
+
+**That reading is not supported by the exploratory data, and this section
+records that before proposing to test it.** Grouping the 12 genes with at least
+30 calls by published mechanism gives:
+
+| class | genes | mean het | sd | range |
+|---|---|---|---|---|
+| loss-of-function / target | FCY1, ERG3, ERG11, ERG251 | 46.1% | 20.9% | 24.2-65.9% |
+| gain-of-function regulator | TAC1, MRR1, UPC2, CAP1, MRR2 | 70.3% | 18.2% | 49.6-91.7% |
+| efflux effector | CDR1, CDR2, MDR1, PDR16 | 73.3% | 9.7% | 63.0-85.5% |
+
+One-way comparison across classes: **F(2,9) = 2.70, p = 0.1206**. The direction
+is as predicted but the classes do not explain the variation: within-class
+spread is comparable to between-class spread, and there are direct
+counterexamples. MRR1 (49.6%) and TAC1 (59.9%) are gain-of-function regulators
+sitting as low as ERG11 (48.1%). FUR1, a loss-of-function locus, sits at 83.3%
+on 6 calls.
+
+So the CDR1-versus-ERG11 contrast reported as exploratory in the manuscript is
+**two genes at opposite ends of a continuum that does not sort by mechanism**,
+not evidence of a general rule. It must not be written up as one.
+
+### The registered hypothesis
+
+**H1.** Mean heterozygosity of resistance-gene calls is lower for
+loss-of-function and target-site loci than for gain-of-function regulator and
+efflux-effector loci.
+
+**Direction is pre-specified** (LOF/target lower). A difference in the opposite
+direction is a failure of H1, not a finding to be re-described.
+
+### Gene classification, fixed before any new data
+
+Assigned from published mechanism only. **It is not permitted to move a gene
+between classes after seeing new data.** Genes outside this list are not
+tested.
+
+- **loss-of-function / target-site** (a surviving wild-type copy remains
+  drug-susceptible or continues to activate the prodrug): FCY1, FUR1, FCY2,
+  ERG3, ERG11, ERG251
+- **gain-of-function regulator** (one hyperactive allele upregulates efflux or
+  ergosterol synthesis): TAC1, MRR1, MRR2, UPC2, CAP1
+- **efflux effector** (resistance arises from overexpression driven by the
+  regulators above, so coding variants here are largely passengers): CDR1,
+  CDR2, MDR1, PDR16
+
+### Test
+
+Gene-level mean heterozygosity, one gene one observation, genes with at least
+30 calls in the new isolates. Kruskal-Wallis across the three classes, followed
+by a pre-specified one-sided Mann-Whitney of LOF/target against the other two
+classes pooled. Alpha 0.05. No other contrast is registered.
+
+Isolate-level clustering is handled by computing each gene's fraction within
+each isolate and averaging across isolates before the gene enters the test.
+
+### Confounder that must be reported either way
+
+Heterozygosity at a locus under no selection reflects the genome's baseline,
+and *C. albicans* carries 3.2-9.9 heterozygous SNVs per kilobase. A class
+difference is therefore equally consistent with "LOF/target loci are under
+selection for LOH" and with "efflux-effector variants are passengers". **This
+design cannot separate those two explanations** and the write-up must say so.
+Distinguishing them needs phenotype data the public record does not provide
+(`notes/phenotyped-cohort-search.md`).
+
+### Data
+
+*C. albicans* isolates from ENA that are **not** among the 81 already
+annotated. The existing 81 accessions are listed in
+`data/validation/zygosity_of_resistance_calls.json` and are excluded by
+accession. Target 150 isolates; the test is run once, when calling completes,
+whatever the count reached, and the count reached is reported.
+
+### What would falsify H1
+
+- Kruskal-Wallis p >= 0.05, or
+- the one-sided Mann-Whitney not significant at 0.05, or
+- LOF/target mean heterozygosity at or above the pooled comparison classes.
+
+Any of these is recorded as a null for v1.22 in the Deviations section and the
+manuscript reports it as such. **The exploratory 81-isolate prevalence figure
+does not depend on this test and stands either way.**
+
 ## Deviations
 
 **2026-12-15, AFTER the atlas results existed — mappability withholding.**

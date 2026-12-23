@@ -34,6 +34,12 @@ NON_TEST_HEADINGS = {
 
 #: (keyword, family, correction) -- first match wins, ordered most specific first.
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.22 registers one directional hypothesis about gene mechanism class,
+    # tested on isolates that do not yet exist. Its own family: the test is a
+    # Kruskal-Wallis followed by one pre-specified one-sided contrast, so the
+    # correction is internal to the section and does not join the BH set.
+    ("v1.22", "Dominance class and zygosity",
+     "own family; Kruskal-Wallis then one pre-specified contrast"),
     # v1.21 registers one directional prediction tested across feature
     # classes; Holm within that family, as the script applies it.
     ("v1.21", "C. tropicalis telomere-proximal LOH",

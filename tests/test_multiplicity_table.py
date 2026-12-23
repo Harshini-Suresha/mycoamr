@@ -9,10 +9,10 @@ REPO = Path(__file__).resolve().parents[1]
 TABLE = REPO / "data/validation/multiplicity_table.tsv"
 
 #: Pinned at introduction (2026-12-20, plan v1.19), then updated with
-#: v1.21's telomere-proximal section (2026-12-21). A new test-bearing plan
-#: section must update this count AND regenerate the table, in the same
-#: change.
-EXPECTED_TEST_SECTIONS = 27
+#: v1.21's telomere-proximal section (2026-12-21) and v1.22's dominance-class
+#: section (2026-12-23). A new test-bearing plan section must update this
+#: count AND regenerate the table, in the same change.
+EXPECTED_TEST_SECTIONS = 28
 
 
 def test_table_matches_programmatic_count_from_the_plan():
