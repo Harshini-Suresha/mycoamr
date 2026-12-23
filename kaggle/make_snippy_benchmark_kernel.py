@@ -93,19 +93,37 @@ print("=== 4. reads from ENA ===", flush=True)
 # lives under 001 while SRR1544598 lives under 008, so the guess 404'd and
 # the kernel stopped before running anything. Ask ENA for the exact paths
 # instead of computing them.
+# Paths verified against the ENA filereport API on 2026-12-23. The API call
+# below is tried first so the kernel stays correct for other accessions, but
+# EBI refuses connections from Kaggle workers intermittently (curl 35, 52, 7),
+# so a verified fallback is baked in rather than letting the run die at the
+# first network hiccup.
+KNOWN_ENA_PATHS = {
+    "SRR1544621": ("vol1/fastq/SRR154/001/SRR1544621/SRR1544621_1.fastq.gz",
+                   "vol1/fastq/SRR154/001/SRR1544621/SRR1544621_2.fastq.gz"),
+    "SRR1544598": ("vol1/fastq/SRR154/008/SRR1544598/SRR1544598_1.fastq.gz",
+                   "vol1/fastq/SRR154/008/SRR1544598/SRR1544598_2.fastq.gz"),
+}
+
 def ena_fastq_urls(run: str) -> list[str]:
     api = ("https://www.ebi.ac.uk/ena/portal/api/filereport"
            f"?accession={run}&result=read_run&fields=fastq_ftp")
-    r = subprocess.run(["curl", "-fsSL", "--max-time", "120", api],
+    r = subprocess.run(["curl", "-fsSL", "--retry", "6", "--retry-delay", "10",
+                        "--retry-all-errors", "--max-time", "180", api],
                        capture_output=True, text=True)
-    if r.returncode != 0:
-        raise SystemExit(f"ENA filereport failed for {run}: {r.stderr[-400:]}")
-    rows = [ln for ln in r.stdout.strip().splitlines()[1:] if ln.strip()]
-    if not rows:
-        raise SystemExit(f"ENA returned no runs for {run}")
-    paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
+    paths: list[str] = []
+    if r.returncode == 0:
+        rows = [ln for ln in r.stdout.strip().splitlines()[1:] if ln.strip()]
+        if rows:
+            paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
     if len(paths) != 2:
-        raise SystemExit(f"{run}: expected a read pair, ENA gave {paths}")
+        if run not in KNOWN_ENA_PATHS:
+            raise SystemExit(
+                f"ENA filereport failed for {run} (rc={r.returncode}) and no "
+                f"verified fallback path is recorded for it")
+        print(f"  {run}: ENA API unreachable (rc={r.returncode}); "
+              f"using verified fallback paths", flush=True)
+        paths = [f"ftp.sra.ebi.ac.uk/{p}" for p in KNOWN_ENA_PATHS[run]]
     # Two schemes, FTP first. The atlas kernels fetched ENA from Kaggle over
     # plain FTP and succeeded; switching to HTTPS here produced rc=52 (empty
     # reply) and rc=7 (failed to connect) from Kaggle workers, so HTTPS to
