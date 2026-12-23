@@ -45,7 +45,11 @@ def sh(cmd, timeout=None, check=True):
         raise RuntimeError(f"failed rc={r.returncode}: {cmd[:120]}")
     return r.stdout
 
-WORK = pathlib.Path("/kaggle/working/mycosnp"); WORK.mkdir(parents=True, exist_ok=True)
+# /tmp, not /kaggle/working: Kaggle saves the working directory as the
+# kernel's output, and version 2 duly tried to save a whole Miniconda
+# installation plus 1.6 GB of conda environments. Only the measurement
+# JSON belongs in /kaggle/working.
+WORK = pathlib.Path("/tmp/mycosnp"); WORK.mkdir(parents=True, exist_ok=True)
 os.chdir(WORK)
 RUNS = __RUNS__
 

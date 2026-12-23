@@ -40,7 +40,10 @@ def sh(cmd, timeout=None, check=True):
         raise RuntimeError(f"failed rc={r.returncode}: {cmd[:120]}")
     return r.stdout
 
-WORK = pathlib.Path("/kaggle/working/snippy"); WORK.mkdir(parents=True, exist_ok=True)
+# /tmp, not /kaggle/working: Kaggle saves the working directory as the
+# kernel's output, so a Miniconda tree placed there becomes the output.
+# Only the measurement JSON belongs in /kaggle/working.
+WORK = pathlib.Path("/tmp/snippy"); WORK.mkdir(parents=True, exist_ok=True)
 os.chdir(WORK)
 RUNS = __RUNS__
 
