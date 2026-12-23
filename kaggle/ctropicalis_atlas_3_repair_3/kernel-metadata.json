@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-3-repair-3",
+ "title": "mycoamr c tropicalis loh atlas 3 repair 3",
+ "code_file": "ctropicalis_atlas_3_repair_3.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/ctropicalis-mya3404-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

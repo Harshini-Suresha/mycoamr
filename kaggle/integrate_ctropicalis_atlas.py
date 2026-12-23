@@ -68,8 +68,19 @@ KERNELS = {
 #: alongside the parent's seven. A repair's output lands in its OWN directory:
 #: downloading it over the parent would overwrite run_qc.tsv with two rows and
 #: make the shortfall worse rather than better.
+#: A kernel may need more than one repair. Atlas 3 completed twice,
+#: delivering 2 then 3 of its 10 runs, every loss being curl exit 7 or 52
+#: against ftp.sra.ebi.ac.uk refused in under 100 ms -- rate limiting, which
+#: the eight same-host retries in the notebook's fetch() cannot clear. Its
+#: seven lost runs are split across three small kernels, on the evidence that
+#: atlas 4's two-run repair succeeded where its nine-run parent failed.
 REPAIRS = {
-    4: "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-4-repair",
+    3: [
+        "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-3-repair-1",
+        "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-3-repair-2",
+        "harshinisuresha/mycoamr-c-tropicalis-loh-atlas-3-repair-3",
+    ],
+    4: ["harshinisuresha/mycoamr-c-tropicalis-loh-atlas-4-repair"],
 }
 TERMINAL = ("COMPLETE", "ERROR", "FAILED", "CANCEL_ACKNOWLEDGED")
 COHORT_RESULTS = REPO / "data" / "ctropicalis" / "vcf"
@@ -135,8 +146,15 @@ def kernel_dir(index: int) -> pathlib.Path:
     return REPO / "data" / f"ctropicalis_atlas_{index}"
 
 
-def repair_dir(index: int) -> pathlib.Path:
-    return REPO / "data" / f"ctropicalis_atlas_{index}_repair"
+def repair_dirs(index: int) -> list[pathlib.Path]:
+    """One directory per repair kernel, suffixed when there is more than one."""
+    kernels = REPAIRS.get(index) or []
+    if len(kernels) == 1:
+        return [REPO / "data" / f"ctropicalis_atlas_{index}_repair"]
+    return [
+        REPO / "data" / f"ctropicalis_atlas_{index}_repair_{n}"
+        for n in range(1, len(kernels) + 1)
+    ]
 
 
 #: Kaggle caps CPU notebook execution at 12 hours, so a kernel still RUNNING
@@ -197,7 +215,7 @@ def _runs_landed(index: int) -> set[str]:
     while the atlas was still short.
     """
     found: set[str] = set()
-    for directory in (kernel_dir(index), repair_dir(index)):
+    for directory in [kernel_dir(index), *repair_dirs(index)]:
         path = directory / "run_qc.tsv"
         if not path.exists():
             continue
@@ -245,8 +263,9 @@ def merge() -> bool:
         args += ["--partition", f"T={kernel_dir(index).relative_to(REPO)}"]
         # A repair carries the same label: it is the same atlas, split only
         # by which runs ENA refused on the day.
-        if repair_dir(index).exists() and (repair_dir(index) / "run_qc.tsv").exists():
-            args += ["--partition", f"T={repair_dir(index).relative_to(REPO)}"]
+        for directory in repair_dirs(index):
+            if (directory / "run_qc.tsv").exists():
+                args += ["--partition", f"T={directory.relative_to(REPO)}"]
     args += ["--out-dir", str(MERGED.relative_to(REPO))]
     return run(args)
 
@@ -350,12 +369,14 @@ def main(argv: list[str] | None = None) -> int:
             # A repair is fetched whenever it is terminal, regardless of the
             # parent's status, and into its own directory. Its rows then count
             # towards the parent through _runs_landed.
-            repair = REPAIRS.get(index)
-            if repair:
+            for repair, directory in zip(
+                REPAIRS.get(index) or [], repair_dirs(index), strict=True
+            ):
                 repair_status = status(repair)
-                log(f"atlas {index} repair: {repair_status}")
+                log(f"{repair.rsplit('-', 2)[-1] if 'repair-' in repair else 'repair'}"
+                    f" for atlas {index}: {repair_status}")
                 if repair_status in TERMINAL:
-                    download(repair, repair_dir(index))
+                    download(repair, directory)
             if current in TERMINAL and download(kernel, kernel_dir(index)):
                 # Only a kernel that produced run_qc.tsv counts as downloaded.
                 # An ERROR kernel's output is fetched for diagnosis but must
