@@ -42,10 +42,17 @@ MIN_QUAL = 30
 # provenance and excluded from "usable", which is what kept ERR570064 and
 # SRR36446044 (both 0.0%) out of the merged atlas. This one is a CATASTROPHE
 # floor: below it the alignment did not happen at all, whatever the exit
-# codes said, so there is nothing worth writing. It is set low on purpose --
-# a marginal run at 85% should be recorded and then excluded downstream, not
-# lost here.
-CATASTROPHIC_COVERAGE_FLOOR = 0.50
+# codes said, so there is nothing worth writing.
+#
+# Set at 0.02, not the 0.50 first written here. SRR34222715 landed at 17.5%
+# the same day with 52.9x mean depth, 5,729 heterozygous calls and 26 LOH
+# windows -- reads that genuinely aligned, concentrated on a fraction of the
+# reference, which is a real property of that isolate and not a broken pipe.
+# A floor at 0.50 would have refused to write it and destroyed the QC record
+# that documents why it is unusable. The merge excludes it at 0.90 regardless,
+# so the only thing a high floor here buys is lost provenance. The failures
+# this guard is for sat at 0.0%.
+CATASTROPHIC_COVERAGE_FLOOR = 0.02
 MIN_VAR_DP = 10
 
 QC_FIELDS = [

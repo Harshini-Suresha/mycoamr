@@ -62,3 +62,18 @@ def test_the_coverage_floor_is_set_and_strict() -> None:
     # The two silent failures were 0.0% covered; a floor at or below zero
     # would have admitted them.
     assert mod.CATASTROPHIC_COVERAGE_FLOOR > 0.0
+
+
+def test_the_floor_does_not_discard_informative_partial_runs() -> None:
+    """SRR34222715 landed at 17.5% with 5,729 het calls and 26 LOH windows.
+
+    Reads that aligned, concentrated on part of the reference: unusable by
+    the merge's 0.90 quality threshold, but a real measurement whose QC
+    record documents why. The first version of this floor sat at 0.50 and
+    would have refused to write it, losing that provenance to catch a
+    failure mode that presents at 0.0%.
+    """
+    mod = _runner()
+    assert mod.CATASTROPHIC_COVERAGE_FLOOR < 0.175, (
+        "the floor would discard SRR34222715, an informative partial run"
+    )
