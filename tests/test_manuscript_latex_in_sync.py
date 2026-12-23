@@ -1,0 +1,75 @@
+"""The LaTeX is hand-maintained, so it can silently contradict the markdown.
+
+There is no generator: `manuscript/latex/*.tex` is edited by hand beside
+`manuscript/bioinformatics_draft.md`, and nothing checked that a claim
+corrected in one was corrected in the other. It had already drifted -- the
+markdown's Motivation was narrowed for Jay et al. 2026 while both .tex files
+still carried the unqualified wording, and the extended dosage states were
+qualified in the markdown first.
+
+These tests pin only load-bearing claims: wording whose absence from the
+submission source would mean submitting something the markdown already
+retracts. They deliberately do not diff the documents, which differ in
+structure by design.
+"""
+
+from __future__ import annotations
+
+import pathlib
+import re
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MARKDOWN = ROOT / "manuscript" / "bioinformatics_draft.md"
+LATEX = (
+    ROOT / "manuscript" / "latex" / "main.tex",
+    ROOT / "manuscript" / "latex" / "main_original_paper.tex",
+)
+
+
+def _flat(text: str) -> str:
+    """Whitespace-insensitive: these documents hard-wrap at different widths,
+    so a phrase can straddle a newline in one and not the other."""
+    return re.sub(r"\s+", " ", text).lower()
+
+
+def _texts() -> list[tuple[str, str]]:
+    out = [(MARKDOWN.name, _flat(MARKDOWN.read_text(encoding="utf-8")))]
+    for p in LATEX:
+        if p.exists():
+            out.append((p.name, _flat(p.read_text(encoding="utf-8"))))
+    return out
+
+
+@pytest.mark.parametrize("name,text", _texts())
+def test_dosage_states_are_never_claimed_to_identify_copy_number(
+    name: str, text: str
+) -> None:
+    """Measured at 0.009 accuracy for copy-number-identifiable states at CN=4.
+
+    See data/validation/extended_dosage_calibration.md. Any document that
+    introduces the extended states must also say they are fractions.
+    """
+    if "1/3, 2/3" not in text:
+        pytest.skip(f"{name} does not introduce the extended states")
+    assert "not a copy number" in text, (
+        f"{name} introduces extended dosage states without the measured "
+        "qualification that they name a fraction, not a copy number"
+    )
+
+
+@pytest.mark.parametrize("name,text", _texts())
+def test_zygosity_is_not_claimed_unexamined(name: str, text: str) -> None:
+    """Jay et al. 2026 described it; the claim narrowed to the database.
+
+    A document asserting that nothing records zygosity must also acknowledge
+    the population survey that described it, or it overclaims novelty
+    against the group that maintains FungAMR.
+    """
+    if "none for zygosity" not in text:
+        pytest.skip(f"{name} does not make the database claim")
+    assert "jay" in text, (
+        f"{name} claims zygosity is unrecorded without citing Jay et al. "
+        "2026, which describes it across 1,153 isolates"
+    )

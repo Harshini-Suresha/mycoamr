@@ -35,7 +35,7 @@ sets zygosity aside in its predictive models; what is missing is a
 calibrated per-variant quantity rather than the observation.
 mycoamr is an importable Python/R library that annotates called variants
 without collapsing genotype, combining beta-binomial zygosity posteriors,
-extended dosage states, a coverage-aware HMM for loss of heterozygosity
+extended dosage-fraction states, a coverage-aware HMM for loss of heterozygosity
 (LOH), phase-aware compound heterozygosity and the joint per-variant
 probability that no wild-type copy remains, matched against FungAMR with
 full provenance. **Results:** On synthetic truth, presence-only
@@ -107,6 +107,9 @@ support the buffering association.
 | Pathogenwatch | reads (web) | — | — | — | — | — |
 | FunResDB | web resource | — | — | — | — | — |
 
+"Calibrated posterior" refers to the diploid zygosity posterior
+(ECE 0.006); the extended dosage-fraction states are calibrated separately
+and are reliable at two copies but not above, which Methods quantifies.
 Retained-output capabilities as documented in `notes/prior-art-search.md`
 and the local comparisons (Results); TheiaEuk/MycoSNP-NF/Pathogenwatch/
 FunResDB entries summarise Gador-Whyte et al. 2026. No priority claim
@@ -133,7 +136,23 @@ For each variant, a beta-binomial posterior over AA/Aa/aa is computed
 from retained read counts (homozygous states folded with a 1% error
 rate; concentration 20; log-sum-exp normalisation). An extended model
 adds dosage states (1/3, 2/3) and subclonal minor-allele states for
-aneuploid or mixed loci. LOH is inferred with a two-state Poisson HMM
+aneuploid or mixed loci. **These states name a dosage fraction, not a copy
+number, and the distinction is load-bearing.** Labels are reduced
+fractions, so one state covers several copy numbers -- 1/2 represents both
+(2,1) and (4,2), and the homozygous states represent every copy number --
+and above diploid the label is not identifiable from allele fraction at the
+shipped priors. On synthetic truth (2,000 reps per cell, depths 10-100,
+`examples/calibrate_extended_dosage.py`,
+`data/validation/extended_dosage_calibration.md`) state accuracy is 0.863
+at two copies, 0.505 at three and 0.434 at four; restricted to the states
+that pin a single copy number it is 0.309 at three and 0.009 at four, with
+ECE 0.136 against 0.006 for the diploid posterior. At one of four copies and
+depth 100 the posterior returns 1/3 at 0.4462 against 1/4 at 0.2839: the
+likelihood prefers the correct state and the prior, 0.0632 against 0.0316
+with concentration 20 broad enough for the two to overlap, overturns it.
+Copy number therefore belongs to depth-based inference and is taken as the
+`ploidy` input, not read off a dosage label; callers with a known ploidy
+should supply it. LOH is inferred with a two-state Poisson HMM
 over 10 kb windows whose emissions are scaled by covered fraction, so
 sequenced-zero windows are distinguished from unsequenced ones; the
 report carries per-window posteriors and expected-false-bp accounting.
@@ -1214,7 +1233,9 @@ thesis, which the combined data do not support in its hard-count form.
 
 Limitations are stated as scope decisions, not discovered by
 reviewers: BCF only via optional pysam extra; FungAMR adapter only; no chromosome-level
-aneuploidy/CNV inference (per-site dosage only); tolerance not
+aneuploidy/CNV inference (per-site dosage only), and the per-site dosage
+label does not identify copy number above diploid -- measured, not assumed,
+in `data/validation/extended_dosage_calibration.md`; tolerance not
 modelled (Scott SMG endpoint handled separately and executed per its
 frozen protocol; see Results); promoter/non-coding variants recognised but not
 interpreted; phase limited to fragment length; LOH vs coverage-gap
