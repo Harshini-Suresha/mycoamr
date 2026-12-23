@@ -31,7 +31,7 @@ USERNAME = "harshinisuresha"
 RUNS = ("SRR1544621", "SRR1544598")
 
 SCRIPT = r'''
-import os, subprocess, sys, glob, json, pathlib, shutil
+import os, subprocess, glob, json, pathlib, shutil
 
 def sh(cmd, timeout=None, check=True):
     """Run under pipefail. A pipeline reports only its LAST command's status,
@@ -174,7 +174,7 @@ def ena_fastq_urls(run: str) -> list[str]:
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
     urls = ena_fastq_urls(run)
-    for mate, schemes in zip((1, 2), urls):
+    for mate, schemes in zip((1, 2), urls, strict=True):
         dest = reads / f"{run}_{mate}.fastq.gz"
         if dest.exists() and dest.stat().st_size > 1_000_000:
             print(f"  {dest.name}: already present"); continue

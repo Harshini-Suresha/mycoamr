@@ -134,7 +134,7 @@ def ena_fastq_urls(run: str) -> list[str]:
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
     urls = ena_fastq_urls(run)
-    for mate, schemes in zip((1, 2), urls):
+    for mate, schemes in zip((1, 2), urls, strict=True):
         dest = reads / f"{run}_{mate}.fastq.gz"
         if dest.exists() and dest.stat().st_size > 1_000_000:
             print(f"  {dest.name}: already present"); continue
