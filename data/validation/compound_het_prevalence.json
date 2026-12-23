@@ -1,0 +1,48 @@
+{
+ "analysis": "compound-heterozygosity prevalence (post hoc, descriptive)",
+ "by_gene": {
+  "CDR1": 75,
+  "CDR2": 59,
+  "ERG11": 12,
+  "ERG251": 40,
+  "ERG3": 4,
+  "FCY1": 25,
+  "FCY2": 58,
+  "FKS1": 35,
+  "MDR1": 22,
+  "MRR1": 46,
+  "TAC1": 59,
+  "UPC2": 7
+ },
+ "by_phase": {
+  "unresolved": 442
+ },
+ "failed": [],
+ "fraction_with_compound_het": 1.0,
+ "gene_instances": 442,
+ "isolates_with_compound_het": 82,
+ "note": "phase is unresolved wherever the input VCF carries no phase set; short-read bcftools output carries none, so every instance here falls to the measured unresolved-trans prior rather than to a resolved cis/trans verdict",
+ "run_accessions": 82,
+ "species": "Candida albicans",
+ "variants_per_gene": {
+  "10": 39,
+  "11": 17,
+  "12": 1,
+  "13": 1,
+  "14": 1,
+  "15": 2,
+  "16": 4,
+  "17": 8,
+  "18": 5,
+  "19": 5,
+  "2": 132,
+  "3": 52,
+  "4": 52,
+  "5": 57,
+  "6": 49,
+  "7": 6,
+  "8": 3,
+  "9": 8
+ },
+ "vcfs_read": 124
+}
