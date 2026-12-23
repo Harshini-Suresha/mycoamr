@@ -39,17 +39,34 @@ given. **The gap between them is the result, not a nuisance.**
 | any protein-altering call in the gene (shipped default) | 2,376 | 1,504.8 | **63.3%** |
 | FungAMR resistance-directed calls only | 43 | 15.8 | **36.7%** |
 
-The permissive row answers "is any reference-identical copy left", and every
-partner in it is protein-altering — `annotate` admits no synonymous call —
-but many are common polymorphisms with no established effect, so it
-overstates functional loss. Its distribution is wide: median 0.7642,
-quartiles 0.3273 and 0.9269, range 0.0132 to 0.9999.
+> ### CORRECTION, and it reverses which row leads
+> An earlier version of this file called the strict row "the defensible one"
+> and said the permissive row overstated the quantity. That was wrong, and
+> the reason is in `buffering_estimates`' own docstring: partners are meant
+> to be the full annotation, "so a novel (unmatched) partner variant still
+> counts: whether a wild-type copy remains is a property of the gene, not of
+> the database." Restricting partners to curated substitutions would make
+> P(no wild-type copy) rise and fall with FungAMR's coverage — an isolate
+> whose partner happens to be uncurated would read as buffered, and the same
+> genome would read as unbuffered after the next release. The broad row is
+> the primary. The error is left visible rather than edited away, and the
+> behaviour is now pinned by
+> `TestPartnerEligibilityIsNotDatabaseDependent`.
 
-The strict row is the defensible one, and is the number to quote. **Of 43
-heterozygous calls at evidenced resistance substitutions, an expected 15.8 —
-about 37% — have no wild-type copy once same-gene partners are accounted
-for.** Those are calls that read as heterozygous, which every tool in Table 1
-would report as buffered, and which probably are not.
+**The first row is the primary quantity.** Every partner in it is
+protein-altering, since `annotate` admits no synonymous call, so it answers
+the question the library defines: is any reference-identical copy left.
+Across 2,376 heterozygous calls an expected 1,504.8 — **63.3%** — have none.
+The distribution is wide: median 0.7642, quartiles 0.3273 and 0.9269, range
+0.0132 to 0.9999.
+
+The second row answers a narrower, database-conditioned question — is any
+copy left that is free of a *known* resistance substitution — and is
+reported as a sensitivity. Of 43 heterozygous calls at evidenced resistance
+substitutions, an expected 15.8, about 37%, have none.
+
+Either way the point for Table 1 holds: these are calls that read as
+heterozygous and that every other tool reports as buffered.
 
 ## What this does not establish
 

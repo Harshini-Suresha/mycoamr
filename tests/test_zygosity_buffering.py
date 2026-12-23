@@ -657,3 +657,50 @@ class TestCohortSeriesRow:
             "SRR2": analysis("SRR2", 1.75),
         })
         assert row["expected_unbuffered_delta"] is None
+
+
+class TestPartnerEligibilityIsNotDatabaseDependent:
+    """``partner_calls`` deliberately admits variants FungAMR has never seen.
+
+    The docstring of :func:`buffering_estimates` states the reason: "Pass the
+    full annotation here so a novel (unmatched) partner variant still counts:
+    whether a wild-type copy remains is a property of the gene, not of the
+    database." Nothing enforced that, so filtering partners down to
+    database-matched calls -- which looks like a tightening, and which a
+    reader of ``BufferingPartner``'s own docstring might think is intended --
+    would silently reverse the decision without failing a test.
+
+    It matters because P(no wild-type copy) would otherwise rise and fall
+    with FungAMR's coverage of a gene: an isolate whose partner substitution
+    happens to be uncurated would be reported as buffered, and the same
+    isolate would become unbuffered on the next release, with no change in
+    its genome.
+    """
+
+    def test_a_partner_with_no_mutation_label_still_removes_the_buffer(self) -> None:
+        focal = fake_call(1000, "0/1", gene="ERG11", mutation="Y132F")
+        # A novel partner: same gene, heterozygous, no curated substitution.
+        novel = fake_call(1120, "0/1", gene="ERG11", mutation="")
+
+        alone = buffering_estimates([focal], None, partner_calls=[focal])
+        with_novel = buffering_estimates(
+            [focal], None, partner_calls=[focal, novel]
+        )
+
+        assert alone[0].probability is not None
+        assert with_novel[0].probability is not None
+        # The novel partner is counted, so the focal call is less buffered.
+        assert with_novel[0].probability > alone[0].probability
+        assert len(with_novel[0].partners) == 1
+
+    def test_partner_in_another_gene_is_never_counted(self) -> None:
+        focal = fake_call(1000, "0/1", gene="ERG11", mutation="Y132F")
+        elsewhere = fake_call(1120, "0/1", gene="TAC1", mutation="")
+
+        alone = buffering_estimates([focal], None, partner_calls=[focal])
+        with_other = buffering_estimates(
+            [focal], None, partner_calls=[focal, elsewhere]
+        )
+
+        assert with_other[0].probability == pytest.approx(alone[0].probability)
+        assert with_other[0].partners == ()
