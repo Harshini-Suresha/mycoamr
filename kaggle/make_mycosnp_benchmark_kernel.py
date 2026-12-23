@@ -58,15 +58,21 @@ print("=== 1. miniconda, java, nextflow ===", flush=True)
 # first version of this kernel assumed conda was present and died in 9
 # seconds. Nextflow's conda profile needs a real conda on PATH, so install
 # Miniconda before anything else.
+# Miniforge, not Miniconda: Miniconda-latest now ships conda 26.10.0, which
+# refuses the `defaults` channel behind Anaconda's terms-of-service gate, so
+# version 3 of this kernel died in the channel configuration before it ever
+# reached a package. Miniforge carries conda-forge only -- no defaults, no
+# gate. Every solve below also passes --override-channels so a stray
+# `defaults` in any inherited config cannot put the gate back.
 MC = WORK / "miniconda"
 if not (MC / "bin" / "conda").exists():
-    sh("curl -fsSL -o /tmp/mc.sh "
-       "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh",
-       timeout=1800)
-    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -3", timeout=2400)
+    sh("curl -fsSL -o /tmp/mc.sh https://github.com/conda-forge/miniforge/"
+       "releases/latest/download/Miniforge3-Linux-x86_64.sh", timeout=1800)
+    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -5", timeout=2400)
 os.environ["PATH"] = f"{MC}/bin:" + os.environ["PATH"]
 sh("conda --version")
-sh("conda install -y -q -c conda-forge openjdk=17 2>&1 | tail -3", timeout=3600)
+sh("conda install -y -q --override-channels -c conda-forge openjdk=17 "
+   "2>&1 | tail -40", timeout=3600)
 sh("java -version 2>&1 | head -2")
 sh("curl -fsSL https://get.nextflow.io -o nextflow && chmod +x nextflow", timeout=900)
 # 24.10.5: 26.x cannot parse this pipeline's Groovy config functions, and
@@ -76,7 +82,8 @@ os.environ["NXF_CONDA_CACHEDIR"] = str(WORK / "conda_cache")
 sh("./nextflow -version 2>&1 | grep -i version | head -2", timeout=900)
 
 print("=== 2. conda channels ===", flush=True)
-for ch in ("defaults", "bioconda", "conda-forge"):
+sh("conda config --remove channels defaults", check=False)
+for ch in ("bioconda", "conda-forge"):
     sh(f"conda config --add channels {ch}", check=False)
 sh("conda config --set channel_priority strict", check=False)
 sh("conda config --show channels")

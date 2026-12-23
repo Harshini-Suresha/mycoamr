@@ -48,19 +48,26 @@ os.chdir(WORK)
 RUNS = __RUNS__
 
 print("=== 1. miniconda (Kaggle images have no conda) ===", flush=True)
+# Miniforge, not Miniconda: Miniconda-latest now ships conda 26.10.0, which
+# refuses the `defaults` channel behind Anaconda's terms-of-service gate, so
+# version 3 of this kernel died in the channel configuration before it ever
+# reached a package. Miniforge carries conda-forge only -- no defaults, no
+# gate. Every solve below also passes --override-channels so a stray
+# `defaults` in any inherited config cannot put the gate back.
 MC = WORK / "miniconda"
 if not (MC / "bin" / "conda").exists():
-    sh("curl -fsSL -o /tmp/mc.sh "
-       "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh", timeout=1800)
-    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -3", timeout=2400)
+    sh("curl -fsSL -o /tmp/mc.sh https://github.com/conda-forge/miniforge/"
+       "releases/latest/download/Miniforge3-Linux-x86_64.sh", timeout=1800)
+    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -5", timeout=2400)
 os.environ["PATH"] = f"{MC}/bin:" + os.environ["PATH"]
-for ch in ("defaults", "bioconda", "conda-forge"):
+sh("conda config --remove channels defaults", check=False)
+for ch in ("bioconda", "conda-forge"):
     sh(f"conda config --add channels {ch}", check=False)
 sh("conda config --set channel_priority flexible", check=False)
 
 print("=== 2. snippy 4.6.0, the version TheiaEuk pins ===", flush=True)
-sh("conda create -y -q -n snippy -c bioconda -c conda-forge snippy=4.6.0 2>&1 | tail -5",
-   timeout=5400)
+sh("conda create -y -q -n snippy --override-channels -c bioconda -c conda-forge "
+   "snippy=4.6.0 2>&1 | tail -40", timeout=5400)
 SB = f"{MC}/envs/snippy/bin"
 sh(f"{SB}/snippy --version 2>&1 | head -2")
 
