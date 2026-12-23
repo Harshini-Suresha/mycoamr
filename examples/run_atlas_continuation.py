@@ -149,7 +149,16 @@ class AtlasRunner:
         self.threads = threads
         self.work = work
         self.contig_len: dict[str, int] = {}
-        for line in (ref.parent / "calb.fa.fai").open(encoding="utf-8"):
+        # Derived from --ref, not hardcoded: the index belongs to whichever
+        # reference was passed, and naming it calb.fa.fai meant --ref was
+        # honoured by bwa while the contig lengths silently came from the
+        # C. albicans index, or, as here, were simply missing.
+        fai = ref.with_name(ref.name + ".fai")
+        if not fai.exists():
+            raise SystemExit(
+                f"{fai} is missing; run: samtools faidx {ref}"
+            )
+        for line in fai.open(encoding="utf-8"):
             name, length = line.split("\t")[:2]
             self.contig_len[name] = int(length)
         self.genome_bp = sum(self.contig_len.values())
