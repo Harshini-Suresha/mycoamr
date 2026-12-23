@@ -19,32 +19,32 @@ precedent of Legrand et al. (2026), *pyhgf*, PLOS Comput Biol 22(6): e1014340.
 Most human fungal pathogens are diploid or polyploid, and several are
 obligately heterozygous: *Candida albicans* carries several heterozygous
 single-nucleotide variants per kilobase as its normal state. A resistance
-mutation in such a genome is not simply present or absent. If it sits on one
-homologue while a wild-type copy remains on the other, the wild-type copy can
-buffer it; if the wild-type copy has been lost, through loss of
-heterozygosity or a second hit in trans, it cannot. Existing annotation tools report
+mutation there is not simply present or absent. On one homologue with a
+wild-type copy on the other, that copy can buffer it; once the wild-type copy
+is lost, through loss of heterozygosity or a second hit in trans, it cannot. Existing annotation tools report
 presence or absence and discard the zygosity, allele fraction and phase that
 decide which situation holds, because they inherit representations designed
 for haploid bacterial genomes.
 
-We present mycoamr, a library that keeps that information and reasons about
-it probabilistically. From a called VCF it computes a calibrated per-variant
-posterior over genotype states, a hidden Markov model posterior over loss of
-heterozygosity along each contig, and a joint quantity we call
-P(no wild-type copy): the probability that no wild-type copy of the locus
-remains, decomposed into a homozygous-alternate component and a trans
-component under an explicit block-switch model. mycoamr is distributed as
-both a Python package and an R package over a shared implementation, reads
-standard VCF, and requires no re-calling of existing data.
+We present mycoamr, a library that keeps that information and reasons about it
+probabilistically. From a called VCF it computes a calibrated per-variant
+genotype posterior, a hidden Markov model posterior over loss of heterozygosity,
+and a joint quantity we call P(no wild-type copy), decomposed into
+homozygous-alternate and trans components under an explicit block-switch model.
+It ships as Python and R packages over a shared implementation, reads standard
+VCF, and needs no re-calling of existing data.
 
-Across 81 *C. albicans* isolates carrying 7,141 resistance-gene variant
-calls, 68.6% of those calls are heterozygous (95% CI 64.8-72.4%), so the
-discarded information exists for roughly two calls in three. We show the
-posteriors are calibrated rather than merely plausible: simulation-based
-calibration of the loss-of-heterozygosity model gives a uniform probability
-integral transform over 36,000 windows, and on four isolates the genotype
-posterior agrees with an orthogonal caller with expected calibration error
-between 0.003 and 0.011.
+Across 81 *C. albicans* isolates and 7,141 resistance-gene calls, 68.6% of
+those calls are heterozygous (95% CI 64.8-72.4%), so the discarded information
+exists for roughly two calls in three. The posteriors are calibrated rather
+than merely plausible: simulation-based calibration gives a uniform probability
+integral transform over 36,000 windows, and the genotype posterior agrees with
+an orthogonal caller to an expected calibration error of 0.003-0.011.
+
+From read-backed pairs we also measure how fast phase itself becomes
+unknowable: a block-switch probability of 0.0271 per heterozygous-site step.
+Two nearby heterozygous resistance variants in one gene are therefore in cis,
+leaving a wild-type copy, about 97% of the time at 300 bp.
 
 mycoamr installs with `pip install mycoamr`. Source code, documentation and
 the analyses reproducing every figure are at
@@ -217,12 +217,74 @@ All figures reproduce from `examples/zygosity_of_resistance_calls.py`, which
 refuses to run unless it first re-derives a committed per-isolate annotation
 exactly.
 
-### 3.2 Standard workflow
+### 3.2 How fast phase becomes unknowable, and what follows for interpretation
+
+Read-backed phasing answers within a sequencing fragment and is silent beyond
+it. The compound-heterozygote question — is the second hit on the other
+homologue? — is usually asked at separations where no read spans both sites, so
+existing tools do not answer it rather than answering it badly. We measured the
+decay instead.
+
+Using read-backed pairs from four isolates with retained alignments, we counted
+cis and trans verdicts as a function of the number of intervening heterozygous
+sites and fitted four competing models by AIC. A block-switch model in
+heterozygous-site steps wins, with a switch probability **q = 0.0271 per
+het-site step** (AIC 23407.1), over a flat trans probability (23848.4), a
+per-base-pair block (25981.8) and a joint step-and-distance fit (23400.6, which
+also returns an explicit block length of 13,108 bp). Predicted and observed
+trans fractions agree across eight distance bins:
+
+| het-site steps | observed | model |
+|---|---|---|
+| 1 | 0.043 | 0.027 |
+| 3 | 0.102 | 0.104 |
+| 5 | 0.140 | 0.161 |
+| 8 | 0.198 | 0.232 |
+
+The model over-predicts at longer range, visible from step 5 onward. We report
+the discrepancy rather than refitting to hide it; the conservative reading is
+that trans probability beyond roughly eight het-site steps is an upper bound.
+
+**A phase horizon for *C. albicans*.** Converting steps to base pairs at the
+species' heterozygosity of 3.2–9.9 het SNVs/kb gives a practical statement about
+how far phase can be trusted. Trans probability stays below 5% within roughly
+190–590 bp, below 10% within 400–1,250 bp, and reaches 20% only at 0.9–2.9 kb.
+
+This has a direct consequence for how a heterozygous pair should be read.
+For a heterozygous resistance variant with a heterozygous partner in the same
+gene, at an assumed P(LOH) of 0.05:
+
+| separation | P(no wild-type copy) |
+|---|---|
+| ~100–300 bp | **0.027** |
+| ~300–900 bp | 0.077 |
+| ~0.8–2.5 kb | 0.180 |
+| ~2–6 kb | 0.336 |
+
+So two heterozygous resistance mutations close together in the same gene
+**almost never remove both wild-type copies**. A report describing such a pair
+as a compound heterozygote with both copies affected is wrong about 97% of the
+time at 300 bp. That is actionable at the bench and in the clinic, and it is a
+measurement rather than an assumption.
+
+**Why the pre-registered buffering endpoints were null.** The fitted block
+length, 13,108 bp, is longer than any resistance gene in the panel — ERG11 is
+about 1.6 kb, CDR1 about 4.5 kb. A gene therefore sits inside a single phase
+block in most isolates, so intragenic pairs are predominantly cis and the trans
+route to losing the wild-type copy is rare at exactly the separations where
+resistance genes place their variants. P(no wild-type copy) is consequently
+seldom high by that route, which is a sufficient explanation for the null
+cross-sectional and serial endpoints reported in section 4.1 without appealing
+to the buffering idea being wrong. We offer this as an interpretation the
+measurement supports, not as a result: it was not pre-registered, and a direct
+test needs phenotyped cohorts the public record does not provide.
+
+### 3.3 Standard workflow
 
 Walk one isolate end to end: VCF in, panel match, per-variant posterior, LOH
 track, P(no wild-type copy), refusals and why. Mirrors pyhgf 3.1.
 
-### 3.3 The posteriors are calibrated
+### 3.4 The posteriors are calibrated
 
 This is the load-bearing section and the direct analogue of pyhgf's parameter
 recovery.
@@ -256,7 +318,7 @@ scenario: well-specified 0.006, binomial 0.005, empirical reference bias
 synthetic scenarios other than `well_specified` deliberately violate the
 fitted model's assumptions; the posterior degrades rather than breaking.
 
-### 3.4 What the representation buys, and what it does not
+### 3.5 What the representation buys, and what it does not
 
 Report the derived-state comparison **with its weakness stated in the text,
 not hidden**: a presence/absence representation cannot separate heterozygous
@@ -265,7 +327,7 @@ from homozygous-alternate states by construction, so its ~0.50 accuracy and
 stated prevalence but are partly definitional. This is said plainly here
 because a reviewer will otherwise say it first.
 
-The load-bearing claims are 3.1 and 3.3, not this comparison.
+The load-bearing claims are 3.1, 3.2 and 3.4, not this comparison.
 
 ## 4 Availability and future directions
 
