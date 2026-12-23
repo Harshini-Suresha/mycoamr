@@ -102,9 +102,18 @@ ecosystem drift. Attempted on macOS arm64 with conda 25.7.0.
 2. **Bioconda channels.** A conda install with only the `defaults` channel
    yields `nucmer: command not found` (exit 127) and the log's own hint to
    configure conda-forge and bioconda. Local environment, not their fault.
-   Worth noting that every required package (mummer, bwa, samtools, bcftools,
-   gatk4, picard, seqtk) does have osx-arm64 builds, so Apple Silicon is not
-   the obstacle it is often assumed to be.
+   Those seven bioinformatics packages (mummer, bwa, samtools, bcftools,
+   gatk4, picard, seqtk) all do have osx-arm64 builds. An earlier draft of
+   this file drew from that the conclusion that "Apple Silicon is not the
+   obstacle it is often assumed to be", which was a wider claim than seven
+   lookups support, and it is wrong. The pipeline pins *utility* packages
+   that have no arm64 builds at all: `conda-forge::sed=4.7` (arm64 carries
+   only 4.9 and 4.10) and `conda-forge::python=3.8.3` (CPython shipped no
+   arm64 build before 3.9). The run fails at the first such environment with
+   `PackagesNotFoundError`. Apple Silicon therefore *is* an obstacle here,
+   just not in the bioinformatics tooling where it is usually expected.
+   Resolved with `CONDA_SUBDIR=osx-64`, which takes Intel builds and runs
+   them under Rosetta 2 -- a platform setting, not a change to the pipeline.
 
 3. **The conda profile does not enable conda.** This one *is* a defect. The
    profile sets only `params.enable_conda = true`:
