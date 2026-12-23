@@ -61,7 +61,7 @@ Issues = "https://github.com/Harshini-Suresha/mycoamr/issues"
 packages = ["src/mycoamr"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/mycoamr", "tests", "pyproject.toml", "README.md", "LICENSE"]
+only-include = ["src/mycoamr", "tests", "pyproject.toml", "README.md", "LICENSE", "DATA_LICENSES.md"]
 
 [tool.ruff]
 # examples/ is committed code that people are meant to run, so it is

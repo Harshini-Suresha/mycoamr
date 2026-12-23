@@ -368,7 +368,8 @@ unresolved rather than being guessed.
 The code is MIT. **The databases are not.** FungAMR is CC BY-NC-ND 4.0 — the
 NoDerivatives term means a normalised copy must not be redistributed, so
 `mycoamr` fetches it at runtime and transforms in memory rather than bundling
-a derived copy. See [`LICENSE`](LICENSE).
+a derived copy. See [`LICENSE`](LICENSE) for the code licence and
+[`DATA_LICENSES.md`](DATA_LICENSES.md) for the database terms.
 
 ## References
 

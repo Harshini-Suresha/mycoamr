@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON DATA LICENSING
-
-This licence covers the mycoamr source code only. It does NOT cover the
-resistance databases mycoamr reads.
-
-FungAMR is distributed under CC BY-NC-ND 4.0 (Attribution-NonCommercial-
-NoDerivatives). The NoDerivatives term means a transformed or normalised copy
-of FungAMR must not be redistributed. mycoamr therefore fetches it at runtime
-and transforms it in memory; no derived copy is bundled in this package.
-
-Check the licence of every database you point mycoamr at before redistributing
-anything derived from it.
