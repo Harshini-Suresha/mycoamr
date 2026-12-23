@@ -37,6 +37,15 @@ WINDOW = 10_000
 MIN_DEPTH = 10
 MIN_FRACTION = 0.8
 MIN_QUAL = 30
+# Two different floors, deliberately. merge_atlas.MIN_RUN_COVERAGE = 0.90 is
+# a QUALITY threshold: a run below it is still recorded in run_qc.tsv as
+# provenance and excluded from "usable", which is what kept ERR570064 and
+# SRR36446044 (both 0.0%) out of the merged atlas. This one is a CATASTROPHE
+# floor: below it the alignment did not happen at all, whatever the exit
+# codes said, so there is nothing worth writing. It is set low on purpose --
+# a marginal run at 85% should be recorded and then excluded downstream, not
+# lost here.
+CATASTROPHIC_COVERAGE_FLOOR = 0.50
 MIN_VAR_DP = 10
 
 QC_FIELDS = [
@@ -56,9 +65,20 @@ QC_FIELDS = [
 
 
 def sh(cmd: str) -> str:
-    """Run a shell command, raising with its stderr if it fails."""
+    """Run a shell command under `pipefail`, raising with its stderr."""
+    # bash with pipefail, not sh: a shell pipeline reports only its LAST
+    # command's status, so `bwa mem ... | samtools sort` exited 0 whenever
+    # bwa died and samtools dutifully wrote a valid, nearly empty BAM. That
+    # is how SRR32369684 and SRR28415511 came back as 1.6x and 6.6x with
+    # 0.0% covered and no error recorded on 2026-12-23 -- a crash would have
+    # been harmless; a zero that reads as a measurement is not.
     result = subprocess.run(
-        cmd, shell=True, capture_output=True, text=True, check=False
+        f"set -o pipefail; {cmd}",
+        shell=True,
+        executable="/bin/bash",
+        capture_output=True,
+        text=True,
+        check=False,
     )
     if result.returncode != 0:
         raise RuntimeError(f"failed: {cmd}\n{result.stderr[-2000:]}")
@@ -216,7 +236,7 @@ class AtlasRunner:
             sh(
                 f"bwa mem -t {self.threads} -R '@RG\\tID:{run}\\tSM:{run}' "
                 f"{self.ref} {d}/{run}_1.cap.fastq.gz {d}/{run}_2.cap.fastq.gz "
-                f"2>/dev/null | samtools sort -@ 2 -o {bam} -"
+                f"| samtools sort -@ 2 -o {bam} -"
             )
             sh(f"samtools index {bam}")
 
@@ -228,8 +248,10 @@ class AtlasRunner:
                 f'printf("MEANDEPTH %.2f\\n", tot/n) > "/dev/stderr" }}'
             )
             result = subprocess.run(
+                "set -o pipefail; "
                 f"samtools depth -a {bam} | awk '{awk}' | sort -k1,1 -k2,2n",
                 shell=True,
+                executable="/bin/bash",
                 capture_output=True,
                 text=True,
                 check=False,
@@ -247,11 +269,11 @@ class AtlasRunner:
 
             sh(
                 f"bcftools mpileup -f {self.ref} -a AD,DP -q 20 -Q 20 -Ou {bam} "
-                f"2>/dev/null | bcftools call -mv -Ov -o {d}/raw.vcf 2>/dev/null"
+                f"| bcftools call -mv -Ov -o {d}/raw.vcf"
             )
             sh(
                 f"bcftools filter -i 'QUAL>={MIN_QUAL} && FORMAT/DP>={MIN_VAR_DP}' "
-                f"-s LOWQUAL -Ov -o {d}/filt.vcf {d}/raw.vcf 2>/dev/null"
+                f"-s LOWQUAL -Ov -o {d}/filt.vcf {d}/raw.vcf"
             )
             txt = sh(f"bcftools query -f '%CHROM\\t%POS\\t%FILTER[\\t%GT]\\n' {d}/filt.vcf")
 
@@ -281,6 +303,23 @@ class AtlasRunner:
                 n_het = het[(chrom, w)]
                 rows.append(
                     (run, study, chrom, start, end, covered, n_het, hom[(chrom, w)], int(n_het == 0))
+                )
+
+            # Refuse before writing anything: a zero-row window file would
+            # be globbed as "already done" on the next resume, and a zero
+            # LOH count would merge into the atlas as a measurement rather
+            # than as the absence of one.
+            covered_fraction = (
+                sum(row[4] - row[3] for row in rows) / self.genome_bp
+                if self.genome_bp
+                else 0.0
+            )
+            if covered_fraction < CATASTROPHIC_COVERAGE_FLOOR:
+                raise RuntimeError(
+                    f"{run}: only {covered_fraction:.1%} of the genome passed "
+                    f"the depth floor ({len(rows)} windows); expected "
+                    f">={CATASTROPHIC_COVERAGE_FLOOR:.0%}. Alignment did not happen. "
+                    "Nothing written."
                 )
 
             with win_out.open("w", newline="", encoding="utf-8") as fh:
