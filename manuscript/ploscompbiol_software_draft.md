@@ -46,7 +46,8 @@ caller with expected calibration error between 0.003 and 0.011. Calibration
 degrades gracefully under deliberate model misspecification rather than
 breaking.
 
-Source code, documentation and the analyses reproducing every figure are at
+mycoamr installs with `pip install mycoamr`. Source code, documentation and
+the analyses reproducing every figure are at
 https://github.com/Harshini-Suresha/mycoamr.
 
 ---
@@ -227,6 +228,8 @@ The load-bearing claims are 3.2 and Table 1, not this comparison.
 
 ## 4 Availability and future directions
 
+- **Install:** `pip install mycoamr` (PyPI); requires Python >= 3.10, no
+  compiler needed. The R package wraps the same core.
 - Source, documentation, tutorials: https://github.com/Harshini-Suresha/mycoamr
 - Archived release: Zenodo concept DOI **10.5281/zenodo.25265235**, version
   1.0.0. (pyhgf gave only a GitHub link; this exceeds the precedent.)
@@ -278,3 +281,7 @@ ECE 0.309, which is a stated boundary); integration with routine workflows.
 - [ ] Data availability statement naming repository and DOIs
 - [ ] At least four suggested reviewers
 - [ ] Confirm the "< 3500 words" limit: pyhgf plainly exceeds it
+- [ ] **Before submission: confirm `pip install mycoamr` resolves on PyPI.**
+      The abstract and Availability section both assert it. As of
+      2026-12-23 the package was built and validated but NOT yet
+      uploaded, so this claim is pending, not true.

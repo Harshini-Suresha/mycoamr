@@ -218,6 +218,12 @@ what it does not show.
 ## Install
 
 ```bash
+pip install mycoamr
+```
+
+From a clone, for development:
+
+```bash
 pip install -e ".[dev]"
 pytest
 
