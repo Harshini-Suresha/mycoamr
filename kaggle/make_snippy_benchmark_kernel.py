@@ -68,8 +68,13 @@ sh("conda config --set channel_priority flexible", check=False)
 print("=== 2. snippy 4.6.0, the version TheiaEuk pins ===", flush=True)
 sh("conda create -y -q -n snippy --override-channels -c bioconda -c conda-forge "
    "snippy=4.6.0 2>&1 | tail -40", timeout=5400)
-SB = f"{MC}/envs/snippy/bin"
-sh(f"{SB}/snippy --version 2>&1 | head -2")
+# `conda run -n snippy`, not the binary's absolute path: snippy is a Perl
+# script, and invoking it directly left PERL5LIB unset, so Perl searched the
+# system 5.38 tree and died with "Can't locate Bio/SeqIO.pm" even though
+# BioPerl was installed in the environment. Activation sets the env's
+# PERL5LIB; nothing about snippy's own behaviour changes.
+SB = f"{MC}/bin/conda run --no-capture-output -n snippy"
+sh(f"{SB} snippy --version 2>&1 | head -2")
 
 print("=== 3. reference ===", flush=True)
 cands = sorted(glob.glob("/kaggle/input/**/*.fa", recursive=True)
@@ -82,20 +87,40 @@ shutil.copy(ref, WORK / "calb.fa")
 print("  using:", ref, os.path.getsize(ref), "bytes")
 
 print("=== 4. reads from ENA ===", flush=True)
+# ENA's directory layout is NOT derivable from the accession by arithmetic.
+# An earlier version guessed `0` + last two digits for 11-character
+# accessions and no subdirectory otherwise; SRR1544621 is 10 characters and
+# lives under 001 while SRR1544598 lives under 008, so the guess 404'd and
+# the kernel stopped before running anything. Ask ENA for the exact paths
+# instead of computing them.
+def ena_fastq_urls(run: str) -> list[str]:
+    api = ("https://www.ebi.ac.uk/ena/portal/api/filereport"
+           f"?accession={run}&result=read_run&fields=fastq_ftp")
+    r = subprocess.run(["curl", "-fsSL", "--max-time", "120", api],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"ENA filereport failed for {run}: {r.stderr[-400:]}")
+    rows = [ln for ln in r.stdout.strip().splitlines()[1:] if ln.strip()]
+    if not rows:
+        raise SystemExit(f"ENA returned no runs for {run}")
+    paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
+    if len(paths) != 2:
+        raise SystemExit(f"{run}: expected a read pair, ENA gave {paths}")
+    return [f"https://{p}" for p in paths]
+
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
-    stem = f"{run[:6]}/0{run[-2:]}" if len(run) == 11 else run[:6]
-    for mate in (1, 2):
+    urls = ena_fastq_urls(run)
+    for mate, u in zip((1, 2), urls):
         dest = reads / f"{run}_{mate}.fastq.gz"
-        if dest.exists() and dest.stat().st_size > 1_000_000: continue
-        for u in (f"ftp.sra.ebi.ac.uk/vol1/fastq/{stem}/{run}/{run}_{mate}.fastq.gz",
-                  f"ftp.sra.ebi.ac.uk/vol1/fastq/{run[:6]}/{run}_{mate}.fastq.gz"):
-            r = subprocess.run(["curl","-fsSL","--max-time","3600","-o",str(dest),u],
-                               capture_output=True, text=True)
-            if r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000:
-                print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB"); break
-        else:
-            raise SystemExit(f"could not fetch {run} mate {mate}")
+        if dest.exists() and dest.stat().st_size > 1_000_000:
+            print(f"  {dest.name}: already present"); continue
+        r = subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "10",
+                            "--max-time", "3600", "-o", str(dest), u],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not dest.exists() or dest.stat().st_size < 1_000_000:
+            raise SystemExit(f"could not fetch {u} (rc={r.returncode})")
+        print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB", flush=True)
 
 print("=== 5. snippy with TheiaEuk's exact defaults ===", flush=True)
 # From tasks/gene_typing/variant_detection/task_snippy_variants.wdl:
@@ -103,7 +128,7 @@ print("=== 5. snippy with TheiaEuk's exact defaults ===", flush=True)
 # maxsoft 10 -- each commented there as mirroring the v4.6.0 default.
 # No ploidy argument, because snippy has none.
 for run in RUNS:
-    sh(f"{SB}/snippy --reference {WORK}/calb.fa --outdir {WORK}/{run} "
+    sh(f"{SB} snippy --reference {WORK}/calb.fa --outdir {WORK}/{run} "
        f"--R1 {reads}/{run}_1.fastq.gz --R2 {reads}/{run}_2.fastq.gz "
        f"--cpus 4 --ram 12 --prefix {run} "
        f"--mapqual 60 --basequal 13 --mincov 10 --minfrac 0 --minqual 100 "

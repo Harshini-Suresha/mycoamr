@@ -103,23 +103,40 @@ shutil.copy(ref, WORK / "calb.fa")
 print("  using:", ref, os.path.getsize(ref), "bytes")
 
 print("=== 4. reads from ENA ===", flush=True)
+# ENA's directory layout is NOT derivable from the accession by arithmetic.
+# An earlier version guessed `0` + last two digits for 11-character
+# accessions and no subdirectory otherwise; SRR1544621 is 10 characters and
+# lives under 001 while SRR1544598 lives under 008, so the guess 404'd and
+# the kernel stopped before running anything. Ask ENA for the exact paths
+# instead of computing them.
+def ena_fastq_urls(run: str) -> list[str]:
+    api = ("https://www.ebi.ac.uk/ena/portal/api/filereport"
+           f"?accession={run}&result=read_run&fields=fastq_ftp")
+    r = subprocess.run(["curl", "-fsSL", "--max-time", "120", api],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"ENA filereport failed for {run}: {r.stderr[-400:]}")
+    rows = [ln for ln in r.stdout.strip().splitlines()[1:] if ln.strip()]
+    if not rows:
+        raise SystemExit(f"ENA returned no runs for {run}")
+    paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
+    if len(paths) != 2:
+        raise SystemExit(f"{run}: expected a read pair, ENA gave {paths}")
+    return [f"https://{p}" for p in paths]
+
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
-    stem = f"{run[:6]}/0{run[-2:]}" if len(run) == 11 else f"{run[:6]}"
-    for mate in (1, 2):
+    urls = ena_fastq_urls(run)
+    for mate, u in zip((1, 2), urls):
         dest = reads / f"{run}_{mate}.fastq.gz"
         if dest.exists() and dest.stat().st_size > 1_000_000:
-            continue
-        url = f"ftp.sra.ebi.ac.uk/vol1/fastq/{run[:6]}/{run}_{mate}.fastq.gz"
-        alt = f"ftp.sra.ebi.ac.uk/vol1/fastq/{stem}/{run}/{run}_{mate}.fastq.gz"
-        ok = False
-        for u in (alt, url):
-            r = subprocess.run(["curl", "-fsSL", "--max-time", "3600", "-o", str(dest), u],
-                               capture_output=True, text=True)
-            if r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000:
-                ok = True; print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB"); break
-        if not ok:
-            raise SystemExit(f"could not fetch {run} mate {mate}")
+            print(f"  {dest.name}: already present"); continue
+        r = subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "10",
+                            "--max-time", "3600", "-o", str(dest), u],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not dest.exists() or dest.stat().st_size < 1_000_000:
+            raise SystemExit(f"could not fetch {u} (rc={r.returncode})")
+        print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB", flush=True)
 
 with open(WORK / "samplesheet.csv", "w") as fh:
     fh.write("sample,fastq_1,fastq_2\n")
