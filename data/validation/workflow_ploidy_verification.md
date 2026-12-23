@@ -156,3 +156,38 @@ comparison.
 None of this bears on the ploidy finding above, which was read from source
 and confirmed three times independently. It is recorded as a reproducibility
 observation only, and point 3 is the only one that is the project's own.
+
+## The execution attempt: how far it got, and where it stopped
+
+Seven attempts on macOS arm64. The pipeline was never modified.
+
+**Reached:** reference indexing and masking completed, five conda environments
+built (1.6 GB), and the run entered read preprocessing (FAQCS on
+SRR1544621) -- so the reference-side half of the workflow does execute.
+
+**Stopped at:** `bad CPU type in executable` from
+`conda_cache/env-.../bin/FaQCs`. Forcing `CONDA_SUBDIR=osx-64` to obtain the
+Intel builds of `sed=4.7` and `python=3.8.3` means every binary in the
+environment is Intel, and **Rosetta 2 is not installed on this machine**
+(`oahd` not running, no `libRosettaRuntime`), so no Intel binary can run at
+all. The failure is silent at the process level: `.command.err`,
+`.command.out` and `.command.log` are all zero bytes, and only running the
+binary by hand surfaces the reason.
+
+**What would be needed:** installing Rosetta 2, which is Apple system
+software and requires accepting Apple's licence; or a container runtime
+(Docker or Singularity), which is how the pipeline is normally deployed and
+which its own documentation assumes -- `-profile singularity,test` is the
+example in its help output.
+
+**What this does not change:** the ploidy finding above, which rests on three
+independent readings of the pipeline's own configuration, schema and runtime
+help, and on reading snippy's invocation in TheiaEuk's WDL. Table 1 is a
+capability table, and capability is established by what the pipeline is
+configured to emit. Execution would have demonstrated it; it does not
+establish it.
+
+**Stated plainly so it is not mistaken for more than it is:** mycoamr's
+heterozygosity-retention claim is not evidenced by having run these
+pipelines. It is evidenced by their defaults, read from source. No output
+VCF from either tool was produced or compared.
