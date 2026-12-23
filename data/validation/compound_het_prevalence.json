@@ -1,5 +1,11 @@
 {
  "analysis": "compound-heterozygosity prevalence (post hoc, descriptive)",
+ "buffering_caveats": {
+  "combination_incomplete": 28,
+  "conflicting_evidence": 28,
+  "failed_filters": 33,
+  "heterozygous_evidence_gap": 28
+ },
  "by_gene": {
   "CDR1": 75,
   "CDR2": 59,
@@ -17,13 +23,29 @@
  "by_phase": {
   "unresolved": 442
  },
+ "expected_fraction_of_heterozygous_calls": 0.63335,
+ "expected_instances_with_no_wild_type_copy": 1504.837,
  "failed": [],
  "fraction_with_compound_het": 1.0,
  "gene_instances": 442,
+ "heterozygous_calls_in_compound_genes": 2376,
  "isolates_with_compound_het": 82,
  "note": "phase is unresolved wherever the input VCF carries no phase set; short-read bcftools output carries none, so every instance here falls to the measured unresolved-trans prior rather than to a resolved cis/trans verdict",
+ "p_no_wild_type_copy_quartiles": {
+  "max": 0.9999,
+  "median": 0.7642,
+  "min": 0.0132,
+  "q25": 0.3273,
+  "q75": 0.9269
+ },
  "run_accessions": 82,
  "species": "Candida albicans",
+ "strict_resistance_directed": {
+  "expected_fraction": 0.36714,
+  "expected_with_no_wild_type_copy": 15.787,
+  "heterozygous_calls": 43,
+  "partner_definition": "FungAMR resistance-directed calls only"
+ },
  "variants_per_gene": {
   "10": 39,
   "11": 17,

@@ -1,23 +1,21 @@
-# How often the unresolved-trans prior is load-bearing
+# How often the unresolved-trans prior is load-bearing, and what it implies
 
 **Post hoc and descriptive. Not a registered endpoint, not a hypothesis
 test, no p-value.** Produced by `examples/compound_het_prevalence.py`, which
-calls the same `mycoamr.zygosity.analyse` path as `mycoamr annotate --phase`,
-over every *C. albicans* VCF in the working tree. Reported as found.
+goes through `mycoamr.zygosity.analyse` and `annotate(buffering=True)` — the
+same paths as `mycoamr annotate --phase --buffering` — over every
+*C. albicans* VCF in the working tree. Reported as found.
 
 ## What was already established, and is not claimed here
 
-The unresolved-trans prior is itself a measurement, not an assumption:
-q = 0.0271 per heterozygous-site interval, fitted on **46,641 read-backed
-resolved same-coding-gene pairs** across the four BAM-retained isolates, with
-a genome-wide fit of q = 0.0375 over 872,382 pairs
-(`DEFAULT_TRANS_SWITCH_Q`, `examples/measure_trans_prior.py`,
-`data/validation/trans_prior/`). The manuscript already states that this
-prior is load-bearing for het-het pairs.
+The unresolved-trans prior is a measurement, not an assumption: q = 0.0271
+per heterozygous-site interval, fitted on **46,641 read-backed resolved
+same-coding-gene pairs**, with a genome-wide fit of q = 0.0375 over 872,382
+pairs (`DEFAULT_TRANS_SWITCH_Q`, `examples/measure_trans_prior.py`,
+`data/validation/trans_prior/`). The manuscript already states the prior is
+load-bearing for het-het pairs.
 
-## What was missing
-
-How often it is invoked. That number did not exist anywhere in the tree.
+## How often it is invoked
 
 | quantity | value |
 |---|---|
@@ -28,29 +26,40 @@ How often it is invoked. That number did not exist anywhere in the tree.
 | VCFs carrying any phase set | 0 of 124 read |
 
 By gene: CDR1 75, CDR2 59, TAC1 59, FCY2 58, MRR1 46, ERG251 40, FKS1 35,
-FCY1 25, MDR1 22, ERG11 12, UPC2 7, ERG3 4. Per gene instance the commonest
-configuration is the smallest — 132 instances carry exactly two
-heterozygous variants — but the tail is long, up to 19.
+FCY1 25, MDR1 22, ERG11 12, UPC2 7, ERG3 4. 132 instances carry exactly two
+heterozygous variants; the tail reaches 19.
 
-## Why it matters, stated no more strongly than it supports
+## What it implies, under two partner definitions
 
-Every instance above falls to the prior rather than to a resolved cis/trans
-verdict, because short-read bcftools output carries no phase set. A tool
-that collapses a diploid genotype to a hard call does not merely lose
-precision at these 442 sites: it silently commits to the benign branch, that
-a wild-type copy remains. At the measured q that branch is usually right —
-the trans fraction is 0.041 at one het-site step, rising to 0.15 at eight —
-so the point is not that the field is routinely wrong. It is that the
-assumption is made 442 times across 82 of 82 isolates without being stated,
-and that its error rate is now a measured quantity rather than an unknown.
+The implication depends entirely on what counts as a partner, so both are
+given. **The gap between them is the result, not a nuisance.**
+
+| partner definition | het calls | expected with no wild-type copy | fraction |
+|---|---|---|---|
+| any protein-altering call in the gene (shipped default) | 2,376 | 1,504.8 | **63.3%** |
+| FungAMR resistance-directed calls only | 43 | 15.8 | **36.7%** |
+
+The permissive row answers "is any reference-identical copy left", and every
+partner in it is protein-altering — `annotate` admits no synonymous call —
+but many are common polymorphisms with no established effect, so it
+overstates functional loss. Its distribution is wide: median 0.7642,
+quartiles 0.3273 and 0.9269, range 0.0132 to 0.9999.
+
+The strict row is the defensible one, and is the number to quote. **Of 43
+heterozygous calls at evidenced resistance substitutions, an expected 15.8 —
+about 37% — have no wild-type copy once same-gene partners are accounted
+for.** Those are calls that read as heterozygous, which every tool in Table 1
+would report as buffered, and which probably are not.
 
 ## What this does not establish
 
-Nothing about MIC, resistance or phenotype. No compound-heterozygous
-instance here is shown to be functionally homozygous: with no phase in the
-input, none can be. Resolving them needs long reads, for which a plan and a
-single-isolate SC5314 pilot already exist
-(`docs/LONGREAD_VALIDATION_PLAN.md`, `data/validation/longread/`). The
-prevalence is also conditioned on this working tree's cohorts, which are
-enriched for resistance and are not a population sample, so the 100% should
-be read as "in every isolate we examined", not as a species-wide rate.
+Nothing about MIC, resistance or phenotype; no association was tested. No
+individual instance is *shown* to be functionally homozygous — with no phase
+in the input, none can be, and 36.7% is an expectation over a modelled
+prior, not a count of confirmed cases. Resolving them needs long reads, for
+which a plan and a single-isolate SC5314 pilot exist
+(`docs/LONGREAD_VALIDATION_PLAN.md`, `data/validation/longread/`).
+
+The strict row rests on **43 calls**, which is small, and the prevalence is
+conditioned on cohorts enriched for resistance, so the 100% means "in every
+isolate we examined", not a species-wide rate.

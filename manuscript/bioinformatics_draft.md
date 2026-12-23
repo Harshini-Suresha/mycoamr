@@ -1007,6 +1007,21 @@ across zygosity, dosage, phase and compound heterozygosity together -- is
 not computed there, nor, to our knowledge, anywhere else. That quantity, and
 its calibration, is the contribution we claim.
 
+How often that matters is now counted rather than asserted. Across 82
+*C. albicans* run accessions, **every one** carries compound heterozygosity
+in at least one panel gene — 442 gene instances, not one of which has a
+phase set in its input, because short-read callers emit none. Restricting
+partners to FungAMR resistance-directed calls, an expected 15.8 of 43
+heterozygous calls at evidenced resistance substitutions — about 37% — have
+no wild-type copy once same-gene partners are accounted for
+(`examples/compound_het_prevalence.py`,
+`data/validation/compound_het_prevalence.md`; post hoc and descriptive, no
+association tested, and an expectation over the measured trans prior rather
+than a count of confirmed cases). Admitting any protein-altering partner
+raises that to 63.3% of 2,376 calls; both are reported because the gap
+between them is a property of the question, not of the data. Those are calls
+every tool in Table 1 reports as buffered.
+
 That question cannot be asked of the field's reference database, which is
 the gap this instrument fills. FungAMR release `FungAMR_070425` has 35,792
 records across 30 columns, and **not one column records zygosity, allele
