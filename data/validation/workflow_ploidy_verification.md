@@ -25,10 +25,33 @@ from `CDCgov/mycosnp-nf` at `master`:
    50%, so it fails this filter. Retaining heterozygosity therefore requires
    changing **two** defaults, not one.
 
+**Third confirmation, from the pipeline itself.** Running
+`nextflow run CDCgov/mycosnp-nf --help` prints the filter default in its own
+help text:
+
+```
+--gatkgenotypes_filter [string] Filter criteria for script filterGatkGenotypes
+  [default: --min_GQ "50" --keep_GQ_0_refs --min_percent_alt_in_AD "0.8"
+            --min_total_DP "10" --keep_all_ref]
+```
+
+So the 0.8 alt-fraction requirement is confirmed from the config, the JSON
+schema, and the running pipeline independently.
+
 The likely source of the error is the name of the caller: GATK
 *HaplotypeCaller* performs local haplotype reassembly, which is
 "haplotype-aware" in a sense unrelated to retaining diploid genotypes. The
 two were conflated. Corrected in Table 1 with this evidence.
+
+**A reproducibility note, stated neutrally.** MycoSNP-NF declares
+`nextflowVersion = '!>=21.10.3'`, but its `nextflow.config` defines Groovy
+functions (`def check_max(obj, type)` at line 241) which Nextflow 26.10.9
+refuses to parse: `Unexpected input: '('`. Running it requires pinning an
+older runtime (`NXF_VER=23.10.1` works). This is a breaking change made
+upstream in Nextflow rather than a defect in MycoSNP-NF, and it is recorded
+only so that anyone reproducing this comparison knows to pin the version. The
+pipeline was run unmodified; patching a tool while benchmarking it would
+invalidate the comparison.
 
 ## TheiaEuk — Table 1 was right, and is now primary-sourced
 
