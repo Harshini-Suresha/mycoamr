@@ -22,11 +22,10 @@ single-nucleotide variants per kilobase as its normal state. A resistance
 mutation in such a genome is not simply present or absent. If it sits on one
 homologue while a wild-type copy remains on the other, the wild-type copy can
 buffer it; if the wild-type copy has been lost, through loss of
-heterozygosity or a second hit in trans, it cannot. Existing annotation tools
-for fungal antimicrobial resistance report presence or absence of a variant
-and discard the zygosity, allele fraction and phase that decide which of
-these situations holds, because they inherit representations designed for
-haploid bacterial genomes.
+heterozygosity or a second hit in trans, it cannot. Existing annotation tools report
+presence or absence and discard the zygosity, allele fraction and phase that
+decide which situation holds, because they inherit representations designed
+for haploid bacterial genomes.
 
 We present mycoamr, a library that keeps that information and reasons about
 it probabilistically. From a called VCF it computes a calibrated per-variant
@@ -38,13 +37,14 @@ component under an explicit block-switch model. mycoamr is distributed as
 both a Python package and an R package over a shared implementation, reads
 standard VCF, and requires no re-calling of existing data.
 
-We show that the posteriors are calibrated rather than merely plausible:
-simulation-based calibration of the loss-of-heterozygosity model gives a
-uniform probability integral transform over 36,000 windows, and on four real
-*C. albicans* isolates the genotype posterior agrees with an orthogonal
-caller with expected calibration error between 0.003 and 0.011. Calibration
-degrades gracefully under deliberate model misspecification rather than
-breaking.
+Across 81 *C. albicans* isolates carrying 7,141 resistance-gene variant
+calls, 68.6% of those calls are heterozygous (95% CI 64.8-72.4%), so the
+discarded information exists for roughly two calls in three. We show the
+posteriors are calibrated rather than merely plausible: simulation-based
+calibration of the loss-of-heterozygosity model gives a uniform probability
+integral transform over 36,000 windows, and on four isolates the genotype
+posterior agrees with an orthogonal caller with expected calibration error
+between 0.003 and 0.011.
 
 mycoamr installs with `pip install mycoamr`. Source code, documentation and
 the analyses reproducing every figure are at
@@ -176,12 +176,53 @@ scores <- calibration_scores(calls$posterior, calls$truth)
 
 ## 3 Results
 
-### 3.1 Standard workflow
+### 3.1 Zygosity is present in most resistance-gene calls
+
+The argument for keeping zygosity depends on how often it is there to keep. We
+measured this across every called *C. albicans* VCF in the repository: 81
+isolates drawn from eight published cohorts, identified as *C. albicans* by
+contig identity rather than by cohort label, carrying 7,141 resistance-gene
+variant calls across 28 genes.
+
+**68.6% of resistance-gene calls are heterozygous** (95% CI 64.8-72.4%), taking
+the isolate as the unit of independence, because calls within one isolate share
+a genome. Pooling all calls and ignoring that clustering gives 66.4% with a
+narrower interval, which we do not use. One of the eight cohorts was assembled
+by matching substitutions and is therefore constructed rather than sampled;
+excluding it leaves 55 isolates and gives **64.5% (95% CI 60.3-68.6%)**. The
+estimate is insensitive to that choice.
+
+So a presence/absence annotation discards the information that decides whether
+a wild-type copy remains for roughly two out of every three resistance-gene
+calls. This is not a corner case, and it is not a claim about enrichment:
+*C. albicans* carries 3.2-9.9 heterozygous SNVs per kilobase genome-wide, so a
+high fraction follows from the organism's biology. That is precisely the point.
+The mismatch between a haploid presence/absence representation and an
+obligately heterozygous diploid genome is structural, not incidental.
+
+**Exploratory, not pre-registered.** Zygosity is not uniform across genes. On
+the 55-isolate set, genes with at least 30 calls span 22.5% to 91.7%. Tested
+within isolates, which removes isolate-level heterozygosity as a confounder, the
+efflux pump CDR1 is more often heterozygous than the azole target ERG11 in 25 of
+the 38 isolates carrying calls in both, against 5 in the other direction and 8
+tied: a mean difference of 42.7 percentage points, two-sided sign test
+p = 0.00032. The direction matches documented azole-selected loss of
+heterozygosity at ERG11, so we report it as a positive control for the method
+rather than as a finding. An earlier pooled analysis put ERG11 lower still, at
+29.8%; that figure was an artifact of the constructed cohort and is not
+reported here. This comparison was chosen after inspecting the per-gene ranking
+and its p-value is uncorrected for the 28 genes that could have been compared.
+
+All figures reproduce from `examples/zygosity_of_resistance_calls.py`, which
+refuses to run unless it first re-derives a committed per-isolate annotation
+exactly.
+
+### 3.2 Standard workflow
 
 Walk one isolate end to end: VCF in, panel match, per-variant posterior, LOH
 track, P(no wild-type copy), refusals and why. Mirrors pyhgf 3.1.
 
-### 3.2 The posteriors are calibrated
+### 3.3 The posteriors are calibrated
 
 This is the load-bearing section and the direct analogue of pyhgf's parameter
 recovery.
@@ -215,7 +256,7 @@ scenario: well-specified 0.006, binomial 0.005, empirical reference bias
 synthetic scenarios other than `well_specified` deliberately violate the
 fitted model's assumptions; the posterior degrades rather than breaking.
 
-### 3.3 What the representation buys, and what it does not
+### 3.4 What the representation buys, and what it does not
 
 Report the derived-state comparison **with its weakness stated in the text,
 not hidden**: a presence/absence representation cannot separate heterozygous
@@ -224,7 +265,7 @@ from homozygous-alternate states by construction, so its ~0.50 accuracy and
 stated prevalence but are partly definitional. This is said plainly here
 because a reviewer will otherwise say it first.
 
-The load-bearing claims are 3.2 and Table 1, not this comparison.
+The load-bearing claims are 3.1 and 3.3, not this comparison.
 
 ## 4 Availability and future directions
 
