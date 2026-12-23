@@ -1,0 +1,163 @@
+"""Build the Kaggle kernel that runs snippy 4.6.0 and measures its genotypes.
+
+Why snippy and not TheiaEuk itself: TheiaEuk is WDL and every task is a
+container image, so running the workflow needs Cromwell plus a container
+runtime, which a Kaggle notebook does not have. But TheiaEuk's heterozygosity
+behaviour is not decided by its orchestration -- it is decided entirely by the
+variant caller it invokes. `task_snippy_variants.wdl` pins
+`staphb/snippy:4.6.0` and passes `--mapqual --basequal --mincov --minfrac
+--minqual --maxsoft`, with no ploidy option, because snippy has none. So
+running snippy 4.6.0 with those same parameters measures the component that
+determines the Table 1 row.
+
+**This is not a run of TheiaEuk, and the artifact must not claim it is.** It
+is a run of the caller TheiaEuk delegates to, at the version TheiaEuk pins,
+with the arguments TheiaEuk passes. What it can establish is whether that
+caller emits heterozygous genotypes. What it cannot establish is anything
+about TheiaEuk's own filtering, reporting or downstream steps.
+
+The verdict is written to come out either way: zero heterozygous calls
+confirms the row, any non-zero count refutes it and says so in those words.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+USERNAME = "harshinisuresha"
+RUNS = ("SRR1544621", "SRR1544598")
+
+SCRIPT = r'''
+import os, subprocess, glob, json, pathlib, shutil
+
+def sh(cmd, timeout=None, check=True):
+    r = subprocess.run(["/bin/bash", "-o", "pipefail", "-c", cmd],
+                       capture_output=True, text=True, timeout=timeout)
+    print(f"$ {cmd[:150]}\n  rc={r.returncode}")
+    if r.stdout.strip(): print("  out:", r.stdout[-1200:])
+    if r.stderr.strip(): print("  err:", r.stderr[-1200:])
+    if check and r.returncode != 0:
+        raise RuntimeError(f"failed rc={r.returncode}: {cmd[:120]}")
+    return r.stdout
+
+WORK = pathlib.Path("/kaggle/working/snippy"); WORK.mkdir(parents=True, exist_ok=True)
+os.chdir(WORK)
+RUNS = __RUNS__
+
+print("=== 1. miniconda (Kaggle images have no conda) ===", flush=True)
+MC = WORK / "miniconda"
+if not (MC / "bin" / "conda").exists():
+    sh("curl -fsSL -o /tmp/mc.sh "
+       "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh", timeout=1800)
+    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -3", timeout=2400)
+os.environ["PATH"] = f"{MC}/bin:" + os.environ["PATH"]
+for ch in ("defaults", "bioconda", "conda-forge"):
+    sh(f"conda config --add channels {ch}", check=False)
+sh("conda config --set channel_priority flexible", check=False)
+
+print("=== 2. snippy 4.6.0, the version TheiaEuk pins ===", flush=True)
+sh("conda create -y -q -n snippy -c bioconda -c conda-forge snippy=4.6.0 2>&1 | tail -5",
+   timeout=5400)
+SB = f"{MC}/envs/snippy/bin"
+sh(f"{SB}/snippy --version 2>&1 | head -2")
+
+print("=== 3. reference ===", flush=True)
+cands = sorted(glob.glob("/kaggle/input/**/*.fa", recursive=True)
+               + glob.glob("/kaggle/input/**/*.fasta", recursive=True)
+               + glob.glob("/kaggle/input/**/*.fna", recursive=True))
+ref = next((c for c in cands if os.path.getsize(c) > 5_000_000), None)
+if ref is None:
+    raise SystemExit(f"no reference FASTA in /kaggle/input; saw {cands[:8]}")
+shutil.copy(ref, WORK / "calb.fa")
+print("  using:", ref, os.path.getsize(ref), "bytes")
+
+print("=== 4. reads from ENA ===", flush=True)
+reads = WORK / "reads"; reads.mkdir(exist_ok=True)
+for run in RUNS:
+    stem = f"{run[:6]}/0{run[-2:]}" if len(run) == 11 else run[:6]
+    for mate in (1, 2):
+        dest = reads / f"{run}_{mate}.fastq.gz"
+        if dest.exists() and dest.stat().st_size > 1_000_000: continue
+        for u in (f"ftp.sra.ebi.ac.uk/vol1/fastq/{stem}/{run}/{run}_{mate}.fastq.gz",
+                  f"ftp.sra.ebi.ac.uk/vol1/fastq/{run[:6]}/{run}_{mate}.fastq.gz"):
+            r = subprocess.run(["curl","-fsSL","--max-time","3600","-o",str(dest),u],
+                               capture_output=True, text=True)
+            if r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000:
+                print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB"); break
+        else:
+            raise SystemExit(f"could not fetch {run} mate {mate}")
+
+print("=== 5. snippy with TheiaEuk's exact defaults ===", flush=True)
+# From tasks/gene_typing/variant_detection/task_snippy_variants.wdl:
+# map_qual 60, base_quality 13, min_coverage 10, min_frac 0, min_quality 100,
+# maxsoft 10 -- each commented there as mirroring the v4.6.0 default.
+# No ploidy argument, because snippy has none.
+for run in RUNS:
+    sh(f"{SB}/snippy --reference {WORK}/calb.fa --outdir {WORK}/{run} "
+       f"--R1 {reads}/{run}_1.fastq.gz --R2 {reads}/{run}_2.fastq.gz "
+       f"--cpus 4 --ram 12 --prefix {run} "
+       f"--mapqual 60 --basequal 13 --mincov 10 --minfrac 0 --minqual 100 "
+       f"--maxsoft 10 2>&1 | tail -25", timeout=25000, check=False)
+
+print("=== 6. MEASURE: genotypes snippy actually emitted ===", flush=True)
+result = {"caller": "snippy 4.6.0", "parameters_from": "TheiaEuk task_snippy_variants.wdl",
+          "runs": list(RUNS), "genotype_counts": {}, "verdict": None,
+          "scope": ("snippy is the caller TheiaEuk delegates to; this is NOT a run of "
+                    "TheiaEuk and says nothing about its own filtering or reporting")}
+vcfs = sorted(glob.glob(f"{WORK}/*/*.vcf"))
+print("  VCFs:", vcfs)
+if vcfs:
+    for v in vcfs:
+        out = sh(f"grep -v '^##' {v} | awk 'NR>1 {{print $10}}' | cut -d: -f1 "
+                 f"| sort | uniq -c | sort -rn | head -20", check=False, timeout=1800)
+        counts = {}
+        for line in out.strip().splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0].isdigit():
+                counts[parts[1]] = int(parts[0])
+        result["genotype_counts"][v] = counts
+        print(f"  {v}: {counts}")
+    het = sum(n for c in result["genotype_counts"].values() for gt, n in c.items()
+              if gt in ("0/1","1/0","0|1","1|0","1/2","1|2"))
+    total = sum(n for c in result["genotype_counts"].values() for n in c.values())
+    result["heterozygous_calls"] = het; result["total_calls"] = total
+    result["verdict"] = ("no heterozygous genotypes emitted -- TheiaEuk row confirmed "
+                         "at the caller level" if het == 0 else
+                         f"{het} of {total} calls are heterozygous -- TheiaEuk row REFUTED")
+else:
+    result["verdict"] = "snippy produced no VCF; nothing measured"
+print("\n  VERDICT:", result["verdict"])
+
+pathlib.Path("/kaggle/working/snippy_genotype_measurement.json").write_text(
+    json.dumps(result, indent=2) + "\n")
+print("wrote /kaggle/working/snippy_genotype_measurement.json")
+'''
+
+
+def main() -> int:
+    directory = pathlib.Path(__file__).resolve().parent / "snippy_benchmark"
+    directory.mkdir(parents=True, exist_ok=True)
+    source = SCRIPT.replace("__RUNS__", repr(list(RUNS)))
+    (directory / "snippy_benchmark.ipynb").write_text(json.dumps({
+        "cells": [{"cell_type": "code", "metadata": {}, "execution_count": None,
+                   "outputs": [], "source": source.splitlines(keepends=True)}],
+        "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python",
+                                    "name": "python3"},
+                     "language_info": {"name": "python", "version": "3.10.0"}},
+        "nbformat": 4, "nbformat_minor": 4,
+    }, indent=1) + "\n")
+    (directory / "kernel-metadata.json").write_text(json.dumps({
+        "id": f"{USERNAME}/mycoamr-snippy-genotype-benchmark",
+        "title": "mycoamr snippy genotype benchmark",
+        "code_file": "snippy_benchmark.ipynb",
+        "language": "python", "kernel_type": "notebook", "is_private": True,
+        "enable_gpu": False, "enable_internet": True,
+        "dataset_sources": [f"{USERNAME}/calb-sc5314-reference"],
+        "competition_sources": [], "kernel_sources": [],
+    }, indent=2) + "\n")
+    print(f"   wrote {directory}/snippy_benchmark.ipynb ({len(RUNS)} runs)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

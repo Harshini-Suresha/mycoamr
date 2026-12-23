@@ -1,0 +1,15 @@
+{
+  "id": "harshinisuresha/mycoamr-snippy-genotype-benchmark",
+  "title": "mycoamr snippy genotype benchmark",
+  "code_file": "snippy_benchmark.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "harshinisuresha/calb-sc5314-reference"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
