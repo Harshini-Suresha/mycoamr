@@ -1,4 +1,4 @@
-\ifdefined\pdfminorversion\pdfminorversion=5\fi
+ The TheiaEuk and MycoSNP-NF rows are instead read from the pipelines' own configuration, which \textbf{corrected} the MycoSNP-NF row: \texttt{params.sample\_ploidy} is 1 in both \texttt{nextflow.config} and \texttt{nextflow\_schema.json}, and the default genotype filter requires \texttt{--min\_percent\_alt\_in\_AD 0.8}, which excludes a 50\% heterozygote even at ploidy 2; "HaplotypeCaller" names local haplotype reassembly, not retained diploid genotypes. TheiaEuk is confirmed: it calls snippy 4.6.0, which has no ploidy option. The correction favours this work, so the evidence is given in full for checking.\ifdefined\pdfminorversion\pdfminorversion=5\fi
 \documentclass[numsec,webpdf,modern,large]{oup-authoring-template}%
 \usepackage{booktabs}
 \usepackage{amssymb}
@@ -76,7 +76,7 @@ mycoamr (this work) & called VCF & \checkmark & \checkmark & \checkmark & \check
 FUNGAR & short reads & --- & --- & --- & --- & --- \\
 ChroQueTas & assembly/proteome & --- & --- & --- & --- & --- \\
 TheiaEuk & reads (workflow) & --- (haploid calling) & --- & --- & --- & --- \\
-MycoSNP-NF & reads (workflow) & \checkmark (haplotype-aware calling) & --- & --- & --- & --- \\
+MycoSNP-NF & reads (workflow) & --- (ploidy 1 by default) & --- & --- & --- & --- \\
 Pathogenwatch & reads (web) & --- & --- & --- & --- & --- \\
 FunResDB & web resource & --- & --- & --- & --- & --- \\
 \bottomrule

@@ -106,7 +106,7 @@ support the buffering association.
 | FUNGAR | short reads | — | — | — | — | — |
 | ChroQueTas | assembly/proteome | — | — | — | — | — |
 | TheiaEuk | reads (workflow) | — (haploid calling) | — | — | — | — |
-| MycoSNP-NF | reads (workflow) | ✓ (haplotype-aware calling) | — | — | — | — |
+| MycoSNP-NF | reads (workflow) | — (ploidy 1 by default) | — | — | — | — |
 | Pathogenwatch | reads (web) | — | — | — | — | — |
 | FunResDB | web resource | — | — | — | — | — |
 
@@ -114,8 +114,19 @@ support the buffering association.
 (ECE 0.006); the extended dosage-fraction states are calibrated separately
 and are reliable at two copies but not above, which Methods quantifies.
 Retained-output capabilities as documented in `notes/prior-art-search.md`
-and the local comparisons (Results); TheiaEuk/MycoSNP-NF/Pathogenwatch/
-FunResDB entries summarise Gador-Whyte et al. 2026. No priority claim
+and the local comparisons (Results); Pathogenwatch and FunResDB entries summarise
+Gador-Whyte et al. 2026; the TheiaEuk and MycoSNP-NF rows are read from the
+pipelines' own configuration
+(`data/validation/workflow_ploidy_verification.md`). That reading
+**corrected** the MycoSNP-NF row, which this table previously recorded as
+retaining heterozygosity: `params.sample_ploidy` is 1 in both
+`nextflow.config` and `nextflow_schema.json`, and the default
+`gatkgenotypes_filter` requires `--min_percent_alt_in_AD 0.8`, which excludes
+a 50% heterozygote even at ploidy 2. "HaplotypeCaller" names local haplotype
+reassembly, not retained diploid genotypes, and the two had been conflated.
+TheiaEuk's row is confirmed: it calls snippy 4.6.0, which has no ploidy
+option. The correction favours this work, so the evidence is given in full
+for checking. No priority claim
 beyond this bounded search.
 
 
