@@ -129,8 +129,15 @@ ecosystem drift. Attempted on macOS arm64 with conda 25.7.0.
 4. **Nextflow 23.x versus modern conda.** Pinning back to 23.10.1 to satisfy
    (1) then fails because Nextflow 23.10.1 invokes `conda create --mkdir`,
    and conda 25.7.0 removed `--mkdir` (`error: unrecognized arguments`).
-   Nextflow 24.10.5 resolves both: it still parses the legacy config and no
-   longer passes the flag.
+   Nextflow 24.10.5 parses the legacy config but **still passes `--mkdir`**
+   -- this was written here as "no longer passes the flag" before it had been
+   tested, and that was wrong. The flag is emitted by 23.10.1 and 24.10.5
+   alike, so no Nextflow version that can parse this config works with conda
+   25.7.0 unmodified. Resolved instead with a `conda` wrapper early on PATH
+   that drops `--mkdir` and forwards everything else unchanged; the flag only
+   asked conda to create the prefix directory, which `--prefix` already does,
+   so dropping it is semantically inert. The wrapper sits in the environment,
+   not in Nextflow or the pipeline.
 
 **Working invocation:** Nextflow 24.10.5, `-profile conda -with-conda true`,
 conda-forge and bioconda configured with strict priority. The pipeline itself
