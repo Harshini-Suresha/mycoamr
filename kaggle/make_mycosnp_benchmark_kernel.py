@@ -49,8 +49,21 @@ WORK = pathlib.Path("/kaggle/working/mycosnp"); WORK.mkdir(parents=True, exist_o
 os.chdir(WORK)
 RUNS = __RUNS__
 
-print("=== 1. java + nextflow ===", flush=True)
-sh("conda install -y -q -c conda-forge openjdk=17 2>&1 | tail -3", timeout=2400)
+print("=== 1. miniconda, java, nextflow ===", flush=True)
+# Kaggle images ship pip and apt, NOT conda: `conda install` returns 127. The
+# first version of this kernel assumed conda was present and died in 9
+# seconds. Nextflow's conda profile needs a real conda on PATH, so install
+# Miniconda before anything else.
+MC = WORK / "miniconda"
+if not (MC / "bin" / "conda").exists():
+    sh("curl -fsSL -o /tmp/mc.sh "
+       "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh",
+       timeout=1800)
+    sh(f"bash /tmp/mc.sh -b -p {MC} 2>&1 | tail -3", timeout=2400)
+os.environ["PATH"] = f"{MC}/bin:" + os.environ["PATH"]
+sh("conda --version")
+sh("conda install -y -q -c conda-forge openjdk=17 2>&1 | tail -3", timeout=3600)
+sh("java -version 2>&1 | head -2")
 sh("curl -fsSL https://get.nextflow.io -o nextflow && chmod +x nextflow", timeout=900)
 # 24.10.5: 26.x cannot parse this pipeline's Groovy config functions, and
 # 23.10.1 emits `conda create --mkdir`, which conda >=25 rejects.
