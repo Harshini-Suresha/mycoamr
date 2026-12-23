@@ -73,3 +73,21 @@ def test_zygosity_is_not_claimed_unexamined(name: str, text: str) -> None:
         f"{name} claims zygosity is unrecorded without citing Jay et al. "
         "2026, which describes it across 1,153 isolates"
     )
+
+
+@pytest.mark.parametrize("name,text", _texts())
+def test_no_cross_species_telomere_confirmation_is_claimed(
+    name: str, text: str
+) -> None:
+    """v1.21 returned burden +0.044 at Holm p = 1.0 under both nulls.
+
+    The direction replicated; the registered test did not. Any document
+    that raises the v1.21 prediction must also carry its outcome, or it
+    implies a confirmation the data do not support.
+    """
+    if "v1.21" not in text:
+        pytest.skip(f"{name} does not mention the registered prediction")
+    assert "did not confirm" in text, (
+        f"{name} raises the v1.21 cross-species prediction without its "
+        "outcome; it did not confirm (Holm p = 1.0 under both nulls)"
+    )

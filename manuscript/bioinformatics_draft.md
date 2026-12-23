@@ -50,7 +50,10 @@ spatially concentrated than chance - telomere-proximal, and surviving
 removal of an unmappable rDNA arm we identify and quantify rather than
 leave for a reader to find (1.9% of windows carrying 11.6% of LOH
 observations; 787 concentrated windows against null means of 1160-1309
-with them excluded) - and a pre-registered 12-series
+with them excluded; a pre-registered test of the same telomere-proximal
+pattern in *C. tropicalis* did not confirm it, burden +0.044 at Holm
+p = 1.0, and no cross-species confirmation is claimed) - and a
+pre-registered 12-series
 serial-isolate cohort whose combined primary endpoint is null
 (rho = 0.053), reported as such, while two cross-sectional secondaries
 are positive (unbuffered count vs MIC rho = 0.587). **Availability and
@@ -757,8 +760,45 @@ permutation floor, which is the direction the paralog-artefact caution
 predicts. None of this identifies a mechanism. It establishes what the
 concentration is not - not the annotated repeat landscape, not
 centromeres, and specifically not the MRS hotspot - and that its one
-positive feature is telomere-proximal, which is a lead a targeted test
-can now follow.
+positive feature is telomere-proximal. That lead has now been followed
+and did not confirm: see *Telomere-proximal LOH does not confirm in a
+second species* below.
+
+### Telomere-proximal LOH does not confirm in a second species
+
+Registered in `ANALYSIS_PLAN.md` v1.21 on 2026-12-21, before the
+*C. tropicalis* atlas existed, with the scaffold-end classification fixed
+first and the direction stated in advance so a failure to replicate would be
+reportable. It is reported here the way it came out, from a single attempt
+on the frozen cohort (39 runs with QC, 34 usable at the 90% coverage gate).
+
+**The direction replicated and the test did not.** LOH in the terminal 50 kb
+of the eight terminal ends runs at 7.42% against 2.98% outside --- a burden
+of +0.0443, 1.895 times the rotation-null mean, positive in 25 of 34
+isolates (median per-run delta +0.034). But the primary within-contig
+rotation null gives p = 0.2908, Holm 1.0, and the matched mappability/GC
+null gives p = 0.4462, Holm 1.0.
+
+**The registered thresholds for withholding a verdict were cleared**, so none
+is withheld: 42 of 42 class windows carry at least 10 assessed runs against a
+floor of 25, and 34 usable runs against a floor of 20. We record the outcome
+as **not confirmed**.
+
+**The decision rule did not anticipate this outcome, and we say so rather
+than choose a flattering neighbour.** *Confirmed* required the primary Holm
+below 0.05; *consistent but not confirmed* required both matched nulls below
+0.05; *contradicted* required a non-positive burden. A positive burden
+reaching no threshold satisfies none of the three. We treat that as a
+drafting defect in v1.21.
+
+**The cause is power.** The class is 42 windows of 1,465 --- a 2.87% window
+share carrying 6.91% of the LOH --- and the rotation null spans -0.0124 to
++0.0863 against an observed +0.0443, so a burden near twice the null mean
+still sits inside the null's spread. This is therefore not evidence against
+telomere-proximal LOH; 25 of 34 isolates positive is suggestive and no more.
+The consequence for this paper is firm: **no cross-species confirmation of
+the telomere-proximal pattern is claimed.** The *C. albicans* observation
+stands on its own data and remains single-species and post hoc.
 
 ### Ford cohort (Figure 4)
 Primary endpoint (pre-registered hard count): ρ = 0.464,
@@ -1286,8 +1326,10 @@ recombination hotspot, the most LOH-poor class tested (0.96% against
 the end-proximal LOH tracts are internal rather than running from the
 telomere, so whole-arm loss or break-induced replication is not the
 explanation either; the telomere-proximal elevation replicates in 88
-independent runs; and the independent-species prediction is registered in
-advance (plan v1.21) rather than suggested by the result. Its interest for this work is conditional and we state the
+independent runs; and the independent-species prediction was registered in
+advance (plan v1.21) rather than suggested by the result, **and it did not
+confirm** (burden +0.044, Holm p = 1.0 under both nulls), so the
+architecture claim rests on one species. Its interest for this work is conditional and we state the
 condition: *if* LOH recurs at preferred locations, then whether a
 given resistance locus ever loses its wild-type copy is partly a
 property of where that locus sits, not only of how strongly the drug
