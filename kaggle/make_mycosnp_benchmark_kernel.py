@@ -1,0 +1,197 @@
+"""Build the Kaggle kernel that RUNS MycoSNP-NF and measures its genotypes.
+
+Why Kaggle: the local attempt got through reference indexing and five conda
+environments before dying on `bad CPU type in executable`. MycoSNP-NF pins
+`conda-forge::sed=4.7` and `conda-forge::python=3.8.3`, neither of which has
+an osx-arm64 build, so every binary has to come from osx-64, and Rosetta 2 is
+not installed on the Mac. All three specs have linux-64 builds, which is what
+a Kaggle worker is, so the blocker disappears rather than being worked around.
+
+What it measures: the GT field of MycoSNP-NF's own output VCF. Table 1 claims
+no compared tool retains heterozygosity; the pipeline's defaults say so
+(`sample_ploidy = 1`, and `--min_percent_alt_in_AD 0.8` in
+`gatkgenotypes_filter`), and this counts the genotypes actually emitted. A
+count of zero 0/1 calls confirms it. A non-zero count would REFUTE the
+corrected Table 1 row and must be reported as such -- the point of running it
+is that it can come out either way.
+
+The pipeline is not modified. `-with-conda` is passed because its own conda
+profile sets only `params.enable_conda` and never `conda.enabled`, which
+Nextflow has required since 22.08; that is a runtime flag, not an edit.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+USERNAME = "harshinisuresha"
+# The two smallest complete pairs already used for the ChroQueTas comparison,
+# so the three tools are compared on identical data rather than on whatever
+# each happened to be given.
+RUNS = ("SRR1544621", "SRR1544598")
+
+SCRIPT = r'''
+import os, subprocess, sys, glob, json, pathlib, shutil
+
+def sh(cmd, timeout=None, check=True):
+    """Run under pipefail. A pipeline reports only its LAST command's status,
+    so without this a dead downloader followed by a happy writer exits 0."""
+    r = subprocess.run(["/bin/bash", "-o", "pipefail", "-c", cmd],
+                       capture_output=True, text=True, timeout=timeout)
+    print(f"$ {cmd[:160]}\n  rc={r.returncode}")
+    if r.stdout.strip(): print("  out:", r.stdout[-1500:])
+    if r.stderr.strip(): print("  err:", r.stderr[-1500:])
+    if check and r.returncode != 0:
+        raise RuntimeError(f"failed rc={r.returncode}: {cmd[:120]}")
+    return r.stdout
+
+WORK = pathlib.Path("/kaggle/working/mycosnp"); WORK.mkdir(parents=True, exist_ok=True)
+os.chdir(WORK)
+RUNS = __RUNS__
+
+print("=== 1. java + nextflow ===", flush=True)
+sh("conda install -y -q -c conda-forge openjdk=17 2>&1 | tail -3", timeout=2400)
+sh("curl -fsSL https://get.nextflow.io -o nextflow && chmod +x nextflow", timeout=900)
+# 24.10.5: 26.x cannot parse this pipeline's Groovy config functions, and
+# 23.10.1 emits `conda create --mkdir`, which conda >=25 rejects.
+os.environ["NXF_VER"] = "24.10.5"
+os.environ["NXF_CONDA_CACHEDIR"] = str(WORK / "conda_cache")
+sh("./nextflow -version 2>&1 | grep -i version | head -2", timeout=900)
+
+print("=== 2. conda channels ===", flush=True)
+for ch in ("defaults", "bioconda", "conda-forge"):
+    sh(f"conda config --add channels {ch}", check=False)
+sh("conda config --set channel_priority strict", check=False)
+sh("conda config --show channels")
+
+print("=== 3. reference ===", flush=True)
+cands = sorted(glob.glob("/kaggle/input/**/*.fa", recursive=True)
+               + glob.glob("/kaggle/input/**/*.fasta", recursive=True)
+               + glob.glob("/kaggle/input/**/*.fna", recursive=True))
+print("  candidates:", cands[:8])
+ref = None
+for c in cands:
+    if os.path.getsize(c) > 5_000_000:   # a genome, not a plasmid or an index
+        ref = c; break
+if ref is None:
+    raise SystemExit("no reference FASTA found in /kaggle/input")
+shutil.copy(ref, WORK / "calb.fa")
+print("  using:", ref, os.path.getsize(ref), "bytes")
+
+print("=== 4. reads from ENA ===", flush=True)
+reads = WORK / "reads"; reads.mkdir(exist_ok=True)
+for run in RUNS:
+    stem = f"{run[:6]}/0{run[-2:]}" if len(run) == 11 else f"{run[:6]}"
+    for mate in (1, 2):
+        dest = reads / f"{run}_{mate}.fastq.gz"
+        if dest.exists() and dest.stat().st_size > 1_000_000:
+            continue
+        url = f"ftp.sra.ebi.ac.uk/vol1/fastq/{run[:6]}/{run}_{mate}.fastq.gz"
+        alt = f"ftp.sra.ebi.ac.uk/vol1/fastq/{stem}/{run}/{run}_{mate}.fastq.gz"
+        ok = False
+        for u in (alt, url):
+            r = subprocess.run(["curl", "-fsSL", "--max-time", "3600", "-o", str(dest), u],
+                               capture_output=True, text=True)
+            if r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000:
+                ok = True; print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB"); break
+        if not ok:
+            raise SystemExit(f"could not fetch {run} mate {mate}")
+
+with open(WORK / "samplesheet.csv", "w") as fh:
+    fh.write("sample,fastq_1,fastq_2\n")
+    for run in RUNS:
+        fh.write(f"{run},{reads}/{run}_1.fastq.gz,{reads}/{run}_2.fastq.gz\n")
+print(open(WORK / "samplesheet.csv").read())
+
+print("=== 5. run MycoSNP-NF (unmodified) ===", flush=True)
+# -with-conda because the pipeline's conda profile sets only
+# params.enable_conda and never conda.enabled, so every module's conda
+# directive would otherwise be silently ignored.
+cmd = (f"./nextflow run CDCgov/mycosnp-nf -profile conda -with-conda true "
+       f"--input {WORK}/samplesheet.csv --fasta {WORK}/calb.fa "
+       f"--outdir {WORK}/out --max_cpus 4 --max_memory '12.GB' "
+       f"-w {WORK}/work 2>&1 | tail -60")
+try:
+    sh(cmd, timeout=34000, check=False)
+except Exception as exc:
+    print("  pipeline raised:", exc)
+
+print("=== 6. MEASURE: genotypes in MycoSNP-NF's own VCF ===", flush=True)
+vcfs = sorted(glob.glob(f"{WORK}/out/**/*.vcf.gz", recursive=True)
+              + glob.glob(f"{WORK}/out/**/*.vcf", recursive=True))
+print("  VCFs found:", vcfs)
+result = {"runs": list(RUNS), "vcfs": vcfs, "genotype_counts": {}, "verdict": None}
+if vcfs:
+    sh("conda install -y -q -c bioconda bcftools 2>&1 | tail -2", check=False, timeout=2400)
+    for v in vcfs:
+        out = sh(f"bcftools query -f '[%GT\\n]' {v} 2>/dev/null | sort | uniq -c | sort -rn | head -20",
+                 check=False, timeout=3600)
+        counts = {}
+        for line in out.strip().splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0].isdigit():
+                counts[parts[1]] = int(parts[0])
+        result["genotype_counts"][v] = counts
+        print(f"  {v}: {counts}")
+    het = sum(n for c in result["genotype_counts"].values()
+              for gt, n in c.items()
+              if gt in ("0/1", "1/0", "0|1", "1|0", "1/2", "1|2"))
+    total = sum(n for c in result["genotype_counts"].values() for n in c.values())
+    result["heterozygous_calls"] = het
+    result["total_calls"] = total
+    result["verdict"] = ("no heterozygous genotypes emitted -- Table 1 row confirmed"
+                         if het == 0 else
+                         f"{het} heterozygous genotypes emitted -- Table 1 row REFUTED")
+    print("\n  VERDICT:", result["verdict"])
+else:
+    result["verdict"] = "pipeline produced no VCF; nothing measured"
+    print("\n  VERDICT:", result["verdict"])
+
+pathlib.Path("/kaggle/working/mycosnp_genotype_measurement.json").write_text(
+    json.dumps(result, indent=2) + "\n")
+print("\nwrote /kaggle/working/mycosnp_genotype_measurement.json")
+'''
+
+
+def main() -> int:
+    directory = pathlib.Path(__file__).resolve().parent / "mycosnp_benchmark"
+    directory.mkdir(parents=True, exist_ok=True)
+    source = SCRIPT.replace("__RUNS__", repr(list(RUNS)))
+    notebook = {
+        "cells": [{
+            "cell_type": "code",
+            "metadata": {},
+            "execution_count": None,
+            "outputs": [],
+            "source": source.splitlines(keepends=True),
+        }],
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python",
+                           "name": "python3"},
+            "language_info": {"name": "python", "version": "3.10.0"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 4,
+    }
+    (directory / "mycosnp_benchmark.ipynb").write_text(
+        json.dumps(notebook, indent=1) + "\n")
+    (directory / "kernel-metadata.json").write_text(
+        json.dumps({
+            "id": f"{USERNAME}/mycoamr-mycosnp-genotype-benchmark",
+            "title": "mycoamr MycoSNP genotype benchmark",
+            "code_file": "mycosnp_benchmark.ipynb",
+            "language": "python",
+            "kernel_type": "notebook",
+            "is_private": True,
+            "enable_gpu": False,
+            "enable_internet": True,
+            "dataset_sources": [f"{USERNAME}/calb-sc5314-reference"],
+            "competition_sources": [],
+            "kernel_sources": [],
+        }, indent=2) + "\n")
+    print(f"   wrote {directory}/mycosnp_benchmark.ipynb ({len(RUNS)} runs)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
