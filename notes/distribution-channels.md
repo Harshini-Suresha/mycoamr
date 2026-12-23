@@ -76,6 +76,13 @@ PyPI sdist.
   are deliberately not run dependencies.
 - tests import `mycoamr` and `mycoamr.zygosity` and run the CLI
 - `conda render` succeeds (`final: true`)
+- **`conda build` succeeds.** Run 2026-12-23 against conda-forge and
+  bioconda with conda-build 25.5.0. Produced
+  `mycoamr-1.0.0-py_0.conda` (162368 bytes, noarch). The recipe's own test
+  stage ran and passed: `import mycoamr` and `import mycoamr.zygosity`
+  both succeeded, `mycoamr --help` printed the subcommands, and
+  `mycoamr --version` printed `mycoamr 1.0.0`. No errors or tracebacks in
+  the log. Nothing was uploaded: `anaconda_upload is not set`.
 
 Submission is a pull request to `bioconda/bioconda-recipes` adding
 `recipes/mycoamr/meta.yaml`. That is a public contribution to someone
