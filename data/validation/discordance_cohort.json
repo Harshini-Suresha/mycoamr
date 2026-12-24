@@ -1,0 +1,23 @@
+{
+  "plan": "ANALYSIS_PLAN.md v1.22",
+  "plan_sha256": "72d39a861634e9339c372f359b0ade5a87cfe3690ea1cb2e1a458e9db25e06fe",
+  "seed": 20261224,
+  "clustering": "patient",
+  "cohort": {
+    "n_calls": 17,
+    "n_isolates": 13,
+    "n_patients": 8,
+    "hard_het_constant": true,
+    "increment_coefficient": -9.068670762400433,
+    "increment_cluster_robust_se": 7.360416570223556,
+    "delta_aic_full_minus_reduced": 1.1309215225116063,
+    "freedman_lane_p": 0.23637636236376364,
+    "increment_ci95": [
+      -149046.7706345866,
+      94858.89827242114
+    ],
+    "n_bootstrap_draws": 10000,
+    "positive_by_rule": false,
+    "status": "evaluated"
+  }
+}

@@ -3085,3 +3085,73 @@ informative about mechanism: it would indicate resistance arriving by routes
 this panel does not capture, which is a statement about the panel and not only
 about zygosity. That reading is registered now so it cannot be assembled after
 the fact.
+
+### 2026-12-24 — v1.22 ran and is null, and the reason is the panel, not the model
+
+The discordance-selected cohort was assembled on v1.19's criterion, registered
+before the fit in the section above, and run with machinery smoke-tested first:
+on synthetic data with a true increment of 12 the test returns p = 0.0060,
+delta-AIC = -5.51 and a CI of [7.12, 24.81]; under a true null over 30 runs it
+gives mean p = 0.481 with no rejections, and it refuses an undersized cohort.
+So the test can find an effect and does not manufacture one.
+
+**Result (17 calls, 13 isolates, 8 patients), against the rule fixed before
+the fit:**
+
+| criterion | rule | observed | met |
+|---|---|---|---|
+| Freedman-Lane p (patient sign-flip) | < 0.05 | **0.236** | no |
+| bootstrap CI lower bound | > 0 | **-149046.8** | no |
+| delta-AIC | < -2 | **+1.13** | no |
+
+`positive_by_rule: False`, and the increment coefficient is **-9.07** with a
+cluster-robust SE of 7.36 -- negative, which is the opposite of what buffering
+predicts, and under one and a half standard errors from zero. This is the
+registered null branch and it is reported as such, point estimate included.
+
+**Why even this cohort could not identify the increment.** Selecting on
+"heterozygous with P(no WT) < 0.95" was supposed to supply spread in the
+predictor. It did not. The 17 calls sit at:
+
+    0.000 x9, 0.001, 0.053 x4, 0.190, 0.262 x2
+
+Ten of seventeen are essentially zero, three exceed 0.10 and **none exceeds
+0.30** (sd = 0.0887). Meanwhile the outcome swings 11 log2 units. At the single
+value P = 0.000 the MICs are 0.125, 1.5, 2, 4, 96, 96, 128, 256 and 256. A
+predictor that is nearly constant cannot explain an outcome that varies that
+much, which is what the bootstrap interval of roughly -149,000 to +95,000 is
+saying: the increment is not weakly estimated, it is barely estimated at all.
+The criterion that v1.19 fixed to guarantee identification turns out to select
+calls clustered near zero rather than spread across the unit interval.
+
+**The mechanistic reading, and it is about curation.** The cohort's calls are
+dominated by ERG11 substitutions that the manuscript already identifies as
+common polymorphisms rather than resistance mutations. K128T and D116E
+(P = 0.053, patient 7) carry MICs of 0.25 and 0.75 -- susceptible. V437I
+appears at 0.125, 1.5, 4, 96 and 96, which is no gradient at all. F126L
+accounts for the three highest MICs, 256, 256 and 128. So the selection
+assembled a set in which the heterozygous calls are largely benign
+polymorphisms and the resistance signal sits elsewhere, and the negative point
+estimate is driven by susceptible polymorphism carriers holding the higher
+P(no WT) values while the high-MIC F126L calls sit at zero.
+
+v1.22 registered in advance that a null here would indicate resistance
+arriving by routes this panel does not capture. That reading survives, with
+one correction the data forces: the problem is not only routes the panel
+misses but entries the panel includes. A panel that matches K128T and D116E
+alongside F126L cannot separate buffering from benignity, because the
+heterozygous calls it finds are mostly the benign ones. **Three registered
+tests of the prediction endpoint have now returned null, and all three failed
+for a reason upstream of the model: v1.18's cohorts had no identifying
+variation, and v1.22's identifying variation is concentrated in polymorphisms.**
+
+What this does not say: it does not refute buffering, which the annotation
+result supports with an evidence-strength gradient (rho = 0.301, permutation
+p = 0.0002, isolate-clustered). It says that fluconazole MIC prediction from a
+curated-panel genotype is not where this instrument earns its keep, on any
+public cohort reachable from here. The registered conclusion stands: this is an
+annotation-correctness instrument.
+
+**Pre-committed publication honoured:** the per-call table is committed as
+`data/validation/discordance_cohort_calls.tsv` whatever the result, and the
+result as `data/validation/discordance_cohort.json`.
