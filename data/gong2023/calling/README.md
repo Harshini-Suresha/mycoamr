@@ -201,3 +201,23 @@ It was not done. The pilot was already called at 7M pairs, so lowering the cap
 now would leave one isolate systematically deeper than the other 47, and depth
 feeds directly into the zygosity posterior. A cohort whose depth depends on
 when each isolate happened to be called is not worth the hours saved.
+
+## Finished output must not live in the scratchpad
+
+The run originally wrote its VCFs to
+`/private/tmp/claude-501/.../scratchpad/v124/out`. **macOS clears
+`/private/tmp` on periodic cleanup and can wipe it on boot**, so a four-hour
+run was keeping its only copy of every finished isolate somewhere a restart
+could erase — and the resume logic, which skips an isolate whose VCF carries
+at least 1500 of ERG11's 1587 data lines, is worthless if the VCFs are gone.
+
+`OUT` now defaults to `data/gong2023/calling/out` inside the repository, and
+can be overridden with `MYCOAMR_OUT`. Work files stay in the scratchpad: they
+are large, disposable, and should not be in git's way.
+
+Verified by re-running the caller for the completed pilot against the repo
+directory: it printed `already done (1587 sites), skipping` and exited 0.
+
+With that in place, a shutdown costs only the downloads in flight. At the time
+of writing that was 3.3 GB, about fifteen minutes of transfer, against a run
+that otherwise has to start from nothing.

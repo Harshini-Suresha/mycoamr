@@ -12,7 +12,14 @@ V="${2:?usage: call_one.sh <RUN> <VDIR>}"
 REF="$V/work/ref/calb.fa"
 ERG11="NC_032093.1:148115-149701"
 CAP=7000000
-OUT="$V/out"; W="$V/work/$RUN"
+# Outputs go to the repository, not the scratchpad. /private/tmp is cleared by
+# macOS periodic cleanup and can be wiped on boot, so a long run that keeps its
+# only copy of finished VCFs there loses them the moment the machine restarts --
+# and the resume logic, which skips an isolate whose VCF has >=1500 data lines,
+# is useless if the VCFs are gone. Work files stay in the scratchpad: they are
+# large and genuinely disposable.
+OUT="${MYCOAMR_OUT:-/Users/harshinisuresha/Documents/new and unique/mycoamr/data/gong2023/calling/out}"
+W="$V/work/$RUN"
 mkdir -p "$OUT" "$W"
 
 # A header-only VCF.gz is ~4 KB and passes "-s", so completeness is judged by
