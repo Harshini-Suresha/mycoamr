@@ -2458,3 +2458,58 @@ generality. That is a real possible outcome and will be reported as one.
 
 Alignment uses `minimap2 -ax map-pb`; every measurement parameter is otherwise
 identical and was verified against the published runs before pushing.
+
+### 2026-12-24 — ANEUPLOIDY EXCLUDED: the strain-dependence finding survives
+
+The pre-registered test returns a clean result for CHN1 on both conditions, and
+the control makes it interpretable.
+
+| | CHN1 (SAMN17317142) | control (SAMN53807991) |
+|---|---|---|
+| allele balance, 8 chromosomes | 0.4725 - 0.4925 | 0.4762 - 0.4977 |
+| depth ratio to genome median | 0.985 - 1.227 | 0.945 - 1.170 |
+| chromosomes called trisomic | **none** | none |
+| chromosomes off the diploid band | **none** | none |
+| genome median depth | 171.8x | 215.9x |
+
+Every CHN1 chromosome sits inside the pre-committed diploid band [0.45, 0.55]
+and every depth ratio is below the 1.30 threshold, so neither condition for
+aneuploidy is met, let alone both. Its allele-balance range overlaps the
+control's almost exactly. CHN1 is a balanced diploid, and its trans excess is
+not a third chromosome copy.
+
+**The control earned its place.** NC_032096.1 reads an elevated depth ratio in
+BOTH isolates (1.227 in CHN1, 1.170 in the control). Read without a baseline
+that would have looked like a CHN1-specific signal worth chasing; read with one
+it is plainly a property of that chromosome, presumably repeat content, in this
+pipeline. The test would have produced a false lead without it.
+
+Supporting, though not part of the registered criterion: CHN1 carries about a
+third more heterozygous sites than the control across the same chromosomes
+(100,745 against 75,480), which is what two divergent haplotypes carrying
+private variants would produce.
+
+So the divergent-haplotype reading has survived its sharpest available
+challenge. What this does NOT establish: tetrasomy at a balanced 2:2 ratio
+remains the stated blind spot of the test, and the finding still rests on one
+isolate. It is now a hypothesis that has survived a falsification attempt
+rather than one that has merely not been tested.
+
+### 2026-12-24 — isolate h, matched-model k, and two self-inflicted failures
+
+SAMN53807997 (48.2x) reproduces the plateau: step-1 0.0421 in the normal band,
+0.1031 at 32 steps against the model's 0.416. **Eight isolates on the plateau.**
+
+SAMN53807991 re-measured on the chemistry-matched model gives F1 0.9243
+(precision 0.9291, recall 0.9195), against 0.9296 on the generic model. Two of
+three matched-model isolates now clear the bar: 0.9253 and 0.9243, with
+SAMN53807988 at 0.8449. SAMN53807987 is still missing and the unlock stays
+undeclared until it lands.
+
+The PacBio generality run and the SAMN53807987 re-run both died identically on
+`ftp=rc18; https=rc7` -- a partial transfer followed by a refused connection.
+Both paths had been confirmed to serve bytes from a local machine beforehand, so
+the data is fine. The cause is almost certainly mine: seven jobs were running at
+once, several fetching from ENA simultaneously, which is the burst condition
+already recorded in this plan as triggering EBI refusal. Re-pushed staggered
+rather than simultaneously.

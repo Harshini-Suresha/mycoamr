@@ -1,0 +1,119 @@
+{
+ "sample": "SAMN17317142",
+ "illumina_run": "SRR13441295",
+ "design": "allele balance and depth per chromosome from the same Illumina calling path the phase replication uses; trisomy predicts AB near 0.33/0.67 with raised depth, haplotype divergence predicts AB near 0.50 with flat depth",
+ "thresholds": {
+  "diploid_band": [
+   0.45,
+   0.55
+  ],
+  "trisomy_band": [
+   0.28,
+   0.4
+  ],
+  "depth_ratio": 1.3,
+  "pre_committed": true
+ },
+ "genome_median_depth": 171.8,
+ "per_chromosome": {
+  "NC_032089.1": {
+   "het_sites": 24468,
+   "median_allele_balance": 0.4878,
+   "allele_balance_iqr": [
+    0.4419,
+    0.5316
+   ],
+   "mean_depth": 172.9,
+   "depth_ratio_to_genome_median": 1.007,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032090.1": {
+   "het_sites": 16201,
+   "median_allele_balance": 0.4875,
+   "allele_balance_iqr": [
+    0.4384,
+    0.5342
+   ],
+   "mean_depth": 171.4,
+   "depth_ratio_to_genome_median": 0.998,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032091.1": {
+   "het_sites": 10939,
+   "median_allele_balance": 0.4925,
+   "allele_balance_iqr": [
+    0.4444,
+    0.5352
+   ],
+   "mean_depth": 172.2,
+   "depth_ratio_to_genome_median": 1.002,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032092.1": {
+   "het_sites": 13006,
+   "median_allele_balance": 0.4865,
+   "allele_balance_iqr": [
+    0.4368,
+    0.5342
+   ],
+   "mean_depth": 171.2,
+   "depth_ratio_to_genome_median": 0.997,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032093.1": {
+   "het_sites": 11085,
+   "median_allele_balance": 0.4857,
+   "allele_balance_iqr": [
+    0.439,
+    0.5312
+   ],
+   "mean_depth": 171.1,
+   "depth_ratio_to_genome_median": 0.996,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032094.1": {
+   "het_sites": 8339,
+   "median_allele_balance": 0.4795,
+   "allele_balance_iqr": [
+    0.4177,
+    0.5326
+   ],
+   "mean_depth": 169.2,
+   "depth_ratio_to_genome_median": 0.985,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032095.1": {
+   "het_sites": 3938,
+   "median_allele_balance": 0.4725,
+   "allele_balance_iqr": [
+    0.3797,
+    0.5351
+   ],
+   "mean_depth": 172.3,
+   "depth_ratio_to_genome_median": 1.003,
+   "diploid_band": true,
+   "looks_trisomic": false
+  },
+  "NC_032096.1": {
+   "het_sites": 12769,
+   "median_allele_balance": 0.4848,
+   "allele_balance_iqr": [
+    0.4321,
+    0.5326
+   ],
+   "mean_depth": 210.8,
+   "depth_ratio_to_genome_median": 1.227,
+   "diploid_band": true,
+   "looks_trisomic": false
+  }
+ },
+ "aneuploid_chromosomes": [],
+ "outside_diploid_band": [],
+ "verdict": "NO ANEUPLOIDY: every chromosome sits in the diploid allele-balance band with flat depth, so the trans excess is not explained by a third chromosome copy."
+}
