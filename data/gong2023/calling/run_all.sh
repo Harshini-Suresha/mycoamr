@@ -7,6 +7,20 @@ set -uo pipefail
 V="${1:?usage: run_all.sh <VDIR>}"
 cd "$V"
 mkdir -p logs out
+
+# Single-instance lock. Two instances writing the same work/<RUN> directory
+# interleave curl and bwa output and silently corrupt the BAM; that happened
+# once here, with both writing work/SRR13587609 and work/SRR13587758.
+LOCK="$V/run_all.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  holder=$(cat "$LOCK/pid" 2>/dev/null || echo "?")
+  if kill -0 "$holder" 2>/dev/null; then
+    echo "ABORT: run_all.sh already running as pid $holder"; exit 10
+  fi
+  echo "stale lock from pid $holder, taking it"; rm -rf "$LOCK"; mkdir "$LOCK"
+fi
+echo $$ > "$LOCK/pid"
+trap 'rm -rf "$LOCK"' EXIT INT TERM
 : > "$V/logs/progress.log"
 run_one() {
   local r="$1"
