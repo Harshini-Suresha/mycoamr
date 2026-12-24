@@ -2320,3 +2320,95 @@ runs and PRJNA1260133 a further 12, none of which can be used today. This is
 what the het-calling unlock was for, and it makes settling that question the
 prerequisite for testing generality rather than a side quest. The matched-model
 re-runs of SAMN53807987 and SAMN53807991 now in flight are the remaining step.
+
+### 2026-12-24 — the trans prior is strain-dependent, and that is the finding
+
+The non-replicating isolate is not a blemish on the plateau result. It is a
+more consequential result than the plateau, and it was sitting inside what
+looked like a failure.
+
+Among adjacent heterozygous pairs that ONT reads resolve confidently, the
+trans fraction is 0.038-0.044 across seven isolates and **0.272** in CHN1.
+Feeding each as `p_trans_given_het` to `p_no_wild_type_copy`, with the same
+focal call (30 ref / 30 alt), the same P(LOH) = 0.05, and a heterozygous
+partner in both cases:
+
+| strain context | p_trans | P(no wild-type copy) |
+|----------------|---------|----------------------|
+| seven lab-adjacent isolates | 0.042 | 0.0420 |
+| CHN1 | 0.2717 | **0.2717** |
+
+**6.47x** apart, for two identical variant records. Nothing about the VCF, the
+depths or the LOH prior changed; only the strain the variants came from.
+
+This bears directly on the manuscript's clinical statement. Section 3.2
+concludes that two heterozygous resistance mutations close together in the same
+gene "almost never remove both wild-type copies", quoting 0.027 at 100-300 bp.
+That is true for lab-adjacent strains and may be substantially wrong for a
+divergent clinical one -- which is the population that matters clinically.
+
+The methodological consequence is sharper than the biological one: **a single
+species-level trans prior is not safe.** It has to be measured per isolate, or
+carried as an explicit uncertainty. The library already supports this, since
+`p_trans_given_het` is a per-partner input rather than a package constant, so
+the interface anticipated a parameter the field has been treating as fixed.
+
+What this does NOT yet have is replication. It rests on one divergent isolate.
+Aneuploidy is an unexcluded alternative explanation: a third chromosome copy
+could inflate apparent trans calls without any haplotype divergence, and
+nothing measured here rules that out. Testing it needs the per-site allele
+balance, not the per-pair phase counts used above.
+
+So the standing of this claim is: one striking measurement, mechanism narrowed
+but not settled, and no replication. It is a hypothesis with teeth, not an
+established result, and it should be written as such. Establishing it requires
+measuring the trans fraction across many isolates, which is the same
+requirement the generality question has -- and since no further dual-platform
+isolates exist, it runs through ONT-only het calling and the ~48 ONT-only
+isolates that unlocks.
+
+### 2026-12-24 — pre-registered test: is CHN1's trans excess aneuploidy?
+
+The strain-dependence finding rests on reading CHN1's trans excess as divergent
+haplotypes. Aneuploidy is the unexcluded alternative: a third chromosome copy
+creates sites where two copies carry one allele and one the other, which a
+diploid caller reports as heterozygous and a phaser can place in apparently
+opposite configurations with no haplotype divergence at all.
+
+The two explanations make non-overlapping predictions, which is what makes this
+decidable:
+
+| explanation | allele balance | depth on affected chromosome |
+|-------------|----------------|------------------------------|
+| trisomy | near 0.33 / 0.67 | about 1.5x genome median |
+| haplotype divergence | near 0.50 | flat |
+
+Kernels `mycoamr-ploidy-check-chn1` and `-control` measure both per chromosome
+from the FORMAT/AD field the phase pipeline already emits, on the identical
+Illumina alignment and calling path so the numbers are comparable. SAMN53807991
+is the control, chosen because its ONT depth (61.7x) and step-1 fraction
+(0.0422) both sit mid-range among the seven plateau isolates, so it is an
+ordinary member of that group rather than its best or worst case. An
+allele-balance spread means nothing without knowing what this pipeline produces
+on a genome known to behave.
+
+**Thresholds fixed before the data exist.** A chromosome is called aneuploid
+only if its median allele balance falls in [0.28, 0.40] (or its mirror) AND its
+mean depth is at least 1.30x the genome median. Either alone is insufficient:
+allele balance moves under allelic dropout, and depth moves under subchromosomal
+copy-number variation. Depth is taken over all positions, not only het sites, so
+the ratio is not itself a function of where het sites fall.
+
+The classifier was tested locally against six synthetic cases before the push,
+including three deliberate confounders, and classified all six correctly: true
+diploid, trisomy in both orientations, allelic dropout without copy-number
+change, segmental CNV at balanced allele ratio, and tetrasomy.
+
+**Stated blind spot:** tetrasomy at a balanced 2:2 allele ratio presents as
+allele balance 0.50 with doubled depth and will read as no aneuploidy. It is not
+a competing explanation for the trans excess, since a balanced 2:2 ratio does
+not generate the apparent trans configurations at issue, but the test does not
+see it and the limitation belongs in the write-up.
+
+ONT is not downloaded by these kernels: the test needs only Illumina, and CHN1's
+ONT run is the 5 GB transfer that has already failed once.
