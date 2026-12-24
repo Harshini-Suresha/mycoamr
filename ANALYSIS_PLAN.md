@@ -2630,3 +2630,56 @@ interpretation:
 Attempt 5 pushed. Attempt 4's artifacts are kept as
 `mycosnp_attempt4_inconclusive.json`, named so the verdict inside cannot be
 mistaken for a result.
+
+### 2026-12-24 — coverage gate caught the move; ONT unlock settles at 3 of 4
+
+**CI failed on the calibration commit and the gate was right.** All 1,225 tests
+passed; coverage fell to 88.48% against `fail_under = 90`. Promoting the
+measurement out of `examples/` moved 200 statements into the coverage
+denominator -- the code was no better or worse tested than before, but
+`[tool.coverage.run]` counts `src/mycoamr` only, so the move itself caused the
+drop.
+
+The repository carries **zero** `# pragma: no cover` directives and the config
+comment says the gate is raised "toward 95 as the gaps close" and that "a
+healthy average cannot hide a hollow statistical core". Adding the first
+exclusion to clear a gate I had just tripped would have inverted that policy,
+so the gap was closed with tests instead: 76% → 94% on the module, 88.48% →
+**90.55%** overall.
+
+Three groups, chosen for what a silent failure would cost:
+
+- `_parse_bases`, the pileup reader. Its markup is positional -- an indel
+  declares its own length, a read start carries a mapping-quality byte -- so an
+  off-by-one does not raise, it shifts every later base onto the wrong read and
+  quietly corrupts every measurement in the validation set. Ten cases pin the
+  arithmetic, including multi-digit indel lengths.
+- `_pairs_for_chrom`, where reads become votes, with `subprocess.Popen` mocked.
+  Covers the cis/trans rule itself, the mate-conflict drop, spanning deletions,
+  the distance and step windows, the same-gene subset, malformed pileup lines,
+  and that a failing samtools raises rather than returning an empty table that
+  would read as "no pairs phased".
+- `measure_trans_pairs`, with `_pairs_for_chrom` mocked: that homozygous calls
+  never enter the measurement, that two chromosomes' counts add rather than
+  overwrite, and that the thresholds travel with the counts.
+
+46 tests in the file. Two unrelated failures remain, both on the parallel
+session's untracked files, not on this change.
+
+**The ONT het-calling unlock is now like-for-like.** SAMN53807987 returned
+F1 0.9196 on the matched model, completing the series:
+
+| isolate | F1 | precision | recall |
+|---|---|---|---|
+| SAMN53807993 | 0.9253 | 0.9324 | 0.9182 |
+| SAMN53807991 | 0.9243 | 0.9291 | 0.9195 |
+| SAMN53807987 | 0.9196 | 0.9288 | 0.9107 |
+| SAMN53807988 | 0.8449 | 0.9165 | 0.7837 |
+
+**3 of 4 clear 0.90, all four on `r1041_e82_400bps_sup_v500`**, so the earlier
+"3 of 4 on two different models" objection is resolved. SAMN53807988 remains
+the outlier at 0.8449, and its shortfall is recall (0.7837) against a precision
+of 0.9165 -- it misses heterozygous sites rather than inventing them, which is
+the less damaging direction for a buffering claim but still a real limit. The
+unlock holds for three of four isolates and not universally; that is what the
+measurement supports and what the manuscript should say.
