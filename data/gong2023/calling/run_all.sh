@@ -21,10 +21,20 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT INT TERM
+
+# bash reads a script incrementally by byte offset, so editing the caller
+# while a run is in flight makes that run resume part-way into a different
+# token. Each launch therefore takes its OWN immutable snapshot, named by
+# pid, instead of sharing one "frozen" path that a later edit can clobber.
+# That mistake was made here once, mid-run, despite make_real_vcf.sh
+# warning about exactly it.
+CALLER="$V/caller.$$.sh"
+cp "$V/call_one.sh" "$CALLER"
+trap 'rm -rf "$LOCK"; rm -f "$CALLER"' EXIT INT TERM
 : > "$V/logs/progress.log"
 run_one() {
   local r="$1"
-  bash "$V/frozen_call_one.sh" "$r" "$V" >> "$V/logs/$r.log" 2>&1
+  bash "$CALLER" "$r" "$V" >> "$V/logs/$r.log" 2>&1
   local rc=$?
   if [ $rc -eq 0 ]; then echo "$(date +%H:%M:%S) OK   $r" >> "$V/logs/progress.log"
   else echo "$(date +%H:%M:%S) FAIL $r (rc=$rc)" >> "$V/logs/progress.log"; fi

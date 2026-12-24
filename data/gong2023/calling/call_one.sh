@@ -66,6 +66,24 @@ R1="$W/${RUN}_1.cap.fastq.gz"; R2=""
 [ -s "$W/${RUN}_2.cap.fastq.gz" ] && R2="$W/${RUN}_2.cap.fastq.gz"
 [ -s "$R1" ] || { echo "[$RUN] FAILED: no capped R1"; exit 1; }
 
+# gzip -t is NOT sufficient for a streamed cap. If curl dies mid-transfer,
+# head sees EOF early and gzip closes a SHORT stream cleanly, so the file is
+# a valid gzip of too few reads. That happened on SRR13587587: _1 arrived at
+# 560 MB and _2 at 4.1 MB, both passing gzip -t, and bwa then aborted with
+# "paired reads have different names". The real invariant for paired data is
+# that the two mates hold the SAME number of reads, so count them.
+if [ -n "$R2" ]; then
+  n1=$(gunzip -c "$R1" | wc -l | tr -d ' '); n1=$((n1 / 4))
+  n2=$(gunzip -c "$R2" | wc -l | tr -d ' '); n2=$((n2 / 4))
+  echo "[$RUN]    reads: R1=$n1 R2=$n2"
+  if [ "$n1" -ne "$n2" ] || [ "$n1" -lt 1000000 ]; then
+    echo "[$RUN] FAILED: mate counts differ or too few reads (R1=$n1 R2=$n2);"
+    echo "[$RUN]         a streamed cap truncated -- the run is left for a retry"
+    rm -f "$R1" "$R2"
+    exit 2
+  fi
+fi
+
 echo "[$RUN] $(date +%H:%M:%S) aligning"
 bwa mem -t 4 -R "@RG\tID:$RUN\tSM:$RUN" "$REF" $R1 $R2 2>"$W/bwa.log" \
   | samtools sort -@ 2 -m 400M -o "$W/$RUN.bam" -

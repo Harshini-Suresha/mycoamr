@@ -60,3 +60,32 @@ zygosity call made on too few reads -- with nothing downstream to flag it.
 Every capped file is now verified with `gzip -t` and refetched up to three
 times, and the run fails loudly rather than proceeding if it still will not
 verify.
+
+## A third integrity bug: `gzip -t` is not enough for a streamed cap
+
+`SRR13587587` fetched `_1` at 560 MB and `_2` at 4.1 MB. **Both passed
+`gzip -t`.** When `curl` dies mid-transfer the `head` in the pipeline sees
+EOF early and `gzip` closes a *short* stream cleanly, so the result is a
+valid gzip containing too few reads. Integrity of the container says nothing
+about completeness of the contents.
+
+`bwa` caught it loudly — `[mem_sam_pe] paired reads have different names` —
+so nothing silently entered the analysis. But it was caught one stage later
+than it should have been, and only because the data were paired.
+
+The real invariant for paired reads is that both mates hold the **same**
+number of reads, so `call_one.sh` now counts them after capping and refuses
+the run if they differ or if either falls below a million. Counting costs one
+pass over ~250 MB, which is cheap beside the alignment it protects.
+
+## And a mistake made despite the warning
+
+`make_real_vcf.sh` says plainly that bash reads a script incrementally by
+byte offset, so editing it mid-run makes that run resume inside a different
+token. The fix above was nonetheless written straight into the shared
+`frozen_call_one.sh` while three workers were executing it. No damage
+appeared, but that was luck.
+
+`run_all.sh` now copies the caller to `caller.$$.sh` at launch and removes it
+on exit, so every run holds its own immutable snapshot and no later edit can
+reach a job already in flight.
