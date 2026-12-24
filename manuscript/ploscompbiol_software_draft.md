@@ -381,7 +381,10 @@ rather than an artifact, and it is the main open question attached to this
 result: the plateau may be a property of related laboratory-adjacent isolates
 and not of the species: five of the six come from one project, and the
 seventh, which differs, is a named clinical strain (CHN1) from another. One divergent clinical isolate cannot settle how common
-its architecture is, and we do not claim it does.
+its architecture is, and we do not claim it does. A test on a fourth
+BioProject is in progress: FDAARGOS_656 (SAMN11056371, PRJNA231221) is a
+clinical isolate carrying both Illumina and PacBio, the only such isolate
+outside the projects used here, and it is reported whichever way it falls.
 
 Two readings are available and we cannot separate them here. Either phase
 blocks are longer than the Illumina-range fit implies, so the block-switch

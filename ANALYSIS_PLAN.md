@@ -2412,3 +2412,49 @@ see it and the limitation belongs in the write-up.
 
 ONT is not downloaded by these kernels: the test needs only Illumina, and CHN1's
 ONT run is the 5 GB transfer that has already failed once.
+
+### 2026-12-24 — the "no isolate exists" conclusion was wrong, twice over
+
+The entry recording that no dual-platform isolate exists outside the three
+projects used is retracted. The sweep behind it had two defects, and the second
+one was biased against exactly what the search was for.
+
+**It used `tax_eq(5476)`, which excludes strain-level taxids.** CHN1 carries
+taxid 1182532, so the search that was meant to find isolates like CHN1 did not
+contain CHN1. Re-run as `tax_tree(5476)`, the ONT set grows from 95 to 96 runs
+and the Illumina set from 3,529 to 3,741. Divergent clinical strains are the
+isolates most likely to hold their own taxid, so this was not a neutral error.
+
+**It searched Oxford Nanopore only.** PacBio reads phase just as well, and the
+question is read length over heterozygous-site steps, not the vendor.
+
+Corrected sweep, over the full subtree and both long-read platforms:
+
+| pairing | dual-platform samples | outside the three projects |
+|---------|----------------------|----------------------------|
+| ONT + Illumina | 9 | 0 |
+| PacBio + Illumina | 1 | **1** |
+
+The ONT answer is unchanged in substance, and one unused ONT isolate turned up
+inside PRJNA1377917 (SAMN53807989, ONT 117x, Illumina 256x) which would add n
+without touching generality. The PacBio pairing is what unblocks the question:
+
+**FDAARGOS_656 / SAMN11056371, PRJNA231221** (the FDA-ARGOS reference
+collection), a clinical C. albicans isolate from Washington DC, with Illumina
+HiSeq SRR9073716 at 343x and PacBio Sequel SRR9073720 at 379x. A fourth
+BioProject, and a clinical isolate rather than a laboratory-adjacent one. Both
+baked paths were confirmed to serve bytes before the push.
+
+**Platform confound, stated before the result.** Every prior isolate used ONT
+and the parameters are pinned to the SC5314 ONT run; PacBio Sequel is CLR
+chemistry with a different error profile, so a difference here could be the
+platform and not the genome. The design carries its own control: the step-1
+unresolved fraction. Adjacent heterozygous sites sit on a single long read on
+either platform, and the seven plateau isolates resolve about 96% of such pairs.
+If this isolate's step-1 value lands in their 0.038-0.044 band the platform is
+behaving comparably and the remainder of its curve can be read; if it lands
+high, platform and genome cannot be separated and the run says nothing about
+generality. That is a real possible outcome and will be reported as one.
+
+Alignment uses `minimap2 -ax map-pb`; every measurement parameter is otherwise
+identical and was verified against the published runs before pushing.
