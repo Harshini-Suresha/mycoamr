@@ -4075,3 +4075,32 @@ weighting. They explicitly decline to explain the MIC spread, name the efflux
 regulators and chromosome-level copy number as live alternatives, and say the
 dosage test is pre-registered and not reported here. If v1.24 returns null or
 backwards, these paragraphs stand unchanged.
+
+### 2026-12-24 — v1.24 enters the multiplicity table, and the matcher is fixed
+
+Registering v1.24 took the plan from 29 test-bearing sections to 30, and the
+count guard in `tests/test_multiplicity_table.py` failed as designed. What it
+exposed was worse than a stale number.
+
+`FAMILY_RULES` matched with a bare `keyword in heading`, so the key `"v1.2"`
+matched the heading `"...v1.24..."` and filed the new section under
+**"Probabilistic buffering sensitivity / outside BH (sensitivity)"**. That is
+not a cosmetic mislabel: it would have recorded a pre-registered primary test,
+with its own three-part decision rule, as a sensitivity analysis exempt from
+multiplicity correction. The same bug filed v1.23 under v1.2 in December and
+was then "fixed" by listing v1.23 ahead of v1.2 — an ordering patch that had
+to be redone for every future version and was not redone for v1.24.
+
+The matcher now compares a version key against the version the heading
+actually declares, exactly; prose keys such as "Primary endpoint" still match
+as substrings. Verified by snapshotting all 29 prior assignments before the
+change and confirming that exactly one moved: v1.24, off the wrong family and
+onto the unassigned default, which the second test then refused until it was
+classified explicitly.
+
+v1.24 is its own family — **"ERG11 allele dosage (CHIF-NET)", own family;
+single primary, three-part conjunctive rule**. No other section tests that
+endpoint or that cohort, so it joins no BH set, and the conjunction of
+permutation p < 0.05, a bootstrap CI excluding zero and ΔAIC < −2 must be met
+in full. The table was regenerated in the same change, as its own docstring
+requires, and the expected count moved to 30.

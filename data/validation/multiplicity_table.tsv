@@ -28,3 +28,4 @@ Design sensitivity for the architecture test, v1.20 — registered before its re
 Telomere-proximal LOH in C. tropicalis, v1.21 — registered before its result exists	v1.21	C. tropicalis telomere-proximal LOH	single registered prediction; Holm across its classes
 Dominance class and zygosity, v1.22 — registered before any new isolate is fetched	v1.22	Dominance class and zygosity	own family; Kruskal-Wallis then one pre-specified contrast
 Discordance-selected call-level cohort, v1.23 — registered before the fit	v1.23	Bridge B (P(no WT) vs binary/AF)	single cohort primary; no correction
+Allele dosage in the CHIF-NET cohort, v1.24 — registered before any read is fetched	v1.24	ERG11 allele dosage (CHIF-NET)	own family; single primary, three-part conjunctive rule

@@ -33,6 +33,8 @@ NON_TEST_HEADINGS = {
 }
 
 #: (keyword, family, correction) -- first match wins, ordered most specific first.
+_VERSION_KEY = re.compile(r"v\d+\.\d+")
+
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # v1.22 registers one directional hypothesis about gene mechanism class,
     # tested on isolates that do not yet exist. Its own family: the test is a
@@ -57,6 +59,15 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # sensitivity family until the count guard caught the row.
     ("v1.23", "Bridge B (P(no WT) vs binary/AF)",
      "single cohort primary; no correction"),
+    # v1.24 registers one directional hypothesis about ERG11 allele dosage in
+    # the CHIF-NET cohort, with a three-part decision rule -- permutation
+    # p < 0.05 AND a bootstrap CI excluding zero AND dAIC < -2 -- that must be
+    # met in full. No other section tests that endpoint or that cohort, so it
+    # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
+    # filed it as one, under v1.2, which would have exempted a primary test
+    # from correction by accident.
+    ("v1.24", "ERG11 allele dosage (CHIF-NET)",
+     "own family; single primary, three-part conjunctive rule"),
     ("v1.19", "Bridge B (P(no WT) vs binary/AF)", "single cohort primary; no correction"),
     ("v1.18", "Bridge B (P(no WT) vs binary/AF)", "Holm across 2 cohort primaries"),
     ("v1.16", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
@@ -100,7 +111,20 @@ def plan_sections(plan: Path = PLAN) -> list[dict[str, str]]:
         version = f"v{match.group(1)}" if match else "v1.0"
         family, correction = "Registered analysis", "see plan section"
         for keyword, fam, corr in FAMILY_RULES:
-            if keyword in heading:
+            # A version key matches the version this heading actually declares,
+            # never a substring of it. Plain "keyword in heading" filed v1.23
+            # under the v1.2 family, because "v1.2" is a substring of "v1.23";
+            # that was patched by listing v1.23 ahead of v1.2, and the same bug
+            # then filed v1.24 under v1.2 as soon as v1.24 was registered. The
+            # count guard caught it both times, but ordering is not a fix --
+            # it has to be redone for every future version. Comparing the
+            # extracted version exactly ends the class. Prose keys such as
+            # "Primary endpoint" still match as substrings.
+            if _VERSION_KEY.fullmatch(keyword):
+                if keyword == version:
+                    family, correction = fam, corr
+                    break
+            elif keyword in heading:
                 family, correction = fam, corr
                 break
         rows.append(
