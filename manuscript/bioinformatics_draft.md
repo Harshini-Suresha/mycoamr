@@ -1166,12 +1166,17 @@ the binary resistant/susceptible call that other tools already emit*?
 If it does not, the probabilistic machinery is a more careful way of
 saying what a simpler method already says.
 
-It does not, in the one cohort that could be tested. The matched-
-substitution set (v1.5, n = 25, balanced across zygosities by
-construction) is the only cohort holding both calls and MICs at
-registration; the C. tropicalis survey cohort was still being called
-and remains unanalysed. Adding P(no wild-type copy) to a binary-
-genotype model of log2(MIC) did not meet the registered positive rule:
+It does not, in either cohort registered for the test. v1.18 named two:
+the *C. tropicalis* national-survey frame as the primary, and the
+matched-substitution set (v1.5, n = 25, balanced across zygosities by
+construction) as the secondary. Only the latter held both calls and
+MICs at registration, and it is reported first below because it was
+analysed first; the primary frame's variants were still being called
+then, and its result follows.
+
+In the matched-substitution set, adding P(no wild-type copy) to a
+binary-genotype model of log2(MIC) did not meet the registered positive
+rule:
 Freedman-Lane p = 0.419 (Holm-adjusted 0.419), and delta-AIC = +1.24
 *favouring the reduced model*. Leave-one-isolate-out error is
 unchanged to three decimal places - RMSE 2.143 with the binary call
@@ -1242,11 +1247,65 @@ is subject to the same limit: at n = 25 with an identifying signal
 that small, leave-one-isolate-out error could not have separated the
 models either.
 
-What the test does establish is procedural: the claim was registered,
-run once, and reported whichever way it fell. A reader entitled to ask
-whether ploidy-awareness is worth its cost should read this paragraph
-before the calibration results, not after - and should read it as a
-question still open, not as one answered in the negative.
+**The registered primary frame has since been analysed, and it is null
+too - but it fails the opposite way.** The *C. tropicalis*
+national-survey frame (n = 50) became analysable once its cohort VCFs
+were integrated, and the frozen script was run on it unmodified. The
+increment again missed every arm of the positive rule: Freedman-Lane
+p = 0.102 (Holm-adjusted 0.102) against a threshold of 0.05, an
+isolate-bootstrap 95% interval of 0.000 to 2.857 that does not exclude
+zero, and delta-AIC = -0.26 against a threshold of -2. The
+pre-specified secondary was more clearly null (p = 0.471, delta-AIC =
++1.58). Both registered arms are therefore negative by the rule fixed
+before either ran, and that is what we report.
+
+The direction of failure differs, and we state it because it is the
+only part of these two results that is not simply absent. In the
+matched-substitution set the increment was wrong-signed by AIC and
+bought no out-of-sample accuracy. In the primary frame the point
+estimate is positive, AIC moves the right way without reaching the
+threshold, and leave-one-isolate-out error falls by 9.3% - RMSE 1.199
+with the binary call alone against 1.088 with P(no wild-type copy)
+added. **This is not evidence for the endpoint.** A nominal p of 0.102
+and an interval touching zero are what they are, and we do not convert
+an improvement in cross-validated error into a claim the registered
+rule refused; we note it because reporting only the arms that failed in
+the expected direction would misrepresent the pair.
+
+**The same two-isolate pathology recurs, which is what makes it a
+design finding rather than two accidents.** Of the 50 isolates in the
+primary frame, exactly two carry a matched resistance call at all:
+SRR20760357 (binary = 1, P(no wild-type copy) = 1.000, log2 MIC = 6)
+and SRR20760377 (binary = 2, P(no wild-type copy) = 0.316, log2 MIC =
+8). The other 48 sit at zero on both predictors. The mean absolute
+difference between the two predictors across the frame is 0.034
+copies - smaller than the 0.08 of the matched-substitution set - on a
+scale where log2(MIC) has a spread of 1.66. So this cohort, like the
+other, asks whether reclassifying two isolates improves MIC prediction.
+One of those two cuts against the model: SRR20760377 carries the
+highest MIC in the frame while being the more buffered of the pair, so
+P(no wild-type copy) would have ranked the cohort's most resistant
+isolate below a presence-based call. With two informative points we do
+not read a mechanism into that, and we decline to read one into the
+favourable isolate either.
+
+The two frames fail for opposite reasons, and together they specify
+what a cohort would need. A set assembled around resistant isolates is
+saturated with homozygous calls, where the posterior is 1 and the
+method reduces to counting; a national-survey frame is dominated by
+isolates carrying no resistance call at all, where both predictors are
+zero. Neither supplies isolates that *differ* in zygosity at
+resistance sites, which is the only configuration in which this
+endpoint can be identified. That is a selection criterion, and it is
+not satisfied by enlarging either frame.
+
+What the test does establish is procedural: the claim was registered
+with two cohorts and a fixed rule, both arms were run, and both were
+reported whichever way they fell - including the arm whose
+cross-validated error improved. A reader entitled to ask whether
+ploidy-awareness is worth its cost should read this section before the
+calibration results, not after - and should read it as a question still
+open, not as one answered in the negative.
 
 The design fault is identifiable and has been registered rather than
 repaired in place. Summing P(no wild-type copy) to one value per

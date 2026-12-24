@@ -2935,3 +2935,63 @@ the MIC kernels earlier the same day were checked with `ast.parse` and that
 check would have caught this in a second. The kernel now parses under
 `ast.parse` before any push, and that is the check that belongs in every
 kernel build.
+
+### 2026-12-24 — the tropicalis null is written into both manuscripts
+
+`manuscript/bioinformatics_draft.md` claimed the *C. tropicalis* survey cohort
+"was still being called and remains unanalysed" and that the endpoint failed
+"in the one cohort that could be tested". Both statements are now false, and
+the passage understated the registration: v1.18 named the tropicalis frame as
+the **primary** and the matched-substitution set as the secondary, so the arm
+that had been reported was the secondary one.
+
+The section now reports both arms, with every figure checked against
+`data/validation/p_no_wt_predicts_mic_ctropicalis.json` before being written:
+p = 0.102, bootstrap CI 0.000-2.857, delta-AIC -0.26, LOIO RMSE 1.199 -> 1.088,
+secondary p = 0.471 and delta-AIC +1.58.
+
+Three things the new text is careful about.
+
+**The 9.3% improvement in cross-validated error is reported and explicitly
+not claimed.** It would have been easy to leave it out, since it is the one
+number in either arm that favours the endpoint and the registered rule refused
+the result anyway. Omitting it would have meant reporting only the arms that
+failed in the expected direction. The text states it and then says in the same
+paragraph that a nominal p of 0.102 and an interval touching zero are what they
+are.
+
+**The unfavourable isolate is named.** Of the two isolates in the frame that
+carry any matched resistance call, SRR20760377 holds the highest MIC in the
+cohort (log2 = 8) while being the more buffered of the pair
+(P(no wild-type copy) = 0.316 against a binary count of 2), so the endpoint
+would have ranked the frame's most resistant isolate below a presence-based
+call. With two informative points no mechanism is read into that -- and the
+text declines to read one into the favourable isolate either, which is the
+same restraint applied in both directions.
+
+**The two frames are shown to fail for opposite reasons.** A cohort assembled
+around resistant isolates saturates with homozygous calls where the posterior
+is 1 and the method reduces to counting; a national-survey frame is dominated
+by isolates carrying no resistance call at all, where both predictors are
+zero. The mean absolute difference between the predictors is 0.080 copies in
+the first and 0.034 in the second. Neither supplies isolates that *differ* in
+zygosity at resistance sites. That is a selection criterion, and enlarging
+either frame does not meet it. The endpoint is reported as unidentified in
+these cohorts rather than refuted.
+
+`ploscompbiol_software_draft.md` §4.1 summarised the null as a single n = 25
+test; it now names both arms and their opposite directions of failure.
+
+**Housekeeping.** The four generated `kaggle/mic_benchmark_*` notebooks were
+removed. They implement the registration retracted earlier today, they are
+regenerable from `kaggle/make_mic_benchmark_kernels.py`, which is kept, and
+they carried four lint findings that would have turned the `ruff check .` gate
+red. Generated kernels for a withdrawn registration should not sit in the tree.
+
+**Not mine, still red.** `tests/test_vendored_python_matches.py` fails twice
+over: its own parity assertion (the vendored copy under `r/` is stale against
+today's `src/` changes and wants a `tools/vendor_python_for_r.py` run) and
+`test_python_floor_is_honoured.py`, because that file imports `tomllib`, which
+needs 3.11 against this package's 3.10 floor. Both belong to the parallel
+session that owns the R surface. Everything else passes: 1,275 tests, `mypy
+src` clean over 42 files, `ruff check .` clean, provenance with no gaps.

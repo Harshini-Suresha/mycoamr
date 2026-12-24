@@ -17,35 +17,37 @@ precedent of Legrand et al. (2026), *pyhgf*, PLOS Comput Biol 22(6): e1014340.
 
 *(target <= 300 words, no citations; ends with the repository URL)*
 
-Most human fungal pathogens are diploid or polyploid, and several are
-obligately heterozygous: *Candida albicans* carries several heterozygous
-single-nucleotide variants per kilobase as its normal state. A resistance
-mutation there is not simply present or absent. On one homologue with a
-wild-type copy on the other, that copy can buffer it; once the wild-type copy
-is lost, through loss of heterozygosity or a second hit in trans, it cannot. Existing annotation tools report
-presence or absence and discard the zygosity, allele fraction and phase that
-decide which situation holds, because they inherit representations designed
-for haploid bacterial genomes.
+Most human fungal pathogens are diploid, and several are obligately
+heterozygous: *Candida albicans* carries several heterozygous variants per
+kilobase as its normal state. A resistance mutation there is not simply present
+or absent -- a wild-type copy on the other homologue can buffer it, until that
+copy is lost. Existing tools report presence or absence, discarding the
+zygosity, allele fraction and phase that decide which case holds.
 
-We present mycoamr, a library that keeps that information and reasons about it
-probabilistically. From a called VCF it computes a calibrated per-variant
-genotype posterior, a hidden Markov model posterior over loss of heterozygosity,
-and a joint quantity we call P(no wild-type copy), decomposed into
-homozygous-alternate and trans components under an explicit block-switch model.
-It ships as Python and R packages over a shared implementation, reads standard
-VCF, and needs no re-calling of existing data.
+We present mycoamr, which keeps that information and reasons about it
+probabilistically. From a called VCF it computes a per-variant genotype
+posterior, an HMM posterior over loss of heterozygosity, and a joint quantity
+we call P(no wild-type copy). It ships for Python and R over one implementation.
 
-Across 81 *C. albicans* isolates and 7,141 resistance-gene calls, 68.6% of
-those calls are heterozygous (95% CI 64.8-72.4%), so the discarded information
-exists for roughly two calls in three. The posteriors are calibrated rather
-than merely plausible: simulation-based calibration gives a uniform probability
-integral transform over 36,000 windows, and the genotype posterior agrees with
-an orthogonal caller to an expected calibration error of 0.003-0.011.
+Applying it corrects a parameter the field assumes. Models of compound
+heterozygosity take the probability that two heterozygous variants lie on
+opposite homologues to approach 0.5 at distance. Fitted to 12,890,743
+read-resolved pairs across six genomes, that asymptote is 0.0970 (95% CI
+0.0898-0.1041) -- 5.2-fold smaller -- and 0.5 is rejected decisively, with model
+ranking unanimous across six leave-one-isolate-out folds. Two nearby
+heterozygous variants in one gene are therefore in cis far more often than
+current models imply.
 
-From read-backed pairs we also measure how fast phase itself becomes
-unknowable: a block-switch probability of 0.0271 per heterozygous-site step.
-Two nearby heterozygous resistance variants in one gene are therefore in cis,
-leaving a wild-type copy, about 97% of the time at 300 bp.
+That asymptote is no species constant. A clinical isolate from a separate
+BioProject plateaus at 0.419, with aneuploidy excluded by a pre-registered test.
+For an identical variant record the two priors put P(no wild-type copy) at 0.042
+and 0.272, so a prior measured on laboratory-adjacent genomes cannot be assumed
+to hold clinically.
+
+Across 81 isolates and 7,141 resistance-gene calls, 68.6% are heterozygous
+(95% CI 64.8-72.4%). The posteriors are calibrated: simulation-based calibration
+gives a uniform probability integral transform over 36,000 windows, and expected
+calibration error against an orthogonal caller is 0.003-0.011.
 
 mycoamr installs with `pip install mycoamr`. Source code, documentation and
 the analyses reproducing every figure are at
@@ -371,6 +373,38 @@ explanation either, since this isolate's coverage was subsampled to the same
 measurement but as an isolate whose phase architecture genuinely differs from
 the six, which makes the non-replication more substantive rather than less.
 
+**The competing explanation, tested and excluded.** Divergent haplotypes are
+not the only architecture that raises the trans fraction. A third copy of a
+chromosome does too: on a trisomic chromosome, pairs of heterozygous sites can
+be resolved onto different copies and scored in trans without the two parental
+homologues being unusually divergent. *C. albicans* tolerates aneuploidy
+readily, so this is the first alternative a reader should demand be ruled out.
+We pre-registered the test before running it, with thresholds fixed in advance:
+a chromosome counts as aneuploid only if its median allele balance falls in a
+trisomy band of 0.28-0.40 *and* its mean depth exceeds the genome median by a
+factor of 1.30, both conditions required. Trisomy predicts allele balance near
+0.33 or 0.67 with raised depth; haplotype divergence predicts allele balance
+near 0.50 with flat depth. The two make opposite predictions, so the test
+discriminates.
+
+SAMN17317142 shows no aneuploidy on any chromosome. Across its eight
+chromosomes the median allele balance spans 0.4725-0.4925, every one inside the
+diploid band, and depth ratios to the genome median of 171.8x span 0.985-1.227.
+No chromosome met either criterion, let alone both. A second isolate drawn from
+the replicating set, SAMN53807991, was processed identically as a control and
+behaved the same way: allele balance 0.4762-0.4977, depth ratios 0.945-1.170,
+no aneuploid chromosome. The control earned its place by catching a shared
+feature that would otherwise have looked specific: `NC_032096.1` carries
+elevated depth in both isolates (1.227 and 1.170), which is repeat content in
+the reference rather than a property of SAMN17317142.
+
+What survives the test is the divergence reading. The two isolates differ not
+in ploidy but in heterozygous-site count, 100,745 against 75,480 -- about a
+third more sites at the same diploid allele balance, which is what two more
+divergent homologues produce. One blind spot remains and is stated rather than
+buried: a balanced tetrasomy, present at 2:2, reads as diploid under both
+criteria and would not be detected here.
+
 We did not register an exclusion criterion for replication isolates before
 these data existed, so this isolate is **not excluded** and is reported here as
 a result. The honest statement of the finding is therefore narrower than the
@@ -474,7 +508,13 @@ therefore report
 with **A = 0.0970** (between-isolate sd 0.0068; 95% CI 0.0898–0.1041) and
 **&tau; = 2.26 het-site steps** (sd 0.106). Per-isolate values of A span
 0.0842–0.1038 and of &tau; 2.096–2.345, so the plateau height is a constant of
-these genomes to within about 7%, not a quantity that varies freely by strain.
+these six genomes to within about 7%. That constancy is a property of this set
+rather than of the species, and the scope matters: SAMN17317142, whose phase
+architecture differs (§3.2), plateaus at 0.419 — more than four times the fitted
+asymptote — and is excluded from this fit for that reason. Within
+laboratory-adjacent genomes the law is tight; across a divergent clinical
+genome it does not carry, which is why the packaged value is a replaceable
+default rather than a species constant.
 The published model's assumed asymptote of 0.5 is **5.2× the measured value**.
 
 This answers the question the previous section left open. Of the two readings
@@ -781,6 +821,50 @@ because a reviewer will otherwise say it first.
 
 The load-bearing claims are 3.1, 3.2 and 3.4, not this comparison.
 
+### 3.7 Clinical significance, and the limit of what is shown
+
+This section states what the representation is clinically relevant *to*. It does
+not claim a clinical benefit; the pre-registered tests of that are null and are
+reported in 4.1.
+
+**The reference database omits the variable its own records depend on.** FungAMR
+is the curated resource the field uses to interpret fungal resistance variants.
+Across its 35,792 records it carries **no structured field for zygosity, allele
+fraction or copy number**, and mentions zygosity in free text for 130 records,
+0.36%. Meanwhile 24,602 of those records, 68.7%, concern diploid species in
+which zygosity determines whether the reported variant can act at all. The gap
+is not an argument about clinical practice but a countable property of the
+resource, verifiable from the released table.
+
+**The omitted information is present in clinical data at scale.** Section 3.1
+measures it directly: 68.6% of 7,141 resistance-gene calls across 81 isolates
+from eight published cohorts are heterozygous (95% CI 64.8-72.4%), and 64.5%
+when the one constructed cohort is excluded.
+
+**Using a laboratory prior clinically can understate the answer several-fold.**
+The measured block-switch prior differs between laboratory-adjacent and
+divergent clinical genomes (3.2). For an identical variant record the two put
+P(no wild-type copy) at 0.042 and 0.272 -- a 6.5-fold difference produced by the
+prior alone, in the direction of under-calling risk on the clinical genome. This
+is why the packaged value is a replaceable default and the software measures its
+own replacement.
+
+**On real data the representation avoided asserting resistance it could not
+support.** On the truth set, two ERG11 substitutions in a resistant isolate were
+recovered and the same two in a susceptible isolate were not (TP/FP/FN/TN =
+2/0/0/2; precision and recall 1.000, Wilson 95% CI **0.34-1.00**). Six further
+resistance matches were returned carrying caveats rather than asserted. Four
+evaluable calls cannot estimate accuracy and we do not present this as a
+benchmark -- the interval is as wide as the point estimate is clean. It
+illustrates the intended behaviour: evidence conflicts surface as caveats
+instead of being resolved silently in either direction.
+
+Together these bound the claim. The information zygosity carries is absent from
+the field's reference resource, present in two of three clinical resistance
+calls, and capable of moving the answer several-fold when the prior is taken
+from the wrong genome. Whether acting on it improves a clinical decision is a
+separate question, and one this paper does not answer.
+
 ## 4 Availability and future directions
 
 - **Install:** `pip install mycoamr` (PyPI); requires Python >= 3.10, no
@@ -802,8 +886,16 @@ State directly, with the pre-registration cited:
   confirm (rotation null p = 0.2908, Holm 1.0; 42 of 1,465 windows —
   underpowered).
 - The registered cross-sectional test of whether P(no wild-type copy)
-  improves MIC prediction over a binary call was **null**
-  (Freedman-Lane p = 0.4194, delta-AIC +1.24, n = 25).
+  improves MIC prediction over a binary call was **null in both
+  registered cohorts**: the matched-substitution secondary
+  (Freedman-Lane p = 0.4194, delta-AIC +1.24, n = 25) and the
+  *C. tropicalis* national-survey primary (p = 0.1019, delta-AIC -0.26,
+  n = 50). The two fail in opposite directions -- the first costs
+  out-of-sample accuracy, the second improves it by 9.3% without
+  reaching any pre-committed threshold -- and both are limited by the
+  same thing: only two isolates per cohort carry any identifying
+  difference between the two predictors. The endpoint is reported as
+  unidentified in these cohorts, not as refuted.
 - The registered serial within-host primary was also null (Spearman
   rho = 0.464, permutation p = 0.1800, 10 series; rho = 0.053, p = 0.8728 on
   12 combined series). **Figure 3** plots those transitions against the measured
