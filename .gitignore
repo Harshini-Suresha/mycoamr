@@ -164,3 +164,10 @@ notebooks/*_files/
 # are tracked with it so the 370/370 join can be rechecked from a fresh clone,
 # and the expression table because the efflux confound check rests on it.
 !data/gong2023/*.tsv
+
+# The reference genomes under data/reference/ctropicalis/ are fetched, not
+# versioned, so the directory is ignored above. Its README is tracked anyway:
+# it records which assembly was used and how to fetch it again, which is the
+# only thing that makes the scaffold-end classification reproducible once the
+# FASTA itself is absent from a clean clone.
+!data/reference/ctropicalis/README.md
