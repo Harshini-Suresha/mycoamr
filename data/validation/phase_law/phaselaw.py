@@ -11,13 +11,13 @@ import collections
 import gzip
 import json
 import pathlib
-import pickle
 
 import numpy as np
 from scipy.optimize import minimize
 
 ARTIFACTS = pathlib.Path(__file__).resolve().parent.parent / "trans_prior"
-COUNTS = pathlib.Path(__file__).resolve().parent / "counts.pkl"
+COUNTS = pathlib.Path(__file__).resolve().parent / "counts.json"
+SOURCES = pathlib.Path(__file__).resolve().parents[1] / "trans_prior"
 
 # SC5314's full artifact predates the gzip convention and is stored
 # uncompressed under a different name; the five replicates follow it.
@@ -49,8 +49,32 @@ def load_one(path: pathlib.Path) -> dict[int, tuple[int, int]]:
 
 
 def load_counts() -> dict[str, dict[int, tuple[int, int]]]:
-    with COUNTS.open("rb") as fh:
-        return pickle.load(fh)
+    """steps -> (cis, trans) per isolate, from the JSON cache or rebuilt.
+
+    The cache is derived data: every count in it comes from the artifacts in
+    ``data/validation/trans_prior/``, which are tracked. It used to be a
+    pickle that was never committed, so a clean clone could not run this
+    script at all. It is now JSON -- inspectable, diffable, and safe to load,
+    which a pickle is not -- and is rebuilt from source when absent, so the
+    clone no longer depends on a file someone forgot to add.
+    """
+    if COUNTS.exists():
+        with COUNTS.open(encoding="utf-8") as fh:
+            raw = json.load(fh)
+        return {
+            name: {int(step): (int(c), int(t)) for step, (c, t) in steps.items()}
+            for name, steps in raw.items()
+        }
+    counts = {name: load_one(SOURCES / fname) for name, fname in FILES.items()}
+    COUNTS.write_text(
+        json.dumps(
+            {n: {str(k): list(v) for k, v in d.items()} for n, d in counts.items()},
+            indent=1, sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return counts
 
 
 def arrays(counts, names):

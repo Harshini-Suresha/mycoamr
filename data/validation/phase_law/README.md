@@ -95,3 +95,25 @@ Run them from this directory; `phaselaw.py` holds the models and helpers so
 every step fits the same five functional forms.
 
 Numeric results are in `phase_law_fit.json`.
+
+## counts cache (fixed 2026-12-24)
+
+`load_counts()` used to read `counts.pkl`, a file that was **never
+committed**. A clean clone therefore could not run `fit.py`, `figfit.py`,
+`loo.py`, `per.py` or `agg.py` at all — every entry point in this directory
+imports `phaselaw` and every one of them calls `load_counts()`.
+
+The cache is derived data: every count in it comes from the artifacts in
+`data/validation/trans_prior/`, which are tracked. So the fix is not to
+commit the pickle but to make the cache reproducible:
+
+- the cache is now `counts.json` — inspectable, diffable, and safe to load,
+  which a pickle is not, since unpickling executes arbitrary code and this
+  directory ships to anyone who clones the repository;
+- `load_counts()` rebuilds it from `data/validation/trans_prior/` when it is
+  absent, so a clone no longer depends on a file someone forgot to add.
+
+Verified by deleting the cache and running `fit.py`: it rebuilds, and the
+rebuilt `counts.json` is byte-identical to the one converted from the
+original pickle. The fit is unchanged — floor+switch best, the
+asymptote-fixed-0.5 block switch at dAIC 319406.5.

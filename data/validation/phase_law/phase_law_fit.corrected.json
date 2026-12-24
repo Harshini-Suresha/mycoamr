@@ -1,0 +1,72 @@
+{
+  "corrects": "phase_law_fit.json",
+  "corrects_sha256": "7bf31af4041724e035dec824bbfbec64395130e986d857dfad03ab526d47b14a",
+  "why": "Three statements in the original caveats[1] were superseded by later measurements and are contradicted by the manuscript as it now stands. The fitted parameters, AIC table and cross-validation results are unaffected and are not restated here; only the caveat text was wrong.",
+  "superseded_claims": [
+    {
+      "claim": "All six isolates come from a single BioProject.",
+      "status": "WRONG",
+      "correction": "The six fitted isolates span two BioProjects: SC5314 from PRJNA967712, and SAMN53807987/88/91/93/95 from PRJNA1377917. The original undercounted, which understated the generality of the fit rather than overstating it."
+    },
+    {
+      "claim": "SAMN17317142's step-1 unresolved fraction of 0.272 marks it as a phasing-input failure.",
+      "status": "RETRACTED",
+      "correction": "0.2717 is the trans fraction at one het-site step, not an unresolved fraction. The unresolved categories barely move in this isolate: 4.8% ambiguous and 0.3% insufficient, against 3.1-3.4% and 0.1-0.3% across the other six. What differs is the confident calls themselves -- 20,690 trans against 55,469 cis at one step, where the others return 2,678-3,075 trans against 58,211-69,857 cis, close to a sevenfold excess among pairs the reads resolve cleanly. A phasing-input failure would raise the unresolved categories; it does not. The isolate is read as genuinely divergent haplotypes."
+    },
+    {
+      "claim": "SAMN17317142 is recorded separately as a non-replication of unclear cause.",
+      "status": "SUPERSEDED",
+      "correction": "The competing explanation, aneuploidy, was tested with thresholds pre-committed before the run (trisomy band 0.28-0.40 AND depth ratio > 1.30, both required) and excluded. All eight chromosomes sit in the diploid allele-balance band, 0.4725-0.4925, with depth ratios 0.985-1.227 to a genome median of 171.8x. A control from the replicating set, SAMN53807991, behaved identically (0.4762-0.4977; 0.945-1.170) and showed that NC_032096.1's elevated depth is reference repeat content present in both, not a feature of SAMN17317142. See ploidy_check_SAMN17317142.json and ploidy_check_SAMN53807991.json. Residual blind spot: a balanced 2:2 tetrasomy reads as diploid under both criteria."
+    }
+  ],
+  "derived_likelihood_ratio_test": {
+    "question": "Is the published asymptote of 0.5 rejected against the fitted asymptote?",
+    "models_nested": true,
+    "df": 1,
+    "negLL_fixed_at_0.5": 4083111.3,
+    "negLL_asymptote_fitted": 3924240.2,
+    "G": 317742.2,
+    "source": "Read directly from the fit's own negative log-likelihoods by re-running agg.py and fit.py in this directory on 2026-12-24. Both regenerated AIC values reproduce the stored table exactly (8,166,224.5 and 7,848,484.4), and the pooled total of 12,890,743 resolved pairs reproduces as well, so the fit is reproducible end to end. An earlier inversion of AIC under AIC = 2k - 2lnL gave 317,742.1, agreeing to 0.1.",
+    "interpretation": "0.5 is rejected decisively. The effect size, a 5.2-fold overestimate, is the substantive result; at 12,890,743 pairs the test statistic largely reflects sample size."
+  },
+  "unaffected": [
+    "pooled_aic",
+    "loo_heldout_negLL_per_pair",
+    "loo_unanimous_across_all_six_isolates",
+    "pooled_parameters",
+    "per_isolate_A",
+    "per_isolate_tau",
+    "A_mean",
+    "A_sd",
+    "A_ci95",
+    "tau_mean",
+    "tau_sd",
+    "published_assumption_A",
+    "ratio_assumed_to_measured",
+    "caveats[0]",
+    "caveats[2]",
+    "caveats[3]"
+  ],
+  "verdict": "The fit stands unchanged. Two caveat statements were factually wrong (BioProject count, and the quantity 0.272 names) and one rested on a mechanism since refuted. SAMN17317142 is a divergent genome, not a failed measurement, which makes the limit on generality substantive rather than technical.",
+  "recomputed_from": "the original artifact's own stored values, the two ploidy_check artifacts, and the per-pair counts reported in section 3.2 of the manuscript",
+  "reproduction_check_2026_12_24": {
+    "regenerated": [
+      "counts.pkl via agg.py",
+      "pooled fit via fit.py"
+    ],
+    "pooled_pairs": 12890743,
+    "per_isolate_pairs": {
+      "SC5314": 2208551,
+      "SAMN53807988": 1891437,
+      "SAMN53807987": 2264190,
+      "SAMN53807991": 2267030,
+      "SAMN53807995": 2266028,
+      "SAMN53807993": 1993507
+    },
+    "aic_reproduced_exactly": true,
+    "pooled_params_reproduced": {
+      "A": 0.09686,
+      "tau": 2.26264
+    }
+  }
+}
