@@ -375,11 +375,12 @@ We did not register an exclusion criterion for replication isolates before
 these data existed, so this isolate is **not excluded** and is reported here as
 a result. The honest statement of the finding is therefore narrower than the
 six-isolate table alone would suggest: the plateau replicates across six
-isolates drawn from a single BioProject, and did not replicate in the one
-isolate drawn from outside it. On the evidence above that is a limit on generality
+isolates drawn from two BioProjects — SC5314 from PRJNA967712 and five isolates
+from PRJNA1377917 — and did not replicate in a seventh, from PRJNA692229. On the evidence above that is a limit on generality
 rather than an artifact, and it is the main open question attached to this
 result: the plateau may be a property of related laboratory-adjacent isolates
-and not of the species. One divergent clinical isolate cannot settle how common
+and not of the species: five of the six come from one project, and the
+seventh, which differs, is a named clinical strain (CHN1) from another. One divergent clinical isolate cannot settle how common
 its architecture is, and we do not claim it does.
 
 Two readings are available and we cannot separate them here. Either phase
@@ -474,7 +475,7 @@ rather than directional.
 
 We have **not** changed `DEFAULT_TRANS_SWITCH_Q`. Adopting this law would alter
 the behaviour of a released version, and the measurement that justifies it
-rests on six isolates from a single BioProject, at one matched depth (35.4×),
+rests on six isolates from two BioProjects, at one matched depth (35.4×),
 with phase measured by an ONT design whose error profile differs from the
 Illumina pairs the original default was fitted to. The law is reported here and
 the library's default is left where users' existing results were computed;

@@ -2243,3 +2243,80 @@ another two hours reaching a known-broken solve.
 
 The patch logic itself was run against a real clone of the pipeline before
 pushing: 3 modules rewritten, no leftovers, container lines intact.
+
+### 2026-12-24 — ONT het calling: a fourth isolate, and the model question settled
+
+SAMN53807993 (phase key f, one of the six that reproduces the plateau) scored
+precision 0.9324, recall 0.9182, **F1 0.9253**, clearing the pre-committed 0.90
+bar. Thresholds unchanged and `pre_committed: true` in the artifact.
+
+This isolate ran the chemistry-matched `r1041_e82_400bps_sup_v500`, and that
+settles a question left open earlier today. When the matched model lowered
+SAMN53807988's score (0.8634 to 0.8449) it was not possible to tell whether the
+matched model was simply worse on this data or whether that isolate is harder.
+A matched-model run now clears 0.90 comfortably, so the model is not the
+limitation and SAMN53807988 is genuinely the difficult isolate.
+
+The scores to date, with the model named because they are not interchangeable:
+
+| isolate | model | F1 | vs 0.90 |
+|---------|-------|-----|---------|
+| SAMN53807987 | generic `ont` | 0.9304 | clears |
+| SAMN53807991 | generic `ont` | 0.9296 | clears |
+| SAMN53807993 | matched `sup_v500` | 0.9253 | clears |
+| SAMN53807988 | generic `ont` | 0.8634 | below |
+| SAMN53807988 | matched `sup_v500` | 0.8449 | below |
+
+**The unlock is still not declared, and the reason is methodological rather
+than arithmetical.** Three of four isolates clear the bar, but they were not
+all measured with the same model, so "three of four" is not a like-for-like
+count. The registered criterion was never phrased as a majority, and declaring
+an unlock from a mixed-model series would be choosing the framing after seeing
+the numbers. What the series does support is narrower and still useful: ONT-only
+het calling reaches F1 0.92-0.93 on three genomes and 0.84-0.86 on a fourth,
+so it is good enough to extend the phase measurement on most isolates but not
+uniformly, and any extension must carry the per-isolate error rate explicitly
+rather than assume a single figure.
+
+To declare it cleanly, SAMN53807987 and SAMN53807991 need re-running on
+`sup_v500` so all four sit on one model. That is two GPU jobs, not new science.
+
+### 2026-12-24 — the six span two BioProjects, not one; and there is no eighth
+
+Two corrections and one dead end, all from checking provenance properly.
+
+**The "single BioProject" statement was wrong.** The run accessions resolve to:
+SC5314 (SAMN34718953) is PRJNA967712; the five replicates SAMN53807987/988/991/
+993/995 are PRJNA1377917; the non-replicating isolate SAMN17317142 is
+PRJNA692229, and ENA names it *Candida albicans* **CHN1**, a distinct clinical
+strain designation consistent with the divergent-haplotype reading. So the
+plateau holds across six isolates from **two** projects and failed in a third.
+The manuscript said "a single BioProject" in two places and is corrected.
+
+**Isolate g (SAMN53807994, PRJNA1377917, 62.6x) reproduces the plateau:**
+0.0428 at step 1, 0.0609 at 2, 0.0921 at 8, 0.0986 at 16, 0.1057 at 32, against
+the model's 0.416. Its step-1 value is in the normal 0.038-0.044 band, so it is
+nothing like CHN1. That is seven isolates on the plateau.
+
+**There is no dual-platform isolate outside these projects.** A full ENA sweep
+returned 95 *C. albicans* ONT WGS runs and 3,529 Illumina WGS runs. Matching on
+`sample_accession` gives **8** samples carrying both platforms, and all eight
+fall inside the three projects already used. Relaxing to study level, only three
+studies hold both platforms at all, and in the two outside our set the platforms
+do not describe the same isolate:
+
+| study | ONT | Illumina | verdict |
+|-------|-----|----------|---------|
+| PRJNA962819 | CC16, CC10 | MAY1244 | different strains |
+| PRJNA613282 | AMS3051 | nine strains, AMS3051 absent | ONT strain has no Illumina |
+
+So the generality question **cannot be answered under the current design**,
+which requires Illumina to define the heterozygous sites that ONT then phases.
+The public data to extend it does not exist.
+
+It becomes answerable if ONT-only het calling is established, because that
+removes the Illumina requirement: PRJNA854064 alone holds 36 *C. albicans* ONT
+runs and PRJNA1260133 a further 12, none of which can be used today. This is
+what the het-calling unlock was for, and it makes settling that question the
+prerequisite for testing generality rather than a side quest. The matched-model
+re-runs of SAMN53807987 and SAMN53807991 now in flight are the remaining step.
