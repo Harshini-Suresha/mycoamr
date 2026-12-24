@@ -50,6 +50,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import warnings
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -337,6 +338,68 @@ def measure_trans_pairs(
             )
         return rows
 
+    # A quality gate that rejects every read is indistinguishable, in the
+    # per-pair verdicts alone, from a genome with no coverage: both leave
+    # the per-site read dict empty, so every pair scores cis == trans == 0
+    # and _classify returns "insufficient". Measured on SRR9073720 (PacBio
+    # CLR, FDAARGOS_656), whose SRA submission stores the placeholder
+    # quality '!' for every one of 624,936,310 bases: at -Q 10 mpileup
+    # returned mean depth 0.00 over 200 heterozygous sites while the BAM
+    # itself was healthy (86.4% mapped), and the run emitted 2,321,798
+    # "insufficient" pairs and not one of any other verdict, with nothing
+    # to say that anything had been filtered. Report the condition instead
+    # of letting a wholly rejected input read as thin coverage.
+    verdict_totals: Counter[str] = Counter()
+    for counts in genomewide.values():
+        verdict_totals.update(counts)
+    pairs_total = sum(verdict_totals.values())
+    resolved = verdict_totals["cis"] + verdict_totals["trans"]
+    # "insufficient" means cis + trans < min_reads; "ambiguous" means the
+    # tally did reach min_reads but no allele held min_majority. Zero
+    # ambiguous alongside zero resolved therefore says no pair anywhere
+    # reached min_reads reads -- a systemic failure, not the thin-coverage
+    # tail, which leaves some pairs ambiguous wherever reads do arrive.
+    starved = (
+        pairs_total > 0
+        and resolved == 0
+        and verdict_totals["ambiguous"] == 0
+    )
+    coverage_check: dict[str, Any] = {
+        "pairs_total": pairs_total,
+        "pairs_resolved": resolved,
+        "pairs_ambiguous": verdict_totals["ambiguous"],
+        "pairs_insufficient": verdict_totals["insufficient"],
+        "no_pair_reached_min_reads": starved,
+    }
+    if starved:
+        causes = [
+            "no read in the BAM overlapped a heterozygous site",
+            (
+                f"every read was filtered by -q {min_map_qual} "
+                "(mapping quality)"
+            ),
+        ]
+        if min_base_qual > 0:
+            causes.insert(
+                0,
+                f"every base was filtered by -Q {min_base_qual}: some "
+                "submissions, PacBio CLR especially, store the "
+                "placeholder quality '!' (Q0) for every base, which no "
+                "positive -Q can pass",
+            )
+        message = (
+            f"no pair reached min_reads={min_reads} anywhere in "
+            f"{pairs_total:,} observations: every pair scored "
+            "insufficient and none ambiguous, so reads did not reach the "
+            "tally at all. This is not thin coverage. Candidate causes: "
+            + "; ".join(causes)
+            + ". Check `samtools mpileup -Q 0` against the same sites "
+            "before treating this measurement as a result."
+        )
+        coverage_check["candidate_causes"] = causes
+        coverage_check["warning"] = message
+        warnings.warn(message, RuntimeWarning, stacklevel=2)
+        print(f"warning: {message}", file=sys.stderr)
     return {
         "bam": bam,
         "vcf": vcf,
@@ -351,6 +414,7 @@ def measure_trans_pairs(
         "no_baq": no_baq,
         "max_depth": max_depth,
         "n_het_sites": len(hets),
+        "coverage_check": coverage_check,
         "genomewide": dump(genomewide),
         "same_gene_coding": dump(same_gene),
     }

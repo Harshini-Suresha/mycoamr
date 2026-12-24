@@ -650,3 +650,75 @@ def test_the_parameters_used_are_recorded_in_the_result(monkeypatch) -> None:
     assert out["min_base_qual"] == 10
     assert out["no_baq"] is True
     assert out["bam"] == "x.bam"
+
+
+# A gate that rejects every read looks exactly like an uncovered genome in
+# the per-pair verdicts: both leave the per-site dict empty, every pair
+# scores cis == trans == 0, and _classify says "insufficient". That is how
+# SRR9073720 (PacBio CLR, FDAARGOS_656) produced 2,321,798 insufficient
+# pairs and nothing else without reporting that its placeholder base
+# qualities had been filtered out wholesale. These two tests pin the
+# distinguishing signature: zero resolved AND zero ambiguous means no pair
+# ever reached min_reads, which thin coverage never does.
+def _measure_with_counts(monkeypatch, counts, **kw):
+    """Run measure_trans_pairs with _pairs_for_chrom forced to `counts`."""
+    import mycoamr.variants as variants_mod
+    from mycoamr.model import Zygosity
+    from mycoamr.zygosity import calibrate as mod
+    variants = [
+        _Var("chr1", 100, Zygosity.HETEROZYGOUS, "ERG11"),
+        _Var("chr1", 300, Zygosity.HETEROZYGOUS, "ERG11"),
+    ]
+    monkeypatch.setattr(mod, "read_vcf", lambda _v: (variants, None),
+                        raising=False)
+    monkeypatch.setattr(variants_mod, "read_vcf", lambda _v: (variants, None))
+    monkeypatch.setattr(
+        mod, "_pairs_for_chrom",
+        lambda payload: (payload[0], [((200, 1), dict(counts))], []),
+    )
+    return mod.measure_trans_pairs("x.bam", "x.vcf", "r.fa", **kw)
+
+
+def test_wholly_rejected_input_is_reported_not_silently_insufficient(
+    monkeypatch,
+) -> None:
+    starved = {"cis": 0, "trans": 0, "ambiguous": 0, "insufficient": 2_321_798}
+    with pytest.warns(RuntimeWarning, match="no pair reached min_reads"):
+        out = _measure_with_counts(monkeypatch, starved, min_base_qual=10)
+    chk = out["coverage_check"]
+    assert chk["no_pair_reached_min_reads"] is True
+    assert chk["pairs_resolved"] == 0
+    assert chk["pairs_ambiguous"] == 0
+    assert chk["pairs_insufficient"] == 2_321_798
+    # the actionable hint: a positive -Q cannot pass placeholder qualities,
+    # and that cause is listed first when min_base_qual > 0
+    assert "-Q 10" in chk["candidate_causes"][0]
+    assert "placeholder" in chk["candidate_causes"][0]
+    assert "mpileup -Q 0" in chk["warning"]
+
+
+def test_base_quality_cause_is_omitted_when_the_gate_is_already_off(
+    monkeypatch,
+) -> None:
+    starved = {"cis": 0, "trans": 0, "ambiguous": 0, "insufficient": 10}
+    with pytest.warns(RuntimeWarning):
+        out = _measure_with_counts(monkeypatch, starved, min_base_qual=0)
+    causes = out["coverage_check"]["candidate_causes"]
+    assert not any("-Q 0" in c for c in causes), causes
+
+
+def test_thin_coverage_is_not_flagged_as_wholesale_rejection(
+    monkeypatch,
+) -> None:
+    # the real thin-coverage tail: mostly insufficient, but some pairs did
+    # reach min_reads and failed min_majority, so reads were arriving
+    thin = {"cis": 2, "trans": 1, "ambiguous": 7, "insufficient": 990}
+    import warnings as _w
+    with _w.catch_warnings():
+        _w.simplefilter("error", RuntimeWarning)
+        out = _measure_with_counts(monkeypatch, thin, min_base_qual=10)
+    chk = out["coverage_check"]
+    assert chk["no_pair_reached_min_reads"] is False
+    assert "candidate_causes" not in chk
+    assert chk["pairs_total"] == 1000
+    assert chk["pairs_resolved"] == 3
