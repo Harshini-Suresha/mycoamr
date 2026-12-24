@@ -5,7 +5,7 @@ calling finishes. The analysis report records its SHA-256 so a reader can
 verify the plan was not edited after results were seen. Any departure from
 this plan is listed under "Deviations", with its reason and the date.
 
-**Version:** 1.21, 2026-12-21. (v1.21 registers, before the C. tropicalis atlas is merged, the telomere-proximal LOH prediction in that species, with the scaffold-end classification fixed before any LOH quantity is read; v1.20 registers, before the data, the design sensitivity for the architecture test; v1.19 registers the call-level extension of
+**Version:** 1.23, 2026-12-24. (v1.23 registers the discordance-selected call-level cohort, assembled on v1.19's own criterion after v1.18 and v1.19 both returned null for want of identifying variation; what was known at registration is disclosed in that section.)  (v1.21 registers, before the C. tropicalis atlas is merged, the telomere-proximal LOH prediction in that species, with the scaffold-end classification fixed before any LOH quantity is read; v1.20 registers, before the data, the design sensitivity for the architecture test; v1.19 registers the call-level extension of
 Bridge B for the C. tropicalis primary frame, before any C. tropicalis VCF
 existed; v1.18 registers the isolate-level head-to-head: does P(no
 wild-type copy) predict MIC better than a binary genotype call.
@@ -2996,7 +2996,7 @@ needs 3.11 against this package's 3.10 floor. Both belong to the parallel
 session that owns the R surface. Everything else passes: 1,275 tests, `mypy
 src` clean over 42 files, `ruff check .` clean, provenance with no gaps.
 
-## Discordance-selected call-level cohort, v1.22 — registered before the fit
+## Discordance-selected call-level cohort, v1.23 — registered before the fit
 
 **Why this section exists.** v1.18 and v1.19 both failed for the same
 structural reason, from opposite directions: a cohort assembled around
@@ -3086,7 +3086,7 @@ this panel does not capture, which is a statement about the panel and not only
 about zygosity. That reading is registered now so it cannot be assembled after
 the fact.
 
-### 2026-12-24 — v1.22 ran and is null, and the reason is the panel, not the model
+### 2026-12-24 — v1.23 ran and is null, and the reason is the panel, not the model
 
 The discordance-selected cohort was assembled on v1.19's criterion, registered
 before the fit in the section above, and run with machinery smoke-tested first:
@@ -3135,7 +3135,7 @@ polymorphisms and the resistance signal sits elsewhere, and the negative point
 estimate is driven by susceptible polymorphism carriers holding the higher
 P(no WT) values while the high-MIC F126L calls sit at zero.
 
-v1.22 registered in advance that a null here would indicate resistance
+v1.23 registered in advance that a null here would indicate resistance
 arriving by routes this panel does not capture. That reading survives, with
 one correction the data forces: the problem is not only routes the panel
 misses but entries the panel includes. A panel that matches K128T and D116E
@@ -3143,7 +3143,7 @@ alongside F126L cannot separate buffering from benignity, because the
 heterozygous calls it finds are mostly the benign ones. **Three registered
 tests of the prediction endpoint have now returned null, and all three failed
 for a reason upstream of the model: v1.18's cohorts had no identifying
-variation, and v1.22's identifying variation is concentrated in polymorphisms.**
+variation, and v1.23's identifying variation is concentrated in polymorphisms.**
 
 What this does not say: it does not refute buffering, which the annotation
 result supports with an evidence-strength gradient (rho = 0.301, permutation
@@ -3155,3 +3155,42 @@ annotation-correctness instrument.
 **Pre-committed publication honoured:** the per-call table is committed as
 `data/validation/discordance_cohort_calls.tsv` whatever the result, and the
 result as `data/validation/discordance_cohort.json`.
+
+### 2026-12-24 — three guards caught three real mistakes in the v1.23 change
+
+The CI gate refused the registration commit, and each refusal was correct.
+
+**The version number collided.** The new section was written as v1.22, which
+already exists: "Dominance class and zygosity, v1.22", registered 2026-12-23.
+`tests/test_multiplicity_table.py` caught it indirectly by counting
+test-bearing sections (29 against a pinned 28). Renumbered to v1.23 throughout
+the section, its log entries and `examples/p_no_wt_discordance_cohort.py`; the
+existing v1.22 was not touched. The plan header, which still read 1.21 while
+v1.22 existed, now reads 1.23.
+
+**The multiplicity table silently misfiled the new section, and the reason is
+a latent bug.** `examples/multiplicity_table.py` assigns families by substring
+match, first match wins. `"v1.2"` is a substring of `"v1.23"`, so the new
+section was filed under the v1.2 "Probabilistic buffering sensitivity" family
+with correction "outside BH (sensitivity)" -- wrong on both counts, since
+v1.23 is a standalone registered primary in the same lineage as v1.18 and
+v1.19. It now carries an explicit entry, "Bridge B (P(no WT) vs binary/AF)",
+"single cohort primary; no correction", placed ahead of the single-digit keys,
+with a comment recording why the ordering matters. Regenerating the table
+changed exactly one row, which was checked by diff. **The bug remains live for
+any future v1.3x or v1.4x**, and the comment says so; the ordering fix is a
+patch, not a cure.
+
+**The per-call table was never actually committed.** `.gitignore:15` ignores
+`*.tsv`, so the earlier `git add -A` skipped
+`data/validation/discordance_cohort_calls.tsv` without complaint, and
+`tests/test_report_manifests_are_tracked.py` caught that the plan names a
+table that is not tracked. v1.23 pre-committed to publishing that table
+whatever the result, so it is now tracked with `git add -f`. Had the guard not
+existed, the registration would have promised an artifact the repository
+silently withheld.
+
+Re-running the analysis against the amended plan reproduces it exactly --
+p = 0.2364, delta-AIC = +1.13, coefficient -9.0687, `positive_by_rule` false --
+which is what a fixed seed should do and is worth stating, since the plan SHA
+recorded in the output changed when the header did.

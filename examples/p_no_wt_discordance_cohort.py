@@ -1,6 +1,6 @@
-"""v1.22: does P(no wild-type copy) explain MIC among discordant calls?
+"""v1.23: does P(no wild-type copy) explain MIC among discordant calls?
 
-Registered in ANALYSIS_PLAN.md v1.22 before this script was run on the cohort,
+Registered in ANALYSIS_PLAN.md v1.23 before this script was run on the cohort,
 with what was known at registration disclosed there in full -- including that
 the cohort's marginal MIC distribution was seen during the feasibility scan,
 which makes this weaker than v1.18's or v1.19's registrations.
@@ -14,7 +14,7 @@ resistance call with P(no WT) < 0.95 -- so that the identifying variation is
 present by construction.
 
 Because every call is heterozygous by selection, ``hard_het`` is constant and
-the reduced model collapses to an intercept. v1.22 states this before the fit:
+the reduced model collapses to an intercept. v1.23 states this before the fit:
 the question is not "does P(no WT) add to a hard genotype call" but "does
 P(no WT) explain MIC among calls a hard genotype call cannot distinguish at
 all".
@@ -94,7 +94,7 @@ def analyse(rows: list[dict[str, str]], permutations: int, resamples: int) -> di
     unique_groups = np.unique(groups)
     row_group = np.searchsorted(unique_groups, groups)
 
-    # hard_het is constant by construction (v1.22 states this before the fit),
+    # hard_het is constant by construction (v1.23 states this before the fit),
     # so the reduced model is the intercept rather than a zygosity-blind
     # comparator.
     het = np.array([float(r["hard_het"]) for r in rows], dtype=float)
@@ -166,7 +166,7 @@ def analyse(rows: list[dict[str, str]], permutations: int, resamples: int) -> di
 def render(report: dict[str, Any]) -> str:
     c = report["cohort"]
     lines = [
-        "# v1.22: P(no wild-type copy) among discordant calls",
+        "# v1.23: P(no wild-type copy) among discordant calls",
         "",
         f"Plan: {report['plan']} (SHA-256 {report['plan_sha256']})",
         "",
@@ -191,7 +191,7 @@ def render(report: dict[str, Any]) -> str:
         f"- Freedman-Lane p (patient sign-flip): {c['freedman_lane_p']:.4f}",
         f"- delta-AIC (full - reduced): {c['delta_aic_full_minus_reduced']:+.2f}",
         "",
-        f"**Positive by the v1.22 rule: {c['positive_by_rule']}**",
+        f"**Positive by the v1.23 rule: {c['positive_by_rule']}**",
         "",
         "The rule requires all three: p < 0.05, a CI excluding zero, and",
         "delta-AIC < -2. A non-positive result is reported as the registered",
@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     if not rows:
         raise SystemExit("no call rows")
     report = {
-        "plan": "ANALYSIS_PLAN.md v1.22",
+        "plan": "ANALYSIS_PLAN.md v1.23",
         "plan_sha256": plan_sha256(),
         "seed": SEED,
         "clustering": "patient",

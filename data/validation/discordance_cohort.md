@@ -1,6 +1,6 @@
-# v1.22: P(no wild-type copy) among discordant calls
+# v1.23: P(no wild-type copy) among discordant calls
 
-Plan: ANALYSIS_PLAN.md v1.22 (SHA-256 72d39a861634e9339c372f359b0ade5a87cfe3690ea1cb2e1a458e9db25e06fe)
+Plan: ANALYSIS_PLAN.md v1.23 (SHA-256 47c11c826cec14d85148f8c9c07a5635bdd64885cf04cec87c231b183d2e32cc)
 
 Registered before this fit. The cohort's marginal MIC distribution was
 seen during the feasibility scan that motivated the section, which is
@@ -13,7 +13,7 @@ disclosed in the plan and makes this weaker than a blind registration.
 - Freedman-Lane p (patient sign-flip): 0.2364
 - delta-AIC (full - reduced): +1.13
 
-**Positive by the v1.22 rule: False**
+**Positive by the v1.23 rule: False**
 
 The rule requires all three: p < 0.05, a CI excluding zero, and
 delta-AIC < -2. A non-positive result is reported as the registered

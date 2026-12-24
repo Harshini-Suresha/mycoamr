@@ -50,6 +50,13 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # missing from it would look like an unaccounted test.
     ("v1.20", "C. tropicalis atlas / architecture test",
      "no hypothesis; design sensitivity reported with the primary"),
+    # v1.23 is the third test of the same endpoint as v1.18 and v1.19 and
+    # belongs in their family. It is listed explicitly and ahead of the
+    # single-digit keys because matching is by substring: "v1.2" matches
+    # "v1.23", which silently filed this section under the v1.2
+    # sensitivity family until the count guard caught the row.
+    ("v1.23", "Bridge B (P(no WT) vs binary/AF)",
+     "single cohort primary; no correction"),
     ("v1.19", "Bridge B (P(no WT) vs binary/AF)", "single cohort primary; no correction"),
     ("v1.18", "Bridge B (P(no WT) vs binary/AF)", "Holm across 2 cohort primaries"),
     ("v1.16", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
