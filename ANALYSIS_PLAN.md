@@ -3606,3 +3606,74 @@ sample size and clonal lineages -- and it remains a clean example of
 zygosity being recorded in a table and then discarded at the association
 step ("both heterozygous and homozygous variants treated as present").
 Both belong in the introduction as motivation. Neither is a benchmark.
+
+### 2026-12-24 — a parallel search, and a second observation pointing the wrong way
+
+Four searches were run in parallel over distinct slices of the literature:
+serial within-patient series, non-*albicans* diploids, an inverted hunt for
+published heterozygous resistance calls, and surveys/databases. Recorded
+together because the useful result is not a cohort.
+
+**The finding that matters most cuts against the hypothesis.**
+García-Hernández *et al.*, *Mycoses* 2026 (doi 10.1111/myc.70161), sequenced
+10 *C. parapsilosis* isolates from burn patients in Mexico. Eight are
+heterozygous *ERG11* WT/Y132F with per-isolate fluconazole MICs of 16-64;
+one, C1810, is homozygous Y132F/Y132F at **MIC 16** -- the lowest of the
+set. Reads verified in ENA today: PRJNA1287628, runs SRR34405849-58, C1810
+being SRR34405849. The authors state it plainly: "No clear correlation was
+observed between ERG11 Y132F zygosity and azole resistance phenotypes".
+
+That is the **second** independent observation in this direction. The first
+was CDC317 in Bergin *et al.* (2024), heterozygous Y132F at MIC 64, above
+eleven of the twelve homozygotes in that collection. Neither is strong: the
+Mexican set has one homozygous comparator, nine of its ten isolates sit
+within 200 SNPs of each other, *CDR1* I1287V and *UPC2* N455D co-vary
+across all eight heterozygotes, and there are no susceptible controls.
+Taken together they are weak evidence, but they are weak evidence pointing
+one way, and it is not the way the buffering account predicts.
+
+**This is consistent with the three registered nulls rather than at odds
+with them.** The annotation finding -- that 14.6% of canonical resistance
+calls retain a wild-type copy -- stands on its own and is unaffected. What
+is accumulating is evidence that the MIC consequence of that retained copy,
+in clinical isolates at the loci examined, is absent or small. The paper
+should say so, and currently does not: its Discussion treats the nulls as
+cohort limitations without noting that two independent collections show
+heterozygous carriers at or above homozygous MICs.
+
+**The genuinely useful find: the mechanism has experimental support this
+manuscript does not cite.** Zero of the following appear in the draft:
+
+| paper | what it reports |
+|---|---|
+| Coste *et al.* 2006, *Genetics* | hyperactive *TAC1* alleles "codominant with wild-type alleles", hyperactive "only when homozygous" |
+| Heilmann *et al.* 2010, *AAC* | *UPC2* A643T raises MIC from one allele, "further elevated" from two |
+| Hartuis *et al.* 2024, *AAC* | CRISPR het/hom series in *C. parapsilosis*, explicitly assessing "the influence of allelic dosage" |
+| Kim TY *et al.* 2022, *AAC* | clinical *MRR1* S614P: heterozygous (n=2) MIC 16, homozygous (n=10) MIC 64 to >256 |
+| Dunkel *et al.* 2008, *Mol Microbiol* | *MRR1* homozygosity selected under drug pressure |
+
+This bears directly on the reviewer objection that the paper offers no
+experimental validation. It does not need to: the allele swaps exist and
+were done by others. **Every number above is an unverified search snippet
+and none may enter the manuscript before being read from the source** --
+when the Bergin quotes were checked earlier today, three of four proved
+absent from the published version. Hartuis 2024 is the one to read first,
+being CRISPR het/hom dosage in a diploid *Candida*.
+
+**Cohorts found and their verdicts.** None is powered. Mexican burns set:
+(a),(b),(c) all hold but n=1 homozygous comparator and near-clonal.
+*C. tropicalis* J Fungi 2022 (PRJNA865384): reads, MICs and zygosity, about
+one heterozygous carrier per mutation. Portuguese *C. parapsilosis*
+(PRJEB64175, 18 runs): no heterozygous *ERG11* call, and the phylogeny
+step "removed positions with heterozygous variants" -- another instance of
+the practice the introduction now documents. Indian *C. tropicalis* mBio
+2026 (PRJNA1334599, ~133 runs): ERG11 reported as "A395T/W", the IUPAC code
+implying heterozygous calls that the paper never counts; zygosity there
+could be re-called from reads, but per-isolate MICs sit in an unopened
+supplement.
+
+**Unsearched, for the record:** *C. dubliniensis* (one bioRxiv lead,
+unopened), hemizygous *ERG11* (no hits by title or abstract), *ERG3*
+heterozygous, allele-specific expression. Two agents reported their web
+searches refused on content filters, so none of this is an exhaustive
+negative.
