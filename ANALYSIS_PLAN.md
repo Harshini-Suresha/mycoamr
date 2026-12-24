@@ -3287,3 +3287,59 @@ public cohorts and unanswerable for the cohort that would settle it.
 
 `ploscompbiol_software_draft.md` §4.1 gained the third arm with the same
 framing.
+
+### 2026-12-24 — the Original Paper's abstract now leads with findings
+
+The paper is an Original Paper, not a software paper, and the abstract did not
+read like one. It opened "mycoamr is an importable Python/R library that
+annotates called variants...", with Summary / Motivation / Results headings and
+the library as the grammatical subject throughout. That is an application-note
+shape: the tool is the subject and the science is its validation.
+
+Restructured so the findings are the subject and the library is the method that
+produced them. Four findings lead, in this order: the prevalence of a surviving
+wild-type copy where presence-based annotation reports none, with its
+evidence-strength gradient; the spatial concentration of LOH with its
+*C. tropicalis* non-replication; the 6.4-fold strain dependence of the trans
+prior; and the three pre-registered prediction nulls. The method and its
+synthetic validation follow as a section rather than opening the piece.
+
+**A figure was clarified rather than copied.** The old abstract read "787
+concentrated windows against null means of 1160-1309 with them excluded",
+which states a number *lower* than its null while claiming more concentration
+than chance -- correct, but it reads as a contradiction. Checking the artifacts
+resolved it: `atlas_negative_controls_A10k_net_of_mappability_suspects.json`
+records `recurrence_permutation.observed = 787` against `null_median = 1309.0`
+at p = 0.0002, and the pre-exclusion run
+(`atlas_negative_controls_A10k.json`) records 814 against 1367. Fewer distinct
+windows than chance *is* the signature of concentration, because the same
+observations are packed into less of the genome. The abstract now says so in
+those words and cites the post-exclusion figures, which are the ones that
+support the "survives removal of the rDNA arm" claim.
+
+**What was added.** Today's three prediction nulls and the strain-dependence
+result were absent from the abstract entirely. Both are now stated, the nulls
+with all three p-values (0.419, 0.102, 0.236) and the explicit note that they
+fail upstream of the model and are therefore nulls about available cohorts
+rather than evidence that a surviving wild-type copy is inert.
+
+**What was kept.** Every caveat the old abstract carried: the discovery-bias
+confound in the evidence gradient, the rDNA arm quantified by us rather than
+left for a reader, the *C. tropicalis* non-replication at Holm p = 1.0 with no
+cross-species claim, and the serial-cohort null. The conclusion states the
+annotation-correctness framing as the finding.
+
+Every figure was re-checked against its artifact before being written, and the
+three prediction p-values against their three JSON files.
+
+**On venue, since it informed this.** PLOS Computational Biology's Software
+section asks for "the potential to be widely adopted", not demonstrated
+adoption, and it does publish first-release tools -- htrSPRanalysis (2026)
+states that its first version implements only the Langmuir 1:1 binding model,
+and AgentBasedModeling.jl, CoDaLoMic, agentBayes and ClusterApp are all 2026
+package announcements. So the premise that a new tool cannot be published there
+is not correct. The research-paper decision still stands, for the better
+reason: the findings do not depend on adoption, and a research paper is what
+creates the adoption a software paper would later need. All PLOS articles
+require a presubmission inquiry in any case, which is the cheap way to settle
+it. `ploscompbiol_software_draft.md` is kept but no longer synced.

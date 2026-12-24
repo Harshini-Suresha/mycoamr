@@ -22,45 +22,69 @@ Running title: mycoamr
 
 ## Abstract
 
-**Summary:** Fungal antimicrobial-resistance tools typically collapse
-diploid genotypes to hard calls, although zygosity itself determines
-phenotype in *Candida albicans*. **Motivation:** Whether a resistance
-variant leaves a surviving wild-type copy decides whether it can act, and
-no database records it: FungAMR, the field's reference resource, has 30
-columns and none for zygosity, allele fraction or copy number, while 68.7%
-of its 35,792 records concern diploid species. Zygosity *has* been described
-in a 1,153-isolate population survey (Jay *et al.* 2026, preprint), which
-reports common Erg11 and Fks1 substitutions as predominantly homozygous but
-sets zygosity aside in its predictive models; what is missing is a
-calibrated per-variant quantity rather than the observation.
-mycoamr is an importable Python/R library that annotates called variants
-without collapsing genotype, combining beta-binomial zygosity posteriors,
-extended dosage-fraction states, a coverage-aware HMM for loss of heterozygosity
-(LOH), phase-aware compound heterozygosity and the joint per-variant
-probability that no wild-type copy remains, matched against FungAMR with
-full provenance. **Results:** On synthetic truth, presence-only
-representations score at chance (~0.50) on whether any wild-type copy
-remains at carried Aa/aa sites, hard thresholds miss 9–17% of hom-alt
-sites at depth ≥30, and the posterior scores 0.98–1.00, including
-phase-resolved trans pairs that hard calls score as buffered. Calibration
-is measured on synthetic grids, empirical fits and orthogonal callers
-(ECE 0.006 well-specified). Applications include a frozen 90-run
-held-out LOH atlas, which replicates held-out and shows LOH far more
-spatially concentrated than chance - telomere-proximal, and surviving
-removal of an unmappable rDNA arm we identify and quantify rather than
-leave for a reader to find (1.9% of windows carrying 11.6% of LOH
-observations; 787 concentrated windows against null means of 1160-1309
-with them excluded; a pre-registered test of the same telomere-proximal
-pattern in *C. tropicalis* did not confirm it, burden +0.044 at Holm
-p = 1.0, and no cross-species confirmation is claimed) - and a
-pre-registered 12-series
-serial-isolate cohort whose combined primary endpoint is null
-(rho = 0.053), reported as such, while two cross-sectional secondaries
-are positive (unbuffered count vs MIC rho = 0.587). **Availability and
-Implementation:** MIT; Python ≥3.10 with a parity-tested R interface
-(reticulate). Contact: harshinisuresha7@gmail.com
-**Supplementary Information:** Supplementary tables are deposited with
-the code repository.
+**Background:** Zygosity determines whether a resistance mutation can act in
+*Candida albicans*, an obligately heterozygous diploid: a variant that leaves a
+surviving wild-type copy is buffered by it. No reference resource records the
+quantity. FungAMR has 30 columns and none for zygosity, allele fraction or copy
+number, while 68.7% of its 35,792 records concern diploid species, and a
+1,153-isolate survey (Jay *et al.* 2026, preprint) describes common Erg11 and
+Fks1 substitutions as predominantly homozygous but sets zygosity aside in its
+predictive models.
+
+**Results:** We measure the per-variant probability that no wild-type copy
+remains, and report four findings. (i) **A wild-type copy is common where
+presence-based annotation reports none**: it remains in 14.6% of canonical
+resistance calls, and the rate rises with the literature's own confidence --
+6.5%, 19.6%, 55.1% and 53.0% across evidence-strength strata (Spearman
+rho = 0.301, isolate-cluster bootstrap 95% CI 0.195-0.404, isolate-level
+permutation p = 0.0002). Part of that gradient reflects which isolates each
+class was discovered in, which we state rather than remove. (ii) **Loss of
+heterozygosity is spatially concentrated and telomere-proximal.** In a frozen
+90-run held-out atlas the same LOH observations occupy 787 distinct windows
+against a permutation null median of 1,309 -- fewer windows than chance, which
+is the signature of concentration -- and the result replicates held-out and
+survives removal of an unmappable rDNA arm we identify and quantify ourselves
+(1.9% of windows carrying 11.6% of observations). A pre-registered test of the
+same pattern in *C. tropicalis* **did not confirm it** (burden +0.044, Holm
+p = 1.0), and no cross-species claim is made. (iii) **The adjacent-site trans
+prior is strain-dependent by 6.4-fold**, 0.042 in SC5314-like backgrounds
+against 0.272 in a divergent clinical isolate, so a fixed phasing prior
+misstates compound heterozygosity by that factor; the library exposes the
+measurement as a command rather than shipping our value as a constant.
+(iv) **Zygosity-aware annotation does not improve fluconazole MIC prediction
+over counting**, in three pre-registered tests that all returned null
+(Freedman-Lane p = 0.419, 0.102 and 0.236), including one whose cohort was
+assembled specifically to maximise the identifying variation. All three fail
+upstream of the model -- two cohorts carry almost no zygosity variation at
+resistance sites, and the third's variation sits in *ERG11* polymorphisms --
+so these are nulls about available cohorts, not evidence that a surviving
+wild-type copy is phenotypically inert.
+
+**Method and validation:** The quantity is computed by mycoamr, an importable
+Python/R library that annotates called variants without collapsing genotype,
+combining beta-binomial zygosity posteriors, extended dosage-fraction states, a
+coverage-aware HMM for LOH, phase-aware compound heterozygosity and the joint
+per-variant probability that no wild-type copy remains, matched against FungAMR
+with full provenance. On synthetic truth, presence-only representations score at
+chance (~0.50) on whether any wild-type copy remains at carried Aa/aa sites,
+hard thresholds miss 9-17% of hom-alt sites at depth >=30, and the posterior
+scores 0.98-1.00, including phase-resolved trans pairs that hard calls score as
+buffered. Calibration is measured on synthetic grids, empirical fits and
+orthogonal callers (ECE 0.006, well-specified).
+
+**Conclusions:** On public data this is an annotation-correctness result rather
+than a phenotype-prediction one: the probability that no wild-type copy remains
+is measurable, calibrated and frequently at odds with presence-based calling,
+and the cohorts needed to test whether it improves MIC prediction do not yet
+exist. Every endpoint above was registered before it was run, and the
+registrations, their decision rules and the nulls they returned are reported in
+full.
+
+**Availability and Implementation:** MIT; Python >=3.10 with a parity-tested R
+interface (reticulate). Contact: harshinisuresha7@gmail.com
+
+**Supplementary Information:** Supplementary tables are deposited with the code
+repository.
 
 ## Introduction
 
