@@ -1859,5 +1859,387 @@ tests panel loci against the genome background, and no panel window moved.
   `data/validation/window_sensitivity/`). Neither changes any primary,
   family or threshold above.
 
+**2026-12-24, AFTER the architecture result existed — positional control on
+the panel null.** The atlas reports no LOH enrichment at the curated panel
+(rate 0.124 against 0.106; observed rate delta 0.018 against a null delta of
+0.022) and, separately, that LOH burden is elevated in the terminal 50 kb and
+depleted at centromeres. Together those invite the reading that the panel null
+is positional — that the panel's genes sit in the LOH-cold interior and so
+could not show enrichment wherever the biology stood. That reading was tested
+and does not hold. Of the 12 panel genes carrying a usable `Name=`/`gene=`
+attribute in `data/reference/calb.gff`, none lies within 100 kb of a telomere,
+but the panel's median distance to the nearest telomere is 466 kb against a
+genome-wide median of 446 kb across 6,245 genes on the eight assembled
+chromosomes; in 20,000 draws of 12 genes a random panel is at least this
+interior 45% of the time, and zero within the elevated band is itself
+unremarkable (1.6 expected, p = 0.18). Artifact
+`data/validation/panel_gene_position.json`, script
+`examples/panel_gene_position.py`, seed 20261224.
+
+This control was written after seeing the telomere gradient and is POST HOC.
+It is a control on an exploratory finding — `atlas_feature_coincidence_pooled.json`
+itself records `post_hoc: true` — and it adds no family to the multiplicity
+table, because it tests no endpoint: it removes a candidate confound from a
+null that was already reported. Only the eight chromosomes above 0.9 Mb are
+used, since an unplaced scaffold's end is an assembly boundary and not a
+telomere, and counting it as one would manufacture telomere-proximal genes.
+Two of the fourteen panel genes are absent from the reference annotation under
+a matched name and are excluded; the figure is reported as 12 of 14 rather
+than 14.
+
+**2026-12-24, AFTER the block-switch model was fitted — long-read test of its
+extrapolation.** The trans prior was fitted from Illumina read-backed pairs,
+which carry evidence only to a few intervening heterozygous sites, and the fit
+was reported as over-predicting beyond roughly eight steps. To test that
+extrapolation directly we measured phase with Oxford Nanopore alignments at
+heterozygous sites defined by Illumina, out to 32 steps, on the reference
+strain SC5314 (ONT SRR24449796) and then on one independent dual-platform
+isolate, then a third and a fourth (SAMN53807988; Illumina SRR36382388, ONT
+SRR36379603 / SAMN53807987; Illumina SRR36382389, ONT SRR36379475 /
+SAMN53807991; Illumina SRR36382393, ONT SRR36379805), each subsampled to 35.4×
+to match the first isolate's effective depth. Measurement parameters were fixed
+before any replication isolate was chosen and are identical across all runs;
+artifacts `data/validation/trans_prior/ont_phase_SRR24449796.summary.json`,
+`ont_phase_replication_SRR36379603.summary.json` and
+`ont_phase_replication_SRR36379475.summary.json`.
+
+This is POST HOC and adds no family to the multiplicity table: it tests no
+pre-registered endpoint, and reports a measurement against a model prediction
+rather than a hypothesis against a null. `DEFAULT_TRANS_SWITCH_Q` was NOT
+refitted to these data — four isolates are too few to re-parameterise a
+shipped default, and the ONT design carries a different error profile from the Illumina
+pairs the original fit used. The plateau is reported with both of its available
+explanations (longer phase blocks, or a distance-independent unphaseable
+fraction) left open, because this design cannot separate them.
+
 Any further change to thresholds, exclusions or endpoints is recorded here
 with its date and reason.
+
+### 2026-12-24 — C. tropicalis architecture-to-resistance test: NOT EVALUABLE
+
+The architecture-to-resistance test registered under plan v1.16 was run on the
+completed C. tropicalis atlas (39 runs processed, 34 usable at >= 90% genome
+coverage; the atlas and the Keighley 2022 cohort are disjoint by construction,
+overlap = []). It returns **NOT EVALUABLE**, not a null.
+
+The cohort contributes 10 covered resistance-locus observations across 10
+patients, but those fall on only **2 distinct genomic positions, inside a
+single 10 kb atlas window**. The predictor is the atlas LOH frequency of the
+window a locus falls in; with one window it has no variance, so the reported
+difference of 0.0 is an empty comparison rather than a failed prediction. The
+registered guard examines the distinct-window count before the primary
+statistic for exactly this reason, and refuses at fewer than three.
+
+Recorded as not evaluable. The locus set, coverage filter and window size were
+NOT adjusted to manufacture variance: widening any of them after seeing this
+result would convert a structural shortage of data into an apparent finding.
+Artifact `data/validation/loh_architecture/ctropicalis.json`.
+
+### 2026-12-24 — ONT-only heterozygote calling clears its pre-committed bar
+
+Clair3 on ONT reads for SAMN53807987 (ONT SRR36379475) against Illumina het
+calls from SRR36382389: precision 0.9309, recall 0.9299, **F1 0.9304** over
+75,896 Illumina and 75,814 ONT heterozygous SNVs. The unlock threshold of
+F1 >= 0.90 was committed before the run (`pre_committed: true` in the
+artifact). The bar is met, which permits extending the phase measurement to
+ONT-only isolates at >= 30x. Caveat carried from the artifact: Clair3's models
+are trained on human data and C. albicans heterozygosity density is far above
+human, so the score bounds model-plus-data performance jointly rather than ONT
+data quality alone. Artifact
+`data/validation/ont_het/ont_het_benchmark_SAMN53807987.json`.
+
+**The second isolate does not clear the same bar.** SAMN53807988 (ONT
+SRR36379603 against Illumina SRR36382388) returns precision 0.9130, recall
+0.8189, **F1 0.8634** over 63,499 Illumina and 56,957 ONT heterozygous SNVs --
+PARTIAL under the same pre-committed thresholds, not UNLOCK. The gap is in
+recall: ONT recovers 56,957 of 63,499 Illumina het sites, against 75,814 of
+75,896 on the isolate that passed. Two isolates measured under identical
+pre-committed criteria therefore straddle the threshold (0.9304 and 0.8634),
+and the registered reading of the lower one is explicit: usable only with the
+error rate carried into the phase estimate, not a drop-in substitute for
+Illumina sites. The unlock is therefore NOT established on the evidence
+available, and extending the phase measurement to ONT-only isolates as a
+drop-in is not supported. Artifact
+`data/validation/ont_het/ont_het_benchmark_SAMN53807988.json`.
+
+### 2026-12-24 — snippy genotype benchmark: aggregation bug, verdict inverted
+
+The snippy benchmark kernel globbed every VCF snippy writes and summed the
+genotype counts across all of them. snippy emits `snps.raw.vcf` (unfiltered
+freebayes), `snps.filt.vcf` and `snps.subs.vcf` (intermediate) and `snps.vcf`
+(what it reports). The same homozygous calls appear in three of those files and
+the heterozygous calls appear **only** in the raw file, so pooling both
+double-counted homozygotes and imported pre-filter heterozygotes into a figure
+that was supposed to describe reported output.
+
+The effect was to invert the verdict. Pooled, the kernel reported 135,987 of
+251,712 heterozygous and concluded the TheiaEuk row was REFUTED. Counting only
+`snps.vcf`, snippy reports **0 heterozygous genotypes in 27,355 calls** and the
+row is CONFIRMED; the raw stage holds 135,987 of 169,048 (80.4%).
+
+The corrected reading is the stronger one and is what the manuscript now
+states: heterozygosity is detected at the caller and removed by snippy's
+filtering, not missed. The wrong figure never entered the manuscript, which
+had the row marked PENDING.
+
+Kernel fixed to count reported output only, with the raw stage retained and
+reported separately. The original artifact is kept unedited as the record of
+what the kernel produced; the re-aggregation is in
+`snippy_genotype_measurement.corrected.json`, computed from that artifact's own
+unchanged per-file counts.
+
+**Audit of the sibling benchmarks for the same error.** Every `glob` in
+`kaggle/*.py` was checked. The ONT het-calling kernel is sound: it names
+Clair3's `merge_output.vcf.gz` explicitly and its glob fallback takes a single
+file rather than a sum, and both completed runs logged
+`Clair3 output: merge_output.vcf.gz`, so F1 0.9304 and 0.8634 are unaffected.
+The MycoSNP-NF kernel had the identical pattern and has been fixed: because a
+Nextflow pipeline's output layout is not known before the run, it now prints a
+per-file heterozygous fraction for every VCF, flags files that look
+intermediate, and marks any pooled figure provisional rather than presenting
+one collapsed number. The fix was tested against snippy's real file layout and
+returns 0 of 27,355 on it.
+
+
+### 2026-12-24 — fourth plateau isolate, and the ENA lookup hardened
+
+SAMN53807991 (Illumina SRR36382393, ONT SRR36379805) replicates the plateau:
+0.105 trans fraction at 32 het-site steps against the model's 0.416, from
+75,480 heterozygous sites with ONT coverage subsampled from 61.7× to 35.4×,
+identical measurement parameters. Four isolates now span 0.089-0.110 at 32
+steps, a spread of 0.021, while the distance from the highest of them to the
+model is 0.306 -- roughly fifteen times the between-isolate spread.
+`DEFAULT_TRANS_SWITCH_Q` is still NOT refitted.
+
+Isolate F failed at `ENA filereport failed for SRR36382591 (rc=35)`, an SSL
+handshake refused to EBI, after six retries with `--retry-all-errors`. The same
+failure had hit the ONT het-calling kernel's isolate L minutes earlier. In both
+kernels the download loop already falls back between ftp and https, but the
+filereport lookup -- a call that only asks where the files are -- had no
+fallback at all, so one refused handshake was fatal before a byte was fetched.
+Both kernels now carry paths resolved on a local machine and verified to serve
+bytes (HTTP 206), with filereport kept as the fallback for accessions without
+an entry. This changes how reads are located, not which reads are used or how
+they are measured.
+
+
+### 2026-12-24 — third ONT het-calling isolate clears the bar; two of three now pass
+
+SAMN53807991 (ONT SRR36379805 against Illumina SRR36382393) returns precision
+0.9365, recall 0.9227, **F1 0.9296** over 75,480 Illumina and 74,365 ONT
+heterozygous SNVs -- UNLOCK under the same pre-committed thresholds.
+
+Three isolates measured on an unmoved bar:
+
+| BioSample | precision | recall | F1 | verdict |
+|---|---|---|---|---|
+| SAMN53807987 | 0.9309 | 0.9299 | 0.9304 | UNLOCK |
+| SAMN53807991 | 0.9365 | 0.9227 | 0.9296 | UNLOCK |
+| SAMN53807988 | 0.9130 | 0.8189 | 0.8634 | PARTIAL |
+
+Two of three clear 0.90. The two that pass agree closely (0.9304, 0.9296) while
+SAMN53807988 sits 0.066 below them, and the gap is almost entirely recall
+(0.8189 against 0.9299 and 0.9227) rather than precision, which is within 0.024
+across all three. On this evidence SAMN53807988 reads as the outlier rather
+than as the typical case, but that is an inference from three points and the
+registered criterion was not phrased as a majority: a fourth isolate is in
+flight and will be recorded whichever way it falls. The unlock is therefore
+still NOT declared, and no phase measurement has been extended to ONT-only
+isolates. Thresholds were not altered at any point; every artifact carries
+`pre_committed: true`.
+
+### 2026-12-24 — the ONT het-calling runs used a chemistry-mismatched model
+
+Runs i, j and k selected Clair3's model with `sorted(ont_models)[0]`, the first
+alphabetical match. Clair3 ships 21 models, including 13 for R10.4.1, but `ont`
+-- the generic R9-era model -- sorts before `r1041_...`, so all three ran the
+generic model. The ONT reads were measured directly from the FASTQ for this
+check: median Q23.8, mean read length 15.5 kb, i.e. R10.4.1 sup-accuracy
+basecalling, a regime the generic model was not trained for.
+
+The error signature matches a model mismatch rather than poor data. Precision
+held across all three isolates (0.9130, 0.9309, 0.9365) while recall varied and
+fell sharply on one (0.8189 against 0.9299 and 0.9227). A model trained on a
+noisier error profile misses real sites rather than inventing false ones, which
+is exactly that pattern.
+
+The selection now prefers the chemistry-matched model
+(`r1041_e82_400bps_sup_v500`), with a fallback that prints a warning if no
+matched model is present.
+`r1041_e82_400bps_sup_v430_bacteria_finetuned` is deliberately excluded: it is
+tuned on haploid bacterial genomes, and a model fine-tuned where heterozygosity
+does not exist is the worst available choice for a benchmark about heterozygous
+calls.
+
+Isolate i (SAMN53807988), the one that returned F1 0.8634, is re-running with
+the matched model as kernel `mycoamr-ont-het-calling-benchmark-i`. It is the
+decisive isolate: the worst result is the one most likely to be explained by
+the mismatch.
+
+**This is a methodological correction, not a search for a better number.** The
+thresholds are untouched (`UNLOCK_F1, PARTIAL_F1 = 0.9, 0.75`, `pre_committed:
+true` in every artifact). Both measurements will be reported: the generic-model
+figures stand as recorded, and the matched-model figures are reported beside
+them as a separate measurement with the model named. If the matched model does
+not improve the score, that is also reported, and it would mean the low recall
+is a property of the data or the genome rather than the model.
+
+### 2026-12-24 — the chemistry-matched Clair3 model made the score WORSE
+
+The hypothesis recorded in the previous entry was wrong, and is retracted here.
+Isolate i (SAMN53807988) re-ran with `r1041_e82_400bps_sup_v500`, the model
+matching its R10.4.1 sup-accuracy chemistry. The score fell:
+
+| metric    | generic `ont` | matched `sup_v500` |
+|-----------|---------------|--------------------|
+| precision | 0.9130        | 0.9165             |
+| recall    | 0.8189        | 0.7837             |
+| F1        | 0.8634        | **0.8449**         |
+
+Recall fell by 0.035 and F1 by 0.019; ONT het calls dropped from 56,957 to
+54,293 against 63,499 Illumina het sites. The generic model was therefore the
+better of the two on this data, which is the opposite of what the mismatch
+hypothesis predicted.
+
+What this rules out is the more useful outcome. The low recall on this isolate
+is NOT an artifact of running an R9-era model on R10.4.1 reads: correcting the
+mismatch did not recover the missing sites. It is a property of this isolate's
+data or genome. The model-selection fix is kept, because selecting a model by
+alphabetical accident is wrong regardless of which way the score moves, but it
+is no longer offered as an explanation of anything.
+
+Both measurements stand in the record with the model named in each. The
+0.8634 figure is not withdrawn and the thresholds were never touched.
+
+### 2026-12-24 — phase replication: six isolates agree, the seventh does not
+
+Isolates e (SAMN53807995, 61.5x) and f (SAMN53807993, 59.8x) both reproduce the
+plateau. At 32 steps: e 0.105, f 0.100, against the model's 0.416. With SC5314
+and the three earlier replicates that is **six isolates** at 0.089-0.110 where
+the model predicts 0.416, an over-prediction of 3.8-4.7x. Predicted depths for
+e and f were ~62x and ~61x against 61.5x and 59.8x measured, so the ~74x/GB
+calibration holds to within 2%.
+
+Isolate a (SAMN17317142) does not reproduce it, and is reported as measured:
+
+| steps | a     | the other six | model |
+|-------|-------|---------------|-------|
+| 1     | 0.272 | ~0.042        | --    |
+| 2     | 0.314 | 0.053-0.062   | 0.053 |
+| 8     | 0.386 | 0.078-0.095   | 0.180 |
+| 16    | 0.406 | 0.084-0.103   | 0.295 |
+| 32    | 0.419 | 0.089-0.110   | 0.416 |
+
+At 32 steps a sits at 0.419 against the model's 0.416, which would read as
+agreement. It is not: a is nearly flat, rising only 0.147 across the whole
+range from an already high 0.272 at step 1, while the model rises from 0.053.
+The curves cross rather than coincide.
+
+The step-1 value is the diagnostic. A pair of het sites one step apart is
+adjacent in the genome and usually carried on a single ONT read, so the other
+six resolve ~96% of such pairs. Isolate a leaves 27% unresolved. That is a
+failure to phase sites that should be trivially phasable, which points at the
+sites rather than the phasing: SAMN17317142 is the one isolate from a different
+BioProject and the one clinical isolate, and if it is divergent from the SC5314
+reference then a proportion of its Illumina "het" calls are mapping artifacts
+in paralogous or repetitive regions -- positions that are not heterozygous
+sites at all, and that no amount of ONT coverage can phase. Depth is not the
+cause; its 310.1x was subsampled to the same 35.4x as every other isolate.
+
+**This is a post-hoc observation, not a pre-registered exclusion.** No
+exclusion criterion for replication isolates was registered before these data
+existed, so isolate a is NOT excluded and is reported as a result. The honest
+statement of the finding is therefore narrower than it looked yesterday: the
+plateau replicates across six isolates **from a single BioProject**, and did
+not replicate in the one isolate drawn from outside it. Whether that reflects
+reference divergence or a real limit on the finding's generality cannot be
+settled from one sample.
+
+Registered now, for isolates not yet measured: an isolate whose unresolved
+fraction at step 1 exceeds 0.10 will be reported as a phasing-input failure
+rather than as a replication, because at that level the het sites entering the
+measurement cannot be trusted to be het sites. This binds g and h, which are
+not yet run, and is not applied retrospectively to a.
+
+### 2026-12-24 (later) — isolate a is divergent architecture, not a mapping artifact
+
+The explanation offered in the previous entry was wrong and is retracted. It
+attributed SAMN17317142's step-1 unresolved fraction of 0.272 to mapping
+artifacts in paralogous or repetitive regions arising from reference
+divergence. The per-pair counts in the retained full artifact refute that
+directly. Collapsed paralogues make reads disagree, which inflates the
+`ambiguous` and `insufficient` categories; those barely move.
+
+| isolate | cis | trans | ambiguous | insufficient |
+|---------|---------|--------|-----------|--------------|
+| the six | 58,211-69,857 | 2,678-3,075 | 3.1-3.4% | 0.1-0.3% |
+| a       | 55,469  | **20,690** | 4.8% | 0.3% |
+
+The excess is in confident trans verdicts, close to sevenfold, not in
+ambiguity. Adjacent heterozygous sites called trans mean the variant alleles
+sit on opposite homologues, so a quarter of adjacent pairs in that state is a
+property of the genome, not of the measurement. It is what two substantially
+divergent haplotypes look like, each carrying private variants, rather than one
+haplotype carrying a block of them.
+
+The metric definition was confirmed against the stored values while checking
+this: the plateau figure is trans/(cis+trans), since 20690/(55469+20690) =
+0.2717 and 3041/(69857+3041) = 0.0417 reproduce the recorded step-1 values for
+isolate a and SAMN53807995 exactly.
+
+**The step-1 > 0.10 exclusion criterion registered in the previous entry is
+withdrawn, and was never applied.** It rested on the refuted mechanism: it
+assumed a high step-1 value marks untrustworthy input. If such a value can
+instead mark a genuinely divergent genome, then that criterion would have
+discarded precisely the isolates that test whether the plateau generalises,
+biasing every subsequent measurement toward confirming it. Registering it was a
+mistake; it is removed rather than reworded, and g and h are not bound by it.
+No exclusion criterion replaces it, and all isolates are reported as measured.
+
+This makes the non-replication more substantive, not less. The plateau holds
+across six isolates from one BioProject and does not hold in a divergent
+clinical isolate, which raises the possibility that it is a property of related
+laboratory-adjacent genomes rather than of C. albicans. That is now the main
+stated limitation on the result.
+
+### 2026-12-24 — MycoSNP-NF attempt 4: two dependency pins repaired
+
+Attempt 3 proved the inputs were sound (every FASTQ passed md5, gzip and a
+read-count parse) and located the failure in
+`BWA_PREPROCESS:QC_REPORT`, which requests `bioconda::pandas=1.5.2`. pandas is
+not a bioconda package, so the solve fails outright.
+
+Auditing every conda directive in the pipeline before re-running found a second
+pin with the same defect, and both were checked against a linux-64 solve
+locally -- the Kaggle platform, not this machine's arm64 -- before anything was
+pushed:
+
+| spec | result |
+|------|--------|
+| `bioconda::pandas=1.5.2` | FAILS (reproduces the Kaggle error locally) |
+| `conda-forge::pandas=1.5.2` | solves, version 1.5.2 |
+| `bioconda::scipy=1.1.0` | FAILS |
+| `conda-forge::scipy=1.1.0` | solves, version 1.1.0 with python 3.7.12 |
+| `bioconda::gatk4=4.5.0.0` | solves |
+| `bioconda::faqcs=2.10` | solves |
+
+Both bad pins sit on the path to a VCF: pandas in QC_REPORT
+(`bwa-pre-process`), scipy in FILTER_GATK_GENOTYPES and VCF_TO_FASTA
+(`gatk-variants`). Patching only pandas would have reached variant calling and
+failed at FILTER_GATK_GENOTYPES -- the very step whose genotype handling this
+benchmark exists to measure. gatk4 solving is what makes calling reachable at
+all.
+
+The patch rewrites the CHANNEL only and never a version, so every package
+resolved is the one the pipeline asked for; container directives are untouched.
+Nothing affecting calling, filtering thresholds or output is modified, so a
+measurement from this run still describes MycoSNP-NF's own behaviour. The
+kernel now pulls the pipeline, patches the pinned assets, asserts that both
+expected pins were found and that no `bioconda::pandas` or `bioconda::scipy`
+remains, and runs from the patched asset directory so `nextflow run` cannot
+re-pull over the patch. If the upstream source has changed such that the
+expected pins are absent, the kernel exits immediately rather than spending
+another two hours reaching a known-broken solve.
+
+The patch logic itself was run against a real clone of the pipeline before
+pushing: 3 modules rewritten, no leftovers, container lines intact.

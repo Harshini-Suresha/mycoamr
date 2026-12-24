@@ -24,16 +24,30 @@ What it measures:
    every het-free 5-kb window's 10-kb parent is checked for a >= 70% LOH call.
 4. The ChrR rDNA region: LOH and het inside it at each scale.
 
-**Limit, stated plainly.** The 5-kb kernel completed 7 of its 23 runs (16
-failed on ENA "no FASTQ URLs") and one is excluded below 90% genome coverage,
-so the sensitivity rests on 6 runs against the 45-run 10-kb partition. It
-measures window-size behaviour; it does not re-run the concentration
-permutation, which needs the full partition.
+**Limit, stated plainly.** Partition A's 5-kb re-call is split across two
+kernels and its 10-kb counterpart across two download directories, so both
+sides are given as repeatable directory lists and every count in the report
+is derived from what actually landed -- never from a flag typed by hand. An
+earlier version took one directory and three hand-set counts (``--assigned``,
+``--completed``, ``--failed``), which meant the committed report kept saying
+"7 of 23 runs, 6 usable" after a second kernel landed 22 more.
+
+The run count the sensitivity rests on is therefore whatever is reported in
+the output, and the comparison is restricted to runs present at BOTH scales:
+a 5-kb run whose 10-kb counterpart was never downloaded is listed as
+uncompared rather than dropped silently. This measures window-size behaviour;
+it does not re-run the concentration permutation, which needs the full
+partition.
+
+Directories must not overlap. ``data/atlas_a_last2`` duplicates two runs of
+``data/atlas_a2`` byte-for-byte (notes/kaggle-status.md), and passing both
+would double-count them in the recurrence denominators, so a run found in two
+directories of the same list is a hard error.
 
 Usage:
     python examples/window_size_sensitivity_5kb.py \
-        --atlas-5kb data/atlas_a_5kb_1 \
-        --atlas-10kb data/atlas_a \
+        --atlas-5kb data/atlas_a_5kb_1 --atlas-5kb data/atlas_a_5kb_2 \
+        --atlas-10kb data/atlas_a --atlas-10kb data/atlas_a2 \
         --out-dir data/validation/window_sensitivity
 """
 
@@ -63,10 +77,41 @@ def read_run_qc(path: Path) -> dict[str, float]:
     return {row["run"]: float(row["genome_coverage"]) for row in read_tsv(path)}
 
 
-def usable_runs(atlas_5kb: Path) -> list[str]:
-    coverage = read_run_qc(atlas_5kb / "run_qc.tsv")
-    runs = sorted(p.name.split(".")[0] for p in (atlas_5kb / "windows").glob("*.windows.tsv"))
-    return [run for run in runs if coverage.get(run, 0.0) >= MIN_RUN_COVERAGE]
+def window_tables(dirs: list[Path]) -> dict[str, Path]:
+    """Map run -> per-run window table across several kernel directories.
+
+    A run found in two directories is an error rather than a silent
+    first-wins pick: the duplicate directories in this repository hold
+    byte-identical copies of the same run, so taking either would be
+    arithmetically harmless here and catastrophic the moment two
+    directories hold genuinely different calls for one run.
+    """
+    found: dict[str, Path] = {}
+    for directory in dirs:
+        for path in sorted((directory / "windows").glob("*.windows.tsv")):
+            run = path.name.split(".")[0]
+            if run in found:
+                raise SystemExit(
+                    f"run {run} appears in two directories: {found[run].parent.parent} "
+                    f"and {directory}. Pass each run's directory once; "
+                    "data/atlas_a_last2 duplicates data/atlas_a2."
+                )
+            found[run] = path
+    return found
+
+
+def coverage_by_run(dirs: list[Path]) -> dict[str, float]:
+    coverage: dict[str, float] = {}
+    for directory in dirs:
+        coverage.update(read_run_qc(directory / "run_qc.tsv"))
+    return coverage
+
+
+def usable_runs(tables: dict[str, Path], coverage: dict[str, float],
+                min_coverage: float) -> list[str]:
+    return sorted(
+        run for run in tables if coverage.get(run, 0.0) >= min_coverage
+    )
 
 
 def window_rows(path: Path) -> dict[tuple[str, int], dict[str, str]]:
@@ -81,16 +126,16 @@ def is_loh(row: dict[str, str]) -> int:
 
 
 def compare(
-    atlas_5kb: Path,
-    atlas_10kb: Path,
+    five_tables: dict[str, Path],
+    ten_tables: dict[str, Path],
     runs: list[str],
     min_coverage: float,
 ) -> dict[str, Any]:
     agreement: dict[str, int] = defaultdict(int)
     loh_by_run: dict[str, dict[str, int]] = {}
     for run in runs:
-        five = window_rows(atlas_5kb / "windows" / f"{run}.windows.tsv")
-        ten = window_rows(atlas_10kb / "windows" / f"{run}.windows.tsv")
+        five = window_rows(five_tables[run])
+        ten = window_rows(ten_tables[run])
         loh_by_run[run] = {
             "5kb": sum(is_loh(r) for r in five.values()),
             "10kb": sum(is_loh(r) for r in ten.values()),
@@ -102,12 +147,12 @@ def compare(
                 continue
             agreement[f"parent_{is_loh(parent)}_halves_{sum(is_loh(c) for c in children)}"] += 1
 
-    def recurrence(runs_dir: Path, size: int) -> dict[tuple[str, int], dict[str, int]]:
+    def recurrence(tables: dict[str, Path], size: int) -> dict[tuple[str, int], dict[str, int]]:
         seen: dict[tuple[str, int], dict[str, int]] = defaultdict(
             lambda: {"runs": 0, "loh": 0, "het_runs": 0}
         )
         for run in runs:
-            for key, row in window_rows(runs_dir / "windows" / f"{run}.windows.tsv").items():
+            for key, row in window_rows(tables[run]).items():
                 entry = seen[key]
                 entry["runs"] += 1
                 entry["loh"] += is_loh(row)
@@ -129,8 +174,8 @@ def compare(
             "polymorphic": len(polymorphic),
         }
 
-    full5 = recurrence(atlas_5kb, 5_000)
-    full10 = recurrence(atlas_10kb, 10_000)
+    full5 = recurrence(five_tables, 5_000)
+    full10 = recurrence(ten_tables, 10_000)
     rec5 = summarize(full5, 5_000)
     rec10 = summarize(full10, 10_000)
 
@@ -146,15 +191,13 @@ def compare(
         and entry["loh"] / entry["runs"] >= LOH_RATE
     )
 
-    def region(runs_dir: Path, size: int) -> dict[str, Any]:
+    def region(tables: dict[str, Path], size: int) -> dict[str, Any]:
         het_per_kb_region: list[float] = []
         het_per_kb_all: list[float] = []
         n_loh = 0
         n_windows = 0
         for run in runs:
-            for (contig, start), row in window_rows(
-                runs_dir / "windows" / f"{run}.windows.tsv"
-            ).items():
+            for (contig, start), row in window_rows(tables[run]).items():
                 length = int(row["end"]) - start
                 if length <= 0:
                     continue
@@ -189,8 +232,8 @@ def compare(
             "contig": RDNA_CONTIG,
             "start": RDNA_START,
             "end": RDNA_END,
-            "5kb": region(atlas_5kb, 5_000),
-            "10kb": region(atlas_10kb, 10_000),
+            "5kb": region(five_tables, 5_000),
+            "10kb": region(ten_tables, 10_000),
         },
     }
 
@@ -200,11 +243,10 @@ def render_markdown(result: dict[str, Any], source: dict[str, Any]) -> str:
         "# 5-kb window sensitivity of the LOH atlas (partition A)",
         "",
         (
-            f"Source: `{source['atlas_5kb']}` (kernel `{source['kernel']}`, "
-            f"{source['completed']} of {source['assigned']} runs completed, "
-            f"{source['failed']} failed on ENA \"no FASTQ URLs\"), compared against "
-            f"`{source['atlas_10kb']}` for the same {len(result['runs'])} runs "
-            f"at >= {result['min_run_coverage']:.0%} genome coverage."
+            f"Source: {source['atlas_5kb']} ({source['completed']} runs landed), "
+            f"compared against {source['atlas_10kb']} for the "
+            f"{len(result['runs'])} runs present at both scales with "
+            f">= {result['min_run_coverage']:.0%} genome coverage."
         ),
         "",
         "## LOH calls per run",
@@ -285,9 +327,19 @@ def render_markdown(result: dict[str, Any], source: dict[str, Any]) -> str:
         "## Limits",
         "",
         (
-            "The 5-kb kernel completed 7 of 23 runs and one is excluded for "
-            "coverage, so these numbers rest on 6 runs, not the 45-run "
-            "partition. They measure window-size behaviour; the concentration "
+            f"These numbers rest on the {len(result['runs'])} runs listed above, "
+            f"out of the {source['partition_runs']}-run partition: "
+            f"{source['completed']} runs landed from the 5-kb kernels, "
+            f"{source['below_coverage']} excluded below "
+            f"{result['min_run_coverage']:.0%} genome coverage"
+            + (
+                f", and {len(source['uncompared_runs'])} "
+                f"({', '.join(source['uncompared_runs'])}) have no 10-kb "
+                "counterpart downloaded to compare against"
+                if source["uncompared_runs"]
+                else ""
+            )
+            + ". They measure window-size behaviour; the concentration "
             "permutation is not re-run here because it needs the full partition."
         ),
         "",
@@ -297,27 +349,48 @@ def render_markdown(result: dict[str, Any], source: dict[str, Any]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--atlas-5kb", type=Path, default=Path("data/atlas_a_5kb_1"))
-    parser.add_argument("--atlas-10kb", type=Path, default=Path("data/atlas_a"))
+    parser.add_argument("--atlas-5kb", type=Path, action="append", dest="atlas_5kb",
+                        help="a 5-kb kernel output directory; repeatable")
+    parser.add_argument("--atlas-10kb", type=Path, action="append", dest="atlas_10kb",
+                        help="a 10-kb atlas directory; repeatable")
     parser.add_argument("--out-dir", type=Path, default=Path("data/validation/window_sensitivity"))
     parser.add_argument("--min-coverage", type=float, default=MIN_RUN_COVERAGE)
-    parser.add_argument("--kernel", default="mycoamr-loh-atlas-a-5kb-1")
-    parser.add_argument("--assigned", type=int, default=23)
-    parser.add_argument("--completed", type=int, default=7)
-    parser.add_argument("--failed", type=int, default=16)
+    parser.add_argument("--partition-runs", type=int, default=45,
+                        help="runs the partition is registered to carry")
     args = parser.parse_args()
 
-    runs = usable_runs(args.atlas_5kb)
+    # Defaults are the canonical partition-A sets. data/atlas_a_last2 and
+    # data/atlas_continuation/A are deliberately absent: both duplicate runs
+    # already held by data/atlas_a2 (notes/kaggle-status.md).
+    five_dirs = args.atlas_5kb or [Path("data/atlas_a_5kb_1"), Path("data/atlas_a_5kb_2")]
+    ten_dirs = args.atlas_10kb or [Path("data/atlas_a"), Path("data/atlas_a2")]
+    five_dirs = [d for d in five_dirs if d.exists()]
+    if not five_dirs:
+        raise SystemExit("no 5-kb kernel directory found")
+
+    five_tables = window_tables(five_dirs)
+    ten_tables = window_tables(ten_dirs)
+    coverage = coverage_by_run(five_dirs)
+    covered = usable_runs(five_tables, coverage, args.min_coverage)
+
+    # A run with no 10-kb table cannot be compared. It is reported rather
+    # than dropped quietly: three runs of kernel 2 (SRR848046, SRR852112,
+    # SRR9192551) sat only in data/atlas_a2, and an earlier single-directory
+    # run against data/atlas_a alone would have died on the missing file.
+    runs = [run for run in covered if run in ten_tables]
+    uncompared = [run for run in covered if run not in ten_tables]
     if not runs:
-        raise SystemExit("no usable runs found")
-    result = compare(args.atlas_5kb, args.atlas_10kb, runs, args.min_coverage)
+        raise SystemExit("no usable runs present at both window sizes")
+
+    result = compare(five_tables, ten_tables, runs, args.min_coverage)
     source = {
-        "atlas_5kb": str(args.atlas_5kb),
-        "atlas_10kb": str(args.atlas_10kb),
-        "kernel": args.kernel,
-        "assigned": args.assigned,
-        "completed": args.completed,
-        "failed": args.failed,
+        "atlas_5kb": ", ".join(str(d) for d in five_dirs),
+        "atlas_10kb": ", ".join(str(d) for d in ten_dirs),
+        "kernels": [d.name for d in five_dirs],
+        "partition_runs": args.partition_runs,
+        "completed": len(five_tables),
+        "below_coverage": len(five_tables) - len(covered),
+        "uncompared_runs": uncompared,
     }
     payload = {"source": source, **result}
     args.out_dir.mkdir(parents=True, exist_ok=True)

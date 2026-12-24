@@ -1,0 +1,1247 @@
+---
+title: "Zygosity-aware annotation of antifungal resistance variants"
+author: "Harshini Suresha, Kavitha S H"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+abstract: >
+  A resistance mutation in a diploid fungus does not act unless the organism
+  has lost every working copy of the gene. mycoamr keeps that question open
+  rather than collapsing it into a genotype label: it reports a posterior over
+  genotypes, a measured prior on phase, a scan for loss of heterozygosity, and
+  the probability that no working copy remains. This vignette works through
+  those pieces from R, calling the Python library through reticulate. Every
+  number is computed as the document renders; the exact package and R versions
+  used for this render are printed by the first code chunk below, and in full
+  by `sessionInfo()` at the end.
+output:
+  rmarkdown::html_document:
+    highlight: pygments
+    toc: true
+    toc_float: true
+    fig_width: 9
+    fig_height: 3.6
+vignette: >
+  %\VignetteIndexEntry{Zygosity-aware annotation of antifungal resistance variants}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, echo = FALSE, results = "hide"}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      message = FALSE, warning = FALSE,
+                      fig.align = "center", dpi = 120)
+
+# reticulate chooses an interpreter on first use, and the one it chooses is
+# often not the one holding mycoamr -- on a machine with pyenv it may pick a
+# version with no site-packages at all. Resolve it here, before any import, so
+# the document either renders against a known interpreter or stops with an
+# instruction, rather than failing with a ModuleNotFoundError from inside a
+# figure chunk halfway down.
+#
+# Working from a checkout is supported too: mycoamr uses a src layout, so the
+# package sits at ../src with no installation step. That path is tried only
+# after an installed copy, so an installation always wins.
+local({
+  has_mycoamr <- function(py) {
+    if (!nzchar(py) || !file.exists(py)) return(FALSE)
+    identical(0L, suppressWarnings(system2(
+      py, c("-c", shQuote("import mycoamr")), stdout = FALSE, stderr = FALSE
+    )))
+  }
+  candidates <- Filter(nzchar, c(
+    Sys.getenv("MYCOAMR_PYTHON"),
+    Sys.which("python3"), Sys.which("python"), "/usr/bin/python3"
+  ))
+  installed <- Find(has_mycoamr, candidates)
+  if (!is.null(installed)) {
+    reticulate::use_python(installed, required = TRUE)
+    return(invisible(NULL))
+  }
+  src <- normalizePath(file.path("..", "src"), mustWork = FALSE)
+  interpreter <- Find(function(py) nzchar(py) && file.exists(py), candidates)
+  if (dir.exists(file.path(src, "mycoamr")) && !is.null(interpreter)) {
+    Sys.setenv(PYTHONPATH = paste(c(src, Sys.getenv("PYTHONPATH")),
+                                  collapse = .Platform$path.sep))
+    reticulate::use_python(interpreter, required = TRUE)
+    return(invisible(NULL))
+  }
+  stop("This vignette needs the mycoamr Python package.\n",
+       "  Install it:     pip install mycoamr\n",
+       "  Or point at it: MYCOAMR_PYTHON=/path/to/python\n",
+       "  Interpreters tried: ", paste(candidates, collapse = ", "),
+       call. = FALSE)
+})
+```
+
+# Standard workflow
+
+## Quick start
+
+Here are the most basic steps of a zygosity-aware annotation. This assumes you
+have a VCF with per-sample read depths, called against a reference for a
+species mycoamr carries a panel for.
+
+```{r quickStart, eval = FALSE}
+library(reticulate)
+ma <- import("mycoamr")
+
+res <- ma$annotate_vcf("sample.vcf", species = "Candida albicans")
+res$annotation_summary          # what came in, what came out, what was flagged
+res$calls                       # one entry per resistance-gene call
+```
+
+To turn on the probabilistic layer -- genotype posteriors, an LOH scan, and the
+probability that no working copy of the gene remains -- pass the four switches:
+
+```{r quickStartFull, eval = FALSE}
+res <- ma$annotate_vcf("sample.vcf", species = "Candida albicans",
+                       zygosity_posterior = TRUE, loh = TRUE,
+                       phase = TRUE, buffering = TRUE)
+```
+
+Those switches are off by default because each makes a claim the plain
+annotation does not. The rest of this vignette is about what they claim, and
+where that claim stops.
+
+## Installation
+
+mycoamr is a Python package. Install it into whichever Python reticulate will
+use, then point reticulate at that interpreter.
+
+```{r install, eval = FALSE}
+# in the shell:  pip install mycoamr
+library(reticulate)
+use_python(Sys.which("python3"), required = TRUE)
+```
+
+The packaged R interface lives in `r/mycoamr` and wraps this in S3 methods.
+This vignette deliberately uses the raw bridge instead, so that what is library
+behaviour and what is wrapper convenience stay visible.
+
+## How to get help
+
+Function-level documentation is Python docstrings, reachable with `py_help()`:
+
+```{r help, eval = FALSE}
+py_help(ma$p_no_wild_type_copy)
+```
+
+Issues and source: <https://github.com/Harshini-Suresha/mycoamr>.
+
+**Note:** if you use mycoamr in published research, please cite the archived
+release:
+
+> Suresha, H., S H, K. mycoamr: ploidy-aware annotation of fungal
+> antimicrobial resistance variants.
+> [10.5281/zenodo.25265235](https://doi.org/10.5281/zenodo.25265235)
+
+Related tools that annotate fungal resistance variants, but without the ploidy
+layer, include [MycoSNP-NF](https://github.com/CDCgov/mycosnp-nf) and
+[snippy](https://github.com/tseemann/snippy). This vignette does not benchmark
+against them; that comparison is in the accompanying paper and in
+`data/validation/comparative_benchmark.md`, where comparators that cannot emit
+zygosity are scored on the state they can represent.
+
+## Setting up this document
+
+```{r init}
+library(reticulate)
+library(ggplot2)
+library(grid)
+
+ma   <- import("mycoamr")
+zyg  <- import("mycoamr.zygosity")
+buf  <- import("mycoamr.zygosity.buffering")
+hmm  <- import("mycoamr.zygosity.hmm")
+vrs  <- import("mycoamr.variants")
+
+# AFSource is a str-enum. reticulate converts its members to plain R character
+# vectors, which strips the enum class, and the library then rejects them
+# ("'str' object has no attribute 'is_measured'"). Importing the module a second
+# time with convert = FALSE keeps the member as a Python object so it arrives
+# intact. This is a reticulate marshalling detail, not a library quirk.
+vrs_raw  <- import("mycoamr.variants", convert = FALSE)
+AF_FORMAT_AD <- vrs_raw$AFSource$FORMAT_AD
+
+cat("mycoamr", ma$`__version__`, "via reticulate /", R.version.string, "\n")
+
+`%||%` <- function(x, y) if (is.null(x)) y else x
+
+SEED <- 20261222L
+
+# One figure theme for the whole document. The defaults draw a grey panel and
+# a full grid, which puts more ink into the furniture than into the data; this
+# keeps horizontal rules only, moves the title to the plot's left edge, and
+# leaves labelling to the figures themselves rather than to a legend.
+BASE <- "Helvetica Neue"
+INK  <- "#121212"; MUTE <- "#8A8A8A"; SUB <- "#5E5E5E"
+RULE <- "#DAD7D1"
+ACCENT <- "#AE2B25"; QUIET <- "#B4B0A9"
+
+theme_mycoamr <- function(base_size = 11) {
+  theme_minimal(base_size = base_size, base_family = BASE) +
+    theme(
+      text          = element_text(colour = INK),
+      plot.title    = element_text(face = "bold", size = base_size * 1.34,
+                                   colour = INK, margin = margin(b = 4)),
+      plot.subtitle = element_text(size = base_size * 0.92, colour = SUB,
+                                   lineheight = 1.3, margin = margin(b = 14)),
+      plot.caption  = element_text(size = base_size * 0.78, colour = SUB,
+                                   hjust = 0, margin = margin(t = 12)),
+      plot.title.position = "plot", plot.caption.position = "plot",
+      axis.title.x  = element_text(size = base_size * 0.86, colour = INK,
+                                   face = "bold", margin = margin(t = 9)),
+      axis.title.y  = element_text(size = base_size * 0.86, colour = INK,
+                                   face = "bold", margin = margin(r = 9)),
+      axis.text     = element_text(size = base_size * 0.86, colour = SUB,
+                                   face = "bold"),
+      panel.grid.minor   = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(linewidth = 0.45, colour = RULE),
+      axis.line.x   = element_line(linewidth = 0.7, colour = INK),
+      axis.ticks.x  = element_line(linewidth = 0.55, colour = INK),
+      axis.ticks.length.x = unit(3.5, "pt"),
+      strip.text    = element_text(face = "bold", size = base_size * 0.94,
+                                   colour = INK, hjust = 0,
+                                   margin = margin(b = 6)),
+      legend.position = "bottom", legend.title = element_blank(),
+      legend.key.height = unit(10, "pt"),
+      legend.text   = element_text(size = base_size * 0.86, colour = INK,
+                                   face = "bold"),
+      plot.margin   = margin(13, 16, 11, 13)
+    )
+}
+theme_set(theme_mycoamr())
+
+PALETTE <- c(presence_only = "#AE2B25", hard_threshold = "#BE7524",
+             posterior = "#2F618F", joint = "#3F7D52")
+```
+
+# Input data
+
+## Why mycoamr needs read depths, not just genotypes
+
+A VCF's `GT` field already says `0/1` or `1/1`, so why does this package want
+the depths behind it?
+
+Because `GT` is a decision someone else made, at a threshold you cannot see or
+revisit, and it is the same label however strong the evidence was. Every
+quantity here -- the genotype posterior, the LOH scan, the final probability --
+is recovered from the counts, so a VCF carrying only `GT` limits what can be
+said. *What the reads actually support* shows how much.
+
+mycoamr reads allele fractions from `FORMAT/AD` where it exists, falls back to
+other measured fields, and records which source it used for every call. It will
+accept `INFO/AF` only if you pass `allow_info_af = TRUE`, because a
+population-level frequency is not the same measurement as a per-sample depth.
+
+**Note:** the `af_source` and `af_measured` fields on every call tell you which
+of these happened. A call whose `af_measured` is false is one where mycoamr
+inferred a fraction rather than reading one, and the probabilistic layer is
+correspondingly weaker there.
+
+## Reading a VCF
+
+`read_vcf` is the input step on its own, useful when you want to see what was
+parsed before annotating.
+
+```{r readVcf}
+VCF <- file.path(normalizePath(".."), "data", "validation", "phased",
+                 "SRR1544598.phased.vcf")
+
+parsed <- ma$read_vcf(VCF)
+variants <- parsed[[1]]
+report   <- parsed[[2]]
+
+cat("sites:             ", report$sites, "\n")
+cat("variants parsed:   ", report$variants, "\n")
+cat("multiallelic sites:", report$multiallelic_sites, "\n")
+cat("without a measured allele fraction:", report$no_af, "\n\n")
+cat("allele fraction sources:\n"); str(report$af_sources)
+```
+
+One variant is produced per ALT allele per site, so a multiallelic site yields
+more variants than sites.
+
+## Zygosity thresholds and presets
+
+Turning an allele fraction into a zygosity label needs cut-offs. mycoamr does
+not invent them: the defaults are the values published with the calling
+pipeline they came from, and the source string travels with them.
+
+```{r thresholds}
+th <- ma$get_preset("scott2025-calling")
+cat("het:     ", th$het_min, "-", th$het_max, "\n")
+cat("hom_alt: >=", th$hom_alt_min, "\n")
+cat("hom_ref: <=", th$hom_ref_max, "\n\n")
+cat("source:", th$source, "\n")
+```
+
+Two presets ship with the package, for the calling and counting conventions of
+that pipeline:
+
+```{r presets}
+ma$PRESETS
+```
+
+The two differ only in where heterozygous ends. That sounds like a detail
+until you put the file's own calls against both windows (Figure 1).
+
+```{r thresholdFig, fig.height = 3.3, fig.cap = "**Figure 1. Preset choice moves the heterozygous boundary, not the evidence.** Each tick is one resistance-gene call in this VCF, placed by its alternate allele fraction. Red ticks fall inside one preset's heterozygous window and outside the other, so they are the calls whose zygosity label depends on which preset is chosen rather than on the reads."}
+calling  <- ma$get_preset("scott2025-calling")
+counting <- ma$get_preset("scott2025-counting")
+
+probe <- ma$annotate_vcf(VCF, species = "Candida albicans")
+af <- as.numeric(vapply(probe$calls, function(c) c$allele_fraction %||% NA_character_,
+                        character(1)))
+af <- af[!is.na(af)]
+
+disputed <- (af >= calling$het_min  & af <  counting$het_min) |
+            (af >  counting$het_max & af <= calling$het_max)
+
+windows <- data.frame(
+  preset = factor(c("calling", "counting"), levels = c("counting", "calling")),
+  lo = c(calling$het_min,  counting$het_min),
+  hi = c(calling$het_max,  counting$het_max)
+)
+
+ggplot() +
+  # the band where the two conventions disagree
+  annotate("rect", xmin = calling$het_min, xmax = counting$het_min,
+           ymin = -Inf, ymax = Inf, fill = ACCENT, alpha = 0.10) +
+  annotate("rect", xmin = counting$het_max, xmax = calling$het_max,
+           ymin = -Inf, ymax = Inf, fill = ACCENT, alpha = 0.10) +
+  geom_segment(data = windows,
+               aes(x = lo, xend = hi, y = preset, yend = preset),
+               linewidth = 7, colour = PALETTE[["posterior"]], lineend = "butt") +
+  geom_text(data = windows,
+            aes(x = (lo + hi) / 2, y = preset,
+                label = sprintf("called heterozygous: %.2f to %.2f", lo, hi)),
+            colour = "white", fontface = "bold", size = 3, family = BASE) +
+  # every call in the file, at its measured allele fraction
+  geom_point(data = data.frame(af = af, disputed = disputed),
+             aes(af, y = 0.35, colour = disputed), shape = 124, size = 4,
+             stroke = 1.1, show.legend = FALSE) +
+  scale_colour_manual(values = c(`FALSE` = QUIET, `TRUE` = ACCENT)) +
+  annotate("text", x = 0.5, y = 0.05, size = 3.05, fontface = "bold",
+           family = BASE, colour = ACCENT,
+           label = sprintf("%d of %d calls fall in the disputed bands",
+                           sum(disputed), length(af))) +
+  scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+  scale_y_discrete(expand = expansion(add = c(1.15, 0.6))) +
+  labs(
+    x = "alternate allele fraction", y = NULL,
+    title = "The two presets differ only in where heterozygous ends",
+    subtitle = paste("Each tick is one resistance-gene call in this VCF.",
+                     "Red ticks sit inside one preset's\nheterozygous window and",
+                     "outside the other's, so their label depends on the choice.")
+  )
+```
+
+The shaded bands are the only places the two conventions disagree, and
+`r sum(disputed)` of this file's `r length(af)` calls land in them. Nothing
+about those variants changed; the evidence behind each is identical under both
+presets. What changed is a cut-off someone chose.
+
+Pass one by name with `thresholds = "scott2025-counting"` if your VCF came from
+that convention. These labels are a convenience for reporting; the
+probabilistic layer works from the counts directly and does not consult them.
+
+## Species panels
+
+A panel is the curated list of resistance genes for a species, with the ploidy
+that species is assumed to have.
+
+```{r panel}
+panel <- ma$get_panel("Candida albicans")
+cat(panel$species, "--", length(panel$genes), "genes, ploidy", panel$ploidy, "\n\n")
+cat(paste(sapply(panel$genes, function(g) g$name), collapse = ", "), "\n")
+```
+
+By default only variants in panel genes become calls. Pass `all_genes = TRUE`
+to annotate everything, which is slower and much noisier.
+
+# Annotating a variant file
+
+## A minimal run
+
+```{r annotateMinimal}
+res <- ma$annotate_vcf(VCF, species = "Candida albicans")
+
+s <- res$annotation_summary
+cat("variants in:        ", s$variants_in, "\n")
+cat("calls out:          ", s$calls_out, "\n")
+cat("matched to database:", s$matched, "\n")
+cat("novel in known gene:", s$novel_in_known_gene, "\n")
+cat("heterozygous:       ", s$heterozygous, "\n")
+```
+
+Over a hundred thousand variants reduce to a few dozen calls. Where they go is
+not intuitive.
+
+```{r reductionFig, fig.height = 3.1, fig.cap = "**Figure 2. What annotation keeps and what it sets aside.** Variants entering `annotate_vcf` against calls returned. The counters are diagnostic rather than a partition: they sum to more than the input because one variant can be counted under several headings."}
+steps <- data.frame(
+  stage = c("no protein consequence", "gene outside the panel", "reported as calls"),
+  n     = c(s$no_protein_consequence, s$skipped_gene_not_of_interest, s$calls_out)
+)
+steps$stage <- factor(steps$stage, levels = rev(steps$stage))
+
+overlap <- sum(steps$n) - s$variants_in
+
+# The calls bar is ~1/1500 of the largest, so it draws as nothing. The count is
+# the result, so it is labelled in red rather than left to a bar you cannot see.
+steps$tiny <- steps$n < max(steps$n) / 100
+
+ggplot(steps, aes(n, stage)) +
+  geom_col(fill = PALETTE[["posterior"]], width = 0.62) +
+  geom_text(aes(label = format(n, big.mark = ","), colour = tiny),
+            hjust = -0.12, size = 3.5, fontface = "bold", show.legend = FALSE) +
+  scale_colour_manual(values = c(`FALSE` = INK, `TRUE` = ACCENT)) +
+  scale_x_continuous(limits = c(0, max(steps$n) * 1.2),
+                     labels = function(x) format(x, big.mark = ",")) +
+  labs(
+    title = sprintf("%s variants in, %s calls out",
+                    format(s$variants_in, big.mark = ","), s$calls_out),
+    subtitle = sprintf(paste0("Counters are diagnostic, not a partition: they sum to %s, ",
+                              "exceeding the input by %d,\nbecause one variant can be counted ",
+                              "under more than one heading. The %s calls are\ntoo few to draw ",
+                              "at this scale -- the red number, not the bar, is the result."),
+                       format(sum(steps$n), big.mark = ","), overlap, s$calls_out),
+    x = "variants", y = NULL
+  )
+```
+
+Almost the whole reduction is variants that do not change a protein. Only after
+that does the panel restriction matter.
+
+**Note:** as the subtitle records, these counters overlap -- here by
+`r sum(steps$n) - s$variants_in` variants. They are meant for diagnosing a run,
+not for reconciling a budget, and a figure that drew them as a clean funnel
+would misrepresent them.
+
+## Turning on the probabilistic layer
+
+The same file, with the four switches on:
+
+```{r annotateFull}
+full <- ma$annotate_vcf(VCF, species = "Candida albicans",
+                        zygosity_posterior = TRUE, loh = TRUE,
+                        phase = TRUE, buffering = TRUE)
+
+fs <- full$annotation_summary
+cat("zygosity posterior assessed:", fs$zygosity_posterior_assessed, "\n")
+cat("LOH posterior assessed:     ", fs$loh_posterior_assessed, "\n")
+cat("buffering assessed:         ", fs$buffering_assessed, "\n")
+```
+
+## Reading the report
+
+Each call carries its evidence, not just its verdict.
+
+```{r oneCall}
+# Pick a call flagged homozygous_by_loh -- the case this package exists for.
+flagged <- Filter(function(c) grepl("homozygous_by_loh", paste(c$caveats, collapse = ",")),
+                  full$calls)
+call <- flagged[[1]]
+
+for (k in c("gene", "mutation", "zygosity", "allele_fraction",
+            "ref_depth", "alt_depth", "in_loh_tract", "loh_posterior",
+            "p_no_wild_type_copy", "caveats")) {
+  cat(sprintf("  %-22s %s\n", k, paste(format(call[[k]]), collapse = ", ")))
+}
+cat("\n  genotype posterior:\n")
+str(call$zygosity_posterior)
+```
+
+This is the shape of result the package is for. The variant reads as a clean
+homozygote -- 0 reference reads against 51 alternate -- and a caller would
+write `1/1` and stop. mycoamr adds that the site sits inside a called LOH
+tract, so the likeliest history is that a heterozygous variant lost its
+wild-type partner rather than that both copies were mutated independently.
+
+The headline, `p_no_wild_type_copy`, is 1.0 either way. The difference is that
+you can now see *why*, and the `homozygous_by_loh` caveat says which of the two
+histories the evidence favours.
+
+**Note:** read `p_no_wild_type_copy` as the headline and the rest as its
+justification. A 1.0 backed by an LOH posterior of 1.0 and zero reference reads
+is a different statement from a 1.0 resting on two reference reads in a region
+with no LOH evidence, even though the number printed is identical.
+
+## Options that change the answer
+
+`annotate_vcf` takes a long argument list. Rather than restate it, here is what
+each group is for, and which ones actually move the result on this file.
+
+```{r options}
+opts <- function(...) {
+  s <- ma$annotate_vcf(VCF, species = "Candida albicans", ...)$annotation_summary
+  c(calls = s$calls_out, heterozygous = s$heterozygous)
+}
+
+opt_tab <- rbind(
+  `default`                   = opts(),
+  `all_genes = TRUE`          = opts(all_genes = TRUE),
+  `counting thresholds`       = opts(thresholds = "scott2025-counting"),
+  `pass_only = TRUE`          = opts(pass_only = TRUE)
+)
+opt_tab
+```
+
+Three things are worth reading off that table.
+
+`all_genes = TRUE` returns every protein-changing variant, not just those in
+the panel -- here `r format(opt_tab["all_genes = TRUE", "calls"], big.mark = ",")`
+calls instead of `r opt_tab["default", "calls"]`. That is a different task:
+screening rather than resistance annotation. Use it when you are looking for
+something the panel does not yet know about, and expect to do your own
+filtering afterwards.
+
+Switching to the counting preset drops the heterozygous count from
+`r opt_tab["default", "heterozygous"]` to
+`r opt_tab["counting thresholds", "heterozygous"]` without changing the number
+of calls -- the `r sum(disputed)` variants in the disputed bands
+of *Zygosity thresholds and presets*, relabelled. The calls themselves are
+untouched, which is why the probabilistic layer, working from counts, is
+unaffected.
+
+`pass_only = TRUE` changes nothing here, because this VCF has no filtered
+records. On a VCF that does, it is usually what you want.
+
+**Note:** `declared_ploidy` does not change the calls on a diploid file; it is
+the ploidy the buffering calculation assumes, so it matters when you analyse a
+haploid species or a known aneuploid, not when you re-state the default.
+
+The remaining arguments fall into three groups. **Database selection**
+(`database_path`, `database_name`, `database_release`) pins which resistance
+database you annotate against, and the choice is recorded in the result's
+`provenance`. **LOH inputs** (`coverage_path`, `coverage_format`, `loh_window`)
+supply depth information so the LOH scan can tell a real tract from a gap in
+coverage. **Model parameters** (`posterior_priors`, `posterior_error_rate`,
+`posterior_concentration`, the `loh_hmm_*` and `buffering_*` family) set the
+priors and rates behind the probabilistic layer; their defaults are the values
+the package was validated at, and changing them invalidates that validation.
+
+## Caveats and what they mean
+
+mycoamr records why a call might be wrong, as counts you can act on.
+
+```{r caveats}
+str(fs$caveats)
+```
+
+The ones you will meet most often:
+
+* `homozygous_by_loh` -- the variant is homozygous *and* sits in a called LOH
+  tract, so the wild-type copy was probably lost rather than never present.
+  This is the case the whole package exists to flag.
+* `heterozygous_evidence_gap` -- the call is heterozygous but the evidence for
+  what sits on the other copy is thin.
+* `combination_incomplete` -- the database records this variant as acting only
+  in combination with others that were not all found.
+* `conflicting_evidence` -- the sources behind this variant disagree.
+
+**Note:** a caveat is not a failure. It is the package declining to collapse a
+genuinely open question, which is the behaviour the rest of this vignette
+argues for.
+
+# How the probabilistic layer works
+
+## Why zygosity decides whether a variant matters
+
+*Candida albicans* is diploid: it carries **two copies of every gene**. That
+single fact is why a resistance mutation can be present in the sequence and
+still not make the organism resistant -- if the other copy is intact, it keeps
+making working protein.
+
+So the question is never only *is the mutation there?* It is **are any working
+copies left?** Four situations answer that differently, and the whole library
+exists to tell them apart.
+
+```{r concept, fig.height = 3.9, fig.width = 14, fig.cap = "**Figure 3. Why zygosity decides whether a resistance mutation matters.** Grey is working sequence, red a resistance mutation. The same two variant records support different conclusions depending on whether a working copy survives, which is the question a hard genotype label discards."}
+WT <- "#CFD8DC"; MUT <- PALETTE[["presence_only"]]; GONE <- "#ECEFF1"
+GOOD <- PALETTE[["joint"]]; BAD <- PALETTE[["presence_only"]]
+
+scen <- c("One mutation,\nclean copy remains", "Two mutations,\nsame copy (cis)",
+          "Two mutations,\nopposite copies (trans)", "One mutation,\nother copy lost (LOH)")
+
+copies <- data.frame(
+  scen   = factor(rep(scen, each = 2), levels = scen),
+  copy   = rep(1:2, 4),
+  present = c(TRUE, TRUE,  TRUE, TRUE,  TRUE, TRUE,  TRUE, FALSE))
+copies$ymin <- ifelse(copies$copy == 1, 0.62, 0.38)
+copies$ymax <- copies$ymin + 0.16
+
+muts <- data.frame(
+  scen = factor(c(scen[1], scen[2], scen[2], scen[3], scen[3], scen[4]), levels = scen),
+  copy = c(2, 2, 2, 1, 2, 1),
+  x    = c(0.47, 0.33, 0.62, 0.33, 0.62, 0.47))
+muts$ymin <- ifelse(muts$copy == 1, 0.60, 0.36)
+muts$ymax <- muts$ymin + 0.20
+
+verdict <- data.frame(
+  scen = factor(scen, levels = scen),
+  lab  = c("Susceptible", "Susceptible", "Resistant", "Resistant"),
+  note = c("The clean copy still\nmakes working protein.",
+           "Both hits landed on one\ncopy. The other is untouched.",
+           "Every copy is hit.\nNo working protein is made.",
+           "The clean copy is gone.\nThe mutation is all that is left."))
+verdict$col <- ifelse(verdict$lab == "Susceptible", GOOD, BAD)
+
+ggplot() +
+  geom_rect(data = copies,
+            aes(xmin = 0.06, xmax = 0.94, ymin = ymin, ymax = ymax),
+            fill = ifelse(copies$present, WT, GONE),
+            colour = ifelse(copies$present, NA, "#B0BEC5"),
+            linetype = ifelse(copies$present, "blank", "dashed")) +
+  geom_text(data = subset(copies, !present),
+            aes(x = 0.5, y = (ymin + ymax) / 2), label = "copy lost",
+            size = 2.9, colour = "#78909C", fontface = "italic") +
+  geom_rect(data = muts,
+            aes(xmin = x - 0.022, xmax = x + 0.022, ymin = ymin, ymax = ymax),
+            fill = MUT) +
+  geom_text(data = copies, aes(x = 0.03, y = (ymin + ymax) / 2,
+                               label = paste("copy", copy)),
+            hjust = 1, size = 2.7, colour = "#546E7A") +
+  geom_text(data = verdict, aes(x = 0.5, y = 0.22, label = note),
+            size = 2.9, colour = "#37474F", lineheight = 0.95) +
+  geom_label(data = verdict, aes(x = 0.5, y = 0.05, label = lab, colour = lab),
+             fill = "white", label.size = 0, fontface = "bold", size = 3.4) +
+  scale_colour_manual(values = c(Susceptible = GOOD, Resistant = BAD)) +
+  facet_wrap(~scen, nrow = 1) +
+  coord_cartesian(xlim = c(-0.08, 1), ylim = c(0, 0.86)) +
+  theme_void(base_size = 11) +
+  theme(strip.text = element_text(face = "bold", size = 10, margin = margin(b = 8)),
+        legend.position = "none",
+        # hjust 0 and a bottom margin keep the title clear of the panel
+        # headings, which sit at the same height when it is centred.
+        plot.title = element_text(face = "bold", size = 14, hjust = 0,
+                                  margin = margin(b = 16)),
+        plot.caption = element_text(colour = "#546E7A", size = 8.5, hjust = 0.5),
+        # theme_void() carries no plot margin, so the title would otherwise sit
+        # flush against the top edge and clip at a higher dpi.
+        plot.margin = margin(12, 14, 10, 12)) +
+  labs(title = "Why zygosity decides whether a resistance mutation matters",
+       caption = paste("Grey = working sequence.   Red = a resistance mutation.",
+                       "  Two copies means one mutated copy is usually survivable."))
+```
+
+Four terms are used throughout, and nothing else is assumed:
+
+| term | plain meaning |
+|---|---|
+| **heterozygous** (`het`) | the two copies differ -- one mutated, one clean |
+| **homozygous** (`hom_alt`) | both copies carry the mutation |
+| **cis / trans** | two mutations on the *same* copy / on *opposite* copies |
+| **LOH** | loss of heterozygosity -- a stretch where one copy's version replaced the other's, so the difference between them is gone |
+
+The two right-hand panels are the dangerous ones, and neither is visible in a
+VCF line that says `0/1`.
+
+## What the reads actually support
+
+A caller writes a label. The library keeps the distribution the reads actually
+support, which is a strictly larger statement: the label is recoverable from it,
+and it is not recoverable from the label.
+
+```{r posterior-table}
+counts <- list(c(30, 30), c(5, 5), c(1, 59), c(18, 42))
+rows <- do.call(rbind, lapply(counts, function(cc) {
+  q <- zyg$posterior_from_counts(as.integer(cc[1]), as.integer(cc[2]))
+  data.frame(call = sprintf("%d ref / %d alt", cc[1], cc[2]),
+             depth = cc[1] + cc[2],
+             hom_ref = q$hom_ref, het = q$het, hom_alt = q$hom_alt)
+}))
+knitr::kable(rows, digits = 4,
+             caption = paste("What the reads support, before any label is applied.",
+                             "The first, second and fourth of these are called 0/1;",
+                             "the third is called 1/1."))
+```
+
+Read the fourth row. An allele fraction of 0.70 is nowhere near balanced, and
+it still reads as heterozygous with probability `r sprintf("%.4f", rows$het[4])`
+-- because 18 reference reads are hard to produce from a genome with no
+reference copy. The posterior is tracking the evidence, not the fraction.
+
+Note also what separates the first two rows: both are confidently heterozygous,
+but 5/5 leaves `r sprintf("%.4f", 1 - rows$het[2])` of its mass on the other two
+genotypes and 30/30 leaves essentially none. A label discards that residual.
+Where it grows large enough to matter is the subject of Figure 5.
+
+```{r posterior-curves, fig.height = 3.8, fig.cap = "**Figure 4. Depth narrows the ambiguous zones but never closes them.** Confidence in the best genotype call against alternate allele fraction, at several depths. Two zones resist every depth -- between one copy and none, and between one copy and two -- which is why the library reports a posterior rather than a label."}
+depths <- c(10L, 30L, 60L, 200L)
+THRESH <- 0.95
+
+# At depth d the only observable allele fractions are alt/d, so those are the
+# grid. Confidence is the posterior of whichever genotype is most likely --
+# how sure the best available call is.
+conf <- do.call(rbind, lapply(depths, function(d) {
+  alt  <- 0:d
+  best <- vapply(alt, function(a) {
+    q <- zyg$posterior_from_counts(as.integer(d - a), as.integer(a))
+    max(q$hom_ref, q$het, q$hom_alt)
+  }, 0)
+  data.frame(depth = d, frac = alt / d, best = best)
+}))
+conf$lab <- factor(sprintf("%dx", conf$depth), levels = sprintf("%dx", depths))
+
+# the share of observable fractions at which no genotype reaches THRESH
+share <- vapply(split(conf, conf$depth), function(d) mean(d$best < THRESH), 0)
+share <- share[as.character(depths)]
+
+ramp <- colorRampPalette(c("#C9C4BC", PALETTE[["posterior"]]))(length(depths))
+
+ggplot(conf, aes(frac, best, colour = lab)) +
+  geom_hline(yintercept = THRESH, linetype = "22",
+             colour = ACCENT, linewidth = 0.45) +
+  # Placed in the empty lower half rather than beside the rule: at the rule's
+  # own height the label runs into the curves climbing out of the left zone.
+  # It is drawn in the rule's colour, which is what ties the two together.
+  annotate("text", x = 0.5, y = 0.30, size = 2.9, colour = ACCENT,
+           family = BASE, fontface = "bold", lineheight = 1.2,
+           label = sprintf(paste("The red rule is %.0f%% confidence.",
+                                 "Where a curve dips below it,\nno genotype is",
+                                 "better than a guess -- at any depth."),
+                           THRESH * 100)) +
+  geom_line(linewidth = 0.85) +
+  geom_point(data = subset(conf, depth == 10), size = 1.6) +
+  scale_colour_manual(values = setNames(ramp, levels(conf$lab))) +
+  scale_x_continuous(breaks = seq(0, 1, 0.25)) +
+  scale_y_continuous(limits = c(0, 1.02), breaks = seq(0, 1, 0.25)) +
+  labs(
+    x = "alternate allele fraction", y = "confidence in the best call",
+    title = "Depth narrows the ambiguous zones but never closes them",
+    subtitle = sprintf(paste("Two zones resist every depth: between one copy and none,",
+                             "and between one copy and two.\nAt 10x they cover %.0f%% of",
+                             "the observable fractions; at 200x -- twenty times the",
+                             "reads -- still %.0f%%."),
+                       share[["10"]] * 100, share[["200"]] * 100)
+  )
+
+for (d in depths)
+  cat(sprintf("%4dx  %5.1f%% of observable fractions leave the best call under %.0f%%\n",
+              d, share[[as.character(d)]] * 100, THRESH * 100))
+```
+
+## How far apart phase stays knowable
+
+Two heterozygous variants in the same gene buffer each other if they sit on the
+same homologue (*cis*) and knock the gene out if they sit on opposite ones
+(*trans*). Short reads settle this only within a fragment.
+
+`mycoamr` carries a **measured** trans prior rather than assuming one, fitted
+from read-backed pairs as a function of how many heterozygous sites separate the
+pair — steps between het sites, not raw distance, is what a switch model depends
+on.
+
+```{r phase-horizon, fig.height = 3.4, fig.cap = "**Figure 5. How far phase stays knowable.** P(no working copy) for a heterozygous pair against their separation, showing where the answer stops depending on the data and starts depending on the prior."}
+steps <- 1:40
+p_trans <- vapply(steps, function(s) buf$p_trans_unresolved_at(steps = as.integer(s)), 0)
+
+# C. albicans carries 3.2-9.9 het SNV/kb, so one step is 101-313 bp. That range
+# is what turns the model's own axis into the axis a VCF actually gives you.
+dens <- data.frame(label = c("3.2 SNV/kb (sparse)", "9.9 SNV/kb (dense)"),
+                   per_kb = c(3.2, 9.9))
+bp <- do.call(rbind, lapply(seq_len(nrow(dens)), function(i)
+  data.frame(label = dens$label[i], bp = steps * (1000 / dens$per_kb[i]),
+             p = p_trans)))
+
+# Label the two curves where they end rather than in a legend, so the reader
+# never has to carry a colour across the plot.
+tips <- do.call(rbind, lapply(split(bp, bp$label),
+                              function(d) d[which.max(d$bp), ]))
+
+ggplot(bp, aes(bp, p, colour = label)) +
+  geom_hline(yintercept = 0.5, linetype = "22",
+             colour = ACCENT, linewidth = 0.4) +
+  annotate("text", x = 105, y = 0.525, hjust = 0, size = 2.9,
+           colour = ACCENT, family = BASE,
+           label = "independence: phase tells you nothing") +
+  geom_line(linewidth = 0.9) +
+  geom_text(data = tips, aes(label = label), hjust = -0.08, vjust = 0.3,
+            size = 2.95, family = BASE, fontface = "bold",
+            show.legend = FALSE) +
+  scale_x_log10(labels = scales::comma,
+                expand = expansion(mult = c(0.03, 0.26))) +
+  scale_y_continuous(limits = c(0, 0.56)) +
+  scale_colour_manual(values = unname(PALETTE[c("posterior", "joint")]),
+                      guide = "none") +
+  labs(x = "separation (bp, log scale)", y = "P(trans | both heterozygous)",
+       title = "How far apart two variants can be before phase stops being knowable",
+       subtitle = sprintf(paste("Fitted switch rate q = %s. The two curves are the same",
+                                "model read against the sparsest\nand densest heterozygosity",
+                                "C. albicans is reported at, which is what converts",
+                                "het-steps into bp."),
+                          ma$DEFAULT_TRANS_SWITCH_Q))
+
+for (pct in c(0.05, 0.10, 0.20)) {
+  k <- which(p_trans >= pct)[1]
+  cat(sprintf("P(trans) first reaches %2.0f%% at %2d het-steps = %s-%s bp\n",
+              pct * 100, k, format(round(k * 1000 / 9.9), big.mark = ","),
+              format(round(k * 1000 / 3.2), big.mark = ",")))
+}
+```
+
+Read the base-pair number. Two variants a kilobase apart are already near the
+point where phase is a genuine question; two variants inside one gene usually
+are not. That is the practical content of the model — it tells you when you may
+treat an unphased pair as *cis* and when you must carry the uncertainty forward.
+
+## Finding loss of heterozygosity
+
+LOH is the other route by which a wild-type copy disappears. The library scans
+for it with a coverage-aware two-state HMM over heterozygosity density, which
+reports a posterior and its own expected false-positive extent rather than a
+bare call.
+
+The honest test of a detector is to plant something and see whether it comes
+back.
+
+```{r loh-hmm, fig.height = 2.9, fig.cap = "**Figure 6. A loss-of-heterozygosity scan along one chromosome.** Per-site posterior from the HMM, with the called tract marked. The model's own estimate of false-positive extent is reported alongside the call rather than suppressed."}
+set.seed(SEED)
+CONTIG <- "chr1"; LENGTH <- 1000000L; TRACT <- c(400000L, 650000L)
+
+pos <- 0; recs <- list()
+repeat {
+  pos <- pos + as.integer(rexp(1, rate = 6 / 1000))   # ~6 het SNV/kb
+  if (pos >= LENGTH) break
+  in_tract <- pos >= TRACT[1] && pos <= TRACT[2]
+  # a ~3% residual survives inside the tract, as in real data
+  het <- if (in_tract) runif(1) > 0.97 else TRUE
+  depth <- 60L
+  alt <- rbinom(1, depth, if (het) 0.5 else 0.99)
+  recs[[length(recs) + 1L]] <- vrs$Variant(
+    chrom = CONTIG, pos = as.integer(pos), ref = "A", alt = "G",
+    genotype = if (het) "0/1" else "1/1",
+    allele_fraction = alt / depth,
+    af_source = AF_FORMAT_AD, depth = depth)
+  attr(recs[[length(recs)]], "het") <- het
+}
+het_flag <- vapply(recs, function(v) v$genotype == "0/1", logical(1))
+positions <- vapply(recs, function(v) v$pos, numeric(1))
+
+report <- hmm$scan_hmm(recs, species = "Candida albicans",
+                       contig_lengths = dict(chr1 = LENGTH))
+
+cat(sprintf("variants simulated : %d\n", length(recs)))
+cat(sprintf("planted tract      : %s-%s\n",
+            format(TRACT[1], big.mark = ","), format(TRACT[2], big.mark = ",")))
+cat(sprintf("usable             : %s\n", report$usable))
+cat(sprintf("expected LOH bp    : %s\n", format(report$expected_loh_bp, big.mark = ",")))
+cat(sprintf("called bp          : %s\n", format(report$called_bp, big.mark = ",")))
+cat(sprintf("expected false bp  : %s\n", format(report$expected_false_bp, big.mark = ",")))
+for (cand in report$candidates)
+  cat(sprintf("  called %s-%s  mean posterior %.3f  windows %d\n",
+              format(cand$start, big.mark = ","), format(cand$end, big.mark = ","),
+              cand$mean_posterior, cand$windows))
+
+calls <- do.call(rbind, lapply(report$candidates, function(c)
+  data.frame(start = c$start, end = c$end)))
+
+# The call and the planted tract coincide almost exactly, so a filled rectangle
+# for each would hide one beneath the other and the agreement -- the actual
+# result -- would be invisible. The call is drawn as a band and the truth as a
+# dashed outline over it, so the reader can see them line up.
+ggplot() +
+  { if (!is.null(calls)) geom_rect(data = calls,
+      aes(xmin = start, xmax = end, ymin = 0.1, ymax = 0.9, fill = "HMM call"),
+      alpha = 0.35) } +
+  geom_rect(aes(xmin = TRACT[1], xmax = TRACT[2], ymin = 0.1, ymax = 0.9,
+                colour = "planted LOH tract"), fill = NA,
+            linetype = "dashed", linewidth = 0.6) +
+  geom_segment(data = data.frame(x = positions[het_flag]),
+               aes(x = x, xend = x, y = 0.42, yend = 0.58),
+               colour = PALETTE[["posterior"]], alpha = 0.45, linewidth = 0.25) +
+  scale_fill_manual(values = c("HMM call" = PALETTE[["joint"]])) +
+  scale_colour_manual(values = c("planted LOH tract" = PALETTE[["presence_only"]])) +
+  scale_x_continuous(labels = scales::comma) +
+  scale_y_continuous(breaks = NULL, limits = c(0, 1)) +
+  labs(x = sprintf("position on %s (bp)", CONTIG), y = NULL,
+       title = "The HMM recovers a planted LOH tract from heterozygosity alone",
+       subtitle = "vertical marks are retained heterozygous sites; the dashed outline is the truth the scanner was not given")
+```
+
+## What a VCF cannot tell you about LOH
+
+The scan above has a limitation the package states about itself, and it is
+worth seeing rather than taking on trust. A window with no heterozygous calls
+might be a real LOH tract. It might equally be a region with no read coverage:
+unmappable sequence, or a deletion. From a VCF alone these look identical.
+
+mycoamr does not guess between them. It flags the ambiguity:
+
+```{r lohUncertain}
+loh <- import("mycoamr.zygosity.loh")
+parsed2  <- ma$read_vcf(VCF)
+variants2 <- parsed2[[1]]
+lengths2  <- parsed2[[2]]$contig_lengths
+
+bare <- loh$scan(variants2, "Candida albicans", contig_lengths = lengths2)
+cat(bare$summary, "\n")
+```
+
+`r bare$uncertain_candidates` of the `r length(bare$candidates)` depleted
+windows hold no variants at all, so the scan reports them as candidates it
+cannot adjudicate. That sentence is the package declining
+to overstate what a VCF supports.
+
+Supplying the regions that were actually sequenced removes the ambiguity. Here
+the coverage file is **constructed for this vignette** -- it simply declares
+every contig covered end to end -- because no measured depth file ships with
+this VCF. On your own data this would come from `mosdepth` or
+`samtools depth`, and the point of the demonstration is the mechanism, not
+these particular intervals.
+
+```{r lohCovered}
+cov   <- import("mycoamr.variants.coverage")
+bedf  <- tempfile(fileext = ".bed")
+writeLines(sprintf("%s\t0\t%d", names(lengths2), unlist(lengths2)), bedf)
+
+loaded  <- cov$load_coverage(readLines(bedf))
+regions <- loaded[[1]]
+
+checked <- loh$scan(variants2, "Candida albicans",
+                    contig_lengths = lengths2, covered_regions = regions)
+cat(checked$summary, "\n\n")
+cat("uncertain before:", bare$uncertain_candidates,
+    "  after:", checked$uncertain_candidates, "\n")
+```
+
+The same `r length(bare$candidates)` depleted windows are found either way --
+coverage does not create or destroy candidates. What changes is that the
+`r bare$uncertain_candidates` unadjudicated ones become adjudicated, and `coverage_checked` flips to `TRUE`.
+
+**Note:** this is also why `coverage_path` exists on `annotate_vcf`. Passing it
+there runs exactly this check during a normal annotation run. Without it, an
+LOH call in a poorly covered region is a weaker claim than the same call in a
+well covered one, and nothing in the output distinguishes them.
+
+## Where LOH falls across 130 isolates
+
+The sections above are mechanism. This one is measurement, and it is the part
+that cannot be simulated: it comes from an atlas of recurrent LOH built across
+130 public *C. albicans* runs and shipped with the repository (Figure 7).
+
+```{r atlas, fig.height = 3.3, fig.cap = "**Figure 7. LOH is enriched subtelomerically (post hoc).** LOH rate against distance from the nearest chromosome end, pooled across the atlas isolates. This pattern was found after the fact and is reported as an observation, not a pre-registered result."}
+repo <- normalizePath("..", mustWork = FALSE)
+art <- file.path(repo, "data", "validation", "atlas_feature_coincidence_pooled.json")
+
+if (file.exists(art)) {
+  pooled <- jsonlite::fromJSON(art, simplifyVector = FALSE)
+  decay <- pooled$telomere_decay
+  labs_all <- names(decay)
+  near <- labs_all[labs_all != "beyond 200 kb"]
+  df <- data.frame(band = factor(near, levels = near),
+                   rate = vapply(near, function(k) decay[[k]]$loh_rate * 100, 0))
+  far <- decay[["beyond 200 kb"]]$loh_rate * 100
+
+  print(
+    ggplot(df, aes(band, rate)) +
+      geom_col(fill = PALETTE[["posterior"]], width = 0.76) +
+      # The outermost band is the lowest of the subtelomeric bands. Mark it,
+      # rather than let the eye read the series as a clean decay.
+      geom_col(data = df[1, ], fill = ACCENT, width = 0.76) +
+      geom_hline(yintercept = far, linetype = "22",
+                 colour = ACCENT, linewidth = 0.6) +
+      # Top right: the bars are lowest there, so it is the only part of the
+      # panel with clear space. Below the rule is not empty -- the bars run
+      # to zero -- and above it the label meets the tall middle bars.
+      annotate("text", x = nrow(df) + 0.42, y = max(df$rate) * 0.97,
+               hjust = 1, vjust = 1, size = 3.1, fontface = "bold",
+               family = BASE, colour = ACCENT, lineheight = 1.1,
+               label = sprintf("dashed rule: interior\n(beyond 200 kb) = %.1f%%", far)) +
+      # Anchored over the short outermost bar, which is the only column with
+      # clear space. Kept to three narrow lines so it cannot reach the much
+      # taller neighbouring bar, where red on blue is unreadable.
+      annotate("text", x = 1, y = df$rate[1] + 2.2, hjust = 0.5, vjust = 0,
+               size = 2.8, fontface = "bold", family = BASE, colour = ACCENT,
+               lineheight = 1.15,
+               label = "poor\nmappability\nhere") +
+      scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
+      theme(axis.text.x = element_text(angle = 45, hjust = 1,
+                                       size = 8.5, face = "bold")) +
+      labs(x = "distance from nearest chromosome end", y = "LOH rate (%)",
+           title = sprintf("LOH is enriched subtelomerically, peaking at %s (%d isolates, post hoc)",
+                           as.character(df$band[which.max(df$rate)]),
+                           pooled$window_universe$runs),
+           subtitle = sprintf(paste("Rates fall away on both sides of the peak, not",
+                                    "monotonically from the chromosome end:\nthe outermost",
+                                    "band reads %.1f%% against a %.1f%% peak, while the",
+                                    "interior sits at %.1f%%."),
+                              df$rate[1], max(df$rate), far))
+  )
+
+  pr <- pooled$per_run_burden$subtelomere_50kb
+  cat(sprintf("peak near telomere : %.1f%%\n", max(df$rate)))
+  cat(sprintf("interior           : %.1f%%  ->  %.1fx\n", far, max(df$rate) / far))
+  cat(sprintf("per-isolate        : elevated in %d of %d runs\n",
+              round(pr$fraction_positive * pr$runs), pr$runs))
+} else {
+  cat("atlas artifact not present in this checkout; section skipped\n")
+}
+```
+
+Two caveats belong with that figure. The analysis is **post hoc** — the artifact
+records `post_hoc: true`, because the feature classes were chosen once the atlas
+existed. And depletion at repeats is exactly what a mappability artifact looks
+like, so the underlying tests run against nulls matched on unique-20-mer content,
+GC and coverage; the enrichment survives all of them.
+
+For annotation this means the prior is not uniform along the chromosome. A
+resistance variant near a chromosome end sits where heterozygosity is roughly
+four times more likely to have been lost.
+
+## One variant, end to end
+
+```{r end-to-end}
+focal <- zyg$posterior_from_counts(30L, 30L)
+
+partner_at <- function(steps)
+  buf$BufferingPartner(het_probability = 0.95,
+                       p_trans_given_het = buf$p_trans_unresolved_at(steps = as.integer(steps)),
+                       het_steps = as.integer(steps))
+
+cases <- list(
+  "alone, LOH unlikely"       = list(p_loh = 0.02, partners = list()),
+  "alone, LOH likely"         = list(p_loh = 0.80, partners = list()),
+  "partner 3 het-steps away"  = list(p_loh = 0.02, partners = list(partner_at(3))),
+  "partner 20 het-steps away" = list(p_loh = 0.02, partners = list(partner_at(20))),
+  "partner proven in trans"   = list(p_loh = 0.02, partners = list(
+    buf$BufferingPartner(het_probability = 1, p_trans_given_het = 1,
+                         phase = zyg$Phase$TRANS)))
+)
+res <- data.frame(
+  scenario = names(cases),
+  p_no_wild_type_copy = vapply(cases, function(k)
+    ma$p_no_wild_type_copy(focal, p_loh = k$p_loh,
+                           partners = tuple(k$partners))$probability, 0))
+knitr::kable(res, digits = 4, row.names = FALSE,
+             caption = "The same focal call, under different partner evidence")
+```
+
+The first two rows look like a bug and are not. A call with 30 reference and 30
+alternate reads **is** heterozygous, so a wild-type copy is present at that site
+and no prior about LOH can argue otherwise. The prior is not ignored; it is
+correctly overruled by evidence.
+
+That raises an obvious objection: if a confident call cannot be moved by the
+LOH prior, does that prior ever do anything at all? It does -- but not where
+you would first look.
+
+Scan every allele fraction at two depths, under a near-zero and a near-certain
+LOH prior, and find where the two beliefs land on *opposite sides of 0.5* --
+where they disagree about whether any working copy remains (Figure 8).
+
+```{r loh-prior, fig.height = 3.9, fig.width = 11, fig.cap = "**Figure 8. Where believing in LOH actually changes the answer.** P(no working copy) against alternate allele fraction under different LOH priors. The prior moves the answer only where the genotype posterior leaves room for it."}
+LO <- 0.02; HI <- 0.95
+
+band <- do.call(rbind, lapply(c(30L, 120L), function(depth) {
+  alts <- seq(round(depth * 0.55), depth)
+  do.call(rbind, lapply(alts, function(a) {
+    q <- zyg$posterior_from_counts(as.integer(depth - a), as.integer(a))
+    data.frame(depth = sprintf("%dx coverage", depth), frac = a / depth,
+               lo = ma$p_no_wild_type_copy(q, p_loh = LO)$probability,
+               hi = ma$p_no_wild_type_copy(q, p_loh = HI)$probability)
+  }))
+}))
+band$depth <- factor(band$depth, levels = c("30x coverage", "120x coverage"))
+
+flips <- do.call(rbind, lapply(split(band, band$depth), function(d) {
+  f <- d$frac[d$lo < 0.5 & d$hi > 0.5]
+  data.frame(depth = d$depth[1], xmin = min(f), xmax = max(f))
+}))
+
+ggplot(band, aes(frac)) +
+  geom_rect(data = flips, inherit.aes = FALSE,
+            aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf),
+            fill = PALETTE[["presence_only"]], alpha = 0.10) +
+  geom_ribbon(aes(ymin = lo, ymax = hi),
+              fill = PALETTE[["presence_only"]], alpha = 0.08) +
+  geom_hline(yintercept = 0.5, linetype = "dashed",
+             colour = "#546E7A", linewidth = 0.4) +
+  geom_line(aes(y = lo, colour = "LOH unlikely   P(LOH) = 0.02"), linewidth = 0.9) +
+  geom_line(aes(y = hi, colour = "LOH likely     P(LOH) = 0.95"), linewidth = 0.9) +
+  facet_wrap(~depth, labeller = as_labeller(setNames(
+    sprintf("%s   prior decides %.2f-%.2f",
+            levels(band$depth), flips$xmin, flips$xmax),
+    levels(band$depth)))) +
+  scale_colour_manual(values = setNames(
+    c(PALETTE[["posterior"]], PALETTE[["presence_only"]]),
+    c("LOH unlikely   P(LOH) = 0.02", "LOH likely     P(LOH) = 0.95"))) +
+  labs(x = "alternate allele fraction", y = "P(no working copy)",
+       title = "Where belief about LOH decides the answer",
+       subtitle = "and why deeper sequencing does not help")
+
+for (d in levels(band$depth)) {
+  s <- band[band$depth == d, ]
+  f <- s$frac[s$lo < 0.5 & s$hi > 0.5]
+  cat(sprintf("%-14s the two beliefs disagree for allele fraction %.3f-%.3f\n",
+              d, min(f), max(f)))
+}
+```
+
+The disagreement sits at **the same allele fractions at 120x as at 30x**. The
+ambiguity is not about measuring the allele fraction precisely -- at 120x it is
+measured very precisely indeed. It is about *which genotype produced it*. An
+allele fraction near 0.82 is about equally consistent with a heterozygote read
+unevenly and a homozygote with a few error reads, and no amount of extra
+coverage separates those two explanations.
+
+Outside that band the prior is overruled by the data and changes nothing that
+matters. Inside it, the prior is the answer. A caller that commits to `0/1`
+before this point does not make the ambiguity go away; it stops recording that
+there was any.
+
+# Is the confidence honest?
+
+Everything above produces probabilities. A probability is only useful if it
+means what it says: among calls made at 70% confidence, about 70% should turn
+out right. A model can be confidently wrong, and nothing so far would catch it.
+
+**Expected calibration error** (ECE) measures that gap. Bin the calls by stated
+confidence, compare each bin's confidence with how often it was actually
+correct, and average the differences. Zero is perfect; larger is worse.
+
+The package ships simulators for six ways real data departs from the model's
+assumptions, so the question can be asked under each.
+
+```{r calibration}
+bench <- import("mycoamr.benchmark")
+zg    <- import("mycoamr.zygosity")
+
+# SCENARIOS is a dict of parameters keyed by scenario name, so the names are
+# what we want here, not unlist()'s flattened values.
+ece <- expand.grid(scenario = names(bench$SCENARIOS),
+                   depth    = unlist(bench$DEFAULT_DEPTHS),
+                   stringsAsFactors = FALSE)
+
+ece$ece <- mapply(function(sc, d) {
+  sim   <- bench$simulate_counts(sc, as.integer(d), 1500L)
+  post  <- lapply(sim, function(x) {
+    q <- zg$posterior_from_counts(as.integer(x[[2]]), as.integer(x[[3]]))
+    c(q$hom_ref, q$het, q$hom_alt)
+  })
+  truth <- sapply(sim, function(x) as.integer(x[[1]]))
+  bench$expected_calibration_error(bench$reliability_table(post, truth))
+}, ece$scenario, ece$depth)
+
+wide <- reshape(ece, idvar = "scenario", timevar = "depth", direction = "wide")
+colnames(wide) <- c("scenario", paste0(unlist(bench$DEFAULT_DEPTHS), "x"))
+wide[-1] <- lapply(wide[-1], function(x) sprintf("%.4f", x))
+print(wide, row.names = FALSE)
+```
+
+Read the table by row, not by cell. Five of the six scenarios behave the way
+you would hope: error is worst at 10x and falls steadily as depth increases,
+reaching near zero by 200x. More reads, better answers.
+
+One does not.
+
+```{r calibrationFig, fig.height = 3.6, fig.cap = "**Figure 9. Depth fixes every departure from the model except overdispersion.** Expected calibration error against simulated truth, 1,500 sites per point, lower is better. Overdispersion is the one failure mode more reads do not repair, which is why it carries a caveat in the library rather than a correction."}
+ece$key <- ece$scenario == "overdispersed"
+ends <- ece[ece$depth == max(ece$depth), ]
+od   <- ends[ends$key, ]
+rest <- ends[!ends$key, ]
+nextworst  <- max(rest$ece)                              # biased_het
+unlabelled <- rest[rest$ece < nextworst, ]
+lab  <- ends[ends$scenario %in% c("overdispersed", "biased_het"), ]
+
+ggplot(ece, aes(depth, ece, group = scenario)) +
+  annotate("segment", x = 200, xend = 200, y = nextworst, yend = od$ece,
+           colour = ACCENT, linewidth = 0.35, linetype = "22") +
+  annotate("text", x = 206, y = (od$ece + nextworst) / 2,
+           label = sprintf("%.1fx the error of\nthe next worst",
+                           od$ece / nextworst),
+           hjust = 0, size = 2.9, colour = ACCENT, lineheight = 1.1,
+           family = BASE) +
+  geom_line(data = subset(ece, !key),  colour = QUIET, linewidth = 0.45) +
+  geom_point(data = subset(ece, !key), colour = QUIET, size = 1.5) +
+  geom_line(data = subset(ece, key),   colour = ACCENT, linewidth = 1.15) +
+  geom_point(data = subset(ece, key),  colour = ACCENT, fill = "white",
+             size = 2.4, shape = 21, stroke = 1.15) +
+  geom_text(data = lab, aes(label = scenario, colour = key,
+                            fontface = ifelse(key, "bold", "plain")),
+            hjust = -0.14, size = 3.05, family = BASE, show.legend = FALSE) +
+  scale_colour_manual(values = c(`TRUE` = ACCENT, `FALSE` = MUTE),
+                      guide = "none") +
+  scale_x_continuous(breaks = unlist(bench$DEFAULT_DEPTHS),
+                     labels = function(x) paste0(x, "x"),
+                     expand = expansion(mult = c(.04, .46))) +
+  scale_y_continuous(labels = function(x) sprintf("%.02f", x),
+                     expand = expansion(mult = c(.06, .12))) +
+  labs(
+    title = "Depth fixes every departure from the model except overdispersion",
+    subtitle = paste("Expected calibration error against simulated truth,",
+                     "1,500 sites per point. Lower is better."),
+    x = "sequencing depth", y = "expected calibration error",
+    caption = sprintf("The %d unlabelled scenarios all finish below %.3f at 200x.",
+                      nrow(unlabelled), ceiling(max(unlabelled$ece) * 1000) / 1000)
+  )
+```
+
+Overdispersion -- reads clustering more than a binomial allows, which is what
+PCR duplicates and mapping artefacts produce -- starts no worse than the others
+and then stays. At 200x it is still around 0.03, while every other scenario has
+fallen below 0.012.
+
+This matters practically. The intuition that a doubtful call can be rescued by
+sequencing deeper is correct for error, for reference bias, and for a skewed
+heterozygous fraction. It is wrong for overdispersion, and overdispersion is
+not exotic -- it is the ordinary consequence of library preparation.
+
+**Note:** this is the same shape of result as the allele-fraction band earlier
+in this vignette, where the LOH prior changed the decision at 30x and still
+changed it at 120x. Both say that some uncertainty is structural rather than
+statistical, and that reporting a probability is more honest than reporting a
+label which deeper data would not have changed.
+
+# Summary
+
+**Running it.** `annotate_vcf` takes a VCF and a species and returns calls with
+their evidence attached; the four switches `zygosity_posterior`, `loh`, `phase`
+and `buffering` add the probabilistic layer, and are off by default because
+each makes a claim the plain annotation does not (*Quick start*, *Annotating a
+variant file*).
+
+**What it needs.** Read depths, not just `GT`: 30/30 and 5/5 are both written
+`0/1`, and every quantity here is recovered from the counts (*Why mycoamr needs
+read depths, not just genotypes*). Zygosity thresholds are a reported convenience, not an input to
+the model -- switching preset moved the heterozygous count from
+`r opt_tab["default", "heterozygous"]` to
+`r opt_tab["counting thresholds", "heterozygous"]` on the same file without
+changing a single call (*Options that change the answer*).
+
+**What it reports.** A genotype label is a decision; the posterior behind it is
+recoverable and worth keeping (*What the reads actually support*). Phase has a
+measured horizon expressible in base pairs, so "unphased" can be quantified
+rather than assumed away (*How far apart phase stays knowable*). LOH is
+detectable from heterozygosity density alone (*Finding loss of heterozygosity*)
+and is not uniform along the chromosome, measured across 130 isolates rather
+than asserted (*Where LOH falls across 130 isolates*). The pieces compose into
+one quantity that differs from a hard call exactly where the evidence is weak
+(*One variant, end to end*).
+
+**Where it stops.** From a VCF alone, a window with no heterozygous calls could
+be an LOH tract or could be a region with no coverage; the scan flags the
+ambiguity rather than resolving it, and supplying the covered regions is what
+resolves it (*What a VCF cannot tell you about LOH*). And deeper sequencing
+does not fix everything: error, reference bias and a skewed heterozygous
+fraction all improve with depth, but overdispersion -- the ordinary consequence
+of library preparation -- does not (*Is the confidence honest?*).
+
+That last pair is the argument for the whole package. Some uncertainty is
+structural rather than statistical, and where that is so, reporting a
+probability is more honest than reporting a label that deeper data would not
+have changed.
+
+Every number here was produced by the same Python library the companion
+notebook calls, reached from R through reticulate, and recomputed as this
+document rendered.
+
+# Session info
+
+```{r sessionInfo}
+cat("mycoamr ", ma$`__version__`, "\n")
+cat("python  ", paste(reticulate::py_config()$version, collapse = "."), "\n")
+cat("seed    ", SEED, "\n\n")
+sessionInfo()
+```

@@ -8,7 +8,8 @@ precedent of Legrand et al. (2026), *pyhgf*, PLOS Comput Biol 22(6): e1014340.
 > from a committed artifact in this repository and the artifact is named beside
 > it. Any figure not yet measured is marked **[PENDING]** and must either be
 > measured or cut — it must not be softened into prose. The capability-gap
-> measurement of MycoSNP-NF and snippy is currently pending.
+> measurement of snippy is done (section 3.1), and the MycoSNP-NF row is
+> resolved as unmeasurable by direct execution for a reason recorded there.
 
 ---
 
@@ -88,10 +89,29 @@ isolates. The software is free, open and available for both Python and R.
 - Existing tools (FUNGAR, ChroQueTas, TheiaEuk, MycoSNP-NF, Pathogenwatch,
   FunResDB) take reads/assemblies/VCFs and emit presence/absence. **Table 1**
   records, per tool and from primary sources, whether heterozygosity, allele
-  fraction, phase, LOH state and a calibrated posterior survive. **[PENDING:
-  the MycoSNP-NF and snippy rows are being measured by direct execution; until
-  that lands they are stated from configuration only, and the table must say
-  so.]**
+  fraction, phase, LOH state and a calibrated posterior survive.
+- The snippy row is now measured rather than inferred, and the measurement is
+  sharper than the configuration-based claim it replaces. Run on two *C.
+  albicans* isolates (SRR1544598, SRR1544621), snippy 4.6.0 reports **zero
+  heterozygous genotypes in 27,355 reported calls** -- every record in its
+  `snps.vcf` is `1/1`. The same run's unfiltered `snps.raw.vcf` holds
+  **135,987 heterozygous calls out of 169,048 (80.4%)**. The heterozygosity is
+  therefore detected at the caller and removed before the user sees it, which
+  is a stronger statement than an inability to represent it: the information
+  exists inside the pipeline and is discarded by its filtering policy, not
+  absent from the data. Since TheiaEuk wraps snippy 4.6.0, its row follows.
+  Artifact `data/validation/genotype_benchmarks/snippy_genotype_measurement.json`.
+  The MycoSNP-NF row remains stated from configuration, and the table says so.
+  Three attempts to measure it by direct execution did not reach variant
+  calling. The third is the informative one: every input FASTQ passed an
+  explicit validation gate -- md5 against ENA, gzip integrity, and a parse
+  yielding 6,950,531 and 10,718,017 reads -- so the reads were sound, and the
+  pipeline then failed in `BWA_PREPROCESS:QC_REPORT` because that step requests
+  `bioconda::pandas=1.5.2`, a package-channel pin that no longer solves. The
+  failure lies in the pipeline's dependency specification rather than in the
+  data or in our harness, and it blocks the measurement without bearing on the
+  claim the row makes. Log retained as
+  `data/validation/genotype_benchmarks/mycosnp_attempt3.log.gz`.
 - What is missing is not another caller but a *representation*: a layer that
   consumes an ordinary VCF and preserves what ploidy makes meaningful.
 - We present mycoamr and, following the standard for a software contribution,
@@ -100,6 +120,9 @@ isolates. The software is free, open and available for both Python and R.
 ## 2 Design and implementation
 
 ### 2.1 Computational framework
+
+The layers and the points at which the library refuses to answer are shown in
+**Figure 8**.
 
 The three quantities and how they compose:
 
@@ -178,11 +201,16 @@ scores <- calibration_scores(calls$posterior, calls$truth)
 
 ### 3.1 Zygosity is present in most resistance-gene calls
 
+**Figure 2** shows what a hard genotype call discards, and **Figure 1** that the
+posteriors behind it are calibrated.
+
 The argument for keeping zygosity depends on how often it is there to keep. We
 measured this across every called *C. albicans* VCF in the repository: 81
 isolates drawn from eight published cohorts, identified as *C. albicans* by
 contig identity rather than by cohort label, carrying 7,141 resistance-gene
-variant calls across 28 genes.
+variant calls across 32 genes. The genes are those the resistance database
+carries for this species, which is wider than the 14-gene curated panel: calls
+land in CMP1, MRR2, RTA3, SWI4 and others outside it.
 
 **68.6% of resistance-gene calls are heterozygous** (95% CI 64.8-72.4%), taking
 the isolate as the unit of independence, because calls within one isolate share
@@ -211,7 +239,7 @@ heterozygosity at ERG11, so we report it as a positive control for the method
 rather than as a finding. An earlier pooled analysis put ERG11 lower still, at
 29.8%; that figure was an artifact of the constructed cohort and is not
 reported here. This comparison was chosen after inspecting the per-gene ranking
-and its p-value is uncorrected for the 28 genes that could have been compared.
+and its p-value is uncorrected for the 32 genes that could have been compared.
 
 All figures reproduce from `examples/zygosity_of_resistance_calls.py`, which
 refuses to run unless it first re-derives a committed per-isolate annotation
@@ -267,6 +295,104 @@ as a compound heterozygote with both copies affected is wrong about 97% of the
 time at 300 bp. That is actionable at the bench and in the clinic, and it is a
 measurement rather than an assumption.
 
+**Long reads show the decay stops, and the model does not.** The fit above is
+built from Illumina read-backed pairs, which run out of evidence at a few
+het-site steps — exactly where we flagged the model as over-predicting. Oxford
+Nanopore reads span far enough to test that extrapolation directly. We took
+heterozygous sites defined by Illumina and resolved phase at them using ONT
+alignments from the same isolate, out to 32 intervening het sites
+(`data/validation/trans_prior/ont_phase_SRR24449796.summary.json`).
+
+The observed trans fraction does not keep rising. It flattens:
+
+| het-site steps | SC5314 | 988 | 987 | 991 | 995 | 993 | block-switch model |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.038 | 0.044 | 0.042 | 0.042 | 0.042 | 0.043 | 0.027 |
+| 2 | 0.053 | 0.062 | 0.060 | 0.060 | 0.060 | 0.061 | 0.053 |
+| 8 | 0.078 | 0.095 | 0.092 | 0.092 | 0.092 | 0.088 | 0.180 |
+| 16 | 0.084 | 0.103 | 0.098 | 0.098 | 0.099 | 0.095 | 0.295 |
+| 32 | **0.089** | **0.110** | **0.104** | **0.105** | **0.105** | **0.100** | **0.416** |
+
+Columns after SC5314 are the final four digits of BioSamples SAMN53807988,
+SAMN53807987, SAMN53807991, SAMN53807995 and SAMN53807993.
+
+By 32 het-site steps the model predicts 0.416 and the six isolates give 0.089
+to 0.110 — an over-prediction of **3.8–4.7×**, with all six curves flat from
+roughly step 16 onward rather than still climbing. The agreement between
+isolates is closer than the gap to the model at every step beyond 4: the six
+observed values at 32 steps span 0.021, while the distance from the highest of
+them to the model is 0.306, around fifteen times that spread. The library's default of P(trans) = 0.5 for an unresolved pair,
+which treats distant sites as independent, is wrong in the same direction and
+by more.
+
+The five further isolates are independent replications rather than
+re-analyses: different strains (BioSamples SAMN53807988, SAMN53807987,
+SAMN53807991, SAMN53807995 and SAMN53807993), different sequencing runs, 63,499
+to 75,896 heterozygous sites, and ONT coverage subsampled from 99.1×, 75.8×,
+61.7×, 61.5× and 59.8× to 35.4× in every case, matching the first isolate's
+effective depth
+(`ont_phase_replication_SRR36379603.summary.json`,
+`ont_phase_replication_SRR36379475.summary.json` and
+`ont_phase_replication_SRR36379805.summary.json`,
+`ont_phase_replication_SRR36381676.summary.json` and
+`ont_phase_replication_SRR36379894.summary.json`, each with its full per-pair
+output alongside as a gzipped artifact). All runs used identical measurement
+parameters, fixed before any replication isolate was selected.
+
+**A seventh isolate does not replicate it, and we report it as measured.**
+SAMN17317142 (ONT SRR13441294, 310.1× subsampled to the same 35.4×, 80,974
+heterozygous sites) gives 0.272, 0.314, 0.386, 0.406 and 0.419 at 1, 2, 8, 16
+and 32 steps. At 32 steps that sits within 0.003 of the block-switch model's
+0.416, but this is not agreement: the curve is nearly flat, rising 0.147 across
+the whole range from an already-high 0.272, where the model rises from 0.053.
+The two curves cross rather than coincide.
+
+The step-1 value is what marks this isolate out, and the per-pair counts say
+what it is not. Two heterozygous sites one step apart are adjacent in the
+genome and are usually carried on a single ONT read. An obvious explanation
+would be that this isolate is divergent from the SC5314 reference, so that some
+of its Illumina heterozygous calls are mapping artifacts in paralogous or
+repetitive regions — positions that are not heterozygous sites at all. The data
+rule that out. Collapsed paralogues make reads *disagree*, raising the
+ambiguous and insufficient categories, and those barely move: 4.8% ambiguous
+and 0.3% insufficient against 3.1–3.4% and 0.1–0.3% across the other six. What
+changes is the confident calls themselves. At one step this isolate returns
+20,690 trans verdicts against 55,469 cis, where the others return 2,678–3,075
+trans against 58,211–69,857 cis — close to a sevenfold excess of trans among
+pairs the reads resolve cleanly.
+
+Adjacent heterozygous sites in trans mean the two variant alleles sit on
+opposite homologues. Finding a quarter of adjacent pairs in that configuration
+is a statement about the genome rather than about the measurement: it is what
+two substantially divergent haplotypes look like, each carrying its own private
+variants, rather than one haplotype carrying a block of them. Depth is not the
+explanation either, since this isolate's coverage was subsampled to the same
+35.4× as every other. We therefore read SAMN17317142 not as a failed
+measurement but as an isolate whose phase architecture genuinely differs from
+the six, which makes the non-replication more substantive rather than less.
+
+We did not register an exclusion criterion for replication isolates before
+these data existed, so this isolate is **not excluded** and is reported here as
+a result. The honest statement of the finding is therefore narrower than the
+six-isolate table alone would suggest: the plateau replicates across six
+isolates drawn from a single BioProject, and did not replicate in the one
+isolate drawn from outside it. On the evidence above that is a limit on generality
+rather than an artifact, and it is the main open question attached to this
+result: the plateau may be a property of related laboratory-adjacent isolates
+and not of the species. One divergent clinical isolate cannot settle how common
+its architecture is, and we do not claim it does.
+
+Two readings are available and we cannot separate them here. Either phase
+blocks are longer than the Illumina-range fit implies, so the block-switch
+model's extrapolation is simply too steep; or a residual fraction of pairs is
+unphaseable for reasons that do not grow with distance — mapping in repetitive
+sequence, for instance — and the plateau height reflects that floor rather than
+true recombination. The measurement constrains the consequence either way: for
+interpretation, a distant heterozygous partner is far more likely to be in cis
+than either the fitted model or the independence default assumes. The next
+section characterises the plateau height directly, which is the condition we
+set for taking the discrepancy further than a caveat.
+
 **Why the pre-registered buffering endpoints were null.** The fitted block
 length, 13,108 bp, is longer than any resistance gene in the panel — ERG11 is
 about 1.6 kb, CDR1 about 4.5 kb. A gene therefore sits inside a single phase
@@ -279,18 +405,315 @@ to the buffering idea being wrong. We offer this as an interpretation the
 measurement supports, not as a result: it was not pre-registered, and a direct
 test needs phenotyped cohorts the public record does not provide.
 
-### 3.3 Standard workflow
+### 3.2b A measured phase law, and what it replaces
 
-Walk one isolate end to end: VCF in, panel match, per-variant posterior, LOH
-track, P(no wild-type copy), refusals and why. Mirrors pyhgf 3.1.
+The plateau above is a statement about a model being wrong. The full per-pair
+artifacts allow a stronger one: the 276,000 records behind each isolate's curve
+carry cis and trans counts per step, so the decay can be fitted directly rather
+than compared against. Pooled across the six isolates this is **12,890,743
+read-resolved heterozygous pairs**.
 
-### 3.4 The posteriors are calibrated
+We fitted five functional forms by binomial maximum likelihood and compared
+them two ways — AIC on the pooled data, and leave-one-isolate-out
+cross-validation scoring the held-out isolate's log-likelihood per resolved
+pair (Fig 9).
+
+| model | params | pooled AIC | held-out negLL/pair |
+|---|---|---|---|
+| floor + switch | 3 | 7,846,818 | **0.304445** |
+| saturating exponential | 2 | 7,848,484 | 0.304509 |
+| block-switch, asymptote fitted | 2 | 7,848,484 | 0.304509 |
+| power law | 2 | 7,850,456 | 0.304586 |
+| block-switch, asymptote fixed at 0.5 | 1 | 8,166,224 | 0.316836 |
+
+The ordering is identical for every one of the six held-out isolates
+separately, so it does not depend on pooling. The saturating exponential and
+the free-asymptote block-switch agree to six decimal places because they are
+the same function reparameterised, which is a check on the fitting rather than
+a result.
+
+**The recommended form is the two-parameter one, not the one AIC selects.**
+AIC prefers the three-parameter floor-plus-switch model, but its out-of-sample
+advantage is 0.000065 negative log-likelihood per pair — 190 times smaller than
+the 0.012391 by which the published fixed-asymptote model is beaten. On nearly
+thirteen million observations AIC over-selects; cross-validation shows the
+third parameter buys essentially nothing on an isolate it has not seen. We
+therefore report
+
+<p align="center"><em>P</em>(trans | <em>s</em> het-site steps) = <em>A</em> (1 &minus; e<sup>&minus;<em>s</em>/&tau;</sup>)</p>
+
+with **A = 0.0970** (between-isolate sd 0.0068; 95% CI 0.0898–0.1041) and
+**&tau; = 2.26 het-site steps** (sd 0.106). Per-isolate values of A span
+0.0842–0.1038 and of &tau; 2.096–2.345, so the plateau height is a constant of
+these genomes to within about 7%, not a quantity that varies freely by strain.
+The published model's assumed asymptote of 0.5 is **5.2× the measured value**.
+
+This answers the question the previous section left open. Of the two readings
+offered there, the fitted &tau; of 2.26 steps is the discriminating number:
+phase does not decay slowly to a high ceiling, it reaches its ceiling within
+two or three heterozygous sites and then stops. That is the signature of a
+floor — a fixed subpopulation of pairs that are in trans irrespective of
+separation — rather than of a block structure whose extrapolation was merely
+too steep.
+
+**What the asymptote means.** Phase here is measured against a single reference
+haplotype. A heterozygous call marks a position at which the non-reference
+homologue differs, and two variants on the same homologue are mutually in cis.
+An asymptote near 0.10 is therefore consistent with roughly 90% of
+heterozygous variants lying on the non-reference haplotype, which is what a
+largely intact pair of divergent homologues would produce. We offer this as
+the interpretation the number supports, not as an independent measurement of
+haplotype structure.
+
+It bears directly on the quantity the library exists to compute. If two
+heterozygous variants are in trans only about a tenth of the time even at
+unlimited separation, then a pair of heterozygous resistance mutations removes
+both wild-type copies far less often than the independence default of 0.5
+implies — and the buffering argument of section 3.2 becomes quantitative
+rather than directional.
+
+We have **not** changed `DEFAULT_TRANS_SWITCH_Q`. Adopting this law would alter
+the behaviour of a released version, and the measurement that justifies it
+rests on six isolates from a single BioProject, at one matched depth (35.4×),
+with phase measured by an ONT design whose error profile differs from the
+Illumina pairs the original default was fitted to. The law is reported here and
+the library's default is left where users' existing results were computed;
+changing it is a versioned decision, not a consequence of this analysis.
+Analysis code, numeric results and the figure are in
+`data/validation/phase_law/`.
+
+### 3.3 Where loss of heterozygosity actually happens
+
+The atlas and its held-out replication are summarised in **Figure 4**, the
+concentration test against the label-permutation null in **Figure 5**, and the
+feature-class breakdown in **Figure 6**.
+
+Everything above treats zygosity as a property of a call. It is also a property
+of a *place*. If loss of heterozygosity were uniform along the chromosome, the
+only thing that would matter about a resistance gene is its sequence. It is not
+uniform, and the structure is strong enough to be worth reporting on its own.
+
+We built an atlas of recurrent LOH in *C. albicans* short-read runs, scoring
+fixed genomic windows for whether heterozygosity is retained or lost across
+isolates. Two questions follow: does the pattern survive in isolates it was not
+derived from, and does it track anything in the genome. The two are answered on
+different builds of the atlas and we keep them apart: the replication test uses
+the frozen A/B partition (90 runs), and the architecture analysis uses a later
+expanded pooling of 130 runs
+(`data/validation/atlas_feature_coincidence_pooled.json`; 1,432 windows, 1,079
+of them polymorphic). The window grid is the same in both.
+
+**It replicates out of sample.** The atlas was split into a discovery half and a
+validation half *by study*, not by isolate, with the partition frozen before the
+comparison (`data/validation/atlas_holdout_ab.json`; split seed 20261212, inputs
+pinned by SHA-256). Splitting by study is the stricter choice and the necessary
+one here: isolates from one sequencing batch share preparation and alignment
+behaviour, so an isolate-level split would let the same batch inform both halves
+and inflate agreement. Of 90 runs, 42 were usable for discovery and 39 for
+validation. Of 814 candidate windows found in the discovery studies, **590
+replicated in the held-out studies — 72.5%**.
+
+**Recurrence is spatially concentrated, in both partitions separately.** Under
+a within-contig rotation null with 10,000 permutations, the discovery partition
+carries 814 polymorphic windows against a null expectation of 1,367 — fold 0.595,
+p = 2.0 x 10^-4. Fewer windows carry the same quantity of LOH than chance allows,
+which is what concentration looks like: the same places lose heterozygosity
+repeatedly rather than LOH being spread thinly. The held-out partition was tested
+the same way and agrees: 699 observed, fold 0.517, p = 2.0 x 10^-4
+(`data/validation/atlas_negative_controls_{A,B}10k_stratified_gc_matched_v3_repeat.json`).
+The concentration is therefore not a property of the half the atlas was built
+from. It is also not a property of the window grid: re-aggregating partition A to
+20 kb and 50 kb reproduces it (fold 0.482 and 0.580, p = 2.0 x 10^-4 at both;
+`data/validation/window_sensitivity/window_size_sensitivity.md`).
+
+Two builds of the discovery atlas exist, and the permutation above was run on the
+later one, whose checksum differs from the build the holdout used. The quantity
+is unchanged between them — both report 814 polymorphic windows of 1,432 and the
+same fold of 0.595 — so the two results are comparable, but they are not
+byte-identical inputs and we record that rather than imply one file.
+
+**The concentration follows chromosome architecture.** LOH rate is enriched
+subtelomerically and falls away toward the chromosome interior:
+
+| distance from telomere | LOH rate |
+|---|---|
+| 0-10 kb | 0.170 |
+| 10-50 kb | 0.32-0.36 |
+| 60-90 kb | 0.29-0.31 |
+| 100-200 kb | 0.188 |
+| beyond 200 kb | **0.086** |
+
+The trend is a broad decline inward rather than a monotone one: read at 10 kb
+resolution it rises again at 30-40 kb and at 70-80 kb, and the outermost band
+is not the maximum at all — 0-10 kb reads 0.170, below every band from 10 to
+90 kb. We give that row rather than begin the table at 10 kb, because the
+obvious reading of the dip is the mappability limit discussed below: short
+reads align poorly in telomeric repeat, so calls of either zygosity thin out
+there, and a window with few calls of either kind is one this method cannot
+speak about. The claim is therefore a broad subtelomeric elevation peaking at
+30-40 kb and falling at the tips, not LOH rate decreasing with distance from
+the chromosome end across the whole range. This matches how the same pattern is
+stated for partition A in the full paper, where it peaks at 40-50 kb and falls
+to 13.8% within 10 kb.
+
+LOH rate also rises away from the centromeres, from 0.030 in windows
+overlapping a centromere to 0.127 beyond 50 kb. Both contrasts are roughly
+four-fold (peak-to-interior, 0.360 against 0.086, is 4.2x), and both are
+gradients rather than step changes, which is harder to produce by accident than
+a single enriched category.
+
+Depletion at repeats is exactly what a mappability artifact looks like, so the
+tests were repeated against nulls matched on unique-20-mer content and GC, and
+again with covered-fraction added as a third matching stratum. Under both, LOH
+burden stays elevated in the terminal 50 kb (fold +3.18 and +3.30, Holm-adjusted
+p = 0.0042 in each) and stays depleted at centromeres (fold -2.28 and -4.05,
+Holm p = 0.0104 and 0.0076). Two results do *not* survive equally: the burden
+excess at major repeat sequences is significant under mappability matching
+(fold +3.88, Holm p = 0.0042) but not once coverage is matched (fold +1.66, Holm
+p = 0.19), so we do not claim it. The `mappability_suspect` class, included as a
+positive control for the artifact itself, behaves as it should — burden inflated
+under both nulls (fold +4.71 and +2.92, Holm p = 0.0042) — which is the evidence
+that the matched nulls are detecting the confound rather than absorbing it.
+
+Two further checks bear on whether a few isolates or a few loci carry the
+result, and neither suggests they do. Per run, LOH burden is elevated in the
+terminal 50 kb in **129 of 130 runs** (median delta +0.166) and depleted at
+centromeres in **120 of 130** (median -0.107); the `mappability_suspect` control
+is positive in 130 of 130, as an artifact class should be. Dropping each feature
+instance in turn — all 16 chromosome ends, all 8 centromeres — moves the burden
+within [+0.136, +0.187] and [-0.101, -0.090] respectively, with no sign change.
+The per-isolate consistency matters more than the permutation p-values here,
+because it is what rules out a handful of unusual genomes driving a
+genome-averaged statistic.
+
+The shape of the LOH, not only its location, points somewhere specific. Tracts
+of contiguous LOH within 200 kb of a chromosome end are no longer than interior
+ones at the median (20 kb in both), but they are far more often *long*: 8.1% of
+near-end tracts reach 100 kb or more, against 3.2% of interior tracts. The
+subset actually anchored at the end is more extreme still — 211 tracts, median
+36.2 kb, and **19.4% at 100 kb or more**, up to 286 kb. Long LOH anchored at a
+chromosome end is the expected footprint of break-induced replication, in which
+a break near the telomere is repaired by copying the homologue outward to the
+end, and it is a mechanism already described in this species. We note the
+correspondence and leave it there: these are window-derived tracts, not
+breakpoint-resolved events, and anchored tracts carry only 9.1% of near-end LOH
+bases, so the mechanism can at most account for a minority of the enrichment.
+
+One QC result belongs with this. No window in any feature class is LOH in every
+run (`universal_loh_windows: 0`, universal share 0.0 throughout). That matters
+because the earlier version of this atlas did contain such windows, all on the
+ChrR rDNA arm, where no run carries a heterozygous call because reads are not
+uniquely placeable and the window scored near-total LOH while measuring nothing
+(recorded under Deviations in `ANALYSIS_PLAN.md`). Their absence here is the
+check that the withholding rule removed that artifact rather than merely
+down-weighting it.
+
+The two claims are not equally robust to window size, and the difference is worth
+stating. Subtelomeric enrichment survives re-running the analysis on 20 kb
+windows (fold +3.59 and +3.33, Holm p = 0.0042 under both matched nulls, positive
+in 39 of 42 runs). At 50 kb it does not, but that comparison is uninformative by
+construction: the class is *defined* as the terminal 50 kb, so at that window size
+it collapses to roughly one window per chromosome end and the contrast has nothing
+left to measure (per-run median exactly 0.000, 18 of 42 positive). Centromeric
+depletion is the weaker of the two: it is significant at the primary 10 kb grid
+only, and at 20 kb and 50 kb the direction persists per run (38 of 42 and 42 of
+42) while significance does not (Holm p = 0.24 and 1.0). We therefore report
+subtelomeric enrichment as the robust finding and centromeric depletion as
+directionally consistent but grid-dependent.
+
+This analysis is **exploratory**. The artifact records `post_hoc: true`: the
+feature classes were chosen after the atlas existed. The holdout replication
+above is the pre-specified component; the architecture result is not, and is
+reported as a description of the genome rather than a tested hypothesis. One
+asymmetry in the evidence should be read plainly: the leave-one-contig-out
+jackknife in the artifact tracks the window-overlap statistic, not the burden
+statistic the two claims above rest on. Burden robustness comes from the per-run
+and per-instance checks just given, not from that jackknife.
+
+**The resistance panel is not enriched, and position does not explain that.**
+Within the same atlas, windows overlapping the curated panel show no excess LOH
+(rate 0.124 against 0.106 elsewhere; observed rate delta 0.018 against a null
+delta of 0.022 — if anything slightly less than chance). Given the architecture
+result, the obvious reading is that the panel's genes simply sit in the LOH-cold
+interior. They do not. Of the 12 panel genes carrying a usable name in the
+reference annotation, **none lies within 100 kb of a telomere**, but neither do
+most genes: the panel's median distance to the nearest telomere is 466 kb
+against a genome-wide median of 446 kb, and in 20,000 draws of 12 genes from the
+same chromosomes a random panel is at least this interior 45% of the time
+(`data/validation/panel_gene_position.json`; seed 20261224). Zero of 12 within
+the elevated band is likewise unremarkable, with 1.6 expected and p = 0.18.
+
+The panel null therefore survives a control it could easily have failed. Azole
+and echinocandin resistance genes sit at ordinary places in the genome, and the
+LOH architecture that governs the rest of the chromosome applies to them no
+differently. That is a cleaner statement than the bare null was, because it
+removes the positional confound rather than explaining the null away — but it is
+still a null, and it is one of several (section 4.1).
+
+**It does not yet generalise across species.** The same prediction was
+registered for *C. tropicalis* (`ANALYSIS_PLAN.md` v1.21, registered before the
+data existed) and returned **not confirmed**. The direction held — LOH 7.42%
+inside the terminal 50 kb against 2.98% outside, burden +0.044, fold 1.90, with
+25 of 34 isolates positive — but neither the rotation null nor the matched null
+reached significance (Holm p = 1.0 for both). The registered decision rule had no
+branch for a positive direction that clears no threshold; that gap is recorded as
+a drafting defect in the plan rather than resolved after the fact
+(`data/validation/ctropicalis_telomere_v1_21_verdict.md`). Telomere-proximal LOH
+is, for now, a *C. albicans* result that a second species leans toward without
+confirming.
+
+### 3.4 Standard workflow
+
+One locus, end to end, with every figure below produced by the code in Listings
+1-3 at version 1.0.0 and reproduced in the Python and R companion documents.
+
+A call with 30 reference and 30 alternate reads is as clean a heterozygote as a
+caller will emit: the posterior puts 0.999988 on *het* and 1.66e-06 on *hom
+alt*. Asked the question the clinic cares about — is any wild-type copy left? —
+the library's answer depends on what else is known about the locus, and the
+point of the section is that the answer moves a long way without the read data
+changing at all:
+
+| what is known about the locus | P(no wild-type copy) |
+|---|---|
+| the call alone, LOH unlikely (P = 0.02) | 0.0000 |
+| the call alone, LOH likely (P = 0.80) | 0.0000 |
+| a second resistance call 3 het-sites away | 0.0731 |
+| a second resistance call 20 het-sites away | 0.3192 |
+| that second call proven to be in *trans* | 1.0000 |
+
+The first two rows are the honest limit of a single call. A confidently
+heterozygous site has essentially no probability of having lost its wild-type
+copy, and raising the LOH prior from 0.02 to 0.80 does not change that to four
+decimal places — the prior acts multiplicatively on an already negligible
+`hom_alt` term. Reporting this is deliberate: the LOH layer earns its place at
+ambiguous calls and at compound loci, not at clean heterozygotes, and a reader
+who expects the prior to dominate everywhere should see that it does not.
+
+Rows three to five are where the representation does work a genotype cannot.
+The second call is itself heterozygous, so neither variant alone removes the
+wild-type protein; whether the isolate has a functional copy depends on whether
+the two sit on the same homologue. At 3 het-site steps the block-switch model
+gives P(trans | unresolved) = 0.0770 and the joint answer is 0.0731; at 20
+steps the model gives 0.3360 and the answer is 0.3192. If phasing resolves the
+pair into *trans*, the answer is 1.0000 — no wild-type copy at all. The same
+two variant records therefore support answers spanning 0.0731 to 1.0000
+depending only on phase, which is the quantity a presence/absence readout
+discards.
+
+Where the library cannot answer, it says so rather than defaulting. With no LOH
+track supplied, the estimate carries `loh_assessed = False` and the caveat *"LOH
+not assessed at this locus; estimate uses the genotype posterior without an LOH
+update"*, so a downstream consumer can tell a computed 0.0000 from an
+unassessed one. Section 3.6 lists the other refusals.
+
+### 3.5 The posteriors are calibrated
 
 This is the load-bearing section and the direct analogue of pyhgf's parameter
 recovery.
 
-**Simulation-based calibration of the LOH HMM**
-(`data/validation/hmm_sbc.md`): 200 replicates, 36,000 windows scored.
+**Simulation-based calibration of the LOH HMM** (**Figure 7**;
+`data/validation/hmm_sbc.md`): 200 replicates, 36,000 windows scored.
 The randomised probability integral transform is uniform
 (chi2 = 13.6, 9 df, p = 0.1361) and calibration ECE over posterior deciles is
 0.0021. Stated limit, which the artifact already states and the manuscript
@@ -318,7 +741,7 @@ scenario: well-specified 0.006, binomial 0.005, empirical reference bias
 synthetic scenarios other than `well_specified` deliberately violate the
 fitted model's assumptions; the posterior degrades rather than breaking.
 
-### 3.5 What the representation buys, and what it does not
+### 3.6 What the representation buys, and what it does not
 
 Report the derived-state comparison **with its weakness stated in the text,
 not hidden**: a presence/absence representation cannot separate heterozygous
@@ -354,7 +777,10 @@ State directly, with the pre-registration cited:
   (Freedman-Lane p = 0.4194, delta-AIC +1.24, n = 25).
 - The registered serial within-host primary was also null (Spearman
   rho = 0.464, permutation p = 0.1800, 10 series; rho = 0.053, p = 0.8728 on
-  12 combined series).
+  12 combined series). **Figure 3** plots those transitions against the measured
+  MIC change. It is shown because a null is easier to judge from the scatter
+  than from a coefficient, and the scatter is what makes clear that the series
+  are too few and too short to settle the question in either direction.
 
 These are pre-registered with a plan SHA-256 and are public. They bound what
 the library has been shown to *do for a clinical question*; they do not bear
@@ -369,6 +795,72 @@ and aneuploid extension (dosage calibration currently degrades at CN=3,
 ECE 0.309, which is a stated boundary); integration with routine workflows.
 
 ---
+
+## Figure legends
+
+**Figure 1. The zygosity posterior and the buffering joint are calibrated on
+synthetic truth.** (A) Posterior probability assigned to the true zygosity
+state across simulated allele-fraction and depth combinations. (B) The joint
+quantity P(no wild-type copy) at synthetic sites carrying loss of
+heterozygosity. Both panels use simulated data, where the generating state is
+known; `fig1_calibration.png`.
+
+**Figure 2. What a hard genotype call discards.** (A) Per isolate, the number of
+resistance-gene calls whose zygosity collapses when a fixed genotype threshold
+replaces the posterior. (B) Candidates that are unbuffered — no wild-type copy
+remaining — yet invisible to a presence/absence readout. (C) The same question
+against synthetic truth, where the answer is known: is any wild-type copy left?
+`fig2_missed_calls.png`.
+
+**Figure 3. Zygosity transitions against MIC change in serial cohorts.** Twelve
+serial series; each point is a transition between successive isolates of one
+patient, plotted against the change in measured fluconazole MIC.
+`fig3_cohort.png`.
+
+**Figure 4. The LOH atlas and its held-out replication.** (A) Fraction of
+recurrent windows recovered in the held-out partition. (B) Usable runs at >= 90%
+genome coverage in each partition, against the 45 logged per partition.
+`fig4_atlas.png`.
+
+**Figure 5. LOH is concentrated, not uniform.** Observed count of polymorphic
+LOH windows against a label-permutation null. `fig_concentration.png`.
+
+**Figure 6. Where the LOH concentration is, and is not (post hoc).** (A) LOH
+burden at each annotated feature class, as the LOH rate inside the class minus
+outside, with the pooled 130-run null mean marked. (B) The telomere-proximal
+gradient, peaking at 40-50 kb. Note that the per-row p-values in panel A are
+the **pooled, unmatched** Holm-adjusted values, which is what the panel label
+states; the matched-null values quoted in section 3.3 are the ones the paper
+claims, and they differ because matching on mappability, GC and covered
+fraction is what separates a real enrichment from a coverage artifact.
+`fig_features.png`.
+
+**Figure 7. Simulation-based calibration of the LOH HMM.** Randomised
+probability integral transform over 200 replicates and 36,000 scored windows.
+Uniformity indicates the posteriors are calibrated under the model family they
+assume. `fig_hmm_sbc.png`.
+
+**Figure 8. Library architecture.** How a VCF enters, what each layer adds, and
+where the library refuses to answer. `fig_architecture.png`.
+
+**Figure 9. A measured phase law replaces an assumed asymptote.** (A) Observed
+fraction of read-resolved heterozygous pairs in trans against the number of
+intervening heterozygous sites, for each of the six dual-platform isolates
+(points, one colour per isolate; ONT coverage subsampled to 35.4x in every
+case). Solid line, the two-parameter saturating exponential fitted by binomial
+maximum likelihood to all 12,890,743 resolved pairs pooled, A = 0.097 and
+tau = 2.26 het-site steps. Dashed line, the published block-switch model with
+its asymptote assumed at 0.5, which is 5.2x the measured value. (B)
+Leave-one-isolate-out cross-validation: excess held-out negative
+log-likelihood per resolved pair relative to the best model, with each isolate
+in turn withheld from fitting and scored. The three-parameter floor-plus-switch
+model is best by a margin of 0.000065 over the two-parameter saturating
+exponential, while the fixed-asymptote model is worse by 0.012391 -- 190 times
+larger. The ordering shown is the same for all six isolates scored separately.
+`fig_phase_law.png`.
+
+**Graphical abstract.** Each existing approach is exactly wrong in the case the
+library is built for. `graphical_abstract.png`.
 
 ## Submission checklist
 

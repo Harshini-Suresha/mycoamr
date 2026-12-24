@@ -698,3 +698,65 @@ same runs by `examples/window_size_sensitivity_5kb.py`
   window-size behaviour, not a re-measured fold-over-null. Completing it
   needs a re-push of 5kb-1 for the 16 ENA failures and a push of the local
   `kaggle/loh_atlas_a_5kb_2`, which has never been pushed.
+
+> **Superseded in part by the 28-run entry below (2026-12-22).** The
+> inflation ratio and the parent/child agreement held when kernel 2 landed.
+> The "12 het-free windows" figure did not: it is 1 of 40 at 28 runs,
+> because "het-free in every run" is a count that can only fall as runs are
+> added. Read the het-free numbers below, not these.
+
+## 2026-12-22 - 5-kb sensitivity kernel (A-5kb-2) COMPLETE, 28 runs combined
+
+`mycoamr-loh-atlas-a-5kb-2` finished (COMPLETE 2026-12-22, 9h47m): **22 of 22
+runs, 0 failed** - no ENA failures at all, against 16 of 23 in kernel 1. That
+is consistent with the portal outage reading of those 16 failures but does not
+establish it: kernel 2 fetched 22 *different* accessions, so the only real
+test is the 5kb-1 re-push, which is still running. Output
+pulled to `data/atlas_a_5kb_2/`; every run clears 90% genome coverage (lowest
+SRR8324560 at 91.1%), so all 22 are usable.
+
+`examples/window_size_sensitivity_5kb.py` now takes repeatable `--atlas-5kb`
+and `--atlas-10kb` directories, because partition A's 5-kb re-call spans two
+kernels and its 10-kb counterpart spans `data/atlas_a` + `data/atlas_a2`
+(three of kernel 2's runs - SRR848046, SRR852112, SRR9192551 - sit only in
+`atlas_a2`, so the old single-directory default would have died on a missing
+file). A run found in two directories is now a hard error: `atlas_a_last2`
+duplicates two `atlas_a2` runs byte-for-byte, and passing both would have
+added them to the recurrence denominator twice. The three hand-set counts
+(`--assigned/--completed/--failed`) are gone; every count in the report is
+derived from what landed, which is why the committed report kept reading
+"7 of 23 runs, 6 usable" after kernel 2 arrived. Re-running the refactor on
+kernel 1 alone reproduces the committed 6-run figures exactly (3.43x, 31
+windows, 12 het-free, 679/700 agreement), so the changes below are the added
+runs and not the rewrite. Covered by `tests/test_window_size_sensitivity_5kb.py`.
+
+Combined result, **28 runs** (29 landed, ERR263535 excluded at 67.5%
+coverage), in `data/validation/window_sensitivity/window_size_sensitivity_5kb.{json,md}`:
+
+- **LOH inflation is unchanged**: median 3.43x more LOH windows per run at
+  5 kb, identical to the 6-run figure, range now 2.36-6.47 (was 2.36-5.89).
+- **Parent/child agreement stays exact** at 4.7x the data: all 4,072 ten-kb
+  LOH windows have both 5-kb halves LOH, and no window has two LOH halves
+  without a 10-kb LOH call (no `parent_0_halves_2`, no `parent_1_halves_0`
+  or `_1`). 4,058 windows have exactly one LOH half - the finer scale calls
+  LOH the 10-kb window cannot see.
+- **The het-free signature largely dissolves**: at matched n, 40 5-kb windows
+  reach >= 70% LOH and only **1** has zero het in every run, against 12 of 31
+  at 6 runs; at 10 kb, 5 reach >= 70% and none is het-free. This is n, not
+  contradiction - requiring zero het across 28 runs is far stricter than
+  across 6 - but it means the het-free count is not a stable artefact
+  signature and should not be quoted as one.
+- **The rDNA conclusion survives on the region statistic**, which is the one
+  that does not depend on n this way: inside
+  `NC_032096.1:1,850,000-2,300,000` the median is 0.00 het/kb at 5 kb against
+  4.80 genome-wide (0.10 against 5.20 at 10 kb), and 1,496 of 2,425 region
+  windows are LOH at 5 kb (61.7%) against 571 of 1,219 at 10 kb (46.8%). The
+  rDNA/mappability artefact is still present and still more visible at 5 kb.
+- Polymorphic windows rise from 536 to 1,987 at 5 kb (172 to 736 at 10 kb),
+  as expected with more runs to disagree.
+
+Still open: the 16 ENA-failed runs of kernel 1. `mycoamr-loh-atlas-a-5kb-1`
+was re-pushed and is RUNNING as of 20:30 on 2026-12-22; when it lands the
+same command picks it up with no flag changes and takes the sensitivity to at
+most 45 runs. The concentration permutation is still not re-run - 28 of 45
+runs cannot support it, and it is a sensitivity, not a registered primary.

@@ -73,6 +73,20 @@ def zygosity_counts(annotation: dict) -> collections.Counter:
     return collections.Counter(c["zygosity"] for c in calls)
 
 
+def called_genes(annotation: dict) -> set[str]:
+    """Gene names among the calls that carry a zygosity.
+
+    The same filter as ``zygosity_counts``, so the gene set and the call
+    counts describe the same calls. These are the genes the resistance
+    database carries for the species, which is wider than the curated panel.
+    """
+    return {
+        c["gene"]
+        for c in (annotation.get("calls") or [])
+        if "zygosity" in c and c.get("gene")
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
@@ -92,6 +106,16 @@ def main() -> int:
         mean = statistics.mean(fractions)
         claimed = stored["isolate_level"]["mean_het_fraction"]
         ok = abs(mean - claimed) < 5e-4 and len(rows) == stored["n_isolates"]
+        n_genes, gene_list = stored.get("n_genes"), stored.get("genes")
+        if n_genes is not None or gene_list is not None:
+            genes_ok = (
+                isinstance(gene_list, list)
+                and n_genes == len(gene_list) == len(set(gene_list))
+            )
+            ok = ok and genes_ok
+            print(f"artifact: n_genes={n_genes}, list carries "
+                  f"{len(gene_list) if isinstance(gene_list, list) else 'n/a'}"
+                  f" ({'consistent' if genes_ok else 'INCONSISTENT'})")
         print(f"artifact: {len(rows)} isolates, mean {mean:.1%}, claims {claimed:.1%}")
         print("consistent" if ok else "INCONSISTENT")
         return 0 if ok else 1
@@ -111,8 +135,11 @@ def main() -> int:
     print(f"control {CONTROL} reproduces the committed artifact")
 
     rows = []
+    genes: set[str] = set()
     for index, (accession, vcf) in enumerate(sorted(paths.items()), start=1):
-        counts = zygosity_counts(annotate(accession, vcf, cache))
+        annotation = annotate(accession, vcf, cache)
+        counts = zygosity_counts(annotation)
+        genes |= called_genes(annotation)
         total = sum(counts.values())
         if not total:
             print(f"  [{index}/{len(paths)}] {accession}: no calls, skipped")
@@ -132,8 +159,18 @@ def main() -> int:
     mean = statistics.mean(fractions)
     sd = statistics.stdev(fractions)
     half = 1.990 * sd / len(fractions) ** 0.5
-    print(f"\n{len(rows)} isolates, {sum(r['n_calls'] for r in rows):,} calls")
+    print(f"\n{len(rows)} isolates, {sum(r['n_calls'] for r in rows):,} calls "
+          f"across {len(genes)} genes")
     print(f"mean het fraction {mean:.1%} (95% CI {mean - half:.1%} to {mean + half:.1%})")
+    print("genes: " + ", ".join(sorted(genes)))
+
+    stored = None
+    if ARTIFACT.exists():
+        with ARTIFACT.open() as handle:
+            stored = json.load(handle).get("n_genes")
+    if stored is not None and stored != len(genes):
+        print(f"MISMATCH: artifact records n_genes={stored}, measured {len(genes)}")
+        return 1
     return 0
 
 
