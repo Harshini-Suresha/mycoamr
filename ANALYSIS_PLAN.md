@@ -3461,3 +3461,48 @@ prediction benchmark that succeeds, which is a different thing and is not
 required of an original research paper. Claiming a prediction result the data
 cannot support, or omitting the three nulls, is the failure mode that would
 actually cost the submission.
+
+### 2026-12-24 — equivalence bounds for the three MIC nulls (post hoc)
+
+PLOS Computational Biology's own "Ten simple rules for good research
+practice" says never to report "no association" merely because a p-value
+exceeds 0.05, and names equivalence testing or a Bayesian analysis as the
+way to support a claim of invariance. The draft's MIC section opened with
+a flat "It does not", 28 lines before its own nuance arrived, and the
+abstract's finding (iv) read "does not improve ... prediction". Both were
+assertions of absence resting on p = 0.419, 0.102 and 0.236.
+
+**What was already there, and is better than TOST for the purpose.**
+`examples/p_no_wt_power_sensitivity.py` simulates under the registered
+alternative while holding the real design matrix, and reports 80% power
+only at b2 = 4.4 against an observed 1.26, calibrated at 4.5% against a
+nominal 5%. That answers the design-side question: what the cohort could
+have detected. It was already labelled post hoc and already said the result
+"does not establish that P(no wild-type copy) is uninformative".
+
+**What was missing.** The data-side question: what the estimates exclude.
+`examples/p_no_wt_equivalence.py` now answers it, with the bound fixed as
+one two-fold dilution step (|b2| = 1.0 on log2(MIC)) on the argument that
+broth microdilution reports in two-fold steps, so an increment below one
+step is beneath the granularity of the measurement it would improve. That
+argument does not depend on the observed values, but the bound was set
+knowing them, so the analysis is post hoc and is labelled as such in the
+artifact, the script's docstring and the manuscript.
+
+**Result: 0 of 5 arms support equivalence.** The *C. albicans* primary's
+interval runs [0.116, 2.2e6], its secondary [-53.2, 19.0], the
+*C. tropicalis* primary [0.000, 2.857], its secondary [0.000, 2.867], and
+the pooled discordance cohort [-1.49e5, 9.5e4]. Every one reaches past the
+bound, most by orders of magnitude. The first and last are so wide that
+they say the parameter is barely identified at all, which the draft had
+already observed in prose for the discordance cohort ("not weakly
+estimated, it is barely estimated at all") and which the *C. albicans*
+collinearity analysis predicts (R^2 0.886 on the binary count, VIF 8.8).
+
+This is the unfavourable one of the two possible outcomes. Had the
+intervals come back tight, the paper could have claimed absence within a
+stated margin, which would have been stronger than a null. They did not,
+so the claim is the weaker and correct one: no improvement was detected,
+and these cohorts could not have detected one of reportable size. The
+abstract and the section opening now say that instead of asserting
+absence. Nothing else was changed, and no threshold was moved.

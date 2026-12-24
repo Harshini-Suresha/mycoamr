@@ -1,0 +1,82 @@
+{
+  "arms": [
+    {
+      "arm": "primary_binary_plus_p_no_wt",
+      "coef_extra": 1.2562633580144793,
+      "coef_extra_ci95": [
+        0.11638737137638569,
+        2209686.6770124636
+      ],
+      "cohort": "albicans_matched_substitution",
+      "equivalence": "inconclusive",
+      "freedman_lane_p": 0.4193580641935806,
+      "n": 25,
+      "source": "data/validation/p_no_wt_predicts_mic.json",
+      "why": "interval reaches +2.21e+06, past the 1.0 bound"
+    },
+    {
+      "arm": "secondary_af_plus_p_no_wt",
+      "coef_extra": 0.10551572784797787,
+      "coef_extra_ci95": [
+        -53.223109019288344,
+        19.03930379286368
+      ],
+      "cohort": "albicans_matched_substitution",
+      "equivalence": "inconclusive",
+      "freedman_lane_p": 0.9759024097590241,
+      "n": 25,
+      "source": "data/validation/p_no_wt_predicts_mic.json",
+      "why": "interval spans both bounds: the data are compatible with substantial effects in either direction"
+    },
+    {
+      "arm": "primary_binary_plus_p_no_wt",
+      "coef_extra": 2.10344448749168,
+      "coef_extra_ci95": [
+        0.0,
+        2.857142857142858
+      ],
+      "cohort": "ctropicalis_primary_national_survey",
+      "equivalence": "inconclusive",
+      "freedman_lane_p": 0.10188981101889812,
+      "n": 50,
+      "source": "data/validation/p_no_wt_predicts_mic_ctropicalis.json",
+      "why": "interval reaches +2.86, past the 1.0 bound"
+    },
+    {
+      "arm": "secondary_af_plus_p_no_wt",
+      "coef_extra": 1.000590867567807,
+      "coef_extra_ci95": [
+        0.0,
+        2.8673469387755097
+      ],
+      "cohort": "ctropicalis_primary_national_survey",
+      "equivalence": "inconclusive",
+      "freedman_lane_p": 0.47135286471352866,
+      "n": 50,
+      "source": "data/validation/p_no_wt_predicts_mic_ctropicalis.json",
+      "why": "interval reaches +2.87, past the 1.0 bound"
+    },
+    {
+      "arm": "primary_binary_plus_p_no_wt",
+      "coef_extra": -9.07,
+      "coef_extra_ci95": [
+        -149000.0,
+        95000.0
+      ],
+      "cohort": "pooled_discordance",
+      "equivalence": "inconclusive",
+      "freedman_lane_p": 0.236,
+      "n": 17,
+      "source": "manuscript/bioinformatics_draft.md, patient bootstrap, 10,000 resamples",
+      "why": "interval spans both bounds: the data are compatible with substantial effects in either direction"
+    }
+  ],
+  "conclusion": "No arm supports equivalence. Every interval reaches past one dilution step, most of them by orders of magnitude, so the data do not rule out increments of reportable size. The registered endpoints therefore license 'no improvement was detected, and these cohorts could not have detected one of plausible size' and not 'the increment is zero'.",
+  "n_arms": 5,
+  "n_equivalent": 0,
+  "post_hoc": true,
+  "post_hoc_note": "the bound was chosen after the coefficients were known; it rests on an assay-granularity argument independent of them, but is weaker than a registered bound",
+  "registered": false,
+  "sesoi_justification": "one two-fold broth-microdilution step; an increment below the assay's own granularity is neither reportable nor clinically actionable",
+  "sesoi_log2_mic": 1.0
+}

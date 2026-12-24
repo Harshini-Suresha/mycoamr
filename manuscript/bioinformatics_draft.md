@@ -51,10 +51,14 @@ prior is strain-dependent by 6.4-fold**, 0.042 in SC5314-like backgrounds
 against 0.272 in a divergent clinical isolate, so a fixed phasing prior
 misstates compound heterozygosity by that factor; the library exposes the
 measurement as a command rather than shipping our value as a constant.
-(iv) **Zygosity-aware annotation does not improve fluconazole MIC prediction
-over counting**, in three pre-registered tests that all returned null
+(iv) **No improvement in fluconazole MIC prediction over counting was
+detected**, in three pre-registered tests that all returned null
 (Freedman-Lane p = 0.419, 0.102 and 0.236), including one whose cohort was
-assembled specifically to maximise the identifying variation. All three fail
+assembled specifically to maximise the identifying variation. None of these
+is a claim that the increment is zero: no arm's interval excludes an effect
+of one two-fold dilution step, so the data rule nothing out, and design
+sensitivity puts the registered cohort's detectable increment at 3.5 times
+the one observed. All three fail
 upstream of the model -- two cohorts carry almost no zygosity variation at
 resistance sites, and the third's variation sits in *ERG11* polymorphisms --
 so these are nulls about available cohorts, not evidence that a surviving
@@ -1190,8 +1194,12 @@ the binary resistant/susceptible call that other tools already emit*?
 If it does not, the probabilistic machinery is a more careful way of
 saying what a simpler method already says.
 
-It does not - in three registered tests across two registrations, none
-of which met its rule. The first two are v1.18's, and v1.18 named two
+No improvement was detected - in three registered tests across two
+registrations, none of which met its rule. Whether the increment is
+*zero* is a separate question, and one these cohorts cannot settle:
+"What this does and does not establish, quantified" below gives the
+design sensitivity, and `examples/p_no_wt_equivalence.py` the
+equivalence bounds. Neither licenses a claim of absence. The first two are v1.18's, and v1.18 named two
 cohorts:
 the *C. tropicalis* national-survey frame as the primary, and the
 matched-substitution set (v1.5, n = 25, balanced across zygosities by
@@ -1234,6 +1242,26 @@ increment of zero it rejects 4.5% of the time against a nominal 5%
 (`examples/p_no_wt_power_sensitivity.py`, 400 simulations of 499
 permutations per grid point; post hoc, and deliberately not observed
 power).
+
+**And the intervals rule nothing out (post hoc).** Design sensitivity
+asks what the cohort could have detected; equivalence asks what the
+estimate excludes, and the two can disagree. Taking one two-fold
+dilution step as the smallest increment worth reporting -- |b2| = 1.0 on
+log2(MIC), the granularity of broth microdilution itself, so an effect
+below it could not be acted on even if real -- **none of the five arms
+across the three registrations supports equivalence**. The registered
+*C. albicans* primary runs [0.116, 2.2 x 10^6], its secondary
+[-53.2, 19.0], the *C. tropicalis* primary [0.000, 2.857] and its
+secondary [0.000, 2.867], and the pooled discordance cohort
+[-1.49 x 10^5, 9.5 x 10^4]. Every one reaches past the bound, most by
+orders of magnitude. The nulls therefore say that no improvement was
+detected and that these cohorts could not have detected one of
+reportable size; they do not say the increment is zero, and this paper
+does not claim it is. The bound is post hoc and was set knowing the
+coefficients: it rests on an assay-granularity argument that does not
+depend on them, but it is weaker than a registered bound would have
+been, and nothing above rests on it alone
+(`examples/p_no_wt_equivalence.py`, `--check` reproducible).
 
 The reason is visible in the predictors rather than in the sample size
 alone. Summed to one value per isolate, P(no wild-type copy) has an
