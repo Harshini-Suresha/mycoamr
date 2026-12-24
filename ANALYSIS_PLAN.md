@@ -3406,3 +3406,58 @@ unestablished, not pending.
 nine VCF paths all reporting `total_calls: 0`, with no abort in the log. The
 VCFs lived under Kaggle's /tmp and did not come back in the kernel output, so
 nothing is salvageable from it.
+
+### 2026-12-24 — the search for a fourth MIC cohort, and why it ends here
+
+Asked whether a prediction cohort could still be assembled, three routes were
+checked and all three close.
+
+**1. Structured susceptibility metadata: closed in both archives.** ENA was
+already known to carry none. NCBI BioSample is a separate store and had not
+been checked. It returns 431 *C. albicans* samples matching fluconazole, which
+looks promising until the attributes are read: across 300 fetched samples the
+only drug-related fields are `drug_concentrations` (6 samples, every one
+reading `FLC 2 ug/mL` -- the experimental exposure concentration, not a
+measured MIC) and `phenotype` (4 samples, reading `small colony` or `large
+colony`). Two mentions of "MIC" as an attribute value in 300 samples; the 431
+hits are 53 titles and abstracts that say "fluconazole". No structured
+susceptibility data exists in either archive.
+
+**2. The AAC 2017 SENTRY surveillance collection: no deposited reads.**
+Castanheira *et al.*, AAC 61(10):e00906-17, sequenced five
+fluconazole-nonsusceptible *C. albicans* isolates out of 1,310 tested. The
+full text contains no accession of any kind -- no SRR, PRJNA, PRJEB, SAMN,
+BioProject, BioSample or GenBank identifier, and no data-availability or
+deposition statement. From the other direction, none of ENA's 646
+*C. albicans* studies mentions SENTRY, JMI Laboratories or Castanheira. The
+reads were never deposited. Even had they been, the set is five isolates all
+drawn from the nonsusceptible tail, so the outcome has no variance and no
+model can be fitted to it.
+
+**What the paper does give, and it is worth citing.** Its abstract reports
+zygosity directly: "Gain-of-function, Erg11 heterozygous, and Erg3 homozygous
+mutations were observed in 1 isolate each." An independent surveillance
+program, with no interest in this question, recorded zygosity at resistance
+loci and found both states among five resistant isolates. That is supporting
+context for why the quantity is worth annotating, not a benchmark.
+
+**3. The catheter-biofilm cohort (mBio 2026) is unsuitable by design.** Its
+isolates test fluconazole-susceptible by standard methods and resistant when
+grown in urine, so MIC is not a stable property of the genotype in that
+collection and cannot serve as the outcome.
+
+**Conclusion.** The only route that has ever produced a cohort is mining a
+paper's own MIC table and joining it to deposited reads by strain name, which
+is how the Ford 2015 set exists. Three registered tests have now been run on
+the cohorts reachable that way, and all three returned null. The prediction
+endpoint stands closed on public data, and the manuscript states it as such.
+
+**On the submission.** The draft already carries four benchmarks: against
+presence-only representations (chance ~0.50 against 0.98-1.00), against hard
+thresholds (9-17% of hom-alt sites missed at depth >=30), against orthogonal
+callers (ECE 0.006), and against Illumina truth for heterozygous calling
+(F1 0.89-0.93 across five isolates). What is absent is a *phenotype*
+prediction benchmark that succeeds, which is a different thing and is not
+required of an original research paper. Claiming a prediction result the data
+cannot support, or omitting the three nulls, is the failure mode that would
+actually cost the submission.
