@@ -1,8 +1,41 @@
 # CHIF-NET *ERG11* calling on Kaggle
 
-Calls the 48 isolates registered under plan v1.24. Four batches, balanced by
-base count: 11, 12, 13 and 12 isolates at 27.5–28.9 Gbase each, so no kernel
-approaches the 12-hour limit.
+Calls the 48 isolates registered under plan v1.24, in **nine batches packed
+under a 13 Gbase ceiling** — 3 to 7 isolates each, 11.6–13.1 Gbase.
+
+## Why nine and not four
+
+The first version of this notebook used four batches of 11–13. That would
+have failed. The Ford cohort kernel is the only measurement available, and it
+took **682 minutes — 11.4 hours — for 13 isolates**: a median of 54 minutes
+each against 1.85 Gbase, with a worst isolate at 83 minutes. This project
+carries **fifteen `repair` kernels**, which is what over-running looks like
+after the fact.
+
+CHIF-NET's isolates are larger, a median 2.22 Gbase, so the same rate gives
+about 65 minutes each and 13 per kernel projects to **14 hours typically**.
+
+Batches are therefore packed by base count, not by isolate count, because one
+outlier otherwise decides the outcome: `SRR13587668` alone is 5.90 Gbase, or
+about 2.9 hours. Under the ceiling every kernel sits near 6 hours typically
+and **9.8 hours at the Ford kernel's worst per-isolate rate**, which leaves
+real margin.
+
+| batch | isolates | Gbase | typical | worst |
+|---|---|---|---|---|
+| 1 | 7 | 13.1 | 6.4h | 9.8h |
+| 2 | 6 | 13.0 | 6.3h | 9.7h |
+| 3 | 6 | 12.8 | 6.2h | 9.5h |
+| 4 | 3 | 12.6 | 6.1h | 9.4h |
+| 5 | 6 | 12.4 | 6.1h | 9.3h |
+| 6 | 5 | 12.4 | 6.0h | 9.3h |
+| 7 | 4 | 12.0 | 5.8h | 9.0h |
+| 8 | 5 | 11.7 | 5.7h | 8.8h |
+| 9 | 6 | 11.6 | 5.7h | 8.7h |
+
+A kernel that does run out is not wasted: finished isolates are skipped by
+their site count, so re-running the same `BATCH` retries only what is
+missing.
 
 ## Why not local
 
