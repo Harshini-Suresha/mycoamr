@@ -156,3 +156,11 @@ notebooks/*.html
 !notebooks/mycoamr_in_r.html
 !notebooks/zygosity_aware_annotation.html
 notebooks/*_files/
+
+# The CHIF-NET cohort tables are tracked despite the *.tsv rule above: plan
+# v1.24 fixes its cohort by naming data/gong2023/gong2023_erg11_cohort.tsv,
+# and a registration whose cohort file is untracked is not a registration --
+# the set it fixes could be edited with no record. The MIC table and manifest
+# are tracked with it so the 370/370 join can be rechecked from a fresh clone,
+# and the expression table because the efflux confound check rests on it.
+!data/gong2023/*.tsv
