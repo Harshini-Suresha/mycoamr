@@ -896,6 +896,16 @@ State directly, with the pre-registration cited:
   same thing: only two isolates per cohort carry any identifying
   difference between the two predictors. The endpoint is reported as
   unidentified in these cohorts, not as refuted.
+- A third registered test (v1.23) built the cohort those two failures
+  specify -- every discordant call in the project, 17 calls over 13
+  isolates and 8 patients, selected on v1.19's own criterion -- and was
+  **null as well** (p = 0.236, delta-AIC +1.13, increment -9.07 against a
+  cluster-robust SE of 7.36). Selecting on discordance did not produce
+  spread: the posteriors pile against zero, none above 0.30, and the
+  calls are dominated by ERG11 polymorphisms this paper already sets
+  aside. Three registered tests have now failed upstream of the model.
+  On public data this is an annotation-correctness instrument, not a
+  phenotype-prediction one, and the paper states that as the finding.
 - The registered serial within-host primary was also null (Spearman
   rho = 0.464, permutation p = 0.1800, 10 series; rho = 0.053, p = 0.8728 on
   12 combined series). **Figure 3** plots those transitions against the measured

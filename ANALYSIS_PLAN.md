@@ -3237,3 +3237,53 @@ far above human, so a low score may reflect model domain rather than data
 quality. That applies most strongly to the most divergent isolate, which is
 this one, and it is a reason not to read 0.8904 as a statement about ONT
 chemistry.
+
+### 2026-12-24 — the v1.23 null is written into both manuscripts
+
+The MIC section of `bioinformatics_draft.md` now carries all three registered
+tests. Placement matters: the paragraph that specifies what a cohort would need
+is immediately followed by the attempt to build it, so a reader sees the
+specification and its test together rather than finding the third null
+appended as an afterthought.
+
+Every figure was checked against `discordance_cohort.json` and
+`discordance_cohort_calls.tsv` before being written: p = 0.236, delta-AIC
++1.13, coefficient -9.07, cluster-robust SE 7.36, 17 calls over 13 isolates and
+8 patients, 10,000 bootstrap resamples, posterior sd 0.0887 with a maximum of
+0.262 and none above 0.30, and the mutation tally V437I x5, D116E x3, F126L x3,
+K128T x2.
+
+Two things the new text does deliberately.
+
+**It states the negative coefficient rather than only the p-value.** The
+increment came out at -9.07, the opposite of the direction buffering predicts.
+Reporting p = 0.236 alone would have been true and would have hidden that, so
+the sign is in the text with its standard error beside it, and the bootstrap
+interval of roughly -149,000 to +95,000 is given as the actual result -- the
+increment is barely estimated, not weakly estimated.
+
+**It carries the registration's own weakness into the paper.** v1.23 was
+specified by someone who had already seen the cohort's marginal MICs, and the
+manuscript says so in the same breath as the result rather than leaving the
+disclosure in the plan where a reader would not find it. The consequence of
+selection -- every call heterozygous, so `hard_het` is constant and the reduced
+model is an intercept -- is stated there too.
+
+**The earlier framing was corrected rather than left to drift.** The section
+opened "It does not, in either cohort registered for the test", which was true
+when two tests existed and understates three; it now reads "in three registered
+tests across two registrations". The v1.18-specific sentences were left alone,
+because "both registered arms" is still correct about v1.18.
+
+The conclusion is rewritten as a finding instead of a concession: on public
+data this is an annotation-correctness instrument, not a phenotype-prediction
+one. That is what the evidence supports -- the annotation claim has an
+evidence-strength gradient at rho = 0.301 and permutation p = 0.0002, and the
+prediction claim has three nulls -- and it is a stronger paper than one that
+keeps presenting prediction as an open question it has now tested three times.
+The sentence "a question still open, not one answered in the negative" was
+dropped, because after three tests it is neither: the question is answered for
+public cohorts and unanswerable for the cohort that would settle it.
+
+`ploscompbiol_software_draft.md` §4.1 gained the third arm with the same
+framing.

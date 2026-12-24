@@ -1166,7 +1166,9 @@ the binary resistant/susceptible call that other tools already emit*?
 If it does not, the probabilistic machinery is a more careful way of
 saying what a simpler method already says.
 
-It does not, in either cohort registered for the test. v1.18 named two:
+It does not - in three registered tests across two registrations, none
+of which met its rule. The first two are v1.18's, and v1.18 named two
+cohorts:
 the *C. tropicalis* national-survey frame as the primary, and the
 matched-substitution set (v1.5, n = 25, balanced across zygosities by
 construction) as the secondary. Only the latter held both calls and
@@ -1256,8 +1258,10 @@ p = 0.102 (Holm-adjusted 0.102) against a threshold of 0.05, an
 isolate-bootstrap 95% interval of 0.000 to 2.857 that does not exclude
 zero, and delta-AIC = -0.26 against a threshold of -2. The
 pre-specified secondary was more clearly null (p = 0.471, delta-AIC =
-+1.58). Both registered arms are therefore negative by the rule fixed
-before either ran, and that is what we report.
++1.58). Both of v1.18's registered arms are therefore negative by the
+rule fixed before either ran, and that is what we report; the third
+test, registered separately as v1.23, follows below and is negative
+too.
 
 The direction of failure differs, and we state it because it is the
 only part of these two results that is not simply absent. In the
@@ -1299,13 +1303,85 @@ resistance sites, which is the only configuration in which this
 endpoint can be identified. That is a selection criterion, and it is
 not satisfied by enlarging either frame.
 
-What the test does establish is procedural: the claim was registered
-with two cohorts and a fixed rule, both arms were run, and both were
-reported whichever way they fell - including the arm whose
-cross-validated error improved. A reader entitled to ask whether
-ploidy-awareness is worth its cost should read this section before the
-calibration results, not after - and should read it as a question still
-open, not as one answered in the negative.
+**We then built the cohort that specification describes, and it was null
+too.** The criterion was not invented for the purpose: v1.19 had already
+fixed it, declaring itself not evaluable with "fewer than 3
+heterozygous calls with P(no WT) < 0.95". Applying it to every variant
+call in the project - 162 isolates carrying 157 matched resistance
+calls with an assessed posterior - returns 55 heterozygous calls, **all
+55 of them discordant**, in 33 isolates, every one in *ERG11*. Thirteen
+of those isolates also carry a published E-test fluconazole MIC, giving
+17 discordant calls across 8 patients. The discordant isolates were
+never scarce; they had simply never been pooled, because each cohort
+was defined by provenance rather than by the quantity the test needs.
+
+Registered as v1.23 before the fit and reported here whichever way it
+fell: Freedman-Lane p = 0.236 under patient-level sign-flipping,
+delta-AIC = +1.13, and an increment coefficient of **-9.07** with a
+cluster-robust standard error of 7.36 - negative, which is the opposite
+of the direction buffering predicts, and under one and a half standard
+errors from zero. The patient-bootstrap interval runs from about
+-149,000 to +95,000 over 10,000 resamples. That interval is the result:
+the increment is not weakly estimated, it is barely estimated at all.
+
+**Two caveats belong with it rather than after it.** First, this
+registration is weaker than the other two and the plan says so: the
+cohort's marginal MIC distribution was visible during the feasibility
+scan that motivated the section, so the design was specified by someone
+who had seen those values, though no model had been fitted and no
+association inspected. Second, because every call is heterozygous by
+selection, `hard_het` is constant and the reduced model collapses to an
+intercept; the question becomes whether P(no wild-type copy) explains
+MIC among calls a hard genotype call cannot distinguish at all. Both
+points were stated in the registration, before the fit.
+
+**Selecting on discordance did not produce spread, and that is why.**
+The 17 posteriors are 0.000 nine times, 0.001 once, 0.053 four times,
+0.190 once and 0.262 twice: standard deviation 0.0887, maximum 0.262,
+and **none above 0.30**. The outcome meanwhile spans eleven log2 units.
+At the single value P = 0.000 the MICs are 0.125, 1.5, 2, 4, 96, 96,
+128, 256 and 256. A criterion written to guarantee identification
+selects, in practice, calls piled against zero rather than spread across
+the interval - because a heterozygous call in a gene under strong
+selection is usually either freshly arisen or incidental, not poised
+halfway.
+
+**The composition of those calls points at curation, not at zygosity.**
+Of the 17, five are V437I, three D116E, three F126L, two K128T, and one
+each of G450E, E266D, G307S and F449S. The polymorphisms this paper
+already sets aside are the bulk of them: K128T and D116E carry MICs of
+0.25 and 0.75, susceptible by any breakpoint, while V437I appears at
+0.125, 1.5, 4, 96 and 96, which is no gradient at all. The three
+highest MICs in the cohort - 256, 256 and 128 - are F126L calls sitting
+at a posterior of exactly zero. So the negative point estimate is
+susceptible polymorphism carriers holding the larger posteriors while
+the high-MIC calls hold the smallest. A panel that matches K128T and
+D116E alongside F126L cannot separate buffering from benignity at the
+call level, because the heterozygous calls it finds are mostly the
+benign ones.
+
+**Three registered tests, three nulls, and all three fail upstream of
+the model.** v1.18's two cohorts had no identifying variation; v1.23's
+identifying variation is concentrated in polymorphisms. None of the
+three is evidence that a remaining wild-type copy is phenotypically
+inert - that would require a cohort in which resistance-conferring
+mutations themselves occur heterozygous often enough to compare, which
+no public collection we can reach supplies.
+
+What the tests do establish is procedural: the claim was registered
+three times with fixed rules, every arm was run, and every arm was
+reported whichever way it fell - including the one whose cross-validated
+error improved and the one whose coefficient came out backwards. What
+they establish substantively is narrower than the instrument's original
+pitch and should be stated as the finding rather than as a concession:
+**on public data this is an annotation-correctness instrument, not a
+phenotype-prediction one.** It measures when a presence-based call is
+reading an allele that retains a wild-type copy - a quantity with a
+measured evidence-strength gradient (rho = 0.301, permutation
+p = 0.0002, isolate-clustered) - and it does not, on any cohort reachable
+from here, improve fluconazole MIC prediction over counting. A reader
+entitled to ask whether ploidy-awareness is worth its cost should read
+this section before the calibration results, not after.
 
 The design fault is identifiable and has been registered rather than
 repaired in place. Summing P(no wild-type copy) to one value per
