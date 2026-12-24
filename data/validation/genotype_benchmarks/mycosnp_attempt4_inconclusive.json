@@ -1,0 +1,94 @@
+{
+  "runs": [
+    "SRR1544621",
+    "SRR1544598"
+  ],
+  "vcfs": [
+    "/tmp/mycosnp/out/combined/filteredgvcfs/combined_genotype_filtered.vcf.gz",
+    "/tmp/mycosnp/out/combined/finalfiltered/finalfiltered.vcf.gz",
+    "/tmp/mycosnp/out/combined/genotypegvcfs/combined_genotype.vcf.gz",
+    "/tmp/mycosnp/out/combined/gvcf/combined.combined.g.vcf.gz",
+    "/tmp/mycosnp/out/combined/selectedsnps/combined_genotype_filtered_snps.selectvariants.vcf.gz",
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544598.vcf.gz",
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544621.vcf.gz",
+    "/tmp/mycosnp/out/samples/SRR1544598/variant_calling/haplotypecaller/SRR1544598.g.vcf.gz",
+    "/tmp/mycosnp/out/samples/SRR1544621/variant_calling/haplotypecaller/SRR1544621.g.vcf.gz"
+  ],
+  "genotype_counts": {
+    "/tmp/mycosnp/out/combined/filteredgvcfs/combined_genotype_filtered.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/finalfiltered/finalfiltered.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/genotypegvcfs/combined_genotype.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/gvcf/combined.combined.g.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/selectedsnps/combined_genotype_filtered_snps.selectvariants.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544598.vcf.gz": {},
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544621.vcf.gz": {},
+    "/tmp/mycosnp/out/samples/SRR1544598/variant_calling/haplotypecaller/SRR1544598.g.vcf.gz": {},
+    "/tmp/mycosnp/out/samples/SRR1544621/variant_calling/haplotypecaller/SRR1544621.g.vcf.gz": {}
+  },
+  "verdict": "no heterozygous genotypes emitted -- Table 1 row confirmed",
+  "per_file": {
+    "/tmp/mycosnp/out/combined/filteredgvcfs/combined_genotype_filtered.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": true
+    },
+    "/tmp/mycosnp/out/combined/finalfiltered/finalfiltered.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": false
+    },
+    "/tmp/mycosnp/out/combined/genotypegvcfs/combined_genotype.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": true
+    },
+    "/tmp/mycosnp/out/combined/gvcf/combined.combined.g.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": true
+    },
+    "/tmp/mycosnp/out/combined/selectedsnps/combined_genotype_filtered_snps.selectvariants.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": false
+    },
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544598.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": false
+    },
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544621.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": false
+    },
+    "/tmp/mycosnp/out/samples/SRR1544598/variant_calling/haplotypecaller/SRR1544598.g.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": true
+    },
+    "/tmp/mycosnp/out/samples/SRR1544621/variant_calling/haplotypecaller/SRR1544621.g.vcf.gz": {
+      "heterozygous_calls": 0,
+      "total_calls": 0,
+      "heterozygous_fraction": null,
+      "looks_intermediate": true
+    }
+  },
+  "pooled_over": [
+    "/tmp/mycosnp/out/combined/finalfiltered/finalfiltered.vcf.gz",
+    "/tmp/mycosnp/out/combined/selectedsnps/combined_genotype_filtered_snps.selectvariants.vcf.gz",
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544598.vcf.gz",
+    "/tmp/mycosnp/out/combined/splitvcf/SRR1544621.vcf.gz"
+  ],
+  "pooling_is_provisional": true,
+  "heterozygous_calls": 0,
+  "total_calls": 0
+}

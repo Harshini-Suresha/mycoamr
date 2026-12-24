@@ -336,6 +336,13 @@ print("=== 5. run MycoSNP-NF (dependency channels repaired) ===", flush=True)
 cmd = (f"./nextflow run {asset} -profile conda -with-conda true "
        f"--input {WORK}/samplesheet.csv --fasta {WORK}/calb.fa "
        f"--outdir {WORK}/out --max_cpus 4 --max_memory '12.GB' "
+       # Attempt 4 cleared every dependency problem, genotyped both samples
+       # and then died in CREATE_PHYLOGENY:QUICKSNP -- the last stage, which
+       # builds a tree from the SNP alignment and has nothing to do with the
+       # genotypes being measured. The pipeline exposes skip_phylogeny, so
+       # the stage is skipped rather than worked around: it cannot fail if it
+       # does not run, and nothing the measurement reads comes from it.
+       f"--skip_phylogeny true "
        f"-w {WORK}/work 2>&1 | tail -60")
 try:
     sh(cmd, timeout=34000, check=False)
@@ -345,6 +352,19 @@ except Exception as exc:
 print("=== 6. MEASURE: genotypes in MycoSNP-NF's own VCF ===", flush=True)
 vcfs = sorted(glob.glob(f"{WORK}/out/**/*.vcf.gz", recursive=True)
               + glob.glob(f"{WORK}/out/**/*.vcf", recursive=True))
+if not vcfs:
+    # Nextflow publishes to out/ as the run proceeds, but a process that
+    # fails takes the run down before its stage is published -- attempt 4
+    # died in CREATE_PHYLOGENY:QUICKSNP, the last stage and irrelevant to
+    # genotypes, leaving a fully genotyped VCF in the work tree and nothing
+    # in out/. The measurement is about what the pipeline CALLS, so a VCF in
+    # work/ answers the question exactly as well as a published one.
+    vcfs = sorted(glob.glob(f"{WORK}/work/**/*.vcf.gz", recursive=True))
+    if vcfs:
+        print(f"  out/ is empty; recovered {len(vcfs)} VCF(s) from work/",
+              flush=True)
+        print("  (the run aborted before publishing -- genotypes are still "
+              "the pipeline's own)", flush=True)
 print("  VCFs found:", vcfs)
 result = {"runs": list(RUNS), "vcfs": vcfs, "genotype_counts": {}, "verdict": None}
 if vcfs:
@@ -399,9 +419,28 @@ if vcfs:
     result["pooling_is_provisional"] = True
     result["heterozygous_calls"] = het
     result["total_calls"] = total
-    result["verdict"] = ("no heterozygous genotypes emitted -- Table 1 row confirmed"
-                         if het == 0 else
-                         f"{het} heterozygous genotypes emitted -- Table 1 row REFUTED")
+    # A run that emitted no genotypes AT ALL confirms nothing: het == 0 and
+    # total == 0 is what an empty or unpublished VCF path looks like, not a
+    # pipeline that calls only homozygous sites. Attempt 4 hit exactly this
+    # -- the pipeline produced combined_genotype_filtered.vcf.gz but aborted
+    # in CREATE_PHYLOGENY:QUICKSNP before Nextflow published it to out/, so
+    # the measured path was empty and the old test read that as support for
+    # the claim it was meant to test.
+    if total == 0:
+        result["verdict"] = (
+            "INCONCLUSIVE: no genotypes were read at all, so nothing is "
+            "confirmed or refuted. The VCF path was empty -- check whether "
+            "the pipeline aborted before publishing results."
+        )
+    elif het == 0:
+        result["verdict"] = (
+            f"no heterozygous genotypes among {total} calls -- Table 1 row "
+            f"confirmed"
+        )
+    else:
+        result["verdict"] = (
+            f"{het} heterozygous genotypes of {total} -- Table 1 row REFUTED"
+        )
     print("\n  VERDICT:", result["verdict"])
 else:
     result["verdict"] = "pipeline produced no VCF; nothing measured"

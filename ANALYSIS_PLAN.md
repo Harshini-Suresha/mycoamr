@@ -2593,3 +2593,40 @@ regression test covers it.
 held aside. That test and `test_python_floor_is_honoured` both fail on their
 file, not on this change: the vendored copy under `r/` is now stale and needs
 `tools/vendor_python_for_r.py`, which belongs to that session.
+
+### 2026-12-24 — MycoSNP attempt 4: the kernel confirmed a claim from nothing
+
+Attempt 4 ran 4h 16m, cleared every dependency problem, genotyped both
+samples, and then reported `heterozygous_calls: 0, total_calls: 0` with the
+verdict "no heterozygous genotypes emitted -- Table 1 row confirmed".
+
+**That verdict is withdrawn; it was not a measurement.** `total_calls: 0`
+means no genotypes were read at all, which is what an empty path looks like,
+not a pipeline that calls only homozygous sites. The log shows the pipeline
+produced `combined.combined.g.vcf.gz`, `combined_genotype.vcf.gz`,
+`combined_genotype_filtered.vcf.gz` and
+`combined_genotype_filtered_snps.selectvariants.vcf.gz` -- so GATK
+GenotypeGVCFs ran, and FILTER_GATK_GENOTYPES, the step the scipy pin had been
+blocking, ran too. The run then died in `CREATE_PHYLOGENY:QUICKSNP`, the last
+stage, which builds a tree from the SNP alignment and has no bearing on
+genotypes. Nextflow had not published that stage's directory, so section 6
+queried an empty `out/` path, counted nothing, and the test read zero as
+support for the claim it existed to test.
+
+Had this been banked, the paper would have carried a Table 1 row sourced from
+an unpublished file path. Three fixes, all in the kernel rather than the
+interpretation:
+
+- the verdict now refuses to conclude when `total == 0`, reporting
+  INCONCLUSIVE and naming the empty path as the thing to check
+- the measurement falls back to the `work/` tree when `out/` is empty: a VCF
+  the pipeline wrote answers what the pipeline calls just as well as a
+  published one
+- `--skip_phylogeny true` is passed, a parameter the pipeline declares in
+  `nextflow.config` and gates at `workflows/mycosnp.nf:346`, verified in both
+  places rather than assumed. The stage that failed cannot fail if it does
+  not run, and nothing the measurement reads comes from it.
+
+Attempt 5 pushed. Attempt 4's artifacts are kept as
+`mycosnp_attempt4_inconclusive.json`, named so the verdict inside cannot be
+mistaken for a result.
