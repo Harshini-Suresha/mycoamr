@@ -461,6 +461,109 @@ def cmd_thresholds(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_calibrate(args: argparse.Namespace) -> int:
+    """Measure this isolate's own trans prior, or re-read a stored one."""
+    import json as _json
+
+    from mycoamr.zygosity.calibrate import (
+        REFERENCE_P_TRANS_ADJACENT,
+        REFERENCE_P_TRANS_ADJACENT_DIVERGENT,
+        calibrate_trans_prior,
+        calibration_from_measurement,
+    )
+
+    if args.from_measurement:
+        with open(args.from_measurement, encoding="utf-8") as fh:
+            stored = _json.load(fh)
+        # published artifacts nest the measurement under "trans_prior"
+        measurement = stored.get("trans_prior") or stored
+        result = calibration_from_measurement(measurement, subset=args.subset)
+    else:
+        if not (args.bam and args.vcf and args.ref):
+            raise ValueError(
+                "--bam, --vcf and --ref are all required unless "
+                "--from-measurement is given"
+            )
+        result = calibrate_trans_prior(
+            args.bam,
+            args.vcf,
+            args.ref,
+            subset=args.subset,
+            max_distance=args.max_distance,
+            max_steps=args.max_steps,
+            min_reads=args.min_reads,
+            min_majority=args.min_majority,
+            min_base_qual=args.min_base_qual,
+            min_map_qual=args.min_map_qual,
+            jobs=args.jobs,
+            no_baq=args.no_baq,
+        )
+
+    if args.out:
+        payload = {
+            "p_trans_adjacent": result.p_trans_adjacent,
+            "resolved_fraction": result.resolved_fraction,
+            "best_model": result.best_model,
+            "q_per_step": result.q_per_step,
+            "subset": result.subset,
+            "n_resolved_pairs": result.n_resolved_pairs,
+            "n_ambiguous_pairs": result.n_ambiguous_pairs,
+            "n_insufficient_pairs": result.n_insufficient_pairs,
+            "n_het_sites": result.n_het_sites,
+            "warnings": list(result.warnings),
+            "measurement": result.measurement,
+            "fit": result.fit,
+        }
+        with open(args.out, "w", encoding="utf-8") as fh:
+            _json.dump(payload, fh, indent=1)
+
+    if args.json:
+        print(
+            _json.dumps(
+                {
+                    "p_trans_adjacent": result.p_trans_adjacent,
+                    "resolved_fraction": result.resolved_fraction,
+                    "best_model": result.best_model,
+                    "q_per_step": result.q_per_step,
+                    "warnings": list(result.warnings),
+                },
+                indent=1,
+            )
+        )
+        return 1 if result.warnings else 0
+
+    print("Calibrated trans prior\n")
+    print(f"  p_trans_given_het   {result.p_trans_adjacent:.4f}")
+    print(f"  resolved fraction   {result.resolved_fraction:.1%}")
+    print(
+        f"  pairs               {result.n_resolved_pairs} resolved, "
+        f"{result.n_ambiguous_pairs} ambiguous, "
+        f"{result.n_insufficient_pairs} insufficient"
+    )
+    print(f"  heterozygous sites  {result.n_het_sites}")
+    print(f"  best switch model   {result.best_model}", end="")
+    print(f" (q={result.q_per_step:.4f})" if result.q_per_step else "")
+    print()
+    print("  For orientation, the packaged measurements put eight")
+    print(
+        f"  laboratory-adjacent isolates near "
+        f"{REFERENCE_P_TRANS_ADJACENT} and one divergent clinical"
+    )
+    print(f"  isolate at {REFERENCE_P_TRANS_ADJACENT_DIVERGENT}.")
+    print()
+    if result.warnings:
+        for warning in result.warnings:
+            print(f"  WARNING: {warning}")
+        print()
+    print("  Use it as:")
+    print("    from mycoamr import BufferingPartner, p_no_wild_type_copy")
+    print(
+        f"    partner = BufferingPartner(het_probability=0.98, "
+        f"p_trans_given_het={result.p_trans_adjacent:.4f})"
+    )
+    return 1 if result.warnings else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mycoamr",
@@ -695,6 +798,55 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--database", help="local FungAMR TSV (default: cached)")
     p.add_argument("--species", help="restrict the summary to one species")
     p.set_defaults(func=cmd_db)
+
+    p = sub.add_parser(
+        "calibrate",
+        help="measure this isolate's own trans prior from its reads",
+        description=(
+            "Measure P(trans | both heterozygous) on one isolate's own reads "
+            "and report a prior to pass to BufferingPartner. The packaged "
+            "default was measured on particular genomes and does not transfer "
+            "unchanged: laboratory-adjacent isolates sit near 0.042 while a "
+            "divergent clinical isolate measures 0.272, so a genome of unknown "
+            "divergence should be calibrated rather than assumed. Requires "
+            "samtools on PATH. Exits 1 if the measurement carries warnings."
+        ),
+    )
+    p.add_argument("--bam", help="alignment to phase heterozygous pairs from")
+    p.add_argument("--vcf", help="called variants for the same sample")
+    p.add_argument("--ref", help="reference FASTA the BAM was mapped to")
+    p.add_argument(
+        "--from-measurement",
+        metavar="JSON",
+        help=(
+            "re-summarise a stored measurement instead of reading a BAM; "
+            "accepts the published trans-prior artifacts"
+        ),
+    )
+    p.add_argument(
+        "--subset",
+        choices=("genomewide", "same_gene_coding"),
+        default="genomewide",
+        help=(
+            "which measured pairs to fit; genomewide is the default and the "
+            "subset the published values use (default: %(default)s)"
+        ),
+    )
+    p.add_argument("--max-distance", type=int, default=600,
+                   help="bp window for a pair (long reads: 20000)")
+    p.add_argument("--max-steps", type=int, default=8)
+    p.add_argument("--min-reads", type=int, default=5)
+    p.add_argument("--min-majority", type=float, default=0.8)
+    p.add_argument("--min-base-qual", type=int, default=20,
+                   help="relax for ONT (default: %(default)s)")
+    p.add_argument("--min-map-qual", type=int, default=20)
+    p.add_argument("--jobs", type=int, default=1,
+                   help="chromosomes in parallel; keep low on deep long-read BAMs")
+    p.add_argument("--no-baq", action="store_true",
+                   help="pass -B to samtools mpileup; required for long reads")
+    p.add_argument("--out", help="write the full result as JSON")
+    p.add_argument("--json", action="store_true", help="print the summary as JSON")
+    p.set_defaults(func=cmd_calibrate)
 
     p = sub.add_parser("thresholds", help="list zygosity presets")
     p.set_defaults(func=cmd_thresholds)

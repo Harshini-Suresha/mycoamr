@@ -39,7 +39,14 @@ from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
     DEFAULT_TRANS_SWITCH_Q,
+    BufferingEstimate,
+    BufferingPartner,
     p_no_wild_type_copy,
+    p_trans_unresolved_at,
+)
+from mycoamr.zygosity.calibrate import (
+    TransPriorCalibration,
+    calibrate_trans_prior,
 )
 from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
 from mycoamr.zygosity.hmm import (
@@ -50,6 +57,8 @@ from mycoamr.zygosity.posterior import (
     DEFAULT_CONCENTRATION,
     DEFAULT_ERROR_RATE,
     DEFAULT_PRIORS,
+    ZygosityPosterior,
+    posterior_from_counts,
     validate_posterior_parameters,
 )
 from mycoamr.zygosity.thresholds import PRESETS, ZygosityThresholds, get_preset
@@ -76,6 +85,8 @@ __all__ = [
     "PRESETS",
     "AnnotatedCall",
     "AnnotationReport",
+    "BufferingEstimate",
+    "BufferingPartner",
     "Call",
     "Confidence",
     "MutationType",
@@ -86,19 +97,24 @@ __all__ = [
     "Sample",
     "StructuralChange",
     "Substitution",
+    "TransPriorCalibration",
     "Variant",
     "Zygosity",
+    "ZygosityPosterior",
     "ZygosityThresholds",
     "annotate",
     "annotate_vcf",
     "benchmark",
+    "calibrate_trans_prior",
     "cohort",
     "databases",
     "get_panel",
     "get_preset",
     "model",
     "p_no_wild_type_copy",
+    "p_trans_unresolved_at",
     "panels",
+    "posterior_from_counts",
     "read_vcf",
     "report",
     "validate_posterior_parameters",

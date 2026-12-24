@@ -2535,3 +2535,61 @@ laboratory-adjacent.
 Re-pushed on the chemistry-matched model, so it is comparable to the
 matched-model series (0.9253, 0.9243, 0.8449) rather than the generic-model
 runs. Thresholds unchanged.
+
+### 2026-12-24 — the calibration ships: finding becomes capability
+
+The strain-dependence result implies that users should calibrate the trans
+prior for their own isolate. Until now the software did not let them. An audit
+of the API against the paper found:
+
+| | before |
+|---|---|
+| `fit_trans_switch_models` exported from `mycoamr` | no |
+| ... from `mycoamr.zygosity` | no |
+| ... from `mycoamr.benchmark` | no |
+| CLI subcommand | none |
+| only working path | 1,313 lines in `examples/` |
+
+So the paper's central recommendation was the least reachable part of the
+library. The measurement has been promoted into the package as
+`mycoamr.zygosity.calibrate`, with `calibrate_trans_prior` and
+`TransPriorCalibration` exported from the top level and a `mycoamr calibrate`
+subcommand. `examples/measure_trans_prior.py` drops from 407 lines to 110 and
+now imports the package rather than carrying a second copy, so the commands
+recorded in the validation plan and the Kaggle kernels keep working.
+
+**Verified against the published numbers rather than asserted.** Feeding the
+archived measurements back through the new path reproduces them exactly:
+CHN1 at 0.2717 against a recorded plateau of 0.2717, SRR36379805 at 0.0422
+against 0.0422, with resolved fractions of 0.9499 and 0.968 matching the
+documented ~96%. The full round trip the CLI prints — calibrate, build a
+`BufferingPartner`, call `p_no_wild_type_copy` — gives 0.041 and 0.266, a
+6.4-fold difference, against the 6.47 recorded for inputs rounded to 0.042.
+
+**Design decisions worth recording.** `genomewide` is the default subset
+because it is the one the published values were computed on, confirmed by
+reproducing 55,469/20,690 → 0.2717; `same_gene_coding` held no pairs at all
+in the validated ONT runs, so defaulting to it would have returned nothing.
+`p_trans_adjacent` is the observed ratio rather than a model prediction, so it
+stays comparable across isolates and against the published table. The summary
+and fit are split from the measurement as `calibration_from_measurement`, so
+the whole path after the reads is testable without samtools and any archived
+measurement can be re-derived.
+
+**Refusals over reassuring defaults.** An all-ambiguous measurement raises
+rather than returning a prior of 0.0, which would read as "the wild-type copy
+is never in trans" — the most reassuring answer available — from data saying
+nothing. A resolved fraction below 0.5 is reported as a warning and exits 1,
+because a BAM that cannot phase its own heterozygous sites yields a
+confident-looking ratio over a minority of pairs.
+
+**A test caught a real ordering bug.** The adjacent-pair guard originally ran
+after the fit. For input resolving only at two or more steps the fit succeeds
+while the adjacent ratio has no denominator, so that ordering reached a
+division by zero on input the fit called fine. The guard now runs first and a
+regression test covers it.
+
+15 new tests; 1,242 pass with the parallel session's untracked vendor test
+held aside. That test and `test_python_floor_is_honoured` both fail on their
+file, not on this change: the vendored copy under `r/` is now stale and needs
+`tools/vendor_python_for_r.py`, which belongs to that session.

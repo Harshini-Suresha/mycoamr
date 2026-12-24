@@ -386,6 +386,31 @@ BioProject is in progress: FDAARGOS_656 (SAMN11056371, PRJNA231221) is a
 clinical isolate carrying both Illumina and PacBio, the only such isolate
 outside the projects used here, and it is reported whichever way it falls.
 
+The methodological consequence does not wait on that test. A prior measured
+on laboratory-adjacent genomes cannot be assumed to hold for a genome whose
+divergence from the reference is unknown, which is the normal case
+clinically, and the difference is not marginal: for an identical focal call
+at 30 reference and 30 alternate reads with one heterozygous partner, the
+two measured priors put P(no wild-type copy) at 0.041 and 0.266, a 6.4-fold
+difference driven by nothing but the prior. We therefore treat the packaged
+value as a default to be replaced rather than a species constant, and the
+software provides the replacement:
+
+```bash
+mycoamr calibrate --bam sample.bam --vcf sample.vcf.gz --ref calb.fa
+```
+
+reports the isolate's own adjacent-site prior together with the fraction of
+candidate pairs that resolved at all, and refuses to return a prior from a
+measurement too poorly resolved to support one — a BAM that cannot phase its
+own heterozygous sites yields a confident-looking ratio over whichever
+minority of pairs happened to resolve, which would substitute one unsuitable
+prior for another. The same calculation is available as
+`mycoamr.calibrate_trans_prior`, and `--from-measurement` re-derives a prior
+from any of the archived measurements, so the per-isolate priors reported
+above can be reproduced from the deposited artifacts without access to the
+reads.
+
 Two readings are available and we cannot separate them here. Either phase
 blocks are longer than the Illumina-range fit implies, so the block-switch
 model's extrapolation is simply too steep; or a residual fraction of pairs is
