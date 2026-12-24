@@ -3677,3 +3677,67 @@ unopened), hemizygous *ERG11* (no hits by title or abstract), *ERG3*
 heterozygous, allele-specific expression. Two agents reported their web
 searches refused on content filters, so none of this is an exhaustive
 negative.
+
+### 2026-12-24 — the CHIF-NET cohort, and a gap in this project's own join
+
+The fourth parallel search returned the strongest candidate yet, and the
+useful part is that this project already found the paper and stopped one
+step short of its data.
+
+**Gong et al. 2023, *Microbiology Spectrum* 11(1):e0380722**
+(doi 10.1128/spectrum.03807-22). 370 *C. albicans* isolates collected by
+the CHIF-NET surveillance network across 33 Chinese cities, 2010-2016,
+with CLSI broth-microdilution MICs for nine agents, reported in the
+paper's Tables S1 and S2.
+
+**Verified directly today, not quoted from the paper.** PRJNA689765
+returns exactly **370 read runs**, every one *Candida albicans*, WGS,
+Illumina, PAIRED, with F-prefixed sample aliases (F0182, F3320, F0426).
+Median base count 2.25 Gb against a 14.3 Mb genome, so **median coverage
+about 157x** -- the deepest cohort this project has looked at, and far
+above what confident allele-fraction work needs.
+
+**The gap.** All 370 runs are already referenced in this repository, and
+SRR13587521 is already processed in `data/atlas_d3` with windows computed,
+so the pipeline demonstrably runs on them. But the route taken on
+15 December was the FungAMR-to-ENA join, which matched **16** of Gong's
+F-codes (`STRATEGY.md`: "Gong 2023's 16 F-codes in PRJNA689765 — same
+paper as the FungAMR rows, invisible to strain-field-only joining"). The
+join reached FungAMR's curated subset of the paper. It never reached the
+paper's own supplementary tables, which carry the other 354.
+
+That is the Ford 2015 route -- mine the paper's table, join to reads by
+strain label -- applied successfully before and not applied here.
+
+**Status of the tables: not yet read.** ASM returns 403 to direct
+requests. Europe PMC's supplementaryFiles endpoint for PMC9927326 serves a
+zip that truncates; three retries produced 61 KB and 2 MB fragments,
+neither a valid archive. Until those tables are read, it is unknown
+whether they hold numeric per-isolate MICs and whether their identifiers
+join to the F-coded sample aliases. **No claim about this cohort should be
+made until they are**, by the rule adopted earlier today: read the table
+before touching an accession.
+
+**What would still have to be true, and may not be.** Gong reports no
+zygosity at resistance loci -- their LOH analysis is genome-wide -- so
+zygosity would have to be called from the reads for all 370, which is a
+substantial compute job and the largest this project would have attempted.
+More importantly, a surveillance collection assembled from invasive
+isolates is enriched for exactly the saturated homozygous calls that made
+the earlier cohorts unusable, and nothing yet shows this one differs. The
+honest expectation is that it fails on the same step, at a larger n.
+
+**Also from that search, lower priority.** Fan et al. 2023 *Nat Commun*
+(doi 10.1038/s41467-023-43380-2), 448 new *C. tropicalis* genomes,
+PRJNA946688, 459 ENA runs, fluconazole MICs discussed and isolate lists in
+Supplementary Data 1-2, unopened. A follow-up CHIF-NET *C. tropicalis*
+paper states 104/104 heterozygous isolates lacked LOH against 6/7
+homozygous isolates showing it, which is a zygosity observation worth
+reading, but its new reads (PRJNA1452242) return zero runs in ENA.
+
+**Databases: nothing usable.** MARDy 2.0 is described as under
+development, FunResDB is single-gene *A. fumigatus* with categorical
+phenotypes, Omni-ARMD and CABBAGE are bacterial, and no "1000 genomes"
+resource exists for pathogenic fungi. One review reports MIC data present
+in only about 141 of 306 human fungal-AMR mutational records. No UK HSA or
+ECDC surveillance was found releasing per-isolate MICs beside reads.
