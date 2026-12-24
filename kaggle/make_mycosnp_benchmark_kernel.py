@@ -74,6 +74,12 @@ sh("conda --version")
 sh("conda install -y -q --override-channels -c conda-forge openjdk=17 "
    "2>&1 | tail -40", timeout=3600)
 sh("java -version 2>&1 | head -2")
+# seqkit is needed by the pre-flight FASTQ check below, which runs long before
+# MycoSNP provisions its own copy. check=False so a bioconda hiccup degrades the
+# gate to md5 + gzip rather than killing the run.
+sh("conda install -y -q -c bioconda -c conda-forge seqkit 2>&1 | tail -3",
+   check=False, timeout=2400)
+sh("seqkit version 2>&1 | head -1", check=False)
 sh("curl -fsSL https://get.nextflow.io -o nextflow && chmod +x nextflow", timeout=900)
 # 24.10.5: 26.x cannot parse this pipeline's Groovy config functions, and
 # 23.10.1 emits `conda create --mkdir`, which conda >=25 rejects.
@@ -147,15 +153,22 @@ KNOWN_ENA_PATHS = {
 
 def ena_fastq_urls(run: str) -> list[str]:
     api = ("https://www.ebi.ac.uk/ena/portal/api/filereport"
-           f"?accession={run}&result=read_run&fields=fastq_ftp")
+           f"?accession={run}&result=read_run"
+           "&fields=fastq_ftp,fastq_md5,fastq_bytes")
     r = subprocess.run(["curl", "-fsSL", "--retry", "6", "--retry-delay", "10",
                         "--retry-all-errors", "--max-time", "180", api],
                        capture_output=True, text=True)
     paths: list[str] = []
     if r.returncode == 0:
-        rows = [ln for ln in r.stdout.strip().splitlines()[1:] if ln.strip()]
-        if rows:
-            paths = [p for p in rows[0].split("\t")[-1].split(";") if p.strip()]
+        lines = [ln for ln in r.stdout.strip().splitlines() if ln.strip()]
+        if len(lines) >= 2:
+            hdr = lines[0].split("\t")
+            row = dict(zip(hdr, lines[1].split("\t"), strict=False))
+            paths = [p for p in row.get("fastq_ftp", "").split(";") if p.strip()]
+            ENA_EXPECT[run] = {
+                "md5": [x for x in row.get("fastq_md5", "").split(";") if x],
+                "bytes": [int(x) for x in row.get("fastq_bytes", "").split(";") if x],
+            }
     if len(paths) != 2:
         if run not in KNOWN_ENA_PATHS:
             raise SystemExit(
@@ -170,6 +183,69 @@ def ena_fastq_urls(run: str) -> list[str]:
     # EBI appears unreliable from that network. Each path is tried as FTP,
     # then HTTPS.
     return [(f"ftp://{p}", f"https://{p}") for p in paths]
+
+# A previous run of this kernel spent ~2 hours downloading and aligning before
+# MycoSNP's seqkit step rejected SRR1544621_R2 as "bad fastq format". The only
+# check here was st_size > 1 MB, which a megabyte of garbage would pass.
+#
+# The ENA file was then verified locally: md5 54449ef5...7ae5 matches ENA's
+# published checksum, gzip -t passes, and seqkit parses 6,950,531 reads of
+# 101 bp. So the source file is sound and re-downloading it is not the fix --
+# what was missing is any way to tell a bad transfer from a bad file.
+#
+# These gates were tested locally against a deliberately truncated gzip and a
+# FASTQ with a record missing its '+' line. Note that `seqkit stats` exits 0 on
+# the malformed file and emits only a header row, so the row count is checked
+# rather than the exit status.
+ENA_EXPECT: dict = {}
+
+
+def verify_fastq(run: str, mate: int, dest) -> None:
+    import hashlib
+    import shutil
+
+    exp = ENA_EXPECT.get(run, {})
+    want_bytes = (exp.get("bytes") or [None, None])[mate - 1]
+    want_md5 = (exp.get("md5") or [None, None])[mate - 1]
+
+    got_bytes = dest.stat().st_size
+    if want_bytes is not None and got_bytes != want_bytes:
+        raise SystemExit(
+            f"{dest.name}: size {got_bytes} != ENA's {want_bytes} -- truncated "
+            f"transfer, not a bad source file")
+
+    if want_md5:
+        h = hashlib.md5()
+        with open(dest, "rb") as fh:
+            for blk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(blk)
+        got_md5 = h.hexdigest()
+        if got_md5 != want_md5:
+            raise SystemExit(
+                f"{dest.name}: md5 {got_md5} != ENA's {want_md5} -- the bytes "
+                f"are wrong despite the size matching")
+
+    g = subprocess.run(["gzip", "-t", str(dest)], capture_output=True,
+                       text=True, check=False)
+    if g.returncode != 0:
+        raise SystemExit(f"{dest.name}: gzip stream is corrupt: "
+                         f"{(g.stderr or '').strip()[:200]}")
+
+    if shutil.which("seqkit") is None:
+        print("    verified: md5 ok, gzip ok (seqkit absent, parse not checked)",
+              flush=True)
+        return
+    s = subprocess.run(["seqkit", "stats", "-T", str(dest)],
+                       capture_output=True, text=True, check=False)
+    rows = s.stdout.strip().splitlines() if s.returncode == 0 else []
+    if len(rows) < 2:
+        raise SystemExit(
+            f"{dest.name}: seqkit cannot parse this FASTQ "
+            f"(rc={s.returncode}) -- this is the failure the previous run hit, "
+            f"now caught before Nextflow starts")
+    print(f"    verified: md5 ok, gzip ok, {rows[1].split(chr(9))[3]} reads",
+          flush=True)
+
 
 reads = WORK / "reads"; reads.mkdir(exist_ok=True)
 for run in RUNS:
@@ -190,6 +266,7 @@ for run in RUNS:
         else:
             raise SystemExit(f"could not fetch {run} mate {mate}: {'; '.join(codes)}")
         print(f"  {dest.name}: {dest.stat().st_size/1e6:.0f} MB ({codes[-1]})", flush=True)
+        verify_fastq(run, mate, dest)
 
 with open(WORK / "samplesheet.csv", "w") as fh:
     fh.write("sample,fastq_1,fastq_2\n")
@@ -197,11 +274,66 @@ with open(WORK / "samplesheet.csv", "w") as fh:
         fh.write(f"{run},{reads}/{run}_1.fastq.gz,{reads}/{run}_2.fastq.gz\n")
 print(open(WORK / "samplesheet.csv").read())
 
-print("=== 5. run MycoSNP-NF (unmodified) ===", flush=True)
+print("=== 5a. pull the pipeline and repair two dependency pins ===", flush=True)
+# Attempt 3 died in BWA_PREPROCESS:QC_REPORT because that module requests
+# bioconda::pandas=1.5.2 and pandas is not a bioconda package, so the solve
+# fails outright. Two modules have the same class of defect, both verified
+# against a linux-64 solve on a local machine before this kernel was pushed:
+#
+#   bioconda::pandas=1.5.2  FAILS   conda-forge::pandas=1.5.2  SOLVES (1.5.2)
+#   bioconda::scipy=1.1.0   FAILS   conda-forge::scipy=1.1.0   SOLVES (1.1.0)
+#
+# Both sit on the path to a VCF: QC_REPORT in bwa-pre-process, and
+# FILTER_GATK_GENOTYPES plus VCF_TO_FASTA in gatk-variants. Patching only
+# pandas would reach variant calling and then fail at FILTER_GATK_GENOTYPES,
+# which is the very step whose genotype handling this benchmark measures.
+#
+# The patch changes the CHANNEL ONLY and never a version, so every package the
+# pipeline resolves is the one it asked for. Nothing touching calling,
+# filtering thresholds or output is modified; the measured behaviour is still
+# MycoSNP-NF's own.
+sh("./nextflow pull CDCgov/mycosnp-nf 2>&1 | tail -5", check=False, timeout=3000)
+asset = pathlib.Path.home() / ".nextflow/assets/CDCgov/mycosnp-nf"
+if not asset.is_dir():
+    alt = glob.glob(str(pathlib.Path.home() / ".nextflow/assets/**/mycosnp-nf"),
+                    recursive=True)
+    if alt:
+        asset = pathlib.Path(alt[0])
+print("  asset dir:", asset, asset.is_dir(), flush=True)
+
+PINS = (("bioconda::pandas=1.5.2", "conda-forge::pandas=1.5.2"),
+        ("bioconda::scipy=1.1.0", "conda-forge::scipy=1.1.0"))
+patched = {}
+for mod in sorted(asset.glob("modules/**/*.nf")):
+    src = mod.read_text()
+    out = src
+    for bad, good in PINS:
+        if bad in out:
+            out = out.replace(bad, good)
+            patched.setdefault(bad, []).append(mod.name)
+    if out != src:
+        mod.write_text(out)
+for bad, good in PINS:
+    hits = patched.get(bad, [])
+    print(f"  {bad} -> {good}: {hits or 'NOT FOUND'}", flush=True)
+# Fail loudly rather than burning another two hours on a known-broken solve.
+missing = [bad for bad, _ in PINS if bad not in patched]
+if missing:
+    raise SystemExit(
+        f"expected pins absent from the pulled pipeline: {missing}. The "
+        f"upstream source changed; re-audit before running.")
+leftover = sh(f"grep -rl 'bioconda::pandas\\|bioconda::scipy' {asset}/modules "
+              f"2>/dev/null || true", check=False).strip()
+if leftover:
+    raise SystemExit(f"unpatched pins remain in: {leftover}")
+print("  verified: no bioconda::pandas or bioconda::scipy left in modules",
+      flush=True)
+
+print("=== 5. run MycoSNP-NF (dependency channels repaired) ===", flush=True)
 # -with-conda because the pipeline's conda profile sets only
 # params.enable_conda and never conda.enabled, so every module's conda
 # directive would otherwise be silently ignored.
-cmd = (f"./nextflow run CDCgov/mycosnp-nf -profile conda -with-conda true "
+cmd = (f"./nextflow run {asset} -profile conda -with-conda true "
        f"--input {WORK}/samplesheet.csv --fasta {WORK}/calb.fa "
        f"--outdir {WORK}/out --max_cpus 4 --max_memory '12.GB' "
        f"-w {WORK}/work 2>&1 | tail -60")
@@ -227,10 +359,44 @@ if vcfs:
                 counts[parts[1]] = int(parts[0])
         result["genotype_counts"][v] = counts
         print(f"  {v}: {counts}")
-    het = sum(n for c in result["genotype_counts"].values()
-              for gt, n in c.items()
-              if gt in ("0/1", "1/0", "0|1", "1|0", "1/2", "1|2"))
-    total = sum(n for c in result["genotype_counts"].values() for n in c.values())
+    # Do NOT pool these. A Nextflow pipeline emits a VCF at several stages per
+    # sample, and the same variant appears in more than one of them, so a sum
+    # over every file double-counts and mixes pre-filter calls into a figure
+    # meant to describe reported output. The sibling snippy kernel did exactly
+    # that and inverted its own verdict: pooled it read 135,987 of 251,712
+    # heterozygous ("row REFUTED"), while snippy's reported snps.vcf holds 0
+    # heterozygous in 27,355 calls ("row CONFIRMED"), the heterozygous calls
+    # living only in the raw pre-filter file. Because MycoSNP-NF's exact output
+    # layout is not known before the run, this reports every file separately
+    # and refuses to collapse them: a per-file breakdown cannot be silently
+    # wrong, whereas one pooled number can. Whichever file is the reported
+    # output is then read from the breakdown rather than guessed at here.
+    RAW_MARKERS = (".raw.", ".filt.", ".subs.", "/work/", "gvcf", ".g.vcf")
+    per_file = {}
+    for path, counts in result["genotype_counts"].items():
+        het_n = sum(n for gt, n in counts.items()
+                    if gt in ("0/1", "1/0", "0|1", "1|0", "1/2", "1|2"))
+        tot_n = sum(counts.values())
+        per_file[path] = {
+            "heterozygous_calls": het_n,
+            "total_calls": tot_n,
+            "heterozygous_fraction": (het_n / tot_n) if tot_n else None,
+            "looks_intermediate": any(m in path.lower() for m in RAW_MARKERS),
+        }
+    result["per_file"] = per_file
+    print("  per-file heterozygous fractions (NOT pooled):", flush=True)
+    for path, s in sorted(per_file.items()):
+        flag = "  [intermediate?]" if s["looks_intermediate"] else ""
+        frac = "n/a" if s["heterozygous_fraction"] is None else f"{s['heterozygous_fraction']:.4f}"
+        print(f"    {path}: {s['heterozygous_calls']} of "
+              f"{s['total_calls']} het, fraction {frac}{flag}", flush=True)
+
+    final = {k: v for k, v in per_file.items() if not v["looks_intermediate"]}
+    chosen = final or per_file
+    het = sum(s["heterozygous_calls"] for s in chosen.values())
+    total = sum(s["total_calls"] for s in chosen.values())
+    result["pooled_over"] = sorted(chosen)
+    result["pooling_is_provisional"] = True
     result["heterozygous_calls"] = het
     result["total_calls"] = total
     result["verdict"] = ("no heterozygous genotypes emitted -- Table 1 row confirmed"

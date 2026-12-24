@@ -181,13 +181,57 @@ if vcfs:
                 counts[parts[1]] = int(parts[0])
         result["genotype_counts"][v] = counts
         print(f"  {v}: {counts}")
-    het = sum(n for c in result["genotype_counts"].values() for gt, n in c.items()
-              if gt in ("0/1","1/0","0|1","1|0","1/2","1|2"))
-    total = sum(n for c in result["genotype_counts"].values() for n in c.values())
-    result["heterozygous_calls"] = het; result["total_calls"] = total
-    result["verdict"] = ("no heterozygous genotypes emitted -- TheiaEuk row confirmed "
-                         "at the caller level" if het == 0 else
-                         f"{het} of {total} calls are heterozygous -- TheiaEuk row REFUTED")
+    # Snippy writes several VCFs per sample and they are not interchangeable:
+    # snps.raw.vcf is freebayes' unfiltered output, snps.filt.vcf and
+    # snps.subs.vcf are intermediate views, and snps.vcf is what snippy
+    # actually reports. The claim under test is about what a user of snippy
+    # (or TheiaEuk, which wraps it) receives, so only snps.vcf can answer it.
+    # Pooling them, as this did before, both double-counts the homozygous
+    # calls that appear in three files and imports the raw heterozygous calls
+    # that snippy deliberately discards -- which inverted the verdict: the
+    # pooled figure said 135,987 of 251,712 "REFUTED", while the reported
+    # output contains zero heterozygous genotypes in 27,355 calls. The raw
+    # stage is kept and reported separately, because the contrast is the
+    # finding: the heterozygosity is detected and then filtered away, not
+    # missed.
+    HET_GT = ("0/1", "1/0", "0|1", "1|0", "1/2", "1|2")
+
+    def _tally(predicate):
+        het = tot = 0
+        for path, counts in result["genotype_counts"].items():
+            if not predicate(path):
+                continue
+            for gt, n in counts.items():
+                tot += n
+                if gt in HET_GT:
+                    het += n
+        return het, tot
+
+    def _is_reported(path):
+        name = os.path.basename(path)
+        return name.endswith(".vcf") and not any(
+            s in name for s in (".raw.", ".filt.", ".subs.", ".consensus."))
+
+    het, total = _tally(_is_reported)
+    raw_het, raw_total = _tally(lambda p: p.endswith(".raw.vcf"))
+    result["heterozygous_calls"] = het
+    result["total_calls"] = total
+    result["reported_vcfs"] = sorted(
+        p for p in result["genotype_counts"] if _is_reported(p))
+    result["caller_level"] = {"heterozygous_calls": raw_het,
+                              "total_calls": raw_total}
+    if total == 0:
+        result["verdict"] = ("no reported VCF found; nothing measured "
+                             "(raw-stage files are not a substitute)")
+    elif het == 0:
+        result["verdict"] = (
+            f"0 of {total} reported calls are heterozygous -- TheiaEuk row "
+            f"CONFIRMED. The caller emitted {raw_het} of {raw_total} "
+            f"heterozygous at the raw stage, so snippy detects heterozygosity "
+            f"and filters it out rather than missing it")
+    else:
+        result["verdict"] = (f"{het} of {total} reported calls are "
+                             f"heterozygous -- TheiaEuk row REFUTED")
 else:
     result["verdict"] = "snippy produced no VCF; nothing measured"
 print("\n  VERDICT:", result["verdict"])
