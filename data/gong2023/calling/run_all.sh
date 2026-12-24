@@ -1,0 +1,28 @@
+#!/bin/bash
+# Drive the v1.24 cohort: two isolates at a time, resumable, disk-guarded.
+# Download dominates (~10 min) while alignment is ~2 min, so two workers
+# roughly halve wall time; peak disk is about 7 GB of the 16 GB free, and
+# call_one.sh refuses to start a run with under 7 GB left.
+set -uo pipefail
+V="${1:?usage: run_all.sh <VDIR>}"
+cd "$V"
+mkdir -p logs out
+: > "$V/logs/progress.log"
+run_one() {
+  local r="$1"
+  bash "$V/frozen_call_one.sh" "$r" "$V" >> "$V/logs/$r.log" 2>&1
+  local rc=$?
+  if [ $rc -eq 0 ]; then echo "$(date +%H:%M:%S) OK   $r" >> "$V/logs/progress.log"
+  else echo "$(date +%H:%M:%S) FAIL $r (rc=$rc)" >> "$V/logs/progress.log"; fi
+}
+export -f run_one; export V
+pend=0
+while read -r r; do
+  [ -z "$r" ] && continue
+  [ -s "$V/out/$r.erg11.vcf.gz" ] && continue
+  run_one "$r" &
+  pend=$((pend+1))
+  if [ "$pend" -ge 2 ]; then wait -n 2>/dev/null || wait; pend=$((pend-1)); fi
+done < "$V/runs.txt"
+wait
+echo "$(date +%H:%M:%S) ALL DONE: $(ls "$V"/out/*.erg11.vcf.gz 2>/dev/null|wc -l|tr -d ' ') of 48" >> "$V/logs/progress.log"
