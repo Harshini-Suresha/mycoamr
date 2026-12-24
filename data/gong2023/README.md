@@ -71,3 +71,85 @@ Points 1 and 2 are callable from the same reads, which is what makes the
 test worth running: the competing explanations can be measured rather than
 assumed. But a prediction that fails is a real possibility and must be
 registered as such **before** any calling is done.
+
+## Confound check, 24 December 2026 — run before any registration
+
+The four objections listed above were checked against the remaining ten
+supplementary sheets before anything was registered. Three of the four can
+be addressed from Gong's own data, and the result favours the hypothesis
+more than expected.
+
+### 1. Efflux — measured by Gong, and absent in the isolates that matter
+
+**Table S7** reports ΔΔCT expression fold-changes (SC5314 reference, *ACT1*
+internal control) for *ERG11*, *CDR1*, *CDR2*, *MDR1*, *FLU1* and *CYTb*
+across 33 selected Clade 1 / Cluster E strains. Extracted to
+`gong2023_expression.tsv`.
+
+Across those 33, log2(fluconazole MIC) correlates with *CDR1* at r = +0.50
+and *CDR2* at r = +0.48, and with ***ERG11* expression at r = +0.013** —
+that is, not at all. Azole-pump overexpression tracks MIC; target
+overexpression does not.
+
+Of the **10 strains at MIC ≥ 32 µg/mL**, seven carry *CDR2* upregulation of
+10- to 412-fold. **Three do not:**
+
+| strain | FLC MIC | *CDR2* | *CDR1* | *MDR1* | *ERG11* expr | *TAC1* | city |
+|---|---|---|---|---|---|---|---|
+| F0374 | **256** | 2.82 | 2.73 | 2.78 | 2.26 | WT | Wuhan |
+| F0376 | **64** | 2.16 | 1.89 | 2.79 | 3.42 | WT | Wuhan |
+| F0129 | **32** | 2.04 | 1.42 | 2.15 | 3.48 | WT | Nanjing |
+
+The 15 fully susceptible strains in the same table have median *CDR2* 2.13
+(range 0.99–4.98), *CDR1* 1.67, *MDR1* 2.06. **All three isolates sit inside
+the susceptible range on every pump measured**, while carrying *ERG11*
+Y132H + T123I and wild-type *TAC1* — and sitting three to seven dilutions
+above their genotype-matched peers.
+
+So the leading competing explanation was measured by the original authors,
+in exactly the isolates in question, and it is not there.
+
+**The honest limit on this.** Only 2 of the 16 Y132H + T123I isolates were
+assayed, and both are high-MIC (F0374, F0376). The 14 at 2–4 µg/mL were not.
+So efflux is ruled out as *the mechanism of resistance in these isolates*,
+but no genotype-matched differential can be computed from Gong's data — the
+comparison is against susceptible non-carriers, not against low-MIC carriers
+of the same allele. F0129 carries an additional K143R and so belongs to a
+neighbouring class, not the 16.
+
+### 2. LOH — Gong's analysis does not reach *ERG11*
+
+**Table S4** lists 548 genes in regions of clade-unique loss of
+heterozygosity: 304 genes on **chromosomes 2 and 3** for Clade 1-R, and 244
+on **chromosome R** for Clade 1-R-α. *ERG11* is on **chromosome 5** and
+appears nowhere in the table; the only *ERG* genes listed are *ERG25*,
+*ERG27* and *ERG4*. Their LOH work characterised clade-defining tracts, not
+zygosity at the resistance locus. **Zygosity at *ERG11* Y132H is genuinely
+unexamined in this cohort**, which is the gap this project is built to fill.
+
+### 3. Clonality — weakened, not eliminated
+
+F0374 and F0376 are both from Wuhan and may be related. **F0129 is from
+Nanjing**, so the pattern appears at two independent geographic origins.
+Pairwise SNP distances are not in the supplement and would have to be
+computed from the reads.
+
+### 4. Aneuploidy — still unmeasured, but callable
+
+Chromosome 5 trisomy and i(5L) are not reported anywhere in the supplement.
+They are, however, callable from the same reads by coverage, so this
+confound can be measured rather than assumed. Until it is, it remains the
+strongest live alternative to allele dosage.
+
+### Where this leaves the test
+
+The prediction becomes specific and falsifiable: **if allele dosage drives
+the residual, F0374, F0376 and F0129 should carry Y132H homozygously (or on
+an amplified chromosome 5) while the 14 isolates at 2–4 µg/mL carry it
+heterozygously.** Reads for all 16 are public at 135–148× —
+`SRR13587617` (F0374), `SRR13587615` (F0376), `SRR13587756` (F0129).
+
+That prediction can fail in at least three ways: the high-MIC isolates may
+be heterozygous, the low-MIC isolates may be homozygous, or all 16 may share
+one zygosity state and the residual may be chromosome-5 copy number. Each
+must be a declared failure criterion before calling begins.
