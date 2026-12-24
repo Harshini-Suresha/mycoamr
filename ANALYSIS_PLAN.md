@@ -4104,3 +4104,31 @@ endpoint or that cohort, so it joins no BH set, and the conjunction of
 permutation p < 0.05, a bootstrap CI excluding zero and ΔAIC < −2 must be met
 in full. The table was regenerated in the same change, as its own docstring
 requires, and the expected count moved to 30.
+
+### 2026-12-24 — the manuscript has a Limitations section
+
+Eight paragraphs before the Acknowledgements. The draft had none, which was a
+standing rejection risk for a methods paper.
+
+It leads with the one that matters most: **nothing here is validated
+experimentally.** The word did not appear anywhere in the draft because no
+allele-replacement or isogenic series was built, and the central buffering
+claim has a direct experimental test this work does not perform. The section
+says so plainly and names the test.
+
+It then records what a reviewer would otherwise find: the priors are fixed
+constants, not fitted — `priors=(0.6, 0.3, 0.1)` and `loh_residual_het=0.02`,
+both verified against the live signature — and the zygosity windows trace to a
+single published protocol, since both shipped presets are `scott2025` with
+`hom_ref <= 0.05`. Denominators are small (the complete truth set evaluates
+14 rows; the conflict rule rested on two labels, three after DSY348) and one
+endpoint declared itself untestable. Calling is single-reference, so
+structural variation is invisible and aneuploidy is inferred from depth rather
+than resolved. MIC is a proxy with no outcome data behind it. The thesis
+applies only to diploids, and within diploids the evidence is concentrated in
+two species. The v1.24 test is registered and unreported, and the section says
+that outright rather than letting its absence pass unmentioned. The large
+intermediates a clean clone lacks are listed last.
+
+All eleven factual claims in the section were verified programmatically
+against the package and the artifacts before it was committed.

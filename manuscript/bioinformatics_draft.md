@@ -1721,6 +1721,82 @@ is scored as the isolate-120 truth case (heterozygous, panel-novel;
 Results), outside the 18-combination FungAMR truth subset. Intervals on
 single-digit denominators remain wide and are reported with their counts.
 
+## Limitations
+
+**Nothing here is validated experimentally.** The word does not appear in this
+paper because no allele-replacement, isogenic or transformant series was
+built. Every claim is an inference from sequence to phenotype, and the central
+one — that a heterozygous resistance allele is buffered by its wild-type
+homologue — has a direct experimental test that this work does not perform:
+construct the hemizygote and the homozygote in a common background and measure
+the MIC of each. Published series of that kind exist for individual *ERG11*
+and *TAC1* alleles, and where this paper cites them it cites them as prior
+work, not as validation of its own output. A reader should treat the method as
+a hypothesis generator whose calibration rests on concordance with recorded
+MICs, not on controlled genetics.
+
+**The priors are fixed, not fitted.** `p_no_wild_type_copy` carries
+`priors=(0.6, 0.3, 0.1)` over the three genotype states and
+`loh_residual_het=0.02`, and both are constants chosen a priori rather than
+estimated from any cohort here. The zygosity windows come from one source —
+the two shipped presets are both `scott2025`, with `hom_ref <= 0.05` — so the
+allele-fraction thresholds that decide every call trace to a single published
+protocol rather than to a per-dataset calibration. A dataset whose depth,
+error profile or contamination differs from that protocol's would need the
+windows re-derived, and the package does not do this automatically. The
+sensitivity of the headline metric to these constants is reported for the grid
+that was run and is not a proof of robustness outside it.
+
+**Denominators are small and several endpoints are untestable.** The complete
+truth set evaluates 14 rows. Conflicts that the zygosity rule resolves
+numbered two labels when the rule was written and three once DSY348 was
+called. The v1.5 matched-substitution endpoint executed on all 26 registered
+isolates and its own pre-registered audit then declared it untestable, because
+17,327 strata drawn from 26 isolates are not independent units. Intervals on
+single-digit denominators are wide, are reported with their counts throughout,
+and should not be read as estimates of population performance.
+
+**Calling is reference-based and single-reference.** One assembly per species,
+no pangenome, no graph. Variants in sequence absent from the reference are
+invisible, and copy-number and aneuploidy are inferred from relative depth
+rather than resolved. This matters directly for the buffering thesis: a
+chromosome-level gain changes allele dosage without changing the genotype
+call, and the depth covariate used to detect it is a blunt instrument.
+Structural rearrangement at a resistance locus would be missed entirely.
+
+**MIC is a proxy for the thing clinicians care about.** No outcome data —
+treatment response, persistence, mortality — enters anywhere in this paper.
+Breakpoint-based interpretation inherits every limitation of the breakpoints
+themselves, and the cohorts used here were assembled for surveillance or for
+mechanism studies, not sampled to represent any patient population.
+
+**The thesis applies to diploids.** Buffering requires a second copy, so the
+argument does not extend to *C. auris*, *C. glabrata*, *A. fumigatus* or
+*Cryptococcus neoformans*, which are haploid, and the tool's ploidy-aware
+machinery reduces to conventional annotation for them. Within diploids the
+evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
+parapsilosis* enters only through re-analysis of published zygosity, and *C.
+dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.
+
+**One registered test is unreported.** The v1.24 allele-dosage analysis of the
+CHIF-NET cohort is pre-registered, with its cohort fixed, its decision rule
+fixed and its failure modes named, and it is not reported in this manuscript.
+Its absence should be read as what it is: a test that was specified and whose
+result is not yet in. It is listed in the multiplicity table as its own family
+so that it cannot later be presented as though it had been free of
+pre-commitment.
+
+**Some analyses cannot be re-run from a clean clone.** Reference genomes and
+intermediate VCFs — 21 to 94 MB per directory — are deliberately not carried
+in the repository, so `capability_cases.py`, `compare_fungar_expansion.py` and
+`classify_ctropicalis_ends.py` need their inputs regenerated before they will
+run. Each directory now records which accessions to fetch and what is tracked
+in their place, and the per-case reports carry the database version, declared
+ploidy and zygosity windows behind every published number. Regenerating them
+takes hours per accession. One aggregate output,
+`capability_cases.json`, still does not name its own inputs, unlike the
+project's other validation artifacts.
+
 ## Acknowledgements / Funding / Competing interests / Contributions
 
 Acknowledgements: none. Funding: no specific funding was received
