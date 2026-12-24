@@ -3948,7 +3948,8 @@ presence and number of such substitutions explains — that is, allele dosage
 carries information a hard genotype call discards.
 
 **Cohort.** The 48 isolates of `gong2023_erg11_cohort.tsv`; reads from
-`PRJNA689765`, one run per isolate, 135–160× nominal. Isolates are
+`PRJNA689765`, one run per isolate, nominal coverage over the 14.3 Mb
+genome ranging **100× to 413×**, mean 163×. Isolates are
 epidemiologically independent (one isolate per patient, 33 cities), so
 inference is clustered by isolate and no patient-level nesting applies. This
 is a cleaner independence structure than Ford or Coste.
@@ -4021,3 +4022,22 @@ registration covers the 48 only, and extending to all 370 would require its
 own section rather than being folded in afterwards as though planned.
 
 **Status: registered, unrun.** No read fetched, no BAM built, no call made.
+
+**Verification of this section, run against the data before anything else.**
+Every figure quoted above was checked programmatically against
+`gong2023_erg11_cohort.tsv` and `gong2023_manifest.tsv`: cohort size 48, MIC
+0.25–256 spanning ten dilutions, 20 R / 17 SDD / 11 S, *TAC1* 21 GOF / 27 WT,
+12 functional classes, `n_functional_subs` 1–3, the Y132H+T123I class 18 with
+16 *TAC1*-wild-type, 48 distinct run accessions with no isolate missing one,
+0.11 Tb of bases. All pass. One figure was **wrong in the first draft of this
+section and has been corrected**: coverage was written as "135–160× nominal"
+and is in fact 100× to 413×, mean 163×. The correction is recorded here rather
+than silently applied, because a registration edited without a note is not a
+registration.
+
+The eleven susceptible isolates carrying a functional substitution, named now
+so the set cannot be adjusted later: F0226 (A114V), F0245, F3128, F0358,
+F3126, F3132, F3142 (G465S+Y132H), F0236 (K143E), F3192 (K143R), F0283 and
+F0263 (T123I+Y132H). Seven of the eleven carry G465S+Y132H at 0.5–2 µg/mL,
+which is the single most informative group in the cohort: a canonical Y132H
+carried by isolates that are fully susceptible.
