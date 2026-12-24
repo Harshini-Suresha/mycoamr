@@ -3891,3 +3891,133 @@ uncertainty — the same cutoff at 20× as at 300×, against this cohort's media
 test turns out**, and it is the one thing from today that does not depend on
 an unrun analysis. It is a documented property of a published paper, quoted
 and verified, not a prediction.
+
+## Allele dosage in the CHIF-NET cohort, v1.24 — registered before any read is fetched
+
+**Why this section exists.** v1.18, v1.19 and v1.23 all failed for one
+structural reason approached from three directions: every cohort reachable
+until now either saturated with homozygous calls, so that P(no wild-type copy)
+equals the count and the increment is unidentified, or was dominated by
+isolates with no resistance call at all, so that both predictors are zero.
+`data/gong2023/` is the first cohort found that is neither. It holds 48
+isolates carrying an *ERG11* substitution with published functional support,
+spanning ten two-fold dilutions of fluconazole MIC, split 20 resistant / 17
+SDD / **11 susceptible** — and eleven susceptible isolates that nonetheless
+carry a functional resistance substitution is precisely the configuration the
+buffering hypothesis exists to explain.
+
+### What was known when this was registered. Stated, not hidden.
+
+**I have seen every fluconazole MIC in this cohort, and I came to it because
+of them.** The sequence was: the within-genotype MIC spread was computed first,
+it was large, and that is why this cohort is being registered at all. A reader
+must discount the section accordingly. Specifically, at registration I knew:
+
+- All 370 MICs and all four azole genotypes, from Table S1.
+- That grouping on the complete reported genotype gives 20 classes with n ≥ 4,
+  twelve spanning ≥ 3 dilutions, the largest 10.
+- That F0374 (256 µg/mL), F0376 (64) and F0129 (32) carry *ERG11* Y132H+T123I
+  with wild-type *TAC1* and efflux expression inside the susceptible range,
+  while fourteen isolates of the same reported genotype sit at 2–4 µg/mL.
+- Gong's Table S7 expression values for 33 strains, and that *ERG11*
+  expression correlates with log2(MIC) at r = +0.013 across them.
+
+**What I have not seen, and what makes this registrable: no zygosity call for
+any isolate in this cohort exists yet.** No read has been downloaded, no BAM
+built, no variant called, no allele depth inspected, no copy number computed.
+The predictor is entirely unobserved. That asymmetry — outcome fully seen,
+predictor wholly unseen — is the honest position of this section, and it is
+weaker than a blind design and stronger than v1.23, where the marginal
+distribution of the predictor was already known.
+
+**The cohort definition is not selection on the outcome.** Membership is
+"carries ≥ 1 *ERG11* substitution with published functional support for azole
+resistance", fixed from Gong's own Table S5 functional verification plus the
+prior literature, and applied without reference to MIC. The twelve
+substitutions are Y132H, T123I, K143R, K143E, F145L, A114V, A114S, Y257H,
+G448E, G465S, S405F, L301S. That criterion yields 48 isolates and is recorded
+in `data/gong2023/gong2023_erg11_cohort.tsv`, written before this section.
+**The motivation for looking was outcome-driven; the cohort is not.** Both
+halves of that sentence belong in the manuscript if this runs positive.
+
+### The registered hypothesis
+
+Among isolates carrying a functionally-supported *ERG11* substitution,
+P(no wild-type copy) at that call explains fluconazole MIC beyond what the
+presence and number of such substitutions explains — that is, allele dosage
+carries information a hard genotype call discards.
+
+**Cohort.** The 48 isolates of `gong2023_erg11_cohort.tsv`; reads from
+`PRJNA689765`, one run per isolate, 135–160× nominal. Isolates are
+epidemiologically independent (one isolate per patient, 33 cities), so
+inference is clustered by isolate and no patient-level nesting applies. This
+is a cleaner independence structure than Ford or Coste.
+
+**Unit and model.** One row per isolate; `log2_mic` is the CLSI
+broth-microdilution fluconazole MIC from Table S1.
+
+- reduced: `log2_mic ~ 1 + n_functional_subs + tac1_gof + chr5_cn`
+- full:    `log2_mic ~ 1 + n_functional_subs + tac1_gof + chr5_cn + p_no_wt`
+
+`n_functional_subs` is the count of functionally-supported *ERG11*
+substitutions (1–3 here). `tac1_gof` is 1 when Gong report any non-synonymous
+*TAC1* substitution, 0 otherwise — 21 and 27 isolates respectively. `chr5_cn`
+is normalised chromosome 5 read depth computed from the same BAMs, included as
+a **covariate, not a filter**, because Gong's one-sentence aneuploidy negative
+rests on a per-sample mean depth that cannot detect chromosome-level gains
+(see `data/gong2023/README.md`). `p_no_wt` is this package's
+`BufferingEstimate.probability` at the *ERG11* call, taking the maximum across
+substitutions where an isolate carries more than one.
+
+**Inference.** Freedman–Lane permutation (10,000, seed 20261224) sign-flipping
+reduced-model residuals at the isolate level; isolate bootstrap (10,000) for
+the increment coefficient's 95% CI; delta-AIC from the same fits.
+
+**Decision rule, fixed now.**
+
+- *Positive:* Freedman–Lane p < 0.05, bootstrap CI for the `p_no_wt`
+  coefficient excludes zero, **and** delta-AIC < −2. All three, as in v1.18,
+  v1.19 and v1.23.
+- *Equivalence:* evaluated against the SESOI of |β| = 1.0 log2(MIC) fixed in
+  `examples/p_no_wt_equivalence.py` on 2026-12-24 and not revisited here.
+- *Not evaluable:* fewer than 30 isolates successfully called, fewer than 5
+  heterozygous *ERG11* calls with P(no WT) < 0.95, or fewer than 3 isolates in
+  each of the resistant and susceptible strata.
+
+**Pre-specified secondary, one only.** The 16 isolates carrying exactly
+Y132H + T123I with wild-type *TAC1*: the same two-model comparison without
+`tac1_gof`, which is constant there. This is the class whose spread prompted
+the search, so it is registered as secondary and will be reported as
+exploratory-adjacent whatever it shows, never as the headline.
+
+### The three ways this fails, written before the data exist
+
+1. **The high-MIC isolates are heterozygous.** If F0374, F0376 and F0129 carry
+   Y132H on one chromosome while the 2–4 µg/mL group carries it on both, the
+   effect runs backwards and the hypothesis is contradicted in the cohort that
+   motivated it. This would be the **third** wrong-direction observation after
+   CDC317 and C1810, and three is no longer a pattern of exceptions.
+2. **Everything is homozygous.** If the functional calls are homozygous across
+   all 48, P(no wild-type copy) is constant, the increment is unidentified, and
+   this cohort joins Bergin, García-Hernández and the parapsilosis set. The
+   `not evaluable` branch fires and the result is reported as a fourth failure
+   of the same kind, which would itself be worth stating plainly: four
+   independent public cohorts in which the buffering distinction cannot be
+   measured is a finding about the available data, not a null about biology.
+3. **Chromosome 5 copy number absorbs it.** If `chr5_cn` explains the residual
+   and `p_no_wt` adds nothing once it is in the model, the answer is aneuploidy
+   and the honest report is that Gong's undescribed read-depth analysis reached
+   the right conclusion by a method that could not support it.
+
+**Each of these is a result to report, not a reason to re-cut the cohort.** The
+cohort definition, the model, the covariate set, the decision rule and the
+SESOI are fixed as of this section. If the analysis runs and returns any of
+the three, the response is to write it up, not to drop a covariate, widen the
+substitution list, or move to a different subset and call that the primary.
+
+**Compute, declared.** 48 runs, ~0.11 Tb of bases, roughly 39 GB compressed.
+The full 370 would be ~302 GB and is explicitly **not** being attempted; this
+registration covers the 48 only, and extending to all 370 would require its
+own section rather than being folded in afterwards as though planned.
+
+**Status: registered, unrun.** No read fetched, no BAM built, no call made.
