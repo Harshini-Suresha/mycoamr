@@ -122,9 +122,10 @@ hard_call <- function(ref, alt) {
 }
 
 scen <- benchmark_scenarios()
+reps_per_cell <- 400
 res <- do.call(rbind, lapply(scen, function(s) {
   do.call(rbind, lapply(c(10, 30, 60, 100), function(d) {
-    sim <- simulate_zygosity_counts(s, depth = d, reps = 400)
+    sim <- simulate_zygosity_counts(s, depth = d, reps = reps_per_cell)
     hard <- hard_call(sim$ref_depth, sim$alt_depth)
     map <- vapply(seq_len(nrow(sim)), function(i) {
       p <- zygosity_posterior_from_counts(sim$ref_depth[i], sim$alt_depth[i])
@@ -144,9 +145,20 @@ ggplot(res, aes(factor(depth), disagreement * 100, fill = scenario)) +
   theme(legend.position = "top", panel.grid.major.x = element_blank())
 ```
 
-Disagreement alone does not say which is right. Against known truth, the
-posterior is at least as accurate everywhere and clearly better where the
-generating model departs from a clean binomial:
+Disagreement alone does not say which is right. Against known truth the
+posterior is the more accurate of the two in
+`r sum(res$map_error < res$hard_error)` of the `r nrow(res)` scenario-depth
+cells, level in `r sum(res$map_error == res$hard_error)`, and behind in
+`r sum(res$map_error > res$hard_error)` by at most
+`r sprintf("%.2f", 100 * max(c(0, res$map_error - res$hard_error)))`
+percentage points -- a handful of sites out of `r reps_per_cell` per cell,
+where both methods are already near zero. The advantage is not uniform: it
+concentrates
+where the generating model departs from a clean binomial, which is where a
+fixed cut is least defensible.
+
+These counts are rendered from `res` rather than written in, so they cannot
+drift away from the table below if the scenarios, depths or `reps` change:
 
 ```{r accuracy-table}
 acc <- res[, c("scenario", "depth", "hard_error", "map_error")]

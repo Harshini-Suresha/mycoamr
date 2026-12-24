@@ -100,6 +100,11 @@ and the coverage-aware HMM `P(LOH)` to every call; their parameters are
 recorded in `provenance`. The R API exposes the same options and output
 structure.
 
+## What it does not do
+
+No alignment. No variant calling. No clinical interpretation. LOH and phasing
+are opt-in, not silently implied.
+
 ## Design decisions
 
 Taken from reading the primary sources; see

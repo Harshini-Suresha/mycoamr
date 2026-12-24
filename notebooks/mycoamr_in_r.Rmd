@@ -1,6 +1,5 @@
 ---
 title: "Zygosity-aware annotation of antifungal resistance variants"
-author: "Harshini Suresha, Kavitha S H"
 date: "`r format(Sys.Date(), '%Y-%m-%d')`"
 abstract: >
   A resistance mutation in a diploid fungus does not act unless the organism
@@ -796,6 +795,15 @@ Read the base-pair number. Two variants a kilobase apart are already near the
 point where phase is a genuine question; two variants inside one gene usually
 are not. That is the practical content of the model — it tells you when you may
 treat an unphased pair as *cis* and when you must carry the uncertainty forward.
+
+### Where the claim stops
+
+The advantage this package offers over a hard genotype call rests entirely on
+phase being resolvable. Where it is not, the joint quantity falls back on a prior
+about phase and is at chance along with everything else. That is the boundary of
+the claim rather than a caveat on it, so it belongs in the open: the figure above
+measures how quickly real data crosses it, and the answer is sooner than
+gene-level intuition suggests.
 
 ## Finding loss of heterozygosity
 

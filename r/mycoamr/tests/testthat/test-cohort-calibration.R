@@ -5,10 +5,7 @@
 # as the existing suites do).
 
 skip_without_python <- function() {
-  testthat::skip_if_not(
-    reticulate::py_available(initialize = TRUE),
-    "Python not available to reticulate"
-  )
+  skip_if_no_basilisk()
 }
 
 test_that("cohort_load_manifest rejects a bad path argument", {

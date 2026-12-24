@@ -10,10 +10,7 @@
 # `truths` -- so each sequence argument now has a one-element case here.
 
 skip_without_python <- function() {
-  testthat::skip_if_not(
-    reticulate::py_available(initialize = TRUE),
-    "Python not available to reticulate"
-  )
+  skip_if_no_basilisk()
 }
 
 single_posterior <- matrix(c(0.9, 0.05, 0.05), nrow = 1)

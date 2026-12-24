@@ -1,23 +1,23 @@
-.onLoad <- function(libname, pkgname) {
-  # A floor, not an equality. This package wraps the Python API rather than
-  # reimplementing it, so a newer Python mycoamr is fine -- R simply does not
-  # expose whatever it added. Pinning `==` instead demanded that the two
-  # version numbers move in lockstep and would reject any Python release
-  # ahead of this package, which is the normal state between releases.
-  version <- utils::packageVersion(pkgname)
-  reticulate::py_require(sprintf("mycoamr>=%s", version))
-}
+# The Python version is no longer a floor to be negotiated at load time. The
+# interpreter and the Python mycoamr are both pinned by the basilisk
+# environment in R/basilisk.R, and the vendored copy is built from this
+# repository's own src/mycoamr, so the two halves cannot drift apart: a
+# mismatch is a stale vendored tree, which the test suite fails on rather
+# than discovering at runtime.
 
-mycoamr_module <- function() {
-  reticulate::import("mycoamr", delay_load = TRUE)
-}
-
-#' Return the installed Python mycoamr version
+#' Return the Python mycoamr version backing this package
+#'
+#' Read from the vendored copy inside the package's own basilisk environment,
+#' so it reports what this installation will actually run, not whatever
+#' Python happens to be on the path.
 #'
 #' @return Character string.
 #' @export
 mycoamr_python_version <- function() {
-  as.character(mycoamr_module()$`__version__`)
+  py_run(function() {
+    mod <- reticulate::import("mycoamr")
+    as.character(mod$`__version__`)
+  })
 }
 
 #' Annotate a fungal AMR VCF
@@ -189,7 +189,10 @@ annotate_vcf <- function(vcf_path,
     stop("thresholds must be one non-empty preset name")
   }
 
-  result <- mycoamr_module()$annotate_vcf(
+  # normalizePath stays out here: it resolves against the caller's working
+  # directory, which basilisk's worker process does not share. The arguments
+  # travel as one list rather than twenty-five named ones.
+  arguments <- list(
     vcf_path = normalizePath(vcf_path, winslash = "/", mustWork = TRUE),
     species = species,
     declared_ploidy = as.integer(declared_ploidy),
@@ -216,7 +219,10 @@ annotate_vcf <- function(vcf_path,
     loh_hmm_residual_rate = loh_hmm_residual_rate,
     loh_hmm_posterior_threshold = loh_hmm_posterior_threshold
   )
-  reticulate::py_to_r(result)
+  py_run(function(arguments) {
+    mod <- reticulate::import("mycoamr")
+    reticulate::py_to_r(do.call(mod$annotate_vcf, arguments))
+  }, arguments = arguments)
 }
 
 #' Species with a curated gene panel
@@ -230,11 +236,13 @@ annotate_vcf <- function(vcf_path,
 #' @return Character vector of canonical species names.
 #' @export
 panel_species <- function() {
-  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
-  keys <- names(reticulate::py_to_r(panels$PANELS))
-  vapply(keys, function(key) {
-    as.character(panels$get_panel(key)$species)
-  }, character(1), USE.NAMES = FALSE)
+  py_run(function() {
+    panels <- reticulate::import("mycoamr.panels")
+    keys <- names(reticulate::py_to_r(panels$PANELS))
+    vapply(keys, function(key) {
+      as.character(panels$get_panel(key)$species)
+    }, character(1), USE.NAMES = FALSE)
+  })
 }
 
 #' Genes in the curated panel for a species
@@ -252,15 +260,24 @@ panel_genes <- function(species) {
       is.na(species) || !nzchar(trimws(species))) {
     stop("species must be one non-empty string")
   }
-  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
-  panel <- panels$get_panel(species)
-  if (is.null(reticulate::py_to_r(panel))) {
+  found <- py_run(function(species) {
+    panels <- reticulate::import("mycoamr.panels")
+    panel <- panels$get_panel(species)
+    if (is.null(reticulate::py_to_r(panel))) {
+      return(NULL)
+    }
+    genes <- reticulate::py_to_r(panel$genes)
+    vapply(genes, function(gene) as.character(gene$name), character(1),
+           USE.NAMES = FALSE)
+  }, species = species)
+  # Raised out here rather than inside the worker: an error thrown in the
+  # basilisk process arrives wrapped, and the species name is worth keeping
+  # in the message a caller actually sees.
+  if (is.null(found)) {
     stop("no panel for species: ", species,
          " (see panel_species())")
   }
-  genes <- reticulate::py_to_r(panel$genes)
-  vapply(genes, function(gene) as.character(gene$name), character(1),
-         USE.NAMES = FALSE)
+  found
 }
 
 #' Zygosity threshold presets
@@ -273,10 +290,20 @@ panel_genes <- function(species) {
 #'   defined in the Python package.
 #' @export
 zygosity_presets <- function() {
-  thresholds <- reticulate::import(
-    "mycoamr.zygosity.thresholds", delay_load = TRUE
-  )
-  reticulate::py_to_r(thresholds$PRESETS)
+  # Each preset is a Python dataclass. Handing the objects back would hand
+  # back references into a process that has since stopped, so `$het_min` on
+  # one would read NULL rather than a threshold; they are flattened to named
+  # lists inside the worker, where the attributes can still be read. asdict()
+  # is used rather than naming the fields, so a field added upstream appears
+  # here without this function having to learn about it.
+  py_run(function() {
+    thresholds <- reticulate::import("mycoamr.zygosity.thresholds")
+    dataclasses <- reticulate::import("dataclasses")
+    lapply(
+      reticulate::py_to_r(thresholds$PRESETS),
+      function(preset) reticulate::py_to_r(dataclasses$asdict(preset))
+    )
+  })
 }
 
 #' Annotate a VCF and return calls as a data frame
@@ -329,12 +356,11 @@ annotate_calls_df <- function(...) {
 # the gap.
 # ---------------------------------------------------------------------------
 
-resistance_index <- function(species, database_path = NULL) {
-  fungamr <- reticulate::import("mycoamr.databases.fungamr", delay_load = TRUE)
-  annotate <- reticulate::import("mycoamr.annotate", delay_load = TRUE)
-  loaded <- fungamr$load(database_path)
-  annotate$ResistanceIndex(loaded[[1]], species)
-}
+# A ResistanceIndex is a live Python object, so it cannot be handed back
+# across basilisk's process boundary -- it is only meaningful inside the
+# interpreter that built it. It is therefore constructed where it is used,
+# inside cohort_report's worker, rather than returned from a function of its
+# own as it was when reticulate shared this process.
 
 #' Read a cohort manifest
 #'
@@ -348,31 +374,36 @@ cohort_load_manifest <- function(path) {
   if (!is.character(path) || length(path) != 1L) {
     stop("`path` must be a single file path", call. = FALSE)
   }
-  cohort <- reticulate::import("mycoamr.cohort", delay_load = TRUE)
-  isolates <- cohort$load_manifest(path)
-  field <- function(name, mode) {
-    vapply(isolates, function(i) {
-      value <- reticulate::py_to_r(i[[name]])
-      if (is.null(value)) {
-        if (identical(mode, "character")) NA_character_ else NA_real_
-      } else if (identical(mode, "character")) {
-        as.character(value)
-      } else {
-        as.numeric(value)
-      }
-    }, if (identical(mode, "character")) character(1) else numeric(1),
-    USE.NAMES = FALSE)
-  }
-  data.frame(
-    run = field("run", "character"),
-    isolate = field("isolate", "character"),
-    patient = field("patient", "character"),
-    mic = field("mic", "numeric"),
-    mic_raw = field("mic_raw", "character"),
-    mic_source = field("mic_source", "character"),
-    caution = field("caution", "character"),
-    stringsAsFactors = FALSE
-  )
+  # The whole frame is assembled inside the worker: the isolates are Python
+  # objects, so each `field()` reads them where they live and only the
+  # finished columns cross back.
+  py_run(function(path) {
+    cohort <- reticulate::import("mycoamr.cohort")
+    isolates <- cohort$load_manifest(path)
+    field <- function(name, mode) {
+      vapply(isolates, function(i) {
+        value <- reticulate::py_to_r(i[[name]])
+        if (is.null(value)) {
+          if (identical(mode, "character")) NA_character_ else NA_real_
+        } else if (identical(mode, "character")) {
+          as.character(value)
+        } else {
+          as.numeric(value)
+        }
+      }, if (identical(mode, "character")) character(1) else numeric(1),
+      USE.NAMES = FALSE)
+    }
+    data.frame(
+      run = field("run", "character"),
+      isolate = field("isolate", "character"),
+      patient = field("patient", "character"),
+      mic = field("mic", "numeric"),
+      mic_raw = field("mic_raw", "character"),
+      mic_source = field("mic_source", "character"),
+      caution = field("caution", "character"),
+      stringsAsFactors = FALSE
+    )
+  }, path = path)
 }
 
 #' Build a cohort report
@@ -415,19 +446,41 @@ cohort_report <- function(manifest_path,
       min_coverage < 0 || min_coverage > 1) {
     stop("`min_coverage` must be a single value in [0, 1]", call. = FALSE)
   }
-  cohort <- reticulate::import("mycoamr.cohort", delay_load = TRUE)
-  report <- cohort$build_report(
-    manifest_path = manifest_path,
-    results = as.list(results),
-    index = resistance_index(species, database_path),
-    depths_path = if (is.null(depths_path)) NULL else as.list(depths_path),
-    min_coverage = min_coverage,
-    plan_path = plan_path
-  )
+  # The markdown is rendered inside the worker, where the Python report object
+  # lives, but written out here: a file path is resolved against the caller's
+  # working directory, which the worker process does not share.
+  built <- py_run(function(manifest_path, results, species, database_path,
+                           depths_path, min_coverage, plan_path, want_markdown) {
+    fungamr <- reticulate::import("mycoamr.databases.fungamr")
+    annotate <- reticulate::import("mycoamr.annotate")
+    cohort <- reticulate::import("mycoamr.cohort")
+    loaded <- fungamr$load(database_path)
+    index <- annotate$ResistanceIndex(loaded[[1]], species)
+    report <- cohort$build_report(
+      manifest_path = manifest_path,
+      results = as.list(results),
+      index = index,
+      depths_path = if (is.null(depths_path)) NULL else as.list(depths_path),
+      min_coverage = min_coverage,
+      plan_path = plan_path
+    )
+    list(
+      report = reticulate::py_to_r(report),
+      markdown = if (want_markdown) {
+        as.character(cohort$render_markdown(report))
+      } else {
+        NULL
+      }
+    )
+  }, manifest_path = manifest_path, results = results, species = species,
+     database_path = database_path, depths_path = depths_path,
+     min_coverage = min_coverage, plan_path = plan_path,
+     want_markdown = !is.null(markdown_path))
+
   if (!is.null(markdown_path)) {
-    writeLines(as.character(cohort$render_markdown(report)), markdown_path)
+    writeLines(built$markdown, markdown_path)
   }
-  reticulate::py_to_r(report)
+  built$report
 }
 
 # ---------------------------------------------------------------------------
@@ -477,19 +530,21 @@ as_scoring_inputs <- function(posteriors, truths) {
 #' @export
 calibration_scores <- function(posteriors, truths, bin_width = 0.05) {
   inputs <- as_scoring_inputs(posteriors, truths)
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  table <- bench$reliability_table(
-    inputs$posteriors, inputs$truths, bin_width = bin_width
-  )
-  list(
-    brier_score =
-      as.numeric(bench$brier_score(inputs$posteriors, inputs$truths)),
-    log_loss =
-      as.numeric(bench$log_loss(inputs$posteriors, inputs$truths)),
-    expected_calibration_error =
-      as.numeric(bench$expected_calibration_error(table)),
-    n = length(inputs$truths)
-  )
+  py_run(function(inputs, bin_width) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    table <- bench$reliability_table(
+      inputs$posteriors, inputs$truths, bin_width = bin_width
+    )
+    list(
+      brier_score =
+        as.numeric(bench$brier_score(inputs$posteriors, inputs$truths)),
+      log_loss =
+        as.numeric(bench$log_loss(inputs$posteriors, inputs$truths)),
+      expected_calibration_error =
+        as.numeric(bench$expected_calibration_error(table)),
+      n = length(inputs$truths)
+    )
+  }, inputs = inputs, bin_width = bin_width)
 }
 
 #' Reliability table for zygosity posteriors
@@ -510,12 +565,14 @@ reliability_table <- function(posteriors, truths, bin_width = 0.05) {
     stop("`bin_width` must be a single value in (0, 1)", call. = FALSE)
   }
   inputs <- as_scoring_inputs(posteriors, truths)
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  rows <- reticulate::py_to_r(
-    bench$reliability_table(
-      inputs$posteriors, inputs$truths, bin_width = bin_width
+  rows <- py_run(function(inputs, bin_width) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    reticulate::py_to_r(
+      bench$reliability_table(
+        inputs$posteriors, inputs$truths, bin_width = bin_width
+      )
     )
-  )
+  }, inputs = inputs, bin_width = bin_width)
   if (length(rows) == 0L) {
     return(data.frame())
   }
@@ -570,20 +627,23 @@ zygosity_posterior_from_counts <- function(ref_depth,
   if (abs(sum(priors) - 1) > 1e-6) {
     stop("`priors` must sum to 1", call. = FALSE)
   }
-  zyg <- reticulate::import("mycoamr.zygosity", delay_load = TRUE)
-  posterior <- zyg$posterior_from_counts(
-    as.integer(ref_depth),
-    as.integer(alt_depth),
-    priors = priors,
-    error_rate = error_rate,
-    concentration = concentration
-  )
-  list(
-    hom_ref = as.numeric(posterior$hom_ref),
-    het = as.numeric(posterior$het),
-    hom_alt = as.numeric(posterior$hom_alt),
-    most_likely = as.character(posterior$most_likely)
-  )
+  py_run(function(ref_depth, alt_depth, priors, error_rate, concentration) {
+    zyg <- reticulate::import("mycoamr.zygosity")
+    posterior <- zyg$posterior_from_counts(
+      as.integer(ref_depth),
+      as.integer(alt_depth),
+      priors = priors,
+      error_rate = error_rate,
+      concentration = concentration
+    )
+    list(
+      hom_ref = as.numeric(posterior$hom_ref),
+      het = as.numeric(posterior$het),
+      hom_alt = as.numeric(posterior$hom_alt),
+      most_likely = as.character(posterior$most_likely)
+    )
+  }, ref_depth = ref_depth, alt_depth = alt_depth, priors = priors,
+     error_rate = error_rate, concentration = concentration)
 }
 
 #' Scenarios available to the synthetic generators
@@ -591,10 +651,12 @@ zygosity_posterior_from_counts <- function(ref_depth,
 #' @return Character vector of scenario names.
 #' @export
 benchmark_scenarios <- function() {
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  # SCENARIOS maps a scenario name to its generative parameters, so the
-  # names are what callers pass, not the values.
-  names(reticulate::py_to_r(bench$SCENARIOS))
+  py_run(function() {
+    bench <- reticulate::import("mycoamr.benchmark")
+    # SCENARIOS maps a scenario name to its generative parameters, so the
+    # names are what callers pass, not the values.
+    names(reticulate::py_to_r(bench$SCENARIOS))
+  })
 }
 
 #' Simulate read counts with known zygosity
@@ -621,11 +683,13 @@ simulate_zygosity_counts <- function(scenario, depth, reps, seed = 20261214) {
   if (!is.numeric(reps) || length(reps) != 1L || reps < 1) {
     stop("`reps` must be a single positive count", call. = FALSE)
   }
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  rows <- reticulate::py_to_r(
-    bench$simulate_counts(scenario, as.integer(depth), as.integer(reps),
-                          seed = as.integer(seed))
-  )
+  rows <- py_run(function(scenario, depth, reps, seed) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    reticulate::py_to_r(
+      bench$simulate_counts(scenario, as.integer(depth), as.integer(reps),
+                            seed = as.integer(seed))
+    )
+  }, scenario = scenario, depth = depth, reps = reps, seed = seed)
   data.frame(
     truth = vapply(rows, function(r) as.integer(r[[1]]), integer(1)),
     ref_depth = vapply(rows, function(r) as.integer(r[[2]]), integer(1)),
@@ -655,7 +719,6 @@ synthetic_calibration_grid <- function(depths = c(10L, 30L, 60L, 100L, 200L),
   if (!is.numeric(reps) || length(reps) != 1L || reps < 1) {
     stop("`reps` must be a single positive count", call. = FALSE)
   }
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
   arguments <- list(
     # as.list keeps a single depth a sequence; a length-1 integer vector
     # would otherwise arrive in Python as a bare int and fail to iterate.
@@ -669,7 +732,10 @@ synthetic_calibration_grid <- function(depths = c(10L, 30L, 60L, 100L, 200L),
     # "well_specified" became the unknown scenario "w".
     arguments$scenarios <- as.list(as.character(scenarios))
   }
-  reticulate::py_to_r(do.call(bench$run_synthetic_grid, arguments))
+  py_run(function(arguments) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    reticulate::py_to_r(do.call(bench$run_synthetic_grid, arguments))
+  }, arguments = arguments)
 }
 
 #' Write a synthetic VCF carrying a loss-of-heterozygosity tract
@@ -693,14 +759,22 @@ simulate_loh_vcf <- function(path,
   if (!is.numeric(tract) || base::length(tract) != 2L || tract[1] >= tract[2]) {
     stop("`tract` must be two values, start before end", call. = FALSE)
   }
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  bench$simulate_loh_vcf(
-    path,
-    contig = contig,
-    length = as.integer(length),
-    tract = reticulate::tuple(as.integer(tract[1]), as.integer(tract[2])),
-    het_per_kb = het_per_kb
-  )
+  # The file is written by Python, so the path is absolutised here, where the
+  # caller's working directory applies, rather than inside the worker.
+  py_run(function(path, contig, length, tract, het_per_kb) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    bench$simulate_loh_vcf(
+      path,
+      contig = contig,
+      length = as.integer(length),
+      tract = reticulate::tuple(as.integer(tract[1]), as.integer(tract[2])),
+      het_per_kb = het_per_kb
+    )
+    invisible(NULL)
+  }, path = file.path(normalizePath(dirname(path), winslash = "/",
+                                    mustWork = TRUE), basename(path)),
+     contig = contig, length = length, tract = tract,
+     het_per_kb = het_per_kb)
   invisible(path)
 }
 
@@ -722,8 +796,10 @@ wilson_interval <- function(successes, n, z = 1.96) {
   if (successes > n) {
     stop("`successes` cannot exceed `n`", call. = FALSE)
   }
-  bench <- reticulate::import("mycoamr.benchmark", delay_load = TRUE)
-  as.numeric(reticulate::py_to_r(
-    bench$wilson_interval(as.integer(successes), as.integer(n), z = z)
-  ))
+  py_run(function(successes, n, z) {
+    bench <- reticulate::import("mycoamr.benchmark")
+    as.numeric(reticulate::py_to_r(
+      bench$wilson_interval(as.integer(successes), as.integer(n), z = z)
+    ))
+  }, successes = successes, n = n, z = z)
 }

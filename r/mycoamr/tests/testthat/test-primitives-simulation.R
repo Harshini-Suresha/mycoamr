@@ -1,10 +1,7 @@
 # Tests for the zygosity primitive, simulation and benchmark wrappers.
 
 skip_without_python <- function() {
-  testthat::skip_if_not(
-    reticulate::py_available(initialize = TRUE),
-    "Python not available to reticulate"
-  )
+  skip_if_no_basilisk()
 }
 
 test_that("posterior arguments are validated in R", {

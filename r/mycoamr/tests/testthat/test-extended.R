@@ -1,5 +1,5 @@
 test_that("panel_species exposes one species per registered Python panel", {
-  skip_if_not(reticulate::py_available(initialize = TRUE))
+  skip_if_no_basilisk()
   species <- panel_species()
   expect_true(is.character(species))
   expect_true("Candida albicans" %in% species)
@@ -9,14 +9,17 @@ test_that("panel_species exposes one species per registered Python panel", {
   # the package. Asking Python for the registry size keeps the parity
   # claim without duplicating the key-to-species mapping here, so the
   # check still fails if R drops or doubles a panel.
-  panels <- reticulate::import("mycoamr.panels", delay_load = TRUE)
-  expect_length(species, length(reticulate::py_to_r(panels$PANELS)))
+  registered <- in_python(function() {
+    panels <- reticulate::import("mycoamr.panels")
+    length(reticulate::py_to_r(panels$PANELS))
+  })
+  expect_length(species, registered)
   expect_identical(anyDuplicated(species), 0L)
   expect_true(all(nzchar(species)))
 })
 
 test_that("panel_genes returns the species panel and errors when absent", {
-  skip_if_not(reticulate::py_available(initialize = TRUE))
+  skip_if_no_basilisk()
   genes <- panel_genes("Candida albicans")
   expect_true(is.character(genes))
   expect_true("ERG11" %in% genes)
@@ -26,7 +29,7 @@ test_that("panel_genes returns the species panel and errors when absent", {
 })
 
 test_that("zygosity_presets exposes the Python preset fields", {
-  skip_if_not(reticulate::py_available(initialize = TRUE))
+  skip_if_no_basilisk()
   presets <- zygosity_presets()
   expect_true(is.list(presets))
   expect_true("scott2025-calling" %in% names(presets))

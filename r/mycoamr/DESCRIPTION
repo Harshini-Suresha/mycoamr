@@ -14,6 +14,7 @@ Description: An R interface to the Python mycoamr library for fungal
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
+    basilisk,
     reticulate (>= 1.41)
 Suggests:
     jsonlite,
@@ -22,4 +23,6 @@ Suggests:
     rmarkdown,
     ggplot2
 VignetteBuilder: knitr
+StagedInstall: no
+biocViews: Software, Genetics, VariantAnnotation, Sequencing
 RoxygenNote: 7.3.2
