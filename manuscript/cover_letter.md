@@ -1,88 +1,95 @@
-# Cover letter — Bioinformatics (Oxford) submission
+# Cover letter — PLOS Computational Biology, Software article
 
-**Status:** content complete. The repository is public and the submitted
-version is tagged v1.0.0. One action remains with the author, because
-*Bioinformatics* requires the submitted version archived (Zenodo/
-Figshare/Software Heritage/CRAN/Bioconductor): archive the v1.0.0 tag and
-put its DOI in the letter and the Availability section (procedure in
-`docs/SUBMISSION_FREEZE.md`).
+**Manuscript:** mycoamr: a ploidy-aware probabilistic library for annotating
+antimicrobial-resistance variants in fungi
 
----
+> DRAFTING NOTE, to be deleted before submission. Addressee, author list,
+> affiliations and the data-availability DOI line are placeholders marked
+> `[...]` and must be completed by the corresponding author. Every factual
+> claim below is drawn from a committed artifact in the repository; no figure
+> in this letter is stated that the manuscript does not support.
 
 Dear Editors,
 
-We submit “mycoamr: ploidy-aware probabilistic annotation of fungal
-antimicrobial-resistance variants” for consideration as an Original
-Paper.
+We submit **mycoamr** for consideration as a Software article.
 
-Fungal AMR interpretation tools are pipelines, workflows or web
-portals whose outputs collapse diploid genotypes to hard calls or
-mutation-presence lists. For obligately diploid pathogens such as
-*Candida albicans* — a heterozygous SNP roughly every 267 bp — that
-collapse discards the quantity that determines phenotype at documented
-loci: whether a wild-type copy remains. mycoamr is an importable
-Python library (with a parity-tested R interface) that annotates called
-variants without collapsing genotype: allele fractions traced to their
-source field, beta-binomial zygosity posteriors with extended
-dosage/subclonal states, a coverage-aware HMM posterior for loss of
-heterozygosity, phase-aware compound heterozygosity, and the joint
-per-variant probability that no wild-type copy remains, matched against
-FungAMR with full provenance. Alignment, calling and phenotype
-prediction are explicitly out of scope; the bounded prior-art search
-(supplementary) supports the narrow claim that no compared tool's
-retained outputs report this joined quantity. We make no priority
-claim beyond that search.
+## What the software does, and why it is missing
 
-Validation is measured rather than asserted:
+Fungal antimicrobial-resistance reporting inherits its genotype conventions
+from haploid bacterial practice. *Candida albicans* is an obligately
+heterozygous diploid, so a resistance allele carried on one homologue is
+buffered by the wild-type copy on the other — a distinction that changes the
+clinical reading of a variant and that current pipelines do not express.
 
-- **Calibration** on synthetic truth grids, empirical fits and
-  orthogonal callers (bcftools, FreeBayes, GATK, DeepVariant smoke):
-  pooled ECE 0.006 well-specified, ≤0.039 misspecified.
-- **Derived-state comparative benchmark** — the state presence-only
-  and hard-call tools can represent (any wild-type copy left?) scored
-  against known truth: presence-only at chance on carried Aa/aa sites,
-  hard thresholds insensitive to 9–17% of hom-alt sites and blind to
-  trans pairs (accuracy 0.000), posterior/`P(no wild-type copy)` at
-  0.96–1.00 phase-resolved and at the stated prior ceiling unresolved;
-  plus FUNGAR-locus concordance on shared isolates, reported
-  descriptively because FUNGAR does not emit zygosity.
-- **Applications with pre-registered endpoints**: a 12-series serial
-  cohort (Ford 2015 + independently registered McTaggart 2020) whose
-  combined primary endpoint is null and is reported as such, and a
-  90-run LOH atlas with frozen held-out replication (590/814, 72.5%)
-  and negative controls, panel enrichment unsupported and reported so.
+We did not assume this gap; we measured it. snippy reports **zero
+heterozygous genotypes across 27,355 calls** — every record in its reported
+VCF is `1/1` — while the same run's unfiltered output carries **135,987
+heterozygous calls out of 169,048 (80.4%)**. The heterozygosity is therefore
+detected by the caller and discarded by the pipeline's filtering policy before
+a user sees it. That is a stronger statement than an inability to represent
+zygosity: the information exists inside the pipeline and is thrown away.
+TheiaEuk wraps the same caller and inherits the behaviour.
 
-The manuscript suits *Bioinformatics* because the contribution is
-software plus its measured validation, and the limitations are stated
-as scope decisions (single FungAMR adapter in v1, no BCF, no
-chromosome-level CNV, tolerance not modelled, phase limited to
-fragment length) for reviewers to assess rather than discover.
+mycoamr supplies what is missing, which is not another variant caller but a
+*representation*: it consumes an ordinary VCF and returns calibrated
+posteriors over genotype, phase and loss of heterozygosity, with the
+clinically meaningful quantity — the probability that no wild-type copy
+remains — as its headline output.
 
-Availability: MIT-licensed code and supplementary artifacts. The source
-repository (https://github.com/Harshini-Suresha/mycoamr) is public, and
-the submitted version is tag v1.0.0. I should be explicit that the
-existing record, doi:10.5281/zenodo.25265236, is *not* that version: it
-archives v0.1.0 of 16 December 2026, and the submitted analysis is well
-beyond it (dozens of commits, several of them to the library). The
-concept DOI 10.5281/zenodo.25265235 resolves to the latest archived
-version; the submitted version is identified by the immutable tag v1.0.0
-rather than by a count, which goes stale within hours (see
-`docs/SUBMISSION_FREEZE.md` for the freeze procedure).
-It is cited for permanence only and should not be used to reproduce the
-results.
-Contact: Harshini Suresha, King's College London
-harshinisuresha7@gmail.com.
+## Why this is a Software article rather than a methods report
 
-Declarations: no specific funding was received for this work; the
-authors declare no competing interests. H.S. conceived and designed the
-study, developed the software, performed the analyses, interpreted the
-results, and wrote the manuscript; K.S.H. and S.K.C. contributed to the
-study design and revised the manuscript. All authors read and approved
-the final manuscript.
+The library is released, versioned and installable: v1.0.0 on PyPI, an R
+interface, an archived release with a concept DOI, and [...] tests in
+continuous integration. Following the standard for a software contribution we
+demonstrate that its posteriors are *calibrated* rather than merely produced,
+through simulation-based calibration and an orthogonal-caller comparison on
+real data.
 
-Yours faithfully,
+## A result we think will interest your readers, and its limit
 
-Harshini Suresha (corresponding author)
-King's College London
-harshinisuresha7@gmail.com
-on behalf of all authors: Kavitha S H and Sunil K C, PES University, RR Campus
+Read-backed phasing answers within a sequencing fragment and is silent beyond
+it, which is why the compound-heterozygote question is usually unanswerable.
+We fitted a block-switch model to Illumina-range data and then tested its
+extrapolation directly using Oxford Nanopore reads, which span far enough to
+check it.
+
+The model fails in a specific and useful direction. Across **six isolates**
+the observed trans fraction flattens at 0.089–0.110 by 32 heterozygous-site
+steps, where the model predicts **0.416** — an over-prediction of 3.8–4.7×.
+The agreement between isolates (spread 0.021) is roughly fifteen times tighter
+than their distance to the prediction (0.306). The library's own default of
+P(trans) = 0.5 for an unresolved pair is wrong in the same direction and by
+more. We report the discrepancy rather than refitting the model to conceal it,
+and the switch parameter is left at its published value.
+
+We also report, in the same section, that a **seventh isolate does not
+replicate this**. Its per-pair counts exclude the obvious artifactual
+explanation — ambiguous and insufficient phase verdicts barely move, while
+confident trans calls rise roughly sevenfold — so we read it as a genuinely
+different phase architecture rather than a failed measurement. It is the one
+isolate drawn from outside the BioProject the other six come from. We
+therefore state the finding at the width the evidence supports: the plateau
+replicates across six isolates from a single BioProject and did not hold in
+the one isolate from outside it, and we name that as the principal open
+question attached to the result rather than leaving a reader to find it.
+
+We would rather submit a narrower claim that holds than a broader one that
+does not.
+
+## Suitability
+
+The work is computational throughout; no new wet-laboratory data were
+generated. All sequencing data are public and accessioned, every quantitative
+claim in the manuscript is backed by a committed artifact named beside it in
+the text, and the analysis plan — including pre-registered endpoints, null
+results, and two hypotheses of our own that the data refuted — is versioned in
+the repository.
+
+We confirm that this manuscript is not under consideration elsewhere and that
+all authors have approved the submission. We declare no competing interests.
+
+Thank you for your consideration.
+
+Sincerely,
+
+[...]
