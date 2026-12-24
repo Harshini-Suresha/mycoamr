@@ -2995,3 +2995,93 @@ today's `src/` changes and wants a `tools/vendor_python_for_r.py` run) and
 needs 3.11 against this package's 3.10 floor. Both belong to the parallel
 session that owns the R surface. Everything else passes: 1,275 tests, `mypy
 src` clean over 42 files, `ruff check .` clean, provenance with no gaps.
+
+## Discordance-selected call-level cohort, v1.22 — registered before the fit
+
+**Why this section exists.** v1.18 and v1.19 both failed for the same
+structural reason, from opposite directions: a cohort assembled around
+resistant isolates saturates with homozygous calls, where P(no wild-type copy)
+equals the count and the increment is unidentified; a national-survey frame is
+dominated by isolates with no resistance call at all, where both predictors
+are zero. v1.19 already names the remedy -- the increment "is identified at the
+level of individual calls, where a heterozygous call's P(no WT) sits below 1"
+-- and already fixes the threshold: it declares itself not evaluable with
+"fewer than 3 heterozygous calls with P(no WT) < 0.95". This section assembles
+a cohort on exactly that pre-existing criterion instead of on provenance.
+
+**What was known when this was registered. Stated, not hidden, and it makes
+this registration weaker than v1.18's or v1.19's.** Before writing this
+section I scanned every VCF in the working tree and counted the calls meeting
+v1.19's criterion. I therefore knew, at registration:
+
+- 162 distinct isolates carry 157 matched resistance calls with an assessed
+  P(no wild-type copy); 55 of those calls are heterozygous, and **all 55 are
+  discordant** (P < 0.95). They sit in 33 isolates and every one is in ERG11.
+- Of those 33, thirteen also carry a Ford et al. 2015 E-test fluconazole MIC:
+  17 discordant calls across 8 patients, 1 to 3 calls per isolate, MICs from
+  0.125 to 256 ug/mL (11 log2 units), 8 resistant and 5 susceptible by the
+  CLSI breakpoint.
+- On those 17 calls P(no wild-type copy) runs from 0.0000 to 0.2618 with a mean
+  of 0.0544.
+
+**I have not fitted any model, computed any correlation between P(no wild-type
+copy) and MIC on this cohort, or inspected any association.** What I have seen
+is the marginal distribution of each variable and the cohort's size. That is
+enough to know the design is evaluable and not enough to know its answer, but
+it is more than v1.18 knew about its cohorts, and a reader should discount this
+section accordingly. The selection criterion itself is not new or tuned: it is
+v1.19's, fixed on 2026-12-20, and this cohort is its mechanical consequence.
+
+**The strongest version of this test is not this one.** A cohort selected on
+discordance and registered by someone who has already seen its MICs is weaker
+evidence than the same design run blind on an independent cohort. This section
+is registered as the available test, not the ideal one, and if it comes out
+positive that distinction must be carried into the manuscript rather than
+dropped.
+
+**Cohort.** The 13 isolates above: a matched resistance call meeting v1.19's
+discordance criterion, and a Ford et al. 2015 E-test fluconazole MIC. VCFs are
+those already called in `data/validation/kaggle_batch2`, `kaggle_batch3` and
+`data/batch4`. Serial isolates within a patient are not independent; inference
+is clustered by patient, not by isolate, which is stricter than v1.19's
+isolate clustering and is the correct unit here because Ford's series are
+within-host.
+
+**Unit and model.** v1.19's, unchanged -- one row per matched resistance call
+with an assessed P(no WT), the isolate's log2 MIC repeated across its calls:
+
+- reduced: `log2_mic ~ 1 + hard_het`
+- full: `log2_mic ~ 1 + hard_het + p_no_wt_call`
+
+Because every call in this cohort is heterozygous by construction, `hard_het`
+is constant and the reduced model collapses to an intercept. **That is stated
+now, before the fit, because it changes what the test means**: it is no longer
+"does P(no WT) add to a hard genotype call" but "does P(no WT) explain MIC
+among calls a hard genotype call cannot distinguish at all". That is the
+question the selection was designed to ask, and the reduced model is the
+intercept-only fit rather than a zygosity-blind comparator.
+
+**Inference.** Freedman-Lane permutation (10,000, seed 20261224) sign-flipping
+reduced-model residuals at the **patient** level; patient bootstrap (10,000)
+for the increment coefficient's 95% CI; delta-AIC from the unclustered fits,
+reported with the caveat that AIC ignores clustering.
+
+**Decision rule, fixed now.**
+
+- *Positive:* Freedman-Lane p < 0.05, bootstrap CI for the increment excludes
+  zero, and delta-AIC < -2. All three, as in v1.18 and v1.19.
+- *Null branch, registered in advance:* report that P(no wild-type copy) does
+  not explain MIC among discordant calls either -- which, given that this
+  cohort was selected to maximise the identifying variation, would be the
+  strongest negative available and would close the prediction question for
+  this instrument on public data.
+- *Not evaluable:* fewer than 10 isolates, fewer than 3 discordant calls, or
+  fewer than 3 patients.
+
+**Pre-committed reporting.** The per-call table is published whatever the
+result. Eight of these thirteen isolates measured resistant while carrying a
+strongly buffered ERG11 call (mean P(no WT) = 0.054), so a null here is
+informative about mechanism: it would indicate resistance arriving by routes
+this panel does not capture, which is a statement about the panel and not only
+about zygosity. That reading is registered now so it cannot be assembled after
+the fact.
