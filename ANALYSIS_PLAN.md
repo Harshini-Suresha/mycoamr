@@ -3741,3 +3741,53 @@ phenotypes, Omni-ARMD and CABBAGE are bacterial, and no "1000 genomes"
 resource exists for pathogenic fungi. One review reports MIC data present
 in only about 141 of 306 human fungal-AMR mutational records. No UK HSA or
 ECDC surveillance was found releasing per-isolate MICs beside reads.
+
+### 2026-12-24 — Table S1 read: the CHIF-NET cohort clears every gate so far
+
+Supplementary Table S1 was obtained (PMC's download gate needs a browser to
+issue its proof-of-work cookie; `curl` gets a stub either way) and parsed:
+`data/gong2023/`, with the full record in that directory's README.
+
+**It clears every gate that closed the earlier cohorts.**
+
+| gate | result |
+|---|---|
+| per-isolate numeric MIC | **370/370** fluconazole, plus eight more agents |
+| MIC spread | **0.12–256 µg/mL**, eleven two-fold dilutions, 50 non-susceptible |
+| deposited reads | `PRJNA689765`, **370 runs** |
+| MIC table joins to reads | **370/370 exact**, one run per strain, no gaps, no duplicates |
+| depth | median 2.25 Gb ≈ **157×** |
+| diploid species | *C. albicans* |
+| zygosity reported | **no** — the variable is unmeasured |
+
+**The structural observation.** Grouped on the complete reported azole
+genotype (identical at *ERG11*, *ERG3*, *ERG2*, *TAC1*), 20 classes have
+n ≥ 4. Twelve span ≥ 3 two-fold dilutions of fluconazole MIC, nine span
+≥ 5, and the largest spans 10 (0.25 → 256). **155 isolates** sit in classes
+where the published mutation table cannot tell them apart but the MICs
+differ by at least three dilutions. The cleanest is 16 isolates sharing
+*ERG11* Y132H + T123I with wild-type *ERG3*/*ERG2*/*TAC1*: thirteen at
+2–4 µg/mL, F0374 at 256 and F0376 at 64.
+
+**This is a test setting, not a result, and the distinction is the whole
+point.** Four things could explain that residual and only one is this
+project's hypothesis:
+
+1. **Gong genotyped no efflux regulator.** *MRR1*, *UPC2*, *CDR1*, *CDR2*,
+   *MDR1* are absent from Table S1 entirely. Efflux overexpression is the
+   most-cited azole-resistance driver in this species. This is the leading
+   competing explanation and it is unmeasured.
+2. **Aneuploidy** (Chr5 trisomy, i(5L)) — also absent, also established.
+3. **Clonality** — F0374 and F0376 are both from Wuhan.
+4. **Zygosity may simply be homozygous throughout**, which is exactly what
+   closed Bergin, García-Hernández and the parapsilosis set.
+
+Explanations 1 and 2 are callable from the same reads, so they can be
+fitted rather than waved at — that is what makes this worth running where
+the others were not. But the prediction can fail, and under this project's
+standing rule nothing is run until the endpoint, the covariate set and the
+failure criterion are registered in advance. **No analysis has been run.
+No prediction has been tested. Nothing here is a finding yet.**
+
+Immediate consequence for the manuscript: none. Nothing from this cohort
+enters the draft before registration and execution.
