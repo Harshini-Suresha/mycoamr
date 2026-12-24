@@ -3194,3 +3194,46 @@ Re-running the analysis against the amended plan reproduces it exactly --
 p = 0.2364, delta-AIC = +1.13, coefficient -9.0687, `positive_by_rule` false --
 which is what a fixed seed should do and is worth stating, since the plan SHA
 recorded in the output changed when the header did.
+
+### 2026-12-24 — het-l landed: the divergent isolate is the one ONT calls worst
+
+`mycoamr-ont-het-calling-benchmark-l` finished on CHN1 (SAMN17317142), the
+reinstated isolate, on the matched `r1041_e82_400bps_sup_v500` model:
+precision 0.953, recall 0.8355, **F1 0.8904** against 100,758 Illumina het
+SNVs, with 84,180 true positives, 4,155 false positives and 16,578 false
+negatives. The pre-committed unlock threshold is 0.9 and the partial band is
+[0.75, 0.9), so the recorded verdict is **PARTIAL, not unlocked** -- and the
+threshold was not moved to accommodate it.
+
+| isolate | F1 | precision | recall |
+|---|---|---|---|
+| SAMN53807993 | 0.9253 | 0.9324 | 0.9182 |
+| SAMN53807991 | 0.9243 | 0.9291 | 0.9195 |
+| SAMN53807987 | 0.9196 | 0.9288 | 0.9107 |
+| **SAMN17317142 (CHN1)** | **0.8904** | 0.9530 | 0.8355 |
+| SAMN53807988 | 0.8449 | 0.9165 | 0.7837 |
+
+Three of five clear the bar; CHN1 sits fourth. The shortfall is **recall**
+again, as it was for SAMN53807988 -- precision is the highest in the series at
+0.953, so ONT is not inventing heterozygous sites, it is missing them. CHN1
+carries the most het sites of any isolate measured here, so missing 16,578 of
+them is a larger absolute loss than any other isolate's.
+
+**This matters for where CHN1's trans prior came from, and the honest reading
+is narrower than it first looks.** CHN1 is the isolate whose adjacent trans
+prior is 0.272 rather than 0.042, so a weakness in calling its heterozygous
+sites is worth taking seriously. But the phase measurement does not depend on
+ONT het calling: the design has **Illumina define the het sites** and ONT
+resolve phase at them, and the 0.272 figure was reproduced from archive at
+0.2717 against a recorded 0.2717 with a resolved fraction of 0.9499. The het
+F1 reported here is a property of calling het sites *from ONT alone*, which
+the plateau measurement never does. The result therefore constrains what ONT
+can be used for on a divergent background -- not a drop-in substitute for
+Illumina site definition -- without undermining the plateau.
+
+The standing caveat is unchanged and is recorded in the artifact: Clair3's
+models are trained on human data, and *C. albicans* heterozygous density is
+far above human, so a low score may reflect model domain rather than data
+quality. That applies most strongly to the most divergent isolate, which is
+this one, and it is a reason not to read 0.8904 as a statement about ONT
+chemistry.
