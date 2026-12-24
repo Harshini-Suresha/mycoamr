@@ -3562,3 +3562,47 @@ in places; the Discussion, Methods and Data Availability text was
 summarised rather than read verbatim. Table 1 must be read directly before
 any value is used, and the AAC version cited in preference to the
 preprint.
+
+### 2026-12-24 — Table 1 read directly: the parapsilosis cohort closes too
+
+Read before downloading anything, on the user's instruction, and it was
+the right order: the cohort fails on the same structural ground as the
+registered ones, and reading the table first cost one browser session
+instead of a registration and a fourth null.
+
+Table 1 of the AAC version (PMC11620501) holds 42 isolates. Footnote a
+reads, verbatim: "Fluconazole MIC values (µg/mL, 24 h) and variants in
+ERG11, MMR1, and TAC1 were described previously (18, 41). Underlined
+mutations have been experimentally determined to increase fluconazole
+resistance. **Homozygous variants are shown in bold.**" So zygosity is
+recoverable from the table's own markup, and the MICs are inherited from
+two earlier papers rather than measured here.
+
+**Fourteen isolates carry ERG11 Y132F. Twelve are homozygous. Two are
+heterozygous.** That is the whole of the zygosity variation at the one
+locus that drives resistance in this collection, and it is n = 2 -- the
+same failure the registered *C. albicans* and *C. tropicalis* cohorts
+showed, and which the manuscript already describes as the nulls failing
+upstream of the model.
+
+**The direction is also wrong, for whatever n = 2 is worth.** Homozygous
+Y132F carriers run 8, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32 and 256
+(median 32). The two heterozygotes are Cp4 at 16 and CDC317 at 64. They
+bracket the homozygous distribution rather than sitting below it, and
+CDC317 exceeds eleven of the twelve homozygotes. Buffering predicts the
+opposite. Two isolates establish nothing either way, but this is recorded
+because it does not favour the hypothesis and suppressing it would be the
+precise failure this project has been guarding against all along.
+
+**Conclusion.** No registration will be written against this cohort. The
+read-first order is kept as the rule for any future candidate: locate the
+zygosity variation at the driving locus in the paper's own table before
+any accession is touched, because every cohort found so far has failed
+at that step and none of them failed for want of reads.
+
+**What it is still good for.** It remains the precedent recorded above --
+a respected journal publishing a GWAS null on 42 isolates, attributed to
+sample size and clonal lineages -- and it remains a clean example of
+zygosity being recorded in a table and then discarded at the association
+step ("both heterozygous and homozygous variants treated as present").
+Both belong in the introduction as motivation. Neither is a benchmark.
