@@ -228,7 +228,7 @@ sh("head -3 /tmp/measure_trans_prior.py")
 # the repository but not in 1.0.0; a kernel that pip-installed the release
 # ran 103 minutes and then died on ModuleNotFoundError. A kernel that
 # measures this repository's behaviour must install this repository.
-MYCOAMR_REF = "52aa2b9f87047322a14539ed4feeddf0e83e93d7"
+MYCOAMR_REF = "d9974f15a7e313b6a86ca1a784064a0fa7f363d0"
 sh(f"{CR} pip install --quiet pysam 'mycoamr @ git+https://github.com/Harshini-Suresha/mycoamr@{MYCOAMR_REF}' 2>&1 | tail -3", timeout=3600)
 sh(f'{CR} python -c "import mycoamr.zygosity.calibrate as c; print(c.__name__)"')
 sh(f'{CR} python -c "import mycoamr, pysam; print(mycoamr.__version__, pysam.__version__)"')
