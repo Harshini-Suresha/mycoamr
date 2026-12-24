@@ -2513,3 +2513,25 @@ the data is fine. The cause is almost certainly mine: seven jobs were running at
 once, several fetching from ENA simultaneously, which is the burst condition
 already recorded in this plan as triggering EBI refusal. Re-pushed staggered
 rather than simultaneously.
+
+### 2026-12-24 — het-l reinstated: the reason for dropping it was refuted
+
+The CHN1 het-calling benchmark was dropped earlier on the reasoning that if
+reference divergence were corrupting its heterozygous sites, its score would be
+uninterpretable. The ploidy result refutes that. CHN1 is a balanced diploid on
+every chromosome and carries about a third MORE heterozygous sites than the
+control (100,745 against 75,480), so its het sites are real calls rather than
+artifacts and the benchmark is sound.
+
+It is also now the most informative isolate in the het series rather than the
+least. The purpose of the unlock is to extend the phase measurement to ONT-only
+isolates, and the population worth extending to is divergent clinical genomes
+like CHN1 -- the generality question is precisely about them. If ONT-only het
+calling works on laboratory-adjacent genomes but degrades on divergent ones,
+the unlock buys far less than its headline figure suggests, and the three
+isolates measured so far cannot detect that because all three are
+laboratory-adjacent.
+
+Re-pushed on the chemistry-matched model, so it is comparable to the
+matched-model series (0.9253, 0.9243, 0.8449) rather than the generic-model
+runs. Thresholds unchanged.
