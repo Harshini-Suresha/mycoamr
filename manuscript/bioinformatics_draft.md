@@ -114,6 +114,27 @@ serial clinical isolates (Ford et al. 2015; Vande Zande et al. 2024;
 Després et al. 2025). A tool that collapses heterozygous to homozygous
 can invert the biological meaning of such calls.
 
+The loss is not confined to tool defaults; it happens in published
+analyses that had the information in hand. Bergin et al. (2024) sequenced
+42 clinical *C. parapsilosis* isolates and recorded zygosity carefully in
+their Table 1, whose footnote states that "Homozygous variants are shown
+in bold", and whose text reports that "The Y132F substitution is
+heterozygous in CDC317 and Cp4 and homozygous in the other 12". The
+association analysis nonetheless treated heterozygous and homozygous
+variants alike as present (Bergin et al. 2023, the preprint's GWAS
+methods; in the published version the GWAS moved to supplementary
+material), and it returned "a potential, though not statistically
+significant, association between fluconazole resistance and CDR1B". The
+authors attribute the outcome to power, "further compounded in our study
+by the presence of groups of highly related strains from persistent
+clinical lineages, which reduces the effective sample size". We draw no
+inference about what a zygosity-aware analysis of that cohort would have
+found - its contrast at the driving locus is two heterozygous isolates
+against twelve homozygous, which settles nothing either way, and the two
+heterozygotes bracket rather than undercut the homozygous MIC range. The
+point is narrower and is about practice: zygosity was measured, tabulated
+and then discarded at the step where it would have had to act.
+
 Our contribution is measurement, stated narrowly (see
 `notes/prior-art-search.md` for the bounded search, which is not a
 systematic review and supports no priority claim): within the tools and
@@ -1700,6 +1721,8 @@ the results, and wrote the manuscript.
 - Després PC et al. (2025) *Genetics* — allele-specific CRISPR induction of LOH. doi:10.1093/genetics/iyaf154
 - Gador-Whyte et al. (2026) *Microbial Genomics* 12(5):001710 — fungal AMR databases/tools review.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
+- Bergin S, Doorley LA, Rybak JM, Wolfe KH, Butler G, Cuomo CA, Rogers PD (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e01619-23 — 42 clinical *C. parapsilosis* isolates; per-isolate fluconazole MICs and variant zygosity in Table 1 ("Homozygous variants are shown in bold"); CDR1B copy-number variation. doi:10.1128/aac.01619-23
+- Bergin S et al. (2023) *bioRxiv* 2023.12.13.571446 — preprint of the above. Cited only for the GWAS methods, which treat heterozygous and homozygous variants alike as present; in the published version the GWAS moved to supplementary material. **Preprint, not peer reviewed.** doi:10.1101/2023.12.13.571446
 - Jay et al. (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049 [AUTHOR LIST TO VERIFY: only the first author's surname was read; complete initials and co-authors from the preprint before submission.]
 
 **Supplementary Table S4. Top retained recurrent atlas windows** (after
