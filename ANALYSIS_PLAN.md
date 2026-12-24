@@ -3506,3 +3506,59 @@ so the claim is the weaker and correct one: no improvement was detected,
 and these cohorts could not have detected one of reportable size. The
 abstract and the section opening now say that instead of asserting
 absence. Nothing else was changed, and no threshold was moved.
+
+### 2026-12-24 — how other groups built MIC cohorts, and a candidate that exists
+
+Asked how published work assembled MIC-plus-sequence cohorts when the
+archives carry no structured susceptibility metadata. The answer is that
+they publish the MIC table in the paper and deposit the reads separately,
+so the join is by strain name -- the Ford 2015 route. One such cohort was
+found, and it is the first viable candidate this project has located.
+
+**Zhai / Butler lab, *C. parapsilosis*, AAC 2024;68(6):e01619-23.**
+42 isolates, 35 fluconazole-resistant (MIC >= 8 µg/mL) and 7 susceptible
+(MIC <= 2). Per-isolate fluconazole MICs are in main Table 1, not a
+supplement, with named values (Cp37 = 256, CDC317 = 64). Reads verified
+present in ENA: PRJNA1053316 holds 39 paired Illumina WGS runs with
+aliases CP1-CP40, alongside 120 RNA-seq runs; PRJNA1031570 holds 2 ONT
+runs (CDC317, CP14). 47 distinct Cp-series strains across six studies.
+Verified 2026-12-24 by ENA filereport, not inferred from the paper.
+
+**Why it is interesting beyond being available.** Their GWAS Methods state
+verbatim that "both heterozygous and homozygous variants treated as
+present" -- zygosity collapsed, which is the practice this library exists
+to question. Table 1 nonetheless records zygosity ("Homozygous variants
+are shown in bold"), and the text says "The Y132F substitution is
+heterozygous in CDC317 and in Cp4, and homozygous in the other 12." So the
+information was in hand and discarded at the association step. LOH is not
+discussed in either version of the paper.
+
+**And their GWAS returned null.** Verbatim from the preprint: "The GWAS
+analysis did not identify any significant associations below the
+Bonferroni-corrected p-value threshold of 6.7 x 10-6", over 7,462
+variants; the AAC version reports "a potential, though not statistically
+significant, association between fluconazole resistance and CDR1B". The
+authors attribute it to sample size and to "groups of highly related
+strains from persistent clinical lineages, which reduces the effective
+sample size" -- the same structural cause this project's own nulls have.
+
+**That is also the answer to the venue question.** A respected journal
+published a phenotype-association null on 42 isolates with that
+explanation. Publishing a registered null is not disqualifying.
+
+**What this is not.** It is not a fourth registered endpoint and must not
+be reported as one. Any analysis here would be new work, prospectively
+registered before the reads are touched, in a third species, on a cohort
+whose own authors found nothing and explained why. The 35:7 imbalance and
+the clonality both cut against it, and a zygosity-aware reanalysis can
+return null for exactly the reasons theirs did. The hypothesis is clean
+and falsifiable -- does zygosity-aware annotation recover association
+where presence-collapsed annotation found none -- and the null branch has
+to be written before anything is downloaded.
+
+**Caveats on the source.** The MIC values and Methods quotes come from a
+subagent's fetch of both the preprint and the AAC version, which disagree
+in places; the Discussion, Methods and Data Availability text was
+summarised rather than read verbatim. Table 1 must be read directly before
+any value is used, and the AAC version cited in preference to the
+preprint.
