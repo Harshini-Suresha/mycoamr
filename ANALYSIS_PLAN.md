@@ -2721,3 +2721,57 @@ fresh.
 
 Both published values still reproduce exactly through the retyped path:
 0.2717 and 0.0422.
+
+### 2026-12-24 — researched what a breakthrough would actually require
+
+Searched the literature and the archives for the one thing this work lacks: a
+demonstrated clinical consequence. Findings, recorded before any decision.
+
+**The buffering biology is already established, and not by us.** Homozygous
+ERG11 mutations carry higher fluconazole MICs than heterozygous ones;
+replacing one mutant allele halves the MIC and replacing the second drops it
+roughly eightfold further. One survey reports that every Erg11p substitution
+found in isolates with reduced azole susceptibility was homozygous, while
+those in susceptible isolates were heterozygous, with a single exception. The
+premise this library rests on is therefore sound and independently supported
+-- but it is not the novel part, and the manuscript must not imply it is.
+
+**Ford et al. 2015 (eLife 4:e00662) reached two of our conclusions first.**
+Forty-three isolates from eleven oral candidiasis patients: "LOH events were
+commonly associated with acquired resistance" and "most aneuploidies were
+transient and did not correlate with drug resistance". The second is an
+independent corroboration of today's CHN1 ploidy result, from a different
+cohort and a different question. Worth citing in exactly that role.
+
+**What has NOT been done: the prediction benchmark.** No study was found that
+quantifies the false-positive rate of presence/absence resistance calling on
+isolates whose resistance mutations are heterozygous. The nearest comparator
+is machine learning over Erg11 sequence features, reported at roughly 74-75%
+accuracy for fluconazole resistance, with Erg11 ranking 129th in feature
+importance. That is a concrete published number to measure against.
+
+**Feasibility of the benchmark.**
+
+| requirement | status |
+|---|---|
+| isolate-level reads | **PRJNA257929: 42 Illumina WGS runs, median 129x, range 70-373x** |
+| per-isolate MIC | in Ford et al.'s tables; PMC and eLife both block automated fetch, Europe PMC serves the abstract only -- **not yet confirmed as per-isolate** |
+| zygosity | computable from the reads by this library, which is the point |
+| phenotype in archive metadata | **none**: ENA returns zero C. albicans samples carrying any phenotype field |
+| overlap with our cohorts | none; this would be a new cohort, not a re-use |
+
+FungAMR was checked first since the library already integrates it: 35,791
+records, 23,601 for C. albicans Erg11, but only **621 carry a numeric MIC**,
+most entries being selection coefficients from a mutational-scanning study,
+and every record is mutation-level rather than isolate-level, so zygosity is
+lost. It cannot support this benchmark.
+
+**Assessment.** The path is real and narrow: the contribution would be the
+quantified prediction benchmark, not the biology. It requires 42 isolates
+processed, per-isolate MICs extracted from a paper whose hosts block
+automated access, and a pre-registered comparison against presence/absence
+and against the 74-75% sequence-ML baseline. Vande Zande et al. 2024 (PLoS
+Pathog) is working adjacent ground, so the area is active.
+
+Nothing started. Kaggle holds three running jobs and the generality test is
+still out; committing 42 more before PacBio returns would be premature.
