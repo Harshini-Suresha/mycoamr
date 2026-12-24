@@ -3343,3 +3343,66 @@ reason: the findings do not depend on adoption, and a research paper is what
 creates the adoption a software paper would later need. All PLOS articles
 require a presubmission inquiry in any case, which is the cheap way to settle
 it. `ploscompbiol_software_draft.md` is kept but no longer synced.
+
+### 2026-12-24 — FDAARGOS_656: the platform control fired, and the arm closes
+
+`make_pacbio_phase_kernel.py` stated before the run that PacBio Sequel is CLR
+chemistry with a different error profile, that the step-1 unresolved fraction
+is the control for that confound, that the seven plateau isolates sit at
+0.038-0.044, and that a high value means "platform and genome cannot be
+separated and the run says nothing about generality ... reported as such rather
+than worked around".
+
+**The observed step-1 unresolved fraction is 1.000.** The control fired. By the
+rule set before the run, FDAARGOS_656 says nothing about whether the 0.272
+trans prior generalises, and this is recorded as that outcome rather than
+reinterpreted.
+
+Attempt 5 ran correctly end to end -- rc=0 throughout, mycoamr 1.0.0, pysam
+0.24.1, `mycoamr.zygosity.calibrate` imported, 319.8x depth subsampled to
+35.4x, 73,272 het sites from the matched Illumina run. The two faults that
+killed attempts 3 and 4 (the calibrate regression, then my own quote-nesting
+bug in the patch for it) did not recur.
+
+The result: 0 resolved of 2,321,798 pair observations, flat at 100%
+insufficient across every distance band from 1 bp to 20 kb, with **zero
+ambiguous anywhere**. `_classify()` returns "insufficient" when
+cis+trans < min_reads and "ambiguous" only when enough reads were counted but
+disagreed, so zero ambiguous means no pair ever had five reads reach the
+tally -- not that reads were counted and conflicted. Read length is excluded:
+insufficiency does not rise with distance, and 12,176 pairs <=5 bp apart, which
+a single 6.7 kb read spans trivially, are insufficient at the same 100%.
+
+**What the output file cannot settle.** Two causes give an identical signature:
+every base filtered by `--min-base-qual 10` so nothing entered the tally, or
+the pileup reading nothing from that BAM structurally. The JSON holds only four
+outcome counts per (distance, steps) bin -- no per-read or per-site detail --
+and the BAM lived in Kaggle's ephemeral /tmp. An earlier note in this session
+claimed CLR "cannot clear the quality gate" as established; it was not, and
+that claim is withdrawn here.
+
+**A separate diagnostic kernel, not a measurement.**
+`kaggle/make_pacbio_basequal_diagnostic.py` builds
+`mycoamr-pacbio-basequal-diagnostic` with `min_base_qual=0`, flagstat, a
+non-placeholder base-quality fraction, and the same het sites piled up at
+`-Q 10` and `-Q 0` one parameter apart. Its outputs are renamed
+(`basequal_diagnostic_*`) and its banner states that it cannot feed the
+trans-prior endpoint. It is for the library: if the gate is the cause, then
+`measure_trans_prior` silently converts wholly-rejected input into millions of
+"insufficient" rows instead of reporting that it rejected everything, and that
+wants a diagnostic of its own. If read counts stay zero with the gate off, the
+fault is upstream of quality filtering. Neither answer revives the isolate.
+
+**Data availability, stated correctly.** Across ENA's *C. albicans* PacBio
+holdings the two requirements are mutually exclusive: the runs with a matched
+Illumina partner (Sequel/RS, CLR) are the ones whose chemistry the pipeline
+cannot read at registered thresholds, and the HiFi-capable runs
+(Revio SRR32357977/SRR32357978, Sequel II SRR30225897/SRR23724250) have no
+Illumina run on the same sample. The 6.4-fold strain dependence therefore
+stands as a two-isolate measurement with its generality explicitly
+unestablished, not pending.
+
+**MycoSNP attempt 5** returned `INCONCLUSIVE: no genotypes were read at all`,
+nine VCF paths all reporting `total_calls: 0`, with no abort in the log. The
+VCFs lived under Kaggle's /tmp and did not come back in the kernel output, so
+nothing is salvageable from it.
