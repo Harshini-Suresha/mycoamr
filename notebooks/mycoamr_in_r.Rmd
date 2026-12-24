@@ -13,8 +13,9 @@ abstract: >
   used for this render are printed by the first code chunk below, and in full
   by `sessionInfo()` at the end.
 output:
-  rmarkdown::html_document:
+  bookdown::html_document2:
     highlight: pygments
+    number_sections: false
     toc: true
     toc_float: true
     fig_width: 9
@@ -167,7 +168,9 @@ cat("mycoamr", ma$`__version__`, "via reticulate /", R.version.string, "\n")
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
 SEED <- 20261222L
+```
 
+```{r theme}
 # One figure theme for the whole document. The defaults draw a grey panel and
 # a full grid, which puts more ink into the furniture than into the data; this
 # keeps horizontal rules only, moves the title to the plot's left edge, and
@@ -284,9 +287,9 @@ ma$PRESETS
 ```
 
 The two differ only in where heterozygous ends. That sounds like a detail
-until you put the file's own calls against both windows (Figure 1).
+until you put the file's own calls against both windows (Figure \@ref(fig:thresholdFig)).
 
-```{r thresholdFig, fig.height = 3.3, fig.cap = "**Figure 1. Preset choice moves the heterozygous boundary, not the evidence.** Each tick is one resistance-gene call in this VCF, placed by its alternate allele fraction. Red ticks fall inside one preset's heterozygous window and outside the other, so they are the calls whose zygosity label depends on which preset is chosen rather than on the reads."}
+```{r thresholdFig-data}
 calling  <- ma$get_preset("scott2025-calling")
 counting <- ma$get_preset("scott2025-counting")
 
@@ -303,7 +306,9 @@ windows <- data.frame(
   lo = c(calling$het_min,  counting$het_min),
   hi = c(calling$het_max,  counting$het_max)
 )
+```
 
+```{r thresholdFig, fig.height = 3.3, fig.cap = "**Preset choice moves the heterozygous boundary, not the evidence.** Each tick is one resistance-gene call in this VCF, placed by its alternate allele fraction. Red ticks fall inside one preset's heterozygous window and outside the other, so they are the calls whose zygosity label depends on which preset is chosen rather than on the reads.", fig.alt = "Strip plot of resistance-gene calls along alternate allele fraction, with the heterozygous window of each preset marked. Calls falling inside one window and outside the other are highlighted."}
 ggplot() +
   # the band where the two conventions disagree
   annotate("rect", xmin = calling$het_min, xmax = counting$het_min,
@@ -376,9 +381,9 @@ cat("heterozygous:       ", s$heterozygous, "\n")
 ```
 
 Over a hundred thousand variants reduce to a few dozen calls. Where they go is
-not intuitive.
+not intuitive (Figure \@ref(fig:reductionFig)).
 
-```{r reductionFig, fig.height = 3.1, fig.cap = "**Figure 2. What annotation keeps and what it sets aside.** Variants entering `annotate_vcf` against calls returned. The counters are diagnostic rather than a partition: they sum to more than the input because one variant can be counted under several headings."}
+```{r reductionFig, fig.height = 3.1, fig.cap = "**What annotation keeps and what it sets aside.** Variants entering `annotate_vcf` against calls returned. The counters are diagnostic rather than a partition: they sum to more than the input because one variant can be counted under several headings.", fig.alt = "Bar chart of variant counts at each stage of annotation, from variants read to calls returned, with the diagnostic counters that overlap shown separately."}
 steps <- data.frame(
   stage = c("no protein consequence", "gene outside the panel", "reported as calls"),
   n     = c(s$no_protein_consequence, s$skipped_gene_not_of_interest, s$calls_out)
@@ -554,10 +559,10 @@ still not make the organism resistant -- if the other copy is intact, it keeps
 making working protein.
 
 So the question is never only *is the mutation there?* It is **are any working
-copies left?** Four situations answer that differently, and the whole library
-exists to tell them apart.
+copies left?** Four situations answer that differently (Figure \@ref(fig:concept)), and the whole
+library exists to tell them apart.
 
-```{r concept, fig.height = 3.9, fig.width = 14, fig.cap = "**Figure 3. Why zygosity decides whether a resistance mutation matters.** Grey is working sequence, red a resistance mutation. The same two variant records support different conclusions depending on whether a working copy survives, which is the question a hard genotype label discards."}
+```{r concept-data}
 WT <- "#CFD8DC"; MUT <- PALETTE[["presence_only"]]; GONE <- "#ECEFF1"
 GOOD <- PALETTE[["joint"]]; BAD <- PALETTE[["presence_only"]]
 
@@ -586,7 +591,9 @@ verdict <- data.frame(
            "Every copy is hit.\nNo working protein is made.",
            "The clean copy is gone.\nThe mutation is all that is left."))
 verdict$col <- ifelse(verdict$lab == "Susceptible", GOOD, BAD)
+```
 
+```{r concept, fig.height = 3.9, fig.width = 14, fig.cap = "**Why zygosity decides whether a resistance mutation matters.** Grey is working sequence, red a resistance mutation. The same two variant records support different conclusions depending on whether a working copy survives, which is the question a hard genotype label discards.", fig.alt = "Schematic of a gene's two homologues in four situations. Grey marks working sequence and red a resistance mutation, showing which arrangements leave a working copy and which do not."}
 ggplot() +
   geom_rect(data = copies,
             aes(xmin = 0.06, xmax = 0.94, ymin = ymin, ymax = ymax),
@@ -665,9 +672,9 @@ reference copy. The posterior is tracking the evidence, not the fraction.
 Note also what separates the first two rows: both are confidently heterozygous,
 but 5/5 leaves `r sprintf("%.4f", 1 - rows$het[2])` of its mass on the other two
 genotypes and 30/30 leaves essentially none. A label discards that residual.
-Where it grows large enough to matter is the subject of Figure 5.
+Where it grows large enough to matter is the subject of Figure \@ref(fig:posterior-curves).
 
-```{r posterior-curves, fig.height = 3.8, fig.cap = "**Figure 4. Depth narrows the ambiguous zones but never closes them.** Confidence in the best genotype call against alternate allele fraction, at several depths. Two zones resist every depth -- between one copy and none, and between one copy and two -- which is why the library reports a posterior rather than a label."}
+```{r posterior-curves-data}
 depths <- c(10L, 30L, 60L, 200L)
 THRESH <- 0.95
 
@@ -689,7 +696,9 @@ share <- vapply(split(conf, conf$depth), function(d) mean(d$best < THRESH), 0)
 share <- share[as.character(depths)]
 
 ramp <- colorRampPalette(c("#C9C4BC", PALETTE[["posterior"]]))(length(depths))
+```
 
+```{r posterior-curves, fig.height = 3.8, fig.cap = "**Depth narrows the ambiguous zones but never closes them.** Confidence in the best genotype call against alternate allele fraction, at several depths. Two zones resist every depth -- between one copy and none, and between one copy and two -- which is why the library reports a posterior rather than a label.", fig.alt = "Line plot of confidence in the best genotype call against alternate allele fraction, one coloured line per sequencing depth with a dashed threshold line. Confidence dips in two zones that narrow as depth rises but never close."}
 ggplot(conf, aes(frac, best, colour = lab)) +
   geom_hline(yintercept = THRESH, linetype = "22",
              colour = ACCENT, linewidth = 0.45) +
@@ -731,9 +740,9 @@ same homologue (*cis*) and knock the gene out if they sit on opposite ones
 `mycoamr` carries a **measured** trans prior rather than assuming one, fitted
 from read-backed pairs as a function of how many heterozygous sites separate the
 pair — steps between het sites, not raw distance, is what a switch model depends
-on.
+on. Figure \@ref(fig:phase-horizon) shows how far that leaves phase knowable.
 
-```{r phase-horizon, fig.height = 3.4, fig.cap = "**Figure 5. How far phase stays knowable.** P(no working copy) for a heterozygous pair against their separation, showing where the answer stops depending on the data and starts depending on the prior."}
+```{r phase-horizon-data}
 steps <- 1:40
 p_trans <- vapply(steps, function(s) buf$p_trans_unresolved_at(steps = as.integer(s)), 0)
 
@@ -749,7 +758,9 @@ bp <- do.call(rbind, lapply(seq_len(nrow(dens)), function(i)
 # never has to carry a colour across the plot.
 tips <- do.call(rbind, lapply(split(bp, bp$label),
                               function(d) d[which.max(d$bp), ]))
+```
 
+```{r phase-horizon, fig.height = 3.4, fig.cap = "**How far phase stays knowable.** P(no working copy) for a heterozygous pair against their separation, showing where the answer stops depending on the data and starts depending on the prior.", fig.alt = "Line plot of trans probability against separation in base pairs on a logarithmic axis. Two lines, labelled directly rather than by a legend, span the published range of heterozygosity, with a dashed reference line at one half."}
 ggplot(bp, aes(bp, p, colour = label)) +
   geom_hline(yintercept = 0.5, linetype = "22",
              colour = ACCENT, linewidth = 0.4) +
@@ -794,9 +805,9 @@ reports a posterior and its own expected false-positive extent rather than a
 bare call.
 
 The honest test of a detector is to plant something and see whether it comes
-back.
+back (Figure \@ref(fig:loh-hmm)).
 
-```{r loh-hmm, fig.height = 2.9, fig.cap = "**Figure 6. A loss-of-heterozygosity scan along one chromosome.** Per-site posterior from the HMM, with the called tract marked. The model's own estimate of false-positive extent is reported alongside the call rather than suppressed."}
+```{r loh-hmm-data}
 set.seed(SEED)
 CONTIG <- "chr1"; LENGTH <- 1000000L; TRACT <- c(400000L, 650000L)
 
@@ -841,6 +852,9 @@ calls <- do.call(rbind, lapply(report$candidates, function(c)
 # for each would hide one beneath the other and the agreement -- the actual
 # result -- would be invisible. The call is drawn as a band and the truth as a
 # dashed outline over it, so the reader can see them line up.
+```
+
+```{r loh-hmm, fig.height = 2.9, fig.cap = "**A loss-of-heterozygosity scan along one chromosome.** Heterozygous sites are drawn as ticks; the planted tract and the interval the scanner called are shaded behind them. The model's own estimate of false-positive extent is reported alongside the call rather than suppressed.", fig.alt = "Track along one chromosome showing heterozygous sites as short vertical ticks, with the planted tract and the interval the scanner called drawn as overlapping shaded rectangles."}
 ggplot() +
   { if (!is.null(calls)) geom_rect(data = calls,
       aes(xmin = start, xmax = end, ymin = 0.1, ymax = 0.9, fill = "HMM call"),
@@ -919,13 +933,14 @@ well covered one, and nothing in the output distinguishes them.
 
 The sections above are mechanism. This one is measurement, and it is the part
 that cannot be simulated: it comes from an atlas of recurrent LOH built across
-130 public *C. albicans* runs and shipped with the repository (Figure 7).
+130 public *C. albicans* runs and shipped with the repository (Figure \@ref(fig:atlas)).
 
-```{r atlas, fig.height = 3.3, fig.cap = "**Figure 7. LOH is enriched subtelomerically (post hoc).** LOH rate against distance from the nearest chromosome end, pooled across the atlas isolates. This pattern was found after the fact and is reported as an observation, not a pre-registered result."}
+```{r atlas-data}
 repo <- normalizePath("..", mustWork = FALSE)
 art <- file.path(repo, "data", "validation", "atlas_feature_coincidence_pooled.json")
+have_atlas <- file.exists(art)
+if (have_atlas) {
 
-if (file.exists(art)) {
   pooled <- jsonlite::fromJSON(art, simplifyVector = FALSE)
   decay <- pooled$telomere_decay
   labs_all <- names(decay)
@@ -933,7 +948,13 @@ if (file.exists(art)) {
   df <- data.frame(band = factor(near, levels = near),
                    rate = vapply(near, function(k) decay[[k]]$loh_rate * 100, 0))
   far <- decay[["beyond 200 kb"]]$loh_rate * 100
+} else {
+  cat("atlas artifact not present in this checkout; section skipped\n")
+}
+```
 
+```{r atlas, fig.height = 3.3, fig.cap = "**LOH is enriched subtelomerically (post hoc).** LOH rate against distance from the nearest chromosome end, pooled across the atlas isolates. This pattern was found after the fact and is reported as an observation, not a pre-registered result.", fig.alt = "Bar chart of loss-of-heterozygosity rate against distance from the nearest chromosome end, highest in the band closest to the end and falling inward."}
+if (have_atlas) {
   print(
     ggplot(df, aes(band, rate)) +
       geom_col(fill = PALETTE[["posterior"]], width = 0.76) +
@@ -969,14 +990,16 @@ if (file.exists(art)) {
                                     "interior sits at %.1f%%."),
                               df$rate[1], max(df$rate), far))
   )
+}
+```
 
+```{r atlas-numbers}
+if (have_atlas) {
   pr <- pooled$per_run_burden$subtelomere_50kb
   cat(sprintf("peak near telomere : %.1f%%\n", max(df$rate)))
   cat(sprintf("interior           : %.1f%%  ->  %.1fx\n", far, max(df$rate) / far))
   cat(sprintf("per-isolate        : elevated in %d of %d runs\n",
               round(pr$fraction_positive * pr$runs), pr$runs))
-} else {
-  cat("atlas artifact not present in this checkout; section skipped\n")
 }
 ```
 
@@ -1029,9 +1052,9 @@ you would first look.
 
 Scan every allele fraction at two depths, under a near-zero and a near-certain
 LOH prior, and find where the two beliefs land on *opposite sides of 0.5* --
-where they disagree about whether any working copy remains (Figure 8).
+where they disagree about whether any working copy remains (Figure \@ref(fig:loh-prior)).
 
-```{r loh-prior, fig.height = 3.9, fig.width = 11, fig.cap = "**Figure 8. Where believing in LOH actually changes the answer.** P(no working copy) against alternate allele fraction under different LOH priors. The prior moves the answer only where the genotype posterior leaves room for it."}
+```{r loh-prior-data}
 LO <- 0.02; HI <- 0.95
 
 band <- do.call(rbind, lapply(c(30L, 120L), function(depth) {
@@ -1049,7 +1072,9 @@ flips <- do.call(rbind, lapply(split(band, band$depth), function(d) {
   f <- d$frac[d$lo < 0.5 & d$hi > 0.5]
   data.frame(depth = d$depth[1], xmin = min(f), xmax = max(f))
 }))
+```
 
+```{r loh-prior, fig.height = 3.9, fig.width = 11, fig.cap = "**Where believing in LOH actually changes the answer.** P(no working copy) against alternate allele fraction under different LOH priors. The prior moves the answer only where the genotype posterior leaves room for it.", fig.alt = "Panels by sequencing depth, each plotting the probability that no working copy remains against alternate allele fraction. Two lines, one per loss-of-heterozygosity prior, are joined by a shaded band, and the regions where they fall on opposite sides of the dashed one-half line are highlighted."}
 ggplot(band, aes(frac)) +
   geom_rect(data = flips, inherit.aes = FALSE,
             aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf),
@@ -1134,9 +1159,9 @@ Read the table by row, not by cell. Five of the six scenarios behave the way
 you would hope: error is worst at 10x and falls steadily as depth increases,
 reaching near zero by 200x. More reads, better answers.
 
-One does not.
+One does not (Figure \@ref(fig:calibrationFig)).
 
-```{r calibrationFig, fig.height = 3.6, fig.cap = "**Figure 9. Depth fixes every departure from the model except overdispersion.** Expected calibration error against simulated truth, 1,500 sites per point, lower is better. Overdispersion is the one failure mode more reads do not repair, which is why it carries a caveat in the library rather than a correction."}
+```{r calibrationFig, fig.height = 3.6, fig.cap = "**Depth fixes every departure from the model except overdispersion.** Expected calibration error against simulated truth, 1,500 sites per point, lower is better. Overdispersion is the one failure mode more reads do not repair, which is why it carries a caveat in the library rather than a correction.", fig.alt = "Line plot of expected calibration error against sequencing depth, one line per simulated scenario. Five lines fall toward zero as depth rises; one stays flat."}
 ece$key <- ece$scenario == "overdispersed"
 ends <- ece[ece$depth == max(ece$depth), ]
 od   <- ends[ends$key, ]
