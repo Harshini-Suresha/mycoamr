@@ -89,3 +89,39 @@ appeared, but that was luck.
 `run_all.sh` now copies the caller to `caller.$$.sh` at launch and removes it
 on exit, so every run holds its own immutable snapshot and no later edit can
 reach a job already in flight.
+
+## The streaming cap was reverted
+
+It did cut ~65% of the transfer, and on the pilot it looked like a clean win.
+Against ENA under four concurrent workers it truncated one mate of a pair
+systematically:
+
+| isolate | R1 | R2 |
+|---|---|---|
+| SRR13587672 | 1,723,481 | 7,000,000 |
+| SRR13587668 | 6,216,903 | 7,000,000 |
+| SRR13587889 | 6,965,883 | 1,654,619 |
+
+One mate reaches the cap exactly while the other is cut short. Three
+consecutive isolates failed that way, so this was the normal case and not bad
+luck. **The mate-count check is the only reason it was visible** — each file
+passed `gzip -t`, and `bwa` would have produced garbage or, worse, a quietly
+shallow BAM for whichever pairs happened to survive in order.
+
+Transfers are complete again and the cap is applied to the file on disk,
+where both mates are cut at exactly the same pair count. That is what
+`examples/make_real_vcf.sh` has always done. Two workers rather than four,
+about five hours rather than one. Correct data is worth the four hours.
+
+## And the lock was defeated by my own cleanup
+
+Two driver trees ran concurrently a second time. Not a flaw in the lock: the
+earlier cleanup deleted `run_all.lock` without confirming its holder was dead,
+and pid 63723 was still alive and reparented to init. The next launch then
+created a fresh lock and ran beside it. The stale-lock branch in `run_all.sh`
+exists precisely to make that judgement with `kill -0`; deleting the lock by
+hand bypasses it. Don't.
+
+Orphaned `curl` processes outlived the kill again (66385, 66416, both
+reparented to init). Any stop of this run must check for stragglers by the
+run directory, not by the parent pid.

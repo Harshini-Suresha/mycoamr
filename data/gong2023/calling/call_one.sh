@@ -31,35 +31,42 @@ for a in 1 2 3 4 5 6; do
 done
 [ -n "$URLS" ] || { echo "[$RUN] FAILED: no FASTQ URLs after 6 attempts"; exit 1; }
 
-# Stream the cap rather than download whole files and discard most of them.
-# Only the first 7,000,000 read pairs are ever used, so curl is piped through
-# head and stopped by SIGPIPE once those have arrived: on the pilot that is
-# ~530 MB of a 1.6 GB file, avoiding roughly 65% of the transfer and of the
-# peak disk. The reads taken are the same ones the non-streaming version
-# kept -- the first 7M pairs in file order, as examples/make_real_vcf.sh
-# does -- so this is a transfer optimisation, not a change of sample.
+# Download each mate COMPLETELY, then cap locally.
 #
-# A truncated .gz would otherwise be accepted by "[ -s ]" and yield a quietly
-# shallow BAM, so each capped file is verified with gzip -t and refetched up
-# to three times. That is not hypothetical: an orphaned curl outlived its
-# killed parent here and left exactly such a partial.
-L=$((CAP * 4))
+# The streaming version of this -- curl piped through head and stopped by
+# SIGPIPE at 7,000,000 pairs -- cut ~65% of the transfer and looked like a
+# clean win on the pilot. Against ENA under four concurrent workers it
+# truncated one mate of a pair systematically:
+#
+#   SRR13587672   R1=1723481   R2=7000000
+#   SRR13587668   R1=6216903   R2=7000000
+#   SRR13587889   R1=6965883   R2=1654619
+#
+# One mate reaches the cap exactly while the other is cut short, so the pair
+# is unusable. Three consecutive isolates failed that way. Speed is not worth
+# a pipeline that silently mismatches mates, so the transfer is complete
+# again and the cap is applied to the file on disk, which is what
+# examples/make_real_vcf.sh has always done.
 for u in $URLS; do
   base="$(basename "$u")"
-  case "$base" in
-    *_2.fastq.gz) dst="$W/${RUN}_2.cap.fastq.gz" ;;
-    *)            dst="$W/${RUN}_1.cap.fastq.gz" ;;
-  esac
+  dst="$W/$base"
   for try in 1 2 3; do
     if [ -s "$dst" ] && gzip -t "$dst" 2>/dev/null; then break; fi
     rm -f "$dst"
-    set +o pipefail
-    curl -sL --max-time 2400 --retry 3 --retry-all-errors "ftp://$u" \
-      | gunzip -c 2>/dev/null | head -n $L | gzip > "$dst"
-    set -o pipefail
+    curl -sL --max-time 3600 --retry 4 --retry-all-errors -o "$dst" "ftp://$u"
   done
   gzip -t "$dst" 2>/dev/null || { echo "[$RUN] FAILED: $base corrupt after 3 tries"; exit 1; }
   echo "[$RUN]    $base -> $(du -h "$dst" | cut -f1)"
+done
+
+# Cap on disk. A complete file capped here cannot mismatch its mate: both
+# are cut at exactly the same pair count.
+L=$((CAP * 4))
+for m in 1 2; do
+  src="$W/${RUN}_${m}.fastq.gz"
+  [ -s "$src" ] || continue
+  gunzip -c "$src" | head -n $L | gzip > "$W/${RUN}_${m}.cap.fastq.gz"
+  rm -f "$src"
 done
 
 R1="$W/${RUN}_1.cap.fastq.gz"; R2=""
