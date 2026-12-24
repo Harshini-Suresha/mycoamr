@@ -2683,3 +2683,41 @@ of 0.9165 -- it misses heterozygous sites rather than inventing them, which is
 the less damaging direction for a buffering claim but still a real limit. The
 unlock holds for three of four isolates and not universally; that is what the
 measurement supports and what the manuscript should say.
+
+### 2026-12-24 — mypy strict: the move pulled untyped code under a typed roof
+
+The coverage fix passed CI's test job and failed its type job. 23 errors in
+`calibrate.py`, in two groups, both mine.
+
+**The moved code had never been type-checked.** It was written as an example
+script, and `mypy src` does not reach `examples/`, so promoting it into the
+package subjected roughly 200 lines to `strict = true` for the first time.
+Bare `Counter`, `dict` and `list` annotations, three untyped nested functions
+and an untyped `_pairs_for_chrom` signature. Fixed with real annotations and
+two named aliases, `ChromPayload` and `PairTable`, so the twelve-element
+worker tuple is documented where it is passed rather than guessed at the call
+site.
+
+**My own code mishandled the fit's return type.** `fit_trans_switch_models`
+is annotated `dict[str, object]`, so every value read from it arrives as
+`object`; I had papered over that with `type: ignore` comments carrying the
+wrong error codes, which mypy then flagged as unused on top of the real
+errors. Replaced with a `_count` helper that checks rather than casts, so a
+change to that return shape surfaces as a clear error here instead of a
+`TypeError` several frames away, and the AIC model selection now narrows the
+models mapping explicitly rather than indexing through `object`.
+
+**The process failure is the point.** I ran ruff and pytest before pushing and
+not `mypy src`, which this repository enforces in CI, so the same commit
+failed twice for two different reasons. The gate is: `pytest -q --cov`,
+`mypy src`, `ruff check .`, `python -m build`, `twine check`, and
+`examples/atlas_provenance.py --check`. All now run locally before the push:
+ruff clean, mypy clean across 42 files, coverage 90.52%, 1,275 tests passing
+with only the parallel session's two failures, wheel and sdist build with
+`mycoamr/zygosity/calibrate.py` present, provenance reporting 18 claims and
+43 artifacts with no gaps. `twine check` cannot run here -- the local
+`packaging` install is broken, unrelated to the package -- and CI installs
+fresh.
+
+Both published values still reproduce exactly through the retyped path:
+0.2717 and 0.0422.

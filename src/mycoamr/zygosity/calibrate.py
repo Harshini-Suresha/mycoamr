@@ -60,6 +60,19 @@ MAX_DISTANCE_DEFAULT = 600
 MAX_STEPS_DEFAULT = 8
 
 
+#: One chromosome's work item for :func:`_pairs_for_chrom`: the chromosome,
+#: its heterozygous sites as (position, alt allele, gene or None), then the
+#: alignment, reference and every measurement threshold.
+ChromPayload = tuple[
+    str,
+    list[tuple[int, str, str | None]],
+    str, str, int, int, int, float, int, int, bool, int,
+]
+
+#: Counts keyed by (distance_bp, steps), as returned per chromosome.
+PairTable = list[tuple[tuple[int, int], dict[str, int]]]
+
+
 def _parse_bases(bases: str, refbase: str) -> list[str]:
     """One base per read from a pileup string (markup stripped)."""
     calls: list[str] = []
@@ -96,7 +109,7 @@ def _classify(cis: int, trans: int, min_reads: int, min_majority: float) -> str:
     return "cis" if cis > trans else "trans"
 
 
-def _pairs_for_chrom(payload):
+def _pairs_for_chrom(payload: ChromPayload) -> tuple[str, PairTable, PairTable]:
     """Resolved-pair counters for one chromosome (mpileup + phasing).
 
     ``payload`` is ``(chrom, sites, bam, ref, max_distance, max_steps,
@@ -186,8 +199,8 @@ def _pairs_for_chrom(payload):
                 f"samtools mpileup failed for {chrom}: {err.read()[:500]}"
             )
 
-    genomewide: dict[tuple[int, int], Counter] = defaultdict(Counter)
-    same_gene: dict[tuple[int, int], Counter] = defaultdict(Counter)
+    genomewide: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
+    same_gene: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
     for steps in range(1, max_steps + 1):
         for i in range(len(sites) - steps):
             a_pos, a_alt, a_gene = sites[i]
@@ -230,7 +243,7 @@ def measure_trans_pairs(
     jobs: int = 1,
     no_baq: bool = False,
     max_depth: int = 0,
-) -> dict:
+) -> dict[str, Any]:
     from mycoamr.model import Zygosity
     from mycoamr.panels import canonical_gene
     from mycoamr.variants import read_vcf
@@ -238,7 +251,7 @@ def measure_trans_pairs(
     variants, _report = read_vcf(vcf)
     hets = [v for v in variants if v.zygosity is Zygosity.HETEROZYGOUS]
 
-    def gene_of(variant) -> str | None:
+    def gene_of(variant: Any) -> str | None:
         for cons in variant.consequences:
             if cons.gene and cons.substitution is not None:
                 return canonical_gene(cons.gene, "Candida albicans")
@@ -247,15 +260,15 @@ def measure_trans_pairs(
     gene_by_pos = {
         (v.chrom, v.pos): gene_of(v) for v in hets if gene_of(v) is not None
     }
-    by_chrom: dict[str, list] = defaultdict(list)
+    by_chrom: dict[str, list[Any]] = defaultdict(list)
     for v in hets:
         by_chrom[v.chrom].append(v)
 
     # (distance, steps) -> [cis, trans, ambiguous, insufficient]
-    genomewide: dict[tuple[int, int], Counter] = defaultdict(Counter)
-    same_gene: dict[tuple[int, int], Counter] = defaultdict(Counter)
+    genomewide: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
+    same_gene: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
 
-    payloads = []
+    payloads: list[ChromPayload] = []
     for chrom, group in sorted(by_chrom.items()):
         group.sort(key=lambda v: v.pos)
         sites = [
@@ -283,7 +296,7 @@ def measure_trans_pairs(
             )
         )
 
-    def absorb(result) -> None:
+    def absorb(result: tuple[str, PairTable, PairTable]) -> None:
         chrom_done, gw_items, sg_items = result
         for key, counts in gw_items:
             genomewide[key].update(counts)
@@ -309,7 +322,7 @@ def measure_trans_pairs(
         for payload in payloads:
             absorb(_pairs_for_chrom(payload))
 
-    def dump(table: dict) -> list[dict]:
+    def dump(table: dict[tuple[int, int], Counter[str]]) -> list[dict[str, Any]]:
         rows = []
         for (dist, steps), counts in sorted(table.items()):
             rows.append(
@@ -373,8 +386,8 @@ class TransPriorCalibration:
     q_per_step: float | None
     subset: str
     warnings: tuple[str, ...]
-    measurement: dict
-    fit: dict
+    measurement: dict[str, Any]
+    fit: dict[str, Any]
 
     def partner(self, het_probability: float, **kwargs: Any) -> Any:
         """Build a :class:`BufferingPartner` carrying this measured prior.
@@ -398,6 +411,20 @@ MIN_USABLE_RESOLVED_FRACTION = 0.5
 #: eight laboratory-adjacent isolates against one divergent clinical one.
 REFERENCE_P_TRANS_ADJACENT = 0.042
 REFERENCE_P_TRANS_ADJACENT_DIVERGENT = 0.272
+
+
+def _count(value: object, field: str) -> int:
+    """Narrow one of the fit's tallies to an int.
+
+    ``fit_trans_switch_models`` is annotated ``dict[str, object]``, so its
+    counts arrive untyped. Checking rather than casting means a change to
+    that return shape surfaces here as a clear error instead of a
+    ``TypeError`` several frames away.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"fit field {field!r} is not numeric: {value!r}")
+    return int(value)
+
 
 
 def calibrate_trans_prior(
@@ -470,15 +497,31 @@ def calibration_from_measurement(
     considered = resolved + ambiguous + insufficient
     resolved_fraction = resolved / considered if considered else 0.0
 
-    best = min(
-        fit["models"].items(),
-        key=lambda kv: kv[1]["aic"],  # type: ignore[index]
-    )
-    best_name, best_entry = best
+    models = fit.get("models")
+    if not isinstance(models, Mapping) or not models:
+        raise TypeError(f"fit carried no models mapping: {models!r}")
+    entries: dict[str, Mapping[str, Any]] = {
+        str(name): entry
+        for name, entry in models.items()
+        if isinstance(entry, Mapping)
+    }
+    if not entries:
+        raise TypeError("fit carried no usable model entries")
+    # Lowest AIC wins. fit_trans_switch_models reports every model it fit
+    # and leaves the choice to the caller, so making it here is part of
+    # what this wrapper is for.
+    best_name = min(entries, key=lambda name: _count(entries[name]["aic"], "aic"))
+    best_entry = entries[best_name]
     # fit_trans_switch_models spreads a model's parameters flat into its
     # entry alongside loglik/aic, so q_per_step is a direct key and is
     # absent from the models that do not carry it.
-    q = best_entry.get("q_per_step")  # type: ignore[union-attr]
+    q = best_entry.get("q_per_step")
+    # the flat model carries no switch rate, so None is the normal case
+    q_per_step = (
+        float(q)
+        if isinstance(q, (int, float)) and not isinstance(q, bool)
+        else None
+    )
 
     warnings: list[str] = []
     if resolved_fraction < MIN_USABLE_RESOLVED_FRACTION:
@@ -502,15 +545,15 @@ def calibration_from_measurement(
     return TransPriorCalibration(
         p_trans_adjacent=p_trans,
         resolved_fraction=resolved_fraction,
-        n_resolved_pairs=int(fit["n_resolved_pairs"]),  # type: ignore[arg-type]
-        n_ambiguous_pairs=int(fit["n_ambiguous_pairs"]),  # type: ignore[arg-type]
-        n_insufficient_pairs=int(fit["n_insufficient_pairs"]),  # type: ignore[arg-type]
-        n_het_sites=int(measurement.get("n_het_sites", 0)),
+        n_resolved_pairs=_count(fit["n_resolved_pairs"], "n_resolved_pairs"),
+        n_ambiguous_pairs=_count(fit["n_ambiguous_pairs"], "n_ambiguous_pairs"),
+        n_insufficient_pairs=_count(fit["n_insufficient_pairs"], "n_insufficient_pairs"),
+        n_het_sites=_count(measurement.get("n_het_sites", 0), "n_het_sites"),
         best_model=best_name,
-        q_per_step=float(q) if q is not None else None,
+        q_per_step=q_per_step,
         subset=subset,
         warnings=tuple(warnings),
-        measurement=measurement,
+        measurement=dict(measurement),
         fit=fit,
     )
 
