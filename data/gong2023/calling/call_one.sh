@@ -15,7 +15,19 @@ CAP=7000000
 OUT="$V/out"; W="$V/work/$RUN"
 mkdir -p "$OUT" "$W"
 
-[ -s "$OUT/$RUN.erg11.vcf.gz" ] && { echo "[$RUN] already done, skipping"; exit 0; }
+# A header-only VCF.gz is ~4 KB and passes "-s", so completeness is judged by
+# data lines, not by file size. SRR13587609 and SRR13587758 were both marked
+# OK with zero reads and an empty VCF after their work directories were
+# contaminated by two concurrent run_all instances; nothing downstream would
+# have distinguished that from genuine absence of coverage at ERG11.
+if [ -s "$OUT/$RUN.erg11.vcf.gz" ]; then
+  have=$(bcftools view -H "$OUT/$RUN.erg11.vcf.gz" 2>/dev/null | wc -l | tr -d ' ')
+  if [ "${have:-0}" -ge 1500 ]; then
+    echo "[$RUN] already done ($have sites), skipping"; exit 0
+  fi
+  echo "[$RUN] previous output had only ${have:-0} sites, redoing"
+  rm -f "$OUT/$RUN.erg11.vcf.gz" "$OUT/$RUN.erg11.vcf.gz.csi"
+fi
 
 AVAIL=$(df -k / | tail -1 | awk '{print int($4/1048576)}')
 [ "$AVAIL" -lt 4 ] && { echo "[$RUN] ABORT: only ${AVAIL}GB free, need 4GB"; exit 9; }
@@ -98,12 +110,24 @@ samtools index "$W/$RUN.bam"
 rm -f "$R1" "$R2"
 
 samtools flagstat "$W/$RUN.bam" > "$OUT/$RUN.flagstat"
+mapped=$(awk '/ mapped \(/{print $1; exit}' "$OUT/$RUN.flagstat")
+if [ "${mapped:-0}" -lt 1000000 ]; then
+  echo "[$RUN] FAILED: only ${mapped:-0} mapped reads -- empty or truncated input"
+  rm -f "$OUT/$RUN.flagstat"; exit 3
+fi
+echo "[$RUN]    mapped reads: $mapped"
 samtools coverage "$W/$RUN.bam" > "$OUT/$RUN.coverage.tsv"
 
 echo "[$RUN] $(date +%H:%M:%S) ERG11 all-sites pileup"
 bcftools mpileup -f "$REF" -r "$ERG11" -a AD,DP -q 20 -Q 20 -d 1000 -Ou "$W/$RUN.bam" 2>/dev/null \
   | bcftools call -m -Oz -o "$OUT/$RUN.erg11.vcf.gz" 2>/dev/null
 bcftools index -f "$OUT/$RUN.erg11.vcf.gz"
+sites=$(bcftools view -H "$OUT/$RUN.erg11.vcf.gz" 2>/dev/null | wc -l | tr -d ' ')
+if [ "${sites:-0}" -lt 1500 ]; then
+  echo "[$RUN] FAILED: pileup produced only ${sites:-0} of 1587 ERG11 sites"
+  rm -f "$OUT/$RUN.erg11.vcf.gz" "$OUT/$RUN.erg11.vcf.gz.csi"; exit 4
+fi
+echo "[$RUN]    ERG11 sites: $sites"
 
 rm -rf "$W"
 echo "[$RUN] $(date +%H:%M:%S) DONE"

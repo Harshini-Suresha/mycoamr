@@ -125,3 +125,32 @@ hand bypasses it. Don't.
 Orphaned `curl` processes outlived the kill again (66385, 66416, both
 reparented to init). Any stop of this run must check for stragglers by the
 run directory, not by the parent pid.
+
+## Two isolates were marked OK with zero reads
+
+`SRR13587609` and `SRR13587758` both finished in seconds and were logged
+`OK`. Both were empty: `0 + 0 in total` in flagstat, zero coverage on all
+eight contigs, and a VCF with a header and no data lines. They were the two
+work directories the concurrent-`run_all` incident had been writing into.
+
+Nothing in the pipeline objected, for three reasons, all now fixed:
+
+- the resume check was `[ -s "$OUT/$RUN.erg11.vcf.gz" ]`, and a header-only
+  `.vcf.gz` is about 4 KB, so it passed. Completeness is now judged by data
+  lines (`bcftools view -H | wc -l`, floor 1500 of the gene's 1587);
+- nothing checked that the BAM held reads. `bwa` on empty input produces an
+  empty BAM and exits 0. There is now a floor of 1,000,000 mapped reads,
+  parsed from the flagstat;
+- nothing checked that the pileup covered the gene. The site count is now
+  required to reach 1500 before the VCF is kept.
+
+**This mattered more than the truncation bugs.** A short FASTQ makes `bwa`
+abort loudly; an empty one does not. Both VCFs would have entered the v1.24
+analysis as an isolate with no coverage at *ERG11*, which is indistinguishable
+in the artifact from an isolate that genuinely could not be called — and with
+the cohort fixed at 48, two silent dropouts change the strata the decision
+rule is evaluated on.
+
+Each guard was checked against known data before the relaunch: the good pilot
+(1587 sites, 13,459,802 mapped reads) passes all three, and a synthetic
+header-only VCF is correctly rejected while still passing `[ -s ]`.
