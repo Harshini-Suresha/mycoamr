@@ -4041,3 +4041,37 @@ F3126, F3132, F3142 (G465S+Y132H), F0236 (K143E), F3192 (K143R), F0283 and
 F0263 (T123I+Y132H). Seven of the eleven carry G465S+Y132H at 0.5–2 µg/mL,
 which is the single most informative group in the cohort: a canonical Y132H
 carried by isolates that are fully susceptible.
+
+### 2026-12-24 — the Gong zygosity-discard case is in the Introduction
+
+Two paragraphs added after the Bergin et al. (2024) passage, which they
+parallel at larger scale: 551 isolates and 741,793 sites, zygosity computed
+for every one, aggregated into 10 kb windows for a clade-level LOH picture,
+and then absent from Supplementary Table S1 where the resistance alleles are
+listed. Four quoted strings, all verified verbatim against the PMC text
+before committing: *"included 741,793 sites across 551 isolates"*,
+*"homozygous for the haploid reference (−1), heterozygous SNPs (0), and
+homozygous SNPs for the nonreference state (1)"*, *"consecutive 10 kb
+windows"*, *"between 0.15 and 0.85"*. The four paraphrased claims were each
+checked for a supporting phrase in the source.
+
+**A fabrication was caught in the reference entry before it landed.** The
+author list was written out from memory past the eighth name and the invented
+tail — "Zhang G, Zhang J-J, Zhu Y, Hou X, Sun T-S, Shi H" — bears no relation
+to the real one. The entry now carries the 29 authors read from the article,
+and the count was checked against the page. Nothing of the sort should be
+written from memory again; the list came from the source on the second
+attempt only because it was checked.
+
+Three figures in the new text were verified against this project's own
+extracted tables rather than asserted: 16 isolates carrying Y132H + T123I with
+wild-type *ERG3*, *ERG2* and *TAC1*; their MIC range 2–256 µg/mL; the cohort's
+median coverage 157×. All three match.
+
+**The paragraphs claim nothing about the unrun test.** They state that
+zygosity was discarded, that the 16 isolates are indistinguishable in the
+published table, and that a fixed 0.15–0.85 window was applied without depth
+weighting. They explicitly decline to explain the MIC spread, name the efflux
+regulators and chromosome-level copy number as live alternatives, and say the
+dosage test is pre-registered and not reported here. If v1.24 returns null or
+backwards, these paragraphs stand unchanged.

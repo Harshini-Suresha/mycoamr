@@ -135,6 +135,40 @@ heterozygotes bracket rather than undercut the homozygous MIC range. The
 point is narrower and is about practice: zygosity was measured, tabulated
 and then discarded at the step where it would have had to act.
 
+The same thing happens at a scale that makes the omission harder to put down
+to oversight. Gong et al. (2023) assembled 370 *C. albicans* isolates from
+the CHIF-NET surveillance network with CLSI broth-microdilution MICs for nine
+antifungals, analysed beside 181 published genomes. Their
+loss-of-heterozygosity analysis required zygosity at every site: the filtered
+matrix "included 741,793 sites across 551 isolates", and the genetic state of
+each locus in each sample was coded to distinguish loci "homozygous for the
+haploid reference (−1), heterozygous SNPs (0), and homozygous SNPs for the
+nonreference state (1)". Heterozygous counts were then aggregated into
+"consecutive 10 kb windows", giving the genome-wide picture from which the
+authors identify clade-defining LOH tracts. Their Supplementary Table S1
+reports, for all 370 isolates, the amino acid substitutions observed in twelve
+resistance-associated genes alongside each isolate's nine MICs. It does not
+report whether any of those substitutions is heterozygous. Zygosity was
+computed for every site in every isolate, used once at the level of
+chromosomal windows, and is then absent from the table where the resistance
+alleles are listed.
+
+The consequence is concrete rather than abstract. Among those 370 isolates,
+16 carry *ERG11* Y132H together with T123I and wild-type *ERG3*, *ERG2* and
+*TAC1* - an identical reported genotype at every azole gene the study
+examined - and their fluconazole MICs span 2 to 256 ug/mL. Nothing in the
+published table distinguishes them. We make no claim here about what explains
+that spread. Allele dosage is one candidate among several, alongside the
+efflux regulators the study did not genotype and the chromosome-level
+copy-number changes that its own read-depth analysis, which averaged site
+depths within each sample, was not constructed to detect; a test of the
+dosage explanation on this cohort is pre-registered and is not reported in
+this manuscript. What stands without any such test is again the point about
+practice: a fixed allele-frequency window of "between 0.15 and 0.85" was
+applied uniformly to classify heterozygotes, with no weighting by depth and
+no representation of uncertainty, in a cohort sequenced to a median of about
+157x.
+
 Our contribution is measurement, stated narrowly (see
 `notes/prior-art-search.md` for the bounded search, which is not a
 systematic review and supports no priority claim): within the tools and
@@ -1723,6 +1757,7 @@ the results, and wrote the manuscript.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
 - Bergin S, Doorley LA, Rybak JM, Wolfe KH, Butler G, Cuomo CA, Rogers PD (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e01619-23 — 42 clinical *C. parapsilosis* isolates; per-isolate fluconazole MICs and variant zygosity in Table 1 ("Homozygous variants are shown in bold"); CDR1B copy-number variation. doi:10.1128/aac.01619-23
 - Bergin S et al. (2023) *bioRxiv* 2023.12.13.571446 — preprint of the above. Cited only for the GWAS methods, which treat heterozygous and homozygous variants alike as present; in the published version the GWAS moved to supplementary material. **Preprint, not peer reviewed.** doi:10.1101/2023.12.13.571446
+- Gong J, Chen X-F, Fan X, Xu J, Zhang H, Li R-Y, Chen SC-A, Kong F, Zhang S, Sun Z-Y, Kang M, Liao K, Guo D-W, Wan Z, Hu Z-D, Chu Y-Z, Zhao H-M, Zou G-L, Shen C, Geng Y-Y, Wu W-W, Wang H, Zhao F, Lu X, He L-H, Liu G-M, Xu Y-C, Zhang J-Z, Xiao M (2023) *Microbiology Spectrum* 11(1):e03807-22 — 370 CHIF-NET *C. albicans* isolates with CLSI broth-microdilution MICs for nine antifungals and substitutions in twelve resistance-associated genes (Supplementary Table S1), analysed beside 181 published genomes. Cited for its LOH methods, which classify every site as homozygous-reference, heterozygous or homozygous-nonreference across 741,793 sites in 551 isolates on a fixed 0.15–0.85 allele-frequency window, and for the absence of zygosity from the resistance-allele table. doi:10.1128/spectrum.03807-22
 - Jay A, Bédard C, Pageau A, Gagnon-Arsenault I, Bautista C, Kus JV, McTaggart L, Dingle TC, Shokoples S, De Luca DG, Bharat A, Dufresne PJ, Fijarczyk A, Landry CR (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. Posted 29 October 2026. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049
 
 **Supplementary Table S4. Top retained recurrent atlas windows** (after
