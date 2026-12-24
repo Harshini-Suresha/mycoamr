@@ -3845,3 +3845,49 @@ registration rather than explained away afterwards.
 unexplained isolates; the expression evidence covers a subset Gong chose for
 reasons of their own, which is itself a selection this project did not
 control.
+
+### 2026-12-24 — aneuploidy: addressed by assertion, and a second discarded-zygosity case
+
+Checked the last live confound. Record in `data/gong2023/README.md`; all
+quoted strings verified verbatim against the PMC text before committing.
+
+**Gong do claim it**, in one Results sentence: *"A read depth analysis did not
+identify any significant aneuploidy phenomena as contributing to
+azole-resistance."* It does not close the confound, for three reasons. No
+table, figure or per-isolate value accompanies it, so F0374, F0376 and F0129
+cannot be checked individually. The only depth computation described in
+Methods is a single genome-wide mean per sample — *"the average of all of the
+site depths in each sample was calculated"* — which cannot reveal a
+chromosome-level gain by construction, and no per-chromosome or windowed
+analysis appears anywhere. And it is a claim about *association with
+resistance*, not about whether aneuploidy is present, so it constrains nothing
+about three specific isolates.
+
+**Consequence for the registration: chromosome 5 copy number is a covariate to
+be measured from the reads, not a confound to dismiss on the authors'
+sentence.** It is now the only remaining alternative that has not been checked
+independently, and it must be fitted beside allele dosage rather than assumed
+away. The registration must say so before any calling.
+
+**The larger find, which came out of looking for that depth method.** Gong's
+LOH methods state that the filtered matrix *"included 741,793 sites across 551
+isolates"*, that each locus was coded as homozygous-reference, *"heterozygous
+SNPs (0)"*, or homozygous-nonreference, and that windows were counted *"with
+allele frequencies between 0.15 and 0.85"*. **Zygosity was computed for every
+site in every isolate**, aggregated into 10 kb windows for a genome-wide LOH
+picture, and then dropped — Table S1 carries only the amino acid substitution,
+and whether Y132H sits on one chromosome or both appears nowhere in the paper
+or supplement for any isolate.
+
+That is the second documented case of this project's central pattern after
+Bergin et al. 2024 (Introduction), and much the larger: 551 isolates and
+741,793 sites, with zygosity discarded at exactly the loci where it carries
+clinical meaning. Their heterozygous call is also a **fixed 0.15–0.85
+allele-frequency window** applied uniformly, with no depth weighting and no
+uncertainty — the same cutoff at 20× as at 300×, against this cohort's median
+157×.
+
+**This belongs in the Introduction beside Bergin regardless of how the Y132H
+test turns out**, and it is the one thing from today that does not depend on
+an unrun analysis. It is a documented property of a published paper, quoted
+and verified, not a prediction.
