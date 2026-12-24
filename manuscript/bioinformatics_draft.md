@@ -1102,7 +1102,7 @@ homozygous strains could not be distinguished on fluconazole agar.
 
 The magnitude has begun to be published, and by the group that maintains the
 database we rely on. Jay *et al.* (bioRxiv 10.64898/2026.10.28.762049,
-posted 28 October 2026; preprint, not peer reviewed) genotype 1,153
+posted 29 October 2026; preprint, not peer reviewed) genotype 1,153
 *C. albicans* isolates and report that common Erg11 and Fks1 substitutions
 are predominantly homozygous with their genes frequently overlapping LOH
 tracts, while *UPC2* A643V and G648D are exclusively heterozygous with no
@@ -1723,7 +1723,7 @@ the results, and wrote the manuscript.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
 - Bergin S, Doorley LA, Rybak JM, Wolfe KH, Butler G, Cuomo CA, Rogers PD (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e01619-23 — 42 clinical *C. parapsilosis* isolates; per-isolate fluconazole MICs and variant zygosity in Table 1 ("Homozygous variants are shown in bold"); CDR1B copy-number variation. doi:10.1128/aac.01619-23
 - Bergin S et al. (2023) *bioRxiv* 2023.12.13.571446 — preprint of the above. Cited only for the GWAS methods, which treat heterozygous and homozygous variants alike as present; in the published version the GWAS moved to supplementary material. **Preprint, not peer reviewed.** doi:10.1101/2023.12.13.571446
-- Jay et al. (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049 [AUTHOR LIST TO VERIFY: only the first author's surname was read; complete initials and co-authors from the preprint before submission.]
+- Jay A, Bédard C, Pageau A, Gagnon-Arsenault I, Bautista C, Kus JV, McTaggart L, Dingle TC, Shokoples S, De Luca DG, Bharat A, Dufresne PJ, Fijarczyk A, Landry CR (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. Posted 29 October 2026. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049
 
 **Supplementary Table S4. Top retained recurrent atlas windows** (after
 withholding 27 mappability-suspect windows, listed in

@@ -84,3 +84,49 @@ we want is a larger-n version of a test that already came back null.
 
 Nothing here changes any reported result. What it requires immediately is
 the citation and the narrowed claim.
+
+## Re-checked 2026-12-24: unchanged, and the repo does not help
+
+Both accessions re-queried today, two days after the first check. Nothing
+has moved.
+
+| accession | ENA runs | NCBI SRA | status |
+|---|---|---|---|
+| PRJNA1496987 | 0 | 0 | still no record; the 527 new genomes remain unreleased |
+| PRJNA592373 | 436 total | 436 | still only 139 *C. albicans* (162 *N. glabratus*, 105 *L. parapsilosis*, 28 *C. auris*, 2 *C. tropicalis*) |
+
+**The GitHub repository was examined and does not close the gap.**
+github.com/Landrylab/Jay_et_al_2026 (73 MB, last pushed 26 October 2026)
+ships scripts and two `input_data.zip` archives. The one under
+`01_Genome_processing` holds only `reference.fasta`. The 31.6 MB archive
+under `06_Variant_GWAS` holds six per-drug files that are **GWAS summary
+statistics only** -- four columns, `SNP Chr bp p`, 480,959 rows for
+fluconazole -- plus `primary_scan_manifest.tsv`, which confirms their
+per-drug sample sizes (fluconazole n = 871, Bonferroni 1.04e-07,
+lambda_GC 0.718) and nothing else. No genotypes, no allele depths, no
+per-isolate MICs. Their README states that "Sequencing reads, BAMs and
+full genotype matrices are supplied separately for upstream analyses",
+and they are not in the repository.
+
+This matters beyond availability: even a released genotype matrix called
+at ploidy two with a two-level zygosity code would not carry the allele
+depths that P(no wild-type copy) is computed from. Obtaining this cohort
+means obtaining reads, not tables.
+
+**Supplementary Table 1 exists and is public but could not be read
+today.** bioRxiv serves 24 supplementary tables as .xlsx (Table S1 =
+`supplements/762049_file02.xlsx`; direct link
+`.../DC1/embed/media-1.xlsx`). Both the direct link and the supplementary
+page returned Cloudflare error 1015 / HTTP 429 -- rate limiting, not
+absence. Not retried further, deliberately. If the ~626 isolates from
+prior public studies are ever to be assembled, that table is the route,
+and it is the next thing to fetch when the limit clears.
+
+**Resolved today, and worth the trip on its own.** The reference carried
+`[AUTHOR LIST TO VERIFY]` since it was added. The full list is: Adarsh
+Jay, Camille Bédard, Alicia Pageau, Isabelle Gagnon-Arsenault, Carla
+Bautista, Julianne V. Kus, Lisa McTaggart, Tanis C. Dingle, Sandy
+Shokoples, Domenica G. De Luca, Amrita Bharat, Philippe J. Dufresne, Anna
+Fijarczyk, Christian R. Landry. The posting date is 29 October 2026, not
+28 -- the 28 in the DOI string is the submission date. Both corrected in
+the manuscript, and the draft now carries no TO VERIFY flags.
