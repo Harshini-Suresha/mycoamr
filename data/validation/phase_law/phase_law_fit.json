@@ -1,0 +1,66 @@
+{
+ "question": "What functional form describes P(trans | het-site steps), and is the published asymptote of 0.5 supported?",
+ "isolates": [
+  "SC5314",
+  "SAMN53807988",
+  "SAMN53807987",
+  "SAMN53807991",
+  "SAMN53807995",
+  "SAMN53807993"
+ ],
+ "resolved_pairs_total": 12890743,
+ "method": "binomial maximum likelihood over per-step cis/trans counts; AIC on the pooled fit; leave-one-isolate-out cross-validation scoring held-out negative log-likelihood per resolved pair",
+ "pooled_aic": {
+  "floor + switch (3p)": 7846818.0,
+  "block-switch asymptote fitted (2p)": 7848484.4,
+  "saturating exponential (2p)": 7848484.4,
+  "power law (2p)": 7850456.4,
+  "block-switch asymptote fixed 0.5 (1p)": 8166224.5
+ },
+ "loo_heldout_negLL_per_pair": {
+  "floor + switch (3p)": 0.304445,
+  "saturating exponential (2p)": 0.304509,
+  "block-switch asymptote fitted (2p)": 0.304509,
+  "power law (2p)": 0.304586,
+  "block-switch asymptote fixed 0.5 (1p)": 0.316836
+ },
+ "loo_unanimous_across_all_six_isolates": true,
+ "recommended_model": "p(s) = A * (1 - exp(-s/tau))",
+ "recommended_rationale": "AIC prefers the 3-parameter floor+switch, but its out-of-sample advantage is 0.000065 negLL per pair, 190x smaller than the gap to the published fixed-asymptote model. The third parameter buys essentially nothing out of sample, so parsimony selects the 2-parameter form.",
+ "pooled_parameters": {
+  "A": 0.0969,
+  "tau": 2.263
+ },
+ "per_isolate_A": {
+  "SC5314": 0.0842,
+  "SAMN53807988": 0.1038,
+  "SAMN53807987": 0.0991,
+  "SAMN53807991": 0.0996,
+  "SAMN53807995": 0.0999,
+  "SAMN53807993": 0.0952
+ },
+ "per_isolate_tau": {
+  "SC5314": 2.152,
+  "SAMN53807988": 2.331,
+  "SAMN53807987": 2.324,
+  "SAMN53807991": 2.296,
+  "SAMN53807995": 2.345,
+  "SAMN53807993": 2.096
+ },
+ "A_mean": 0.097,
+ "A_sd": 0.0068,
+ "A_ci95": [
+  0.0898,
+  0.1041
+ ],
+ "tau_mean": 2.257,
+ "tau_sd": 0.106,
+ "published_assumption_A": 0.5,
+ "ratio_assumed_to_measured": 5.2,
+ "caveats": [
+  "The asymptote is a property of phase measured against a single reference haplotype. Heterozygous calls mark positions where the non-reference homologue differs, and variants on the same homologue are mutually cis, so an asymptote near 0.10 is consistent with roughly 90% of heterozygous variants lying on the non-reference haplotype. This is an interpretation of the number, not a separate measurement.",
+  "All six isolates come from a single BioProject. The one isolate measured from outside it (SAMN17317142) did not reproduce the plateau and is recorded separately; its step-1 unresolved fraction of 0.272 marks it as a phasing-input failure rather than a contradicting replication.",
+  "Fits use ONT coverage subsampled to 35.4x in every isolate, so the comparison between isolates is at matched depth, but the absolute asymptote has not been shown to be depth-independent.",
+  "DEFAULT_TRANS_SWITCH_Q in the library is unchanged by this analysis. Changing it is a separate decision that would alter published behaviour."
+ ]
+}

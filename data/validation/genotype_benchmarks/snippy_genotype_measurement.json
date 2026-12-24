@@ -1,0 +1,49 @@
+{
+  "caller": "snippy 4.6.0",
+  "parameters_from": "TheiaEuk task_snippy_variants.wdl",
+  "runs": [
+    "SRR1544621",
+    "SRR1544598"
+  ],
+  "genotype_counts": {
+    "/tmp/snippy/SRR1544598/SRR1544598.filt.vcf": {
+      "1/1": 7776
+    },
+    "/tmp/snippy/SRR1544598/SRR1544598.raw.vcf": {
+      "0/1": 80426,
+      "1/1": 7824,
+      "0/0": 2558,
+      "1/2": 1138,
+      "0/2": 115,
+      "0/3": 10
+    },
+    "/tmp/snippy/SRR1544598/SRR1544598.subs.vcf": {
+      "1/1": 7932
+    },
+    "/tmp/snippy/SRR1544598/SRR1544598.vcf": {
+      "1/1": 7776
+    },
+    "/tmp/snippy/SRR1544621/SRR1544621.filt.vcf": {
+      "1/1": 19579
+    },
+    "/tmp/snippy/SRR1544621/SRR1544621.raw.vcf": {
+      "0/1": 53436,
+      "1/1": 19661,
+      "0/0": 2729,
+      "1/2": 987,
+      "0/2": 154,
+      "0/3": 9,
+      "0/4": 1
+    },
+    "/tmp/snippy/SRR1544621/SRR1544621.subs.vcf": {
+      "1/1": 20022
+    },
+    "/tmp/snippy/SRR1544621/SRR1544621.vcf": {
+      "1/1": 19579
+    }
+  },
+  "verdict": "135987 of 251712 calls are heterozygous -- TheiaEuk row REFUTED",
+  "scope": "snippy is the caller TheiaEuk delegates to; this is NOT a run of TheiaEuk and says nothing about its own filtering or reporting",
+  "heterozygous_calls": 135987,
+  "total_calls": 251712
+}

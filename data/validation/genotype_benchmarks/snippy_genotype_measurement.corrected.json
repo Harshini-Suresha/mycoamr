@@ -1,0 +1,22 @@
+{
+ "corrects": "snippy_genotype_measurement.json",
+ "corrects_sha256": "e5014212c19ba2f3096f5edc0b972d8e77c39dd92431cd95c61557f6944b86e6",
+ "why": "The kernel globbed every VCF snippy writes and summed them. snippy emits snps.raw.vcf (unfiltered), snps.filt.vcf and snps.subs.vcf (intermediate) and snps.vcf (reported); the same homozygous calls appear in three of them and the heterozygous calls appear only in the raw file. Pooling therefore double-counted homozygotes and imported pre-filter heterozygotes into a figure describing reported output, which inverted the verdict.",
+ "superseded_verdict": "135987 of 251712 calls are heterozygous -- TheiaEuk row REFUTED",
+ "reported": {
+  "vcfs": [
+   "/tmp/snippy/SRR1544598/SRR1544598.vcf",
+   "/tmp/snippy/SRR1544621/SRR1544621.vcf"
+  ],
+  "heterozygous_calls": 0,
+  "total_calls": 27355,
+  "heterozygous_fraction": 0.0
+ },
+ "caller_level_raw": {
+  "heterozygous_calls": 135987,
+  "total_calls": 169048,
+  "heterozygous_fraction": 0.8044283280488382
+ },
+ "verdict": "0 of 27355 reported calls are heterozygous -- TheiaEuk row CONFIRMED. The caller emitted 135987 of 169048 heterozygous at the raw stage, so snippy detects heterozygosity and filters it out rather than missing it",
+ "recomputed_from": "the kernel's own per-file genotype_counts, unchanged"
+}

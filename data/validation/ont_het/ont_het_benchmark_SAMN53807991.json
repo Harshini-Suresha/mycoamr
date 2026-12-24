@@ -1,0 +1,22 @@
+{
+  "sample": "SAMN53807991",
+  "illumina_run": "SRR36382393",
+  "ont_run": "SRR36379805",
+  "device": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "clair3_model": "/tmp/onthet/miniconda/envs/c3/bin/models/ont",
+  "thresholds": {
+    "unlock_f1": 0.9,
+    "partial_f1": 0.75,
+    "pre_committed": true
+  },
+  "illumina_het_snvs": 75480,
+  "ont_het_snvs": 74365,
+  "tp": 69645,
+  "fp": 4720,
+  "fn": 5835,
+  "precision": 0.9365,
+  "recall": 0.9227,
+  "f1": 0.9296,
+  "caveat": "Clair3's models are trained on human data; C. albicans het density is far above human, so a poor score may reflect model domain rather than ONT data quality.",
+  "verdict": "UNLOCK: F1 0.930 >= 0.9. ONT-only het calling is good enough to extend the phase measurement to the 40 ONT-only isolates at >=30x."
+}

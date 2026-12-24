@@ -1,0 +1,9 @@
+{
+  "runs": [
+    "SRR1544621",
+    "SRR1544598"
+  ],
+  "vcfs": [],
+  "genotype_counts": {},
+  "verdict": "pipeline produced no VCF; nothing measured"
+}

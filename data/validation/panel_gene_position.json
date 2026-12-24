@@ -1,0 +1,130 @@
+{
+  "post_hoc": true,
+  "what_this_controls": "whether the atlas's absence of LOH enrichment at panel genes is a positional artifact of those genes sitting in the LOH-cold interior",
+  "inputs": {
+    "fai": "data/reference/calb.fa.fai",
+    "gff": "data/reference/calb.gff"
+  },
+  "parameters": {
+    "min_chromosome_bp": 900000,
+    "near_telomere_bp": 100000,
+    "permutations": 20000,
+    "seed": 20261224
+  },
+  "chromosomes": {
+    "n": 8,
+    "total_bp": 14282666
+  },
+  "genes": {
+    "on_chromosomes": 6245,
+    "panel_expected": 14,
+    "panel_located": 12,
+    "panel_not_located": [
+      "FCY1",
+      "FKS1"
+    ]
+  },
+  "telomere_distance_bp": {
+    "genome_median": 446268,
+    "panel_median": 465852.0,
+    "panel_min": 148115,
+    "panel_max": 1328067
+  },
+  "near_telomere": {
+    "genome_fraction": 0.1347,
+    "panel_expected": 1.62,
+    "panel_observed": 0,
+    "p_none_within_band": 0.1781
+  },
+  "permutation": {
+    "p_median_at_least_as_interior": 0.4455
+  },
+  "per_gene": {
+    "ERG3": {
+      "contig": "NC_032089.1",
+      "start": 991622,
+      "end": 992782,
+      "telomere_distance_bp": 991622,
+      "centromere_distance_bp": 570175
+    },
+    "UPC2": {
+      "contig": "NC_032089.1",
+      "start": 1858136,
+      "end": 1860274,
+      "telomere_distance_bp": 1328067,
+      "centromere_distance_bp": 292250
+    },
+    "ERG6": {
+      "contig": "NC_032091.1",
+      "start": 464995,
+      "end": 466125,
+      "telomere_distance_bp": 464995,
+      "centromere_distance_bp": 357115
+    },
+    "FCY2": {
+      "contig": "NC_032091.1",
+      "start": 704145,
+      "end": 705725,
+      "telomere_distance_bp": 704145,
+      "centromere_distance_bp": 117515
+    },
+    "CDR2": {
+      "contig": "NC_032091.1",
+      "start": 1047887,
+      "end": 1052386,
+      "telomere_distance_bp": 746912,
+      "centromere_distance_bp": 221499
+    },
+    "CDR1": {
+      "contig": "NC_032091.1",
+      "start": 1146045,
+      "end": 1150550,
+      "telomere_distance_bp": 648748,
+      "centromere_distance_bp": 319657
+    },
+    "MRR1": {
+      "contig": "NC_032091.1",
+      "start": 1329263,
+      "end": 1332589,
+      "telomere_distance_bp": 466709,
+      "centromere_distance_bp": 502875
+    },
+    "ERG251": {
+      "contig": "NC_032092.1",
+      "start": 317140,
+      "end": 318105,
+      "telomere_distance_bp": 317140,
+      "centromere_distance_bp": 674368
+    },
+    "ERG11": {
+      "contig": "NC_032093.1",
+      "start": 148115,
+      "end": 149701,
+      "telomere_distance_bp": 148115,
+      "centromere_distance_bp": 318979
+    },
+    "TAC1": {
+      "contig": "NC_032093.1",
+      "start": 416400,
+      "end": 419345,
+      "telomere_distance_bp": 416400,
+      "centromere_distance_bp": 49335
+    },
+    "FUR1": {
+      "contig": "NC_032093.1",
+      "start": 766244,
+      "end": 766900,
+      "telomere_distance_bp": 423945,
+      "centromere_distance_bp": 294535
+    },
+    "MDR1": {
+      "contig": "NC_032094.1",
+      "start": 666383,
+      "end": 668077,
+      "telomere_distance_bp": 365215,
+      "centromere_distance_bp": 311724
+    }
+  },
+  "verdict": "panel genes sit at ordinary distances from telomeres; the atlas's panel null is NOT explained by position",
+  "caveat": "Two of the fourteen panel genes carry no Name=/gene= attribute in this GFF and are absent from the test. Both sit on chromosomes already represented, so the median is unlikely to move much, but the figure is 12 of 14 and is reported as such."
+}

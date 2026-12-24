@@ -1,6 +1,6 @@
 # 5-kb window sensitivity of the LOH atlas (partition A)
 
-Source: `data/atlas_a_5kb_1` (kernel `mycoamr-loh-atlas-a-5kb-1`, 7 of 23 runs completed, 16 failed on ENA "no FASTQ URLs"), compared against `data/atlas_a` for the same 6 runs at >= 90% genome coverage.
+Source: data/atlas_a_5kb_1, data/atlas_a_5kb_2 (29 runs landed), compared against data/atlas_a, data/atlas_a2 for the 28 runs present at both scales with >= 90% genome coverage.
 
 ## LOH calls per run
 
@@ -12,27 +12,49 @@ Source: `data/atlas_a_5kb_1` (kernel `mycoamr-loh-atlas-a-5kb-1`, 7 of 23 runs c
 | SRR27719076 | 728 | 249 | 2.92 |
 | SRR326095 | 151 | 42 | 3.60 |
 | SRR326115 | 118 | 30 | 3.93 |
+| SRR326125 | 158 | 44 | 3.59 |
+| SRR326126 | 117 | 33 | 3.55 |
+| SRR326143 | 85 | 17 | 5.00 |
+| SRR326150 | 143 | 39 | 3.67 |
+| SRR34371565 | 477 | 147 | 3.24 |
+| SRR35566963 | 278 | 73 | 3.81 |
+| SRR35658626 | 579 | 192 | 3.02 |
+| SRR35899097 | 123 | 19 | 6.47 |
+| SRR392814 | 564 | 166 | 3.40 |
+| SRR393521 | 475 | 144 | 3.30 |
+| SRR5083827 | 2099 | 837 | 2.51 |
+| SRR538773 | 577 | 188 | 3.07 |
+| SRR538781 | 855 | 282 | 3.03 |
+| SRR543725 | 565 | 180 | 3.14 |
+| SRR543729 | 169 | 40 | 4.22 |
+| SRR629743 | 279 | 72 | 3.88 |
+| SRR630037 | 646 | 210 | 3.08 |
+| SRR6348608 | 746 | 311 | 2.40 |
+| SRR8324560 | 277 | 80 | 3.46 |
+| SRR848046 | 131 | 28 | 4.68 |
+| SRR852112 | 134 | 22 | 6.09 |
+| SRR9192551 | 734 | 303 | 2.42 |
 | **median** | | | **3.43** |
 
 ## Parent/child agreement (10-kb call against its two 5-kb halves)
 
 | parent LOH | LOH halves | windows |
 |---:|---:|---:|
-| 0 | 0 | 6775 |
-| 0 | 1 | 700 |
-| 1 | 2 | 679 |
-| - | not both halves present | 250 |
+| 0 | 0 | 30737 |
+| 0 | 1 | 4058 |
+| 1 | 2 | 4072 |
+| - | not both halves present | 694 |
 
 ## Recurrence at matched n
 
-Windows observed in all 6 runs:
+Windows observed in all 28 runs:
 
 | window | observed | >= 70% LOH | of those het-free | polymorphic |
 |---|---:|---:|---:|---:|
-| 5kb | 2859 | 31 | 12 | 536 |
-| 10kb | 1432 | 8 | 0 | 172 |
+| 5kb | 2859 | 40 | 1 | 1987 |
+| 10kb | 1432 | 5 | 0 | 736 |
 
-12 of the 31 5-kb windows at >= 70% LOH have zero heterozygous observations in any run, all on NC_032096.1. They sit in 12 distinct 10-kb parents, of which 6 also reach 70% LOH at 10 kb; in the rest, heterozygous calls the parent retains fall in the sibling half.
+1 of the 40 5-kb windows at >= 70% LOH have zero heterozygous observations in any run, all on NC_032096.1. They sit in 1 distinct 10-kb parents, of which 0 also reach 70% LOH at 10 kb; in the rest, heterozygous calls the parent retains fall in the sibling half.
 
 ## ChrR rDNA region
 
@@ -40,9 +62,9 @@ Windows observed in all 6 runs:
 
 | window | windows | LOH | median het/kb in region | genome median het/kb |
 |---|---:|---:|---:|---:|
-| 5kb | 515 | 299 | 0.00 | 5.40 |
-| 10kb | 260 | 116 | 0.10 | 5.60 |
+| 5kb | 2425 | 1496 | 0.00 | 4.80 |
+| 10kb | 1219 | 571 | 0.10 | 5.20 |
 
 ## Limits
 
-The 5-kb kernel completed 7 of 23 runs and one is excluded for coverage, so these numbers rest on 6 runs, not the 45-run partition. They measure window-size behaviour; the concentration permutation is not re-run here because it needs the full partition.
+These numbers rest on the 28 runs listed above, out of the 45-run partition: 29 runs landed from the 5-kb kernels, 1 excluded below 90% genome coverage. They measure window-size behaviour; the concentration permutation is not re-run here because it needs the full partition.

@@ -1,806 +1,841 @@
 {
- "question": "What fraction of resistance-gene variant calls in Candida albicans are heterozygous?",
- "why": "A presence/absence annotation discards zygosity. This measures how often that discarded information exists.",
- "n_isolates": 81,
- "n_failed": 0,
- "n_resistance_gene_calls": 7141,
- "n_heterozygous": 4743,
- "isolate_level": {
-  "mean_het_fraction": 0.6861,
-  "median": 0.6526,
-  "sd": 0.1719,
-  "ci95_low": 0.6481,
-  "ci95_high": 0.7241,
-  "min": 0.3372,
-  "max": 0.9625,
-  "unit_of_independence": "isolate"
- },
- "pooled_het_fraction_not_used_for_inference": 0.6642,
- "by_cohort": {
-  "data/batch4": {
-   "n": 4,
-   "mean": 0.8717,
-   "min": 0.6909,
-   "max": 0.9625
-  },
-  "data/matched_substitution": {
-   "n": 26,
-   "mean": 0.7737,
-   "min": 0.4444,
-   "max": 0.9589
-  },
-  "data/mctaggart2020": {
-   "n": 4,
-   "mean": 0.7057,
-   "min": 0.6325,
-   "max": 0.7815
-  },
-  "data/coste2007": {
-   "n": 9,
-   "mean": 0.6649,
-   "min": 0.3402,
-   "max": 0.9383
-  },
-  "data/validation/kaggle_repair2": {
-   "n": 3,
-   "mean": 0.6502,
-   "min": 0.5641,
-   "max": 0.7596
-  },
-  "data/validation/kaggle_batch2": {
-   "n": 11,
-   "mean": 0.6317,
-   "min": 0.557,
-   "max": 0.9012
-  },
-  "data/validation/kaggle_batch1": {
-   "n": 12,
-   "mean": 0.5977,
-   "min": 0.5526,
-   "max": 0.8243
-  },
-  "data/validation/kaggle_batch3": {
-   "n": 12,
-   "mean": 0.591,
-   "min": 0.3372,
-   "max": 0.8833
-  }
- },
- "method_validation": "Re-annotating SRR1542425 reproduced the committed artifact exactly: hom_alt 2, het 77, unknown 1, n 80.",
- "caveats": [
-  "These cohorts were assembled for the buffering analyses, so they over-represent azole-exposed and serially sampled isolates. This is not a random sample of C. albicans.",
-  "C. albicans is constitutively heterozygous (3.2-9.9 het SNPs/kb genome-wide), so a high fraction is expected from the organism's biology. This is NOT enrichment at resistance loci and must not be presented as such.",
-  "data/batch4, the four isolates an earlier draft relied on, is the most heterozygous cohort of the eight at 87.2%. The four-isolate figure was not representative."
- ],
- "rows": [
-  {
-   "isolate": "SRR11235415",
-   "source": "data/mctaggart2020/vcf/SRR11235415.csq.vcf.gz",
-   "n_calls": 115,
-   "het": 73,
-   "hom_alt": 40,
-   "unknown": 2,
-   "het_fraction": 0.6347826086956522
-  },
-  {
-   "isolate": "SRR11235420",
-   "source": "data/mctaggart2020/vcf/SRR11235420.csq.vcf.gz",
-   "n_calls": 117,
-   "het": 74,
-   "hom_alt": 39,
-   "unknown": 4,
-   "het_fraction": 0.6324786324786325
-  },
-  {
-   "isolate": "SRR11235431",
-   "source": "data/mctaggart2020/vcf/SRR11235431.csq.vcf.gz",
-   "n_calls": 119,
-   "het": 93,
-   "hom_alt": 23,
-   "unknown": 3,
-   "het_fraction": 0.7815126050420168
-  },
-  {
-   "isolate": "SRR11235432",
-   "source": "data/mctaggart2020/vcf/SRR11235432.csq.vcf.gz",
-   "n_calls": 124,
-   "het": 96,
-   "hom_alt": 23,
-   "unknown": 5,
-   "het_fraction": 0.7741935483870968
-  },
-  {
-   "isolate": "SRR11347407",
-   "source": "data/matched_substitution/vcf/SRR11347407.csq.vcf.gz",
-   "n_calls": 101,
-   "het": 52,
-   "hom_alt": 47,
-   "unknown": 2,
-   "het_fraction": 0.5148514851485149
-  },
-  {
-   "isolate": "SRR11347408",
-   "source": "data/matched_substitution/vcf/SRR11347408.csq.vcf.gz",
-   "n_calls": 103,
-   "het": 51,
-   "hom_alt": 46,
-   "unknown": 6,
-   "het_fraction": 0.49514563106796117
-  },
-  {
-   "isolate": "SRR11347409",
-   "source": "data/matched_substitution/vcf/SRR11347409.csq.vcf.gz",
-   "n_calls": 100,
-   "het": 52,
-   "hom_alt": 47,
-   "unknown": 1,
-   "het_fraction": 0.52
-  },
-  {
-   "isolate": "SRR11347413",
-   "source": "data/matched_substitution/vcf/SRR11347413.csq.vcf.gz",
-   "n_calls": 119,
-   "het": 70,
-   "hom_alt": 46,
-   "unknown": 3,
-   "het_fraction": 0.5882352941176471
-  },
-  {
-   "isolate": "SRR12130697",
-   "source": "data/matched_substitution/vcf/SRR12130697.csq.vcf.gz",
-   "n_calls": 99,
-   "het": 44,
-   "hom_alt": 54,
-   "unknown": 1,
-   "het_fraction": 0.4444444444444444
-  },
-  {
-   "isolate": "SRR12969466",
-   "source": "data/matched_substitution/vcf/SRR12969466.csq.vcf.gz",
-   "n_calls": 80,
-   "het": 72,
-   "hom_alt": 8,
-   "unknown": 0,
-   "het_fraction": 0.9
-  },
-  {
-   "isolate": "SRR12969469",
-   "source": "data/matched_substitution/vcf/SRR12969469.csq.vcf.gz",
-   "n_calls": 118,
-   "het": 58,
-   "hom_alt": 59,
-   "unknown": 1,
-   "het_fraction": 0.4915254237288136
-  },
-  {
-   "isolate": "SRR12969475",
-   "source": "data/matched_substitution/vcf/SRR12969475.csq.vcf.gz",
-   "n_calls": 121,
-   "het": 70,
-   "hom_alt": 50,
-   "unknown": 1,
-   "het_fraction": 0.5785123966942148
-  },
-  {
-   "isolate": "SRR12969476",
-   "source": "data/matched_substitution/vcf/SRR12969476.csq.vcf.gz",
-   "n_calls": 64,
-   "het": 43,
-   "hom_alt": 21,
-   "unknown": 0,
-   "het_fraction": 0.671875
-  },
-  {
-   "isolate": "SRR12969478",
-   "source": "data/matched_substitution/vcf/SRR12969478.csq.vcf.gz",
-   "n_calls": 86,
-   "het": 65,
-   "hom_alt": 20,
-   "unknown": 1,
-   "het_fraction": 0.7558139534883721
-  },
-  {
-   "isolate": "SRR13587587",
-   "source": "data/matched_substitution/vcf/SRR13587587.csq.vcf.gz",
-   "n_calls": 70,
-   "het": 60,
-   "hom_alt": 10,
-   "unknown": 0,
-   "het_fraction": 0.8571428571428571
-  },
-  {
-   "isolate": "SRR13587591",
-   "source": "data/matched_substitution/vcf/SRR13587591.csq.vcf.gz",
-   "n_calls": 73,
-   "het": 69,
-   "hom_alt": 4,
-   "unknown": 0,
-   "het_fraction": 0.9452054794520548
-  },
-  {
-   "isolate": "SRR13587609",
-   "source": "data/matched_substitution/vcf/SRR13587609.csq.vcf.gz",
-   "n_calls": 72,
-   "het": 57,
-   "hom_alt": 14,
-   "unknown": 1,
-   "het_fraction": 0.7916666666666666
-  },
-  {
-   "isolate": "SRR13587615",
-   "source": "data/matched_substitution/vcf/SRR13587615.csq.vcf.gz",
-   "n_calls": 73,
-   "het": 70,
-   "hom_alt": 3,
-   "unknown": 0,
-   "het_fraction": 0.958904109589041
-  },
-  {
-   "isolate": "SRR13587617",
-   "source": "data/matched_substitution/vcf/SRR13587617.csq.vcf.gz",
-   "n_calls": 73,
-   "het": 69,
-   "hom_alt": 3,
-   "unknown": 1,
-   "het_fraction": 0.9452054794520548
-  },
-  {
-   "isolate": "SRR13587623",
-   "source": "data/matched_substitution/vcf/SRR13587623.csq.vcf.gz",
-   "n_calls": 75,
-   "het": 59,
-   "hom_alt": 16,
-   "unknown": 0,
-   "het_fraction": 0.7866666666666666
-  },
-  {
-   "isolate": "SRR13587668",
-   "source": "data/matched_substitution/vcf/SRR13587668.csq.vcf.gz",
-   "n_calls": 71,
-   "het": 68,
-   "hom_alt": 3,
-   "unknown": 0,
-   "het_fraction": 0.9577464788732394
-  },
-  {
-   "isolate": "SRR13587728",
-   "source": "data/matched_substitution/vcf/SRR13587728.csq.vcf.gz",
-   "n_calls": 71,
-   "het": 52,
-   "hom_alt": 18,
-   "unknown": 1,
-   "het_fraction": 0.7323943661971831
-  },
-  {
-   "isolate": "SRR13587756",
-   "source": "data/matched_substitution/vcf/SRR13587756.csq.vcf.gz",
-   "n_calls": 74,
-   "het": 64,
-   "hom_alt": 10,
-   "unknown": 0,
-   "het_fraction": 0.8648648648648649
-  },
-  {
-   "isolate": "SRR13587758",
-   "source": "data/matched_substitution/vcf/SRR13587758.csq.vcf.gz",
-   "n_calls": 68,
-   "het": 63,
-   "hom_alt": 3,
-   "unknown": 2,
-   "het_fraction": 0.9264705882352942
-  },
-  {
-   "isolate": "SRR13587791",
-   "source": "data/matched_substitution/vcf/SRR13587791.csq.vcf.gz",
-   "n_calls": 71,
-   "het": 66,
-   "hom_alt": 4,
-   "unknown": 1,
-   "het_fraction": 0.9295774647887324
-  },
-  {
-   "isolate": "SRR13587793",
-   "source": "data/matched_substitution/vcf/SRR13587793.csq.vcf.gz",
-   "n_calls": 75,
-   "het": 61,
-   "hom_alt": 14,
-   "unknown": 0,
-   "het_fraction": 0.8133333333333334
-  },
-  {
-   "isolate": "SRR13587848",
-   "source": "data/matched_substitution/vcf/SRR13587848.csq.vcf.gz",
-   "n_calls": 70,
-   "het": 65,
-   "hom_alt": 4,
-   "unknown": 1,
-   "het_fraction": 0.9285714285714286
-  },
-  {
-   "isolate": "SRR13587870",
-   "source": "data/matched_substitution/vcf/SRR13587870.csq.vcf.gz",
-   "n_calls": 73,
-   "het": 69,
-   "hom_alt": 4,
-   "unknown": 0,
-   "het_fraction": 0.9452054794520548
-  },
-  {
-   "isolate": "SRR13587873",
-   "source": "data/matched_substitution/vcf/SRR13587873.csq.vcf.gz",
-   "n_calls": 69,
-   "het": 66,
-   "hom_alt": 3,
-   "unknown": 0,
-   "het_fraction": 0.9565217391304348
-  },
-  {
-   "isolate": "SRR13587889",
-   "source": "data/matched_substitution/vcf/SRR13587889.csq.vcf.gz",
-   "n_calls": 71,
-   "het": 58,
-   "hom_alt": 13,
-   "unknown": 0,
-   "het_fraction": 0.8169014084507042
-  },
-  {
-   "isolate": "SRR1542419",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1542419.csq.vcf.gz",
-   "n_calls": 81,
-   "het": 73,
-   "hom_alt": 7,
-   "unknown": 1,
-   "het_fraction": 0.9012345679012346
-  },
-  {
-   "isolate": "SRR1542425",
-   "source": "data/batch4/vcf/SRR1542425.csq.vcf.gz",
-   "n_calls": 80,
-   "het": 77,
-   "hom_alt": 2,
-   "unknown": 1,
-   "het_fraction": 0.9625
-  },
-  {
-   "isolate": "SRR1542939",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1542939.csq.vcf.gz",
-   "n_calls": 66,
-   "het": 56,
-   "hom_alt": 10,
-   "unknown": 0,
-   "het_fraction": 0.8484848484848485
-  },
-  {
-   "isolate": "SRR1544065",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1544065.csq.vcf.gz",
-   "n_calls": 81,
-   "het": 66,
-   "hom_alt": 15,
-   "unknown": 0,
-   "het_fraction": 0.8148148148148148
-  },
-  {
-   "isolate": "SRR1544076",
-   "source": "data/validation/kaggle_repair2/vcf/SRR1544076.csq.vcf.gz",
-   "n_calls": 67,
-   "het": 42,
-   "hom_alt": 17,
-   "unknown": 8,
-   "het_fraction": 0.6268656716417911
-  },
-  {
-   "isolate": "SRR1544598",
-   "source": "data/batch4/vcf/SRR1544598.csq.vcf.gz",
-   "n_calls": 60,
-   "het": 55,
-   "hom_alt": 5,
-   "unknown": 0,
-   "het_fraction": 0.9166666666666666
-  },
-  {
-   "isolate": "SRR1544616",
-   "source": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
-   "n_calls": 60,
-   "het": 55,
-   "hom_alt": 5,
-   "unknown": 0,
-   "het_fraction": 0.9166666666666666
-  },
-  {
-   "isolate": "SRR1544621",
-   "source": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
-   "n_calls": 55,
-   "het": 38,
-   "hom_alt": 16,
-   "unknown": 1,
-   "het_fraction": 0.6909090909090909
-  },
-  {
-   "isolate": "SRR1544628",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1544628.csq.vcf.gz",
-   "n_calls": 60,
-   "het": 53,
-   "hom_alt": 6,
-   "unknown": 1,
-   "het_fraction": 0.8833333333333333
-  },
-  {
-   "isolate": "SRR1544681",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1544681.csq.vcf.gz",
-   "n_calls": 59,
-   "het": 49,
-   "hom_alt": 9,
-   "unknown": 1,
-   "het_fraction": 0.8305084745762712
-  },
-  {
-   "isolate": "SRR1544691",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1544691.csq.vcf.gz",
-   "n_calls": 39,
-   "het": 29,
-   "hom_alt": 9,
-   "unknown": 1,
-   "het_fraction": 0.7435897435897436
-  },
-  {
-   "isolate": "SRR1548194",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
-   "n_calls": 74,
-   "het": 61,
-   "hom_alt": 12,
-   "unknown": 1,
-   "het_fraction": 0.8243243243243243
-  },
-  {
-   "isolate": "SRR1548196",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548196.csq.vcf.gz",
-   "n_calls": 75,
-   "het": 53,
-   "hom_alt": 20,
-   "unknown": 2,
-   "het_fraction": 0.7066666666666667
-  },
-  {
-   "isolate": "SRR1548198",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548198.csq.vcf.gz",
-   "n_calls": 76,
-   "het": 43,
-   "hom_alt": 33,
-   "unknown": 0,
-   "het_fraction": 0.5657894736842105
-  },
-  {
-   "isolate": "SRR1548199",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548199.csq.vcf.gz",
-   "n_calls": 76,
-   "het": 43,
-   "hom_alt": 33,
-   "unknown": 0,
-   "het_fraction": 0.5657894736842105
-  },
-  {
-   "isolate": "SRR1548200",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548200.csq.vcf.gz",
-   "n_calls": 76,
-   "het": 43,
-   "hom_alt": 33,
-   "unknown": 0,
-   "het_fraction": 0.5657894736842105
-  },
-  {
-   "isolate": "SRR1548201",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548201.csq.vcf.gz",
-   "n_calls": 76,
-   "het": 44,
-   "hom_alt": 30,
-   "unknown": 2,
-   "het_fraction": 0.5789473684210527
-  },
-  {
-   "isolate": "SRR1548205",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548205.csq.vcf.gz",
-   "n_calls": 77,
-   "het": 43,
-   "hom_alt": 33,
-   "unknown": 1,
-   "het_fraction": 0.5584415584415584
-  },
-  {
-   "isolate": "SRR1548207",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548207.csq.vcf.gz",
-   "n_calls": 76,
-   "het": 42,
-   "hom_alt": 33,
-   "unknown": 1,
-   "het_fraction": 0.5526315789473685
-  },
-  {
-   "isolate": "SRR1548209",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548209.csq.vcf.gz",
-   "n_calls": 75,
-   "het": 42,
-   "hom_alt": 31,
-   "unknown": 2,
-   "het_fraction": 0.56
-  },
-  {
-   "isolate": "SRR1548320",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548320.csq.vcf.gz",
-   "n_calls": 77,
-   "het": 44,
-   "hom_alt": 29,
-   "unknown": 4,
-   "het_fraction": 0.5714285714285714
-  },
-  {
-   "isolate": "SRR1548333",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1548333.csq.vcf.gz",
-   "n_calls": 77,
-   "het": 43,
-   "hom_alt": 34,
-   "unknown": 0,
-   "het_fraction": 0.5584415584415584
-  },
-  {
-   "isolate": "SRR1553997",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1553997.csq.vcf.gz",
-   "n_calls": 79,
-   "het": 44,
-   "hom_alt": 33,
-   "unknown": 2,
-   "het_fraction": 0.5569620253164557
-  },
-  {
-   "isolate": "SRR1554081",
-   "source": "data/validation/kaggle_batch1/vcf/SRR1554081.csq.vcf.gz",
-   "n_calls": 78,
-   "het": 44,
-   "hom_alt": 33,
-   "unknown": 1,
-   "het_fraction": 0.5641025641025641
-  },
-  {
-   "isolate": "SRR1554082",
-   "source": "data/validation/kaggle_repair2/vcf/SRR1554082.csq.vcf.gz",
-   "n_calls": 78,
-   "het": 44,
-   "hom_alt": 34,
-   "unknown": 0,
-   "het_fraction": 0.5641025641025641
-  },
-  {
-   "isolate": "SRR1554083",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
-   "n_calls": 78,
-   "het": 44,
-   "hom_alt": 34,
-   "unknown": 0,
-   "het_fraction": 0.5641025641025641
-  },
-  {
-   "isolate": "SRR1554088",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554088.csq.vcf.gz",
-   "n_calls": 78,
-   "het": 44,
-   "hom_alt": 33,
-   "unknown": 1,
-   "het_fraction": 0.5641025641025641
-  },
-  {
-   "isolate": "SRR1554174",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554174.csq.vcf.gz",
-   "n_calls": 123,
-   "het": 75,
-   "hom_alt": 45,
-   "unknown": 3,
-   "het_fraction": 0.6097560975609756
-  },
-  {
-   "isolate": "SRR1554177",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554177.csq.vcf.gz",
-   "n_calls": 124,
-   "het": 70,
-   "hom_alt": 49,
-   "unknown": 5,
-   "het_fraction": 0.5645161290322581
-  },
-  {
-   "isolate": "SRR1554178",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554178.csq.vcf.gz",
-   "n_calls": 124,
-   "het": 73,
-   "hom_alt": 49,
-   "unknown": 2,
-   "het_fraction": 0.5887096774193549
-  },
-  {
-   "isolate": "SRR1554184",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
-   "n_calls": 95,
-   "het": 62,
-   "hom_alt": 32,
-   "unknown": 1,
-   "het_fraction": 0.6526315789473685
-  },
-  {
-   "isolate": "SRR1554287",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554287.csq.vcf.gz",
-   "n_calls": 90,
-   "het": 54,
-   "hom_alt": 35,
-   "unknown": 1,
-   "het_fraction": 0.6
-  },
-  {
-   "isolate": "SRR1554289",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
-   "n_calls": 89,
-   "het": 50,
-   "hom_alt": 39,
-   "unknown": 0,
-   "het_fraction": 0.5617977528089888
-  },
-  {
-   "isolate": "SRR1554292",
-   "source": "data/validation/kaggle_batch2/vcf/SRR1554292.csq.vcf.gz",
-   "n_calls": 93,
-   "het": 53,
-   "hom_alt": 37,
-   "unknown": 3,
-   "het_fraction": 0.5698924731182796
-  },
-  {
-   "isolate": "SRR1554296",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554296.csq.vcf.gz",
-   "n_calls": 92,
-   "het": 56,
-   "hom_alt": 35,
-   "unknown": 1,
-   "het_fraction": 0.6086956521739131
-  },
-  {
-   "isolate": "SRR1554297",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554297.csq.vcf.gz",
-   "n_calls": 110,
-   "het": 65,
-   "hom_alt": 44,
-   "unknown": 1,
-   "het_fraction": 0.5909090909090909
-  },
-  {
-   "isolate": "SRR1554300",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554300.csq.vcf.gz",
-   "n_calls": 90,
-   "het": 37,
-   "hom_alt": 51,
-   "unknown": 2,
-   "het_fraction": 0.4111111111111111
-  },
-  {
-   "isolate": "SRR1554302",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554302.csq.vcf.gz",
-   "n_calls": 88,
-   "het": 33,
-   "hom_alt": 50,
-   "unknown": 5,
-   "het_fraction": 0.375
-  },
-  {
-   "isolate": "SRR1554304",
-   "source": "data/validation/kaggle_repair2/vcf/SRR1554304.csq.vcf.gz",
-   "n_calls": 104,
-   "het": 79,
-   "hom_alt": 7,
-   "unknown": 18,
-   "het_fraction": 0.7596153846153846
-  },
-  {
-   "isolate": "SRR1554307",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554307.csq.vcf.gz",
-   "n_calls": 110,
-   "het": 57,
-   "hom_alt": 51,
-   "unknown": 2,
-   "het_fraction": 0.5181818181818182
-  },
-  {
-   "isolate": "SRR1554308",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554308.csq.vcf.gz",
-   "n_calls": 86,
-   "het": 29,
-   "hom_alt": 54,
-   "unknown": 3,
-   "het_fraction": 0.3372093023255814
-  },
-  {
-   "isolate": "SRR1554310",
-   "source": "data/validation/kaggle_batch3/vcf/SRR1554310.csq.vcf.gz",
-   "n_calls": 84,
-   "het": 29,
-   "hom_alt": 52,
-   "unknown": 3,
-   "het_fraction": 0.34523809523809523
-  },
-  {
-   "isolate": "SRR33614936",
-   "source": "data/coste2007/vcf/SRR33614936.csq.vcf.gz",
-   "n_calls": 194,
-   "het": 66,
-   "hom_alt": 44,
-   "unknown": 84,
-   "het_fraction": 0.3402061855670103
-  },
-  {
-   "isolate": "SRR33614940",
-   "source": "data/coste2007/vcf/SRR33614940.csq.vcf.gz",
-   "n_calls": 131,
-   "het": 61,
-   "hom_alt": 46,
-   "unknown": 24,
-   "het_fraction": 0.46564885496183206
-  },
-  {
-   "isolate": "SRR33614941",
-   "source": "data/coste2007/vcf/SRR33614941.csq.vcf.gz",
-   "n_calls": 117,
-   "het": 79,
-   "hom_alt": 37,
-   "unknown": 1,
-   "het_fraction": 0.6752136752136753
-  },
-  {
-   "isolate": "SRR33614964",
-   "source": "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
-   "n_calls": 81,
-   "het": 65,
-   "hom_alt": 16,
-   "unknown": 0,
-   "het_fraction": 0.8024691358024691
-  },
-  {
-   "isolate": "SRR33614966",
-   "source": "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
-   "n_calls": 82,
-   "het": 63,
-   "hom_alt": 7,
-   "unknown": 12,
-   "het_fraction": 0.7682926829268293
-  },
-  {
-   "isolate": "SRR33614967",
-   "source": "data/coste2007/vcf/SRR33614967.csq.vcf.gz",
-   "n_calls": 81,
-   "het": 76,
-   "hom_alt": 4,
-   "unknown": 1,
-   "het_fraction": 0.9382716049382716
-  },
-  {
-   "isolate": "SRR33615100",
-   "source": "data/coste2007/vcf/SRR33615100.csq.vcf.gz",
-   "n_calls": 131,
-   "het": 90,
-   "hom_alt": 39,
-   "unknown": 2,
-   "het_fraction": 0.6870229007633588
-  },
-  {
-   "isolate": "SRR33615101",
-   "source": "data/coste2007/vcf/SRR33615101.csq.vcf.gz",
-   "n_calls": 134,
-   "het": 99,
-   "hom_alt": 32,
-   "unknown": 3,
-   "het_fraction": 0.7388059701492538
-  },
-  {
-   "isolate": "SRR33615171",
-   "source": "data/coste2007/vcf/SRR33615171.csq.vcf.gz",
-   "n_calls": 139,
-   "het": 79,
-   "hom_alt": 55,
-   "unknown": 5,
-   "het_fraction": 0.5683453237410072
-  }
- ]
+  "question": "What fraction of resistance-gene variant calls in Candida albicans are heterozygous?",
+  "why": "A presence/absence annotation discards zygosity. This measures how often that discarded information exists.",
+  "n_isolates": 81,
+  "n_failed": 0,
+  "n_resistance_gene_calls": 7141,
+  "n_heterozygous": 4743,
+  "n_genes": 32,
+  "genes": [
+    "ALG7",
+    "AUR1",
+    "CAP1",
+    "CDR1",
+    "CDR2",
+    "CMP1",
+    "CRZ1",
+    "DAL81",
+    "ERG11",
+    "ERG2",
+    "ERG251",
+    "ERG3",
+    "ERG6",
+    "FCY1",
+    "FCY2",
+    "FKS1",
+    "FLO8",
+    "FUR1",
+    "MDR1",
+    "MKC1",
+    "MKK2",
+    "MRR1",
+    "MRR2",
+    "PDR16",
+    "RLM1",
+    "RNR1",
+    "RNR21",
+    "RTA2",
+    "RTA3",
+    "SWI4",
+    "TAC1",
+    "UPC2"
+  ],
+  "isolate_level": {
+    "mean_het_fraction": 0.6861,
+    "median": 0.6526,
+    "sd": 0.1719,
+    "ci95_low": 0.6481,
+    "ci95_high": 0.7241,
+    "min": 0.3372,
+    "max": 0.9625,
+    "unit_of_independence": "isolate"
+  },
+  "pooled_het_fraction_not_used_for_inference": 0.6642,
+  "by_cohort": {
+    "data/batch4": {
+      "n": 4,
+      "mean": 0.8717,
+      "min": 0.6909,
+      "max": 0.9625
+    },
+    "data/matched_substitution": {
+      "n": 26,
+      "mean": 0.7737,
+      "min": 0.4444,
+      "max": 0.9589
+    },
+    "data/mctaggart2020": {
+      "n": 4,
+      "mean": 0.7057,
+      "min": 0.6325,
+      "max": 0.7815
+    },
+    "data/coste2007": {
+      "n": 9,
+      "mean": 0.6649,
+      "min": 0.3402,
+      "max": 0.9383
+    },
+    "data/validation/kaggle_repair2": {
+      "n": 3,
+      "mean": 0.6502,
+      "min": 0.5641,
+      "max": 0.7596
+    },
+    "data/validation/kaggle_batch2": {
+      "n": 11,
+      "mean": 0.6317,
+      "min": 0.557,
+      "max": 0.9012
+    },
+    "data/validation/kaggle_batch1": {
+      "n": 12,
+      "mean": 0.5977,
+      "min": 0.5526,
+      "max": 0.8243
+    },
+    "data/validation/kaggle_batch3": {
+      "n": 12,
+      "mean": 0.591,
+      "min": 0.3372,
+      "max": 0.8833
+    }
+  },
+  "method_validation": "Re-annotating SRR1542425 reproduced the committed artifact exactly: hom_alt 2, het 77, unknown 1, n 80.",
+  "caveats": [
+    "These cohorts were assembled for the buffering analyses, so they over-represent azole-exposed and serially sampled isolates. This is not a random sample of C. albicans.",
+    "C. albicans is constitutively heterozygous (3.2-9.9 het SNPs/kb genome-wide), so a high fraction is expected from the organism's biology. This is NOT enrichment at resistance loci and must not be presented as such.",
+    "data/batch4, the four isolates an earlier draft relied on, is the most heterozygous cohort of the eight at 87.2%. The four-isolate figure was not representative."
+  ],
+  "rows": [
+    {
+      "isolate": "SRR11235415",
+      "source": "data/mctaggart2020/vcf/SRR11235415.csq.vcf.gz",
+      "n_calls": 115,
+      "het": 73,
+      "hom_alt": 40,
+      "unknown": 2,
+      "het_fraction": 0.6347826086956522
+    },
+    {
+      "isolate": "SRR11235420",
+      "source": "data/mctaggart2020/vcf/SRR11235420.csq.vcf.gz",
+      "n_calls": 117,
+      "het": 74,
+      "hom_alt": 39,
+      "unknown": 4,
+      "het_fraction": 0.6324786324786325
+    },
+    {
+      "isolate": "SRR11235431",
+      "source": "data/mctaggart2020/vcf/SRR11235431.csq.vcf.gz",
+      "n_calls": 119,
+      "het": 93,
+      "hom_alt": 23,
+      "unknown": 3,
+      "het_fraction": 0.7815126050420168
+    },
+    {
+      "isolate": "SRR11235432",
+      "source": "data/mctaggart2020/vcf/SRR11235432.csq.vcf.gz",
+      "n_calls": 124,
+      "het": 96,
+      "hom_alt": 23,
+      "unknown": 5,
+      "het_fraction": 0.7741935483870968
+    },
+    {
+      "isolate": "SRR11347407",
+      "source": "data/matched_substitution/vcf/SRR11347407.csq.vcf.gz",
+      "n_calls": 101,
+      "het": 52,
+      "hom_alt": 47,
+      "unknown": 2,
+      "het_fraction": 0.5148514851485149
+    },
+    {
+      "isolate": "SRR11347408",
+      "source": "data/matched_substitution/vcf/SRR11347408.csq.vcf.gz",
+      "n_calls": 103,
+      "het": 51,
+      "hom_alt": 46,
+      "unknown": 6,
+      "het_fraction": 0.49514563106796117
+    },
+    {
+      "isolate": "SRR11347409",
+      "source": "data/matched_substitution/vcf/SRR11347409.csq.vcf.gz",
+      "n_calls": 100,
+      "het": 52,
+      "hom_alt": 47,
+      "unknown": 1,
+      "het_fraction": 0.52
+    },
+    {
+      "isolate": "SRR11347413",
+      "source": "data/matched_substitution/vcf/SRR11347413.csq.vcf.gz",
+      "n_calls": 119,
+      "het": 70,
+      "hom_alt": 46,
+      "unknown": 3,
+      "het_fraction": 0.5882352941176471
+    },
+    {
+      "isolate": "SRR12130697",
+      "source": "data/matched_substitution/vcf/SRR12130697.csq.vcf.gz",
+      "n_calls": 99,
+      "het": 44,
+      "hom_alt": 54,
+      "unknown": 1,
+      "het_fraction": 0.4444444444444444
+    },
+    {
+      "isolate": "SRR12969466",
+      "source": "data/matched_substitution/vcf/SRR12969466.csq.vcf.gz",
+      "n_calls": 80,
+      "het": 72,
+      "hom_alt": 8,
+      "unknown": 0,
+      "het_fraction": 0.9
+    },
+    {
+      "isolate": "SRR12969469",
+      "source": "data/matched_substitution/vcf/SRR12969469.csq.vcf.gz",
+      "n_calls": 118,
+      "het": 58,
+      "hom_alt": 59,
+      "unknown": 1,
+      "het_fraction": 0.4915254237288136
+    },
+    {
+      "isolate": "SRR12969475",
+      "source": "data/matched_substitution/vcf/SRR12969475.csq.vcf.gz",
+      "n_calls": 121,
+      "het": 70,
+      "hom_alt": 50,
+      "unknown": 1,
+      "het_fraction": 0.5785123966942148
+    },
+    {
+      "isolate": "SRR12969476",
+      "source": "data/matched_substitution/vcf/SRR12969476.csq.vcf.gz",
+      "n_calls": 64,
+      "het": 43,
+      "hom_alt": 21,
+      "unknown": 0,
+      "het_fraction": 0.671875
+    },
+    {
+      "isolate": "SRR12969478",
+      "source": "data/matched_substitution/vcf/SRR12969478.csq.vcf.gz",
+      "n_calls": 86,
+      "het": 65,
+      "hom_alt": 20,
+      "unknown": 1,
+      "het_fraction": 0.7558139534883721
+    },
+    {
+      "isolate": "SRR13587587",
+      "source": "data/matched_substitution/vcf/SRR13587587.csq.vcf.gz",
+      "n_calls": 70,
+      "het": 60,
+      "hom_alt": 10,
+      "unknown": 0,
+      "het_fraction": 0.8571428571428571
+    },
+    {
+      "isolate": "SRR13587591",
+      "source": "data/matched_substitution/vcf/SRR13587591.csq.vcf.gz",
+      "n_calls": 73,
+      "het": 69,
+      "hom_alt": 4,
+      "unknown": 0,
+      "het_fraction": 0.9452054794520548
+    },
+    {
+      "isolate": "SRR13587609",
+      "source": "data/matched_substitution/vcf/SRR13587609.csq.vcf.gz",
+      "n_calls": 72,
+      "het": 57,
+      "hom_alt": 14,
+      "unknown": 1,
+      "het_fraction": 0.7916666666666666
+    },
+    {
+      "isolate": "SRR13587615",
+      "source": "data/matched_substitution/vcf/SRR13587615.csq.vcf.gz",
+      "n_calls": 73,
+      "het": 70,
+      "hom_alt": 3,
+      "unknown": 0,
+      "het_fraction": 0.958904109589041
+    },
+    {
+      "isolate": "SRR13587617",
+      "source": "data/matched_substitution/vcf/SRR13587617.csq.vcf.gz",
+      "n_calls": 73,
+      "het": 69,
+      "hom_alt": 3,
+      "unknown": 1,
+      "het_fraction": 0.9452054794520548
+    },
+    {
+      "isolate": "SRR13587623",
+      "source": "data/matched_substitution/vcf/SRR13587623.csq.vcf.gz",
+      "n_calls": 75,
+      "het": 59,
+      "hom_alt": 16,
+      "unknown": 0,
+      "het_fraction": 0.7866666666666666
+    },
+    {
+      "isolate": "SRR13587668",
+      "source": "data/matched_substitution/vcf/SRR13587668.csq.vcf.gz",
+      "n_calls": 71,
+      "het": 68,
+      "hom_alt": 3,
+      "unknown": 0,
+      "het_fraction": 0.9577464788732394
+    },
+    {
+      "isolate": "SRR13587728",
+      "source": "data/matched_substitution/vcf/SRR13587728.csq.vcf.gz",
+      "n_calls": 71,
+      "het": 52,
+      "hom_alt": 18,
+      "unknown": 1,
+      "het_fraction": 0.7323943661971831
+    },
+    {
+      "isolate": "SRR13587756",
+      "source": "data/matched_substitution/vcf/SRR13587756.csq.vcf.gz",
+      "n_calls": 74,
+      "het": 64,
+      "hom_alt": 10,
+      "unknown": 0,
+      "het_fraction": 0.8648648648648649
+    },
+    {
+      "isolate": "SRR13587758",
+      "source": "data/matched_substitution/vcf/SRR13587758.csq.vcf.gz",
+      "n_calls": 68,
+      "het": 63,
+      "hom_alt": 3,
+      "unknown": 2,
+      "het_fraction": 0.9264705882352942
+    },
+    {
+      "isolate": "SRR13587791",
+      "source": "data/matched_substitution/vcf/SRR13587791.csq.vcf.gz",
+      "n_calls": 71,
+      "het": 66,
+      "hom_alt": 4,
+      "unknown": 1,
+      "het_fraction": 0.9295774647887324
+    },
+    {
+      "isolate": "SRR13587793",
+      "source": "data/matched_substitution/vcf/SRR13587793.csq.vcf.gz",
+      "n_calls": 75,
+      "het": 61,
+      "hom_alt": 14,
+      "unknown": 0,
+      "het_fraction": 0.8133333333333334
+    },
+    {
+      "isolate": "SRR13587848",
+      "source": "data/matched_substitution/vcf/SRR13587848.csq.vcf.gz",
+      "n_calls": 70,
+      "het": 65,
+      "hom_alt": 4,
+      "unknown": 1,
+      "het_fraction": 0.9285714285714286
+    },
+    {
+      "isolate": "SRR13587870",
+      "source": "data/matched_substitution/vcf/SRR13587870.csq.vcf.gz",
+      "n_calls": 73,
+      "het": 69,
+      "hom_alt": 4,
+      "unknown": 0,
+      "het_fraction": 0.9452054794520548
+    },
+    {
+      "isolate": "SRR13587873",
+      "source": "data/matched_substitution/vcf/SRR13587873.csq.vcf.gz",
+      "n_calls": 69,
+      "het": 66,
+      "hom_alt": 3,
+      "unknown": 0,
+      "het_fraction": 0.9565217391304348
+    },
+    {
+      "isolate": "SRR13587889",
+      "source": "data/matched_substitution/vcf/SRR13587889.csq.vcf.gz",
+      "n_calls": 71,
+      "het": 58,
+      "hom_alt": 13,
+      "unknown": 0,
+      "het_fraction": 0.8169014084507042
+    },
+    {
+      "isolate": "SRR1542419",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1542419.csq.vcf.gz",
+      "n_calls": 81,
+      "het": 73,
+      "hom_alt": 7,
+      "unknown": 1,
+      "het_fraction": 0.9012345679012346
+    },
+    {
+      "isolate": "SRR1542425",
+      "source": "data/batch4/vcf/SRR1542425.csq.vcf.gz",
+      "n_calls": 80,
+      "het": 77,
+      "hom_alt": 2,
+      "unknown": 1,
+      "het_fraction": 0.9625
+    },
+    {
+      "isolate": "SRR1542939",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1542939.csq.vcf.gz",
+      "n_calls": 66,
+      "het": 56,
+      "hom_alt": 10,
+      "unknown": 0,
+      "het_fraction": 0.8484848484848485
+    },
+    {
+      "isolate": "SRR1544065",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1544065.csq.vcf.gz",
+      "n_calls": 81,
+      "het": 66,
+      "hom_alt": 15,
+      "unknown": 0,
+      "het_fraction": 0.8148148148148148
+    },
+    {
+      "isolate": "SRR1544076",
+      "source": "data/validation/kaggle_repair2/vcf/SRR1544076.csq.vcf.gz",
+      "n_calls": 67,
+      "het": 42,
+      "hom_alt": 17,
+      "unknown": 8,
+      "het_fraction": 0.6268656716417911
+    },
+    {
+      "isolate": "SRR1544598",
+      "source": "data/batch4/vcf/SRR1544598.csq.vcf.gz",
+      "n_calls": 60,
+      "het": 55,
+      "hom_alt": 5,
+      "unknown": 0,
+      "het_fraction": 0.9166666666666666
+    },
+    {
+      "isolate": "SRR1544616",
+      "source": "data/batch4/vcf/SRR1544616.csq.vcf.gz",
+      "n_calls": 60,
+      "het": 55,
+      "hom_alt": 5,
+      "unknown": 0,
+      "het_fraction": 0.9166666666666666
+    },
+    {
+      "isolate": "SRR1544621",
+      "source": "data/batch4/vcf/SRR1544621.csq.vcf.gz",
+      "n_calls": 55,
+      "het": 38,
+      "hom_alt": 16,
+      "unknown": 1,
+      "het_fraction": 0.6909090909090909
+    },
+    {
+      "isolate": "SRR1544628",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1544628.csq.vcf.gz",
+      "n_calls": 60,
+      "het": 53,
+      "hom_alt": 6,
+      "unknown": 1,
+      "het_fraction": 0.8833333333333333
+    },
+    {
+      "isolate": "SRR1544681",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1544681.csq.vcf.gz",
+      "n_calls": 59,
+      "het": 49,
+      "hom_alt": 9,
+      "unknown": 1,
+      "het_fraction": 0.8305084745762712
+    },
+    {
+      "isolate": "SRR1544691",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1544691.csq.vcf.gz",
+      "n_calls": 39,
+      "het": 29,
+      "hom_alt": 9,
+      "unknown": 1,
+      "het_fraction": 0.7435897435897436
+    },
+    {
+      "isolate": "SRR1548194",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548194.csq.vcf.gz",
+      "n_calls": 74,
+      "het": 61,
+      "hom_alt": 12,
+      "unknown": 1,
+      "het_fraction": 0.8243243243243243
+    },
+    {
+      "isolate": "SRR1548196",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548196.csq.vcf.gz",
+      "n_calls": 75,
+      "het": 53,
+      "hom_alt": 20,
+      "unknown": 2,
+      "het_fraction": 0.7066666666666667
+    },
+    {
+      "isolate": "SRR1548198",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548198.csq.vcf.gz",
+      "n_calls": 76,
+      "het": 43,
+      "hom_alt": 33,
+      "unknown": 0,
+      "het_fraction": 0.5657894736842105
+    },
+    {
+      "isolate": "SRR1548199",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548199.csq.vcf.gz",
+      "n_calls": 76,
+      "het": 43,
+      "hom_alt": 33,
+      "unknown": 0,
+      "het_fraction": 0.5657894736842105
+    },
+    {
+      "isolate": "SRR1548200",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548200.csq.vcf.gz",
+      "n_calls": 76,
+      "het": 43,
+      "hom_alt": 33,
+      "unknown": 0,
+      "het_fraction": 0.5657894736842105
+    },
+    {
+      "isolate": "SRR1548201",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548201.csq.vcf.gz",
+      "n_calls": 76,
+      "het": 44,
+      "hom_alt": 30,
+      "unknown": 2,
+      "het_fraction": 0.5789473684210527
+    },
+    {
+      "isolate": "SRR1548205",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548205.csq.vcf.gz",
+      "n_calls": 77,
+      "het": 43,
+      "hom_alt": 33,
+      "unknown": 1,
+      "het_fraction": 0.5584415584415584
+    },
+    {
+      "isolate": "SRR1548207",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548207.csq.vcf.gz",
+      "n_calls": 76,
+      "het": 42,
+      "hom_alt": 33,
+      "unknown": 1,
+      "het_fraction": 0.5526315789473685
+    },
+    {
+      "isolate": "SRR1548209",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548209.csq.vcf.gz",
+      "n_calls": 75,
+      "het": 42,
+      "hom_alt": 31,
+      "unknown": 2,
+      "het_fraction": 0.56
+    },
+    {
+      "isolate": "SRR1548320",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548320.csq.vcf.gz",
+      "n_calls": 77,
+      "het": 44,
+      "hom_alt": 29,
+      "unknown": 4,
+      "het_fraction": 0.5714285714285714
+    },
+    {
+      "isolate": "SRR1548333",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1548333.csq.vcf.gz",
+      "n_calls": 77,
+      "het": 43,
+      "hom_alt": 34,
+      "unknown": 0,
+      "het_fraction": 0.5584415584415584
+    },
+    {
+      "isolate": "SRR1553997",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1553997.csq.vcf.gz",
+      "n_calls": 79,
+      "het": 44,
+      "hom_alt": 33,
+      "unknown": 2,
+      "het_fraction": 0.5569620253164557
+    },
+    {
+      "isolate": "SRR1554081",
+      "source": "data/validation/kaggle_batch1/vcf/SRR1554081.csq.vcf.gz",
+      "n_calls": 78,
+      "het": 44,
+      "hom_alt": 33,
+      "unknown": 1,
+      "het_fraction": 0.5641025641025641
+    },
+    {
+      "isolate": "SRR1554082",
+      "source": "data/validation/kaggle_repair2/vcf/SRR1554082.csq.vcf.gz",
+      "n_calls": 78,
+      "het": 44,
+      "hom_alt": 34,
+      "unknown": 0,
+      "het_fraction": 0.5641025641025641
+    },
+    {
+      "isolate": "SRR1554083",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554083.csq.vcf.gz",
+      "n_calls": 78,
+      "het": 44,
+      "hom_alt": 34,
+      "unknown": 0,
+      "het_fraction": 0.5641025641025641
+    },
+    {
+      "isolate": "SRR1554088",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554088.csq.vcf.gz",
+      "n_calls": 78,
+      "het": 44,
+      "hom_alt": 33,
+      "unknown": 1,
+      "het_fraction": 0.5641025641025641
+    },
+    {
+      "isolate": "SRR1554174",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554174.csq.vcf.gz",
+      "n_calls": 123,
+      "het": 75,
+      "hom_alt": 45,
+      "unknown": 3,
+      "het_fraction": 0.6097560975609756
+    },
+    {
+      "isolate": "SRR1554177",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554177.csq.vcf.gz",
+      "n_calls": 124,
+      "het": 70,
+      "hom_alt": 49,
+      "unknown": 5,
+      "het_fraction": 0.5645161290322581
+    },
+    {
+      "isolate": "SRR1554178",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554178.csq.vcf.gz",
+      "n_calls": 124,
+      "het": 73,
+      "hom_alt": 49,
+      "unknown": 2,
+      "het_fraction": 0.5887096774193549
+    },
+    {
+      "isolate": "SRR1554184",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554184.csq.vcf.gz",
+      "n_calls": 95,
+      "het": 62,
+      "hom_alt": 32,
+      "unknown": 1,
+      "het_fraction": 0.6526315789473685
+    },
+    {
+      "isolate": "SRR1554287",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554287.csq.vcf.gz",
+      "n_calls": 90,
+      "het": 54,
+      "hom_alt": 35,
+      "unknown": 1,
+      "het_fraction": 0.6
+    },
+    {
+      "isolate": "SRR1554289",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554289.csq.vcf.gz",
+      "n_calls": 89,
+      "het": 50,
+      "hom_alt": 39,
+      "unknown": 0,
+      "het_fraction": 0.5617977528089888
+    },
+    {
+      "isolate": "SRR1554292",
+      "source": "data/validation/kaggle_batch2/vcf/SRR1554292.csq.vcf.gz",
+      "n_calls": 93,
+      "het": 53,
+      "hom_alt": 37,
+      "unknown": 3,
+      "het_fraction": 0.5698924731182796
+    },
+    {
+      "isolate": "SRR1554296",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554296.csq.vcf.gz",
+      "n_calls": 92,
+      "het": 56,
+      "hom_alt": 35,
+      "unknown": 1,
+      "het_fraction": 0.6086956521739131
+    },
+    {
+      "isolate": "SRR1554297",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554297.csq.vcf.gz",
+      "n_calls": 110,
+      "het": 65,
+      "hom_alt": 44,
+      "unknown": 1,
+      "het_fraction": 0.5909090909090909
+    },
+    {
+      "isolate": "SRR1554300",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554300.csq.vcf.gz",
+      "n_calls": 90,
+      "het": 37,
+      "hom_alt": 51,
+      "unknown": 2,
+      "het_fraction": 0.4111111111111111
+    },
+    {
+      "isolate": "SRR1554302",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554302.csq.vcf.gz",
+      "n_calls": 88,
+      "het": 33,
+      "hom_alt": 50,
+      "unknown": 5,
+      "het_fraction": 0.375
+    },
+    {
+      "isolate": "SRR1554304",
+      "source": "data/validation/kaggle_repair2/vcf/SRR1554304.csq.vcf.gz",
+      "n_calls": 104,
+      "het": 79,
+      "hom_alt": 7,
+      "unknown": 18,
+      "het_fraction": 0.7596153846153846
+    },
+    {
+      "isolate": "SRR1554307",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554307.csq.vcf.gz",
+      "n_calls": 110,
+      "het": 57,
+      "hom_alt": 51,
+      "unknown": 2,
+      "het_fraction": 0.5181818181818182
+    },
+    {
+      "isolate": "SRR1554308",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554308.csq.vcf.gz",
+      "n_calls": 86,
+      "het": 29,
+      "hom_alt": 54,
+      "unknown": 3,
+      "het_fraction": 0.3372093023255814
+    },
+    {
+      "isolate": "SRR1554310",
+      "source": "data/validation/kaggle_batch3/vcf/SRR1554310.csq.vcf.gz",
+      "n_calls": 84,
+      "het": 29,
+      "hom_alt": 52,
+      "unknown": 3,
+      "het_fraction": 0.34523809523809523
+    },
+    {
+      "isolate": "SRR33614936",
+      "source": "data/coste2007/vcf/SRR33614936.csq.vcf.gz",
+      "n_calls": 194,
+      "het": 66,
+      "hom_alt": 44,
+      "unknown": 84,
+      "het_fraction": 0.3402061855670103
+    },
+    {
+      "isolate": "SRR33614940",
+      "source": "data/coste2007/vcf/SRR33614940.csq.vcf.gz",
+      "n_calls": 131,
+      "het": 61,
+      "hom_alt": 46,
+      "unknown": 24,
+      "het_fraction": 0.46564885496183206
+    },
+    {
+      "isolate": "SRR33614941",
+      "source": "data/coste2007/vcf/SRR33614941.csq.vcf.gz",
+      "n_calls": 117,
+      "het": 79,
+      "hom_alt": 37,
+      "unknown": 1,
+      "het_fraction": 0.6752136752136753
+    },
+    {
+      "isolate": "SRR33614964",
+      "source": "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
+      "n_calls": 81,
+      "het": 65,
+      "hom_alt": 16,
+      "unknown": 0,
+      "het_fraction": 0.8024691358024691
+    },
+    {
+      "isolate": "SRR33614966",
+      "source": "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
+      "n_calls": 82,
+      "het": 63,
+      "hom_alt": 7,
+      "unknown": 12,
+      "het_fraction": 0.7682926829268293
+    },
+    {
+      "isolate": "SRR33614967",
+      "source": "data/coste2007/vcf/SRR33614967.csq.vcf.gz",
+      "n_calls": 81,
+      "het": 76,
+      "hom_alt": 4,
+      "unknown": 1,
+      "het_fraction": 0.9382716049382716
+    },
+    {
+      "isolate": "SRR33615100",
+      "source": "data/coste2007/vcf/SRR33615100.csq.vcf.gz",
+      "n_calls": 131,
+      "het": 90,
+      "hom_alt": 39,
+      "unknown": 2,
+      "het_fraction": 0.6870229007633588
+    },
+    {
+      "isolate": "SRR33615101",
+      "source": "data/coste2007/vcf/SRR33615101.csq.vcf.gz",
+      "n_calls": 134,
+      "het": 99,
+      "hom_alt": 32,
+      "unknown": 3,
+      "het_fraction": 0.7388059701492538
+    },
+    {
+      "isolate": "SRR33615171",
+      "source": "data/coste2007/vcf/SRR33615171.csq.vcf.gz",
+      "n_calls": 139,
+      "het": 79,
+      "hom_alt": 55,
+      "unknown": 5,
+      "het_fraction": 0.5683453237410072
+    }
+  ]
 }
