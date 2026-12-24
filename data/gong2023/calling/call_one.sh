@@ -62,10 +62,19 @@ done
 for u in $URLS; do
   base="$(basename "$u")"
   dst="$W/$base"
+  # "|| true" is load-bearing. Under set -e a curl that exits non-zero --
+  # 18 (CURLE_PARTIAL_FILE) is routine on this link -- aborts the script at
+  # this line, so iterations 2 and 3 never run and the retry loop is
+  # decorative. SRR13587668 died that way after fetching 1.4 GB. The loop
+  # must own the retry decision, and gzip -t is what judges the result.
   for try in 1 2 3; do
     if [ -s "$dst" ] && gzip -t "$dst" 2>/dev/null; then break; fi
     rm -f "$dst"
-    curl -sL --max-time 3600 --retry 4 --retry-all-errors -o "$dst" "ftp://$u"
+    curl -sL --max-time 3600 --retry 4 --retry-all-errors --retry-delay 10 \
+      -C - -o "$dst" "ftp://$u" || true
+    [ -s "$dst" ] && gzip -t "$dst" 2>/dev/null && break
+    echo "[$RUN]    attempt $try for $base incomplete, retrying"
+    sleep $((try * 15))
   done
   gzip -t "$dst" 2>/dev/null || { echo "[$RUN] FAILED: $base corrupt after 3 tries"; exit 1; }
   echo "[$RUN]    $base -> $(du -h "$dst" | cut -f1)"

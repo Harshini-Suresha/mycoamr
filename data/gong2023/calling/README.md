@@ -154,3 +154,50 @@ rule is evaluated on.
 Each guard was checked against known data before the relaunch: the good pilot
 (1587 sites, 13,459,802 mapped reads) passes all three, and a synthetic
 header-only VCF is correctly rejected while still passing `[ -s ]`.
+
+## The retry loop was decorative
+
+`SRR13587668` failed with `rc=18` after fetching 1.4 GB. Curl's 18 is
+`CURLE_PARTIAL_FILE` — "transfer closed with outstanding read data
+remaining" — which is routine on this link, and the download loop was written
+to retry three times for exactly that reason.
+
+It never retried. Under `set -euo pipefail` a non-zero `curl` **aborts the
+script at the curl line**, so iterations 2 and 3 never run. The loop looked
+like a retry and was a single attempt.
+
+```bash
+for try in 1 2 3; do
+  ...
+  curl ... -o "$dst" "ftp://$u"      # exits 18 -> set -e kills the script here
+done
+```
+
+`|| true` is now load-bearing: the loop owns the retry decision and `gzip -t`
+judges the result. `-C -` was added so a broken transfer resumes rather than
+restarting from zero, and the delay between attempts backs off.
+
+Demonstrated rather than assumed: a three-iteration loop whose body runs
+`false || true` prints all three iterations, and the same loop running bare
+`false` exits 1 having printed none.
+
+## Measured, not guessed: ENA throttles per connection
+
+Two workers held ~3 MB/s. One extra connection opened to an unrelated
+accession took its own ~3 MB/s, so the ceiling is per connection and not the
+link. Five workers give ~6 MB/s aggregate — better, though not five times
+better, so something else is shared.
+
+Five workers at ~1.7 GB peak each is ~8.5 GB against 16 GB free.
+
+## The speedup that was declined
+
+Only the first 7,000,000 read pairs are used, and the median isolate carries
+2.22 Gbase against the cap's ~2.1 Gbase, so the cap barely binds: almost the
+whole file is fetched regardless. Halving it would roughly halve the runtime
+and still leave about 70x coverage.
+
+It was not done. The pilot was already called at 7M pairs, so lowering the cap
+now would leave one isolate systematically deeper than the other 47, and depth
+feeds directly into the zygosity posterior. A cohort whose depth depends on
+when each isolate happened to be called is not worth the hours saved.
