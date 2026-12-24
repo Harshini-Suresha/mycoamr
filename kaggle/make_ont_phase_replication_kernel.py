@@ -230,7 +230,7 @@ sh("head -3 /tmp/measure_trans_prior.py")
 # measures this repository's behaviour must install this repository.
 MYCOAMR_REF = "52aa2b9f87047322a14539ed4feeddf0e83e93d7"
 sh(f"{CR} pip install --quiet pysam 'mycoamr @ git+https://github.com/Harshini-Suresha/mycoamr@{MYCOAMR_REF}' 2>&1 | tail -3", timeout=3600)
-sh(f"{CR} python -c "import mycoamr.zygosity.calibrate as c; print('calibrate module present:', c.__name__)"")
+sh(f'{CR} python -c "import mycoamr.zygosity.calibrate as c; print(c.__name__)"')
 sh(f'{CR} python -c "import mycoamr, pysam; print(mycoamr.__version__, pysam.__version__)"')
 
 out_json = WORK / f"trans_prior_{ONT}.json"

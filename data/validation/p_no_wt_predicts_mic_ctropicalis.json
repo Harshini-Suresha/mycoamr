@@ -1,0 +1,39 @@
+{
+  "plan": "ANALYSIS_PLAN.md v1.18",
+  "plan_sha256": "547688518184d309636e561d89ce2643d12e440cb17735ec9ed06eda8286c6c5",
+  "exclude_censored": false,
+  "cohorts": {
+    "ctropicalis_primary_national_survey": {
+      "n_input": 50,
+      "n_used": 50,
+      "exclude_censored": false,
+      "status": "evaluated",
+      "primary_binary_plus_p_no_wt": {
+        "n": 50,
+        "coef_extra": 2.10344448749168,
+        "coef_extra_ci95": [
+          0.0,
+          2.857142857142858
+        ],
+        "delta_aic_full_minus_reduced": -0.264716630622571,
+        "freedman_lane_p": 0.10188981101889812,
+        "loio_rmse_reduced": 1.199295928031224,
+        "loio_rmse_full": 1.0875599925267483
+      },
+      "secondary_af_plus_p_no_wt": {
+        "n": 50,
+        "coef_extra": 1.000590867567807,
+        "coef_extra_ci95": [
+          0.0,
+          2.8673469387755097
+        ],
+        "delta_aic_full_minus_reduced": 1.5754198277235272,
+        "freedman_lane_p": 0.47135286471352866,
+        "loio_rmse_reduced": 1.0816774802518063,
+        "loio_rmse_full": 1.1075563243787205
+      },
+      "primary_positive_rule": false,
+      "primary_freedman_lane_p_holm": 0.10188981101889812
+    }
+  }
+}

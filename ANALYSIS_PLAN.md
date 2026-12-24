@@ -2869,3 +2869,69 @@ Wheel builds are unaffected, which is why the release and the CI
 clean-clone job never caught it. Recorded, not yet fixed -- it is a packaging
 bug independent of today's work, and the fix (track the indexes, or drop the
 symlinks) wants its own change rather than riding along with a kernel repush.
+
+### 2026-12-24 — the registered C. tropicalis primary arm ran, and is also null
+
+v1.18 registered two cohorts and only the albicans one had ever been
+evaluated. The *C. tropicalis* national-survey frame -- v1.18's **primary** --
+was never run, having been "not evaluable" while its VCFs were unintegrated.
+Those preconditions are now met: 80 cohort VCFs are on disk,
+`examples/atlas_provenance.py --check` reports 18 claims and 43 artifacts with
+no gaps, and the Keighley 2022 MIC table carries 83 isolates with censoring
+flags and survey frames.
+
+`examples/build_p_no_wt_input.py --frame national_survey` built 50 isolates and
+18 call rows. The frozen script was then run unmodified, and it records this
+plan's SHA-256 in its output.
+
+**Result (n = 50), against the decision rule fixed in v1.18:**
+
+| criterion | rule | observed | met |
+|---|---|---|---|
+| Freedman-Lane p | < 0.05 | **0.102** | no |
+| bootstrap CI for the coefficient | excludes 0 | **[0.000, 2.857]** | no |
+| delta-AIC (full - reduced) | < -2 | **-0.26** | no |
+| LOIO CV RMSE | -- | 1.199 -> **1.088** | n/a |
+
+`primary_positive_rule: False`. The secondary comparison against summed allele
+fraction was null as well: p = 0.471, delta-AIC +1.58, RMSE 1.082 -> 1.108.
+
+**So both registered arms are now null, and v1.18's registered null branch is
+what the manuscript reports.** No threshold was moved and no predictor was
+redefined after seeing this; the rule above is the one frozen in v1.18.
+
+**But the two arms fail differently, and that distinction is the finding.** On
+albicans the increment was wrong-signed by AIC (+1.24) and *cost* out-of-sample
+accuracy (RMSE 2.1430 -> 2.1447). Here the point estimate is positive, AIC
+moves the right way, and leave-one-isolate-out RMSE **improves by 9.3%**
+(1.199 -> 1.088). The result still misses every pre-committed bar, and it must
+be reported as a null -- but it is a null that points the same way the model
+does, rather than against it.
+
+**The honest reason it misses is power, and it was already quantified.**
+`data/validation/p_no_wt_power_sensitivity.json` records, for the albicans arm,
+`r2_of_p_no_wt_on_binary = 0.886`, Pearson 0.941 and a variance inflation
+factor of 8.76: `p_no_wt` is very nearly a rescaling of the zygosity-blind
+count, because the mean absolute difference in copies is 0.080. The minimum
+detectable effect at 80% power was 4.42 against an observed 1.26 -- the
+3.5-fold underpowering already recorded in the paper. The tropicalis frame has
+the same problem from the other direction: **only 2 of its 50 isolates carry a
+matched resistance call at all**, so 48 rows sit at zero on both predictors and
+two isolates carry the entire increment.
+
+That is a cohort limitation, not a model result. Testing whether zygosity
+improves MIC prediction needs isolates that actually differ in zygosity at
+resistance sites, and neither available cohort supplies them in quantity. That
+is the thing to say in the paper, and the thing a future cohort would have to
+fix. Nothing here licenses re-running either arm on a different frame.
+
+**Kernel syntax error, mine.** The PacBio repush died in 8 minutes on
+`SyntaxError`. My own patch had written
+`sh(f"{CR} python -c "import ... print('...', c.__name__)"")` -- nested
+unescaped double quotes, because the `\"` in the patching heredoc collapsed to
+a bare quote. I had "verified" the rebuilt kernel by checking that expected
+substrings were present, which they were. Substring presence is not syntax:
+the MIC kernels earlier the same day were checked with `ast.parse` and that
+check would have caught this in a second. The kernel now parses under
+`ast.parse` before any push, and that is the check that belongs in every
+kernel build.
