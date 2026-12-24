@@ -1,13 +1,7 @@
 #!/bin/bash
-# Call one CHIF-NET isolate for plan v1.24 and keep only the small outputs.
+# Call one CHIF-NET isolate for plan v1.24, keeping only the small outputs.
 #
 #   call_one.sh <RUN> <VDIR>
-#
-# Streams: fetch FASTQ -> cap at 7M pairs (the Scott protocol's uniform cap,
-# so heterozygous-site density is not a measure of sequencing effort) ->
-# bwa mem -> sort -> index -> per-chromosome depth + an all-sites ERG11
-# pileup -> delete reads and BAM. Peak disk about 5 GB, nothing retained
-# above ~2 MB.
 #
 # ERG11 is NC_032093.1:148115-149701 (chromosome 5, minus strand). The
 # pileup keeps ALL sites in the gene, not just variants, so a codon that is
@@ -17,14 +11,14 @@ RUN="${1:?usage: call_one.sh <RUN> <VDIR>}"
 V="${2:?usage: call_one.sh <RUN> <VDIR>}"
 REF="$V/work/ref/calb.fa"
 ERG11="NC_032093.1:148115-149701"
+CAP=7000000
 OUT="$V/out"; W="$V/work/$RUN"
 mkdir -p "$OUT" "$W"
 
 [ -s "$OUT/$RUN.erg11.vcf.gz" ] && { echo "[$RUN] already done, skipping"; exit 0; }
 
-# disk guard: refuse to start a run with under 7 GB free
 AVAIL=$(df -k / | tail -1 | awk '{print int($4/1048576)}')
-[ "$AVAIL" -lt 7 ] && { echo "[$RUN] ABORT: only ${AVAIL}GB free, need 7GB"; exit 9; }
+[ "$AVAIL" -lt 4 ] && { echo "[$RUN] ABORT: only ${AVAIL}GB free, need 4GB"; exit 9; }
 
 echo "[$RUN] $(date +%H:%M:%S) resolving FASTQ URLs"
 URLS=""
@@ -37,28 +31,44 @@ for a in 1 2 3 4 5 6; do
 done
 [ -n "$URLS" ] || { echo "[$RUN] FAILED: no FASTQ URLs after 6 attempts"; exit 1; }
 
+# Stream the cap rather than download whole files and discard most of them.
+# Only the first 7,000,000 read pairs are ever used, so curl is piped through
+# head and stopped by SIGPIPE once those have arrived: on the pilot that is
+# ~530 MB of a 1.6 GB file, avoiding roughly 65% of the transfer and of the
+# peak disk. The reads taken are the same ones the non-streaming version
+# kept -- the first 7M pairs in file order, as examples/make_real_vcf.sh
+# does -- so this is a transfer optimisation, not a change of sample.
+#
+# A truncated .gz would otherwise be accepted by "[ -s ]" and yield a quietly
+# shallow BAM, so each capped file is verified with gzip -t and refetched up
+# to three times. That is not hypothetical: an orphaned curl outlived its
+# killed parent here and left exactly such a partial.
+L=$((CAP * 4))
 for u in $URLS; do
-  f="$W/$(basename "$u")"
-  [ -s "$f" ] || curl -sL --max-time 2400 --retry 3 --retry-all-errors "ftp://$u" -o "$f"
+  base="$(basename "$u")"
+  case "$base" in
+    *_2.fastq.gz) dst="$W/${RUN}_2.cap.fastq.gz" ;;
+    *)            dst="$W/${RUN}_1.cap.fastq.gz" ;;
+  esac
+  for try in 1 2 3; do
+    if [ -s "$dst" ] && gzip -t "$dst" 2>/dev/null; then break; fi
+    rm -f "$dst"
+    set +o pipefail
+    curl -sL --max-time 2400 --retry 3 --retry-all-errors "ftp://$u" \
+      | gunzip -c 2>/dev/null | head -n $L | gzip > "$dst"
+    set -o pipefail
+  done
+  gzip -t "$dst" 2>/dev/null || { echo "[$RUN] FAILED: $base corrupt after 3 tries"; exit 1; }
+  echo "[$RUN]    $base -> $(du -h "$dst" | cut -f1)"
 done
-echo "[$RUN] fetched $(du -sh "$W" | cut -f1)"
 
-CAP=7000000; L=$((CAP * 4))
-for m in 1 2; do
-  src="$W/${RUN}_${m}.fastq.gz"; dst="$W/${RUN}_${m}.cap.fastq.gz"
-  [ -s "$src" ] || continue
-  if [ ! -s "$dst" ]; then
-    set +o pipefail; gunzip -c "$src" | head -n $L | gzip > "$dst"; set -o pipefail
-  fi
-  rm -f "$src"
-done
 R1="$W/${RUN}_1.cap.fastq.gz"; R2=""
 [ -s "$W/${RUN}_2.cap.fastq.gz" ] && R2="$W/${RUN}_2.cap.fastq.gz"
 [ -s "$R1" ] || { echo "[$RUN] FAILED: no capped R1"; exit 1; }
 
 echo "[$RUN] $(date +%H:%M:%S) aligning"
-bwa mem -t 8 -R "@RG\tID:$RUN\tSM:$RUN" "$REF" $R1 $R2 2>"$W/bwa.log" \
-  | samtools sort -@ 2 -m 500M -o "$W/$RUN.bam" -
+bwa mem -t 4 -R "@RG\tID:$RUN\tSM:$RUN" "$REF" $R1 $R2 2>"$W/bwa.log" \
+  | samtools sort -@ 2 -m 400M -o "$W/$RUN.bam" -
 samtools index "$W/$RUN.bam"
 rm -f "$R1" "$R2"
 
@@ -71,4 +81,4 @@ bcftools mpileup -f "$REF" -r "$ERG11" -a AD,DP -q 20 -Q 20 -d 1000 -Ou "$W/$RUN
 bcftools index -f "$OUT/$RUN.erg11.vcf.gz"
 
 rm -rf "$W"
-echo "[$RUN] $(date +%H:%M:%S) DONE  $(ls -la "$OUT/$RUN.erg11.vcf.gz" | awk '{print $5}') bytes"
+echo "[$RUN] $(date +%H:%M:%S) DONE"

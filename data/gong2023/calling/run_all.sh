@@ -36,7 +36,7 @@ while read -r r; do
   [ -s "$V/out/$r.erg11.vcf.gz" ] && continue
   run_one "$r" &
   pend=$((pend+1))
-  if [ "$pend" -ge 2 ]; then wait -n 2>/dev/null || wait; pend=$((pend-1)); fi
+  if [ "$pend" -ge 4 ]; then wait -n 2>/dev/null || wait; pend=$((pend-1)); fi
 done < "$V/runs.txt"
 wait
 echo "$(date +%H:%M:%S) ALL DONE: $(ls "$V"/out/*.erg11.vcf.gz 2>/dev/null|wc -l|tr -d ' ') of 48" >> "$V/logs/progress.log"
