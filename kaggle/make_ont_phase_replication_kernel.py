@@ -223,7 +223,14 @@ sh("curl -fsSL --retry 6 --retry-all-errors -o /tmp/measure_trans_prior.py "
 sh("head -3 /tmp/measure_trans_prior.py")
 # measure_trans_prior.py imports mycoamr.model, so the package itself is
 # required, not only pysam. mycoamr is on PyPI as of v1.0.0.
-sh(f"{CR} pip install --quiet pysam mycoamr 2>&1 | tail -2", timeout=3600)
+# Install the commit under test, not the PyPI release. examples/
+# measure_trans_prior.py imports mycoamr.zygosity.calibrate, which exists in
+# the repository but not in 1.0.0; a kernel that pip-installed the release
+# ran 103 minutes and then died on ModuleNotFoundError. A kernel that
+# measures this repository's behaviour must install this repository.
+MYCOAMR_REF = "52aa2b9f87047322a14539ed4feeddf0e83e93d7"
+sh(f"{CR} pip install --quiet pysam 'mycoamr @ git+https://github.com/Harshini-Suresha/mycoamr@{MYCOAMR_REF}' 2>&1 | tail -3", timeout=3600)
+sh(f"{CR} python -c "import mycoamr.zygosity.calibrate as c; print('calibrate module present:', c.__name__)"")
 sh(f'{CR} python -c "import mycoamr, pysam; print(mycoamr.__version__, pysam.__version__)"')
 
 out_json = WORK / f"trans_prior_{ONT}.json"

@@ -2829,3 +2829,43 @@ unintegrated. v1.18 states it "waits rather than substituting another cohort
 after the fact". That is where this question continues: a registered primary
 that has never been evaluated, at twice the n of the arm that returned the
 null, not a new benchmark on a cohort already used.
+
+### 2026-12-24 — the PacBio run died on a regression I introduced this morning
+
+`mycoamr-pacbio-phase-fdaargos656` ran 103 minutes, aligned 319.8x of PacBio
+Sequel reads against 73,436 Illumina-defined heterozygous sites, and then
+produced nothing:
+
+    ModuleNotFoundError: No module named 'mycoamr.zygosity.calibrate'
+
+**Cause, and it is mine.** This morning's refactor reduced
+`examples/measure_trans_prior.py` from 407 lines to a thin wrapper that
+imports `mycoamr.zygosity.calibrate`. That module exists in `src/`, and every
+local check passed against `src/`. The kernels, however, ran
+`pip install mycoamr`, which fetches the 1.0.0 release -- published before the
+module existed. So the refactor silently broke every kernel that runs that
+example, and the break was invisible to `pytest`, `mypy`, `ruff`, the build
+and the whole CI gate, because none of them installs the release and runs the
+examples against it.
+
+**Fix.** The kernel now installs the commit under test,
+`mycoamr @ git+...@<sha>`, and asserts the module imports before measuring. A
+kernel whose purpose is to measure this repository's behaviour must install
+this repository, not whatever was last released. Verified before re-pushing:
+the pinned commit is on `origin/main`, GitHub serves it, and
+`pip wheel --no-deps` against that URL builds a wheel that contains
+`zygosity/calibrate.py`.
+
+**A second, pre-existing problem found while verifying that.**
+`pip download --no-binary :all:` against the same URL fails:
+
+    FileNotFoundError: data/scott2026/calling/ref/calb.fa.bwt
+
+`data/scott2026/calling/ref/` holds tracked symlinks to `data/reference/`, but
+`calb.fa.bwt` and `calb.fa.fai` are gitignored (`.gitignore:54`) while the
+symlinks pointing at them are tracked. Locally the links resolve, so nothing
+shows; in any fresh clone they dangle, and an sdist build stats them and dies.
+Wheel builds are unaffected, which is why the release and the CI
+clean-clone job never caught it. Recorded, not yet fixed -- it is a packaging
+bug independent of today's work, and the fix (track the indexes, or drop the
+symlinks) wants its own change rather than riding along with a kernel repush.
