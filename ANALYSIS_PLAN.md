@@ -3791,3 +3791,57 @@ No prediction has been tested. Nothing here is a finding yet.**
 
 Immediate consequence for the manuscript: none. Nothing from this cohort
 enters the draft before registration and execution.
+
+### 2026-12-24 — the confound check, run before registering anything
+
+Checked the four objections against Gong's remaining ten supplementary
+sheets rather than registering on the strength of the MIC spread alone.
+Full record in `data/gong2023/README.md`. The result makes the case stronger,
+which is not what was expected, so the limits are written down beside it.
+
+**Efflux was measured by the original authors, and it is absent in the
+isolates that create the puzzle.** Table S7 gives ΔΔCT fold-changes for
+*ERG11*, *CDR1*, *CDR2*, *MDR1*, *FLU1*, *CYTb* across 33 strains
+(`data/gong2023/gong2023_expression.tsv`). log2(MIC) correlates with *CDR1*
+at r = +0.50 and *CDR2* at r = +0.48, and with ***ERG11* expression at
+r = +0.013** — target overexpression is excluded outright. Of 10 strains at
+MIC ≥ 32, seven show *CDR2* up 10- to 412-fold. **Three do not: F0374
+(MIC 256, *CDR2* 2.82), F0376 (64, 2.16), F0129 (32, 2.04)**, against a
+susceptible median of 2.13 (range 0.99–4.98). All three carry *ERG11*
+Y132H + T123I with wild-type *TAC1* and sit inside the susceptible range on
+every pump assayed.
+
+**The limit, stated plainly.** Only 2 of the 16 Y132H + T123I isolates were
+assayed and both are the high-MIC ones. The 14 at 2–4 µg/mL were not, so
+efflux is excluded as *their* mechanism but no genotype-matched differential
+exists in Gong's data. F0129 carries an extra K143R and sits in a
+neighbouring class.
+
+**LOH does not reach the locus.** Table S4's clade-unique LOH covers
+chromosomes 2 and 3 (Clade 1-R) and R (Clade 1-R-α), 548 genes; *ERG11* is on
+chromosome 5 and is absent, and the only *ERG* genes listed are *ERG25*,
+*ERG27*, *ERG4*. Zygosity at *ERG11* is unexamined in this cohort.
+
+**Clonality weakened.** F0374 and F0376 are both Wuhan; **F0129 is Nanjing**,
+so the pattern occurs at two independent origins. SNP distances are not in
+the supplement.
+
+**Aneuploidy still unmeasured** and now the strongest live alternative —
+chromosome 5 trisomy and i(5L) appear nowhere in the supplement, but both are
+callable from the same reads by coverage.
+
+**The prediction, with its failure modes, written before any calling.**
+If allele dosage drives the residual, F0374, F0376 and F0129 carry Y132H
+homozygously (or on an amplified chromosome 5) while the 14 isolates at
+2–4 µg/mL carry it heterozygously. Reads: `SRR13587617`, `SRR13587615`,
+`SRR13587756`, and the other 13, all at 135–148×. **It fails if** the
+high-MIC isolates are heterozygous, **or** the low-MIC isolates are
+homozygous, **or** all 16 share one zygosity state and the residual tracks
+chromosome-5 copy number instead. Any of the three closes the line of
+inquiry, and each is to be declared as a failure criterion in the
+registration rather than explained away afterwards.
+
+**Still nothing run and nothing tested.** n = 16 in the test class and n = 3
+unexplained isolates; the expression evidence covers a subset Gong chose for
+reasons of their own, which is itself a selection this project did not
+control.
