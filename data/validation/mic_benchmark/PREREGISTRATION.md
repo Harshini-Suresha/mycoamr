@@ -1,3 +1,41 @@
+# RETRACTED -- this test was already registered and already run
+#
+# Written 2026-12-24 and retracted the same day, unrun. ANALYSIS_PLAN.md v1.18
+# (the section ending "**Freeze.**", around line 1340) had already registered
+# this exact hypothesis, frozen before execution with its SHA-256 recorded in
+# the output, and `examples/p_no_wt_predicts_mic.py` had already run it.
+#
+# **The registered test returned a null.** In
+# `data/validation/p_no_wt_predicts_mic.json`, cohort
+# `albicans_matched_substitution`, n = 25: Freedman-Lane p = 0.419 against a
+# rule requiring p < 0.05, delta-AIC +1.24 against a rule requiring < -2, and
+# leave-one-isolate-out RMSE slightly WORSE with `p_no_wt` added (2.1430 ->
+# 2.1447). The secondary comparison against summed allele fraction was weaker
+# still, p = 0.976.
+#
+# v1.18 registered that null branch in advance and called it publishable:
+# ploidy-awareness at this depth and panel size is not worth its complexity
+# for MIC prediction, whatever its calibration virtues. That conclusion stands
+# and is not reopened by this file.
+#
+# The Ford cohort was also already in use: ANALYSIS_PLAN.md:1341 records
+# rho = 0.418 for the hard unbuffered count against log2 endpoint MIC on it.
+#
+# Two live registrations of one hypothesis would let whichever ran better be
+# reported as the test, which is the failure this project's own method exists
+# to prevent. This file is therefore retracted rather than merged, and the
+# cohort table it assembled is kept only as data.
+#
+# **What is actually still open** is the other half of v1.18: cohort 1, the
+# *C. tropicalis* 52-isolate national-survey frame, which v1.18 names as the
+# PRIMARY and which never ran -- `p_no_wt_predicts_mic.json` carries only the
+# albicans cohort. v1.18 says it "waits rather than substituting another
+# cohort after the fact", so that is where this question continues, not here.
+#
+# The text below is the retracted registration, kept verbatim for the record.
+#
+# ---
+#
 # Pre-registration: does zygosity-aware annotation predict fluconazole MIC
 # better than presence/absence?
 

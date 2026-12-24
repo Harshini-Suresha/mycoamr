@@ -2775,3 +2775,57 @@ Pathog) is working adjacent ground, so the area is active.
 
 Nothing started. Kaggle holds three running jobs and the generality test is
 still out; committing 42 more before PacBio returns would be premature.
+
+### 2026-12-24 — retracted a duplicate registration of an already-answered test
+
+Acting on a request to start the MIC prediction benchmark, I assembled Ford et
+al.'s cohort (37 isolates with published E-test fluconazole MICs joined to
+PRJNA257929 runs), wrote a fresh pre-registration, and built four genotyping
+kernels. Before pushing any of it I found
+`data/validation/p_no_wt_predicts_mic.json`.
+
+**The test was already registered, already run, and already null.** v1.18
+froze this exact hypothesis -- nested OLS on log2 MIC, reduced `~ binary`
+against full `~ binary + p_no_wt`, Freedman-Lane increment -- with the plan's
+SHA-256 recorded in the output. On the albicans matched-substitution cohort,
+n = 25:
+
+| criterion | rule | observed |
+|---|---|---|
+| Freedman-Lane p | < 0.05 | **0.419** |
+| delta-AIC (full - reduced) | < -2 | **+1.24** |
+| bootstrap CI for the coefficient | excludes 0 | [0.116, 2.2e6] |
+| leave-one-isolate-out RMSE | -- | 2.1430 -> **2.1447 (worse)** |
+
+The secondary comparison against summed allele fraction was weaker still,
+p = 0.976, RMSE 2.1115 -> 2.1272. v1.18 registered the null branch in advance
+and called it publishable: ploidy-awareness at this depth and panel size is
+not worth its complexity for MIC prediction, whatever its calibration virtues.
+
+The Ford cohort was not new either: line 1341 already records rho = 0.418 for
+the hard unbuffered count against log2 endpoint MIC on it.
+
+**The duplicate registration is retracted unrun.** Two live registrations of
+one hypothesis would let whichever performed better be reported as the test,
+which is precisely the failure this plan's freeze discipline exists to
+prevent. Re-running it on 37 isolates after seeing a null on 25 would be a
+search for a better answer, not a replication, unless declared as a
+replication with the null as its prior -- and nothing about the earlier result
+suggests the effect is there to find: it is not merely non-significant, it
+costs out-of-sample accuracy.
+
+Kept: `data/validation/mic_benchmark/ford2015_isolates.json`, the strain-to-run
+table, which is reusable and was verified by a detail that cannot be
+coincidence (patient 1 is deposited as TWTC1-TWTC17 and TWTC10 is absent
+exactly as the paper's table skips strain 10). The four kernels are kept
+unpushed; two bugs my own structural checks caught before any push are
+recorded against them in the builder.
+
+**What is actually still open.** v1.18 registered TWO cohorts and only one ran.
+Cohort 1 -- the *C. tropicalis* 52-isolate national-survey frame from Keighley
+et al. 2022 (PRJNA865384), which v1.18 names as the PRIMARY frame -- is absent
+from the results file, having been "not evaluable" while its VCFs were
+unintegrated. v1.18 states it "waits rather than substituting another cohort
+after the fact". That is where this question continues: a registered primary
+that has never been evaluated, at twice the n of the arm that returned the
+null, not a new benchmark on a cohort already used.
