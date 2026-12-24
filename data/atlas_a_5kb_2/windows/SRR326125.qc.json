@@ -1,0 +1,14 @@
+{
+ "run": "SRR326125",
+ "study": "PRJNA67765",
+ "read_pairs": 4679673,
+ "kept_pct": 64.1,
+ "mean_depth": 34.55,
+ "windows": 2846,
+ "genome_coverage": 0.9952,
+ "genome_bp_covered": 14214814,
+ "het_sites": 98560,
+ "hom_sites": 50928,
+ "loh_windows": 158,
+ "minutes": 31.4
+}
