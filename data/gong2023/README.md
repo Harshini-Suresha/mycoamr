@@ -153,3 +153,62 @@ That prediction can fail in at least three ways: the high-MIC isolates may
 be heterozygous, the low-MIC isolates may be homozygous, or all 16 may share
 one zygosity state and the residual may be chromosome-5 copy number. Each
 must be a declared failure criterion before calling begins.
+
+## Aneuploidy, checked 24 December 2026 — and what the check turned up instead
+
+### The aneuploidy claim: made, but not inspectable
+
+Gong address it in one sentence, quoted verbatim from the Results:
+
+> "A read depth analysis did not identify any significant aneuploidy
+> phenomena as contributing to azole-resistance."
+
+So the authors did look. Three things keep this from closing the confound:
+
+1. **No data supports it.** No table, figure or per-isolate value accompanies
+   the sentence, so F0374, F0376 and F0129 cannot be checked individually.
+2. **The only depth method described cannot detect it.** The Methods say, again
+   verbatim: "The sequencing depth was calculated using SAMtools version 1.6.
+   The parameter -aa was added to count the sequencing depth at the reference,
+   and then **the average of all of the site depths in each sample was
+   calculated**." A single genome-wide mean per sample cannot reveal a
+   chromosome-level gain by construction; detecting chromosome 5 trisomy needs
+   per-chromosome or windowed depth, and no such analysis is described.
+3. **It is a claim about association, not existence.** "did not identify any
+   significant aneuploidy phenomena *as contributing to azole-resistance*"
+   leaves open that aneuploidies were present but uncorrelated across the
+   cohort — which says nothing about three specific isolates.
+
+**Conclusion: aneuploidy stays a declared covariate to be measured from the
+reads, not a confound dismissed on the authors' sentence.** It is the one
+remaining alternative that has not been independently checked, and chromosome
+5 copy number must be fitted alongside allele dosage in any analysis.
+
+### The larger find: Gong computed zygosity for every site, then discarded it
+
+Looking for the depth method turned up the LOH methods, quoted verbatim:
+
+> "This matrix of SNPs after filtering ... included **741,793 sites across 551
+> isolates**. To analyze the LOH patterns, the genetic state of each locus in
+> each sample was coded to distinguish the loci that were homozygous for the
+> haploid reference (−1), **heterozygous SNPs (0)**, and homozygous SNPs for
+> the nonreference state (1). We divided the genome into consecutive 10 kb
+> windows and calculated the number of heterozygous SNPs in each window
+> (**with allele frequencies between 0.15 and 0.85**)."
+
+Every one of 741,793 sites in all 551 isolates was classified as heterozygous
+or homozygous. That classification was then aggregated into 10 kb windows for
+a genome-wide LOH picture, and **Table S1 reports only the amino acid
+substitution** — whether Y132H sits on one chromosome or both appears nowhere
+in the paper or its supplement, for any isolate.
+
+This is the second documented instance of the pattern this project was built
+around, after Bergin et al. 2024, and much the larger of the two: 551
+isolates, 741,793 sites, zygosity computed and then dropped at precisely the
+loci where it carries clinical meaning.
+
+Their heterozygous call is also a **fixed allele-frequency window of
+0.15–0.85** applied uniformly — no depth weighting, no uncertainty, the same
+cutoff at 20× as at 300×. At this cohort's median 157× that discards real
+information, which is the specific thing a probabilistic treatment of zygosity
+is for.
