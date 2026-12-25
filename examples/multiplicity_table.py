@@ -66,6 +66,13 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
     # filed it as one, under v1.2, which would have exempted a primary test
     # from correction by accident.
+    # v1.29 is another session's registration, committed here in 83f89b8 as a
+    # side effect of staging the plan file. Its entry is derived from that
+    # section's own text, not invented, so the guard stops failing for both.
+    ("v1.29", "Amortized neural posterior over copy number (synthetic)",
+     "outside BH; synthetic methods comparison, no biological claim"),
+    ("v1.28", "ESM-2 zero-shot scoring of ERG11 substitutions",
+     "outside BH; external-database methods test, no claim about any isolate"),
     ("v1.27", "Caller sensitivity of the posterior (control strain)",
      "outside BH; methods comparison on a control strain, no biological claim"),
     ("v1.26", "Learned baseline vs analytic posterior (synthetic)",

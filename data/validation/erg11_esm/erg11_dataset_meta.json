@@ -1,6 +1,6 @@
 {
   "plan_section": "v1.28",
-  "sequence_length": 529,
+  "sequence_length": 528,
   "sequence_source": "data/validation/chroqueta_assembly/local/SRR1542425/SRR1542425_Cyp51.1.faa",
   "fungamr_file": "FungAMR_070425.tsv",
   "confidence_strength": 3,

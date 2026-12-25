@@ -32,8 +32,16 @@ DEFAULT_SEQ = pathlib.Path(
 
 
 def load_sequence(path: pathlib.Path) -> str:
+    """The protein, with any translation stop removed.
+
+    ChroQueTas writes the trailing ``*`` for the stop codon, which makes the
+    FASTA 529 characters for a 528-residue protein. Left in, it reaches the
+    language model as an unknown token -- which is exactly how it was found,
+    by a coordinate probe at the last position failing on the live GPU run.
+    """
     lines = path.read_text().splitlines()
-    return "".join(line.strip() for line in lines if not line.startswith(">"))
+    seq = "".join(line.strip() for line in lines if not line.startswith(">"))
+    return seq.rstrip("*")
 
 
 def main() -> int:
