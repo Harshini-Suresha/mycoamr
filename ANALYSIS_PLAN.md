@@ -4597,12 +4597,26 @@ directories regenerated from it.
 **The same flat form is in every other calling notebook in `kaggle/`** -- ford,
 mctaggart, coste2007 and the LOH atlas kernels -- while this repository's own
 `examples/make_real_vcf.sh` and `workflow/Snakefile` build the correct path with
-the directory descent. Stated carefully, because the distinction matters and is
-not resolved by anything observed here: the committed notebooks carry a URL that
-404s **today**, so re-running them from this repository as committed would fail
-at the reference-download step. Whether they resolved when those analyses were
-actually run -- NCBI having served a flat path then, or the notebooks having been
-edited on Kaggle and not mirrored back -- is **not** established by this
-observation, and no claim either way is made here. What is established is that
-the repository's reproducibility claim for those kernels does not currently hold
-as written, and that this is a gap to close rather than a result to report.
+the directory descent.
+
+**A first version of this note concluded from that the reproducibility claim for
+those kernels does not hold. That was wrong, and the correction is the useful
+part.** The notebook prefers an attached Kaggle dataset and only falls back to
+downloading: `REF_DS` searches `/kaggle/input/calb-sc5314-reference` for
+`calb.fa` and uses it when present. The dataset
+`harshinisuresha/calb-sc5314-reference` exists (calb.fa, calb.gff, uploaded
+2026-12-10), and **every other calling kernel attaches it through
+`dataset_sources`** -- coste2007, coste_group_a, the repairs, and the
+ctropicalis atlases with their own reference. Those kernels never execute the
+download path, so the wrong URL is dead code in them, not a failure. The
+reproducibility claim for them stands; the URL should still be corrected, but as
+tidying rather than repair.
+
+**The actual root cause is narrower and is gong's alone.**
+`kaggle/gong_chifnet_call/make_push_dirs.py` wrote `"dataset_sources": []`. With
+no reference attached, b1 through b5 fell through to the download path that
+every other kernel bypasses, and died on the bad URL after about 24 minutes
+each. Both halves are now fixed -- the generator attaches the dataset, and the
+URL descends into the accession directory -- and all nine push directories were
+regenerated and verified to carry the dataset, the corrected URL, the right
+BATCH and internet access.

@@ -77,7 +77,12 @@ def main() -> int:
                     "enable_gpu": False,
                     "enable_tpu": False,
                     "enable_internet": True,
-                    "dataset_sources": [],
+                    # The notebook prefers an attached reference dataset and
+                    # only falls back to downloading from NCBI. Every other
+                    # calling kernel here attaches this; gong's did not, which
+                    # is why b1-b5 fell through to the download and died on a
+                    # bad URL. calb.fa and calb.gff are what REF_DS looks for.
+                    "dataset_sources": ["harshinisuresha/calb-sc5314-reference"],
                     "competition_sources": [],
                     "model_sources": [],
                     "kernel_sources": [],
