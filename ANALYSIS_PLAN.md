@@ -4620,3 +4620,61 @@ each. Both halves are now fixed -- the generator attaches the dataset, and the
 URL descends into the accession directory -- and all nine push directories were
 regenerated and verified to carry the dataset, the corrected URL, the right
 BATCH and internet access.
+
+## Does the caller change the posterior? v1.27 — registered before either caller is run
+
+The library consumes allelic depths and returns P(no wild-type copy). Every
+result in this project therefore inherits whatever `bcftools` does to those
+depths. That dependence has never been measured, and it is the tractable core of
+a question raised while assessing GPU callers: swapping the caller is only safe
+if the posterior does not move when you swap it.
+
+**Substrate.** SC5314 (SRR1635038), the reference strain, 3,735,380 mapped reads
+over the eight nuclear chromosomes, about 26x. **A methods control and nothing
+else.** SC5314 is not a clinical isolate, carries no resistance claim here, and
+is chosen precisely so that no biological conclusion can attach to the result.
+This arm does not touch the Coste 2007 cohort and does not touch the v1.24
+CHIF-NET set, which remains unrun and uninspected.
+
+**Callers.** `bcftools mpileup` + `bcftools call` as the project already uses,
+and `freebayes` as an independent implementation with a different model. Both
+run on the identical BAM, with the identical reference, in the same session. No
+realignment, no recalibration, no filtering beyond what is fixed below.
+
+**Sites.** Biallelic SNVs on the eight nuclear chromosomes, intersected on
+(CHROM, POS, REF, ALT). Indels are excluded: the two callers represent them
+differently and a representation difference is not a depth difference.
+
+**Measurement.** For each shared site, take (ref_depth, alt_depth) from each
+caller's own AD field, pass both through `posterior_from_counts` and
+`p_no_wild_type_copy` with the package defaults and `p_loh = 0.0`, and compare
+the two posteriors.
+
+**Primary, fixed now.** The fraction of shared sites where the two callers' P(no
+wild-type copy) fall on **opposite sides of 0.5** -- that is, where substituting
+the caller flips the buffering call. **The caller is declared to matter
+materially if that discordance exceeds 5% of shared sites.** At or below 5% the
+library's binary output is reported as robust to caller choice at this depth.
+The threshold is fixed here, before either VCF is read, and will not be moved.
+
+**Secondary, reported and never substituted for the primary.** Median and 95th
+percentile absolute difference in P(no wild-type copy); median absolute
+difference in alt fraction; and the count of sites private to each caller.
+Private sites are expected -- the callers have different sensitivity -- and are
+**not** evidence about the posterior, because a site one caller never emits has
+no posterior to compare.
+
+**What this cannot measure.** Accuracy. There is no truth set for SC5314's
+heterozygous sites in this study, so a disagreement says the two callers differ,
+never which is right. Any sentence of the form "caller X is more accurate" is
+out of scope for this arm, whatever the numbers show.
+
+**Not evaluable** if `freebayes` does not emit per-allele depths in a form that
+maps onto (ref_depth, alt_depth); if fewer than 1,000 sites are shared, which
+would leave the primary underpowered; or if either caller fails to complete on
+this BAM. Each of those is reported as not evaluable rather than worked around.
+
+**What a positive licenses.** A stated limitation that P(no wild-type copy) is
+caller-dependent, and a recommendation that users report the caller alongside
+the posterior. It licenses no change to the model and no claim that either
+caller should be preferred.
