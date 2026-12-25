@@ -188,3 +188,69 @@ moves from "needs material that does not exist" to "needs material that exists
 and is not yet released, in a related species, with a locus-level question still
 open". That is a better position than this document described an hour ago, and
 it is still not a paper.
+
+---
+
+## One more sweep, 2026-12-25: nothing new, and the earlier rejection was right
+
+Run because the *C. dubliniensis* lead raised a fair question: if oral carriage
+in an azole-exposed group is the sampling design that escapes the
+anticorrelation, had the earlier sweep missed such cohorts by searching only
+*C. albicans*?
+
+### Fresh archive counts, all diploid Candida
+
+| species | ENA studies | WGS runs |
+|---|---:|---:|
+| *C. albicans* | 507 | 4,729 |
+| *C. tropicalis* | 69 | 1,724 |
+| *C. dubliniensis* | 10 | **83** |
+| *C. parapsilosis* | 3 | 0 |
+
+*C. dubliniensis* at 83 WGS runs is small enough to enumerate exhaustively, so
+it was: **all 17 studies holding those runs were listed and titled.** Most are
+single-isolate deposits, reference genomes, or bloodstream/skin surveys with no
+susceptibility data. Only one had the shape worth chasing.
+
+### PRJNA926612 re-examined, and it fails
+
+This cohort was rejected in the earlier sweep on the *C. albicans* arm being
+100% susceptible. It turns out also to hold **34 *C. dubliniensis* runs**, so
+the rejection was re-tested rather than assumed to transfer. It does transfer,
+and the cohort fails on two of the four conditions.
+
+Its companion paper is Alkhars *et al.*, *J Fungi* 2023, 9(5):580, oral
+*Candida* from 41 mother–infant dyads, prenatal to 24 months.
+
+- **Composition: 126 isolates — 114 *C. albicans*, 6 *C. parapsilosis*, only
+  4 *C. dubliniensis*, 2 *C. lusitaniae*.** The 34 dubliniensis *runs* in the
+  BioProject do not correspond to 34 dubliniensis *isolates* in the analysis.
+  Four isolates cannot clear a floor of five on their own.
+- **Fails condition 3, no phenotype tail.** *C. albicans* fluconazole MICs span
+  0.25–1 µg/mL with **zero resistant and zero SDD** isolates under CLSI; the
+  four *C. dubliniensis* isolates are all at 0.5. The paper's own discussion
+  states none of the tested isolates were fluconazole resistant. The authors do
+  define an ECV-based wild-type / non-wild-type split at >0.5 µg/mL, which
+  separates a sizeable group, but a split inside the susceptible range is not
+  the MIC variance the design needs.
+- **Fails condition 2, no per-isolate MIC.** No per-isolate table was found in
+  the text or in the named supplementary files; MICs appear as distributions
+  and as triplicate-averaged figures. The data availability statement directs
+  readers to contact the corresponding authors.
+- No isolate-to-run accession mapping was found either, so even with MICs in
+  hand the genotypes could not be matched to them without asking the authors.
+
+### What this sweep establishes
+
+**The earlier conclusion survives a second, wider test.** It was not an artefact
+of searching one species: across 6,536 WGS runs in four diploid Candida species,
+the combination of per-isolate MIC, a genuine phenotype tail, and retained
+heterozygosity at a resistance locus does not occur in released public data.
+
+The only candidate that plausibly has all three remains the embargoed
+*C. dubliniensis* preprint cohort above, and its locus-level zygosity is still
+unknown.
+
+This closes the public-archive line. Further searching of released data is not
+a good use of time, and this document is the record so that it is not started
+again from scratch.
