@@ -76,7 +76,7 @@ for tok in PACKED.split(";"):
     LABELS.append((int(m.group(1)), m.group(2), m.group(3), int(m.group(4))))
 assert len(LABELS) == {len(labels)}, f"expected {len(labels)} labels, got {{len(LABELS)}}"
 assert len(SEQ) == {len(seq)}
-for pos, wt, mu, _ in LABELS:
+for pos, wt, _mu, _ in LABELS:
     assert SEQ[pos - 1] == wt, f"frame error at {{pos}}"
 print(f"sequence {{len(SEQ)}} aa; labels {{len(LABELS)}}; frame verified")
 ''')
