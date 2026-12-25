@@ -193,3 +193,70 @@ answered confidently where reading the text answered correctly. It is recorded
 here rather than quietly dropped because it is now the second time in two days,
 and the lesson is specific — **in this repository, verify prose claims by
 reading the prose.**
+
+---
+
+# Third sweep — the 90 scripts, and two near-misses
+
+Covers `examples/` and what the scripts produce. **This sweep found no new
+omissions**, which is recorded as the result rather than as a failure to find
+anything: the first two passes got the real ones, and a third pass returning
+nothing is evidence that the first two were thorough rather than lucky.
+
+## A probe that was uninformative, and why
+
+Checking which of the 90 scripts are named in the draft returns 62 unnamed —
+and the number means nothing. A paper cites `data/validation/X.md`, not
+`examples/make_X.py`. The artifacts those scripts produce were already covered
+in sweeps one and two. This is the third time a structural probe has looked like
+a finding in this exercise; it was recognised before being written up this time
+rather than after.
+
+## Two things that look like omissions and are not
+
+### The study-held-out pilot, correctly absent
+
+`atlas_holdout_pilot.md` reports a **75.8%** descriptive replication fraction
+across a 29/13 study split, and none of its figures appear in the draft. It is
+nonetheless right to leave out. The artifact labels itself an exploratory,
+post hoc split of a 42-study pilot and states plainly that it is not a
+preregistered or independent external validation, and that adjacent genomic
+windows are correlated so the fraction has no binomial interpretation. **The
+draft reports the fuller held-out partition B analysis in its place.** A
+superseded pilot carrying a weaker design and a number that cannot bear a
+confidence interval is not a buried result; printing it beside the real one
+would be padding.
+
+### The matched-substitution endpoint, already in Limitations
+
+`matched_substitution.md` declares itself **UNTESTABLE**: 17,327 candidate
+strata drawn from 26 isolates exceed one per isolate, so the strata are not
+independent units and a stratified p-value would be spurious. Searching the
+draft for "matched substitution" returns nothing.
+
+It is in the paper. Limitations carries it in full — that the v1.5 endpoint
+executed on all 26 registered isolates and its own pre-registered audit then
+declared it untestable, with the reason. The phrase in the draft is "the v1.5
+matched-substitution endpoint", which a search for the bare phrase misses.
+
+That self-refutation deserves its place: the design was run, the audit caught
+that the unit of independence is the isolate and not the stratum, and the
+endpoint was abandoned rather than reported with a spurious p-value. Many
+published analyses make exactly that mistake and do not catch it.
+
+## Inventory status
+
+Covered across three sweeps: the 123 markdown artifacts, the 61 dated plan
+entries, the 19 `docs/` files, the 12 `notes/` files, the 147 orphan JSON
+artifacts, and the 90 scripts in `examples/`.
+
+**Total genuine omissions found: five** — the phase law, the HMM's
+simulation-based calibration, window-size robustness, v1.26's negative verdict,
+and v1.27's site-set caveat. All five are now in the draft. **Four claims of
+mine were wrong and are recorded above rather than deleted**: three structural
+probes that contradicted what the prose actually said, and one superseded pilot
+I nearly promoted.
+
+The inventory is complete. What remains is not discovery but editing: the draft
+now stands at 23,377 words against a limit near 6,000, and everything in it has
+been checked against a committed artifact.
