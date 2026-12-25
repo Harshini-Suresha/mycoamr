@@ -543,6 +543,35 @@ is the one number in this paper that anyone phasing *C. albicans* can use
 directly whether or not they adopt the rest
 (`data/validation/phase_law/README.md`).
 
+### A trained network beats the analytic posterior, and the registered verdict is still negative
+
+The posterior above is analytic. Whether a learned model would do better is a
+fair question, and it was registered with a margin before the comparison was
+run: a network would have to improve accuracy by 0.05 to count. It improved it
+by **0.0117** — analytic 0.9551 against network 0.9668, bootstrap 95% CI
+[+0.0105, +0.0130].
+
+**That interval excludes zero. The network is reliably better. The registered
+verdict is negative and is recorded as negative.** The margin was fixed before
+the data existed and was not moved afterwards, the architecture grid was not
+widened to chase the remaining 0.038, and the control arm at offset 0 returned
++0.0043 — below the margin — so the primary stands rather than being void. We
+report this because a pre-registration that only ever returns the convenient
+answer is not a pre-registration, and because a reader deciding how much weight
+to give our other registered verdicts is entitled to see one that went against
+the instrument we build.
+
+The registration also named the failure mode it expected: that any network win
+would be an artifact of learning the offset distribution, and would collapse
+outside it. **The opposite happened.** At copy numbers 10 and 12, never trained
+on, the network scores 0.9480 against the analytic posterior's 0.8370 — the
+widest margin anywhere in the comparison, and in the network's favour. That arm
+was registered to be reported separately and not pooled, so it does not change
+the verdict; it localises the remaining headroom at high copy number, where the
+dispersion limit was already measured, and it indicates that the fix worth
+trying is a prior over copy number rather than a larger model
+(`data/validation/learned_baseline_comparison.md`).
+
 ### Missed calls (Figure 2)
 Across 407,247 measured sites in four isolates, 16,393 (4.0%) GT hard
 calls disagree with the read-count posterior MAP; 24,589 het GT calls
@@ -756,6 +785,16 @@ posterior's MAP matches the bcftools GT at 98.3–99.3% across the four
 (`data/validation/comparative_benchmark.md` §C). Shared-site counts
 differ because DeepVariant was called from full-length FASTQs while
 the bcftools primary used the 7M-pair capped reads.
+
+**The buffering call itself is robust to caller choice.** Concordance above is
+measured on genotypes; the quantity this paper reports is the posterior, and it
+was tested directly against a threshold fixed before either VCF existed. Of
+57,791 shared biallelic SNVs on SC5314 the buffering call flips at **48**, a
+discordance of **0.0008** against a permitted 0.05, with a median absolute
+change in P(no wild-type copy) of 0.000003 and a 95th percentile of 0.0012. A
+first reading of the 48 flips looked like a systematic bias and was wrong:
+inspecting all 48 rather than the first five showed the direction balanced,
+bcftools higher at 22 of them (`data/validation/caller_sensitivity.md`).
 
 **The union denominator, and what the shared-site rate hides.** Because
 the shared-site rate omits the majority of the disagreement, it is
@@ -2169,6 +2208,20 @@ on concordance with recorded MICs. A reader should treat the method as a
 hypothesis generator, and should note that every experimental series cited
 here used a binary het/hom contrast, which is the comparator the method claims
 to improve on rather than evidence that it does.
+
+**The posterior is robust to caller choice; the site set is not.** The
+preceding robustness check is bounded in a way that matters more than the check
+itself. Two callers agree closely about the posterior *where both call a site*,
+and disagree substantially about *which sites to call*: **17,295 sites — 23.0%
+of bcftools' biallelic SNV calls on SC5314 — are absent from freebayes'
+output, and 4,995 (8.0%) are absent the other way.** The registration excluded
+private sites from the primary for a sound reason, since a site one caller never
+emits has no posterior to compare, but the consequence for a user is real: swap
+caller and the quantity scored at each shared position barely moves, while the
+set of positions scored at all changes by roughly a fifth. The robustness
+claimed here is therefore a property of the measurement and not of the pipeline
+that feeds it, and anyone relying on genome-wide counts rather than on a named
+locus should treat caller choice as a variable. This is flagged, not resolved.
 
 **The priors are fixed, not fitted.** `p_no_wild_type_copy` carries
 `priors=(0.6, 0.3, 0.1)` over the three genotype states and
