@@ -24,7 +24,10 @@ Running title: mycoamr
 
 **Background:** Zygosity determines whether a resistance mutation can act in
 *Candida albicans*, an obligately heterozygous diploid: a variant that leaves a
-surviving wild-type copy is buffered by it. No reference resource records the
+surviving wild-type copy is buffered by it. **In 14.6% of canonical resistance
+calls a wild-type copy remains, so presence-based annotation reports resistance
+where a buffering copy is still present, and the misreporting rate rises with
+the literature's own confidence in the call.** No reference resource records the
 quantity. FungAMR has 30 columns and none for zygosity, allele fraction or copy
 number, while 68.7% of its 35,792 records concern diploid species, and a
 1,153-isolate survey (Jay *et al.* 2026, preprint) describes common Erg11 and
@@ -89,8 +92,9 @@ scores 0.98-1.00, including phase-resolved trans pairs that hard calls score as
 buffered. Calibration is measured on synthetic grids, empirical fits and
 orthogonal callers (ECE 0.006, well-specified).
 
-**Conclusions:** On public data this is an annotation-correctness result rather
-than a phenotype-prediction one: the probability that no wild-type copy remains
+**Conclusions:** Four of the five findings above are positive measurements and
+the fifth is a bounded null, which together place this work as an
+annotation-correctness result rather than a phenotype-prediction one: the probability that no wild-type copy remains
 is measurable, calibrated and frequently at odds with presence-based calling,
 and the cohorts needed to test whether it improves MIC prediction do not yet
 exist. We give that last point a mechanism rather than leaving it as a
