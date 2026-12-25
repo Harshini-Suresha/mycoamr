@@ -5202,3 +5202,46 @@ task remains at chance within position. The continuous response recovers
 magnitude, not class.
 
 Full result: `data/validation/erg11_esm/selection_coefficient_result.md`.
+
+### 2026-12-25 — SRR13587621: both my earlier diagnoses were wrong
+
+The repair run failed identically, and the detailed log gives the real cause:
+
+```
+RuntimeError: failed: gzip -t /kaggle/temp/SRR13587621/SRR13587621_1.fastq.gz.part
+gzip: ... not in gzip format
+```
+
+The download **completes** and the integrity check rejects it, so this was never
+a timeout. Probing ENA directly: the same byte-range request returns the gzip
+magic `1f8b` on four attempts out of five and an empty body on the fifth, and a
+neighbouring run returns a **`403 Forbidden` HTML page** where file content was
+asked for. ENA is rate-limiting intermittently and serving error pages with a
+200-shaped body; the notebook stored one and `gzip -t` correctly refused it.
+
+**Both earlier readings are withdrawn.** "A slow transfer, not a missing file"
+was wrong -- raising `--max-time` to 3,300 treated a cause that was not
+operating. "The file is broken at ENA" was also wrong -- the data is there and
+serves correctly most of the time. The timeout increase was harmless but
+irrelevant.
+
+What the evidence supports instead: **concurrency against ENA is the likely
+trigger.** The repair ran alongside four other batches all pulling FASTQ from
+the same host out of Kaggle's address range, which is exactly the shape that
+earns a 403. The next attempt should run **alone**, after the four batches
+finish, and the fetch helper should treat a non-gzip body as a retryable
+response rather than a completed download.
+
+Recorded in this order because the first diagnosis was confident and wrong, the
+second was confident and wrong, and only reading the full log rather than its
+last line gave the cause.
+
+### 2026-12-25 — the v1.31 LLR table was not reproducible until now
+
+`data/validation/erg11_esm/erg11_esm_llr.tsv` is matched by `*.tsv` in
+`.gitignore`, so the table the v1.31 report names, and that its reproduction
+command reads, was never committed. The result could not have been reproduced
+from a clean clone, while the report presented a command implying it could. The
+repository's own manifest test caught this; I did not.
+
+The LLR table and the label table are now tracked with `git add -f`.
