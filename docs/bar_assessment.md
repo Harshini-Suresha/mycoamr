@@ -145,3 +145,98 @@ Whether *Bioinformatics* appears on OUP's Jisc-affiliated journal list, so
 whether the APC is genuinely waived. And the archived Zenodo release is still
 v0.1.0, which carries the phase defect; the abstract's availability sentence
 cannot cite it.
+
+---
+
+## Stress-testing the methods verdict itself — 2026-12-25
+
+The discovery question has been answered twice. The half never tested is the
+half I said was fine. Four objections a hostile reviewer would raise, each
+checked against the repository rather than argued.
+
+### 1. "Presence-only scoring at chance is a tautology, not a benchmark"
+
+**The strongest objection to the paper.** Of course a tool that does not try to
+emit zygosity scores at chance on zygosity. Framed carelessly this reads as
+beating competitors at a game only we are playing.
+
+**Answered, and already in the draft.** The benchmark does not score tools on
+outputs they do not produce; it scores the *derived state every representation
+can be reduced to* — is any wild-type copy left? — which a presence list does
+answer, by asserting the variant is there. The draft says this explicitly at
+line 508. It must stay in the Results text and not migrate to a methods
+footnote, because without it the central table looks rigged.
+
+### 2. "Your only truth is your own simulator"
+
+**Answered better than I had credited.** The posterior is checked against three
+independent callers, not just synthetic data: bcftools versus FreeBayes over
+272,093 shared sites at 99.765% exact-genotype agreement with AF Spearman 0.945;
+GATK/FreeBayes at >= 99.8%; and DeepVariant, where GT agreement is 86.0-97.5%
+**but the read-count posterior's MAP matches at 98.3-99.3% with ECE
+0.003-0.011**.
+
+That last contrast is the strongest single piece of evidence in the project and
+is currently buried in a subsection. The hard calls disagree most exactly where
+the posterior stays stable, and the disagreement is "almost entirely
+bcftools-het sites DeepVariant calls hom-alt" — the het/hom boundary the library
+exists to resolve. Independent callers disagree there; the posterior does not.
+
+The concordance work is also correctly bounded: "neither caller is a reference
+standard, so no precision or recall is derived from them." Reviewers notice that
+kind of restraint.
+
+### 3. "snippy is built for haploid bacteria; criticising it is a strawman"
+
+**Partly fair, and the framing must respect it.** snippy does what it says. The
+claim cannot be that snippy is defective. It is that snippy and TheiaEuk are
+used on diploid fungal genomes, in practice, and that the heterozygosity is
+**detected by the caller and removed by the filtering policy** — 0 of 27,355
+reported against 135,987 of 169,048 raw. The defect is in the application, not
+the tool, and the sentence has to say so.
+
+### 4. No experimental confirmation of zygosity — confirmed absent
+
+**There is none.** No ddPCR, Sanger, FISH or karyotyping anywhere in the
+repository. Every validation is computational or caller-versus-caller. If a
+reviewer demands orthogonal wet-lab confirmation that a call the library makes
+heterozygous is truly heterozygous, there is no answer, and this project will
+not be generating one.
+
+**What makes this survivable is the venue.** Neither comparator paper has
+experimental validation either: ABAQS is scored against BUSCO and PSAURON,
+REMAG against binning metrics on simulated and real data. Computational
+validation against independent computational standards is the norm in this
+category. It is a limitation to state plainly in the Discussion, not a hole to
+paper over.
+
+### The question underneath all four
+
+**"Why compute a number that predicts nothing?"** A reviewer who has read the
+nulls will ask it, and the paper must answer it in its own voice rather than
+leaving it implied.
+
+The answer exists but is buried in an artifact: *"a wild-type copy remains" is a
+genotype statement, not a claim of phenotypic susceptibility.* The contribution
+is that presence-based annotation **cannot express the distinction**, and that
+the distinction is common — 42.5% pooled, 14.6% restricted to the canonical set,
+with a gradient against evidence strength at rho 0.301, p = 0.0002. Reporting a
+genotype correctly does not require that the genotype predict a phenotype in
+every cohort you can find. That sentence, or one like it, belongs in the
+Discussion.
+
+### Re-verdict
+
+**Unchanged: it clears the bar as a methods paper.** The check made the case
+stronger rather than weaker — objections 1 and 2 are already answered in the
+repository, and objection 2's answer is better evidence than I had been giving
+it credit for.
+
+**Objection 4 is a real and permanent limitation** and should be stated as one.
+**Objection 3 is a framing risk** that is entirely within our control.
+
+What would change this verdict: if the derived-state justification were cut for
+length, or if the snippy claim were written as "snippy is broken". Both are
+drafting errors rather than evidence problems, and both are avoidable.
+
+There is still no deadline. But the evidence is not the reason to wait.
