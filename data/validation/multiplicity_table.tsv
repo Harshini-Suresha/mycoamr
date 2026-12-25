@@ -29,3 +29,4 @@ Telomere-proximal LOH in C. tropicalis, v1.21 — registered before its result e
 Dominance class and zygosity, v1.22 — registered before any new isolate is fetched	v1.22	Dominance class and zygosity	own family; Kruskal-Wallis then one pre-specified contrast
 Discordance-selected call-level cohort, v1.23 — registered before the fit	v1.23	Bridge B (P(no WT) vs binary/AF)	single cohort primary; no correction
 Allele dosage in the CHIF-NET cohort, v1.24 — registered before any read is fetched	v1.24	ERG11 allele dosage (CHIF-NET)	own family; single primary, three-part conjunctive rule
+v1.25 — ERG11 allele dosage in the Indian *C. tropicalis* clone (NOT RUNNABLE)	v1.25	ERG11 allele dosage (Indian C. tropicalis)	not runnable; no test run
