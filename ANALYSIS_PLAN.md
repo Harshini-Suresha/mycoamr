@@ -4312,3 +4312,63 @@ four copies implies most but not all copies are mutant. That quantity is what a
 ploidy-aware model computes and a diploid-assuming caller cannot represent.
 Reporting it here would be a demonstration on 30 isolates with no endpoint, so
 it is not registered as a test and must not be presented as one.
+
+### 2026-12-25 — the dosage model cannot reach the headline metric
+
+Chasing whether anything could be added to strengthen the software, found that
+the thing worth adding is mostly already written and is not connected.
+
+`posterior_from_counts_extended` already computes a dosage posterior over
+arbitrary copy number -- states such as `1/4`, `3/4`, `7/8` -- and at
+`copy_numbers=(2,)` with `include_subclonal=False` it reproduces
+`posterior_from_counts` **bit-identically to 1e-12** (verified). So the
+generalisation from diploid to N copies exists and is a strict superset of the
+shipped model.
+
+**It cannot be handed to `p_no_wild_type_copy`.** That function calls
+`posterior.as_tuple()` (buffering.py:267), which `DosagePosterior` does not
+have; its `.zygosity` returns a `Zygosity` enum, not a posterior, and for an
+amplified locus returns `UNKNOWN`. Both routes raise `AttributeError`. The
+quantity the paper is named for is sitting in the dosage model as the
+all-mutant state's mass and cannot be passed to the function whose only job is
+to report it. Separately, `annotate()` rejects `declared_ploidy` outside
+`(1, 2)` and treats it as provenance that "does not change genotype or
+allele-fraction interpretation".
+
+**What that costs, on real published numbers.** Taking the mBio cohort's own
+copy-number estimates:
+
+| isolate | ratio | ref,alt | paper's call | diploid `P(no WT)` | dosage-aware |
+|---|---|---|---|---|---|
+| P1_112 | 4.02 | 57,296 | `0/1` | het 0.477 / hom_alt 0.523 | **3/4 at 0.983** |
+| P1_118 | 8.63 | 52,766 | `1/1` | **1.0000** | **0.0852** |
+| P1_66 | 1.22 | 56,34 | `0/1` | het 1.000 | 1/2 at 1.000 |
+
+P1_118 is the case that matters. The shipped path reports **P(no wild-type
+copy) = 1.0000**; the dosage model reports **0.0852**. These are opposite
+answers given confidently, and the dosage one is the defensible side: there are
+52 reference reads at depth 818, and reaching 1.0000 requires treating every
+one of them as sequencing error. A `1/1` call cannot represent 52 reference
+reads, and neither can a three-state posterior built on `1/1`'s assumption.
+P1_66, which genuinely is near-diploid, comes out the same under both -- so the
+dosage model does not simply add noise where the diploid one was right.
+
+**Why this is worth doing rather than interesting.** The same paper reports
+gene-level amplification, not aneuploidy, as "the predominant mechanism" of
+azole resistance in that population, and 28 of its 30 resistant isolates carry
+*ERG11* at 3 to 8 copies. Coste et al. (2006) and Dunkel et al. (2008) both
+document chromosome duplication as a route to functional homozygosity, at
+*TAC1* and *MRR1*. So amplified resistance loci are common, they are
+mechanistically central, and on every one of them a diploid-assuming instrument
+returns a confident wrong answer. No caller emits `7/8`.
+
+**Scope, honestly.** This is a capability claim, not a hypothesis test: it
+needs no p-value and must not be dressed as one, it does not make v1.24 more
+likely to come out positive, and it is not validated against ground truth --
+nobody measured the true allele counts in these isolates, so "0.0852" rests on
+trusting the authors' copy-number ratio and the binomial model. What is
+demonstrable by inspection is the narrower and still substantial point: the
+shipped path cannot express the state these isolates are in, and the library
+already contains the machinery that can.
+
+**Not implemented.** Recorded as a finding; the change itself is unwritten.
