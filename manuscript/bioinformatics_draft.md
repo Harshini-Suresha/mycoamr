@@ -62,7 +62,20 @@ the one observed. All three fail
 upstream of the model -- two cohorts carry almost no zygosity variation at
 resistance sites, and the third's variation sits in *ERG11* polymorphisms --
 so these are nulls about available cohorts, not evidence that a surviving
-wild-type copy is phenotypically inert.
+wild-type copy is phenotypically inert. A fourth registered test, on a
+48-isolate surveillance cohort assembled for this purpose, returned **NOT
+EVALUABLE rather than null**: its registered floor of five heterozygous calls
+was missed by one, with 36 of 48 isolates carrying zero reference reads at
+87-155x depth, and neither threshold was moved after the fact.
+(v) **A protein language model measures substitution severity for *ERG11***.
+Against FungAMR's continuous deep-mutational-scanning selection coefficients
+(3,819 substitutions, six azoles), ESM-2 650M masked-marginal scores reach
+within-position Spearman rho +0.356 to +0.397 and exceed a leave-one-out
+residue-identity baseline in six of six drugs, where the registration required
+four; a shuffled control gives +0.0005. Within-position rho exceeds the raw
+correlation in every drug, so position masked rather than inflated the signal.
+Two faults in our own baseline, both favouring the model, were found and
+corrected before reporting.
 
 **Method and validation:** The quantity is computed by mycoamr, an importable
 Python/R library that annotates called variants without collapsing genotype,
@@ -80,7 +93,17 @@ orthogonal callers (ECE 0.006, well-specified).
 than a phenotype-prediction one: the probability that no wild-type copy remains
 is measurable, calibrated and frequently at odds with presence-based calling,
 and the cohorts needed to test whether it improves MIC prediction do not yet
-exist. Every endpoint above was registered before it was run, and the
+exist. We give that last point a mechanism rather than leaving it as a
+complaint. Retained heterozygosity and varying resistance phenotype are
+**anticorrelated** across the public archive -- a 48-isolate resistance cohort
+spans ten MIC dilutions with 36 of 48 isolates homozygous at the target, while a
+101-isolate unselected bloodstream survey retains heterozygosity throughout and
+places 100 of 101 isolates at one MIC -- because an isolate enters a resistance
+study for being resistant, by which point loss of heterozygosity has usually
+completed, and enters a surveillance study regardless of phenotype, by which
+point it is almost always susceptible. The buffered state this instrument
+measures is the state public sequencing structurally under-samples, which makes
+the required cohort a collection protocol rather than a database query. Every endpoint above was registered before it was run, and the
 registrations, their decision rules and the nulls they returned are reported in
 full.
 
@@ -212,6 +235,41 @@ TheiaEuk's row is confirmed: it calls snippy 4.6.0, which has no ploidy
 option. The correction favours this work, so the evidence is given in full
 for checking. No priority claim
 beyond this bounded search.
+
+### The same question is asked in oncology, and answered with a threshold
+
+The comparison above is within fungal genomics, and read alone it invites the
+response that the quantity is unusual rather than important. It is neither. The
+question *"do any wild-type copies of this gene remain?"* is standard in human
+cancer genomics, where ZygosityPredictor (Rheinnecker *et al.*, Bioconductor
+v1.14.0, doi:10.18129/B9.bioc.ZygosityPredictor) predicts how many copies of a
+gene are affected by small variants and reports whether any wild-type copy is
+left, phasing variant pairs within a gene and consuming loss-of-heterozygosity
+segments to do so.
+
+Its differences from this work are as informative as the overlap:
+
+| | ZygosityPredictor | mycoamr |
+|---|---|---|
+| domain | human tumours (TP53, BRCA1; hg19/hg38) | fungal pathogens |
+| antimicrobial resistance | not addressed | the purpose |
+| inference | threshold: wild-type copies left if > 0.5 remain; chi-squared tests for phase | beta-binomial posterior from read counts |
+| required inputs | tumour purity, copy-number segments from an external caller, sex | read counts |
+| assumption | a fully clonal tumour; subclonal results flagged unreliable | none equivalent |
+
+Its "no wild-type copy" means all *tumour* copies affected, derived from tumour
+purity and tumour total copy number, and would not transfer to a fungal genome
+without substantial rework; its biocViews carry no microbial or pathogen terms.
+
+The position this work occupies is therefore sharper than an absence. **Oncology
+asks the wild-type-copy question and answers it with a threshold on an estimated
+copy number; two independent groups have begun building zygosity-aware
+representations in human genomics** (Nucleotide-Transformer-derived diploid
+vocabularies, and zygosity-aware DNA language modelling for ancestry and
+expression, both 2025-2026 preprints); **and fungal antimicrobial resistance,
+where the answer determines which drug a patient receives, does not ask it at
+all.** What is offered here is a probabilistic reformulation of a question one
+field answers crudely, in a field that does not pose it.
 
 
 
@@ -1652,6 +1710,57 @@ yet called. It is registered for that cohort only: re-testing the
 matched-substitution set under a design chosen after seeing this null
 would be post hoc, and is not done.
 
+### A protein language model measures substitution severity for ERG11
+
+Two registered arms asked whether ESM-2 650M masked-marginal log-likelihood
+ratios discriminate resistance-associated *ERG11* substitutions from the rest,
+and both returned null (v1.28, v1.30). That was an error in how the question was
+posed rather than a property of the model. FungAMR's confidence-strength-3 rows
+for *C. albicans* *ERG11* are a deep-mutational-scanning panel: 3,819
+substitutions against each of six azoles, every row carrying a continuous
+selection coefficient, parseable in 22,914 of 22,914 rows and spanning -1.122 to
++0.645. The binary label both earlier arms used is essentially the **sign** of
+that number, with 95.0% sign agreement and a median of +0.145 for the resistance
+label against -0.351 for sensitivity. Both arms therefore thresholded a
+quantitative measurement and pooled six drugs into one label.
+
+v1.31 was registered against the continuous coefficient before any correlation
+was computed, reusing the v1.28 scores unchanged -- no re-scoring, no model
+change, no revisited filtering. Because substitution effects are dominated by
+which position is mutated, the registered primary is the **within-position**
+Spearman correlation, computed after removing per-position means from both
+variables and retaining positions with at least three substitutions.
+
+**The registered signal threshold was met in six of six drugs, where four were
+required** (Table S-ESM). Within-position rho was +0.3968 for clotrimazole
+(bootstrap 95% CI +0.3677 to +0.4244), +0.3857 fluconazole, +0.3825
+isavuconazole, +0.3843 itraconazole, +0.3616 posaconazole and +0.3562
+voriconazole (CI +0.3259 to +0.3858). A leave-one-out residue-identity baseline
+reached +0.2784 to +0.3326, and the ESM advantage over it excluded zero in all
+six drugs, with difference CIs from +0.0263 to +0.0961 up to +0.0506 to +0.1112.
+A label-shuffled control gave +0.0005, inside the pre-committed +/-0.03.
+
+Two faults in our own control were found and fixed before this was reported, and
+both had favoured ESM. The first baseline was fitted on the coefficients it was
+then correlated against, reading +0.4871 and beating ESM -- which under the
+registered rule would have returned UNINFORMATIVE. The second computed identity
+on one drug and compared it against ESM's best drug, with no test that the gap
+exceeded noise. Both are recorded in `data/validation/ANALYSIS_DEVIATIONS.md`.
+
+**Within-position rho exceeded the raw correlation in every drug**, which is the
+opposite of the registration's stated expectation: position was masking the
+signal rather than inflating it. The nearest published comparator (Harrison
+*et al.*, *PLoS Genet* 22(3):e1012091, 2026) predicts a binarised MIC >= 8
+endpoint for fluconazole alone from Rosetta `cartesian_ddg` features with
+XGBoost, reports no baseline comparison, performs no within-position analysis,
+and states that none of its models is highly accurate. Its top-site claim is
+pooled across sites and so cannot separate a site effect from a within-site one.
+
+This is a methods result on an external database and makes **no claim about any
+isolate in this study**. What it establishes is that the severity half of a
+severity-by-zygosity composite is measurable, which is a precondition for the
+composite and not the composite itself.
+
 ## Discussion
 
 mycoamr's contribution is a measurement instrument, not a new
@@ -1929,6 +2038,51 @@ makes the measurement meaningful, obtained independently and before it, and it
 sets the boundary of what remains unshown: that a *probabilistic* treatment of
 zygosity predicts MIC better than the binary one these papers used.
 
+### Why the cohorts do not exist: a structural anticorrelation, not bad luck
+
+Five registered cohort tests have now failed upstream of their models (v1.7,
+v1.18, v1.19, v1.23, v1.24). Reporting them as five separate disappointments
+would understate what they jointly show, because they fail for one reason that
+can be stated precisely.
+
+A test of this quantity needs two things at once: isolates that **retain
+heterozygosity** at a resistance locus, and an outcome that **varies**. Across
+the public archive these are anticorrelated:
+
+| cohort | retains heterozygosity | outcome varies |
+|---|---|---|
+| CHIF-NET, Gong 2023 (n = 48) | **no** — 36 of 48 at zero reference reads, depths 87–155x | **yes** — ten two-fold dilutions of fluconazole MIC |
+| Bloodstream survey, Scott 2026 (n = 101) | **yes** — 0.3–0.65% heterozygous positions, mean 0.45% | **no** — 100 of 101 at fluconazole MIC50 0.5 |
+
+The mechanism is the sampling process rather than chance. An isolate enters a
+resistance study *because* it is resistant, and by that point loss of
+heterozygosity at the target has usually completed, so the predictor is
+invariant. An isolate enters a surveillance or population study without regard
+to phenotype, and is therefore almost always susceptible, so the outcome is
+invariant. **The buffered intermediate state this instrument measures is
+precisely the state that public sequencing under-samples, and it is
+under-sampled for a structural reason.**
+
+This is not an untested conjecture about the archive. All 646 ENA
+*C. albicans* studies were swept (2,449 eligible runs at draw time) and yielded
+essentially no further serial material with varying fluconazole MICs. Of the
+specific candidates: the SENTRY surveillance collection deposited no reads at
+all and sequenced five isolates drawn entirely from the non-susceptible tail; a
+146-run paediatric oral series (PRJNA926612) resolves to 47 subjects with
+repeat visits but its companion susceptibility paper reports 0.25–1 ug/mL,
+100% susceptible, in aggregate only, with no isolate-to-accession mapping; and
+a catheter-biofilm collection is susceptible by standard methods and resistant
+in urine, so MIC there is not a property of the genotype.
+
+A cohort that would satisfy the design needs isolates sampled without reference
+to resistance phenotype, primary MIC measured per isolate and mapped to
+accessions, sufficient azole exposure in the source population for the MIC
+distribution to have a tail, and heterozygosity retained at a resistance locus
+in at least five isolates. The first and third requirements are in tension with
+each other, and that tension is the difficulty. **Such a cohort is a collection
+protocol, not a database query**, which is why we state this as a boundary on
+what public data can answer rather than as a question still open to searching.
+
 ## Limitations
 
 **Nothing in this paper is validated experimentally.** No
@@ -2003,13 +2157,30 @@ evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
 parapsilosis* enters only through re-analysis of published zygosity, and *C.
 dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.
 
-**One registered test is unreported.** The v1.24 allele-dosage analysis of the
-CHIF-NET cohort is pre-registered, with its cohort fixed, its decision rule
-fixed and its failure modes named, and it is not reported in this manuscript.
-Its absence should be read as what it is: a test that was specified and whose
-result is not yet in. It is listed in the multiplicity table as its own family
-so that it cannot later be presented as though it had been free of
-pre-commitment.
+**The fourth registered cohort test returned NOT EVALUABLE, by one isolate.**
+The v1.24 allele-dosage analysis of the CHIF-NET cohort has since been run, once,
+on all 48 isolates with its registered seed and 10,000 permutations. Its
+registered floor was five calls with P(no wild-type copy) < 0.95; the cohort
+produced **four**. Every other floor cleared: 48 of 48 isolates called against a
+minimum of 30, and MIC strata of 20 resistant, 17 dose-dependent and 11
+susceptible against a minimum of three.
+
+Neither threshold was moved. Four against a required five converts this to a
+running test with a one-character edit that would not appear in the output, and
+both the count and the 0.95 cut were fixed before any genotype in this cohort
+existed. The hypothesis is therefore neither supported nor refuted by it.
+
+The saturation is a property of the cohort rather than of the calling, inspected
+only after the verdict: 42 of 48 isolates sit at allele fraction >= 0.98 and 36
+have **exactly zero reference reads** at the *ERG11* call, at depths of 87 to
+155. The four heterozygous calls are unambiguous rather than marginal, with
+P(no wild-type copy) = 0.0000 at allele fractions 0.287 to 0.562. Three of those
+four are susceptible while carrying a functionally-supported resistance
+substitution, which is the configuration the buffering hypothesis predicts, and
+the fourth is resistant at 128 ug/mL, which it does not explain. Four
+observations with one contrary are not evidence and are not offered as any; a
+registered floor of five exists precisely so that four cannot be written up as a
+trend.
 
 **Some analyses cannot be re-run from a clean clone.** Reference genomes and
 intermediate VCFs — 21 to 94 MB per directory — are deliberately not carried
