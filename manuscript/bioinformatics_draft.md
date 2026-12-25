@@ -496,6 +496,53 @@ mid-confidence bins. Right: observed hom-alt frequency versus
 predicted P(no wild-type copy) at synthetic LOH sites for four true
 residual-het rates, all near the diagonal.
 
+**Simulation-based calibration of the loss-of-heterozygosity HMM.** The
+reliability curves above check the zygosity posterior against synthetic and
+orthogonal-caller references. The HMM is checked separately and more strictly,
+by simulation-based calibration under its own generative model: 200 replicates
+on a 2 Mb contig, 36,000 windows scored, with the randomised probability
+integral transform binned into deciles. A correctly implemented sampler returns
+a uniform PIT histogram, and uniformity cannot be rejected
+(chi-squared = 13.6 on 9 degrees of freedom, p = 0.1361); posterior
+calibration error over the same deciles is 0.0021, and the model-averaged error
+in recovered tract length is -4,104 bp (SD 45,647 bp). This calibrates the
+posteriors under the model family they assume and does not validate the Poisson
+emission against real caller output
+(`data/validation/hmm_sbc.md`).
+
+### A measured phase law, where the library had assumed one
+
+The unresolved-*trans* prior named above is load-bearing, and until now it was
+assumed rather than measured: the published block-switch model fixes the
+long-range asymptote at 0.5, meaning two distant heterozygous sites are as
+likely to be in *trans* as in *cis*. That assumption is wrong, and it is wrong
+by a factor we can state.
+
+Across six isolates and **12,890,743 read-resolved heterozygous pairs**, the
+probability that two heterozygous sites lie in *trans* saturates at
+**A = 0.097 (95% CI 0.090-0.104)** with a time constant of
+**tau = 2.26 het-site steps** — **5.2-fold below** the assumed 0.5. Five
+functional forms were fitted by binomial maximum likelihood and compared both
+by pooled AIC and by leave-one-isolate-out cross-validation scoring held-out
+negative log-likelihood per resolved pair. The fixed-asymptote model is last by
+both criteria and by a wide margin (held-out negLL/pair 0.316836 against
+0.304509 for the saturating exponential), and **the ordering is identical for
+every one of the six held-out isolates**.
+
+We report the two-parameter saturating exponential `p(s) = A(1 - exp(-s/tau))`
+rather than the three-parameter floor-plus-switch form that pooled AIC prefers.
+The third parameter's out-of-sample advantage is 0.000065 negLL per pair, which
+is 190 times smaller than the 0.012391 gap to the published model: on 12.9
+million observations AIC over-selects, and cross-validation shows the extra
+parameter buys essentially nothing. A useful internal check falls out of the
+fitting — the saturating exponential and the free-asymptote block-switch agree
+to six decimal places, because they are the same function reparameterised.
+
+This is a correction to our own default as much as to the literature's, and it
+is the one number in this paper that anyone phasing *C. albicans* can use
+directly whether or not they adopt the rest
+(`data/validation/phase_law/README.md`).
+
 ### Missed calls (Figure 2)
 Across 407,247 measured sites in four isolates, 16,393 (4.0%) GT hard
 calls disagree with the read-count posterior MAP; 24,589 het GT calls
@@ -960,6 +1007,19 @@ recurrent windows and 3.8% median rate quoted above are the figures
 summary hold 1,405 and 3.7% after it (1,432 − 27 = 1,405); the
 panel-overlap count of 21 is unchanged, all 21 panel windows having been
 retained.
+
+**The result is not an artefact of the window size.** The concentration above
+is computed on 10 kb windows, which invites the obvious question of whether a
+different choice would dissolve it. Re-aggregating the same partition to 20 kb
+and 50 kb and re-running each against its own permutation null (10,000
+permutations, seed 20261214) leaves the direction, the magnitude and the
+significance intact: 814 observed against a null mean of 1,366.9 at 10 kb
+(fold 0.595), 270 against 559.7 at 20 kb (0.482), and 40 against 69.0 at 50 kb
+(0.580), with p = 0.0002 at every scale. A 10 kb re-aggregation of the
+committed table reproduces the 814 exactly, which is the sanity check that the
+re-aggregation itself is sound. 5 kb is not evaluable from the committed 10 kb
+tables and is reported as such rather than estimated
+(`data/validation/window_sensitivity/`).
 
 ### Where the concentration is, and is not (post hoc)
 
