@@ -1,0 +1,17 @@
+{
+  "plan_section": "v1.29",
+  "question": "calibration of P(no wild-type copy) with copy number unknown",
+  "not_a_rerun_of": "v1.26 scored accuracy with copy number supplied",
+  "ece_margin": 0.02,
+  "seed_tags": [
+    "20261226:npe:train",
+    "20261226:npe:val",
+    "20261226:npe:test"
+  ],
+  "expected_outcome_recorded_in_advance": "NEGATIVE",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "loss_ratio": 0.8911,
+  "verdict": "NOT EVALUABLE",
+  "reason": "training loss ratio 0.891 did not fall below the registered floor of 0.6"
+}

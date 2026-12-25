@@ -5422,3 +5422,39 @@ quality 59, mean base quality 37.6.
 time.** It has not been run. No allele depth, genotype or P(no wild-type copy)
 from this cohort has been inspected, and none will be before the test runs once
 on the complete set, as registered. v1.32 waits behind it.
+
+### 2026-12-25 — v1.24 ran: NOT EVALUABLE, by one isolate
+
+Run once on all 48, registered seed, 10,000/10,000. The floor was 5 calls with
+P(no wild-type copy) < 0.95; the cohort gave **4**. Every other floor cleared:
+48 of 48 called against a minimum of 30, strata R=20 / SDD=17 / S=11 against a
+minimum of 3.
+
+**Neither threshold is being moved.** Four against five converts to a running
+test with a one-character edit, and that edit would not show in the output. The
+5 and the 0.95 were fixed before any genotype in this cohort was seen, and they
+stand. Not evaluable is the result.
+
+The saturation is real, inspected only after the verdict: 42 of 48 isolates sit
+at allele fraction >= 0.98 and **36 have exactly zero reference reads**, at
+depths of 87 to 155, so this is not a coverage or caller failure. The four
+heterozygous calls are clean rather than marginal, P(no WT) = 0.0000 at allele
+fractions 0.287 to 0.562.
+
+Three of those four are susceptible while carrying a functionally-supported
+substitution and the fourth is resistant at 128 ug/mL. That is recorded in
+`data/validation/gong_allele_dosage.md` and is explicitly **not** offered as
+evidence; a floor of five exists so that four cannot be written up as a trend.
+
+**v1.32 is also unevaluable on this cohort**, for the same reason and without a
+separate run: a severity-weighted composite needs variance in both factors, and
+the zygosity factor has almost none here. Its registration stands unchanged for
+a cohort that can carry it.
+
+**The fourth cohort to fail this way, and the pattern is now the finding.**
+v1.18, v1.19, v1.23 and now v1.24 all died on predictor variance rather than
+statistics. Published *C. albicans* resistance cohorts are composed of isolates
+that have already completed loss of heterozygosity: by the time an isolate is
+sequenced for being resistant, the buffered intermediate this library models is
+usually gone. That is a reportable property of the available data and a sharper
+statement than any of the four nulls on its own.
