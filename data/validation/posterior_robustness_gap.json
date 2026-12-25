@@ -1,0 +1,50 @@
+{
+  "source": "comparative_benchmark.json",
+  "isolates": [
+    {
+      "isolate": "SRR1542425",
+      "n_shared": 9442,
+      "gt_agreement": 0.8603050201228554,
+      "map_agreement": 0.98358398644355,
+      "gap": 0.12327896632069468,
+      "ece": 0.011359093695455735
+    },
+    {
+      "isolate": "SRR1544598",
+      "n_shared": 12538,
+      "gt_agreement": 0.8855479342797894,
+      "map_agreement": 0.9778274046897432,
+      "gap": 0.09227947040995377,
+      "ece": 0.008503103512045062
+    },
+    {
+      "isolate": "SRR1544616",
+      "n_shared": 19384,
+      "gt_agreement": 0.9302001650846059,
+      "map_agreement": 0.9907655798596781,
+      "gap": 0.06056541477507216,
+      "ece": 0.005667866901208428
+    },
+    {
+      "isolate": "SRR1544621",
+      "n_shared": 40447,
+      "gt_agreement": 0.9750290503622024,
+      "map_agreement": 0.9927065048087621,
+      "gap": 0.01767745444655966,
+      "ece": 0.0031435095837044603
+    }
+  ],
+  "pooled": {
+    "shared_sites": 81811,
+    "gt_agreement": 0.9374533986872181,
+    "map_agreement": 0.9889134712935913,
+    "gap": 0.0514600726063732
+  },
+  "gap_positive_in_every_isolate": true,
+  "rank_relationship": {
+    "spearman_gt_vs_gap": -1.0,
+    "n": 4,
+    "caveat": "Four isolates. A perfect rank correlation on four points occurs by chance with probability 1/12 (0.083) under random ordering, so this is suggestive and is not a significant trend. It is reported because the direction is the one the representation predicts, not because four points establish it."
+  },
+  "reading": "Two independent callers, one classical (bcftools) and one deep learning (DeepVariant), disagree on hard genotype calls at 6.3% of shared sites pooled. The read-count posterior's MAP matches the other caller's genotype at 98.9% of the same sites. The posterior therefore agrees with an independent caller better than that caller's hard calls agree with the primary's, and it does so in every isolate examined. This is agreement, not accuracy: neither caller is a reference standard, and no precision or recall is derived from it."
+}
