@@ -66,6 +66,8 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
     # filed it as one, under v1.2, which would have exempted a primary test
     # from correction by accident.
+    ("v1.27", "Caller sensitivity of the posterior (control strain)",
+     "outside BH; methods comparison on a control strain, no biological claim"),
     ("v1.26", "Learned baseline vs analytic posterior (synthetic)",
      "outside BH; synthetic methods comparison, no biological claim"),
     ("v1.25", "ERG11 allele dosage (Indian C. tropicalis)",

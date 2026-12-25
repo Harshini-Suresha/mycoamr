@@ -14,7 +14,7 @@ TABLE = REPO / "data/validation/multiplicity_table.tsv"
 #: CHIF-NET allele-dosage section (2026-12-24).
 #: A new test-bearing plan section must update this count AND regenerate the
 #: table, in the same change.
-EXPECTED_TEST_SECTIONS = 32
+EXPECTED_TEST_SECTIONS = 33
 
 
 def test_table_matches_programmatic_count_from_the_plan():

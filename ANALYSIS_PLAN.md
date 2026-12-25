@@ -4678,3 +4678,35 @@ this BAM. Each of those is reported as not evaluable rather than worked around.
 caller-dependent, and a recommendation that users report the caller alongside
 the posterior. It licenses no change to the model and no claim that either
 caller should be preferred.
+
+### 2026-12-25 — v1.27 ran: NEGATIVE on the primary, with a caveat that outweighs it
+
+Reported in `data/validation/caller_sensitivity.md`. Of 57,791 shared biallelic
+SNVs on SC5314, the buffering call flips at **48** -- a discordance of **0.0008**
+against a threshold of 0.05 fixed before either VCF existed. Median absolute
+change in P(no wild-type copy) is 0.000003, 95th percentile 0.0012. The
+posterior is robust to caller choice at this depth, and the threshold was not
+moved.
+
+**The caveat is more consequential than the primary and is recorded as such.**
+The callers agree about the posterior where both call a site; they disagree
+about which sites to call. 17,295 sites (23.0% of bcftools' biallelic SNV calls)
+are absent from freebayes' output, and 4,995 (8.0%) the other way. The
+registration rightly excluded private sites from the primary -- a site one
+caller never emits has no posterior to compare -- but a user who swaps caller
+gets a different set of positions, and reporting only the primary would mislead.
+That question is flagged, not resolved here.
+
+**A reading of mine was wrong and the correction is kept.** The first few flips
+inspected looked like a systematic bias, bcftools reporting zero reference reads
+where freebayes saw several. Checking all 48 rather than the first five showed
+otherwise: direction is balanced (bcftools higher at 22 of 48), zero-reference
+depth appears in 17% of flips while both callers report `ref_depth == 0` at
+essentially equal rates across all shared sites (0.66% against 0.64%), and flips
+concentrate at low depth (median 11 against 20 overall). That is a sampling
+difference, not a model difference.
+
+This arm cannot measure accuracy -- there is no truth set for SC5314's
+heterozygous sites here -- and says nothing about a learned caller carrying a
+trained prior on heterozygosity, which remains the separate objection in
+`docs/gpu_acceleration_assessment.md`.
