@@ -1,0 +1,496 @@
+# Ploidy-aware probabilistic annotation of antifungal resistance variants
+
+**Harshini Suresha**
+
+King's College London, London, UK
+
+Correspondence: harshini.suresha@kcl.ac.uk
+
+---
+
+## Abstract
+
+**Motivation:** Antifungal resistance annotation reports whether a resistance
+mutation is present. In the obligately heterozygous diploid *Candida albicans*
+this is the wrong question: a heterozygous resistance allele is buffered by its
+wild-type homologue, and the quantity that matters for phenotype is whether a
+wild-type copy remains. No annotation tool reports it, and the parameters
+needed to compute it are assumed rather than measured.
+
+**Results:** We present mycoamr, which computes P(no wild-type copy) from
+read counts with calibrated uncertainty, propagating allelic depth, declared
+ploidy, phasing and inferred loss of heterozygosity. The posterior is
+calibrated on synthetic data and against an orthogonal caller (expected
+calibration error 0.003-0.011), and the loss-of-heterozygosity hidden Markov
+model passes simulation-based calibration. Across 81,811 sites where two
+independent callers both emit a genotype, their hard calls disagree at 6.3%
+while the posterior matches the other caller's genotype at 98.9%: the
+representation is more stable across callers than the one it replaces. We
+measure, from 12,890,743 read-resolved heterozygous pairs, a phase law whose
+asymptote is 0.097 rather than the assumed 0.5. A pre-registered test of
+whether P(no wild-type copy) predicts minimum inhibitory concentration returned
+a null, as did four further registered endpoints; the public archive does not
+currently contain a cohort able to test it, and we show why.
+
+**Availability:** Python and R packages at
+https://github.com/Harshini-Suresha/mycoamr, archived at
+doi:10.5281/zenodo.25265235, under Apache-2.0.
+
+**Contact:** harshini.suresha@kcl.ac.uk
+
+**Supplementary information:** Supplementary data are available at
+*Bioinformatics* online.
+
+---
+
+## 1 Introduction
+
+Azole resistance in *Candida* species arises through a small, well-catalogued
+set of mutations, principally in *ERG11* and in the transcription factors that
+regulate efflux. Current annotation tools report these as presence or absence:
+a variant call matching a catalogued resistance mutation is reported as that
+mutation, and the isolate is annotated accordingly.
+
+For a haploid organism this is adequate. For *C. albicans* it is not.
+*C. albicans* is an obligately heterozygous diploid that does not undergo
+meiosis, and a resistance mutation arising on one homologue leaves the
+wild-type allele on the other. The wild-type enzyme continues to be produced,
+and the resistance phenotype is partially or wholly buffered. This is not a
+hypothesis: it has been demonstrated directly by allele replacement, in
+*C. albicans* and in *C. parapsilosis*, by constructing the heterozygote and
+the homozygote in a common background and measuring each (Coste *et al.* 2006;
+Heilmann *et al.* 2010; Hartuis *et al.* 2024). An early and rarely cited
+instance makes the point sharply: replacing a single *ERG11* copy in the
+Darlington strain produced only a modest increase in resistance, while
+homozygous substitution went considerably further (Kakeya *et al.* 2000).
+
+The phenotypically relevant quantity is therefore not whether the mutation is
+present but **whether any wild-type copy remains**. That depends on zygosity, on
+copy number, on phase when two mutations occur in one gene, and on loss of
+heterozygosity, which removes the buffering homologue and is a recognised route
+to azole resistance. None of these is reported by any current annotation tool,
+and the parameters required to combine them are, in current practice, assumed.
+
+The same question is asked in human cancer genomics, and answered differently.
+Tools exist there to decide whether a tumour retains a wild-type allele at a
+variant site, and at least one reports it probabilistically. They are not
+transferable: they require tumour purity and an external copy-number caller,
+they model clonality rather than mitotic loss of heterozygosity in a stable
+diploid, and they carry no resistance-variant catalogue. A bounded prior-art
+search (Table 2; Supplementary Section S10) found no tool that reports a
+zygosity posterior for a fungal resistance variant, and no published analysis
+that treats fungal resistance annotation as a question about the surviving
+copy rather than about the mutation's presence. Two recent preprints apply
+zygosity-aware language models to variant effect prediction, which is
+convergent in reasoning and disjoint in application.
+
+We set out to establish whether P(no wild-type copy) can be measured from
+routine short-read data with stated uncertainty, and whether that measurement
+improves prediction of azole resistance. **The first aim was achieved and the
+second was not**, and we report both. The software, the pre-registrations, the
+failed endpoints and the reasons they failed are released together.
+
+---
+
+## 2 Materials and methods
+
+### 2.1 The annotation model
+
+mycoamr annotates a VCF against FungAMR (Bedard *et al.* 2024), matching
+variants by gene and protein-level substitution and carrying FungAMR's signed
+confidence scale, in which positive values indicate resistance, negative values
+sensitivity, and magnitude runs from 1 (strongest evidence) to 8 (weakest).
+Annotation returns, for every matched variant, the posterior over genotype
+states, P(no wild-type copy), and the caveats bearing on that estimate.
+
+### 2.2 Probabilistic zygosity
+
+Given reference and alternate read depths at a site, a beta-binomial posterior
+over hom-ref, heterozygous and hom-alt states is computed, with the
+overdispersion parameter fitted and priors (0.6, 0.3, 0.1) fixed a priori.
+P(no wild-type copy) combines this posterior with the probability that the site
+lies in a loss-of-heterozygosity tract, with a residual heterozygosity rate of
+0.02 within tracts. Both constants are fixed rather than fitted, and their
+influence on the headline metric is reported for the grid tested (Supplementary
+Section S3).
+
+### 2.3 Loss of heterozygosity
+
+Loss of heterozygosity is inferred genome-wide, not per variant: heterozygous
+site density is computed in 10 kb windows and compared against the genome
+median by a two-state hidden Markov model. The inference therefore requires the
+whole callset and cannot be reproduced from a variant subset.
+
+### 2.4 Phase
+
+When two mutations fall in one gene, whether they lie in *cis* or in *trans*
+determines whether a wild-type copy remains. mycoamr resolves phase from
+overlapping reads where coverage permits, and otherwise applies a prior. The
+value of that prior is itself measured here (Section 3.2).
+
+### 2.5 Validation data and pre-registration
+
+Validation used public *C. albicans* and *C. tropicalis* short-read data
+(accessions in Supplementary Table S1). Every inferential endpoint was
+registered in a version-controlled analysis plan before the data were
+inspected, with its threshold, its primary comparison and its failure modes
+stated in advance; the plan's SHA-256 is recorded in each result artifact.
+Registered endpoints that returned nulls are reported here alongside those that
+did not. Software is Apache-2.0, tested by 1,309 automated tests across six
+continuous-integration jobs, and every numeric claim in this paper is backed by
+a committed artifact whose integrity is checked by an automated provenance gate.
+
+---
+
+## 3 Results
+
+### 3.1 The posterior is calibrated, and so is the LOH model
+
+On synthetic data at depths from 10 to 200, the zygosity posterior tracks the
+calibration diagonal, with expected calibration error falling from 0.024 at
+depth 10 to 0.001-0.003 above depth 60 (Figure 1). Scored against an
+independent caller's genotypes on real data, expected calibration error is
+0.003-0.011.
+
+The loss-of-heterozygosity model is checked more strictly, by simulation-based
+calibration under its own generative model: 200 replicates, 36,000 windows,
+with the randomised probability integral transform binned into deciles. A
+correctly implemented sampler returns a uniform histogram, and uniformity
+cannot be rejected (chi-squared 13.6, 9 d.f., *P* = 0.1361), with calibration
+error 0.0021 over the same deciles (Figure 1C). This calibrates the posteriors
+under the model family they assume and does not validate the emission
+distribution against real caller output.
+
+### 3.2 The trans prior is 0.097, not 0.5
+
+The phase prior of Section 2.4 is assumed in current practice: the published
+block-switch model fixes its long-range asymptote at 0.5, so that two distant
+heterozygous sites are taken to be as likely in *trans* as in *cis*. We measured
+it.
+
+Across six isolates and **12,890,743 read-resolved heterozygous pairs**, the
+*trans* probability saturates at **A = 0.097 (95% CI 0.090-0.104)** with time
+constant **tau = 2.26 het-site steps** — **5.2-fold below the assumed value**.
+Five functional forms were fitted by binomial maximum likelihood and compared
+by pooled AIC and by leave-one-isolate-out cross-validation. The
+fixed-asymptote model ranks last by both criteria and by a wide margin
+(held-out negative log-likelihood per pair 0.316836 against 0.304509), and the
+ordering is identical for every one of the six held-out isolates. We report the
+two-parameter saturating exponential rather than the three-parameter form that
+pooled AIC prefers, because the third parameter's out-of-sample advantage is
+0.000065 per pair, 190 times smaller than the gap to the published model
+(Figure 2).
+
+This corrects a default in our own software as well as an assumption in the
+literature, and it is directly usable by anyone phasing *C. albicans*.
+
+### 3.3 Where independent callers disagree, the posterior does not
+
+Hard genotype calls from bcftools and DeepVariant — one classical, one deep
+learning — disagree at 6.3% of the 81,811 sites where both emit a call. The
+read-count posterior's maximum *a posteriori* genotype matches the other
+caller's call at **98.9%** of those same sites (Table 1). **The posterior
+therefore agrees with an independent caller better than that caller's hard
+calls agree with ours, in all four isolates with no exception.**
+
+The advantage is largest where the callers agree least, rising from 1.8
+percentage points in the best-agreeing isolate to 12.3 in the worst, while
+calibration error rises only from 0.0031 to 0.0114. Four isolates cannot
+establish a trend and the perfect rank ordering they give would arise by chance
+one time in twelve; we report the direction because it is the one the
+representation predicts, not as a demonstration. The disagreement is
+concentrated at sites bcftools calls heterozygous and DeepVariant calls
+homozygous-alternate, which is precisely the boundary the method exists to
+resolve. This is agreement, not accuracy: neither caller is a reference
+standard, and no precision or recall is derived from it.
+
+**Table 1.** Hard-call agreement between two independent callers, against the
+read-count posterior's agreement with the same caller's genotypes, over sites
+where both callers emit a call. ECE, expected calibration error.
+
+| Isolate | Shared sites | Hard-call GT agreement | Posterior MAP vs other GT | Gap | ECE |
+|---|---:|---:|---:|---:|---:|
+| SRR1542425 | 9,442 | 0.8603 | 0.9836 | +0.1233 | 0.0114 |
+| SRR1544598 | 12,538 | 0.8855 | 0.9778 | +0.0923 | 0.0085 |
+| SRR1544616 | 19,384 | 0.9302 | 0.9908 | +0.0606 | 0.0057 |
+| SRR1544621 | 40,447 | 0.9750 | 0.9927 | +0.0177 | 0.0031 |
+| **Pooled** | **81,811** | **0.9375** | **0.9889** | **+0.0515** | — |
+
+### 3.4 A trained network beats the analytic posterior, and the registered verdict is still negative
+
+Whether a learned model would outperform the analytic posterior was registered
+with a margin before the comparison ran: an improvement of 0.05 was required.
+The network improved accuracy by **0.0117** — 0.9551 to 0.9668, bootstrap 95%
+CI [+0.0105, +0.0130].
+
+**That interval excludes zero. The network is reliably better. The registered
+verdict is negative and is recorded as negative.** The margin was not moved
+afterwards and the architecture grid was not widened. We report this because a
+pre-registration that only ever returns the convenient answer is not a
+pre-registration, and a reader weighing our other registered verdicts is
+entitled to see one that went against the instrument we build.
+
+The registration also predicted that any network advantage would be an artifact
+of learning the offset distribution and would collapse out of distribution. The
+opposite occurred: at copy numbers 10 and 12, never trained on, the network
+scores 0.9480 against the analytic posterior's 0.8370. That arm was registered
+to be reported separately and not pooled, and it localises the remaining
+headroom at high copy number.
+
+### 3.5 On synthetic truth, presence-based calling is no better than chance
+
+Where genotypes are known, the comparison is unambiguous. On synthetic
+variant-carrying sites, presence-only annotation reaches accuracy of
+**0.48-0.52 at every depth tested**, with specificity of **zero** on
+heterozygous sites: it asserts every carried variant, which is correct whenever
+the variant is homozygous and wrong whenever it is buffered. Hard-threshold
+genotype calling does better but still misses **9-17% of true homozygous-alternate
+sites at depth 30 and above**, each of which is an unbuffered resistance call
+reported as heterozygous.
+
+Because no compared tool emits a zygosity posterior, we score the *derived
+state* each representation can express — whether any wild-type copy remains —
+rather than scoring tools on outputs they do not produce. The capability
+comparison (Table 2) records what each tool reports: none emits a zygosity
+posterior, a phase-aware compound heterozygote call, or a
+loss-of-heterozygosity-aware resistance call.
+
+### 3.6 In real isolates the two representations disagree at scale
+
+Across **407,247 measured sites** in four isolates, **16,393 (4.0%)** hard
+genotype calls disagree with the read-count posterior's maximum *a posteriori*
+state, and **24,589 heterozygous calls carry a maximum posterior below 0.9** —
+sites where the called genotype is the most probable one but not confidently so.
+Panel-gene analysis identifies **450 heterozygous variants that reach
+P(no wild-type copy) >= 0.5 through a same-gene partner**: unbuffered candidates
+that no presence-based or genotype-based rule can surface, because the quantity
+depends on the pair rather than on either variant alone.
+
+One contrast makes the practical difference concrete. In the same resistant
+isolates, *ERG11* K143R is homozygous-alternate with P(no wild-type copy)
+approaching 1.0, while *ERG11* F126L is a buffered heterozygote at approximately
+0.0. **A presence-based tool reports both identically.** One has lost its
+wild-type copy and one has not (Figure 3).
+
+**Table 2.** Capability comparison against tools that annotate fungal
+resistance variants, from a bounded prior-art search (December 2026). The
+comparison records what each tool reports, not how accurately it reports it.
+
+| Capability | mycoamr | Presence-based annotators | ChroQueTas | Oncology zygosity tools |
+|---|:---:|:---:|:---:|:---:|
+| Resistance-variant catalogue | yes | yes | yes | no |
+| Short-read VCF input | yes | yes | no (assembly) | yes |
+| Zygosity posterior with uncertainty | **yes** | no | no | yes |
+| P(no wild-type copy) | **yes** | no | no | no |
+| Phase-aware compound heterozygote call | **yes** | no | no | no |
+| LOH-aware resistance call | **yes** | no | no | partial (clonality) |
+| Requires tumour purity / external CNV caller | no | no | no | yes |
+| Fungal species support | yes | yes | yes | no |
+
+### 3.7 Loss of heterozygosity is spatially concentrated, at every window size
+
+Because loss of heterozygosity removes the buffering homologue, where it
+recurs across isolates is a question about where buffering is lost. We
+assembled an atlas of heterozygous-site density in 10 kb windows across 42
+studies, retaining windows assessable in at least three studies, and identified
+**1,432 recurrent windows** with a median loss-of-heterozygosity rate of 3.8%
+(1,405 windows and 3.7% after withholding low-mappability windows; the
+panel-overlap count of 21 is unchanged).
+
+Loss of heterozygosity in these windows is **concentrated far beyond chance**
+against a permutation null matched for GC content and mappability (fold 0.595,
+*P* = 0.0002, 10,000 permutations). A study-held-out replication, splitting
+studies rather than isolates so that none contributes to both sides, reproduces
+the concentration in the held-out partition (Figure 4).
+
+**The result is not an artifact of the window size.** Re-aggregating to 20 kb
+and 50 kb and re-running each against its own null leaves direction, magnitude
+and significance intact: fold 0.482 and 0.580 respectively, *P* = 0.0002 at
+every scale, with the 10 kb re-aggregation reproducing the original count
+exactly.
+
+### 3.8 Annotation cost is linear and small
+
+Annotating 104,366 records takes 1.236 s and 94.7 MiB peak memory; enabling
+loss-of-heterozygosity inference and phasing together raises this to 1.356 s
+and 94.8 MiB. Scaling from 1,000 to 50,000 records is linear (0.304 s to
+0.742 s). Loss-of-heterozygosity inference is therefore effectively free
+relative to parsing, which dominates.
+
+### 3.9 P(no wild-type copy) does not predict MIC: a registered null
+
+The central prediction — that P(no wild-type copy) predicts minimum inhibitory
+concentration better than the binary rule — was registered with its threshold
+and its primary comparison fixed in advance, and tested. **It returned a null.**
+
+So did four further registered endpoints: a serial-isolate architecture test, a
+telomere-proximal analysis in a second species, a cross-sectional replication in
+*C. tropicalis*, and a severity-weighted dosage arm. Each was registered before
+its data were inspected, each threshold was left where it was set, and each is
+reported with the plan hash under which it ran (Supplementary Section S7).
+**Five registered endpoints returned nulls and none was rewritten after the
+fact.** Equivalence testing on five arms supports neither an effect nor its
+absence: every interval is too wide to exclude anything of interest, which is
+the honest reading of underpowered nulls and is reported in place of a claim
+that the effect is absent.
+
+**The reason is not the model but the data, and it is structural.** Testing the
+prediction requires a cohort with both retained heterozygosity and varying
+resistance phenotype, and in the public archive these are anticorrelated. Of
+two candidate cohorts, one has ten MIC doublings of phenotype variance and
+almost no heterozygosity (36 of 48 isolates have zero reference reads at the
+relevant sites, at 87-155x coverage); the other retains heterozygosity but has
+essentially no phenotype variance (100 of 101 isolates at a single MIC). A
+sweep of 6,536 whole-genome runs across four *Candida* species found no cohort
+satisfying both conditions. Isolates are sequenced either because they are
+resistant, by which point loss of heterozygosity has usually occurred, or as
+carriage surveys, which are phenotypically uniform. **The cohort that would test
+this prediction is not missing by accident; the sampling that produces public
+fungal genomes does not generate it.**
+
+### 3.10 Application: buffered resistance calls in a 157-isolate survey
+
+Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
+isolates were classified by P(no wild-type copy). Restricted to the canonical
+resistance set at confidence strength 2 or stronger, **12 of 82 observations
+(14.6%) retain a wild-type copy** and would be reported identically by a
+presence-based rule. This is a descriptive, post-hoc measurement and not a
+registered endpoint.
+
+A gradient accompanies it: a wild-type copy remains in 6.5% of strength-1
+observations, 19.6% at strength 2, 55.1% at strength 3 and 53.0% at strength 8
+(Spearman rho = 0.301, isolate-cluster bootstrap 95% CI 0.195-0.404,
+isolate-level permutation *P* = 0.0002). **This is consistent with buffering and
+is not independent confirmation of it**: evidence strength is not independent of
+study design, since strongly evidenced mutations were characterised largely in
+resistant clinical isolates selected for homozygosity while weakly evidenced
+ones are polymorphisms from carriage surveys. That confound cannot be removed
+with these data.
+
+---
+
+## 4 Discussion
+
+The measurement works and the prediction is untested. Those are separate
+findings and conflating them would misrepresent both.
+
+What is established is that P(no wild-type copy) can be computed from routine
+short-read data with calibrated uncertainty; that the loss-of-heterozygosity
+model underlying it passes simulation-based calibration; that the quantity is
+more stable across independent variant callers than the hard genotype calls it
+replaces; and that a parameter the field has assumed for phasing
+*C. albicans* is wrong by a factor of five, which we measured rather than
+inferred. These do not depend on the clinical prediction holding.
+
+What is not established is that the quantity predicts resistance phenotype
+better than presence does. Five registered endpoints returned nulls, and the
+analysis above locates the cause upstream of the model: no public cohort
+combines retained heterozygosity with phenotype variance, because the sampling
+that generates public fungal genomes selects against their co-occurrence. We
+report this as a structural property of the archive rather than as bad luck,
+having tested it twice across four species and 6,536 runs.
+
+**Limitations.** Nothing here is validated experimentally. The premise —
+buffering — has been tested directly by others, by exactly the allele-replacement
+experiment this work does not perform; **the instrument has not been**. Every
+cited experimental series used a binary het/hom contrast, which is the
+comparator the method claims to improve on rather than evidence that it does. A
+reader should treat the method as a hypothesis generator.
+
+The priors are fixed, not fitted, and the allele-fraction windows trace to a
+single published protocol rather than to per-dataset calibration. Denominators
+are small: the complete truth set evaluates 14 rows, and the pre-registered
+matched-substitution endpoint ran on all 26 registered isolates before its own
+audit declared it untestable, because 17,327 strata drawn from 26 isolates are
+not independent units.
+
+The posterior is robust to caller choice; **the site set is not**. Two callers
+agree closely about the posterior where both call a site and disagree
+substantially about which sites to call: 17,295 sites, 23.0% of one caller's
+biallelic SNV calls, are absent from the other's output, and 4,995 (8.0%) the
+other way. The robustness demonstrated in Section 3.3 is a property of the
+measurement, not of the pipeline feeding it.
+
+Finally, nothing in this work has been reviewed by anyone outside the author.
+Internal consistency between the analysis code and the records is not evidence
+of correctness, and an adversarial statistical review has been prepared and not
+yet obtained.
+
+---
+
+## 5 Conclusions
+
+Zygosity-aware annotation of fungal resistance variants is computable,
+calibrated, and cheap, and it reports a quantity that presence-based annotation
+cannot express. Whether it predicts phenotype better remains open, and the
+obstacle is the composition of the public archive rather than the method. We
+release the software, the pre-registrations and the failed endpoints together,
+so that the first cohort combining retained heterozygosity with phenotype
+variance can test the prediction directly.
+
+---
+
+## Figure captions
+
+**Figure 1. The posterior is calibrated.** (**A**) Observed accuracy against
+mean predicted confidence for the zygosity posterior on synthetic data at
+depths 10-200. (**B**) The same, scored against an independent caller's
+genotypes on real sites. (**C**) Simulation-based calibration of the
+loss-of-heterozygosity hidden Markov model: randomised probability integral
+transform over 36,000 windows in 200 replicates, binned into deciles, with the
+uniform expectation shown. Uniformity cannot be rejected
+(chi-squared 13.6, 9 d.f., *P* = 0.1361).
+
+**Figure 2. A measured phase law.** Observed *trans* fraction against
+separation in heterozygous-site steps, pooled over 12,890,743 read-resolved
+pairs from six isolates, with the fitted saturating exponential
+(A = 0.097, tau = 2.26) and the published block-switch model whose asymptote is
+fixed at 0.5. Inset: leave-one-isolate-out held-out negative log-likelihood per
+pair for all five fitted forms.
+
+**Figure 3. The two representations disagree at scale.** Distribution of
+P(no wild-type copy) for variants called heterozygous by a hard genotype rule,
+across 407,247 measured sites in four isolates, with *ERG11* K143R and F126L
+marked. Presence-based annotation reports every variant in this panel
+identically.
+
+**Figure 4. Loss of heterozygosity is spatially concentrated.** Recurrent
+loss-of-heterozygosity windows across 42 studies, with the GC- and
+mappability-matched permutation null, at 10, 20 and 50 kb window sizes.
+Panel-gene windows are marked.
+
+---
+
+## Data and code availability
+
+Software: https://github.com/Harshini-Suresha/mycoamr (Apache-2.0). Archived
+release: doi:10.5281/zenodo.25265235, which resolves to the latest archived
+version. All validation artifacts, the analysis plan with its registration
+history, and the scripts reproducing every figure are included in the
+repository. Sequencing accessions are listed in Supplementary Table S1. No new
+sequence data were generated.
+
+---
+
+## Acknowledgements
+
+The author thanks the maintainers of FungAMR and of the public sequence
+archives on which this work depends.
+
+**Funding:** No external funding.
+
+**Conflict of interest:** None declared.
+
+---
+
+## Supplementary information
+
+- **S1** Sequencing accessions and cohort composition
+- **S2** Full calibration grids across scenarios and depths
+- **S3** Prior and threshold sensitivity
+- **S4** Per-isolate annotation comparisons and missed calls
+- **S5** Amplified loci and the allele-dosage path
+- **S6** Loss-of-heterozygosity atlas: location, telomere analysis, held-out replication
+- **S7** Registered endpoints in full, with plan hashes and equivalence bounds
+- **S8** Protein language model analysis of *ERG11* substitution severity
+- **S9** *C. tropicalis* replication and tolerance analysis
