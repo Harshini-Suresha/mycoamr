@@ -5,10 +5,27 @@ December 2026), both in the **Genome Analysis** section, on 2026-12-25. Read
 rather than recalled, because the author guidelines and the published papers
 disagree on structure and the published papers are what reviewers see.
 
-- **ABAQS**, Liu, Shabalov, Salamov, Grigoriev, Haridas. btag832.
+- **ABAQS**, Liu R, Shabalov I, Salamov A, Grigoriev IV, Haridas S.
   Annotation-quality scoring across 1700+ fungal and algal genomes.
-- **REMAG**, Gómez-Pérez *et al.* btag901. Eukaryotic MAG recovery.
+  doi:10.1093/bioinformatics/btag832 ·
+  https://academic.oup.com/bioinformatics/article/42/12/btag832/9104164
+- **REMAG**, Gómez-Pérez D, Raguideau S, Warring S, James R, Doré H, Marbouty M,
+  Maignien L, Hildebrand F, Quince C. Eukaryotic MAG recovery.
   Associate Editor: Russell Schwartz.
+  doi:10.1093/bioinformatics/btag901 ·
+  https://academic.oup.com/bioinformatics/article/42/12/btag901/9166882
+
+Two further Genome Analysis papers in the same issue, identified but not read in
+detail, kept here as the next samples if more are wanted:
+
+- **Fast genomic read alignment with minibwa**, btag856 ·
+  https://academic.oup.com/bioinformatics/article/42/12/btag856/9121057
+- **HiCInterpolate**, btag890 ·
+  https://academic.oup.com/bioinformatics/article/42/12/btag890/9136461
+
+Issue table of contents:
+https://academic.oup.com/bioinformatics/issue/42/12 · author guidelines:
+https://academic.oup.com/bioinformatics/pages/author-guidelines
 
 ## 1. The guidelines' section list is not what gets published
 
