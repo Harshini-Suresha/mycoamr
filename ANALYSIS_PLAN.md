@@ -4132,3 +4132,66 @@ intermediates a clean clone lacks are listed last.
 
 All eleven factual claims in the section were verified programmatically
 against the package and the artifacts before it was committed.
+
+### 2026-12-25 — all five experimental papers read from source; all five hold
+
+Every figure in the allele-dosage table was an unverified search snippet,
+barred from the manuscript until read. All five have now been read in the
+published full text on PMC, and **every claim checks out** — which is not what
+happened with Bergin, where three of four quoted strings proved absent from the
+published version.
+
+| paper | PMC | claim | verdict |
+|---|---|---|---|
+| Coste 2006, *Genetics* | PMC1456413 | "codominant with wild-type alleles", hyperactive "only when homozygous" | **both phrases, in one sentence** |
+| Heilmann 2010, *AAC* | PMC2798556 | A643T raises MIC from one allele, "further elevated" from two | **verbatim** |
+| Hartuis 2024, *AAC* | PMC11620491 | CRISPR het/hom series, "the influence of allelic dosage" | **verbatim** |
+| Kim TY 2022, *AAC* | PMC9664844 | het (n=2) MIC 16, hom (n=10) MIC 64 to >256 | **exact, both counts and both ranges** |
+| Dunkel 2008, *Mol Microbiol* | PMC2678921 | *MRR1* homozygosity selected under drug pressure | **stated as the paper's own conclusion** |
+
+**The sentences that matter, verbatim.**
+
+Coste 2006: *"Both hyperactive alleles TAC1-5 and TAC1-7 were codominant with
+wild-type alleles and conferred hyperactive phenotypes only when homozygous."*
+
+Heilmann 2010: *"Replacement of one of the endogenous UPC2 alleles in a
+fluconazole-susceptible strain by the UPC2A643T allele resulted in ERG11
+overexpression and increased fluconazole resistance, which was further
+elevated when the A643T mutation was also introduced into the second UPC2
+allele."* And, on the selective logic: *"a change from heterozygosity to
+homozygosity for the mutated allele confers a selective advantage in the
+presence of the drug."*
+
+Hartuis 2024: *"Homozygous mutants displayed higher fluconazole MIC than their
+heterozygous relatives, whatever the SNP and the genetic background
+considered."* With *"up to >170 fold-MIC increase for the homozygous mutant"*.
+
+Kim 2022: *"Two Y132F isolates with K177N + heterozygous S614P in MRR1 had a
+fluconazole MIC of 16 mg/L"* and *"Ten Y132F isolates with K177N + homozygous
+S614P in MRR1 had a fluconazole MIC of 64 to >256 mg/L"*.
+
+Dunkel 2008: *"The majority of the MDR1 overexpressing strains had become
+homozygous for the mutated MRR1 alleles, demonstrating that the increased
+resistance level conferred by two gain-of-function alleles provides sufficient
+advantage to select for the loss of heterozygosity in the presence of
+fluconazole both in vitro and within the host."*
+
+**Two findings beyond what was claimed.**
+
+*The mechanism is experimentally established, by CRISPR, in a diploid
+Candida.* Hartuis 2024 engineered heterozygous and homozygous mutants of seven
+substitutions in two backgrounds and found the dosage effect for every SNP in
+both. That is the allele-replacement experiment the Limitations section says
+this work does not perform — performed, by others, and absent from the draft.
+
+*Chromosome duplication is an independent route to functional homozygosity,
+which is why chr5 copy number belongs in v1.24 as a covariate.* Coste 2006:
+loss of *TAC1* heterozygosity "can occur by recombination between portions of
+chromosome 5 or by chromosome 5 duplication". Dunkel 2008 reports the same for
+*MRR1* on chromosome 3, with "complete loss of one chromosome and duplication
+of the chromosome containing the mutated MRR1 allele". The covariate was
+registered on the reasoning that a chromosome-level gain changes dosage without
+changing the genotype call; two of these papers demonstrate exactly that
+happening at two different loci.
+
+All five are now citable. Nothing from them has entered the manuscript yet.
