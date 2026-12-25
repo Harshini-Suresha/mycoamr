@@ -102,3 +102,41 @@ methotrexate, a research probe rather than a clinical antifungal.
 
 The GPU stays idle. That is the correct outcome of this search, not a failure
 of it.
+
+## 6. The full sweep, after being asked whether the first one was thorough
+
+It was not. The first pass checked FungAMR's strength-3 rows and the
+literature, and never queried the deep-mutational-scanning databases. Redone:
+
+**Every FungAMR confidence tier, not just 3.** Only three gene/species pairs
+carry a parseable continuous measurement at any tier, and all of them sit at
++/-3: *Erg11* in *C. albicans* (3,819 substitutions, 6 azoles), *Fks1* in
+*S. cerevisiae* (272, 3 echinocandins, **17 positions**), *Dhfr* in
+*P. jirovecii* (354, **1 drug**, methotrexate). The other tiers hold
+categorical MIC breakpoints, not quantitative measurements.
+
+**MaveDB, queried against its API rather than inferred.** `Erg11`, `CYP51`,
+`FKS1`, `fluconazole` and `antifungal` each return **zero** score sets. The
+`azole` hits are false positives: 3-AT is 3-amino-triazole, a
+histidine-pathway inhibitor, and the alpha-synuclein set is yeast toxicity, not
+antifungal resistance. **No fungal AMR deep mutational scan is deposited.**
+
+So the Bédard *ERG11* scan carried by FungAMR is, as far as this search
+reaches, the only substantial fungal AMR DMS dataset in existence -- and it is
+already used here, three times.
+
+**The option dismissed without justification last time: a larger ESM.** ESM-2
+exists at 3B and 15B. At fp16 the 3B fits a T4's 15.6 GB and the 15B does not
+without sharding, so 3B is technically runnable. It is a legitimate experiment
+and it is stated here so the choice is visible rather than silent. It is not
+being run because v1.31 measured within-position rho at 0.38 against
+identity-alone at 0.31, a gap of 0.07, and scaling 650M to 3B typically moves
+DMS Spearman by a few hundredths. The likely outcome is 0.40 for the same
+claim: a model-comparison result, not a result about this project, and the
+clearest possible case of chasing a number.
+
+**What the GPU is actually waiting for.** v1.31's positive licensed reopening
+the composite at the **position** level, where the signal demonstrably lives.
+That needs position-level severity -- already in hand, from the v1.28 LLRs --
+multiplied by zygosity, which is the CHIF-NET cohort still being called. So
+there is a real question queued behind the GPU, and it needs no GPU at all.
