@@ -260,3 +260,103 @@ The honest caveat stays attached: v1.31 established that ESM carries real
 within-position signal on ERG11 selection coefficients. It did **not**
 establish that multiplying that signal by zygosity predicts anything, and that
 remains an open, pre-registrable question rather than a result.
+
+---
+
+## 8. The pre-LOH cohort search, and why it has already finished
+
+Prompted by v1.24's NOT EVALUABLE verdict: if published resistance cohorts are
+saturated with homozygous calls, find one that catches isolates before loss of
+heterozygosity completes. The search was run. **It had already been run in this
+repository, and the answer is recorded.** This section exists so the conclusion
+is in one place rather than spread across four plan sections, and so nobody
+re-runs it a fifth time.
+
+### What was already swept, before tonight
+
+| scope | result |
+|---|---|
+| **all 646 ENA *C. albicans* studies** | swept; 2,449 eligible runs at draw time |
+| serial sets in the whole archive | "essentially no further serial sets" beyond the 12 registered series |
+| PRJNA926612 (47 children, 146 paired runs, up to 6 visits) | subject structure resolvable, but companion MICs are 0.25-1 ug/mL, **100% susceptible, published only in aggregate** |
+| SENTRY surveillance (Castanheira, AAC 2017) | **no reads ever deposited**; and 5 isolates all from the nonsusceptible tail |
+| catheter-biofilm cohort (mBio 2026) | unsuitable by design: susceptible by standard methods, resistant in urine, so MIC is not a property of the genotype |
+
+The plan's own conclusion, written before tonight: *the serial-delta design
+cannot be rescued from public data, and any further attempt needs isolates with
+primary MIC measurement, which is a data-collection problem and not an analysis
+one.*
+
+### The cohort tonight's search surfaced was already in the repository
+
+The strongest hit was Scott et al. (Selmecki lab), 101 *C. albicans* bloodstream
+isolates from 55 patients, serial from 19, BioProject **PRJNA1068683**: an
+unselected bloodstream survey, 86x mean coverage, genome heterozygosity 0.3-0.65%
+(mean 0.45%), and EUCAST MICs plus fluconazole tolerance.
+
+That is already this project's cohort. `PRJNA1068683` is in the manuscript's
+data-availability statement, `data/scott2026_cohort.tsv` holds 87 isolates across
+44 cases, and **`scott2025-calling` is the library's default zygosity preset**.
+The tolerance endpoint registered against it as v1.7 has run:
+
+- rho (isolate level, n=87): **-0.077**
+- permutation p between cases: **0.1393**
+- cluster bootstrap 95% CI: **(-0.413, 0.229)**
+
+Null, and the result file carries its own correction that it was not genuinely
+pre-registered, because the isolate-level values had been computed before the
+registration was written.
+
+Ropars et al. 2018 (*Nat Commun* 9:2253, 182 isolates, 65,629 heterozygous SNPs
+each) was not reachable tonight -- the publisher returned 503 twice -- so its
+accessions are unverified. It fails the design test regardless: it is a
+population-genomics survey with no antifungal susceptibility data, so it has
+heterozygosity and no outcome.
+
+### The actual constraint, which v1.24 sharpens
+
+The problem was never "find isolates that retain heterozygosity". Those exist,
+and this project already has 87 of them. The problem is that the two things the
+test needs are **anticorrelated in the public archive**:
+
+| cohort | retained heterozygosity | varying resistance phenotype |
+|---|---|---|
+| Gong 2023 (n=48) | **no** -- 36 of 48 have zero reference reads at 87-155x | **yes** -- 10 doublings of fluconazole MIC |
+| Scott 2025 (n=101) | **yes** -- 0.3-0.65% heterozygous positions | **no** -- 100 of 101 at MIC50 0.5 |
+
+That is not bad luck twice. It is the sampling process: an isolate reaches a
+resistance paper *because* it is resistant, and by then loss of heterozygosity
+at the target has usually completed; an isolate reaches a surveillance or
+population paper without regard to phenotype, and is therefore almost always
+susceptible, so the outcome has no variance.
+
+**So the buffered intermediate state this library models is precisely the state
+that public sequencing under-samples, and it is under-sampled for a structural
+reason rather than an accidental one.** Four nulls (v1.18, v1.19, v1.23, v1.24)
+and one more here (v1.7) are five independent encounters with the same wall.
+
+### What would actually satisfy the design
+
+Stated as requirements, not as a wish:
+
+1. Isolates sampled **without reference to resistance phenotype** -- surveillance,
+   carriage, or consecutive clinical isolates.
+2. **Primary MIC measured on every isolate**, not reported in aggregate, and
+   mapped to accessions isolate by isolate.
+3. Enough azole exposure in the source population that the MIC distribution has
+   a tail -- a 100%-susceptible collection tests nothing.
+4. Heterozygosity retained at a resistance locus in at least ~5 isolates, which
+   is v1.24's registered floor and the one it missed by one.
+
+Requirements 1 and 3 are in tension and that tension is the whole difficulty.
+The populations with azole pressure are the ones whose isolates have finished
+LOH. A cohort satisfying both would most plausibly come from **prospective
+sampling in a high-azole-exposure setting with per-isolate MIC**, which is a
+collection protocol, not a database query.
+
+### Status of this line
+
+Not abandoned, and not pretended to be answerable. The library annotates the
+quantity correctly; v1.31 shows the severity instrument works; the registrations
+stand. What is missing is material, and this section records that the search for
+it across the public archive is complete rather than merely unfinished.
