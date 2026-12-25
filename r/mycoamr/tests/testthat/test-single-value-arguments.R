@@ -71,11 +71,22 @@ test_that("cohort_report passes a single results directory through", {
   # that one directory survives coercion and the call fails on the missing
   # manifest -- a Python-side error about the file -- rather than on the
   # directory having been flattened to a bare string.
+  #
+  # database_path is the local parity fixture, as every other test in this
+  # suite passes it. Left NULL, cohort_report fetches the FungAMR release over
+  # the network, and a transient failure there raises a download error from
+  # fungamr$load() instead of the FileNotFound this expects -- so the test went
+  # red on a commit that touched only ANALYSIS_PLAN.md and the multiplicity
+  # table, nothing reachable from R. The assertion was about argument coercion
+  # and should not have been able to fail because a release server was busy.
+  database <- system.file("extdata", "parity", "parity.tsv", package = "mycoamr")
+  skip_if(database == "", "parity fixture not installed")
   expect_error(
     cohort_report(
       manifest_path = file.path(tempdir(), "absent-manifest.tsv"),
       results = file.path(tempdir(), "one-directory"),
-      species = "Candida albicans"
+      species = "Candida albicans",
+      database_path = database
     ),
     regexp = "absent-manifest|No such file|not exist|FileNotFound"
   )
