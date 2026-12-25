@@ -4710,3 +4710,82 @@ This arm cannot measure accuracy -- there is no truth set for SC5314's
 heterozygous sites here -- and says nothing about a learned caller carrying a
 trained prior on heterozygosity, which remains the separate objection in
 `docs/gpu_acceleration_assessment.md`.
+
+## Does a protein language model predict ERG11 azole resistance? v1.28 — registered before any sequence is scored
+
+ESM variant scoring is established in this clade: a 2025 mBio study scored Erg3
+substitutions across five *Candida* species by the log-likelihood gap between
+mutant and wild-type residue. Searching for the same applied to **ERG11**, the
+azole target itself, returns nothing. This arm asks whether it works, and is
+registered before a single residue is scored.
+
+**Why circularity is not the threat it would normally be.** The usual objection
+to scoring a curated database with a language model is that the curation may
+itself rest on conservation or structural reasoning, so the model recapitulates
+the label. FungAMR's confidence scale makes that testable and, in this stratum,
+moot: strength 3 means *quantified by bulk competition assay*, that is deep
+mutational scanning. Those labels are **measured competitive fitness under
+drug**, not inference from alignments. A language model cannot recapitulate a
+phenotype it was never shown.
+
+**Data, fixed now.** *C. albicans* ERG11 substitutions in
+`FungAMR_070425.tsv` at confidence strength exactly 3, single amino-acid
+substitutions only, where the sign is unambiguous across all rows for that
+substitution. That is **3,263 substitutions, 712 labelled resistance and 2,551
+labelled sensitivity**, 21.8% positive, spanning positions 55 to 511. The 556
+substitutions carrying both signs within the stratum are **excluded**, decided
+here and not after seeing scores. Substitutions at any other confidence strength
+(43 of them) are excluded, because mixing evidence types would mix label
+meanings.
+
+**Sequence.** The Erg11/Cyp51 protein as ChroQueTas extracted it from
+SRR1542425, the susceptible progenitor, 529 aa. Every one of the 3,819 tier-3
+FungAMR substitutions has a wild-type residue matching this sequence at its
+stated position, so the coordinate frame is verified rather than assumed.
+
+**Model and score.** ESM-2 at 650M parameters, inference only, no fine-tuning
+and no training of any kind. Each substitution scores as the masked-marginal
+log-likelihood ratio, `log P(mutant | context) - log P(wild-type | context)`,
+with the position masked -- the standard zero-shot formulation and the one the
+Erg3 study used. One forward pass per position, 457 distinct positions.
+
+**Primary, fixed now, and two-sided on purpose.** The area under the ROC curve
+for the log-likelihood ratio separating resistance-labelled from
+sensitivity-labelled substitutions. **Separation is declared if
+|AUROC - 0.5| >= 0.15** -- that is, AUROC at or above 0.65 or at or below 0.35
+-- **and** a 10,000-replicate bootstrap 95% CI excludes 0.5.
+
+The test is two-sided because the direction is genuinely unknown in advance and
+pretending otherwise would be dishonest. A language model scores evolutionary
+plausibility. Azole resistance substitutions sit under positive selection only
+in the presence of drug, and several cluster at conserved catalytic-site
+positions, so they may well score as *implausible*. If resistance variants score
+low, ESM is detecting "this residue matters" rather than "this confers
+resistance", and that distinction will be stated in the result whichever way the
+number falls.
+
+**Controls, specified now.**
+- Shuffled labels, same scores: AUROC must land within 0.5 +/- 0.03, or the
+  harness is suspect rather than the finding real.
+- Position-only baseline: AUROC from the residue position alone. If position
+  alone matches the model's AUROC, ESM has added nothing beyond "which part of
+  the protein", and the primary is reported as uninformative regardless of its
+  value.
+- Wild-type residue identity baseline, same logic.
+
+**Not evaluable** if ESM-2 cannot be obtained or run; if fewer than 200
+resistance-labelled substitutions survive filtering; or if the masked-marginal
+score is constant or degenerate across substitutions. Each is reported as not
+evaluable rather than worked around.
+
+**What a positive licenses.** A statement that a zero-shot protein language
+model carries signal about ERG11 azole resistance, and -- the part this project
+is actually for -- permission to ask the composite question nobody has asked:
+whether a substitution's predicted severity combined with its **zygosity and
+copy number** predicts resistance better than either alone. That composite is
+**not** tested here and is not claimed by this arm.
+
+**What it does not license.** No clinical use, no claim that ESM should replace
+curation, no claim about any isolate, and no extrapolation to other genes, other
+drugs or other species. The arm scores one protein against one database's
+phenotype-backed tier.
