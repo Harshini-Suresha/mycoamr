@@ -40,6 +40,16 @@ its first release.
   cautious direction, but `P(no wild-type copy)` should be read above four
   copies as evidence a wild-type copy remains and not as evidence none does.
 
+  The copy number this depends on is itself an estimate, so its error was
+  measured too (`examples/calibrate_copy_number_error.py`): the two error
+  directions move opposite each other, and underestimating is the dangerous
+  one. At a true four copies read as two, a locus with one wild-type copy left
+  is called unbuffered in 0.210 of cases at depth 400 against 0.188 at depth
+  50 -- it rises, because more reads make a misspecified posterior more
+  confident in the wrong state. Overestimating instead raises misses (0.405
+  worst cell) and drops false unbuffered calls to 0.002 or below. Where a
+  copy-number ratio is ambiguous between two integers, report at the higher.
+
   Partner variants clear only the mass with exactly one wild-type copy
   remaining: a partner occupies one copy and cannot clear the three wild-type
   copies of a `1/4` state. Subclonal mass describes a population mixture

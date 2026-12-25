@@ -122,4 +122,8 @@ about four.
 Synthetic only. Two generators, one concentration (20), one error rate (0.01),
 and copy number treated as exactly known -- in real data it is an estimate with
 its own error, which this does not propagate. A copy number wrong by one shifts
-every state label, and the binary with it; that sensitivity is unmeasured here.
+every state label, and the binary with it. **That sensitivity has since been
+measured** in `copy_number_error_calibration.md`: underestimating is the
+dangerous direction and does not improve with depth (0.210 false-unbuffered at
+a true four copies read as two, depth 400), overestimating is the cautious one,
+and the operational rule is to round an ambiguous ratio up.

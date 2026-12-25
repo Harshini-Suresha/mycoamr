@@ -542,16 +542,39 @@ manufacture resistance -- but under-calling it by 13% overdispersed, and by up
 to 39% in the worst depth cell, is a real limit on reporting the unbuffered
 state at high copy number.
 
-The reading we take from this is correspondingly narrow, and narrower than the
-capability alone would suggest. `P(no wild-type copy)` may be reported at a
-supplied copy number as evidence that a wild-type copy *remains*; it should not
-be reported above roughly four copies as evidence that none does, which is
+Because the method now depends on a copy number supplied from outside it, the
+obvious next question is what happens when that number is wrong -- real copy
+number being a ratio from relative depth, where 4.0x may be three copies or
+five. Measured the same way (`examples/calibrate_copy_number_error.py`,
+`data/validation/copy_number_error_calibration.md`, reads generated at one copy
+number and scored under another), the two error directions separate cleanly and
+move opposite each other. Overestimating is cautious: misses rise with the
+offset, to 0.123 averaged and 0.405 in the worst cell at two copies too many,
+while the rate of falsely asserting that no wild-type copy remains falls to
+0.002 or below. Underestimating is the dangerous one, and it has a property
+worth stating plainly because it inverts the usual remedy: at a true four
+copies read as two, the adjacent state -- one wild-type copy genuinely left --
+is called unbuffered in 0.188 of cases at depth 50 and **0.210 at depth 400**.
+It rises. An observed fraction near 0.75 falls between the 1/2 and 2/2 states
+of a two-copy model, and additional reads make a misspecified posterior more
+confident in the wrong state rather than less, so sequencing deeper is the one
+response that makes this particular error worse. The well-specified generator
+never exceeds 0.043 at that state and reaches 0.000 by depth 400, so it is
+overdispersion together with misspecification, not misspecification alone, that
+produces the failure. The practical consequence is a rule we can state: where a
+ratio is ambiguous between two integers, report at the higher one.
+
+The reading we take from all of this is correspondingly narrow, and narrower
+than the capability alone would suggest. `P(no wild-type copy)` may be reported
+at a supplied copy number as evidence that a wild-type copy *remains*; it should
+not be reported above roughly four copies as evidence that none does, which is
 precisely the claim an amplified resistant isolate invites. The dosage label
 above four copies may not be reported as though it were measured, and copy
-number must come from depth-based inference rather than allele fraction. One
-sensitivity bounds all of it and is unmeasured: copy number in real data is an
-estimate, a value wrong by one shifts every state label and the binary with it,
-and that propagation is not quantified here. The *C. tropicalis* numbers above
+number must come from depth-based inference rather than allele fraction, rounded
+up where it is ambiguous. What remains unmeasured is narrower than before but
+still real: copy-number callers do not err uniformly across copy number, GC
+content or mappability, and this models an integer offset rather than any
+caller's actual error distribution. The *C. tropicalis* numbers above
 are an illustration on published counts, not a validation -- no isolate in that
 cohort has a measured allele count to check against, and the cohort is
 registered NOT RUNNABLE for the association question because its amplification
@@ -1927,7 +1950,10 @@ it detects a retained wild-type copy almost perfectly and confirms that none
 remains at 0.77 to 0.87 at eight copies, so an amplified locus can be reported
 as buffered with confidence and should not be reported as unbuffered on this
 evidence alone -- the reading an amplified resistant isolate most invites is
-the one the calibration least supports. Within diploids the
+the one the calibration least supports. The copy number must also be supplied
+from depth, and rounded up where the ratio is ambiguous: underestimating it is
+the one error in either dosage calibration that additional sequencing makes
+worse rather than better. Within diploids the
 evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
 parapsilosis* enters only through re-analysis of published zygosity, and *C.
 dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.
