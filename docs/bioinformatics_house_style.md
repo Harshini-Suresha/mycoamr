@@ -1,0 +1,121 @@
+# What Bioinformatics papers actually look like
+
+Read from two Original Papers in the current issue (Volume 42, Issue 12,
+December 2026), both in the **Genome Analysis** section, on 2026-12-25. Read
+rather than recalled, because the author guidelines and the published papers
+disagree on structure and the published papers are what reviewers see.
+
+- **ABAQS**, Liu, Shabalov, Salamov, Grigoriev, Haridas. btag832.
+  Annotation-quality scoring across 1700+ fungal and algal genomes.
+- **REMAG**, Gómez-Pérez *et al.* btag901. Eukaryotic MAG recovery.
+  Associate Editor: Russell Schwartz.
+
+## 1. The guidelines' section list is not what gets published
+
+The author guidelines specify "Title page, Structured Abstract, Introduction,
+System and methods, Algorithm, Implementation, Discussion, References." **Neither
+published paper uses that.** Both use:
+
+```
+1 Introduction
+2 Materials and methods   (5 numbered subsections each)
+3 Results                 (7 and 11 numbered subsections)
+4 Discussion
+5 Conclusions
+```
+
+So a **Results section is standard**, and the earlier worry that the validation
+programme would have to be dissolved into "Algorithm" and "Implementation" was
+based on the guidelines rather than on practice. The conventional skeleton is
+fine, and this correction removes a restructure from the plan.
+
+## 2. Real length
+
+| | body words | abstract words |
+|---|---|---|
+| ABAQS | **5,969** | 177 |
+| REMAG | **6,387** | ~230 |
+
+Body counted from "1 Introduction" to "Author contributions", excluding
+references and front matter. So the practical target is **about 6,000 words of
+body text**, not a literal 5,000, and both published papers sit at or slightly
+above the nominal limit. The 20% desk-return rule still binds; these are inside
+it. The draft at 22,243 is not.
+
+## 3. Results subsection headings are declarative claims
+
+Every Results heading states its finding rather than naming a procedure:
+
+- ABAQS: "3.3 ABAQS methodology is robust"; "3.4 ABAQS is more comprehensive
+  than BUSCO in assessing overall genome annotation quality"; "3.5 ABAQS
+  provides a more comprehensive metric than PSAURON"; "3.7 Targeted filtering
+  can improve annotation quality".
+- REMAG: "3.2 Benchmark on synthetic datasets"; "3.8 Ablation testing";
+  "3.9 Benchmark on short-read real data".
+
+**Named competitors get their own numbered subsection each.** This is how the
+category's mandatory "compared to existing state-of-the-art methods" requirement
+is discharged in practice: not as a paragraph, but as dedicated headed sections.
+
+## 4. The benchmark order is fixed
+
+REMAG's Results run: pipeline overview → **synthetic benchmarks** → component
+filtering → simulated short-read → simulated long-read → **computation time** →
+**ablation** → **real data** → application.
+
+Synthetic truth first, real data after, with runtime and ablation treated as
+expected rather than optional. Neither paper leads with biology; both lead with
+the method and its validation, and the biological application comes last.
+
+**This is the shape mycoamr's evidence is already in**, which was not obvious
+before reading them.
+
+## 5. The abstract
+
+Two headings are enough. ABAQS used Motivation / Results / Availability and
+implementation; REMAG used Summary / Availability and implementation. Target
+**about 180–230 words**, not the 150 the guidelines "recommend" and not the
+1,000 in the present draft.
+
+REMAG's rhetorical order, which transfers almost directly:
+
+1. field context, one sentence;
+2. **the gap** ("Yet, despite ... recovery lags behind");
+3. **why the gap exists** ("A major bottleneck is that most state-of-the-art
+   pipelines exclusively rely on prokaryotic ... databases");
+4. "To address this gap, we present X";
+5. method, two or three sentences;
+6. **benchmark claim against state of the art**;
+7. one closing sentence on what it enables.
+
+Step 3 is where mycoamr is unusually strong, because the equivalent sentence can
+carry a measurement rather than an assertion: heterozygosity is detected by the
+caller and discarded by the filtering policy, 0 of 27,355 reported against
+135,987 of 169,048 raw.
+
+## 6. The Availability sentence is a hard requirement with a template
+
+REMAG: "REMAG is open source and available at https://github.com/... under the
+MIT license. **An archived release (v0.6.2) is available at
+https://doi.org/10.5281/zenodo.23942988.**"
+
+**This is a blocker for us.** The archived Zenodo release is v0.1.0, which
+predates this analysis and contains the phase defect that inverted the quantity
+the library exists to measure. Publishing that DOI in the abstract would point
+readers at broken code. **v1.0.0 must be archived before submission**, and the
+abstract must cite the new version DOI, not the concept DOI and not v0.1.0.
+
+## 7. What we have against the pattern
+
+| house element | ours |
+|---|---|
+| synthetic-truth benchmark | yes, `comparative_benchmark.md` |
+| real-data comparison vs named tools | yes, snippy and TheiaEuk, measured |
+| calibration | yes, ECE 0.006 |
+| ablation | yes, in `comparative_benchmark.md` |
+| runtime / compute time | **partial** — appears in `learned_baseline_comparison.md` and `workflow_ploidy_verification.md`, not as a dedicated benchmark |
+| archived release DOI | **no** — v0.1.0 only, and it is defective |
+
+Two gaps, one small and one blocking: a runtime subsection is cheap to add and
+is expected house style; the Zenodo archive of v1.0.0 is mandatory and must
+happen before submission.
