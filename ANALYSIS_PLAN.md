@@ -4527,3 +4527,34 @@ because Kaggle GPU sessions may compete for the concurrent-session slots the
 
 **Status: registered, unrun.** No data generated, no network built, no weight
 initialised.
+
+### 2026-12-25 — v1.26 started locally; the deferral condition and its rationale
+
+The registration above says the comparison "will not be started until b6 through
+b9 are pushed". It is being started now, before that, and the departure is
+recorded here rather than applied silently.
+
+**The stated reason for deferring does not apply to how it is being run.** The
+reason given was that *Kaggle* GPU sessions may compete for the concurrent batch
+CPU session slots the 48-isolate calling run is waiting on. This run touches no
+Kaggle resource: data generation and training are local, on CPU. b6 through b9
+remain unpushed and still blocked by the session cap, the watcher is still
+sweeping for slots, and nothing here changes their position in that queue. The
+priority stated in the registration -- that the calling run comes first -- is
+preserved, because the two no longer contend for anything.
+
+**The framework is scikit-learn's `MLPClassifier`, not a GPU framework.** Every
+hyperparameter fixed in the registration is settable on it and is set: ReLU,
+Adam, learning rate 1e-3, batch 4096, 30 epochs, hidden sizes (64, 64),
+(128, 128) and (256, 256). The registration declared the GPU "not required" and
+the work "not GPU-bound", so running on CPU is what it describes rather than a
+substitution. Confirmed against the installed version (1.10.0) before starting.
+
+**Nothing else changes.** The generators and their parameters, the feature list,
+the seed-disjoint splits, the out-of-distribution set at copy numbers 10 and 12,
+the architecture grid, the selection-on-validation rule, the single test
+evaluation, balanced accuracy as the primary metric, the +0.05 threshold with a
+bootstrap CI excluding zero, the control at offset 0, and the three named
+failure modes are all as registered. `scikit-learn` is installed into the
+development environment only and is not added to the package's runtime
+dependencies.
