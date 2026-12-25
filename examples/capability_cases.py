@@ -10,11 +10,11 @@ have to re-derive the numbers by hand.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from types import SimpleNamespace
 
 from mycoamr.annotate import ResistanceIndex, annotate
 from mycoamr.databases import fungamr
@@ -24,7 +24,7 @@ from mycoamr.variants import read_vcf
 from mycoamr.zygosity import LOHMap
 from mycoamr.zygosity import analyse as phase_analyse
 from mycoamr.zygosity import scan as loh_scan
-from mycoamr.zygosity.phase import Phase, is_phased
+from mycoamr.zygosity.phase import CompoundHet, Phase, PhaseReport, is_phased
 from mycoamr.zygosity.transitions import compare
 
 SPECIES = "Candida albicans"
@@ -178,12 +178,21 @@ class _FakeAnnotated:
 
 
 def synthetic_trans() -> dict:
-    before = SimpleNamespace(
-        compound=[SimpleNamespace(gene="ERG11", phase=Phase.CIS)],
+    # Built from the library's own PhaseReport/CompoundHet rather than a
+    # SimpleNamespace. The previous stub set ``compound=``, a name PhaseReport
+    # has never had: transitions.phase_for reads ``compound_genes``, so this
+    # function raised AttributeError and the constructed trans case could not be
+    # regenerated at all. It went unnoticed because examples sit outside the
+    # gate and the artifact was already on disk. Using the real dataclasses
+    # means a future rename breaks this loudly instead of silently.
+    before = PhaseReport(
+        genes_examined=1,
+        compound_genes=[CompoundHet(gene="ERG11", phase=Phase.CIS)],
         phased_input=True,
     )
-    after = SimpleNamespace(
-        compound=[SimpleNamespace(gene="ERG11", phase=Phase.TRANS)],
+    after = PhaseReport(
+        genes_examined=1,
+        compound_genes=[CompoundHet(gene="ERG11", phase=Phase.TRANS)],
         phased_input=True,
     )
     report = compare(
@@ -216,6 +225,36 @@ def resolver(name):
     return canonical_gene(name, SPECIES)
 
 
+def input_provenance(meta: dict[str, str]) -> dict[str, object]:
+    """Path, size and digest of every file a case was derived from.
+
+    These inputs are deliberately not carried in the repository -- they run 21
+    to 94 MB per directory -- so a digest here cannot reproduce them. What it
+    does is let someone who regenerates them from the recorded accessions check
+    that they rebuilt the same bytes these numbers came from, which is the part
+    that was previously unrecorded: the artifact named its outputs and its
+    database versions but never the four files behind each pair.
+    """
+    files: dict[str, object] = {}
+    for role, rel in meta.items():
+        if not role.endswith(("_raw", "_phased")):
+            continue
+        path = Path(rel)
+        if not path.exists():
+            files[role] = {"path": rel, "status": "absent when generated"}
+            continue
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        files[role] = {
+            "path": rel,
+            "bytes": path.stat().st_size,
+            "sha256": digest.hexdigest(),
+        }
+    return files
+
+
 def main() -> int:
     out = {
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -225,6 +264,12 @@ def main() -> int:
             "Patient 42 is a no-MIC-change control. The trans example is "
             "constructed because no natural trans pair was resolved in the "
             "four BAMs."
+        ),
+        "inputs_note": (
+            "Per-pair input files are listed under pairs.<name>.inputs with a "
+            "sha256 of each. They are not tracked in the repository; the digest "
+            "lets a regenerated copy be checked against the bytes these numbers "
+            "were computed from."
         ),
         "pairs": {},
         "synthetic_trans": synthetic_trans(),
@@ -251,6 +296,10 @@ def main() -> int:
         out["pairs"][name] = {
             "early": meta["early"],
             "late": meta["late"],
+            # The four files these numbers were computed from. Previously the
+            # artifact named the isolates but not the inputs, so a reader could
+            # not tell which VCFs produced them.
+            "inputs": input_provenance(meta),
             "mic_early": meta["mic_early"],
             "mic_late": meta["mic_late"],
             "summary": report.summary(),

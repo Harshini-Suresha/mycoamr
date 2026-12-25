@@ -1993,9 +1993,19 @@ in the repository, so `capability_cases.py`, `compare_fungar_expansion.py` and
 run. Each directory now records which accessions to fetch and what is tracked
 in their place, and the per-case reports carry the database version, declared
 ploidy and zygosity windows behind every published number. Regenerating them
-takes hours per accession. One aggregate output,
-`capability_cases.json`, still does not name its own inputs, unlike the
-project's other validation artifacts.
+takes hours per accession. One aggregate output, `capability_cases.json`, did
+not name its own inputs, unlike the project's other validation artifacts; it now
+records the path, size and SHA-256 of all four VCFs behind each pair, which
+cannot reproduce inputs the repository does not carry but does let a regenerated
+copy be checked against the bytes the published numbers came from. Closing that
+gap exposed a second one: `capability_cases.py` could not be run at all. Its
+constructed trans example built a stub phase report with a `compound` attribute,
+while `transitions.phase_for` reads `compound_genes` -- a rename that removed a
+`getattr` fallback, itself a documented fix for an earlier silent bug, and broke
+this caller without any test noticing, since examples sit outside the gate and
+the artifact was already on disk. The stub is now built from the library's own
+`PhaseReport` and `CompoundHet`, so a further rename fails loudly; rebuilding it
+reproduces every previously published value in that artifact unchanged.
 
 ## Acknowledgements / Funding / Competing interests / Contributions
 
