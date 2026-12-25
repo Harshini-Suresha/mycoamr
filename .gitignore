@@ -176,3 +176,14 @@ notebooks/*_files/
 # notebook, one per batch, each with BATCH patched and a kernel-metadata.json.
 # The generator is tracked; nine 23 KB copies of one notebook are not.
 kaggle/gong_chifnet_call/push/
+
+# The per-isolate coverage tables from the CHIF-NET calling run. These back the
+# chromosome-5 copy-number covariate v1.24 registers, so a clean clone without
+# them cannot reproduce that term. The blanket *.tsv rule above had been
+# swallowing them: the pilot VCF, index and flagstat were tracked while its
+# coverage table silently was not.
+!data/gong2023/calling/out/*.coverage.tsv
+
+# Staging for downloaded kernel output. Untrusted until verified, and only
+# verified files are copied into out/, so the staging area itself is transient.
+data/gong2023/calling/staging/
