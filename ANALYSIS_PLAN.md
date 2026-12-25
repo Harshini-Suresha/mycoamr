@@ -5072,3 +5072,29 @@ with that one isolate outstanding.
 
 Arithmetic, stated so it can be checked: 23 with calls, 24 now running, 1
 missing, 48 in the cohort.
+
+### 2026-12-25 — SRR13587621 diagnosed and re-running; 48 is now reachable
+
+The missing isolate was not a bad path or absent data. Batch 6's log shows
+`FAILED: could not fetch a valid
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR135/021/SRR13587621/SRR13587621_1.fastq.gz`
+after all eight retries. That URL returns **HTTP 206 now**, and ENA's own file
+report lists both mates at 658,405,351 and 711,408,034 bytes. The accession
+convention was also correct: an eleven-character accession takes its last two
+digits as the subdirectory, so `021` is right.
+
+So the cause was a **slow transfer, not a missing file**. The notebook caps each
+attempt at `--max-time 900` with `--speed-limit 1024`, and 658 MB inside 900
+seconds needs about 730 KB/s sustained; a slower link fails every attempt
+identically, which is what the log shows.
+
+`kaggle/gong_repair_srr13587621` re-runs that isolate alone with the cap raised
+to 3,300 seconds and attempts from 8 to 12, carrying both earlier fixes. Running.
+
+**A completed batch is not evidence that every isolate in it completed.** Batch 6
+reported success with four of five isolates done, and nothing surfaced the gap --
+it was found only by counting accessions against outputs. Worth remembering for
+the batches now running.
+
+With this, the cohort can reach 48: 23 already called, 24 across batches 1, 2, 8
+and 9, and this one.

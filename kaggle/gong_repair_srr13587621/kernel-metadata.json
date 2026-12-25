@@ -1,0 +1,15 @@
+{
+  "id": "harshinisuresha/gong-repair-srr13587621",
+  "title": "gong-repair-srr13587621",
+  "code_file": "gong_chifnet_call.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "harshinisuresha/calb-sc5314-reference"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
