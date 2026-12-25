@@ -5098,3 +5098,71 @@ the batches now running.
 
 With this, the cohort can reach 48: 23 already called, 24 across batches 1, 2, 8
 and 9, and this one.
+
+## ESM against the continuous DMS selection coefficient, v1.31 — registered before any correlation is computed
+
+**This exists because v1.28 and v1.30 were posed on a weaker version of the
+data than was available, and that is my error rather than a property of the
+question.** FungAMR's confidence-strength-3 rows for *C. albicans* ERG11 are a
+full deep-mutational-scanning panel: 3,819 substitutions measured against **six
+azoles** -- clotrimazole, fluconazole, isavuconazole, itraconazole, posaconazole
+and voriconazole -- each carrying a continuous **selection coefficient** in the
+`MIC` field, parseable in 22,914 of 22,914 rows, spanning -1.122 to +0.645.
+
+The binary label v1.28 and v1.30 used is essentially the **sign** of that
+coefficient: 95.0% sign agreement, with median +0.145 for the resistance label
+and -0.351 for sensitivity. So both earlier arms thresholded a quantitative
+measurement, discarding its magnitude and collapsing six drugs into one label.
+Neither verdict is withdrawn -- each answered what it asked -- but neither asked
+the stronger question the data supports.
+
+**No new GPU work.** The ESM-2 650M masked-marginal LLRs computed for v1.28 are
+reused unchanged. Nothing is re-scored, no model is swapped, and no filtering is
+revisited; only the response variable changes, from a sign to the number the sign
+came from.
+
+**Primary, fixed now, and position-controlled on purpose.** v1.30 established
+that position carries nearly all of the binary signal (0.9415) while
+substitution identity carries almost none. The question that remains open, and
+that a variant effect predictor exists to answer, is whether ESM tracks the
+selection coefficient **beyond what position alone explains**. The primary is
+therefore the **within-position Spearman correlation**: per-position means are
+removed from both the LLR and the coefficient, and the correlation of the
+residuals is computed, per drug.
+
+**Signal is declared only if the within-position Spearman reaches |rho| >= 0.20
+in at least four of the six drugs, each with a 10,000-replicate bootstrap 95% CI
+excluding zero.** Four of six is required so that a single drug cannot carry the
+claim.
+
+The 0.20 bar is set below ESM-2 650M's typical published performance on
+deep-mutational-scanning benchmarks, which is a reason to treat clearing it as
+unremarkable rather than impressive, and failing it as informative.
+
+**Secondary, reported and never substituted for the primary**: the raw
+uncontrolled Spearman per drug, which position will inflate exactly as it
+inflated the binary AUROC; and the between-drug consistency of the per-drug
+correlations.
+
+**Controls, fixed now.**
+- Shuffled coefficients within each position: within-position rho must land
+  within 0.00 +/- 0.03.
+- Residue-identity-only predictor, same within-position construction. If
+  identity alone matches ESM, the primary is uninformative whatever its value --
+  the rule that decided v1.28, applied unchanged.
+
+**Expected outcome, stated in advance: negative on the primary, and plausibly
+positive on the secondary.** The raw correlation should look respectable because
+position drives it; the within-position correlation is where v1.30 already found
+nothing on the binarised form, and a continuous response may or may not recover
+more. Saying this now is what stops a strong secondary being presented later as
+if it were the finding.
+
+**Not evaluable** if fewer than 30 positions carry at least 3 substitutions with
+coefficients for a given drug, leaving the within-position construction
+underpowered for it; or if the LLR and coefficient tables cannot be joined.
+
+**What a positive licenses.** A statement that sequence likelihood tracks
+quantitative azole fitness within a position, and the composite question
+reopens -- but at the **position level**, which is where the signal demonstrably
+lives, not the substitution level where v1.30 found none.
