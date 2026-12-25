@@ -38,6 +38,52 @@ scoring is unambiguous rather than consensual.
 
 **On the methodological axis the journal actually judges, this clears the bar.**
 
+## Correction, same day: two of the three gaps below were wrong
+
+Written before checking the artifacts, and checking them refuted two of the
+three. Left in place below with this correction above them, because an
+assessment that quietly edits out its own errors is not an assessment.
+
+**Gap 1, application scale, was wrong.** I wrote "four isolates", having
+conflated the comparative benchmark (four isolates, which is correct for that
+analysis) with the application, which runs across **191 called VCFs, 157
+isolates and 285 FungAMR-matched resistance-variant observations**. That is a
+corpus, not a demonstration, and the comparison with ABAQS's 1700 genomes is far
+less unfavourable than I made it.
+
+The application is also already handled more carefully than I credited. The
+pooled figure is 121/285 (42.5%) retaining a wild-type copy, and the manuscript
+**refuses to quote it**, in those words, because the spectrum is dominated by
+common polymorphisms -- *ERG11* D116E (70), V437I (56), E266D (40), K128T (37)
+-- that FungAMR grades in the weak tail. It reports instead the restricted
+canonical set at 12/82 (14.6%). Leading with the conservative number over the
+flattering one, and saying why, is the right call and was already made.
+
+**Gap 2, no positive registered biological result, was wrong.** v1.31 was
+registered before any correlation was computed and its recorded verdict is
+POSITIVE: ESM-2 masked-marginal scores track continuous DMS selection
+coefficients for *ERG11* at within-position Spearman +0.356 to +0.397, clearing
+a leave-one-out baseline in six of six azoles where four were required in
+advance. It is a registered, pre-specified, positive result. What is true, and
+all I should have said, is that it is on an external database rather than on
+isolates, and that the *cohort phenotype* endpoints are the ones that returned
+nulls.
+
+There is also a second result I passed over: across the 285 observations, a
+remaining wild-type copy tracks FungAMR evidence strength at Spearman
+rho = 0.301, isolate-cluster bootstrap 95% CI 0.195-0.404, isolate-level
+permutation p = 0.0002, with repeat observations within isolates resampled
+rather than ignored. "What survives is the gradient rather than the level" is
+the manuscript's own phrase, and it is a substantive finding with
+clustering-aware inference behind it.
+
+**Gap 3, no runtime benchmark, was correct** and is the one real gap.
+
+The verdict below stands, and if anything is strengthened: the paper clears the
+bar as a methods paper. But it clears it with more in hand than this document
+first credited, and the drafting should not be shaped around deficits that are
+not there.
+
 ## Where we are genuinely weaker
 
 Three gaps, stated plainly.
