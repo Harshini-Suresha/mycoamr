@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>executed2</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -8591,6 +8591,17 @@ variant calling ended.</p>
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c5e5675">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The file read here is a <strong>60-record excerpt</strong> of a real phased call set, not a synthetic one. The full VCF for this isolate holds 104,628 variants, of which exactly 60 produce an annotated call; those 60 records are what this file keeps, so the call set below is identical to the full file's. The full VCF is 24.7 MB and is not in the repository, which is why the excerpt exists: without it this notebook cannot run from a clean clone. Rebuild it with <code>examples/build_notebook_vcf_excerpt.py</code>.</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=98684564567e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8602,7 +8613,7 @@ variant calling ended.</p>
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mycoamr</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ma</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">ma</span><span class="o">.</span><span class="n">annotate_vcf</span><span class="p">(</span>
-    <span class="s1">'../data/validation/phased/SRR1544598.phased.vcf'</span><span class="p">,</span>
+    <span class="s1">'../data/validation/phased/SRR1544598.erg11_panel.vcf'</span><span class="p">,</span>
     <span class="n">species</span><span class="o">=</span><span class="s1">'Candida albicans'</span><span class="p">,</span>
     <span class="n">declared_ploidy</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
 <span class="p">)</span>
@@ -8626,7 +8637,7 @@ variant calling ended.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>returned: isolate, species, declared_ploidy, provenance, calls, vcf_summary, annotation_summary
 
-variants read    104628
+variants read    60
 calls returned   60
 database         fungamr
 </pre>
