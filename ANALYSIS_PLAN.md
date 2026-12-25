@@ -5403,3 +5403,22 @@ two looks better. One test, one verdict.
 Six isolates are still uncalled (b8's five, plus SRR13587621). The 30-isolate
 floor is already cleared at 42, so v1.32 is evaluable on the cohort as it
 stands; the remaining six change precision, not evaluability.
+
+### 2026-12-25 — the CHIF-NET cohort is complete: 48 of 48
+
+`SRR13587621` was fetched and called at 19:19Z by the solo repair, and the
+cohort registered for v1.24 is now whole. The fetch log settles the diagnosis
+that took three attempts to get right: **`fetched on attempt 1`** for both
+mates. Nothing about the file or the link had changed; the only difference was
+that no other kernel was pulling from ENA at the same time. The 403 HTML pages
+were concurrency, as the third diagnosis said and the first two did not.
+
+QC across all 48, read without touching a genotype: breadth of coverage ranges
+99.80% to 99.97%, median 99.94%, so **none of the 48 falls below the registered
+0.95 floor**. SRR13587621 itself came in at 129x mean depth, mean mapping
+quality 59, mean base quality 37.6.
+
+**v1.24 is therefore evaluable as registered, on all 48 isolates, for the first
+time.** It has not been run. No allele depth, genotype or P(no wild-type copy)
+from this cohort has been inspected, and none will be before the test runs once
+on the complete set, as registered. v1.32 waits behind it.
