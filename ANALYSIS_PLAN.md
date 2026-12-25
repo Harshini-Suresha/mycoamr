@@ -5245,3 +5245,161 @@ from a clean clone, while the report presented a command implying it could. The
 repository's own manifest test caught this; I did not.
 
 The LLR table and the label table are now tracked with `git add -f`.
+
+## Severity-weighted allele dosage in the CHIF-NET cohort, v1.32 — registered before any zygosity call is inspected
+
+*Plan SHA-256 at registration, computed over this file immediately before this
+line was added:* `d5c5440c083983fa66a050b48fefc04a6c11fabe0c0f55de87a27380282d9e1f`
+
+**Why this section exists.** v1.31 established that ESM-2 masked-marginal LLRs
+carry real **within-position** signal against continuous DMS selection
+coefficients for *ERG11*: within-position Spearman +0.36 to +0.40 across six
+azoles, ahead of leave-one-out residue identity in 6 of 6 drugs, 3,819
+substitutions. That licensed one specific follow-up and no others: if severity
+is measurable per substitution, then the quantity this package actually cares
+about may not be P(no wild-type copy) but **P(no wild-type copy) weighted by how
+damaging the substitution is**. A homozygous mild substitution and a homozygous
+severe one are the same number under v1.24 and different biological situations.
+
+### How this differs from v1.24, which is registered and has not yet run
+
+They are not the same test and v1.32 does not supersede v1.24.
+
+| | v1.24 | v1.32 |
+|---|---|---|
+| asks | does dosage add to the **count** of substitutions | does **severity-weighted** dosage add to unweighted dosage |
+| new term | `p_no_wt` | `severity x p_no_wt` |
+| baseline | substitution count | **v1.24's own full model** |
+
+v1.32's reduced model contains v1.24's full model plus a severity main effect.
+So v1.32 cannot return positive merely by rediscovering v1.24's effect, and a
+v1.24 null does not make v1.32 unrunnable — the interaction is identified
+whether or not the main effect is.
+
+**Ordering, fixed now: v1.32 runs only after v1.24 has run and been reported.**
+v1.24 is a one-shot test on all 48 isolates and must not be contaminated by
+anything learned here. No zygosity call is inspected for v1.32 before v1.24's
+verdict is written.
+
+### What was known when this was registered. Stated, not hidden.
+
+- **I have seen every fluconazole MIC in this cohort**, exactly as disclosed in
+  v1.24, and for the same reason: the within-genotype MIC spread is why this
+  cohort was adopted at all. A reader must discount this section accordingly.
+- **I have seen the TAC1 and clade columns**, and the 2x2 of interpretation
+  against TAC1 status: 16 of 20 resistant isolates carry TAC1 GOF, against 1 of
+  17 SDD and 4 of 11 susceptible. That association is why `tac1_gof` is a
+  covariate here as in v1.24, and it is also the main reason this cohort is
+  underpowered for an ERG11-only story (see the power section).
+- **I have confirmed that all twelve of the cohort's functionally-supported
+  substitutions are scored in the v1.28 LLR table, and I have deliberately not
+  looked at a single one of their LLR values.** Coverage is what registration
+  needs; the values are the predictor.
+- **No zygosity call for any isolate in this cohort has been inspected.** As of
+  registration 42 of 48 isolates have ERG11 calls produced; only coverage,
+  depth and breadth QC have been read from them. No allele depth, no genotype,
+  no P(no wild-type copy).
+
+So the asymmetry is the same as v1.24's and slightly stronger: outcome fully
+seen, **both** components of the predictor unseen.
+
+### The registered hypothesis
+
+Among isolates carrying a functionally-supported *ERG11* substitution, the
+product of substitution severity and P(no wild-type copy) explains fluconazole
+MIC **beyond what severity and P(no wild-type copy) explain as separate main
+effects**.
+
+### Unit, predictors and model
+
+One row per isolate; `log2_mic` is the CLSI broth-microdilution fluconazole MIC
+from Gong Table S1, spanning 11 doubling dilutions from 0.25 to 256 ug/mL,
+parseable in 48 of 48.
+
+- `severity` is the **v1.28 ESM-2 650M masked-marginal LLR** for the isolate's
+  *ERG11* substitution, sign-oriented so that larger means more damaging,
+  reused unchanged. **No new GPU work and no re-scoring.** Where an isolate
+  carries more than one functionally-supported substitution, the maximum is
+  taken, matching v1.24's rule for `p_no_wt`.
+- `p_no_wt` is `BufferingEstimate.probability` at the same call, maximum across
+  substitutions, identical to v1.24.
+- `composite` is `severity * p_no_wt`, both standardised to mean 0 and unit
+  variance **before** multiplication, so the interaction is not collinear with
+  its own main effects by construction.
+- `n_functional_subs`, `tac1_gof` and `chr5_cn` are exactly as defined in v1.24.
+
+Models:
+
+- reduced: `log2_mic ~ 1 + n_functional_subs + tac1_gof + chr5_cn + p_no_wt + severity`
+- full:    `log2_mic ~ 1 + n_functional_subs + tac1_gof + chr5_cn + p_no_wt + severity + composite`
+
+**Inference.** Freedman–Lane permutation (10,000, **seed 20261225**)
+sign-flipping reduced-model residuals at the isolate level; isolate bootstrap
+(10,000) for the `composite` coefficient's 95% CI; delta-AIC from the same fits.
+Identical machinery to v1.24, different term.
+
+### Decision rule, fixed now
+
+- **Positive:** Freedman–Lane p below its **Holm-adjusted** threshold,
+  bootstrap CI for the `composite` coefficient excludes zero, **and**
+  delta-AIC < −2. All three, as in v1.18, v1.19, v1.23 and v1.24.
+
+**Holm correction, and why registering this section created the need for it.**
+v1.24 and v1.32 are two primary tests on the same 48 isolates against the same
+endpoint. v1.24's multiplicity entry previously recorded that no other section
+tested that cohort, and writing v1.32 is precisely what made that false. Two
+primaries at 0.05 each put the family-wise rate near 0.0975, so the two take
+Holm together: the smaller p is tested at 0.025 and the larger at 0.05, exactly
+as v1.18's two cohort primaries were handled. Calling them separate families
+because the tested terms differ would be the convenient reading rather than the
+correct one — the cohort, the outcome and the covariates are identical. The
+multiplicity table and `tests/test_multiplicity_table.py` were updated in the
+same commit as this section, so the correction is recorded before either test
+runs rather than chosen afterwards.
+
+Note the direction of this: Holm makes v1.32 **harder** to call positive than
+the bare rule would, and it was adopted because registering a second test on one
+cohort demanded it, not because a result suggested it.
+- **Negative:** all three criteria fail.
+- **Not evaluable:** fewer than 30 isolates successfully called; fewer than 5
+  heterozygous *ERG11* calls with P(no WT) < 0.95; fewer than 3 isolates in each
+  of the resistant and susceptible strata; **or fewer than 4 distinct severity
+  values among called isolates**, since a composite needs variation in both
+  factors and Y132H alone accounts for 33 of 48 isolates.
+
+### Power, and what a null here will and will not mean
+
+**Computed before registration, from the published metadata only.** Fisher-z
+power to detect a within-cohort correlation at alpha 0.05, two-sided:
+
+| rho | n = 48 | n = 27 (TAC1-WT only) |
+|---|---|---|
+| 0.25 | 0.40 | 0.24 |
+| 0.30 | 0.55 | 0.33 |
+| 0.40 | **0.81** | 0.55 |
+| 0.50 | 0.96 | 0.77 |
+| 0.60 | 1.00 | 0.92 |
+
+At n = 48 this cohort reaches 80% power only from about rho = 0.40 upward, and
+the interaction term is tested after five other predictors, so the effective
+figure is worse than the table's.
+
+**Therefore, pre-committed now, before any result exists: a negative verdict on
+v1.32 is UNINFORMATIVE about the composite, not evidence against it.** It rules
+out a large effect in this cohort and nothing more. It will be reported as
+"negative, underpowered" and it will not be described as showing the composite
+does not work. v1.31's within-position rho of about 0.38 was measured on 3,819
+DMS substitutions; nothing licenses assuming that magnitude transfers to 48
+clinical isolates against MIC, and this paragraph exists so that a null cannot
+later be presented as a finding in either direction.
+
+**No pre-specified secondary.** The TAC1-WT subset is the obvious one and it is
+deliberately not registered: at n = 27 it needs rho = 0.52 for 80% power, and
+registering a second arm this underpowered invites reporting whichever of the
+two looks better. One test, one verdict.
+
+### What would make this evaluable that is not true today
+
+Six isolates are still uncalled (b8's five, plus SRR13587621). The 30-isolate
+floor is already cleared at 42, so v1.32 is evaluable on the cohort as it
+stands; the remaining six change precision, not evaluability.

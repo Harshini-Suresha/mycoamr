@@ -62,8 +62,7 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # v1.24 registers one directional hypothesis about ERG11 allele dosage in
     # the CHIF-NET cohort, with a three-part decision rule -- permutation
     # p < 0.05 AND a bootstrap CI excluding zero AND dAIC < -2 -- that must be
-    # met in full. No other section tests that endpoint or that cohort, so it
-    # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
+    # met in full. It is NOT a sensitivity analysis: the substring matcher
     # filed it as one, under v1.2, which would have exempted a primary test
     # from correction by accident.
     # v1.31 tests six drugs at once, which is a real multiplicity question and
@@ -92,8 +91,19 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
      "outside BH; synthetic methods comparison, no biological claim"),
     ("v1.25", "ERG11 allele dosage (Indian C. tropicalis)",
      "not runnable; no test run"),
+    # v1.24 and v1.32 are two primary tests on the SAME 48 isolates against the
+    # SAME endpoint, log2 fluconazole MIC. That is multiplicity by any reading,
+    # and registering v1.32 is what created it -- v1.24's own comment used to say
+    # no other section tested this cohort, which stopped being true the moment
+    # v1.32 was written. Two primaries at alpha 0.05 each inflate the family-wise
+    # rate to about 0.0975, so they take Holm together, exactly as v1.18's two
+    # cohort primaries did. Leaving each at 0.05 and calling them separate
+    # families would be the convenient answer rather than the correct one: the
+    # tested terms differ, but the cohort, the outcome and the covariates do not.
     ("v1.24", "ERG11 allele dosage (CHIF-NET)",
-     "own family; single primary, three-part conjunctive rule"),
+     "Holm across 2 cohort primaries (v1.24, v1.32); three-part conjunctive rule"),
+    ("v1.32", "ERG11 allele dosage (CHIF-NET)",
+     "Holm across 2 cohort primaries (v1.24, v1.32); three-part conjunctive rule"),
     ("v1.19", "Bridge B (P(no WT) vs binary/AF)", "single cohort primary; no correction"),
     ("v1.18", "Bridge B (P(no WT) vs binary/AF)", "Holm across 2 cohort primaries"),
     ("v1.16", "C. tropicalis atlas / architecture test", "own family; three-way decision rule"),
