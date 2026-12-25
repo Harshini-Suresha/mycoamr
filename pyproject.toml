@@ -62,6 +62,11 @@ dev = [
     "twine>=5",
     # Only for the truth/cohort manifest builders in examples/.
     "openpyxl>=3.1",
+    # tests/test_workflow_yaml.py parses the Snakemake workflow and skips
+    # without this. It was declared nowhere, so it skipped in every CI run and
+    # passed locally only because another package had pulled PyYAML in. A test
+    # that silently never runs is worse than no test: it reports green.
+    "pyyaml>=6.0",
     # tools/vendor_python_for_r.py reads pyproject.toml, and tomllib is 3.11+.
     # tests/test_vendored_python_matches.py runs that script as a subprocess,
     # so without this the 3.10 matrix cells fail while 3.11 and 3.12 pass.

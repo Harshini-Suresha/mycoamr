@@ -20,7 +20,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install built package and development tools
-        run: python -m pip install ".[dev,stats]"
+        # bcf is included so the pysam-gated test in tests/test_variants.py
+        # actually executes. No job installed that extra, so that test has
+        # skipped in every CI run this project has ever had. pysam ships
+        # wheels for both matrix platforms, ubuntu and macos.
+        run: python -m pip install ".[dev,stats,bcf]"
       - name: Test (with coverage gate, fail_under=90 in pyproject.toml)
         run: pytest -q --cov
       - name: Type check
