@@ -95,3 +95,39 @@ python examples/gong_allele_dosage.py --out-dir data/gong2023/calling/out
 
 The analysis is registered to run **once, on all 48**. A partial run is not a
 smaller result: the decision rule is not evaluable on a subset.
+
+## What else was considered for these kernels, and declined
+
+The kernels have spare capacity, which is not a reason to run more analyses.
+
+**Nothing registered is waiting for compute.** The three plan sections that
+have never been run are not pending work — they are registered as *not
+runnable*. v1.8 carries its own conclusion that the Coste replication "cannot
+be run validly on the Coste cohort, and no p-value from it should be
+reported"; v1.9 and v1.10 are data ceilings registered as NOT AVAILABLE.
+Running any of them would contradict the registration that makes them
+credible.
+
+**A new test added because compute was free is a new test all the same.** The
+multiplicity table stands at 30 test-bearing sections, each with a family and
+a stated correction. A 31st added for no reason but an idle kernel inflates
+that count without a question behind it, and the project has already had one
+primary test nearly filed as a correction-exempt sensitivity by accident. The
+honest order is question first, then compute.
+
+**What is actually blocking the manuscript is reading, not compute.** Five
+experimental allele-dosage papers — Hartuis 2024, Kim TY 2022, Coste 2006,
+Heilmann 2010, Dunkel 2008 — are cited from unverified snippets and are barred
+from the text until read from source. No kernel helps with that.
+
+### The one thing that was added
+
+BAMs are retained for `SRR13587617`, `SRR13587615` and `SRR13587756` — F0374,
+F0376 and F0129, the three high-MIC carriers whose *CDR2* sits at the
+susceptible median, so efflux does not account for them. They are named in
+v1.24's own failure modes. If the result turns on one of them, read-backed
+phasing is the obvious next question, and refetching 2 Gbase to answer it
+would be waste. About 4.5 GB across three different kernels.
+
+This stores evidence; it adds no test, and none of the three is treated
+differently in the analysis.
