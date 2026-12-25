@@ -1,0 +1,153 @@
+{
+  "plan_section": "v1.31",
+  "rho_margin": 0.2,
+  "drugs_required": 4,
+  "scores": "ESM-2 650M masked-marginal LLR, reused from v1.28 unchanged",
+  "response": "DMS selection coefficient (continuous)",
+  "primary_is": "within-position Spearman, per drug",
+  "per_drug": {
+    "Clotrimazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3821,
+      "within_position_spearman": 0.3968,
+      "ci95": [
+        0.3677,
+        0.4244
+      ],
+      "meets_margin": true
+    },
+    "Fluconazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3352,
+      "within_position_spearman": 0.3857,
+      "ci95": [
+        0.3571,
+        0.4138
+      ],
+      "meets_margin": true
+    },
+    "Isavuconazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3574,
+      "within_position_spearman": 0.3825,
+      "ci95": [
+        0.3532,
+        0.4108
+      ],
+      "meets_margin": true
+    },
+    "Itraconazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3532,
+      "within_position_spearman": 0.3843,
+      "ci95": [
+        0.3557,
+        0.4132
+      ],
+      "meets_margin": true
+    },
+    "Posaconazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3527,
+      "within_position_spearman": 0.3616,
+      "ci95": [
+        0.3315,
+        0.3899
+      ],
+      "meets_margin": true
+    },
+    "Voriconazole": {
+      "n": 3819,
+      "usable_positions": 201,
+      "raw_spearman": 0.3165,
+      "within_position_spearman": 0.3562,
+      "ci95": [
+        0.3259,
+        0.3858
+      ],
+      "meets_margin": true
+    }
+  },
+  "controls": {
+    "Clotrimazole": {
+      "esm_rho": 0.3968,
+      "identity_loo_rho": 0.3326,
+      "difference": 0.0642,
+      "difference_ci95": [
+        0.0288,
+        0.0964
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": 0.0005,
+      "shuffled_within_tolerance": true
+    },
+    "Fluconazole": {
+      "esm_rho": 0.3857,
+      "identity_loo_rho": 0.315,
+      "difference": 0.0707,
+      "difference_ci95": [
+        0.0365,
+        0.1029
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": -0.0019,
+      "shuffled_within_tolerance": true
+    },
+    "Isavuconazole": {
+      "esm_rho": 0.3825,
+      "identity_loo_rho": 0.3017,
+      "difference": 0.0808,
+      "difference_ci95": [
+        0.0506,
+        0.1112
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": 0.0088,
+      "shuffled_within_tolerance": true
+    },
+    "Itraconazole": {
+      "esm_rho": 0.3843,
+      "identity_loo_rho": 0.31,
+      "difference": 0.0743,
+      "difference_ci95": [
+        0.0399,
+        0.1061
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": 0.0038,
+      "shuffled_within_tolerance": true
+    },
+    "Posaconazole": {
+      "esm_rho": 0.3616,
+      "identity_loo_rho": 0.2784,
+      "difference": 0.0832,
+      "difference_ci95": [
+        0.0493,
+        0.1165
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": -0.003,
+      "shuffled_within_tolerance": true
+    },
+    "Voriconazole": {
+      "esm_rho": 0.3562,
+      "identity_loo_rho": 0.295,
+      "difference": 0.0612,
+      "difference_ci95": [
+        0.0263,
+        0.0961
+      ],
+      "esm_beats_identity": true,
+      "shuffled_rho": 0.0097,
+      "shuffled_within_tolerance": true
+    }
+  },
+  "drugs_esm_beats_identity": 6,
+  "drugs_meeting_margin": 6,
+  "verdict": "POSITIVE: within-position correlation at or above 0.2 in 6 of 6 drugs, and ahead of residue identity in 6 of 6"
+}

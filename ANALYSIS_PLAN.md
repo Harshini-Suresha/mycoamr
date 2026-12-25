@@ -5166,3 +5166,39 @@ underpowered for it; or if the LLR and coefficient tables cannot be joined.
 quantitative azole fitness within a position, and the composite question
 reopens -- but at the **position level**, which is where the signal demonstrably
 lives, not the substitution level where v1.30 found none.
+
+### 2026-12-25 — v1.31 result: POSITIVE
+
+Within-position Spearman at or above the pre-committed 0.20 in **6 of 6 drugs**
+(+0.3562 to +0.3968, every CI excluding zero), and significantly ahead of a
+leave-one-out residue-identity baseline in **6 of 6** (+0.0612 to +0.0832, every
+difference CI excluding zero, bootstrapped by resampling positions so the
+predictors stay paired). Shuffled controls inside tolerance in all six. Four of
+six was the requirement.
+
+The within-position correlation is **higher** than the raw correlation in every
+drug, so position was slightly masking this signal rather than inflating it --
+the opposite of what the registration predicted.
+
+**The registration's stated expectation was wrong in both directions**: it
+predicted a negative primary and an inflated secondary; the primary passed and
+the secondary came in lower. Recorded rather than smoothed.
+
+**Two faults in my first controls, both found before reporting, both of which had
+favoured ESM.** The identity baseline was fitted on the coefficients it was then
+correlated against -- the same leak that inflated v1.28's baseline, made a second
+time -- reading +0.4871 and beating ESM, which would have returned UNINFORMATIVE.
+Leave-one-out gives +0.2784 to +0.3326. And identity was computed on one drug and
+compared against ESM's best drug, with no test that the gap exceeded noise; each
+drug is now compared against itself.
+
+What this establishes is narrow and should stay narrow: ESM-2 650M tracks
+quantitative azole fitness within a position, consistently across six azoles,
+beyond both position and residue identity. The margin over identity is small.
+The absolute values sit in the ordinary range for this model on
+deep-mutational-scanning benchmarks, which the registration said in advance
+should make clearing the bar unremarkable. v1.30's negative stands: the binary
+task remains at chance within position. The continuous response recovers
+magnitude, not class.
+
+Full result: `data/validation/erg11_esm/selection_coefficient_result.md`.

@@ -66,6 +66,17 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
     # filed it as one, under v1.2, which would have exempted a primary test
     # from correction by accident.
+    # v1.31 tests six drugs at once, which is a real multiplicity question and
+    # is answered by the registration's own structure rather than by BH: signal
+    # required the margin in at least four of six, so no single drug can carry
+    # the claim, and the six are near-duplicates anyway -- the same 3,819
+    # substitutions in one protein against one drug class, so the effective
+    # number of independent tests is far below six. Correcting six correlated
+    # tests as though independent would be the wrong correction, not a stricter
+    # one. Like v1.28, it makes no claim about any isolate in this project.
+    ("v1.31", "ESM-2 against the continuous DMS selection coefficient",
+     "outside BH; external-database methods test, 4-of-6 consistency rule in "
+     "place of correction across correlated drugs"),
     ("v1.30", "Within-position discrimination at mixed ERG11 positions",
      "outside BH; POST HOC stratum of v1.28, cannot establish what v1.28 did not"),
     # v1.29 is another session's registration, committed here in 83f89b8 as a
