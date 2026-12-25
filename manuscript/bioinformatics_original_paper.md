@@ -266,13 +266,21 @@ confidently so. The per-isolate disagreement rate is tightly distributed (median
 unchanged from the four isolates on which this comparison was first run (4.03%),
 so the effect is not a property of a small chosen set.
 
-Panel-gene analysis identifies **10,677 heterozygous variants that reach
-P(no wild-type copy) >= 0.5 through a same-gene partner**: unbuffered candidates
+Panel-gene analysis identifies heterozygous variants that reach
+P(no wild-type copy) >= 0.5 through a same-gene partner: unbuffered candidates
 that no presence-based or genotype-based rule can surface, because the quantity
-depends on the pair rather than on either variant alone. **Every one of the 73
-isolates contains at least one.** These are counts of states a hard-call
-representation cannot express, not accuracy against truth; no isolate here has a
-known genotype and no precision or recall is derived from them.
+depends on the pair rather than on either variant alone. **This count depends
+strongly on the unresolved-phase prior, and we report it at the value measured
+in Section 3.2 rather than at the value the literature assumes.** At the measured
+asymptote of 0.097 there are **88 such variants in 24 of the 73 isolates**; at the
+assumed 0.5 there are 10,677 in all 73. The assumption inflates the count
+121-fold and converts a minority phenomenon into an apparently universal one.
+We report the smaller figure because it is the one our own measurement supports.
+
+The disagreement and uncertainty counts above do not depend on this prior and
+are unchanged between the two settings. All of these are counts of states a
+hard-call representation cannot express, not accuracy against truth; no isolate
+here has a known genotype and no precision or recall is derived from them.
 
 One contrast makes the practical difference concrete. In the same resistant
 isolates, *ERG11* K143R is homozygous-alternate with P(no wild-type copy)

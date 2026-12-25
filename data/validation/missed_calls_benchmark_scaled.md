@@ -66,3 +66,46 @@ comparison, where genotypes are known, is reported separately.
 One isolate's wide rate (12.46%) is reported rather than trimmed; no isolate was
 excluded after seeing its result, and the manifest is committed so the set can
 be checked.
+
+---
+
+## Correction, same day: the invisible-candidate count was computed at an assumed prior
+
+The counts above use `p_trans_unresolved = 0.5`, the library's default and the
+literature's assumption. **This paper measures that quantity at 0.097**
+(`phase_law/README.md`), and the invisible-candidate count is highly sensitive
+to it. Re-running the identical manifest with the measured value
+(`--p-trans-unresolved 0.097`, artifact
+`missed_calls_benchmark_scaled_measured_prior.json`):
+
+| quantity | assumed 0.5 | measured 0.097 |
+|---|---:|---:|
+| measured variant sites | 8,918,330 | 8,918,330 |
+| GT vs posterior-MAP disagreements | 376,798 | 376,798 |
+| uncertain het calls | 406,514 | 406,514 |
+| **invisible unbuffered candidates** | **10,677** | **88** |
+| panel expected unbuffered | 14,770.0 | 8,285.2 |
+| **isolates with at least one candidate** | **73 of 73** | **24 of 73** |
+
+**The universality claim does not survive.** "Every one of the 73 isolates
+contains at least one invisible unbuffered candidate" is true at the assumed
+prior and false at the measured one, where it is 24 of 73. The assumption
+inflates the count **121-fold** and turns a minority phenomenon into an
+apparently universal one.
+
+The paper now reports the measured-prior figures. The 0.5 column is retained
+only to show the size of the assumption's effect.
+
+**The disagreement and uncertainty counts are unaffected** — they do not involve
+the phase prior — so the scale-up result itself stands: 4.22% pooled
+disagreement across 73 isolates, median 3.79%, and the rate holding from the
+original four.
+
+### How this was found
+
+It was not found by inspection. It was written down as question Q12 in the
+independent-review brief — whether the universality claim survives substituting
+the measured prior for the assumed one — and then tested rather than left for a
+reviewer. The honest summary is that the paper would otherwise have measured a
+parameter in one section and contradicted that measurement in another, and that
+asking what a hostile reader would attack was what surfaced it.

@@ -61,7 +61,7 @@ def _substitution_of(variant) -> str | None:
     return None
 
 
-def _buffering_for(group, posteriors, hmm):
+def _buffering_for(group, posteriors, hmm, p_trans: float = 0.5):
     """P(no WT) per variant in a same-gene group (unresolved partners)."""
     results: dict[int, float | None] = {}
     joints: dict[int, ZygosityPosterior | None] = {}
@@ -82,7 +82,11 @@ def _buffering_for(group, posteriors, hmm):
                 continue
             joint = joints[id(other)]
             if joint is not None:
-                partners.append(partner_from_phase(joint.het, None))
+                partners.append(
+                    partner_from_phase(
+                        joint.het, None, p_trans_unresolved=p_trans, trans_q=None
+                    )
+                )
             if len(partners) >= 3:
                 break
         estimate = p_no_wild_type_copy(
@@ -94,7 +98,13 @@ def _buffering_for(group, posteriors, hmm):
     return results
 
 
-def benchmark_isolate(name: str, batch_dir: Path, species: str, fungar_loci: dict) -> dict:
+def benchmark_isolate(
+    name: str,
+    batch_dir: Path,
+    species: str,
+    fungar_loci: dict,
+    p_trans: float = 0.5,
+) -> dict:
     variants, report = read_vcf(batch_dir / f"{name}.csq.vcf.gz")
     cov, _fmt = load_coverage(
         (batch_dir / f"{name}.cov.bed").read_text(encoding="utf-8").splitlines(),
@@ -155,7 +165,7 @@ def benchmark_isolate(name: str, batch_dir: Path, species: str, fungar_loci: dic
     panel_het_with_partner = 0
     buffering_by_variant: dict[int, float | None] = {}
     for group in by_gene.values():
-        values = _buffering_for(group, posteriors, hmm)
+        values = _buffering_for(group, posteriors, hmm, p_trans)
         buffering_by_variant.update(values)
         for variant in group:
             probability = values.get(id(variant))
@@ -250,6 +260,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Output basename; change it when using --manifest.",
     )
     parser.add_argument("--species", default="Candida albicans")
+    parser.add_argument(
+        "--p-trans-unresolved",
+        type=float,
+        default=0.5,
+        help=(
+            "Asymptote for the unresolved-phase trans prior. The default 0.5 "
+            "is the literature assumption; pass 0.097 for the value measured "
+            "in data/validation/phase_law."
+        ),
+    )
     args = parser.parse_args(argv)
 
     fungar_by_isolate: dict[str, dict] = {}
@@ -269,7 +289,11 @@ def main(argv: list[str] | None = None) -> int:
         if name in fungar_by_isolate:
             loci = fungar_by_isolate[name].get("fungar", {})
         try:
-            per_isolate.append(benchmark_isolate(name, vcf_dir, args.species, loci))
+            per_isolate.append(
+                benchmark_isolate(
+                    name, vcf_dir, args.species, loci, args.p_trans_unresolved
+                )
+            )
         except Exception as exc:
             print(f"  SKIP {name}: {type(exc).__name__}: {exc}")
 
