@@ -4849,3 +4849,39 @@ cannot complete at the registered scale. Each is reported as not evaluable.
 **What a win licenses.** Adding an explicit copy-number prior to the analytic
 model, and nothing else. No trained network is shipped, serialised or committed,
 and torch does not become a runtime dependency.
+
+### 2026-12-25 — v1.28 ran on GPU: UNINFORMATIVE, beaten by its own baseline
+
+Reported in `data/validation/erg11_esm/erg11_esm_result.md`. ESM-2 650M scores
+AUROC **0.6108** (95% CI [0.5893, 0.6317]) separating resistance from
+sensitivity across 3,263 substitutions. The interval excludes chance, so there
+is signal; it is 0.1108 from chance against a margin of 0.15 fixed in advance,
+so the primary fails. More decisively, **both registered baselines beat it**:
+the wild-type residue alone gives 0.6220 and the residue position alone gives
+**0.9415**. By the rule fixed before scoring, a baseline that matches or beats
+the model renders the primary uninformative whatever its value.
+
+Resistance in ERG11 is a property of specific structural positions, and the data
+say so at 0.94. A language model scores evolutionary plausibility, which turns
+out to be a different quantity. **The registration's guess about direction was
+also wrong**: it speculated resistance variants would score as implausible, and
+they score as more plausible. The test was two-sided because the direction was
+unknown, and the guess is recorded as wrong rather than dropped.
+
+**Two faults in my own analysis, both caught before reporting, both making the
+negative firmer.** The baselines were initially fitted on the labels they were
+scored against, inflating the wild-type baseline from 0.6220 to 0.6702; they are
+now leave-one-out. The position baseline initially scored by the raw coordinate,
+which assumes resistance varies monotonically along the chain, and reported
+0.5537 instead of 0.9415.
+
+GPU confirmed: Tesla T4, 651M parameters, 528 masked forward passes in 122
+seconds. The first attempt errored on a real bug -- ChroQueTas writes a trailing
+`*` for the translation stop, which reached the model as an unknown token, and
+only the end-of-sequence coordinate probe caught it, since all 3,819 FungAMR
+substitutions sit at or below position 511.
+
+**The composite this arm was meant to unlock is now less attractive, not more.**
+Combining predicted severity with zygosity and copy number needs a severity score
+that carries signal; this one does not carry enough to be worth combining. That
+is a real finding about where not to spend effort.

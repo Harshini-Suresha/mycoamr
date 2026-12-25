@@ -148,20 +148,40 @@ def main() -> int:
     shuffled = ys[:]
     rng.shuffle(shuffled)
     a_shuf = auroc(scores, shuffled)
-    # Control 2: position alone.  Control 3: wild-type residue identity alone.
-    a_pos = auroc(positions, ys)
-    wt_rate = {w: 0.0 for w in set(wts)}
-    counts = dict.fromkeys(wt_rate, 0)
-    for w, y in zip(wts, ys, strict=True):
-        wt_rate[w] += y
-        counts[w] += 1
-    wt_score = [wt_rate[w] / counts[w] for w in wts]
-    a_wt = auroc(wt_score, ys)
+
+    # Controls 2 and 3: position alone, and wild-type residue alone.
+    #
+    # Both are LEAVE-ONE-OUT. A baseline that is fitted on the same labels it is
+    # then scored against sees the answer, and reports a number that is partly
+    # its own label read back. The first version of this function did exactly
+    # that and inflated the wild-type baseline from 0.6220 to 0.6702.
+    #
+    # The position baseline is the per-position resistance rate, not the raw
+    # coordinate. Scoring by the coordinate itself assumes resistance rises or
+    # falls monotonically along the chain, which is not a claim anyone would
+    # make; it gave 0.5537 and badly understated what position alone knows.
+    def loo_rate(keys: list) -> list[float]:
+        total: dict = {}
+        count: dict = {}
+        for k, y in zip(keys, ys, strict=True):
+            total[k] = total.get(k, 0) + y
+            count[k] = count.get(k, 0) + 1
+        out = []
+        for k, y in zip(keys, ys, strict=True):
+            n = count[k] - 1
+            out.append((total[k] - y) / n if n > 0 else 0.5)
+        return out
+
+    a_pos = auroc(loo_rate(positions), ys)
+    a_wt = auroc(loo_rate(wts), ys)
     report["controls"] = {
         "shuffled_labels_auroc": round(a_shuf, 4),
         "shuffled_within_tolerance": bool(abs(a_shuf - 0.5) <= SHUFFLE_TOLERANCE),
         "position_only_auroc": round(a_pos, 4),
         "wild_type_identity_auroc": round(a_wt, 4),
+        "baselines_are_leave_one_out": True,
+        "baseline_encoding": "per-key empirical resistance rate, excluding the "
+                             "scored point's own label",
     }
 
     separating = abs(a - 0.5) >= SEPARATION_MARGIN and (lo > 0.5 or hi < 0.5)

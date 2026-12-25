@@ -1,0 +1,31 @@
+{
+  "plan_section": "v1.28",
+  "separation_margin": 0.15,
+  "two_sided": true,
+  "model": "ESM-2 650M, zero-shot masked-marginal LLR",
+  "joined": {
+    "matched": 3263,
+    "missing_from_llr": 0,
+    "resistance": 712,
+    "sensitivity": 2551
+  },
+  "primary": {
+    "auroc": 0.6108,
+    "distance_from_chance": 0.1108,
+    "ci95": [
+      0.5893,
+      0.6317
+    ],
+    "ci_excludes_chance": true,
+    "direction": "resistance scores HIGHER (more plausible)"
+  },
+  "controls": {
+    "shuffled_labels_auroc": 0.5064,
+    "shuffled_within_tolerance": true,
+    "position_only_auroc": 0.9415,
+    "wild_type_identity_auroc": 0.622,
+    "baselines_are_leave_one_out": true,
+    "baseline_encoding": "per-key empirical resistance rate, excluding the scored point's own label"
+  },
+  "verdict": "UNINFORMATIVE: a registered baseline matches or beats the model, so the primary says nothing about the model"
+}
