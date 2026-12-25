@@ -57,16 +57,26 @@ def main() -> int:
     print(f"  full file: {full['vcf_summary']['variants']:,} variants, "
           f"{len(full['calls'])} calls at {len(wanted)} positions")
 
+    # Multiallelic sites are kept as well as the calling positions. The
+    # vignettes state, right beside this chunk's output, that a multiallelic
+    # site yields more variants than sites -- and an excerpt of only the 60
+    # calling positions has none, so the document would print numbers that
+    # contradict the sentence next to them.
     header: list[str] = []
     kept: list[str] = []
+    multiallelic = 0
     with args.source.open() as fh:
         for line in fh:
             if line.startswith("#"):
                 header.append(line)
                 continue
-            fields = line.split("\t", 2)
-            if (fields[0], int(fields[1])) in wanted:
+            fields = line.split("\t", 5)
+            is_multi = "," in fields[4]
+            if is_multi:
+                multiallelic += 1
+            if (fields[0], int(fields[1])) in wanted or is_multi:
                 kept.append(line)
+    print(f"  multiallelic sites carried through: {multiallelic}")
 
     args.out.write_text("".join(header) + "".join(kept))
     print(f"  wrote {len(kept)} records to {args.out} "

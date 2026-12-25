@@ -246,9 +246,18 @@ correspondingly weaker there.
 `read_vcf` is the input step on its own, useful when you want to see what was
 parsed before annotating.
 
+The file read here is a **322-record excerpt** of a real phased call set. The
+full VCF for this isolate holds 104,628 variants across 104,366 sites; exactly
+60 produce an annotated call, and the excerpt keeps those 60 plus all 262
+multiallelic sites, so the annotation matches the full file and the sentence
+below about multiallelic sites is still demonstrated by what this chunk prints.
+The full VCF is 24.7 MB and is not in the repository, which is why the excerpt
+exists: without it this vignette cannot render from a clean clone. Rebuild it
+with `examples/build_notebook_vcf_excerpt.py`.
+
 ```{r readVcf}
 VCF <- file.path(normalizePath(".."), "data", "validation", "phased",
-                 "SRR1544598.phased.vcf")
+                 "SRR1544598.erg11_panel.vcf")
 
 parsed <- ma$read_vcf(VCF)
 variants <- parsed[[1]]
