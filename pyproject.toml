@@ -48,6 +48,10 @@ dev = [
     "twine>=5",
     # Only for the truth/cohort manifest builders in examples/.
     "openpyxl>=3.1",
+    # tools/vendor_python_for_r.py reads pyproject.toml, and tomllib is 3.11+.
+    # tests/test_vendored_python_matches.py runs that script as a subprocess,
+    # so without this the 3.10 matrix cells fail while 3.11 and 3.12 pass.
+    "tomli>=2.0; python_version < '3.11'",
 ]
 # The mixed-effects model is the only optional analysis dependency; Spearman,
 # bootstrap, permutation and BH are implemented without SciPy.

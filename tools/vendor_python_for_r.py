@@ -23,7 +23,16 @@ import pathlib
 import shutil
 import sys
 
-import tomllib
+if sys.version_info >= (3, 11):
+    import tomllib
+else:  # pragma: no cover - exercised only on the minimum supported Python
+    # tomllib landed in 3.11, and this project supports 3.10
+    # (requires-python = ">=3.10"). Without this branch the script dies with
+    # ModuleNotFoundError on 3.10, which took down the 3.10 CI cells while the
+    # 3.11 and 3.12 ones passed, since the test runs this script as a
+    # subprocess. tomli is the same parser under its pre-stdlib name and is
+    # pinned in the dev extra for that interpreter only.
+    import tomli as tomllib
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = REPO / "src" / "mycoamr"
