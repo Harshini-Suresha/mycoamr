@@ -137,3 +137,59 @@ Checked against the current author guidelines (2026-12-15):
 - **Declarations to complete at submission:** funding, competing
   interests, author contributions, data/code availability; check KCL
   Read-and-Publish eligibility for the APC before submitting.
+
+## APC and King's College London agreements — checked 2026-12-25
+
+Checked in a browser against the publishers' own calculators and KCL's own
+publisher-agreements page, because the figures are behind JavaScript forms that
+plain fetching cannot read, and a search summary is not evidence for a
+four-figure charge.
+
+### List price, if no agreement applied
+
+| journal | article type | APC |
+|---|---|---|
+| Bioinformatics (OUP) | Original Paper | **USD 4,376** |
+| Bioinformatics (OUP) | Applications Note | **USD 4,376** |
+
+Both exclusive of VAT. The article type does not change the price. Bioinformatics
+is **fully open access**, so there is no subscription route and no way to publish
+in it without an APC being charged to someone. The UK is not on OUP's Low and
+Middle Income Countries list, so that discount does not apply.
+
+### What KCL's agreements actually cover
+
+**Both candidate venues are covered, and the charge is zero for either.**
+
+| | OUP (Bioinformatics) | PLOS (PLOS Comp Biol) |
+|---|---|---|
+| APC to the author | **none** | **none** |
+| licence | CC BY | CC BY |
+| external funding required | **no** | **no** |
+| eligible authors | all KCL research staff, teaching staff **and students**, including emeritus | all KCL research staff, teaching staff and students |
+| eligible article types | **original research and review articles only** | **all article types** |
+| how it is claimed | KCL must be the **primary** affiliation in the submission system | select "King's College London" under Publication Fees in Editorial Manager |
+
+PLOS Computational Biology is named explicitly on KCL's eligible-journal list.
+
+### Two things that follow
+
+1. **Cost is not a discriminator between the two venues.** The decision is
+   editorial, on fit and likely acceptance, not financial.
+2. **The OUP agreement covers "original research and review articles only".**
+   Whether a Bioinformatics *Applications Note* counts as an original research
+   article under that wording is not stated, and the list price it would
+   otherwise attract is the same USD 4,376. The Original Paper route is
+   unambiguously covered; the Applications Note route is not confirmed. If an
+   Applications Note is ever preferred, confirm with openaccess@kcl.ac.uk before
+   submitting rather than after acceptance.
+
+Not confirmed here: that *Bioinformatics* specifically appears on OUP's
+Jisc-affiliated eligible-journal list. OUP's agreement page sits behind a
+Cloudflare challenge that was not worked around. KCL's page points to that list
+rather than reproducing it, so this is one lookup short of complete and should be
+settled from an institutional network or by asking openaccess@kcl.ac.uk.
+
+Sources: OUP author guidelines and its APC calculator, operated directly
+(academic.oup.com/bioinformatics/pages/author-guidelines); KCL publisher
+agreements (kcl.ac.uk/researchsupport/open-access/pub-agreements).
