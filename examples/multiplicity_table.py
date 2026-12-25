@@ -36,6 +36,14 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.33 registers the C. dubliniensis MIC prediction before its data exist
+    # (PRJNA1347061, embargoed). One primary and two secondaries that the
+    # section itself orders and keeps unpooled, so the correction is internal:
+    # the primary carries its own threshold and the secondaries are reported
+    # separately by registration. It does not join the cross-cohort BH set
+    # because it is a single cohort's primary, as for v1.23 below.
+    ("v1.33", "C. dubliniensis MIC prediction (registered, data embargoed)",
+     "single cohort primary; secondaries reported separately, not pooled"),
     # v1.22 registers one directional hypothesis about gene mechanism class,
     # tested on isolates that do not yet exist. Its own family: the test is a
     # Kruskal-Wallis followed by one pre-specified one-sided contrast, so the
