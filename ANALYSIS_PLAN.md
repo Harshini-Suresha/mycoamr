@@ -4242,3 +4242,73 @@ less -- there is nothing to stop a premature look but the rule itself.
 
 The fetched files are untrusted downloads and live outside the repo, in the
 session scratchpad, not tracked here.
+
+## v1.25 — ERG11 allele dosage in the Indian *C. tropicalis* clone (NOT RUNNABLE)
+
+**Registered 2026-12-25, before the outcome label was read, and closed at
+registration.** Chowdhary et al. (2026) *mBio* 17(4):e00235-26, PMC13059750,
+BioProject PRJNA1334599.
+
+**What was intended.** The same test as v1.24 — does `P(no wild-type copy)` at
+*ERG11* explain resistance among isolates whose reported substitution is
+identical — on an independent cohort, a second species, and data where the
+instrument's input is already published rather than needing to be called.
+
+**Why it cannot be run. The exposure and the covariate are confounded 28 to 1.**
+
+Of the 30 isolates carrying a called *ERG11* Y132F, **28 also carry an *ERG11*
+duplication** (copy-number ratio 3.1 to 8.6); one has normal copy number and one
+is a true homozygote. The second substitution, S154F, has the same structure: 28
+called, 1 of normal copy number. Across the whole cohort 97 of 131 isolates have
+normal *ERG11* copy number, and those 97 carry essentially no *ERG11*
+substitutions beyond singletons. The resistance alleles in this collection
+arrived on an amplified locus in one clonal expansion, so "has lost the
+wild-type copy" and "has amplified the mutant copy" are the same isolates. A
+model carrying both terms is unidentifiable, and one carrying either term alone
+measures the pair, not the mechanism. No choice of prior, threshold or
+estimator repairs a design with one isolate in the off-diagonal cell.
+
+**The paper reports this itself**, which is worth stating plainly because it
+bears on novelty rather than on feasibility: *"ERG11 gene duplication was
+observed in 28 of the 30 AZO-R isolates (Table S5)."* It also already reasons
+about allele count -- *"implying that the resistant isolates possessed more than
+two alleles of ERG11 gene"* -- and attributes the gain to gene-level
+amplification rather than aneuploidy. The cross-tabulation this registration
+would have rested on is in the published text, not hidden in an unjoined
+supplement, and it is not a finding of ours.
+
+**Two further bars, either of which would be sufficient alone.**
+
+*No endpoint.* Per-isolate MIC is published nowhere (S1, S2, S4, S5 all lack
+it). The only outcome is a binary azole-resistant/susceptible label, 30 against
+101. v1.24's endpoint is continuous log2(MIC), so this was never a replication
+of it.
+
+*No power.* Thirty called isolates against a binary outcome, with 28 of them
+in one cell, is below the not-evaluable floor v1.24 already fixed ("fewer than
+30 isolates successfully called").
+
+**Status: registered NOT RUNNABLE. No p-value, effect size or posterior from
+this cohort may be reported, and this entry is not a null result** -- the test
+was never performed, and a cohort that cannot discriminate yields no evidence
+either way about buffering. It is recorded so the cohort is not revisited as
+though it were untried, and so the reason is on file: the confounding, not the
+result, is what closed it.
+
+**What was examined before this was written, and what was not.** Read: the
+variant table's structure, per-isolate genotypes and allelic depths at *ERG11*,
+per-isolate copy-number ratios, and the paper's own text. **Not read: the
+resistant/susceptible label per isolate.** The genotype extraction deliberately
+skipped column B of Table S5, and no posterior was computed on any of these
+numbers. The sequence matters: the data was already on disk, so only the order
+of operations kept this registration honest.
+
+**One thing in this cohort does remain unjoined**, and it is a capability note,
+not a test. The paper estimates copy number from coverage ratios and reports
+duplication as a status; it does not combine that ratio with the per-site
+allele fraction to infer how many of the N copies carry the mutation. For
+P1_112, 57 reference against 296 alternate reads at a locus present in about
+four copies implies most but not all copies are mutant. That quantity is what a
+ploidy-aware model computes and a diploid-assuming caller cannot represent.
+Reporting it here would be a demonstration on 30 isolates with no endpoint, so
+it is not registered as a test and must not be presented as one.
