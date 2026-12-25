@@ -4558,3 +4558,51 @@ bootstrap CI excluding zero, the control at offset 0, and the three named
 failure modes are all as registered. `scikit-learn` is installed into the
 development environment only and is not added to the package's runtime
 dependencies.
+
+### 2026-12-25 — v1.26 ran: NEGATIVE, and a named failure mode that did not happen
+
+Run once at the registered scale, reported in
+`data/validation/learned_baseline_comparison.md`. Primary arm: analytic 0.9551,
+network 0.9668, difference **+0.0117** with bootstrap 95% CI [+0.0105, +0.0130].
+The interval excludes zero -- the network is reliably better -- and the margin
+fixed before the data existed was 0.05, so this is **negative** and is recorded
+as negative. The threshold was not moved and the architecture grid was not
+widened to chase the remaining 0.038. The control at offset 0 gave +0.0043,
+below the margin, so the primary stands rather than being void. All four harness
+cells reproduced the already-published figures within tolerance, and two
+independent runs returned every figure identical to four decimals.
+
+**Failure mode 1 did not materialise, in the direction opposite to the one
+registered.** It predicted a network win would be an artifact of learning the
+offset distribution and would collapse out of distribution. At copy numbers 10
+and 12, never trained on, the network scores 0.9480 against the analytic
+posterior's 0.8370 -- the widest gap in the study and in the network's favour.
+That arm is reported separately and not pooled, as registered, so it does not
+change the verdict. It localises the remaining headroom at high copy number,
+which is where the dispersion limit was already measured, and it supports the
+registration's pre-committed reading: the fix to try is a prior over copy number
+in the analytic model, not a shipped network.
+
+### 2026-12-25 — the calling notebooks' reference URL 404s, and what that does and does not mean
+
+All five pushed CHIF-NET kernels (b1 to b5) failed at the same step, and the
+cause was not the batching, the cohort or the isolates: the notebook requests
+`.../GCF/000/182/965/GCF_000182965.3_ASM18296v3_genomic.fna.gz`, concatenating
+the filename onto the accession instead of descending into the accession's own
+directory. NCBI returns 404 for that and 206 for
+`.../965/GCF_000182965.3_ASM18296v3/GCF_000182965.3_ASM18296v3_genomic.fna.gz`.
+Fixed in `kaggle/gong_chifnet_call/gong_chifnet_call.ipynb` and the nine push
+directories regenerated from it.
+
+**The same flat form is in every other calling notebook in `kaggle/`** -- ford,
+mctaggart, coste2007 and the LOH atlas kernels -- while this repository's own
+`examples/make_real_vcf.sh` and `workflow/Snakefile` build the correct path with
+the directory descent. Stated carefully, because the distinction matters and is
+not resolved by anything observed here: the committed notebooks carry a URL that
+404s **today**, so re-running them from this repository as committed would fail
+at the reference-download step. Whether they resolved when those analyses were
+actually run -- NCBI having served a flat path then, or the notebooks having been
+edited on Kaggle and not mirrored back -- is **not** established by this
+observation, and no claim either way is made here. What is established is that
+the repository's reproducibility claim for those kernels does not currently hold
+as written, and that this is a gap to close rather than a result to report.

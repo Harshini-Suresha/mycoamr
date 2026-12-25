@@ -1,0 +1,72 @@
+{
+ "control": {
+  "analytic": 0.9811353222648606,
+  "difference": 0.00427145757066083,
+  "n": 64455,
+  "net": 0.9854067798355214
+ },
+ "harness_checks": [
+  {
+   "cn": 4,
+   "depth": 50,
+   "offset": -2,
+   "recorded": 0.188,
+   "reproduced": 0.1875,
+   "within_tolerance": true
+  },
+  {
+   "cn": 4,
+   "depth": 400,
+   "offset": -2,
+   "recorded": 0.21,
+   "reproduced": 0.1935,
+   "within_tolerance": true
+  },
+  {
+   "cn": 8,
+   "depth": 50,
+   "offset": 0,
+   "recorded": 0.968,
+   "reproduced": 0.968,
+   "within_tolerance": true
+  },
+  {
+   "cn": 8,
+   "depth": 400,
+   "offset": 0,
+   "recorded": 0.98,
+   "reproduced": 0.9825,
+   "within_tolerance": true
+  }
+ ],
+ "loss_ratio": 0.43703286588469825,
+ "note": "synthetic; no biological claim; not a substitute for v1.24",
+ "out_of_distribution": {
+  "analytic": 0.8370207869971253,
+  "difference": 0.11099312253165028,
+  "n": 100000,
+  "net": 0.9480139095287756
+ },
+ "primary": {
+  "analytic": 0.9551150216678725,
+  "ci95": [
+   0.010482428868918026,
+   0.012970771325446601
+  ],
+  "difference": 0.01172975065184001,
+  "n": 92451,
+  "net": 0.9668447723197126
+ },
+ "registration": "ANALYSIS_PLAN.md v1.26",
+ "scale": 1.0,
+ "selected_architecture": [
+  64,
+  64
+ ],
+ "validation_by_architecture": {
+  "(128, 128)": 0.9791876514130595,
+  "(256, 256)": 0.9798888290987376,
+  "(64, 64)": 0.9800829736835563
+ },
+ "verdict": "NEGATIVE: analytic model holds"
+}
