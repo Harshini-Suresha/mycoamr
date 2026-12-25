@@ -4372,3 +4372,158 @@ shipped path cannot express the state these isolates are in, and the library
 already contains the machinery that can.
 
 **Not implemented.** Recorded as a finding; the change itself is unwritten.
+
+## A learned baseline against the analytic posterior, v1.26 — registered before any model is trained
+
+**Registered 2026-12-25, before any network is built, trained or evaluated.**
+
+**What this is, and what it is not.** This is a methods comparison on simulated
+data. Truth is known because it is generated. It makes **no biological claim**,
+it is **not a replication of v1.24 or of anything else**, and no result from it
+may be reported as evidence about any isolate, cohort or species. It cannot
+substitute for the registered primary, which remains unrun. It is registered
+because it has a decision rule and a direction it could come out, and anything
+with those must be fixed in advance here rather than described afterwards.
+
+The question it asks is narrow: **in the regimes where the analytic posterior is
+measurably weak, does a model trained on the same information do better?**
+
+### What was known when this was registered. Stated, not hidden.
+
+Two weaknesses were measured earlier today, both on synthetic data, both
+recorded with their artifacts:
+
+- At a supplied copy number of eight under the beta-binomial generator, the
+  all-mutant call -- the unbuffered state -- reaches only 0.771 to 0.869
+  accuracy, and the exact dosage label only 0.504 to 0.564, against 0.990 for
+  the well-specified generator. Dispersion, not depth, is the binding
+  constraint (`data/validation/supplied_copy_number_calibration.md`).
+- When the supplied copy number is wrong, the error direction splits. At a true
+  four copies read as two, a locus retaining one wild-type copy is called
+  unbuffered in 0.188 of cases at depth 50 and **0.210 at depth 400** -- it rises
+  with depth, because more reads make a misspecified posterior more confident in
+  the wrong state (`data/validation/copy_number_error_calibration.md`).
+
+So the analytic posterior is known to be weak in two specific places before this
+registration is written. That is why this comparison is worth running and why it
+is registered rather than explored: the weaknesses were found first, and a
+comparison designed after seeing them could otherwise be aimed at them.
+
+### The registered hypothesis
+
+A feedforward network trained on simulated read counts, given exactly the
+information the analytic posterior is given, recovers the binary
+"does any wild-type copy remain?" more accurately than the analytic posterior
+does, in the misspecified-copy-number, overdispersed regime.
+
+**Generative process, fixed.** The two generators already in
+`examples/calibrate_supplied_copy_number.py`: `beta_binomial` (concentration
+20) and `binomial`, error rate 0.01. True copy number `n_true` in 2..8, true
+mutant copies `alt_copies` in 1..n_true, depth drawn log-uniformly in [10, 400].
+The copy number the model is *told*, `n_assumed`, is `n_true + offset` with
+offset drawn uniformly from {-2, -1, 0, +1, +2} and clamped to >= 2 -- the same
+misspecification grid already measured.
+
+**Target.** The binary `alt_copies == n_true`, which is the quantity the library
+reports, not the dosage label, which is already known not to be identifiable
+above four copies and is not the subject of this comparison.
+
+**Features, and the fairness condition.** The network sees
+`(ref_depth, alt_depth, n_assumed)` and deterministic functions of them
+(alt fraction, log total depth). **It sees nothing the analytic posterior is not
+also given.** It does not see `n_true`, `offset`, `alt_copies`, or which
+generator produced the row. Any feature outside that list invalidates the
+comparison, and adding one later would make this a different study requiring its
+own section.
+
+**The asymmetry, declared now because it determines what a positive result
+means.** The network is trained on the offset distribution and can therefore
+learn to hedge against copy-number error; the analytic posterior takes
+`n_assumed` as exact and models no uncertainty in it. This is a real advantage
+and is not corrected for, because correcting it would mean modelling copy-number
+uncertainty analytically, which is precisely the fix a positive result would
+recommend. **If the network wins, the conclusion registered now is that the
+analytic model should marginalise over copy number, not that the library should
+ship a neural network.**
+
+**Splits.** Seeds partition the data: train `20261225:train:*`, validation
+`20261225:val:*`, test `20261225:test:*`, disjoint by construction. 2,000,000
+training rows, 250,000 validation, 250,000 test. A second out-of-distribution
+test set of 100,000 rows uses `n_true` in {10, 12}, never trained on, reported
+separately and never pooled with the primary test set.
+
+**Architecture and tuning budget, fixed now.** An MLP on the five features,
+ReLU, Adam, learning rate 1e-3, batch 4096, 30 epochs. Hidden sizes are chosen
+from exactly three configurations -- (64, 64), (128, 128), (256, 256) -- by
+validation balanced accuracy. **The test set is evaluated once, after that
+choice.** If the network loses, a larger network, a longer schedule, a different
+optimiser or an extra feature are not tried: that is the result. This clause is
+the whole point of registering a comparison that a motivated analyst could
+otherwise tune until it won.
+
+**Primary metric.** Balanced accuracy on the binary, computed on the
+beta-binomial test rows with non-zero offset -- the misspecified, overdispersed
+cells. Balanced rather than raw accuracy because only one of `n_true` states is
+all-mutant and raw accuracy is dominated by the majority class.
+
+**Decision rule, fixed now.**
+
+- *Positive (the learned model is better):* network balanced accuracy exceeds
+  the analytic posterior's by **>= 0.05 absolute**, and a 10,000-sample
+  bootstrap 95% CI on the paired difference excludes zero.
+- *Negative (the analytic model holds):* the difference is below 0.05, or the CI
+  includes zero. Reported as a negative result in the same detail as a positive
+  one, including in the manuscript.
+- *Not evaluable:* training loss fails to fall below 0.60 of its initial value on
+  the training set (the network did not fit at all), **or** the analytic
+  baseline's accuracy on the test rows differs by more than 0.02 from the values
+  already recorded in `supplied_copy_number_calibration.md` and
+  `copy_number_error_calibration.md` for the matching cells, which would mean the
+  harness is wrong rather than the model.
+
+**Pre-specified secondary, one only.** The same comparison on the
+correctly-specified cells (offset 0), where the analytic posterior is exact by
+construction and is expected to win. This is a control: if the network also wins
+there, the harness is suspect and the primary is void rather than positive.
+
+### The ways this fails, written before anything is trained
+
+1. **The network wins, and it is an artifact of the asymmetry.** It learns the
+   offset distribution rather than anything about read counts, and would collapse
+   the moment a real copy-number caller's error distribution differed. The
+   out-of-distribution test at `n_true` in {10, 12} is the check; a win there
+   that does not survive it is reported as such.
+2. **The network loses, decisively.** Most likely outcome: the analytic
+   posterior is exactly correct for the generating process in the offset-0
+   cells, and close to it elsewhere, so there is little to recover. This is a
+   negative result and goes in the manuscript as one. It would strengthen rather
+   than weaken the model's claim, and it is the result I expect.
+3. **Both do badly and the comparison is uninformative.** If the misspecified
+   regime is simply hard, two bad classifiers are not a finding. The not-evaluable
+   branch does not cover this, so it is named here: a difference under 0.05 with
+   both below 0.75 balanced accuracy is reported as "neither recovers the state",
+   not as a win for the analytic model.
+
+**None of these is a reason to re-cut the design.** The generators, the feature
+list, the splits, the architecture grid, the metric and the thresholds are fixed
+as of this section.
+
+**What a positive result would and would not license.** It would license one
+sentence in the manuscript: that a learned model extracts information the
+analytic posterior leaves behind when copy number is uncertain, and that the
+analytic model should therefore carry a prior over copy number. It would **not**
+license shipping a trained model in the package, any claim about real isolates,
+or any statement that the library predicts resistance. A model trained on a
+simulator inherits the simulator's assumptions, and the simulator here is the
+package's own likelihood -- so this measures self-consistency under
+misspecification, nothing more.
+
+**Compute, declared.** 2.6M simulated rows, generated on CPU in minutes; three
+MLP configurations for 30 epochs each on GPU, well under one GPU-hour in total.
+This is small for a GPU and is declared as such: the GPU is not required and the
+work is not GPU-bound. **It will not be started until b6 through b9 are pushed,**
+because Kaggle GPU sessions may compete for the concurrent-session slots the
+48-isolate calling run is currently waiting on, and that run is the priority.
+
+**Status: registered, unrun.** No data generated, no network built, no weight
+initialised.
