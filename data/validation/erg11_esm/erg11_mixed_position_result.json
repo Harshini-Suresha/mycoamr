@@ -1,0 +1,25 @@
+{
+  "plan_section": "v1.30",
+  "post_hoc": true,
+  "expected_in_advance": "negative",
+  "mixed_positions": 93,
+  "substitutions": 1373,
+  "resistance": 473,
+  "sensitivity": 900,
+  "primary": {
+    "grouped_cv_auroc": 0.5543,
+    "ci95": [
+      0.5223,
+      0.5853
+    ],
+    "margin": 0.6
+  },
+  "controls": {
+    "shuffled": 0.5139,
+    "shuffled_within_tolerance": true,
+    "residue_identity": 0.5542,
+    "non_mixed_positions": 0.932
+  },
+  "verdict": "NEGATIVE: no within-position discrimination at the registered margin -- the outcome the registration expected",
+  "note": "does not revise v1.28, which ran once and returned UNINFORMATIVE"
+}

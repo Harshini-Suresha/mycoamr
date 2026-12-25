@@ -5010,3 +5010,46 @@ wrong rather than the finding real.
 **Not evaluable** if torch is unavailable, if no architecture comes within 0.02 of
 the oracle, or if the oracle computation itself fails. No further arm follows a
 third NOT EVALUABLE: that would be the point to stop rather than to re-instrument.
+
+### 2026-12-25 — v1.30 ran: NEGATIVE, as registered in advance
+
+Reported in `data/validation/erg11_esm/mixed_position_result.md`. Arm 2's
+position-grouped cross-validated AUROC is **0.5543** [0.5223, 0.5853] against a
+margin of 0.60 fixed before either arm was computed. Negative, which the
+registration named in advance as the expected outcome.
+
+**Residue identity alone scores 0.5542 against the model's 0.5543** -- one part
+in ten thousand apart, so the embeddings added nothing measurable. That is a
+hair above the point at which the registered rule would have said *uninformative*
+rather than *negative* (0.0543 against 0.0542), and the branch was decided by
+noise. Both labels mean the same thing here.
+
+**The harness is sound**: the identical pipeline scores **0.9320** on non-mixed
+positions. So the near-chance result at mixed positions is an absence of signal,
+not a broken apparatus -- which is exactly what that control was registered for.
+Arm 1, the v1.28 zero-shot LLRs read on this subset with no rescoring, gives
+0.6332, mildly better than 0.6108 on the full set, descriptive only and with no
+pre-committed margin.
+
+Taken with v1.28: at a given ERG11 position, which substitution is made barely
+matters; that the position was hit is nearly the whole story. **The composite
+this line existed to reach -- severity combined with zygosity and copy number --
+has no substitution-level severity signal to build on, and is not worth
+pursuing.** Establishing that cost about four minutes of GPU time across both
+arms.
+
+### 2026-12-25 — the CHIF-NET cohort: 23 of 48 isolates now have calls
+
+The dataset and URL fixes worked. Batches 3 through 7 completed, producing ERG11
+calls, coverage, flagstat and an index for **23 distinct isolates**, every one
+with all four outputs present. Coverage QC: median mean depth **138x** (range 92
+to 141), median breadth **99.87%** (minimum 99.56%), and **no isolate below
+20x**. Uniformly high quality.
+
+Batches 1, 2, 8 and 9 remain in error, still carrying the pre-fix notebook with
+no reference dataset attached, because the concurrent-session cap prevented the
+corrected version reaching them before the pusher stopped.
+
+**No genotype, allele depth or posterior has been inspected.** v1.24 runs once,
+on all 48, and reading the calls now would spend the registered test for nothing.
+Only QC metrics were read to establish that the data is usable.
