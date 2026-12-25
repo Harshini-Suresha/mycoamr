@@ -102,3 +102,89 @@ when the data disappointed.
 There is no deadline here. Taking the time is the right call, and it costs
 nothing to publish the method first: the method paper is what makes the
 collaboration in Route A worth someone's while.
+
+---
+
+## The two unsearched lines, searched — 2026-12-25
+
+Both were listed in this project's own record as never examined. Both have now
+been searched. One produced a real candidate that is **not yet usable**, and one
+produced no cohort but a piece of **literature support that had been missed**.
+
+### Line 1: *Candida dubliniensis* — a candidate cohort exists, embargoed
+
+**bioRxiv 2025.10.23.684142**, "High genomic and phenotypic diversity among
+*Candida dubliniensis*...": 33 oral isolates from 12 people living with HIV in
+Argentina, Illumina NovaSeq 150 bp paired-end, phenotyped on Sensititre
+YeastOne Y010.
+
+This is the first cohort found anywhere that plausibly satisfies all four
+conditions at once:
+
+| condition | status |
+|---|---|
+| 1. sampled without reference to resistance phenotype | **plausible** — oral carriage isolates, but the selection criterion is **not reported**; 33 of 36 viable isolates were "selected for genomic analysis" with no stated basis |
+| 2. per-isolate MIC | **yes** — Table 1 is captioned "MIC values for **each isolation** and antifungal", covering four azoles, three echinocandins, 5-FC and amphotericin B |
+| 3. phenotype tail | **yes** — **16 of 33** at or above the fluconazole ECV, with voriconazole co-occurring in 11 |
+| 4. heterozygosity retained | **yes, genome-wide** — mean **9,124** heterozygous SNPs per isolate, range **918–13,361** |
+
+That combination — azole-exposed population, real MIC spread, retained
+heterozygosity, per-isolate values — is the one the archive sweep concluded did
+not exist in *C. albicans*. It exists here because the sampling is oral carriage
+in a high-exposure group rather than a resistance series.
+
+**Why it cannot be used today.** The reads are not public. The preprint reports
+deposit under **PRJNA1347061**; ENA returns **zero runs** for it and NCBI
+returns *"No items found"*, with the accession itself not recognised. That is
+the normal state for a preprint whose data is released on acceptance. Until it
+is released there is nothing to download.
+
+**Three further cautions, none fatal but all real.** It is a preprint and not
+peer reviewed. It is a different species, so FungAMR coverage and the library's
+*C. albicans* calling presets would both need checking rather than assuming.
+And 33 isolates from 12 patients is heavy clustering — the effective sample size
+is nearer the patient count, which matters for any test with a floor of five.
+
+**Also recorded against interest:** the only *ERG11* variant the readable text
+reports, F126L, is described as **homozygous** in Cd-8, Cd-9 and Cd-10. If the
+resistance loci turn out homozygous here too, this cohort fails condition 4 at
+the locus that matters in exactly the way Gong did, despite passing it
+genome-wide. The genome-wide heterozygosity figure does not settle the
+locus-level question, and should not be read as if it did.
+
+**Verdict: watch, do not plan around.** Concretely: re-check PRJNA1347061
+periodically, and read Table 3 and Supplementary ST5 for per-variant zygosity
+when the full text is reachable. This is the first live lead in the cohort
+search, and it is a lead rather than a cohort.
+
+### Line 2: allele-specific expression — no cohort, but missed support
+
+No study was found that applies allele-specific expression or allelic imbalance
+to heterozygous *ERG11* in *C. albicans*. As a route to a cohort, this line is
+empty.
+
+**But the search surfaced direct experimental evidence for the buffering thesis
+that this project had not cited.** In the Darlington strain work (*AAC*
+44(11):2985–2990, 2000), replacing **one** copy of *ERG11* in a susceptible
+strain with the resistant allele produced expression of the integrated copy and
+only a **modest** increase in azole resistance — while strains **homozygous**
+for substitutions showed decreased susceptibility beyond what any single
+substitution conferred.
+
+That is the buffering prediction, tested by allele swap, two decades ago, and
+not framed as a zygosity result. It does not supply a cohort and it is not a
+registered endpoint, so it changes no verdict here. What it does is strengthen
+the Introduction's premise with experimental rather than observational support:
+the claim that a surviving wild-type copy matters is not only plausible from
+first principles, it has been demonstrated at a single locus by construction.
+
+**Verdict: no cohort; one citation worth adding to the Introduction.**
+
+### What these two searches change
+
+Nothing about the current submission. The recommendation above stands: publish
+the method now. What they change is the standing of the discovery paper, which
+moves from "needs material that does not exist" to "needs material that exists
+and is not yet released, in a related species, with a locus-level question still
+open". That is a better position than this document described an hour ago, and
+it is still not a paper.
