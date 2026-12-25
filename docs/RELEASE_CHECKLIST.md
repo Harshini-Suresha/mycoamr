@@ -242,3 +242,58 @@ phenotype, and it should be presented as such.
 
 **Fully open access**, 12 issues a year, Accepted Manuscript posted within a
 week of the agreement being signed.
+
+## The 5,000-word limit, read properly — 2026-12-25
+
+Checked again because the first reading quoted only the journal-template figure
+and left open whether Format-Free submission was more generous. **It is not, and
+the limit is enforced harder than first reported.**
+
+**Confirmed in both submission regimes.** Journal template: "Up to 7 pages; this
+is approx. 5,000 words. excluding figures." Format-Free: "Original papers: up to
+7 pages, this is approx. 5000 words, not including figures." The two routes
+carry the same ceiling, so Format-Free is no escape from it.
+
+**It is enforced before review.** "The journal strongly discourages authors from
+exceeding stated page limits. Manuscripts exceeding the recommended limits may
+be rejected without review -- for example manuscripts that **exceed the limit by
+20% or more are usually returned by the Editorial Office immediately**."
+
+So the hard ceiling is about **6,000 words**, and the draft at **22,243** is
+roughly 345% over. At that length it is returned without ever reaching an
+editor's judgement, let alone a reviewer's. This is not a formatting preference
+to negotiate in a cover letter; it is a desk-return rule with a number attached.
+
+**The only stated exclusion is figures.** References are listed as a manuscript
+section and are not excluded anywhere in the text, so they should be assumed to
+count until shown otherwise.
+
+**The required section sequence is not the one the draft uses.** "Original
+papers: Title page, Structured Abstract, Introduction, **System and methods,
+Algorithm, Implementation**, Discussion, References." There is no Results
+section in that sequence. The present draft is Abstract / Introduction / Methods
+/ Results / Discussion / Limitations, so this is a restructure and not only a
+cut: the validation programme has to be distributed into Algorithm and
+Implementation, or carried in supplementary with the main text reporting
+outcomes.
+
+**The abstract is 150 words, structured**, against the 1,000-word structured
+abstract in the current draft and the 299-word one written for PLOS. "A maximum
+of 150 words is recommended."
+
+**Supplementary data is supported** and is where the cohort programme, the LOH
+atlas, the equivalence and power analyses, and the registered-deviation record
+will have to live.
+
+**A cover letter is mandatory**, not optional: "Submissions omitting a cover
+letter may be editorially rejected." It must explain suitability for
+Bioinformatics, and any deviation from the author instructions must be explained
+in it explicitly.
+
+### What this means for the plan
+
+The earlier note that roughly 17,000 words "move to supplementary" understates
+the work. The main text has to be rebuilt to a different skeleton at about a
+fifth of the length, with an abstract a sixth of its current size, and the
+supplementary becomes the substantial document. That is a rewrite of the
+front matter, not an edit of it.
