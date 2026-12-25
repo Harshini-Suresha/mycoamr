@@ -1,0 +1,17 @@
+{
+  "plan_section": "v1.28",
+  "sequence_length": 529,
+  "sequence_source": "data/validation/chroqueta_assembly/local/SRR1542425/SRR1542425_Cyp51.1.faa",
+  "fungamr_file": "FungAMR_070425.tsv",
+  "confidence_strength": 3,
+  "confidence_meaning": "quantified by bulk competition assay (DMS)",
+  "labelled": 3263,
+  "resistance": 712,
+  "sensitivity": 2551,
+  "excluded_sign_ambiguous": 556,
+  "distinct_positions": 201,
+  "position_range": [
+    55,
+    511
+  ]
+}

@@ -4747,7 +4747,15 @@ stated position, so the coordinate frame is verified rather than assumed.
 and no training of any kind. Each substitution scores as the masked-marginal
 log-likelihood ratio, `log P(mutant | context) - log P(wild-type | context)`,
 with the position masked -- the standard zero-shot formulation and the one the
-Erg3 study used. One forward pass per position, 457 distinct positions.
+Erg3 study used. One forward pass per masked position.
+
+**Correction, same day, before scoring.** The sentence above originally read
+"457 distinct positions". That was wrong: 457 is the span from position 55 to
+511, not the count of positions carrying a labelled substitution, which is
+**201**. The error was in the registration text, not the design -- the method is
+one forward pass per masked position whatever that count turns out to be -- and
+it is corrected here rather than quietly, because a registration that gets
+silently edited is worth nothing.
 
 **Primary, fixed now, and two-sided on purpose.** The area under the ROC curve
 for the log-likelihood ratio separating resistance-labelled from
@@ -4789,3 +4797,55 @@ copy number** predicts resistance better than either alone. That composite is
 curation, no claim about any isolate, and no extrapolation to other genes, other
 drugs or other species. The arm scores one protein against one database's
 phenotype-backed tier.
+
+## Amortized neural posterior over copy number, v1.29 — registered before any model is built
+
+**Registered knowing v1.26 already returned NEGATIVE on a neighbouring
+question, and knowing that reaching for a larger method until the answer changes
+is the failure pre-registration exists to prevent.** That risk is the reason the
+margin, the splits and the expected outcome are all fixed here, in advance, and
+the reason this section states plainly what would make it illegitimate.
+
+**What makes this a different question rather than a bigger hammer.** v1.26
+trained a discriminative classifier on a fixed binary label with copy number
+**supplied as a feature**, and asked whether it was more accurate. This arm
+estimates the **joint posterior over (copy number, alt copies)** from read counts
+and **marginalises copy number out**, which is the object v1.26's own
+registration named as the step a win would license: "marginalising over copy
+number in the analytic model, not shipping a neural network". The quantity
+compared is therefore not accuracy but **calibration** of P(no wild-type copy)
+when copy number is unknown -- a different question about a different object.
+If this arm were scored on balanced accuracy against a supplied copy number it
+would be a rerun of v1.26, and it is not to be rescored that way afterwards.
+
+**Comparator.** The analytic posterior marginalised over copy number under a
+uniform prior on 2..8, which is the honest analytic treatment of an unknown copy
+number and is what the library would do today if asked.
+
+**Data.** Freshly generated with seed tags `20261226:npe:*`, **disjoint from
+v1.26's `20261225:*` tags**, so no row of v1.26's test set appears here. Same
+generator: beta-binomial at concentration 20, error rate 0.01, depth log-uniform
+on [10, 400], true copy number 2..8.
+
+**Primary, fixed now.** Expected calibration error of P(no wild-type copy) on
+held-out rows where copy number is not supplied. **The neural posterior wins only
+if ECE improves by at least 0.02 absolute AND the bootstrap 95% CI on the paired
+difference excludes zero.** Both conditions, not either.
+
+**Control that can void the primary.** At copy number 2 the analytic posterior is
+exact by construction. If the neural posterior beats it there by more than the
+margin, the harness is wrong rather than the finding real, and the primary is
+void.
+
+**Expected outcome, recorded in advance: NEGATIVE.** v1.26 found the analytic
+model holds, and the prior expectation here is that it holds again. This section
+exists so that a negative is publishable as a negative and so that a positive
+cannot be manufactured by rescoring.
+
+**Not evaluable** if torch is unavailable on the runner, if training diverges or
+fails to reach a loss ratio below 0.60, or if no GPU is allocated and the run
+cannot complete at the registered scale. Each is reported as not evaluable.
+
+**What a win licenses.** Adding an explicit copy-number prior to the analytic
+model, and nothing else. No trained network is shipped, serialised or committed,
+and torch does not become a runtime dependency.
