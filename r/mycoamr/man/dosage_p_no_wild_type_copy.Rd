@@ -61,3 +61,15 @@ re-weight the posterior, and a caveat says so. Partner variants clear only
 the mass with exactly one wild-type copy remaining, since a partner occupies
 one copy.
 }
+\examples{
+# At two copies with the three-state priors this reproduces
+# zygosity_posterior_from_counts()'s hom_alt to within 1e-9.
+dosage_p_no_wild_type_copy(57, 296, copy_numbers = 2L,
+                           include_subclonal = FALSE,
+                           priors = c(0.6, 0.3, 0.1))
+
+# An amplified locus: eight copies, most of them mutant. The three-state
+# reading cannot represent the surviving copy and returns 1.0 here.
+dosage_p_no_wild_type_copy(52, 766, copy_numbers = 8L,
+                           include_subclonal = FALSE)
+}
