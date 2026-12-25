@@ -188,7 +188,12 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: r/mycoamr
-          extra-packages: any::rmarkdown, any::ggplot2, any::reticulate
+          # Extracted from the Rmd rather than guessed. The first attempt
+          # listed three of these and CI failed on a missing bookdown,
+          # which is the output format the document's own YAML declares.
+          extra-packages: >
+            any::rmarkdown, any::bookdown, any::knitr, any::ggplot2,
+            any::reticulate, any::jsonlite, any::scales
       - name: Configure Python for reticulate
         run: echo "RETICULATE_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
       - name: Render the R vignette
