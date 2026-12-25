@@ -1721,19 +1721,80 @@ is scored as the isolate-120 truth case (heterozygous, panel-novel;
 Results), outside the 18-combination FungAMR truth subset. Intervals on
 single-digit denominators remain wide and are reported with their counts.
 
+### The mechanism this instrument assumes has been tested experimentally
+
+The quantity `P(no wild-type copy)` is only worth measuring if losing the
+wild-type copy matters, and that premise has been tested directly by allele
+replacement in diploid *Candida* — not by us, and not in this paper. Four
+published series bear on it, and they agree.
+
+In *C. albicans*, Coste *et al.* (2006) recovered hyperactive *TAC1* alleles
+from resistant isolates and reported that "Both hyperactive alleles TAC1-5 and
+TAC1-7 were codominant with wild-type alleles and conferred hyperactive
+phenotypes only when homozygous" — a wild-type copy masking a gain-of-function
+allele, which is the buffering premise stated as a result. Heilmann *et al.*
+(2010) engineered the reciprocal experiment at *UPC2*: replacing one allele
+with *UPC2*^A643T^ "resulted in *ERG11* overexpression and increased
+fluconazole resistance, which was further elevated when the A643T mutation was
+also introduced into the second *UPC2* allele", and they draw the selective
+consequence explicitly — "a change from heterozygosity to homozygosity for the
+mutated allele confers a selective advantage in the presence of the drug".
+Dunkel *et al.* (2008) found the same at *MRR1* and stated it as their
+conclusion: the majority of overexpressing strains "had become homozygous for
+the mutated *MRR1* alleles, demonstrating that the increased resistance level
+conferred by two gain-of-function alleles provides sufficient advantage to
+select for the loss of heterozygosity in the presence of fluconazole both in
+vitro and within the host".
+
+The most direct test is the most recent. Hartuis *et al.* (2024) used CRISPR-Cas9
+in *C. parapsilosis* to build heterozygous and homozygous versions of seven
+substitutions across *ERG11*, *ERG3*, *MRR1* and *TAC1* in two genetic
+backgrounds, specifically "to gain further insights into ... the influence of
+allelic dosage to antifungal resistance". Their result was uniform:
+"Homozygous mutants displayed higher fluconazole MIC than their heterozygous
+relatives, whatever the SNP and the genetic background considered", with up to
+a ">170 fold-MIC increase for the homozygous mutant".
+
+The same gradient appears in clinical isolates where no one engineered
+anything. Kim *et al.* (2022) followed a persistent *C. parapsilosis* lineage
+and found that two isolates carrying heterozygous *MRR1* S614P had a
+fluconazole MIC of 16 mg/L while ten carrying it homozygously had 64 to
+>256 mg/L — a ten-against-two comparison within one clonal background, with
+the homozygotes appearing later and under drug exposure.
+
+Two of these also report *how* functional homozygosity arises, and it is not
+only recombination. Coste *et al.* found that loss of *TAC1* heterozygosity
+"can occur by recombination between portions of chromosome 5 or by chromosome
+5 duplication", and Dunkel *et al.* obtained "evidence for complete loss of one
+chromosome and duplication of the chromosome containing the mutated *MRR1*
+allele". A chromosome-level gain changes allele dosage while leaving the
+genotype call unchanged, which is why copy number at the resistance locus's
+chromosome is a covariate in the analysis registered here rather than an
+afterthought.
+
+None of this is validation of mycoamr. It is validation of the premise that
+makes the measurement meaningful, obtained independently and before it, and it
+sets the boundary of what remains unshown: that a *probabilistic* treatment of
+zygosity predicts MIC better than the binary one these papers used.
+
 ## Limitations
 
-**Nothing here is validated experimentally.** The word does not appear in this
-paper because no allele-replacement, isogenic or transformant series was
-built. Every claim is an inference from sequence to phenotype, and the central
-one — that a heterozygous resistance allele is buffered by its wild-type
-homologue — has a direct experimental test that this work does not perform:
-construct the hemizygote and the homozygote in a common background and measure
-the MIC of each. Published series of that kind exist for individual *ERG11*
-and *TAC1* alleles, and where this paper cites them it cites them as prior
-work, not as validation of its own output. A reader should treat the method as
-a hypothesis generator whose calibration rests on concordance with recorded
-MICs, not on controlled genetics.
+**Nothing in this paper is validated experimentally.** No
+allele-replacement, isogenic or transformant series was built here. Every
+claim is an inference from sequence to phenotype, and the distinction that
+matters is between the premise and the instrument. The premise — that a
+heterozygous resistance allele is buffered by its wild-type homologue — has
+been tested directly by others, in both *C. albicans* and *C. parapsilosis*,
+by exactly the experiment this work does not perform: construct the
+heterozygote and the homozygote in a common background and measure each
+(Discussion; Coste et al. 2006; Heilmann et al. 2010; Hartuis et al. 2024).
+**The instrument has not been.** That a probabilistic treatment of zygosity
+predicts MIC better than the binary one those papers used is the claim this
+paper advances, and no controlled genetics bears on it; its calibration rests
+on concordance with recorded MICs. A reader should treat the method as a
+hypothesis generator, and should note that every experimental series cited
+here used a binary het/hom contrast, which is the comparator the method claims
+to improve on rather than evidence that it does.
 
 **The priors are fixed, not fitted.** `p_no_wild_type_copy` carries
 `priors=(0.6, 0.3, 0.1)` over the three genotype states and
@@ -1831,10 +1892,15 @@ the results, and wrote the manuscript.
 - Després PC et al. (2025) *Genetics* — allele-specific CRISPR induction of LOH. doi:10.1093/genetics/iyaf154
 - Gador-Whyte et al. (2026) *Microbial Genomics* 12(5):001710 — fungal AMR databases/tools review.
 - FUNGAR (2026) *BMC Bioinformatics*. doi:10.1186/s12859-026-06636-4
-- Bergin S, Doorley LA, Rybak JM, Wolfe KH, Butler G, Cuomo CA, Rogers PD (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e01619-23 — 42 clinical *C. parapsilosis* isolates; per-isolate fluconazole MICs and variant zygosity in Table 1 ("Homozygous variants are shown in bold"); CDR1B copy-number variation. doi:10.1128/aac.01619-23
 - Bergin S et al. (2023) *bioRxiv* 2023.12.13.571446 — preprint of the above. Cited only for the GWAS methods, which treat heterozygous and homozygous variants alike as present; in the published version the GWAS moved to supplementary material. **Preprint, not peer reviewed.** doi:10.1101/2023.12.13.571446
+- Bergin S, Doorley LA, Rybak JM, Wolfe KH, Butler G, Cuomo CA, Rogers PD (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e01619-23 — 42 clinical *C. parapsilosis* isolates; per-isolate fluconazole MICs and variant zygosity in Table 1 ("Homozygous variants are shown in bold"); CDR1B copy-number variation. doi:10.1128/aac.01619-23
+- Coste A, Turner V, Ischer F, Morschhäuser J, Forche A, Selmecki A, Berman J, Bille J, Sanglard D (2006) *Genetics* 172(4):2139-2156 — hyperactive *TAC1* alleles are "codominant with wild-type alleles" and confer hyperactivity "only when homozygous"; loss of *TAC1* heterozygosity occurs by recombination on chromosome 5 or by chromosome 5 duplication. Read from source 2026-12-25. doi:10.1534/genetics.105.054767
+- Dunkel N, Blaß J, Rogers PD, Morschhäuser J (2008) *Molecular Microbiology* 69(4):827-840 — *MRR1* gain-of-function followed by loss of heterozygosity; two mutated alleles "provide sufficient advantage to select for the loss of heterozygosity in the presence of fluconazole both in vitro and within the host", including by chromosome duplication. Read from source 2026-12-25. doi:10.1111/j.1365-2958.2008.06309.x
 - Gong J, Chen X-F, Fan X, Xu J, Zhang H, Li R-Y, Chen SC-A, Kong F, Zhang S, Sun Z-Y, Kang M, Liao K, Guo D-W, Wan Z, Hu Z-D, Chu Y-Z, Zhao H-M, Zou G-L, Shen C, Geng Y-Y, Wu W-W, Wang H, Zhao F, Lu X, He L-H, Liu G-M, Xu Y-C, Zhang J-Z, Xiao M (2023) *Microbiology Spectrum* 11(1):e03807-22 — 370 CHIF-NET *C. albicans* isolates with CLSI broth-microdilution MICs for nine antifungals and substitutions in twelve resistance-associated genes (Supplementary Table S1), analysed beside 181 published genomes. Cited for its LOH methods, which classify every site as homozygous-reference, heterozygous or homozygous-nonreference across 741,793 sites in 551 isolates on a fixed 0.15–0.85 allele-frequency window, and for the absence of zygosity from the resistance-allele table. doi:10.1128/spectrum.03807-22
+- Hartuis S, Ourliac-Garnier I, Robert E, Albassier M, Duchesne L, Morio F et al. (2024) *Antimicrobial Agents and Chemotherapy* 68(6):e00022-24 — CRISPR-Cas9 heterozygous and homozygous mutants of seven substitutions in *ERG11*, *ERG3*, *MRR1* and *TAC1* across two *C. parapsilosis* backgrounds, built to assess "the influence of allelic dosage"; homozygotes exceeded heterozygotes for every SNP in both backgrounds, up to ">170 fold-MIC increase". Read from source 2026-12-25. doi:10.1128/aac.00022-24
+- Heilmann CJ, Schneider S, Barker KS, Rogers PD, Morschhäuser J (2010) *Antimicrobial Agents and Chemotherapy* 54(1):353-359 — *UPC2* A643T raises fluconazole resistance from one allele and "further elevated" from two; a change from heterozygosity to homozygosity "confers a selective advantage in the presence of the drug". Read from source 2026-12-25. doi:10.1128/AAC.01102-09
 - Jay A, Bédard C, Pageau A, Gagnon-Arsenault I, Bautista C, Kus JV, McTaggart L, Dingle TC, Shokoples S, De Luca DG, Bharat A, Dufresne PJ, Fijarczyk A, Landry CR (2026) *bioRxiv* — population genomics of 1,153 *C. albicans* isolates; per-isolate MICs for six antifungals, descriptive zygosity and gene-level LOH overlap for 49 substitutions, zygosity excluded from the predictive models. Posted 29 October 2026. **Preprint, not peer reviewed.** doi:10.64898/2026.10.28.762049
+- Kim TY, Huh HJ, Lee GY, Choi MJ, Yu HJ, Cho SY, Chang YS, Kim W-B, Lee S-Y, Shin JH (2022) *Antimicrobial Agents and Chemotherapy* 66(11):e00889-22 — persistent *C. parapsilosis* lineage in which two isolates with heterozygous *MRR1* S614P had fluconazole MIC 16 mg/L and ten with it homozygously had 64 to >256 mg/L. Read from source 2026-12-25. doi:10.1128/aac.00889-22
 
 **Supplementary Table S4. Top retained recurrent atlas windows** (after
 withholding 27 mappability-suspect windows, listed in
