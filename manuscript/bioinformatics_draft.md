@@ -582,8 +582,30 @@ caller is good, since a well-estimated 4.02 becomes 5. What the distributional
 model does show is that the overall behaviour is stable: the dangerous error at
 the adjacent state runs 0.019 to 0.025 under realistic uncertainty against 0.009
 to 0.031 at exact specification, so the integer-offset worst cases are real but
-rare. Copy number should therefore be rounded to nearest, and the residual
-stated rather than tuned away.
+rare.
+
+That model assumed an unbiased estimator, and a depth-ratio caller has
+structural reasons to run low at high copy number -- mapping saturation,
+reference bias, and normalising against a genome-wide median that the
+amplification itself inflates -- which places it in the dangerous direction by
+construction. Sweeping a relative downward bias confirms the cost and makes it
+the clearest effect in these calibrations: at an error of 0.10 the dangerous
+error rises from 0.0214 unbiased to 0.0253, 0.0293 and 0.0360 at biases of 5,
+10 and 15%, monotone at every error level, with 95% intervals of [+0.0012,
++0.0066], [+0.0050, +0.0106] and [+0.0116, +0.0176] -- distinguishable rather
+than suggestive, unlike every rounding effect measured here.
+
+It also **reinstates the withdrawn rule conditionally**, which is more useful
+than either the original proposal or its flat retraction. Against a caller
+biased low by 10%, rounding up recovers copy-number accuracy of 0.625 where
+rounding to nearest manages 0.455, and lowers the dangerous error from 0.0293 to
+0.0228; against an unbiased caller the same policy collapses to 0.456 where
+nearest manages 0.623. The two columns are near mirror images, because a ceiling
+partially corrects a downward bias and manufactures one where none exists.
+Rounding up is therefore justified when a caller is known to run low and harmful
+when it is unbiased, and the deciding property is one a user usually cannot
+establish. Round to nearest remains the default for that reason -- not because
+rounding up never helps -- and the residual is stated rather than tuned away.
 
 The reading we take from all of this is correspondingly narrow, and narrower
 than the capability alone would suggest. `P(no wild-type copy)` may be reported
@@ -592,9 +614,10 @@ not be reported above roughly four copies as evidence that none does, which is
 precisely the claim an amplified resistant isolate invites. The dosage label
 above four copies may not be reported as though it were measured, and copy
 number must come from depth-based inference rather than allele fraction, rounded
-to nearest. What remains unmeasured is narrower than before: the error model
-here is unbiased in the ratio, while a real caller may be systematically low at
-high copy number, and a biased estimator is not modelled. The *C. tropicalis* numbers above
+to nearest unless the caller is known to run low. What remains unmeasured is
+narrower again: the bias modelled is a constant relative shift, while a real
+caller's bias probably grows with copy number rather than scaling with it, and
+these runs cannot separate the two. The *C. tropicalis* numbers above
 are an illustration on published counts, not a validation -- no isolate in that
 cohort has a measured allele count to check against, and the cohort is
 registered NOT RUNNABLE for the association question because its amplification
@@ -1971,9 +1994,11 @@ remains at 0.77 to 0.87 at eight copies, so an amplified locus can be reported
 as buffered with confidence and should not be reported as unbuffered on this
 evidence alone -- the reading an amplified resistant isolate most invites is
 the one the calibration least supports. The copy number must also be supplied
-from depth and rounded to nearest; underestimating it is the one error in these
-calibrations that additional sequencing makes worse rather than better, and no
-rounding policy we tested measurably reduces it. Within diploids the
+from depth and rounded to nearest unless the caller is known to run low;
+underestimating it is the one error in these calibrations that additional
+sequencing makes worse rather than better, and a systematically low caller is
+the only factor tested here that moves the dangerous error distinguishably,
+raising it by up to 0.0146. Within diploids the
 evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
 parapsilosis* enters only through re-analysis of published zygosity, and *C.
 dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.

@@ -91,13 +91,60 @@ away, and the mitigation remains the restriction already in place: above roughly
 four copies, report `P(no wild-type copy)` as evidence that a wild-type copy
 remains and not as evidence that none does.
 
+## A biased caller, which changes the answer
+
+The section above modelled an estimator that is noisy but unbiased, and closed
+by naming a biased one as unmeasured. A depth-ratio caller has structural
+reasons to run **low** at high copy number: mapping saturation, reference bias,
+and normalising against a genome-wide median that the amplification itself
+inflates. Since underestimating is the dangerous direction, a biased-low caller
+sits in the worst regime by construction. Sweeping a relative downward bias
+`b`, so the estimate is `round(n_true * (1 - b) * exp(N(0, sigma)))`:
+
+Dangerous error at the adjacent state, round-to-nearest, beta-binomial:
+
+| sigma | b = 0.00 | b = 0.05 | b = 0.10 | b = 0.15 |
+|---|---|---|---|---|
+| 0.05 | 0.0203 | 0.0214 | 0.0310 | 0.0370 |
+| 0.10 | 0.0214 | 0.0253 | 0.0293 | 0.0360 |
+| 0.20 | 0.0253 | 0.0311 | 0.0339 | 0.0411 |
+
+Monotone in bias at every sigma, and distinguishable rather than suggestive.
+Against the unbiased case at sigma 0.10, pooled over 24,000 adjacent draws each:
+
+| bias | difference | 95% CI |
+|---|---|---|
+| 0.05 | +0.0039 | [+0.0012, +0.0066] |
+| 0.10 | +0.0078 | [+0.0050, +0.0106] |
+| 0.15 | +0.0146 | [+0.0116, +0.0176] |
+
+**This reopens the withdrawn rule, conditionally.** At sigma 0.10, comparing the
+three policies against a caller biased low by 10% and against an unbiased one:
+
+| policy | adj-false (b=0.10) | miss | cn-right | adj-false (b=0) | miss | cn-right |
+|---|---|---|---|---|---|---|
+| nearest | 0.0293 | 0.0582 | 0.455 | 0.0214 | 0.0760 | 0.623 |
+| ambiguous_up | 0.0268 | 0.0637 | 0.533 | 0.0193 | 0.0755 | 0.610 |
+| up | 0.0228 | 0.0727 | 0.625 | 0.0164 | 0.0867 | 0.456 |
+
+The copy-number accuracy columns are close to mirror images. Rounding up
+recovers 0.625 against a biased-low caller where nearest manages 0.455, and
+collapses to 0.456 against an unbiased one where nearest manages 0.623. Each
+policy is right for one caller and wrong for the other, at almost the same
+magnitude, because ceiling partially corrects a downward bias and manufactures
+one where none exists.
+
+So the rule's withdrawal stands as an **unconditional** rule and is wrong as a
+blanket prohibition. Rounding up is justified when the caller is known to run
+low, and harmful when it is unbiased, and the deciding property is one a user
+usually does not know. Round to nearest remains the default for that reason, not
+because rounding up never helps.
+
 ## Limits of this artifact
 
-One error family (log-normal on the ratio, unbiased), three sigmas, four true
-copy numbers, three depths, two generators, one concentration and error rate.
-Real callers can be *biased* as well as noisy -- systematically low at high copy
-number, for instance -- and a biased estimator is not modelled here; the
-`ambiguous_up` band (0.35 to 0.65) is also a choice, and a wider band would fire
-more often, though it would then approach the blanket ceiling that is already
-measurably worse. True copy number is treated as an integer, while a mixed
-population may have none.
+Three sigmas, four biases, four true copy numbers, three depths, two
+generators, one concentration and error rate. The bias modelled is a constant
+relative shift; a real caller's bias probably grows with copy number rather than
+scaling with it, which this does not separate. The `ambiguous_up` band (0.35 to
+0.65) is a choice, and a wider band approaches the blanket ceiling. True copy
+number is treated as an integer, while a mixed population may have none.

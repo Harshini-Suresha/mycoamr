@@ -53,6 +53,13 @@ TRUE_COPY_NUMBERS = (2, 4, 6, 8)
 # 0.20 is a poor one. At sigma 0.15 and eight copies the estimate is routinely
 # off by one, which is the regime the previous report flagged as dangerous.
 SIGMAS = (0.05, 0.10, 0.20)
+# Relative downward bias on the ratio. A depth-ratio caller is not merely noisy:
+# mapping saturation, reference bias, and normalising against a genome-wide
+# median that the amplification itself inflates all push the estimate low, and
+# the effect grows with copy number. Since underestimating is the dangerous
+# direction, a biased-low caller sits in the worst regime by construction.
+# 0.0 is the unbiased reference case measured before.
+BIASES = (0.0, 0.05, 0.10, 0.15)
 # "up" is a blanket ceiling, which also rounds 4.02 to 5. "ambiguous_up"
 # is the rule the previous report actually proposed -- round up only when the
 # ratio falls near the midpoint, where the integer is genuinely in doubt -- and
@@ -85,9 +92,10 @@ def _true_fraction(alt_copies: int, cn: int, error_rate: float) -> float:
     return raw * (1.0 - error_rate) + (1.0 - raw) * error_rate
 
 
-def _estimate(rng: random.Random, n_true: int, sigma: float, policy: str) -> int:
-    """Draw an integer copy-number estimate from a noisy depth ratio."""
-    ratio = n_true * math.exp(rng.gauss(0.0, sigma))
+def _estimate(rng: random.Random, n_true: int, sigma: float, policy: str,
+              bias: float = 0.0) -> int:
+    """Draw an integer copy-number estimate from a noisy, possibly low, ratio."""
+    ratio = n_true * (1.0 - bias) * math.exp(rng.gauss(0.0, sigma))
     if policy == "up":
         n = math.ceil(ratio)
     elif policy == "ambiguous_up":
@@ -111,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     cells: list[dict[str, object]] = []
     for gen_name, gen in GENERATORS.items():
         for sigma in SIGMAS:
+          for bias in BIASES:
             for policy in POLICIES:
                 for n_true in TRUE_COPY_NUMBERS:
                     for alt_copies in range(1, n_true + 1):
@@ -118,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
                         p = _true_fraction(alt_copies, n_true, DEFAULT_ERROR_RATE)
                         for depth in DEPTHS:
                             rng = random.Random(
-                                f"{args.seed}:{gen_name}:{sigma}:{policy}:"
+                                f"{args.seed}:{gen_name}:{sigma}:{bias}:{policy}:"
                                 f"{n_true}:{alt_copies}:{depth}"
                             )
                             called = 0
@@ -126,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
                             est_right = 0
                             for _ in range(args.reps):
                                 alt = gen(rng, depth, p, DEFAULT_CONCENTRATION)
-                                n_est = _estimate(rng, n_true, sigma, policy)
+                                n_est = _estimate(rng, n_true, sigma, policy, bias)
                                 est_sum += n_est
                                 est_right += n_est == n_true
                                 post = posterior_from_counts_extended(
@@ -142,6 +151,7 @@ def main(argv: list[str] | None = None) -> int:
                             cells.append({
                                 "generator": gen_name,
                                 "sigma": sigma,
+                                "bias": bias,
                                 "policy": policy,
                                 "n_true": n_true,
                                 "alt_copies": alt_copies,
@@ -157,13 +167,15 @@ def main(argv: list[str] | None = None) -> int:
     summary: dict[str, object] = {"cells": cells}
     rates: dict[str, dict[str, float]] = {}
     print(f"  realistic copy-number error, {args.reps} reps per cell")
-    print(f"  {'gen':<14} {'sigma':>6} {'policy':>8} {'miss':>8} {'false-unbuf':>12} "
-          f"{'adj-false':>10} {'cn-right':>9}")
+    print(f"  {'gen':<14} {'sigma':>6} {'bias':>5} {'policy':>13} {'miss':>8} "
+          f"{'false-unbuf':>12} {'adj-false':>10} {'cn-right':>9}")
     for gen_name in GENERATORS:
         for sigma in SIGMAS:
+          for bias in BIASES:
             for policy in POLICIES:
                 rows = [c for c in cells if c["generator"] == gen_name
-                        and c["sigma"] == sigma and c["policy"] == policy]
+                        and c["sigma"] == sigma and c["bias"] == bias
+                        and c["policy"] == policy]
                 pos = [c for c in rows if c["truth_no_wild_type"]]
                 neg = [c for c in rows if not c["truth_no_wild_type"]]
                 adj = [c for c in rows if c["adjacent"]]
@@ -172,13 +184,14 @@ def main(argv: list[str] | None = None) -> int:
                 fu = sum(float(c["called_no_wild_type_rate"]) for c in neg) / len(neg)
                 af = sum(float(c["called_no_wild_type_rate"]) for c in adj) / len(adj)
                 cr = sum(float(c["cn_exactly_right_rate"]) for c in rows) / len(rows)
-                rates[f"{gen_name}:{sigma}:{policy}"] = {
+                rates[f"{gen_name}:{sigma}:{bias}:{policy}"] = {
                     "miss_rate": round(miss, 4),
                     "false_unbuffered_rate": round(fu, 4),
                     "adjacent_false_unbuffered_rate": round(af, 4),
                     "cn_exactly_right_rate": round(cr, 4),
                 }
-                print(f"  {gen_name:<14} {sigma:>6.2f} {policy:>8} {miss:>8.3f} "
+                print(f"  {gen_name:<14} {sigma:>6.2f} {bias:>5.2f} "
+                      f"{policy:>13} {miss:>8.3f} "
                       f"{fu:>12.3f} {af:>10.3f} {cr:>9.3f}")
     summary["rates"] = rates
     if args.json:
