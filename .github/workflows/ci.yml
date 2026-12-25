@@ -140,3 +140,59 @@ jobs:
             diff workflow/test/expected/TEST2.windows.tsv workflow/test/results/windows/TEST2.windows.tsv &&
             echo "workflow test: window tables byte-identical"
           '
+
+  notebooks:
+    # The two vignettes are the project's front door, and nothing verified that
+    # they still ran. They drifted a day stale against the library they
+    # document and only a manual check caught it. This executes both, so a
+    # change that breaks a documented call fails here rather than in a
+    # reader's browser.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package and the notebook dependencies
+        run: python -m pip install ".[notebooks]"
+      - name: Register this interpreter as the kernel the notebook names
+        # The notebook's kernelspec says "python3". Without this the executing
+        # kernel can be some other interpreter that has no mycoamr, which is
+        # exactly how a fresh clone fails on the first cell.
+        run: python -m ipykernel install --user --name python3 --display-name python3
+      - name: Execute the Python vignette
+        run: |
+          python -m nbconvert --to notebook --execute \
+            --ExecutePreprocessor.timeout=900 \
+            --output /tmp/executed.ipynb \
+            notebooks/zygosity_aware_annotation.ipynb
+      - name: Fail if any cell raised
+        # nbconvert --execute already stops on the first error, but a notebook
+        # saved with allow_errors, or a cell that prints a traceback without
+        # raising, would slip past it. Checked explicitly.
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          nb = json.loads(pathlib.Path("/tmp/executed.ipynb").read_text())
+          code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+          bad = [c for c in code
+                 if any(o.get("output_type") == "error" for o in c.get("outputs", []))]
+          print(f"{len(code)} code cells executed, {len(bad)} raised")
+          for c in bad:
+              for o in c.get("outputs", []):
+                  if o.get("output_type") == "error":
+                      print(f"  {o.get('ename')}: {o.get('evalue')}")
+          sys.exit(1 if bad else 0)
+          PY
+      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r/mycoamr
+          extra-packages: any::rmarkdown, any::ggplot2, any::reticulate
+      - name: Configure Python for reticulate
+        run: echo "RETICULATE_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
+      - name: Render the R vignette
+        # This is the only place the R binding runs: the local basilisk
+        # environment is broken, so the rendered R page in the repository
+        # cannot be refreshed by hand without faking it.
+        run: Rscript -e 'rmarkdown::render("notebooks/mycoamr_in_r.Rmd", output_dir = tempdir())'

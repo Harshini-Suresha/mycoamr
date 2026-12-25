@@ -36,6 +36,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Everything the two vignettes in notebooks/ need to execute. Declared as a
+# group because CI now runs them, and because a reader who opens the notebook
+# without these gets a ModuleNotFoundError on the first cell with nothing
+# telling them what to install.
+notebooks = [
+    # nbconvert and ipykernel are enough to EXECUTE a notebook. The "jupyter"
+    # metapackage was here first and pulled roughly fifty more -- jupyterlab,
+    # the notebook server, widgets, a terminal -- none of which a CI run that
+    # only executes and checks for errors ever touches.
+    "nbconvert>=7.0",
+    "ipykernel>=6.0",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov",
