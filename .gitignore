@@ -43,12 +43,14 @@ data/batch5/bam/
 data/validation/kaggle_batch*/vcf/
 data/validation/kaggle_repair*/vcf/
 data/validation/phased/*.vcf
-# The vignette's excerpt is tracked despite the rule above: the full
-# phased VCF is 24.7 MB and ignored, so the notebook could not run from
-# a clean clone and CI could not execute it. The excerpt keeps the 60
-# records that produce a call and annotates identically; rebuild it with
-# examples/build_notebook_vcf_excerpt.py.
-!data/validation/phased/*.erg11_panel.vcf
+# The gzipped phased VCF the vignettes read is tracked despite the rule
+# above. It is 5.1 MB against 24.2 MB plain, and the library reads .vcf.gz
+# directly. An excerpt was tried first and does not work: loss of
+# heterozygosity is inferred from 10 kb windows across the whole genome
+# against a genome median, so any subset silently reports no LOH tracts and
+# the vignettes' flagship section -- the one the package exists for --
+# quietly empties.
+!data/validation/phased/*.phased.vcf.gz
 data/validation/sc5314/align/
 data/validation/sc5314/reads/
 data/validation/sc5314/ref/
