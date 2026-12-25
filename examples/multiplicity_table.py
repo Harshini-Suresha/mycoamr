@@ -36,6 +36,12 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.34 scores the measured trans asymptote against two alternatives on
+    # held-out isolates. Registered as an effect-size measurement and not as a
+    # hypothesis test: one het site joins many pairs, so no p-value is computed
+    # from the pair counts and none joins any correction family.
+    ("v1.34", "Held-out predictive value of the trans asymptote",
+     "effect size only; no p-value computed, so no correction applies"),
     # v1.33 registers the C. dubliniensis MIC prediction before its data exist
     # (PRJNA1347061, embargoed). One primary and two secondaries that the
     # section itself orders and keeps unpooled, so the correction is internal:

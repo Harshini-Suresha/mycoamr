@@ -5532,3 +5532,115 @@ virtue.
 
 v1.33 runs once, on release, before any exploratory look at the reads. No
 zygosity call is inspected beforehand.
+
+## Held-out predictive value of the measured phase law, v1.34 — registered before the comparison is run
+
+*Plan SHA-256 immediately before this line was added:* `6bc60fa85da4d3b06f34863286d4fc4c352a25c7bdd12c0700196f0ba0fc309c`
+
+**What this adds that v1.29 did not.** The phase law is currently reported as a
+*fit*: five functional forms, pooled AIC, and a leave-one-isolate-out comparison
+of model **ordering**. What has never been computed is the thing a user of the
+library actually cares about — **how much better the measured prior predicts
+real phase than the assumed 0.5 does, on data not used to fit it.**
+
+This matters because the manuscript's standing weakness is that it demonstrates
+a quantity is computable without demonstrating that computing it helps. This
+endpoint is the one place where that can be answered against ground truth with
+data already in hand: read-resolved phase is observed, so there is a truth label
+for every pair.
+
+**Honesty about the outcome, stated before running.** The direction of this
+result is not in doubt and I am not pretending otherwise. The asymptote measures
+0.097 and the assumption is 0.5, so the measured law will predict held-out phase
+better. **The contribution is the magnitude, not the sign**, and this is
+registered as a measurement of effect size rather than as a hypothesis test. A
+registration that claims suspense it does not have is worse than none.
+
+What is genuinely uncertain, and what the thresholds below are for:
+1. whether the advantage **holds in every held-out isolate** or is driven by a
+   subset;
+2. whether the measured law is **calibrated** on held-out data or merely closer;
+3. whether a **flat prior fitted to the training isolates** — not 0.5, just the
+   pooled training trans rate — captures most of the gain, which would mean the
+   step-dependence contributes little and the law's shape is decoration.
+
+Point 3 is the real test and is the one I expect to be informative.
+
+### Design
+
+Six isolates with per-step cis/trans counts (`phase_law/counts.json`, steps 1-32).
+For each isolate in turn: fit on the other five pooled, predict on the held-out
+one, score against its observed counts.
+
+**Three predictors, all scored identically:**
+- **assumed**: p_trans = 0.5 at every step (the literature's fixed asymptote);
+- **flat-fitted**: p_trans = pooled training trans rate, constant over steps;
+- **measured law**: p(s) = A(1 - exp(-s/tau)) fitted on the training isolates.
+
+**Primary metric: held-out binomial log-loss per pair**, lower better.
+
+### Thresholds, fixed now
+
+- **Measured law beats assumed in 6 of 6 held-out isolates.** Fewer than 6 is a
+  negative result for the universality of the claim, whatever the pooled margin.
+- **Measured law beats flat-fitted in at least 5 of 6**, and by a pooled margin
+  of at least **0.002 negLL per pair**. Below that margin I will report that the
+  step-dependence is not doing useful work and that a fitted constant is
+  sufficient — which would be a real finding against the law's current framing in
+  the manuscript.
+- **Calibration**: the measured law's held-out expected calibration error across
+  the 32 step bins must be **below 0.02** to be described as calibrated. Above
+  it, it is "better ordered but not calibrated".
+
+### Named failure modes
+
+- **The flat-fitted prior wins or ties.** Entirely possible: most pairs are at
+  small separations where the exponential has barely risen, so a constant near
+  the small-step rate may fit nearly as well. If this happens the manuscript's
+  phase-law section must be rewritten to report an asymptote rather than a law,
+  and the two-parameter form loses its justification.
+- **One isolate dominates.** SC5314 contributes 2.2M of the 12.9M pairs. Scores
+  are reported per isolate and the pooled figure is weighted by pairs, so a
+  single-isolate effect will be visible rather than hidden.
+- **Step counts are not independent.** One het site joins many pairs within an
+  isolate, so log-loss per pair overstates effective sample size. No p-value is
+  computed from it and none will be; this is reported as an effect size with
+  per-isolate spread, not as a test.
+
+### 2026-12-25 — v1.34 ran: NEGATIVE, and the consequence registered for it has been carried out
+
+Reported in `data/validation/phase_law/phase_law_heldout.md`. Three thresholds of
+four cleared. The one that failed is the one this registration named as the real
+test.
+
+**Cleared.** The measured asymptote beats the assumed 0.5 in **6 of 6** held-out
+isolates, pooled held-out negLL per pair 0.304551 against 0.693147 — a **56.1%
+reduction** — with held-out calibration error 0.0065 against a permitted 0.02.
+The fitted asymptote is stable at 0.0950 to 0.1000 across the six folds.
+
+**Failed.** The pooled margin over a constant fitted to the training isolates is
+**+0.001066**, against a margin of 0.002 fixed before the run. A flat prior
+reaches 0.305617 and the saturating exponential 0.304551: an advantage of 0.35%.
+The step-dependence is not doing useful work, exactly as named failure mode 1
+anticipated, because most pairs sit at small separations where the exponential
+has barely risen.
+
+**The registered consequence is being carried out rather than argued away.** This
+section said that if the flat prior won or tied, the manuscript's phase-law
+section must be rewritten to report an asymptote rather than a law and the
+two-parameter form loses its justification. Section 3.2 of
+`manuscript/bioinformatics_original_paper.md` now reports a measured asymptote,
+names the saturating form as a fit cross-validation does not support over a
+constant, and states the 0.35% rather than omitting it. The 0.002 was not moved.
+
+**What the paper gains from a negative verdict.** The surviving claim is smaller
+and stronger: the unresolved-phase trans prior should be about 0.097 rather than
+0.5, and substituting the measured value more than halves held-out prediction
+error against read-resolved ground truth. That is now supported by out-of-sample
+prediction rather than by in-sample fit, and it is the only demonstration in this
+work that computing a quantity properly improves a prediction — the gap the
+manuscript is otherwise honest about not filling.
+
+No p-value is computed: one het site joins many pairs, so log-loss per pair
+overstates the effective sample size. Reported as an effect size with per-isolate
+spread.

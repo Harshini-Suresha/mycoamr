@@ -161,28 +161,39 @@ error 0.0021 over the same deciles (Figure 1C). This calibrates the posteriors
 under the model family they assume and does not validate the emission
 distribution against real caller output.
 
-### 3.2 The trans prior is 0.097, not 0.5
+### 3.2 The trans prior is 0.097, not 0.5, and using the measured value halves held-out error
 
 The phase prior of Section 2.4 is assumed in current practice: the published
 block-switch model fixes its long-range asymptote at 0.5, so that two distant
 heterozygous sites are taken to be as likely in *trans* as in *cis*. We measured
-it.
+it, and then tested whether the measurement predicts.
 
 Across six isolates and **12,890,743 read-resolved heterozygous pairs**, the
-*trans* probability saturates at **A = 0.097 (95% CI 0.090-0.104)** with time
-constant **tau = 2.26 het-site steps** — **5.2-fold below the assumed value**.
-Five functional forms were fitted by binomial maximum likelihood and compared
-by pooled AIC and by leave-one-isolate-out cross-validation. The
-fixed-asymptote model ranks last by both criteria and by a wide margin
-(held-out negative log-likelihood per pair 0.316836 against 0.304509), and the
-ordering is identical for every one of the six held-out isolates. We report the
-two-parameter saturating exponential rather than the three-parameter form that
-pooled AIC prefers, because the third parameter's out-of-sample advantage is
-0.000065 per pair, 190 times smaller than the gap to the published model
-(Figure 2).
+*trans* probability asymptotes at **0.097 (95% CI 0.090-0.104)** — **5.2-fold
+below the assumed value**. The estimate is stable: fitted on any five of the six
+isolates it lies between 0.0950 and 0.1000.
+
+**The measured value predicts held-out phase far better than the assumption
+does.** Scoring by leave-one-isolate-out binomial log-loss per pair — fit on five
+isolates, predict the sixth, score against its observed phase — the assumed 0.5
+gives 0.693147 and the measured value gives 0.304551, **a 56.1% reduction, in six
+of six held-out isolates** with almost no spread (Figure 2). Held-out calibration
+error across separation bins is 0.0065. This is the one place in this work where
+a measured quantity is shown to improve prediction against ground truth on data
+excluded from its own fit.
+
+**The separation-dependence, however, does not earn its parameters, and we report
+that because we pre-committed to doing so.** A constant fitted to the training
+isolates scores 0.305617 against the saturating exponential's 0.304551 — an
+advantage of 0.35%, below the 0.002 margin per pair fixed before the comparison
+was run (registered endpoint v1.34). Most pairs lie at small separations where
+the exponential has barely risen. **We therefore report a measured asymptote
+rather than a law**: the level is worth a great deal and the shape is worth
+almost nothing, and the two-parameter form is a convenient fit that
+cross-validation does not support over a constant.
 
 This corrects a default in our own software as well as an assumption in the
-literature, and it is directly usable by anyone phasing *C. albicans*.
+literature, and the number is directly usable by anyone phasing *C. albicans*.
 
 ### 3.3 Where independent callers disagree, the posterior does not
 
@@ -390,8 +401,17 @@ with these data.
 The measurement works and the prediction is untested. Those are separate
 findings and conflating them would misrepresent both.
 
-What is established is that P(no wild-type copy) can be computed from routine
-short-read data with calibrated uncertainty; that the loss-of-heterozygosity
+One utility claim is established, and it is narrower than the one the
+Introduction set out to test. Substituting the measured *trans* asymptote for the
+assumed one reduces held-out prediction error by 56% against read-resolved ground
+truth in every isolate tested. That is a measured improvement from computing a
+quantity properly, and it concerns phase rather than phenotype. The same analysis
+removed a claim: the separation-dependence we fitted does not improve on a
+constant by enough to justify its second parameter, and we report an asymptote
+rather than a law because the margin was fixed before the test ran.
+
+What is established beyond that is that P(no wild-type copy) can be computed from
+routine short-read data with calibrated uncertainty; that the loss-of-heterozygosity
 model underlying it passes simulation-based calibration; that the quantity is
 more stable across independent variant callers than the hard genotype calls it
 replaces; and that a parameter the field has assumed for phasing
@@ -457,12 +477,13 @@ transform over 36,000 windows in 200 replicates, binned into deciles, with the
 uniform expectation shown. Uniformity cannot be rejected
 (chi-squared 13.6, 9 d.f., *P* = 0.1361).
 
-**Figure 2. A measured phase law.** Observed *trans* fraction against
-separation in heterozygous-site steps, pooled over 12,890,743 read-resolved
-pairs from six isolates, with the fitted saturating exponential
-(A = 0.097, tau = 2.26) and the published block-switch model whose asymptote is
-fixed at 0.5. Inset: leave-one-isolate-out held-out negative log-likelihood per
-pair for all five fitted forms.
+**Figure 2. The measured trans asymptote.** Observed *trans* fraction against
+separation in heterozygous-site steps, pooled over 12,890,743 read-resolved pairs
+from six isolates, with the measured asymptote (0.097), a constant fitted to the
+same data, and the published block-switch model whose asymptote is fixed at 0.5.
+Inset: leave-one-isolate-out held-out negative log-likelihood per pair for the
+three predictors, showing the gap to the assumption and the near-absence of a gap
+between the constant and the saturating form.
 
 **Figure 3. The two representations disagree at scale.** Distribution of
 P(no wild-type copy) for variants called heterozygous by a hard genotype rule,

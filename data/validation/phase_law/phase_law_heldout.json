@@ -1,0 +1,100 @@
+{
+  "plan": "ANALYSIS_PLAN.md v1.34",
+  "per_isolate": [
+    {
+      "held_out": "SAMN53807987",
+      "pairs": 2264190,
+      "fitted_A": 0.095,
+      "fitted_tau": 2.2,
+      "flat_rate": 0.09087876379104307,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599453,
+        "flat_fitted": 0.3100701107970915,
+        "measured": 0.30892281965293555
+      },
+      "ece_measured": 0.00422412880004589
+    },
+    {
+      "held_out": "SAMN53807988",
+      "pairs": 1891437,
+      "fitted_A": 0.095,
+      "fitted_tau": 2.2,
+      "flat_rate": 0.09021751008654547,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599451,
+        "flat_fitted": 0.32006705714959366,
+        "measured": 0.31887115782388425
+      },
+      "ece_measured": 0.007854294089440468
+    },
+    {
+      "held_out": "SAMN53807991",
+      "pairs": 2267030,
+      "fitted_A": 0.095,
+      "fitted_tau": 2.2,
+      "flat_rate": 0.09077372477965095,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599453,
+        "flat_fitted": 0.31120053135591824,
+        "measured": 0.3100733502633237
+      },
+      "ece_measured": 0.004471472172621446
+    },
+    {
+      "held_out": "SAMN53807993",
+      "pairs": 1993507,
+      "fitted_A": 0.095,
+      "fitted_tau": 2.2,
+      "flat_rate": 0.09149109003420684,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599453,
+        "flat_fitted": 0.30311593408392273,
+        "measured": 0.3021435338696081
+      },
+      "ece_measured": 0.0029810139463477933
+    },
+    {
+      "held_out": "SAMN53807995",
+      "pairs": 2266028,
+      "fitted_A": 0.095,
+      "fitted_tau": 2.2,
+      "flat_rate": 0.09073655152161729,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599454,
+        "flat_fitted": 0.3116066163547868,
+        "measured": 0.3104425167309897
+      },
+      "ece_measured": 0.0047136303182932476
+    },
+    {
+      "held_out": "SC5314",
+      "pairs": 2208551,
+      "fitted_A": 0.1,
+      "fitted_tau": 2.3,
+      "flat_rate": 0.09371372467373737,
+      "negll_per_pair": {
+        "assumed": 0.6931471805599452,
+        "flat_fitted": 0.2790596121411362,
+        "measured": 0.2782660064462762
+      },
+      "ece_measured": 0.014698686841990993
+    }
+  ],
+  "pooled_negll_per_pair": {
+    "assumed": 0.6931471805599452,
+    "flat_fitted": 0.30561742629158706,
+    "measured": 0.3045512275202445
+  },
+  "total_pairs": 12890743,
+  "verdict": {
+    "beats_assumed_in": "6 of 6",
+    "beats_flat_fitted_in": "6 of 6",
+    "pooled_margin_over_flat": 0.0010661987713425636,
+    "pooled_ece": 0.006488670526790606,
+    "threshold_6_of_6_vs_assumed": true,
+    "threshold_5_of_6_vs_flat": true,
+    "threshold_margin_0.002": false,
+    "threshold_ece_below_0.02": true,
+    "registered_verdict": "NEGATIVE"
+  }
+}
