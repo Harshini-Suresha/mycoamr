@@ -101,3 +101,95 @@ Recommended placement, given the limit:
   supplementary table. It defends a result already in the paper.
 - Tier 2 — supplementary, with the performance artifact cited beside the new
   runtime benchmark.
+
+---
+
+# Second sweep — the analysis plan, docs, notes, and orphan JSON
+
+The first pass covered `data/validation/*.md`. This one covers what it did not:
+the 61 dated entries in `ANALYSIS_PLAN.md`, the 19 files in `docs/`, the 12 in
+`notes/`, and the 147 JSON artifacts with no markdown sibling.
+
+**Verified by content, not by label.** The first pass's method — grepping for a
+filename or a test label — is unreliable here, and it failed once in this very
+sweep (below). Each claim of absence is checked by searching the draft for the
+artifact's own figures.
+
+## Found absent
+
+### v1.26, the learned-baseline comparison — absent
+
+A registered comparison of the analytic posterior against a trained network.
+Primary arm: analytic 0.9551, network 0.9668, difference **+0.0117** with
+bootstrap CI [+0.0105, +0.0130]. **The interval excludes zero — the network is
+reliably better — and the verdict is NEGATIVE**, because the margin fixed before
+the data existed was 0.05. The threshold was not moved and the architecture grid
+was not widened to chase the remaining 0.038.
+
+That is the single clearest demonstration in the project that the
+pre-registration is real rather than decorative: a result that is *statistically
+significant in the registered direction* and is still recorded as a failure,
+because significance was never the criterion. A reviewer assessing whether the
+discipline is genuine would want exactly this case, and the paper does not have
+it.
+
+It also carries a finding in its own right. The registration named a failure
+mode — that a network win would be an artifact of learning the offset
+distribution and would collapse out of distribution — and **the opposite
+happened**: at copy numbers 10 and 12, never trained on, the network scores
+0.9480 against the analytic posterior's 0.8370, the widest gap in the study and
+in the network's favour. Reported separately and not pooled, as registered.
+
+Every figure above returns zero hits in the draft.
+
+### v1.27, caller sensitivity — absent, and its caveat matters more than its result
+
+Of 57,791 shared biallelic SNVs on SC5314 the buffering call flips at **48**, a
+discordance of **0.0008** against a 0.05 threshold fixed before either VCF
+existed. Median absolute change in P(no wild-type copy) is 0.000003. The
+posterior is robust to caller choice at this depth.
+
+**The caveat outweighs the result and the paper carries neither.** The callers
+agree about the posterior *where both call a site*; they disagree about *which
+sites to call*. **17,295 sites, 23.0% of bcftools' biallelic SNV calls, are
+absent from freebayes' output, and 4,995 (8.0%) the other way.** The
+registration rightly excluded private sites from the primary, since a site one
+caller never emits has no posterior to compare — but a user who swaps caller
+gets a different set of positions, and reporting only the primary would mislead.
+
+The draft reports orthogonal *concordance* at length and does not report this
+discordance in the site set. That belongs in Limitations, because it is a limit
+on the whole approach rather than on one measurement: the quantity is
+caller-robust, the input to it is not.
+
+## Correctly absent, not omissions
+
+- **v1.32** — registered before any zygosity call is inspected, and **not yet
+  run**. No result exists, so the paper rightly says nothing.
+- **`docs/INDEPENDENT_STATISTICAL_REVIEW.md`** — a brief *requesting* adversarial
+  review, not a completed review. Its own opening is the honest statement of this
+  project's largest remaining weakness: nothing has been reviewed by anyone
+  outside the author and the assistant that helped build it, so internal
+  consistency between the code and the records is not evidence of correctness.
+  That is a pending action, not a buried result, and it is the reason the
+  pre-submission checklist should not be treated as complete.
+- The 147 JSON files without a markdown sibling are per-isolate annotations,
+  assembler option dumps and dataset manifests — machine inputs, not findings.
+
+## A claim of mine in this sweep that was wrong
+
+I reported v1.31, the project's one positive registered result, as
+under-reported in the draft: present by name but missing its six-of-six
+criterion and its baseline margins. **That was wrong.** The draft reports it in
+full — "the registered signal threshold was met in six of six drugs, where four
+were required", all six within-position correlations with CIs, the
+leave-one-out identity baseline at +0.2784 to +0.3326, difference CIs excluding
+zero in all six, the label-shuffled control at +0.0005 inside the pre-committed
+±0.03, and both self-found faults in the control.
+
+My grep searched for `6 of 6` and the draft spells it `six of six`. This is the
+same failure as counting `in_loh_tract` by truthiness: a structural probe
+answered confidently where reading the text answered correctly. It is recorded
+here rather than quietly dropped because it is now the second time in two days,
+and the lesson is specific — **in this repository, verify prose claims by
+reading the prose.**
