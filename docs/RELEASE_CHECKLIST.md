@@ -193,3 +193,52 @@ settled from an institutional network or by asking openaccess@kcl.ac.uk.
 Sources: OUP author guidelines and its APC calculator, operated directly
 (academic.oup.com/bioinformatics/pages/author-guidelines); KCL publisher
 agreements (kcl.ac.uk/researchsupport/open-access/pub-agreements).
+
+## Scope fit at Bioinformatics — read from the journal, 2026-12-25
+
+Venue decided: **Bioinformatics, Original Paper.** The scope text is more
+favourable than expected, and in three places it asks for precisely what this
+project has.
+
+**Submission category: Genome analysis.** Its stated remit is "comparative
+genomics, genome assembly, genome and chromosome annotation, identification of
+genomic features". Variant annotation sits inside that.
+
+**What the Original Paper definition allows.** "Original papers that describe
+new research developments in computational molecular biology, for example:
+models, algorithms, **software involving new methods**, biological databases and
+network information services, and their impact on molecular biology or computer
+science. **Actual biological data must be used and, in appropriate cases, can be
+complemented with simulated data.**"
+
+So software with a new method is an Original Paper at this journal, not a
+lesser category, and the real-plus-simulated combination this project already
+uses is the arrangement the guidelines describe rather than a compromise.
+
+**The category's hard requirement is a strength here.** Genome analysis states:
+"New methods **MUST** be compared to existing state-of-the-art methods, using
+real biological data." Many submissions are rejected on that line. This one
+already carries a comparison against snippy and TheiaEuk on real isolates, a
+documented input-incompatibility for ChroQueTas with the assembly-level attempt
+run and reported as failed, and a derived-state benchmark on synthetic truth
+alongside the real cohorts.
+
+**The clause to respect.** "Small improvements or modifications of existing
+algorithms will generally not be suitable, unless novel biological results have
+been predicted and verified." The paper must therefore not read as a better
+filter on an existing caller. It is a different representation -- a posterior
+over genotype, phase and LOH where the field emits a hard call -- and the
+measured 0-of-27,355 against 135,987-of-169,048 is the evidence that the
+existing representation discards the quantity rather than approximating it. The
+framing matters more than the content here, because the content is already
+there.
+
+Against the same clause, note honestly that the registered cohort endpoints did
+not verify a novel biological result: four nulls and one not evaluable. The
+paper's claim to biological insight rests on the structural anticorrelation
+between retained heterozygosity and varying phenotype across the public archive,
+which is a result about the field's data rather than a predicted-and-verified
+phenotype, and it should be presented as such.
+
+**Fully open access**, 12 issues a year, Accepted Manuscript posted within a
+week of the agreement being signed.
