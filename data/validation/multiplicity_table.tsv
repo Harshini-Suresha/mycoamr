@@ -30,3 +30,4 @@ Dominance class and zygosity, v1.22 — registered before any new isolate is fet
 Discordance-selected call-level cohort, v1.23 — registered before the fit	v1.23	Bridge B (P(no WT) vs binary/AF)	single cohort primary; no correction
 Allele dosage in the CHIF-NET cohort, v1.24 — registered before any read is fetched	v1.24	ERG11 allele dosage (CHIF-NET)	own family; single primary, three-part conjunctive rule
 v1.25 — ERG11 allele dosage in the Indian *C. tropicalis* clone (NOT RUNNABLE)	v1.25	ERG11 allele dosage (Indian C. tropicalis)	not runnable; no test run
+A learned baseline against the analytic posterior, v1.26 — registered before any model is trained	v1.26	Learned baseline vs analytic posterior (synthetic)	outside BH; synthetic methods comparison, no biological claim

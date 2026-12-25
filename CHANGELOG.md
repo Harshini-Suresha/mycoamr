@@ -47,8 +47,19 @@ its first release.
   is called unbuffered in 0.210 of cases at depth 400 against 0.188 at depth
   50 -- it rises, because more reads make a misspecified posterior more
   confident in the wrong state. Overestimating instead raises misses (0.405
-  worst cell) and drops false unbuffered calls to 0.002 or below. Where a
-  copy-number ratio is ambiguous between two integers, report at the higher.
+  worst cell) and drops false unbuffered calls to 0.002 or below.
+
+  That asymmetry suggested rounding an ambiguous ratio up, which was then
+  tested under a multiplicative error on the depth ratio
+  (`examples/calibrate_copy_number_distribution.py`) and **withdrawn**: it
+  moves the dangerous error by under 0.002 with every 95% interval crossing
+  zero, since a multiplicative error rarely lands at the midpoint where the
+  rule fires, and a blanket ceiling is measurably worse -- misses up 0.009 to
+  0.011, intervals excluding zero, and the chance of supplying the right copy
+  number halved. Round to nearest; the residual is a limit to state, not one
+  to tune away. The reassuring part is that realistic uncertainty degrades the
+  behaviour mildly rather than sharply: 0.019 to 0.025 at the adjacent state
+  against 0.009 to 0.031 at exact specification.
 
   Partner variants clear only the mass with exactly one wild-type copy
   remaining: a partner occupies one copy and cannot clear the three wild-type

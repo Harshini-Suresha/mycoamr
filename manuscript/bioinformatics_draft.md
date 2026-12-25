@@ -561,8 +561,29 @@ confident in the wrong state rather than less, so sequencing deeper is the one
 response that makes this particular error worse. The well-specified generator
 never exceeds 0.043 at that state and reaches 0.000 by depth 400, so it is
 overdispersion together with misspecification, not misspecification alone, that
-produces the failure. The practical consequence is a rule we can state: where a
-ratio is ambiguous between two integers, report at the higher one.
+produces the failure.
+
+Fixed offsets are not, however, what a caller faces, and the asymmetry above
+invited an obvious mitigation -- round an ambiguous ratio up -- which we
+proposed and then tested rather than shipped. Drawing the estimate instead from
+a multiplicative error on the depth ratio
+(`examples/calibrate_copy_number_distribution.py`,
+`data/validation/copy_number_distribution_calibration.md`, 2,000 reps per cell,
+relative error 0.05 to 0.20) **withdraws that rule**. Against rounding to
+nearest, rounding up only at an ambiguous ratio moves the dangerous error by
+-0.0010, -0.0020 and -0.0015 across the three error levels, with every 95%
+interval crossing zero, and leaves the miss rate equally indistinguishable: the
+rule is not harmful, it does nothing, because a multiplicative error puts most
+of its mass away from the midpoint where the rule would fire. A blanket ceiling
+is measurably worse, raising misses by 0.009 to 0.011 with intervals excluding
+zero, buying roughly two cautious errors for each dangerous one avoided, and
+halving the chance of supplying the right copy number at all -- worst when the
+caller is good, since a well-estimated 4.02 becomes 5. What the distributional
+model does show is that the overall behaviour is stable: the dangerous error at
+the adjacent state runs 0.019 to 0.025 under realistic uncertainty against 0.009
+to 0.031 at exact specification, so the integer-offset worst cases are real but
+rare. Copy number should therefore be rounded to nearest, and the residual
+stated rather than tuned away.
 
 The reading we take from all of this is correspondingly narrow, and narrower
 than the capability alone would suggest. `P(no wild-type copy)` may be reported
@@ -571,10 +592,9 @@ not be reported above roughly four copies as evidence that none does, which is
 precisely the claim an amplified resistant isolate invites. The dosage label
 above four copies may not be reported as though it were measured, and copy
 number must come from depth-based inference rather than allele fraction, rounded
-up where it is ambiguous. What remains unmeasured is narrower than before but
-still real: copy-number callers do not err uniformly across copy number, GC
-content or mappability, and this models an integer offset rather than any
-caller's actual error distribution. The *C. tropicalis* numbers above
+to nearest. What remains unmeasured is narrower than before: the error model
+here is unbiased in the ratio, while a real caller may be systematically low at
+high copy number, and a biased estimator is not modelled. The *C. tropicalis* numbers above
 are an illustration on published counts, not a validation -- no isolate in that
 cohort has a measured allele count to check against, and the cohort is
 registered NOT RUNNABLE for the association question because its amplification
@@ -1951,9 +1971,9 @@ remains at 0.77 to 0.87 at eight copies, so an amplified locus can be reported
 as buffered with confidence and should not be reported as unbuffered on this
 evidence alone -- the reading an amplified resistant isolate most invites is
 the one the calibration least supports. The copy number must also be supplied
-from depth, and rounded up where the ratio is ambiguous: underestimating it is
-the one error in either dosage calibration that additional sequencing makes
-worse rather than better. Within diploids the
+from depth and rounded to nearest; underestimating it is the one error in these
+calibrations that additional sequencing makes worse rather than better, and no
+rounding policy we tested measurably reduces it. Within diploids the
 evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
 parapsilosis* enters only through re-analysis of published zygosity, and *C.
 dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.

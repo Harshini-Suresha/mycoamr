@@ -93,11 +93,13 @@ lets an intermediate fraction reach the top state.
 
 ## How this should be read
 
-When copy number is uncertain, **round up**. An overestimate produces cautious
-errors that under-report resistance; an underestimate produces confident false
-positives that do not improve with depth. Where a ratio is ambiguous between two
-integers, report `P(no wild-type copy)` at the higher one, or report both and
-say so.
+When copy number is uncertain, **round to nearest**. The rule this report
+originally proposed -- round an ambiguous ratio up -- was an inference from the
+offset asymmetry below and **has since been tested and withdrawn**: under a
+multiplicative error on the depth ratio it moves the dangerous error by under
+0.002 with every interval crossing zero, and a blanket ceiling is measurably
+worse on misses. See `copy_number_distribution_calibration.md`. The asymmetry
+below is real; the mitigation it suggested is not effective.
 
 This does not lift the restriction in `supplied_copy_number_calibration.md`:
 above roughly four copies the quantity remains evidence that a wild-type copy
