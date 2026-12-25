@@ -207,3 +207,89 @@ surfaced.
 
 This wording is deliberately bounded: it claims the measurement gap, not the
 biology.
+
+---
+
+## Extension, 2026-12-25: outside fungal genomics, and the model literature
+
+The search above is scoped to fungal serial isolates and contains **zero**
+references to human, oncology, tumour or cancer work. That bound was appropriate
+for the question it asked and is not appropriate for a novelty claim, because
+the strongest challenge to novelty comes from outside the field. Searched on
+2026-12-25, with the same caveat as above: a scoping search cannot prove absence.
+
+### 1. The question is standard in human cancer genomics
+
+**ZygosityPredictor** (Rheinnecker M, Ruebsam M, Huebschmann D, Froehlich M,
+Hutter B; Bioconductor v1.14.0, DKFZ Heidelberg;
+doi:10.18129/B9.bioc.ZygosityPredictor) predicts how many copies of a gene are
+affected by small variants and reports whether any wild-type copy remains. It
+phases variant pairs within a gene and consumes LOH segments.
+
+This does **not** undercut the contribution, and it is more useful than finding
+nothing, for four reasons that are checkable rather than rhetorical:
+
+| | ZygosityPredictor | this work |
+|---|---|---|
+| domain | human tumours; hg19/hg38; biocViews carry no microbial terms | fungal pathogens |
+| antimicrobial resistance | not addressed anywhere in its documentation | the purpose |
+| inference | **threshold** -- wild-type copies left if > 0.5 remain; chi-squared tests for phase | **beta-binomial posterior** from read counts |
+| required inputs | tumour purity, copy-number segments from an external caller, sex | read counts |
+| assumption | a fully clonal tumour; subclonal results flagged unreliable in its own vignette | none equivalent |
+
+Its "no wild-type copy" means *all tumour copies affected*, computed from tumour
+purity and tumour total copy number. It is not a general ploidy-aware model and
+does not transfer to a fungal genome without substantial rework.
+
+**Effect on the claim.** The claim weakens from "nobody asks this" -- which was
+never checked outside fungal genomics and is now known to be false -- to
+something more defensible and more interesting: *the question is recognised as
+important in a field with the resources to answer it, is answered there with a
+threshold on an estimated copy number, and is not posed at all in the field
+where the answer selects a drug.* The manuscript states it in that form.
+
+### 2. Zygosity-aware sequence models, 2025-2026
+
+Two preprints appeared during this project's development, both human, both
+arguing its premise:
+
+- **DNT: Diploid Genomic Foundation Model**, bioRxiv 2026.09.05.749576 -- a
+  diploid vocabulary in which one token encodes homozygous and heterozygous
+  state, phase and indels, continually pretrained from Nucleotide Transformer v3
+  on phased 1000 Genomes. Its authors state explicitly that this establishes a
+  way to expose diploid genotype to a language model, **not** a general gain in
+  variant prediction. A reported AUROC of 0.649 against 0.506 for a
+  vocabulary-adapted control is secondhand, from a listing rather than the paper,
+  and is **not verified here**.
+- **Zygosity-Aware DNA Language Modeling Improves Ancestry and Gene Expression
+  Prediction**, bioRxiv 2025.11.19.689326, submitted to RECOMB 2026.
+
+Neither concerns antimicrobial resistance and neither is fungal. Two independent
+groups now argue that collapsing a diploid genotype to one sequence discards
+information that matters. That is **corroboration of the premise, not
+competition on the contribution**, and it should be cited as such rather than
+omitted.
+
+### 3. The nearest comparator for the severity arm
+
+**Harrison M-C, Rinker DC, LaBella AL, Opulente DA, Wolters JF, Zhou X, Shen
+X-X, Groenewald M, Hittinger CT, Rokas A.** *PLoS Genetics* 22(3):e1012091,
+17 March 2026. Rosetta `cartesian_ddg` features with XGBoost against a
+**binarised** MIC >= 8 endpoint, fluconazole only for the DMS analysis, **no
+baseline comparison**, **no within-position analysis**, and the authors' own
+statement that none of their models is highly accurate. Their top-site claim is
+pooled across sites and therefore cannot separate a site effect from a
+within-site one -- which is precisely the control this project's severity arm is
+built on.
+
+### 4. Patents: searched, and not searchable with the tools available
+
+Recorded so that no freedom-to-operate inference is drawn in either direction.
+Google Patents renders results client-side and returned a 14-byte shell to four
+queries; its one JSON endpoint answered with 352 off-target results after
+ignoring most of the query; both USPTO endpoints are dead (404, DNS failure).
+Espacenet, WIPO Patentscope and Lens.org were not tried. The nearest readable
+hit was US11643685B2 (Personalis, 2023), whose claim 14 covers a biomedical
+report identifying variant zygosity -- human genomics. **An empty page from a
+JavaScript application is not an empty field**, and anyone needing an actual
+freedom-to-operate answer needs a patent attorney or a paid database.
