@@ -1,0 +1,85 @@
+{
+  "input": "data/validation/phased/SRR1544598.phased.vcf.gz",
+  "records": 104366,
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.13.2"
+  },
+  "stages": {
+    "base": {
+      "median_s": 1.236,
+      "min_s": 1.229,
+      "max_s": 1.242,
+      "repeats": 2,
+      "peak_mib": 94.7,
+      "calls": 60
+    },
+    "with_loh": {
+      "median_s": 1.315,
+      "min_s": 1.314,
+      "max_s": 1.315,
+      "repeats": 2,
+      "peak_mib": 94.7,
+      "calls": 60
+    },
+    "with_phase": {
+      "median_s": 1.31,
+      "min_s": 1.307,
+      "max_s": 1.313,
+      "repeats": 2,
+      "peak_mib": 94.7,
+      "calls": 60
+    },
+    "loh_and_phase": {
+      "median_s": 1.356,
+      "min_s": 1.351,
+      "max_s": 1.361,
+      "repeats": 2,
+      "peak_mib": 94.8,
+      "calls": 60
+    }
+  },
+  "scaling": {
+    "1000": {
+      "median_s": 0.304,
+      "min_s": 0.3,
+      "max_s": 0.308,
+      "repeats": 2,
+      "peak_mib": 30.2,
+      "calls": 2
+    },
+    "5000": {
+      "median_s": 0.341,
+      "min_s": 0.338,
+      "max_s": 0.344,
+      "repeats": 2,
+      "peak_mib": 32.5,
+      "calls": 13
+    },
+    "20000": {
+      "median_s": 0.478,
+      "min_s": 0.475,
+      "max_s": 0.48,
+      "repeats": 2,
+      "peak_mib": 41.8,
+      "calls": 13
+    },
+    "50000": {
+      "median_s": 0.742,
+      "min_s": 0.741,
+      "max_s": 0.742,
+      "repeats": 2,
+      "peak_mib": 60.9,
+      "calls": 29
+    },
+    "104366": {
+      "median_s": 1.236,
+      "min_s": 1.229,
+      "max_s": 1.242,
+      "repeats": 2,
+      "peak_mib": 94.7,
+      "calls": 60
+    }
+  }
+}
