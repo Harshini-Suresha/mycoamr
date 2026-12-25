@@ -24,19 +24,20 @@ Running title: mycoamr
 
 **Background:** Zygosity determines whether a resistance mutation can act in
 *Candida albicans*, an obligately heterozygous diploid: a variant that leaves a
-surviving wild-type copy is buffered by it. **In 14.6% of canonical resistance
-calls a wild-type copy remains, so presence-based annotation reports resistance
-where a buffering copy is still present, and the misreporting rate rises with
-the literature's own confidence in the call.** No reference resource records the
-quantity. FungAMR has 30 columns and none for zygosity, allele fraction or copy
+surviving wild-type copy is buffered by it. **A wild-type copy remains in 14.6%
+of canonical resistance calls, so presence-based annotation reports resistance
+where a buffering copy is still present** -- a descriptive, post-hoc measurement
+rather than a registered endpoint, and labelled as such throughout. No reference
+resource records the quantity. FungAMR has 30 columns and none for zygosity, allele fraction or copy
 number, while 68.7% of its 35,792 records concern diploid species, and a
 1,153-isolate survey (Jay *et al.* 2026, preprint) describes common Erg11 and
 Fks1 substitutions as predominantly homozygous but sets zygosity aside in its
 predictive models.
 
 **Results:** We measure the per-variant probability that no wild-type copy
-remains, and report four findings. (i) **A wild-type copy is common where
-presence-based annotation reports none**: it remains in 14.6% of canonical
+remains, and report five findings. (i) **A wild-type copy is common where
+presence-based annotation reports none** (descriptive and post hoc; not a
+registered endpoint, and recorded as a deviation): it remains in 14.6% of canonical
 resistance calls, and the rate rises with the literature's own confidence --
 6.5%, 19.6%, 55.1% and 53.0% across evidence-strength strata (Spearman
 rho = 0.301, isolate-cluster bootstrap 95% CI 0.195-0.404, isolate-level
@@ -107,9 +108,12 @@ study for being resistant, by which point loss of heterozygosity has usually
 completed, and enters a surveillance study regardless of phenotype, by which
 point it is almost always susceptible. The buffered state this instrument
 measures is the state public sequencing structurally under-samples, which makes
-the required cohort a collection protocol rather than a database query. Every endpoint above was registered before it was run, and the
-registrations, their decision rules and the nulls they returned are reported in
-full.
+the required cohort a collection protocol rather than a database query. Every **registered** endpoint above was specified before it was run,
+and the registrations, their decision rules and the nulls they returned are
+reported in full. Findings (i) and (ii)'s concentration analyses are explicitly
+descriptive and post hoc, are excluded from every multiplicity family, and are
+recorded as deviations rather than presented as confirmatory; the paper marks
+each occurrence rather than relying on this sentence.
 
 **Availability and Implementation:** MIT; Python >=3.10 with a parity-tested R
 interface (reticulate). Contact: harshinisuresha7@gmail.com
