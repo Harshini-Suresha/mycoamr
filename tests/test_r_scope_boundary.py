@@ -1,9 +1,9 @@
 """The R package's deliberate scope boundary, asserted rather than implied.
 
 Decision (2026-12-20): scope, don't chase parity. The R package wraps
-annotation/reporting, cohort analysis and calibration (16 exports); the
+annotation/reporting, cohort analysis and calibration (17 exports); the
 LOH atlas is not wrapped because it has no Python library API to wrap
-(`examples/` scripts only), and the Python top-level surface (40 names)
+(`examples/` scripts only), and the Python top-level surface (51 names)
 is deliberately larger. This test pins that boundary so drift in either
 direction is a deliberate, reviewed change -- in the NAMESPACE, the READMEs
 and here, together.
@@ -21,6 +21,7 @@ EXPECTED_R_EXPORTS = {
     "calibration_scores",
     "cohort_load_manifest",
     "cohort_report",
+    "dosage_p_no_wild_type_copy",
     "mycoamr_python_version",
     "panel_genes",
     "panel_species",

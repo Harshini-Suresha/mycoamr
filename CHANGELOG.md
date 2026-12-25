@@ -8,6 +8,43 @@ its first release.
 
 ## [Unreleased]
 
+### Added
+
+- `P(no wild-type copy)` can now be computed at a locus whose copy number is
+  not two (2026-12-25). `posterior_from_counts_extended` already produced a
+  dosage posterior over arbitrary copy number, but it could not be handed to
+  `p_no_wild_type_copy`, which called `as_tuple()` on a three-state posterior;
+  both routes raised `AttributeError`, so the quantity the library is named
+  for was unreachable on an amplified locus. `p_no_wild_type_copy` now accepts
+  a `DosagePosterior`, and `BufferingEstimate` carries it as `dosage`.
+  The dosage API (`posterior_from_counts_extended`, `DosagePosterior`,
+  `DosageState`, `dosage_states`) is exported from the top level, and R gains
+  `dosage_p_no_wild_type_copy` (17 exports).
+
+  On an isolate with *ERG11* at about eight copies and 52 reference against
+  766 alternate reads, the three-state reading reports P(no wild-type copy)
+  = 1.0 -- it must treat all 52 reference reads as error -- where the dosage
+  reading reports about 0.09, keeping the one copy that is not mutant. At
+  `copy_numbers=(2,)` with the three-state priors the two agree to 1e-12, so
+  this is a generalisation and not a second model.
+
+  Partner variants clear only the mass with exactly one wild-type copy
+  remaining: a partner occupies one copy and cannot clear the three wild-type
+  copies of a `1/4` state. Subclonal mass describes a population mixture
+  rather than a copy count and is excluded with a caveat. The LOH update
+  describes one haplotype replacing another in a diploid, not tandem
+  amplification, and is not applied above two copies; `p_loh` is recorded and
+  a caveat says it did not re-weight.
+
+### Fixed
+
+- `data/gong2023/calling/out/*.coverage.tsv` was being swallowed by the
+  blanket `*.tsv` ignore, so the coverage tables backing the registered
+  chromosome-5 covariate were untracked while the VCFs beside them were not
+  (2026-12-25).
+- The README's count of the Python top-level surface said 40 names where
+  `__all__` held 47 before this change and 51 after (2026-12-25).
+
 ## [1.0.0] - 2026-12-21
 
 The submission release: the version reported in the manuscript.

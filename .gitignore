@@ -187,3 +187,10 @@ kaggle/gong_chifnet_call/push/
 # Staging for downloaded kernel output. Untrusted until verified, and only
 # verified files are copied into out/, so the staging area itself is transient.
 data/gong2023/calling/staging/
+
+# R CMD build / R CMD check leave these in the repo root. They are not ignored
+# until now, and a `git stash --include-untracked` taken while they existed
+# could not be popped afterwards: the pop refuses to overwrite files that
+# reappeared, and reports failure even though the tracked edits restored fine.
+mycoamr.Rcheck/
+/mycoamr_*.tar.gz

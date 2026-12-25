@@ -97,6 +97,7 @@ from mycoamr.zygosity.posterior import (
     DEFAULT_CONCENTRATION,
     DEFAULT_ERROR_RATE,
     DEFAULT_PRIORS,
+    DosagePosterior,
     ZygosityPosterior,
     posterior_for_variant,
 )
@@ -441,6 +442,12 @@ class BufferingEstimate:
     p_loh: float | None = None
     hom_alt_component: float | None = None
     trans_component: float | None = None
+    #: The dosage posterior this estimate came from, when the caller supplied
+    #: one instead of a three-state posterior. ``genotype`` stays ``None`` in
+    #: that case: a dosage posterior over 4 copies does not collapse to
+    #: AA/Aa/aa without discarding the dosage, which is the whole point of
+    #: having passed it.
+    dosage: DosagePosterior | None = None
     partners: tuple[BufferingPartner, ...] = field(default_factory=tuple)
     caveats: tuple[str, ...] = field(default_factory=tuple)
 
@@ -504,8 +511,65 @@ def summarise_buffering(
     )
 
 
+def _dosage_components(
+    posterior: DosagePosterior,
+) -> tuple[float, float, float, float, int]:
+    """Split a dosage posterior by whether a wild-type copy remains.
+
+    Returns ``(no_wild_type, single_wild_type, multi_wild_type, off_model,
+    max_copies)``:
+
+    * ``no_wild_type`` -- mass on states where every copy carries the variant,
+      the dosage analogue of ``hom_alt``. This is P(no wild-type copy) before
+      any partner is considered.
+    * ``single_wild_type`` -- mass on states with exactly one wild-type copy
+      left, such as ``1/2`` at two copies, ``3/4`` at four or ``7/8`` at
+      eight. One partner variant in trans removes one wild-type copy, so this
+      is the only mass the partner term can clear, and it is the exact
+      analogue of ``het`` in the diploid path.
+    * ``multi_wild_type`` -- mass on states with two or more wild-type copies,
+      such as ``1/4``. A partner variant sits on one copy and so cannot clear
+      these, and the model does not know which copy any partner occupies, so
+      the partner term is not applied to them. Reported separately rather than
+      pooled with ``single_wild_type``, which would overstate what a partner
+      can do.
+    * ``off_model`` -- mass on subclonal states, which describe a mixed
+      population rather than a copy count and so answer a different question.
+      It is reported, never folded into any of the above.
+    * ``max_copies`` -- the largest copy number the posterior ranges over, so
+      the caller can tell a diploid posterior from an amplified one.
+
+    A state whose representations disagree about how many wild-type copies
+    survive is counted on the conservative side -- the one that leaves more
+    wild type standing -- since the estimate should not claim the wild type is
+    gone, or removable, on a state where it may be neither.
+    """
+    no_wild_type = 0.0
+    single_wild_type = 0.0
+    multi_wild_type = 0.0
+    off_model = 0.0
+    max_copies = 0
+    for state in posterior.states:
+        p = posterior.probability(state.label)
+        reps = state.representations
+        if state.kind != "dosage" or not reps:
+            off_model += p
+            continue
+        max_copies = max(max_copies, *(n for n, _ in reps))
+        surviving = [total - alt for total, alt in reps]
+        if all(n == 0 for n in surviving):
+            no_wild_type += p
+        elif all(alt == 0 for _, alt in reps):
+            pass  # no variant copy at all; neither buffered nor unbuffered
+        elif all(n == 1 for n in surviving):
+            single_wild_type += p
+        else:
+            multi_wild_type += p
+    return no_wild_type, single_wild_type, multi_wild_type, off_model, max_copies
+
+
 def p_no_wild_type_copy(
-    posterior: ZygosityPosterior | None,
+    posterior: ZygosityPosterior | DosagePosterior | None,
     p_loh: float | None = None,
     *,
     partners: tuple[BufferingPartner, ...] = (),
@@ -516,7 +580,14 @@ def p_no_wild_type_copy(
     """Joint P(no wild-type copy) from a genotype posterior, LOH and partners.
 
     Args:
-        posterior: per-variant posterior (see :func:`joint_genotype_posterior`).
+        posterior: per-variant posterior (see :func:`joint_genotype_posterior`),
+            or a :class:`DosagePosterior` from
+            :func:`posterior_from_counts_extended` for a locus whose copy
+            number is not two. A dosage posterior is read by copy count: the
+            estimate is the mass on states where every copy carries the
+            variant, plus the partner term over states where at least one
+            wild-type copy remains. Its LOH update is diploid-specific and is
+            not applied above two copies -- see the caveats on the result.
         p_loh: P(LOH) at the locus, or ``None`` for genotype-only.
         partners: other variants in the same gene, as
             :class:`BufferingPartner` (their heterozygous probabilities
@@ -548,6 +619,60 @@ def p_no_wild_type_copy(
                     "the probability is missing rather than the prior"
                 ),
             ),
+        )
+    if isinstance(posterior, DosagePosterior):
+        no_wt, single_wt, multi_wt, off_model, max_copies = _dosage_components(posterior)
+        survival = 1.0
+        for partner in partners:
+            survival *= 1.0 - partner.removes_wild_type_probability
+        # only the mass with exactly one wild-type copy can be cleared by
+        # partners: a partner variant occupies one copy, and which copy it
+        # occupies is not known, so states holding two or more wild-type
+        # copies keep them.
+        trans_component = single_wt * (1.0 - survival)
+        if partners and multi_wt > 1e-9:
+            caveats.append(
+                f"{multi_wt:.3f} of the mass sits on states with more than one "
+                "wild-type copy, which a partner variant cannot clear on its "
+                "own; the partner term is applied only to the mass with a "
+                "single wild-type copy remaining"
+            )
+        if off_model > 1e-9:
+            caveats.append(
+                f"{off_model:.3f} of the posterior mass sits on subclonal "
+                "states, which describe a mixed population rather than a copy "
+                "count; that mass is excluded from this estimate rather than "
+                "assigned to a dosage"
+            )
+        if p_loh is not None and max_copies > 2:
+            caveats.append(
+                f"LOH not applied: the locus carries up to {max_copies} copies "
+                "and the LOH model describes one haplotype replacing the other "
+                "in a diploid, not the tandem amplification that produces these "
+                "states; p_loh is recorded but did not re-weight the posterior"
+            )
+        elif p_loh is None:
+            caveats.append(
+                "LOH not assessed at this locus; estimate uses the genotype "
+                "posterior without an LOH update"
+            )
+        if partners and any(
+            p.phase in (Phase.UNRESOLVED, Phase.DIFFERENT_PHASE_SETS, None) for p in partners
+        ):
+            caveats.append(
+                "phase unresolved for at least one partner variant; its trans "
+                "probability is modelled from het-site steps/distance where "
+                "supplied (flat asymptote otherwise), so the estimate sits "
+                "between the cis and trans extremes"
+            )
+        return BufferingEstimate(
+            probability=no_wt + trans_component,
+            dosage=posterior,
+            p_loh=p_loh,
+            hom_alt_component=no_wt,
+            trans_component=trans_component,
+            partners=tuple(partners),
+            caveats=tuple(caveats),
         )
     joint = joint_genotype_posterior(
         posterior,

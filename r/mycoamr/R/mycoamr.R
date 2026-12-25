@@ -646,6 +646,109 @@ zygosity_posterior_from_counts <- function(ref_depth,
      error_rate = error_rate, concentration = concentration)
 }
 
+#' P(no wild-type copy) at a locus whose copy number is not two
+#'
+#' Amplified resistance loci are common -- gene-level amplification of
+#' `ERG11` is a reported mechanism of azole resistance, and chromosome
+#' duplication is a documented route to functional homozygosity at `TAC1` and
+#' `MRR1`. A three-state posterior cannot describe them: an isolate with seven
+#' of eight copies mutant is neither heterozygous nor homozygous, and reading
+#' it as homozygous means treating the reference reads as error.
+#'
+#' `copy_numbers = 2` reproduces [zygosity_posterior_from_counts()] followed by
+#' the buffering step exactly, so this is a generalisation rather than a second
+#' model.
+#'
+#' The LOH update describes one haplotype replacing the other in a diploid and
+#' is not applied above two copies; `p_loh` is then recorded but does not
+#' re-weight the posterior, and a caveat says so. Partner variants clear only
+#' the mass with exactly one wild-type copy remaining, since a partner occupies
+#' one copy.
+#'
+#' @param ref_depth Reference-supporting read count.
+#' @param alt_depth Alternate-supporting read count.
+#' @param copy_numbers Integer vector of copy numbers the locus may carry.
+#' @param include_subclonal Whether to include subclonal states. Their mass
+#'   describes a population mixture rather than a copy count and is excluded
+#'   from the estimate, with a caveat, rather than assigned to a dosage.
+#' @param p_loh P(LOH) at the locus, or NULL for genotype-only.
+#' @param priors Numeric vector of state priors, aligned with the dosage
+#'   states, or NULL for the Python default. To reproduce
+#'   [zygosity_posterior_from_counts()] exactly, pass `copy_numbers = 2`,
+#'   `include_subclonal = FALSE` and `priors = c(0.6, 0.3, 0.1)`; the dosage
+#'   default is not the three-state default, so leaving this NULL gives a
+#'   close but unequal answer.
+#' @param error_rate Per-base sequencing error rate.
+#' @param concentration Beta-binomial concentration.
+#'
+#' @return A list with `probability`, `hom_alt_component`, `trans_component`,
+#'   `states` (named numeric vector of dosage-state probabilities),
+#'   `most_likely` and `caveats`.
+#' @export
+dosage_p_no_wild_type_copy <- function(ref_depth,
+                                       alt_depth,
+                                       copy_numbers = c(2L, 3L),
+                                       include_subclonal = TRUE,
+                                       p_loh = NULL,
+                                       priors = NULL,
+                                       error_rate = 0.01,
+                                       concentration = 80) {
+  for (name in c("ref_depth", "alt_depth")) {
+    value <- get(name)
+    if (!is.numeric(value) || length(value) != 1L || value < 0) {
+      stop(sprintf("`%s` must be a single non-negative count", name),
+           call. = FALSE)
+    }
+  }
+  if (!is.numeric(copy_numbers) || length(copy_numbers) < 1L ||
+      any(copy_numbers < 1) || any(copy_numbers != as.integer(copy_numbers))) {
+    stop("`copy_numbers` must be one or more positive whole numbers",
+         call. = FALSE)
+  }
+  if (!is.null(p_loh) &&
+      (!is.numeric(p_loh) || length(p_loh) != 1L || p_loh < 0 || p_loh > 1)) {
+    stop("`p_loh` must be a single probability or NULL", call. = FALSE)
+  }
+  if (!is.null(priors) &&
+      (!is.numeric(priors) || any(priors < 0) || abs(sum(priors) - 1) > 1e-6)) {
+    stop("`priors` must be non-negative values summing to 1, or NULL",
+         call. = FALSE)
+  }
+  py_run(function(ref_depth, alt_depth, copy_numbers, include_subclonal,
+                  p_loh, priors, error_rate, concentration) {
+    mycoamr <- reticulate::import("mycoamr")
+    posterior <- mycoamr$posterior_from_counts_extended(
+      as.integer(ref_depth),
+      as.integer(alt_depth),
+      # as.list, not as.integer: reticulate marshals a length-1 integer vector
+      # to a Python scalar, and the Python side wants a sequence of copy
+      # numbers. Passing `copy_numbers = 2L` without this raises
+      # "'int' object is not iterable" -- that is, every single-value call,
+      # which is the common one.
+      copy_numbers = as.list(as.integer(copy_numbers)),
+      include_subclonal = include_subclonal,
+      priors = priors,
+      error_rate = error_rate,
+      concentration = concentration
+    )
+    estimate <- mycoamr$p_no_wild_type_copy(posterior, p_loh)
+    probs <- posterior$as_dict()
+    list(
+      probability = if (is.null(estimate$probability)) NA_real_ else
+        as.numeric(estimate$probability),
+      hom_alt_component = if (is.null(estimate$hom_alt_component)) NA_real_ else
+        as.numeric(estimate$hom_alt_component),
+      trans_component = if (is.null(estimate$trans_component)) NA_real_ else
+        as.numeric(estimate$trans_component),
+      states = unlist(probs),
+      most_likely = as.character(posterior$most_likely_label),
+      caveats = as.character(estimate$caveats)
+    )
+  }, ref_depth = ref_depth, alt_depth = alt_depth, copy_numbers = copy_numbers,
+     include_subclonal = include_subclonal, p_loh = p_loh, priors = priors,
+     error_rate = error_rate, concentration = concentration)
+}
+
 #' Scenarios available to the synthetic generators
 #'
 #' @return Character vector of scenario names.

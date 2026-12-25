@@ -266,7 +266,7 @@ Python >=3.10 (CI matrix 3.10-3.12 on Linux/macOS; 1,189 tests, 1,187
 passing and 2 skipped); BCF and
 mixed-model extras optional (`mycoamr[bcf]`, `mycoamr[stats]`). R wraps
 the same Python implementation via reticulate with golden-output parity
-tests (16 exported functions, 123 `testthat` expectations in 40 tests, `R CMD check` Status:
+tests (17 exported functions, 126 `testthat` expectations in 41 tests, `R CMD check` Status:
 OK on the built tarball). The R interface returns the complete
 per-variant payload, not a reduced view, and additionally exposes cohort
 report construction and manifest reading, calibration scoring (Brier, log

@@ -402,7 +402,7 @@ Explicit scope decisions, stated so they are not discovered by reviewers:
   annotation/reporting with posteriors and P(no wild-type copy), cohort
   report/manifest, calibration scorers, panel/threshold helpers, synthetic
   generators and benchmark helpers) against the Python top-level surface
-  of 40 names (`mycoamr.__all__`). The LOH atlas is not wrapped because it
+  of 51 names (`mycoamr.__all__`). The LOH atlas is not wrapped because it
   has no Python library API — it exists only as `examples/` scripts — so
   there is nothing to wrap; CLI entry points likewise stay Python-only.
   This boundary is pinned by `tests/test_r_scope_boundary.py`: changing

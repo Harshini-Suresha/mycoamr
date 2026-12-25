@@ -71,7 +71,7 @@ pre-registration plan SHA-256.
 The LOH atlas is not exposed here. It has no Python library API either,
 existing only as scripts under `examples/`, so there is nothing to wrap.
 This is the deliberate scope boundary of the R package — annotation and
-reporting, cohort analysis and calibration (16 exports), not a mirror of
+reporting, cohort analysis and calibration (17 exports), not a mirror of
 the full Python top-level surface — pinned by
 `tests/test_r_scope_boundary.py` in the repository root.
 
