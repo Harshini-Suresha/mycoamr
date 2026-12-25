@@ -730,6 +730,55 @@ for (d in depths)
               d, share[[as.character(d)]] * 100, THRESH * 100))
 ```
 
+## Scoring the four against known truth
+
+The curves above say the reads are often ambiguous. They do not say which
+*representation* of a call survives that ambiguity. Put the four to the question
+this package exists for -- **is any working copy left?** -- against simulated
+sites whose genotypes are known.
+
+Homozygous-reference sites are excluded: there is no variant to interpret, and
+leaving them in would let a representation score well by being right about
+sites nobody would annotate.
+
+```{r score-data}
+bench  <- import("mycoamr.benchmark")
+rows   <- bench$simulate_counts("well_specified", 60L, 400L)
+scored <- bench$score_single_sites(rows)
+
+score_tbl <- do.call(rbind, lapply(bench$CLASSIFIERS, function(nm) {
+  s <- scored[[nm]]
+  data.frame(representation = nm, accuracy = s$accuracy,
+             sensitivity = s$sensitivity_unbuffered,
+             specificity = s$specificity_buffered,
+             tp = s$tp, fp = s$fp, fn = s$fn, tn = s$tn,
+             stringsAsFactors = FALSE)
+}))
+
+cat(sprintf("hom-ref sites excluded (no variant to interpret): %d\n\n",
+            scored$n_hom_ref_excluded))
+cat(sprintf("%-22s %7s %8s %8s %6s %5s %5s %5s\n",
+            "representation", "acc", "sens", "spec", "tp", "fp", "fn", "tn"))
+cat(strrep("-", 69), "\n", sep = "")
+for (i in seq_len(nrow(score_tbl))) with(score_tbl[i, ],
+  cat(sprintf("%-22s %7.3f %8.3f %8.3f %6d %5d %5d %5d\n",
+              representation, accuracy, sensitivity, specificity, tp, fp, fn, tn)))
+```
+
+`presence_only` scores 1.000 on sensitivity and 0.000 on specificity. That is not
+a near miss: it labels every carried variant unbuffered, so it is right about
+every site where no working copy remains and wrong about every site where one
+does. Its accuracy is the base rate of the simulation, not a measurement of
+anything it knows. A representation that cannot be wrong in one direction cannot
+be informative in the other.
+
+`mycoamr`'s own figure count is held equal to the Python notebook's by
+`tests/test_notebook_figure_references.py`, so this section reports the scores
+as a table rather than adding a tenth plot here and a ninth there. The numbers
+are the finding; Figure 3 of the Python notebook plots the same comparison
+across six generative scenarios.
+
+
 ## How far apart phase stays knowable
 
 Two heterozygous variants in the same gene buffer each other if they sit on the
