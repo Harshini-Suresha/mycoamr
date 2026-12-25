@@ -4195,3 +4195,50 @@ changing the genotype call; two of these papers demonstrate exactly that
 happening at two different loci.
 
 All five are now citable. Nothing from them has entered the manuscript yet.
+
+### 2026-12-25 — the mBio C. tropicalis supplements, opened: no MIC, but allelic depths
+
+Opened all the relevant supplements of Chowdhary et al. (2026) *mBio*
+17(4):e00235-26 (PMC13059750, BioProject PRJNA1334599) through the PMC
+proof-of-work gate. What is there, and what is not:
+
+| table | contents | MIC? |
+|---|---|---|
+| S1 (1,630 isolates) | MLST allele profiles, hospital, source | **no** |
+| S2 (716 isolates) | accession, country, source, strain, date, MTL locus | **no** |
+| S4 (825 variants × 142 isolates) | full VCF dump, `GT:AD:DP:GQ:PGT:PID:PL` | no |
+| S5 (131 isolates) | copy-number ratio + status for 10 resistance genes | binary only |
+
+**Per-isolate MIC is published nowhere.** The main text gives strata only
+("all 52 FLU-R (MIC >= 8 mg/L) and randomly selected 50 FLU-S (MIC 0.5-2
+mg/L)"), and S5 carries a binary `type` column: 30 Resistant, 101 Susceptible.
+
+**So v1.24 cannot be replicated on this cohort.** Its endpoint is continuous
+log2(MIC); that variable does not exist in the published data, and no amount of
+read calling creates it. Registering a replication here would mean changing the
+endpoint, which is a different test, not a replication, and it is a weaker one:
+binary classification carries far less information than a dose.
+
+**What this cohort does hold is more interesting than a replication.** Table S4
+is a variant call file with per-isolate allelic depths across 40 genes
+including *ERG11*, *ERG3*, *ERG2*, *MRR1*, *TAC1*, *UPC2*, *MDR1* and *CDR1* --
+for example `0/1:58,57:115` and `1/1:0,184:184`. Those two integers are exactly
+what `posterior_from_counts(ref_depth, alt_depth)` takes. **P(no wild-type
+copy) is computable for this cohort straight from the published supplement, with
+no reads fetched, no alignment and no Kaggle kernel.** Table S4 also carries
+`PGT`/`PID` phase sets, so some calls arrive already phased.
+
+And Table S5 publishes, per isolate, the copy-number ratio at *ERG11* itself
+and at nine other resistance genes. The covariate v1.24 registers as a chr5
+proxy is here **measured at the gene**, which is the thing the proxy stands in
+for.
+
+**Not run, and not to be run before registration.** No posterior has been
+computed on these numbers and no association with the R/S label has been looked
+at. If a test on this cohort is to mean anything, its endpoint, its model and
+its decision rule must be fixed first, exactly as v1.24 was, and the fact that
+the data is already on disk makes that discipline more important rather than
+less -- there is nothing to stop a premature look but the rule itself.
+
+The fetched files are untrusted downloads and live outside the repo, in the
+session scratchpad, not tracked here.
