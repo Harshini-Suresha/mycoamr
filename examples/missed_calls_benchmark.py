@@ -232,6 +232,23 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("data/validation/fungar/comparison.json"),
     )
     parser.add_argument("--outdir", type=Path, default=Path("data/validation"))
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help=(
+            "JSON mapping isolate name to the directory holding its "
+            "<name>.csq.vcf.gz and <name>.cov.bed. When given, this replaces "
+            "the four default isolates and --batch-dir, and the report is "
+            "written under --stem instead of overwriting the four-isolate "
+            "artifact."
+        ),
+    )
+    parser.add_argument(
+        "--stem",
+        default="missed_calls_benchmark",
+        help="Output basename; change it when using --manifest.",
+    )
     parser.add_argument("--species", default="Candida albicans")
     args = parser.parse_args(argv)
 
@@ -240,12 +257,21 @@ def main(argv: list[str] | None = None) -> int:
         payload = json.loads(args.fungar.read_text(encoding="utf-8"))
         fungar_by_isolate = payload.get("samples", {})
 
+    if args.manifest is not None:
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        targets = [(n, Path(d)) for n, d in sorted(manifest.items())]
+    else:
+        targets = [(n, args.batch_dir) for n in ISOLATES]
+
     per_isolate = []
-    for name in ISOLATES:
+    for name, vcf_dir in targets:
         loci = {}
         if name in fungar_by_isolate:
             loci = fungar_by_isolate[name].get("fungar", {})
-        per_isolate.append(benchmark_isolate(name, args.batch_dir, args.species, loci))
+        try:
+            per_isolate.append(benchmark_isolate(name, vcf_dir, args.species, loci))
+        except Exception as exc:
+            print(f"  SKIP {name}: {type(exc).__name__}: {exc}")
 
     totals = {
         "n_measured": sum(r["n_measured"] for r in per_isolate),
@@ -262,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
     report = {"totals": totals, "per_isolate": per_isolate}
 
     args.outdir.mkdir(parents=True, exist_ok=True)
-    (args.outdir / "missed_calls_benchmark.json").write_text(
+    (args.outdir / f"{args.stem}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     lines = [
@@ -324,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "",
     ]
-    (args.outdir / "missed_calls_benchmark.md").write_text(
+    (args.outdir / f"{args.stem}.md").write_text(
         "\n".join(lines), encoding="utf-8"
     )
     print(f"measured={totals['n_measured']:,} disagreements={totals['gt_vs_map_disagreements']:,}")

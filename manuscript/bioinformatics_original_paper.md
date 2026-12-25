@@ -257,14 +257,22 @@ loss-of-heterozygosity-aware resistance call.
 
 ### 3.6 In real isolates the two representations disagree at scale
 
-Across **407,247 measured sites** in four isolates, **16,393 (4.0%)** hard
+Across **8,918,330 measured sites in 73 isolates**, **376,798 (4.22%)** hard
 genotype calls disagree with the read-count posterior's maximum *a posteriori*
-state, and **24,589 heterozygous calls carry a maximum posterior below 0.9** —
-sites where the called genotype is the most probable one but not confidently so.
-Panel-gene analysis identifies **450 heterozygous variants that reach
+state, and **406,514 heterozygous calls (4.56%) carry a maximum posterior below
+0.9** — sites where the called genotype is the most probable one but not
+confidently so. The per-isolate disagreement rate is tightly distributed (median
+3.79%, interquartile range 3.20-4.56%, maximum 12.46%), and the pooled rate is
+unchanged from the four isolates on which this comparison was first run (4.03%),
+so the effect is not a property of a small chosen set.
+
+Panel-gene analysis identifies **10,677 heterozygous variants that reach
 P(no wild-type copy) >= 0.5 through a same-gene partner**: unbuffered candidates
 that no presence-based or genotype-based rule can surface, because the quantity
-depends on the pair rather than on either variant alone.
+depends on the pair rather than on either variant alone. **Every one of the 73
+isolates contains at least one.** These are counts of states a hard-call
+representation cannot express, not accuracy against truth; no isolate here has a
+known genotype and no precision or recall is derived from them.
 
 One contrast makes the practical difference concrete. In the same resistant
 isolates, *ERG11* K143R is homozygous-alternate with P(no wild-type copy)
@@ -450,7 +458,7 @@ pair for all five fitted forms.
 
 **Figure 3. The two representations disagree at scale.** Distribution of
 P(no wild-type copy) for variants called heterozygous by a hard genotype rule,
-across 407,247 measured sites in four isolates, with *ERG11* K143R and F126L
+across 8,918,330 measured sites in 73 isolates, with *ERG11* K143R and F126L
 marked. Presence-based annotation reports every variant in this panel
 identically.
 

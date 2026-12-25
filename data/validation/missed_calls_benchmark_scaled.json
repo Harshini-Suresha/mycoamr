@@ -1,0 +1,4382 @@
+{
+  "totals": {
+    "n_measured": 8918330,
+    "gt_vs_map_disagreements": 376798,
+    "uncertain_het_gt": 406514,
+    "uncertain_hom_gt": 195752,
+    "invisible_unbuffered_candidates": 10677,
+    "panel_expected_unbuffered": 14770.034343324613
+  },
+  "per_isolate": [
+    {
+      "isolate": "SRR11235415",
+      "n_measured": 156984,
+      "confusion_gt_x_map": {
+        "het->het": 84274,
+        "het->hom_alt": 1275,
+        "het->hom_ref": 2997,
+        "hom_alt->het": 3641,
+        "hom_alt->hom_alt": 64794,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 7916,
+      "uncertain_het_gt": 8212,
+      "uncertain_hom_gt": 9765,
+      "panel_variants": 345,
+      "panel_het_with_partner": 271,
+      "invisible_unbuffered_candidates": 257,
+      "panel_expected_unbuffered": 285.749775290299,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 16,
+          "posterior": {
+            "AA": 3.9242311840094764e-11,
+            "Aa": 0.001699655663327711,
+            "aa": 0.99830034429743
+          },
+          "p_loh": 1.7959078737414833e-37
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 43,
+          "posterior": {
+            "AA": 1.898829026182561e-17,
+            "Aa": 3.2559046972510496e-06,
+            "aa": 0.9999967440953027
+          },
+          "p_loh": 1.7959078737414833e-37
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11235420",
+      "n_measured": 155623,
+      "confusion_gt_x_map": {
+        "het->het": 81681,
+        "het->hom_alt": 1259,
+        "het->hom_ref": 2957,
+        "hom_alt->het": 3826,
+        "hom_alt->hom_alt": 65896,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 8046,
+      "uncertain_het_gt": 8258,
+      "uncertain_hom_gt": 10151,
+      "panel_variants": 318,
+      "panel_het_with_partner": 242,
+      "invisible_unbuffered_candidates": 223,
+      "panel_expected_unbuffered": 260.0224996029049,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 23,
+          "posterior": {
+            "AA": 2.773831847960093e-13,
+            "Aa": 0.00022016905411807765,
+            "aa": 0.9997798309456044
+          },
+          "p_loh": 3.369776967942489e-34
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 41,
+          "posterior": {
+            "AA": 4.103624932776691e-17,
+            "Aa": 4.613065589087239e-06,
+            "aa": 0.9999953869344108
+          },
+          "p_loh": 3.369776967942489e-34
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11235431",
+      "n_measured": 171918,
+      "confusion_gt_x_map": {
+        "het->het": 105953,
+        "het->hom_alt": 1667,
+        "het->hom_ref": 3416,
+        "hom_alt->het": 3370,
+        "hom_alt->hom_alt": 57508,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 8457,
+      "uncertain_het_gt": 9950,
+      "uncertain_hom_gt": 8479,
+      "panel_variants": 345,
+      "panel_het_with_partner": 257,
+      "invisible_unbuffered_candidates": 223,
+      "panel_expected_unbuffered": 282.74094564488945,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 1.503648206293332e-13,
+            "Aa": 0.00016976507197774624,
+            "aa": 0.9998302349278718
+          },
+          "p_loh": 1.0
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 57,
+          "posterior": {
+            "AA": 1.7677086365063949e-19,
+            "Aa": 3.81901394383178e-07,
+            "aa": 0.9999996180986057
+          },
+          "p_loh": 1.0
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11235432",
+      "n_measured": 172930,
+      "confusion_gt_x_map": {
+        "het->het": 106957,
+        "het->hom_alt": 1604,
+        "het->hom_ref": 3601,
+        "hom_alt->het": 3186,
+        "hom_alt->hom_alt": 57577,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 8396,
+      "uncertain_het_gt": 10179,
+      "uncertain_hom_gt": 7985,
+      "panel_variants": 374,
+      "panel_het_with_partner": 286,
+      "invisible_unbuffered_candidates": 236,
+      "panel_expected_unbuffered": 294.2030172608114,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 20,
+          "posterior": {
+            "AA": 1.979871445516162e-12,
+            "Aa": 0.0005020193030748075,
+            "aa": 0.9994979806949452
+          },
+          "p_loh": 1.0
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 46,
+          "posterior": {
+            "AA": 6.31212428140379e-18,
+            "Aa": 1.9740094690616306e-06,
+            "aa": 0.9999980259905309
+          },
+          "p_loh": 1.0
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318004,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 3,
+          "alt_depth": 1,
+          "posterior": {
+            "AA": 0.2138316534730041,
+            "Aa": 0.7859608528618405,
+            "aa": 0.00020749366515552522
+          },
+          "p_loh": 1.0
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11347407",
+      "n_measured": 150878,
+      "confusion_gt_x_map": {
+        "het->het": 74969,
+        "het->hom_alt": 940,
+        "het->hom_ref": 1214,
+        "hom_alt->het": 3549,
+        "hom_alt->hom_alt": 70205,
+        "hom_alt->hom_ref": 1
+      },
+      "gt_vs_map_disagreements": 5704,
+      "uncertain_het_gt": 4862,
+      "uncertain_hom_gt": 5171,
+      "panel_variants": 293,
+      "panel_het_with_partner": 142,
+      "invisible_unbuffered_candidates": 122,
+      "panel_expected_unbuffered": 257.65963420866905,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 32,
+          "posterior": {
+            "AA": 2.0430730676154874e-15,
+            "Aa": 2.635418797451441e-05,
+            "aa": 0.9999736458120234
+          },
+          "p_loh": 1.447603541157875e-92
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 27,
+          "posterior": {
+            "AA": 2.6735260543847946e-14,
+            "Aa": 8.093172296775673e-05,
+            "aa": 0.9999190682770056
+          },
+          "p_loh": 1.447603541157875e-92
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11347408",
+      "n_measured": 149425,
+      "confusion_gt_x_map": {
+        "het->het": 73520,
+        "het->hom_alt": 941,
+        "het->hom_ref": 1501,
+        "hom_alt->het": 4225,
+        "hom_alt->hom_alt": 69226,
+        "hom_alt->hom_ref": 12
+      },
+      "gt_vs_map_disagreements": 6679,
+      "uncertain_het_gt": 6886,
+      "uncertain_hom_gt": 6036,
+      "panel_variants": 298,
+      "panel_het_with_partner": 143,
+      "invisible_unbuffered_candidates": 120,
+      "panel_expected_unbuffered": 250.87421958988065,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 9.167306269733943e-15,
+            "Aa": 5.086785383242887e-05,
+            "aa": 0.9999491321461583
+          },
+          "p_loh": 3.3160502669259956e-69
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 26,
+          "posterior": {
+            "AA": 4.673465483163995e-14,
+            "Aa": 0.00010296086806885266,
+            "aa": 0.9998970391318844
+          },
+          "p_loh": 3.3160502669259956e-69
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11347409",
+      "n_measured": 149304,
+      "confusion_gt_x_map": {
+        "het->het": 73884,
+        "het->hom_alt": 854,
+        "het->hom_ref": 1305,
+        "hom_alt->het": 4333,
+        "hom_alt->hom_alt": 68912,
+        "hom_alt->hom_ref": 16
+      },
+      "gt_vs_map_disagreements": 6508,
+      "uncertain_het_gt": 6026,
+      "uncertain_hom_gt": 6009,
+      "panel_variants": 287,
+      "panel_het_with_partner": 137,
+      "invisible_unbuffered_candidates": 120,
+      "panel_expected_unbuffered": 248.91471399471246,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 13,
+          "posterior": {
+            "AA": 5.297793533562656e-10,
+            "Aa": 0.004737270318040969,
+            "aa": 0.9952627291521797
+          },
+          "p_loh": 3.3956354733333176e-86
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 28,
+          "posterior": {
+            "AA": 1.5538705363671234e-14,
+            "Aa": 6.398556621230333e-05,
+            "aa": 0.9999360144337722
+          },
+          "p_loh": 3.3956354733333176e-86
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR11347413",
+      "n_measured": 159946,
+      "confusion_gt_x_map": {
+        "het->het": 91053,
+        "het->hom_alt": 1356,
+        "het->hom_ref": 2280,
+        "hom_alt->het": 3321,
+        "hom_alt->hom_alt": 61928,
+        "hom_alt->hom_ref": 8
+      },
+      "gt_vs_map_disagreements": 6965,
+      "uncertain_het_gt": 8062,
+      "uncertain_hom_gt": 6368,
+      "panel_variants": 332,
+      "panel_het_with_partner": 243,
+      "invisible_unbuffered_candidates": 219,
+      "panel_expected_unbuffered": 270.9600609059081,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 16,
+          "posterior": {
+            "AA": 3.9242311840094764e-11,
+            "Aa": 0.001699655663327711,
+            "aa": 0.99830034429743
+          },
+          "p_loh": 3.478997341947731e-55
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 19,
+          "posterior": {
+            "AA": 4.000311568339302e-12,
+            "Aa": 0.0006715532778868912,
+            "aa": 0.9993284467181129
+          },
+          "p_loh": 3.478997341947731e-55
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12130697",
+      "n_measured": 157278,
+      "confusion_gt_x_map": {
+        "het->het": 92922,
+        "het->hom_alt": 966,
+        "het->hom_ref": 1820,
+        "hom_alt->het": 4351,
+        "hom_alt->hom_alt": 57212,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 7144,
+      "uncertain_het_gt": 7705,
+      "uncertain_hom_gt": 6366,
+      "panel_variants": 295,
+      "panel_het_with_partner": 95,
+      "invisible_unbuffered_candidates": 53,
+      "panel_expected_unbuffered": 249.83583124694098,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 14,
+          "posterior": {
+            "AA": 2.1350608352546438e-10,
+            "Aa": 0.0033265748297152237,
+            "aa": 0.9966734249567787
+          },
+          "p_loh": 1.0782012054091757e-77
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 17,
+          "posterior": {
+            "AA": 1.7765960133178393e-11,
+            "Aa": 0.0012349613837080078,
+            "aa": 0.9987650385985261
+          },
+          "p_loh": 1.0782012054091757e-77
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12969466",
+      "n_measured": 103102,
+      "confusion_gt_x_map": {
+        "het->het": 87774,
+        "het->hom_alt": 169,
+        "het->hom_ref": 1762,
+        "hom_alt->het": 710,
+        "hom_alt->hom_alt": 12667,
+        "hom_alt->hom_ref": 20
+      },
+      "gt_vs_map_disagreements": 2661,
+      "uncertain_het_gt": 3553,
+      "uncertain_hom_gt": 979,
+      "panel_variants": 215,
+      "panel_het_with_partner": 194,
+      "invisible_unbuffered_candidates": 170,
+      "panel_expected_unbuffered": 175.40071644897367,
+      "erg251": [],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12969469",
+      "n_measured": 151724,
+      "confusion_gt_x_map": {
+        "het->het": 68486,
+        "het->hom_alt": 2001,
+        "het->hom_ref": 2920,
+        "hom_alt->het": 3391,
+        "hom_alt->hom_alt": 74840,
+        "hom_alt->hom_ref": 86
+      },
+      "gt_vs_map_disagreements": 8398,
+      "uncertain_het_gt": 7422,
+      "uncertain_hom_gt": 4306,
+      "panel_variants": 273,
+      "panel_het_with_partner": 149,
+      "invisible_unbuffered_candidates": 138,
+      "panel_expected_unbuffered": 238.29736336139518,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 64,
+          "posterior": {
+            "AA": 2.4538157677700884e-20,
+            "Aa": 1.525214649652774e-07,
+            "aa": 0.999999847478535
+          },
+          "p_loh": 0.9999999997412488
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 106,
+          "posterior": {
+            "AA": 3.368106520728968e-24,
+            "Aa": 2.269378419995204e-09,
+            "aa": 0.9999999977306215
+          },
+          "p_loh": 0.9999999997412488
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12969475",
+      "n_measured": 151427,
+      "confusion_gt_x_map": {
+        "het->het": 69432,
+        "het->hom_alt": 888,
+        "het->hom_ref": 1777,
+        "hom_alt->het": 3359,
+        "hom_alt->hom_alt": 75917,
+        "hom_alt->hom_ref": 54
+      },
+      "gt_vs_map_disagreements": 6078,
+      "uncertain_het_gt": 4727,
+      "uncertain_hom_gt": 4585,
+      "panel_variants": 328,
+      "panel_het_with_partner": 230,
+      "invisible_unbuffered_candidates": 199,
+      "panel_expected_unbuffered": 262.559928511677,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 2.384204751760591e-19,
+            "Aa": 4.3860794019237693e-07,
+            "aa": 0.9999995613920599
+          },
+          "p_loh": 1.0
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.70648324769917e-21,
+            "Aa": 8.315368530837718e-08,
+            "aa": 0.9999999168463147
+          },
+          "p_loh": 1.0
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12969476",
+      "n_measured": 103030,
+      "confusion_gt_x_map": {
+        "het->het": 87771,
+        "het->hom_alt": 136,
+        "het->hom_ref": 1975,
+        "hom_alt->het": 703,
+        "hom_alt->hom_alt": 12428,
+        "hom_alt->hom_ref": 17
+      },
+      "gt_vs_map_disagreements": 2831,
+      "uncertain_het_gt": 3908,
+      "uncertain_hom_gt": 1024,
+      "panel_variants": 158,
+      "panel_het_with_partner": 78,
+      "invisible_unbuffered_candidates": 75,
+      "panel_expected_unbuffered": 142.4309377604298,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 35,
+          "alt_depth": 43,
+          "posterior": {
+            "AA": 1.229269114869353e-06,
+            "Aa": 0.9999932932875693,
+            "aa": 5.477443315818461e-06
+          },
+          "p_loh": 2.7601950858466976e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 35,
+          "alt_depth": 49,
+          "posterior": {
+            "AA": 3.8264467082528415e-07,
+            "Aa": 0.9999850748743053,
+            "aa": 1.4542481023760597e-05
+          },
+          "p_loh": 2.7601950858466976e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317930,
+          "substitution": "L59*",
+          "gt": "0/1",
+          "ref_depth": 40,
+          "alt_depth": 46,
+          "posterior": {
+            "AA": 1.7386924952975404e-06,
+            "Aa": 0.9999954588442634,
+            "aa": 2.80246324113491e-06
+          },
+          "p_loh": 2.7601950858466976e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 42,
+          "alt_depth": 42,
+          "posterior": {
+            "AA": 5.571411962204049e-06,
+            "Aa": 0.9999935000193774,
+            "aa": 9.285686603673419e-07
+          },
+          "p_loh": 2.7601950858466976e-91
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR12969478",
+      "n_measured": 96118,
+      "confusion_gt_x_map": {
+        "het->het": 72378,
+        "het->hom_alt": 463,
+        "het->hom_ref": 1603,
+        "hom_alt->het": 1141,
+        "hom_alt->hom_alt": 20523,
+        "hom_alt->hom_ref": 10
+      },
+      "gt_vs_map_disagreements": 3217,
+      "uncertain_het_gt": 4374,
+      "uncertain_hom_gt": 1487,
+      "panel_variants": 236,
+      "panel_het_with_partner": 230,
+      "invisible_unbuffered_candidates": 223,
+      "panel_expected_unbuffered": 200.21600341863567,
+      "erg251": [],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587587",
+      "n_measured": 102080,
+      "confusion_gt_x_map": {
+        "het->het": 85201,
+        "het->hom_alt": 165,
+        "het->hom_ref": 2154,
+        "hom_alt->het": 845,
+        "hom_alt->hom_alt": 13694,
+        "hom_alt->hom_ref": 21
+      },
+      "gt_vs_map_disagreements": 3185,
+      "uncertain_het_gt": 3723,
+      "uncertain_hom_gt": 1034,
+      "panel_variants": 232,
+      "panel_het_with_partner": 202,
+      "invisible_unbuffered_candidates": 180,
+      "panel_expected_unbuffered": 187.20376539050997,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 64,
+          "alt_depth": 50,
+          "posterior": {
+            "AA": 2.9775344348982758e-05,
+            "Aa": 0.999970148167258,
+            "aa": 7.648839287319029e-08
+          },
+          "p_loh": 4.559991396037023e-84
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 53,
+          "alt_depth": 57,
+          "posterior": {
+            "AA": 2.0646533724719318e-06,
+            "Aa": 0.9999967635071301,
+            "aa": 1.1718394974284659e-06
+          },
+          "p_loh": 4.559991396037023e-84
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 68,
+          "alt_depth": 64,
+          "posterior": {
+            "AA": 5.156421587137358e-06,
+            "Aa": 0.9999945411934644,
+            "aa": 3.0238494846172633e-07
+          },
+          "p_loh": 4.559991396037023e-84
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587591",
+      "n_measured": 102531,
+      "confusion_gt_x_map": {
+        "het->het": 87533,
+        "het->hom_alt": 187,
+        "het->hom_ref": 2311,
+        "hom_alt->het": 706,
+        "hom_alt->hom_alt": 11778,
+        "hom_alt->hom_ref": 16
+      },
+      "gt_vs_map_disagreements": 3220,
+      "uncertain_het_gt": 3770,
+      "uncertain_hom_gt": 924,
+      "panel_variants": 186,
+      "panel_het_with_partner": 180,
+      "invisible_unbuffered_candidates": 168,
+      "panel_expected_unbuffered": 151.72082140808976,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 44,
+          "alt_depth": 52,
+          "posterior": {
+            "AA": 1.160652552643206e-06,
+            "Aa": 0.9999957877633984,
+            "aa": 3.0515840490432904e-06
+          },
+          "p_loh": 2.9417676101693597e-94
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 53,
+          "alt_depth": 58,
+          "posterior": {
+            "AA": 1.7626595272825297e-06,
+            "Aa": 0.9999968940974105,
+            "aa": 1.3432430620196106e-06
+          },
+          "p_loh": 2.9417676101693597e-94
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 83,
+          "alt_depth": 77,
+          "posterior": {
+            "AA": 4.844026262109131e-06,
+            "Aa": 0.999994940250624,
+            "aa": 2.1572311391749332e-07
+          },
+          "p_loh": 2.9417676101693597e-94
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587609",
+      "n_measured": 101507,
+      "confusion_gt_x_map": {
+        "het->het": 87368,
+        "het->hom_alt": 183,
+        "het->hom_ref": 2337,
+        "hom_alt->het": 699,
+        "hom_alt->hom_alt": 10903,
+        "hom_alt->hom_ref": 17
+      },
+      "gt_vs_map_disagreements": 3236,
+      "uncertain_het_gt": 3912,
+      "uncertain_hom_gt": 904,
+      "panel_variants": 237,
+      "panel_het_with_partner": 199,
+      "invisible_unbuffered_candidates": 185,
+      "panel_expected_unbuffered": 198.10342555592797,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 45,
+          "alt_depth": 54,
+          "posterior": {
+            "AA": 9.74942494878822e-07,
+            "Aa": 0.999995682511568,
+            "aa": 3.3425459370749754e-06
+          },
+          "p_loh": 2.4299795076663283e-85
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 49,
+          "alt_depth": 60,
+          "posterior": {
+            "AA": 7.098683920612455e-07,
+            "Aa": 0.9999957303986923,
+            "aa": 3.559732915563229e-06
+          },
+          "p_loh": 2.4299795076663283e-85
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 57,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.33551178968368e-07,
+            "Aa": 0.9999965832359609,
+            "aa": 2.7832128602159074e-06
+          },
+          "p_loh": 2.4299795076663283e-85
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587615",
+      "n_measured": 104725,
+      "confusion_gt_x_map": {
+        "het->het": 93284,
+        "het->hom_alt": 184,
+        "het->hom_ref": 2247,
+        "hom_alt->het": 652,
+        "hom_alt->hom_alt": 8351,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 3090,
+      "uncertain_het_gt": 4151,
+      "uncertain_hom_gt": 841,
+      "panel_variants": 231,
+      "panel_het_with_partner": 219,
+      "invisible_unbuffered_candidates": 213,
+      "panel_expected_unbuffered": 194.73337551647091,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 34,
+          "posterior": {
+            "AA": 4.2158745680911185e-06,
+            "Aa": 0.9999928571756187,
+            "aa": 2.926949813300932e-06
+          },
+          "p_loh": 1.3800975429284191e-89
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 50,
+          "alt_depth": 51,
+          "posterior": {
+            "AA": 3.6130904771268193e-06,
+            "Aa": 0.9999955496129914,
+            "aa": 8.372965315519676e-07
+          },
+          "p_loh": 1.3800975429284191e-89
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 17,
+          "alt_depth": 7,
+          "posterior": {
+            "AA": 0.018890791870955242,
+            "Aa": 0.9811090809507494,
+            "aa": 1.2717829527991883e-07
+          },
+          "p_loh": 1.3800975429284191e-89
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587617",
+      "n_measured": 105024,
+      "confusion_gt_x_map": {
+        "het->het": 93485,
+        "het->hom_alt": 169,
+        "het->hom_ref": 2265,
+        "hom_alt->het": 659,
+        "hom_alt->hom_alt": 8434,
+        "hom_alt->hom_ref": 12
+      },
+      "gt_vs_map_disagreements": 3105,
+      "uncertain_het_gt": 3922,
+      "uncertain_hom_gt": 858,
+      "panel_variants": 234,
+      "panel_het_with_partner": 222,
+      "invisible_unbuffered_candidates": 206,
+      "panel_expected_unbuffered": 190.11471013602656,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 48,
+          "alt_depth": 55,
+          "posterior": {
+            "AA": 1.339523867661054e-06,
+            "Aa": 0.9999964965074924,
+            "aa": 2.1639686399819913e-06
+          },
+          "p_loh": 5.520390171695708e-93
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 63,
+          "alt_depth": 43,
+          "posterior": {
+            "AA": 0.00010112370879102922,
+            "Aa": 0.9998988477567435,
+            "aa": 2.853446541681352e-08
+          },
+          "p_loh": 5.520390171695708e-93
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 58,
+          "alt_depth": 51,
+          "posterior": {
+            "AA": 1.140468299003302e-05,
+            "Aa": 0.9999883767536765,
+            "aa": 2.185633334962751e-07
+          },
+          "p_loh": 5.520390171695708e-93
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587623",
+      "n_measured": 103854,
+      "confusion_gt_x_map": {
+        "het->het": 90601,
+        "het->hom_alt": 188,
+        "het->hom_ref": 2024,
+        "hom_alt->het": 697,
+        "hom_alt->hom_alt": 10329,
+        "hom_alt->hom_ref": 15
+      },
+      "gt_vs_map_disagreements": 2924,
+      "uncertain_het_gt": 3803,
+      "uncertain_hom_gt": 916,
+      "panel_variants": 240,
+      "panel_het_with_partner": 192,
+      "invisible_unbuffered_candidates": 189,
+      "panel_expected_unbuffered": 208.80244938716913,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 42,
+          "alt_depth": 64,
+          "posterior": {
+            "AA": 1.2472793278353303e-07,
+            "Aa": 0.9999763175249734,
+            "aa": 2.3557747093839743e-05
+          },
+          "p_loh": 1.0359318507123962e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 62,
+          "alt_depth": 54,
+          "posterior": {
+            "AA": 1.1536627549760173e-05,
+            "Aa": 0.9999882785807407,
+            "aa": 1.8479170948789525e-07
+          },
+          "p_loh": 1.0359318507123962e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 38,
+          "alt_depth": 49,
+          "posterior": {
+            "AA": 6.831147565800989e-07,
+            "Aa": 0.9999922314328504,
+            "aa": 7.085452392846971e-06
+          },
+          "p_loh": 1.0359318507123962e-91
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587668",
+      "n_measured": 102696,
+      "confusion_gt_x_map": {
+        "het->het": 89028,
+        "het->hom_alt": 176,
+        "het->hom_ref": 2182,
+        "hom_alt->het": 691,
+        "hom_alt->hom_alt": 10607,
+        "hom_alt->hom_ref": 12
+      },
+      "gt_vs_map_disagreements": 3061,
+      "uncertain_het_gt": 3904,
+      "uncertain_hom_gt": 845,
+      "panel_variants": 240,
+      "panel_het_with_partner": 221,
+      "invisible_unbuffered_candidates": 219,
+      "panel_expected_unbuffered": 206.77450466484103,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 54,
+          "alt_depth": 59,
+          "posterior": {
+            "AA": 1.743304947455543e-06,
+            "Aa": 0.9999969589290245,
+            "aa": 1.2977660281087517e-06
+          },
+          "p_loh": 1.7251219286536492e-84
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 76,
+          "alt_depth": 84,
+          "posterior": {
+            "AA": 1.0394953704095753e-06,
+            "Aa": 0.9999979533174403,
+            "aa": 1.0071871892843653e-06
+          },
+          "p_loh": 1.7251219286536492e-84
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 0.00010866587528635254,
+            "Aa": 0.9998911600617718,
+            "aa": 1.7406294189711802e-07
+          },
+          "p_loh": 1.7251219286536492e-84
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587728",
+      "n_measured": 101274,
+      "confusion_gt_x_map": {
+        "het->het": 83495,
+        "het->hom_alt": 188,
+        "het->hom_ref": 2153,
+        "hom_alt->het": 849,
+        "hom_alt->hom_alt": 14571,
+        "hom_alt->hom_ref": 18
+      },
+      "gt_vs_map_disagreements": 3208,
+      "uncertain_het_gt": 3587,
+      "uncertain_hom_gt": 1072,
+      "panel_variants": 229,
+      "panel_het_with_partner": 161,
+      "invisible_unbuffered_candidates": 146,
+      "panel_expected_unbuffered": 192.2289539699105,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 56,
+          "alt_depth": 53,
+          "posterior": {
+            "AA": 6.121990955648086e-06,
+            "Aa": 0.9999934738967243,
+            "aa": 4.0411232003544847e-07
+          },
+          "p_loh": 9.719918030664617e-89
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 64,
+          "alt_depth": 54,
+          "posterior": {
+            "AA": 1.4866397129927502e-05,
+            "Aa": 0.999984995394876,
+            "aa": 1.3820799403604797e-07
+          },
+          "p_loh": 9.719918030664617e-89
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 58,
+          "alt_depth": 49,
+          "posterior": {
+            "AA": 1.6346152221168808e-05,
+            "Aa": 0.9999834927332943,
+            "aa": 1.6111448442746897e-07
+          },
+          "p_loh": 9.719918030664617e-89
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587756",
+      "n_measured": 104923,
+      "confusion_gt_x_map": {
+        "het->het": 91404,
+        "het->hom_alt": 197,
+        "het->hom_ref": 2338,
+        "hom_alt->het": 765,
+        "hom_alt->hom_alt": 10201,
+        "hom_alt->hom_ref": 18
+      },
+      "gt_vs_map_disagreements": 3318,
+      "uncertain_het_gt": 4110,
+      "uncertain_hom_gt": 1031,
+      "panel_variants": 228,
+      "panel_het_with_partner": 216,
+      "invisible_unbuffered_candidates": 212,
+      "panel_expected_unbuffered": 193.1947406390122,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 43,
+          "alt_depth": 38,
+          "posterior": {
+            "AA": 1.601219655458844e-05,
+            "Aa": 0.9999836220516983,
+            "aa": 3.657517471261154e-07
+          },
+          "p_loh": 1.104078034339604e-94
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 40,
+          "alt_depth": 48,
+          "posterior": {
+            "AA": 1.1878009040269043e-06,
+            "Aa": 0.9999949531599983,
+            "aa": 3.859039097599087e-06
+          },
+          "p_loh": 1.104078034339604e-94
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 9,
+          "alt_depth": 13,
+          "posterior": {
+            "AA": 1.4718394308659685e-05,
+            "Aa": 0.9998244653600317,
+            "aa": 0.00016081624565976235
+          },
+          "p_loh": 1.104078034339604e-94
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587758",
+      "n_measured": 102607,
+      "confusion_gt_x_map": {
+        "het->het": 88621,
+        "het->hom_alt": 197,
+        "het->hom_ref": 2263,
+        "hom_alt->het": 737,
+        "hom_alt->hom_alt": 10771,
+        "hom_alt->hom_ref": 18
+      },
+      "gt_vs_map_disagreements": 3215,
+      "uncertain_het_gt": 3881,
+      "uncertain_hom_gt": 868,
+      "panel_variants": 223,
+      "panel_het_with_partner": 208,
+      "invisible_unbuffered_candidates": 206,
+      "panel_expected_unbuffered": 190.0538226828439,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 56,
+          "alt_depth": 42,
+          "posterior": {
+            "AA": 4.9150537115606104e-05,
+            "Aa": 0.9999507792272584,
+            "aa": 7.023562597449233e-08
+          },
+          "p_loh": 1.2949148133900458e-86
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 60,
+          "alt_depth": 43,
+          "posterior": {
+            "AA": 6.861016020099794e-05,
+            "Aa": 0.999931345280901,
+            "aa": 4.4558898076396644e-08
+          },
+          "p_loh": 1.2949148133900458e-86
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 48,
+          "alt_depth": 45,
+          "posterior": {
+            "AA": 8.142494302716001e-06,
+            "Aa": 0.9999913878806411,
+            "aa": 4.696250561747173e-07
+          },
+          "p_loh": 1.2949148133900458e-86
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587791",
+      "n_measured": 104898,
+      "confusion_gt_x_map": {
+        "het->het": 92650,
+        "het->hom_alt": 172,
+        "het->hom_ref": 2256,
+        "hom_alt->het": 657,
+        "hom_alt->hom_alt": 9150,
+        "hom_alt->hom_ref": 13
+      },
+      "gt_vs_map_disagreements": 3098,
+      "uncertain_het_gt": 3945,
+      "uncertain_hom_gt": 817,
+      "panel_variants": 235,
+      "panel_het_with_partner": 222,
+      "invisible_unbuffered_candidates": 206,
+      "panel_expected_unbuffered": 192.89816840047132,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 66,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 1.368983338147178e-05,
+            "Aa": 0.9999861718456745,
+            "aa": 1.383209440287429e-07
+          },
+          "p_loh": 1.470883805082726e-92
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 54,
+          "alt_depth": 57,
+          "posterior": {
+            "AA": 2.3858213435083986e-06,
+            "Aa": 0.9999966246254405,
+            "aa": 9.895532159526936e-07
+          },
+          "p_loh": 1.470883805082726e-92
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 60,
+          "alt_depth": 54,
+          "posterior": {
+            "AA": 8.892464272500917e-06,
+            "Aa": 0.9999908582530626,
+            "aa": 2.492826649164151e-07
+          },
+          "p_loh": 1.470883805082726e-92
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587793",
+      "n_measured": 106069,
+      "confusion_gt_x_map": {
+        "het->het": 93631,
+        "het->hom_alt": 204,
+        "het->hom_ref": 2240,
+        "hom_alt->het": 662,
+        "hom_alt->hom_alt": 9324,
+        "hom_alt->hom_ref": 8
+      },
+      "gt_vs_map_disagreements": 3114,
+      "uncertain_het_gt": 3788,
+      "uncertain_hom_gt": 886,
+      "panel_variants": 243,
+      "panel_het_with_partner": 198,
+      "invisible_unbuffered_candidates": 192,
+      "panel_expected_unbuffered": 210.02354878415238,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 55,
+          "alt_depth": 43,
+          "posterior": {
+            "AA": 3.4662143394047044e-05,
+            "Aa": 0.9999652395634798,
+            "aa": 9.829312622948923e-08
+          },
+          "p_loh": 7.354419025410549e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 62,
+          "alt_depth": 47,
+          "posterior": {
+            "AA": 4.026471967592547e-05,
+            "Aa": 0.99995967126276,
+            "aa": 6.401756418035291e-08
+          },
+          "p_loh": 7.354419025410549e-91
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 54,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 0.00018381628938142177,
+            "Aa": 0.999816157162935,
+            "aa": 2.654768351958057e-08
+          },
+          "p_loh": 7.354419025410549e-91
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587848",
+      "n_measured": 102345,
+      "confusion_gt_x_map": {
+        "het->het": 88261,
+        "het->hom_alt": 188,
+        "het->hom_ref": 2166,
+        "hom_alt->het": 694,
+        "hom_alt->hom_alt": 11009,
+        "hom_alt->hom_ref": 27
+      },
+      "gt_vs_map_disagreements": 3075,
+      "uncertain_het_gt": 3803,
+      "uncertain_hom_gt": 939,
+      "panel_variants": 232,
+      "panel_het_with_partner": 217,
+      "invisible_unbuffered_candidates": 202,
+      "panel_expected_unbuffered": 191.77116561518417,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 41,
+          "alt_depth": 45,
+          "posterior": {
+            "AA": 2.530336362711516e-06,
+            "Aa": 0.9999955572417745,
+            "aa": 1.9124218629157044e-06
+          },
+          "p_loh": 2.589829626779999e-88
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 49,
+          "alt_depth": 46,
+          "posterior": {
+            "AA": 7.822310525016012e-06,
+            "Aa": 0.9999917178748668,
+            "aa": 4.5981460799253475e-07
+          },
+          "p_loh": 2.589829626779999e-88
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 79,
+          "alt_depth": 67,
+          "posterior": {
+            "AA": 1.1580938041696022e-05,
+            "Aa": 0.9999883095787694,
+            "aa": 1.0948318890131737e-07
+          },
+          "p_loh": 2.589829626779999e-88
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587870",
+      "n_measured": 103864,
+      "confusion_gt_x_map": {
+        "het->het": 91455,
+        "het->hom_alt": 180,
+        "het->hom_ref": 2169,
+        "hom_alt->het": 647,
+        "hom_alt->hom_alt": 9388,
+        "hom_alt->hom_ref": 25
+      },
+      "gt_vs_map_disagreements": 3021,
+      "uncertain_het_gt": 3610,
+      "uncertain_hom_gt": 869,
+      "panel_variants": 186,
+      "panel_het_with_partner": 180,
+      "invisible_unbuffered_candidates": 171,
+      "panel_expected_unbuffered": 153.07092166336193,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 55,
+          "alt_depth": 39,
+          "posterior": {
+            "AA": 8.219636428101629e-05,
+            "Aa": 0.9999177552996236,
+            "aa": 4.8336095324225e-08
+          },
+          "p_loh": 3.919105535616326e-92
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 51,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 0.00011835467406887077,
+            "Aa": 0.9998816008356617,
+            "aa": 4.4490269397670686e-08
+          },
+          "p_loh": 3.919105535616326e-92
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 43,
+          "alt_depth": 42,
+          "posterior": {
+            "AA": 6.62140303829292e-06,
+            "Aa": 0.9999926250284391,
+            "aa": 7.535685226968019e-07
+          },
+          "p_loh": 3.919105535616326e-92
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587873",
+      "n_measured": 101968,
+      "confusion_gt_x_map": {
+        "het->het": 87454,
+        "het->hom_alt": 164,
+        "het->hom_ref": 2093,
+        "hom_alt->het": 783,
+        "hom_alt->hom_alt": 11464,
+        "hom_alt->hom_ref": 10
+      },
+      "gt_vs_map_disagreements": 3050,
+      "uncertain_het_gt": 3787,
+      "uncertain_hom_gt": 928,
+      "panel_variants": 229,
+      "panel_het_with_partner": 218,
+      "invisible_unbuffered_candidates": 213,
+      "panel_expected_unbuffered": 193.62437019727327,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 46,
+          "alt_depth": 33,
+          "posterior": {
+            "AA": 9.031767473138225e-05,
+            "Aa": 0.9999096075123771,
+            "aa": 7.481289137269992e-08
+          },
+          "p_loh": 1.2149897538326552e-83
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 51,
+          "alt_depth": 44,
+          "posterior": {
+            "AA": 1.5774951840811914e-05,
+            "Aa": 0.9999839945827595,
+            "aa": 2.3046539958598275e-07
+          },
+          "p_loh": 1.2149897538326552e-83
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 51,
+          "alt_depth": 42,
+          "posterior": {
+            "AA": 2.3847759347449564e-05,
+            "Aa": 0.9999759885841182,
+            "aa": 1.6365653434810388e-07
+          },
+          "p_loh": 1.2149897538326552e-83
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR13587889",
+      "n_measured": 101356,
+      "confusion_gt_x_map": {
+        "het->het": 84778,
+        "het->hom_alt": 165,
+        "het->hom_ref": 2211,
+        "hom_alt->het": 858,
+        "hom_alt->hom_alt": 13317,
+        "hom_alt->hom_ref": 27
+      },
+      "gt_vs_map_disagreements": 3261,
+      "uncertain_het_gt": 3805,
+      "uncertain_hom_gt": 1021,
+      "panel_variants": 233,
+      "panel_het_with_partner": 204,
+      "invisible_unbuffered_candidates": 194,
+      "panel_expected_unbuffered": 193.98200229184457,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 59,
+          "alt_depth": 51,
+          "posterior": {
+            "AA": 1.3048278032652949e-05,
+            "Aa": 0.9999867646577688,
+            "aa": 1.8706419857004043e-07
+          },
+          "p_loh": 2.4299795076652233e-85
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 55,
+          "alt_depth": 66,
+          "posterior": {
+            "AA": 7.21199602930371e-07,
+            "Aa": 0.9999965920599314,
+            "aa": 2.686740465696501e-06
+          },
+          "p_loh": 2.4299795076652233e-85
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 36,
+          "alt_depth": 61,
+          "posterior": {
+            "AA": 6.405343745623244e-08,
+            "Aa": 0.999937570417817,
+            "aa": 6.236552874557241e-05
+          },
+          "p_loh": 2.4299795076652233e-85
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1542419",
+      "n_measured": 100212,
+      "confusion_gt_x_map": {
+        "het->het": 83827,
+        "het->hom_alt": 134,
+        "het->hom_ref": 2805,
+        "hom_alt->het": 1070,
+        "hom_alt->hom_alt": 12372,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 4013,
+      "uncertain_het_gt": 5017,
+      "uncertain_hom_gt": 1266,
+      "panel_variants": 238,
+      "panel_het_with_partner": 220,
+      "invisible_unbuffered_candidates": 208,
+      "panel_expected_unbuffered": 198.22060349363642,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 29,
+          "alt_depth": 31,
+          "posterior": {
+            "AA": 6.007799944349557e-06,
+            "Aa": 0.9999912327433634,
+            "aa": 2.759456692210944e-06
+          },
+          "p_loh": 1.0696346135013322e-77
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 32,
+          "alt_depth": 33,
+          "posterior": {
+            "AA": 6.7654592836583255e-06,
+            "Aa": 0.9999914206132272,
+            "aa": 1.8139274890969423e-06
+          },
+          "p_loh": 1.0696346135013322e-77
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 36,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 0.00016179599934545763,
+            "Aa": 0.9998380981760021,
+            "aa": 1.0582465250855631e-07
+          },
+          "p_loh": 1.0696346135013322e-77
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1542425",
+      "n_measured": 108499,
+      "confusion_gt_x_map": {
+        "het->het": 98452,
+        "het->hom_alt": 105,
+        "het->hom_ref": 2607,
+        "hom_alt->het": 575,
+        "hom_alt->hom_alt": 6756,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 3291,
+      "uncertain_het_gt": 4946,
+      "uncertain_hom_gt": 727,
+      "panel_variants": 236,
+      "panel_het_with_partner": 214,
+      "invisible_unbuffered_candidates": 203,
+      "panel_expected_unbuffered": 199.64630561791157,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 60,
+          "posterior": {
+            "AA": 7.39919417491586e-20,
+            "Aa": 2.549864313309639e-07,
+            "aa": 0.9999997450135687
+          },
+          "p_loh": 1.2156419929991658e-35
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 62,
+          "posterior": {
+            "AA": 4.227835793096935e-20,
+            "Aa": 1.965437476392383e-07,
+            "aa": 0.9999998034562523
+          },
+          "p_loh": 1.2156419929991658e-35
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 32,
+          "posterior": {
+            "AA": 2.258571691120281e-06,
+            "Aa": 0.999989130082243,
+            "aa": 8.611346065832045e-06
+          },
+          "p_loh": 1.2156419929991658e-35
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "MRR1 E1020Q",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8730920331705723
+        },
+        {
+          "locus": "MRR1 L248V",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8749611001083587
+        },
+        {
+          "locus": "MRR1 S171P",
+          "matched": false
+        },
+        {
+          "locus": "MRR1 V341E",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 0.8749575733830779
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1542939",
+      "n_measured": 95399,
+      "confusion_gt_x_map": {
+        "het->het": 71668,
+        "het->hom_alt": 138,
+        "het->hom_ref": 2665,
+        "hom_alt->het": 1363,
+        "hom_alt->hom_alt": 19558,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 4173,
+      "uncertain_het_gt": 4460,
+      "uncertain_hom_gt": 1554,
+      "panel_variants": 161,
+      "panel_het_with_partner": 160,
+      "invisible_unbuffered_candidates": 160,
+      "panel_expected_unbuffered": 138.47876468774297,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 24,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 1.5649092153873557e-05,
+            "Aa": 0.9999817427258205,
+            "aa": 2.608182025645589e-06
+          },
+          "p_loh": 1.7951274382738606e-87
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 26,
+          "posterior": {
+            "AA": 1.32240500791614e-05,
+            "Aa": 0.9999845719415743,
+            "aa": 2.20400834652696e-06
+          },
+          "p_loh": 1.7951274382738606e-87
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 33,
+          "alt_depth": 38,
+          "posterior": {
+            "AA": 2.4397640619824e-06,
+            "Aa": 0.9999938327371827,
+            "aa": 3.7274987553075608e-06
+          },
+          "p_loh": 1.7951274382738606e-87
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1544065",
+      "n_measured": 98686,
+      "confusion_gt_x_map": {
+        "het->het": 81659,
+        "het->hom_alt": 128,
+        "het->hom_ref": 2762,
+        "hom_alt->het": 1060,
+        "hom_alt->hom_alt": 13068,
+        "hom_alt->hom_ref": 9
+      },
+      "gt_vs_map_disagreements": 3959,
+      "uncertain_het_gt": 4915,
+      "uncertain_hom_gt": 1270,
+      "panel_variants": 235,
+      "panel_het_with_partner": 196,
+      "invisible_unbuffered_candidates": 184,
+      "panel_expected_unbuffered": 198.6292387944542,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 19,
+          "alt_depth": 34,
+          "posterior": {
+            "AA": 2.0482600289531302e-07,
+            "Aa": 0.999828677924845,
+            "aa": 0.00017111724915215326
+          },
+          "p_loh": 5.3481730674995565e-76
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 21,
+          "alt_depth": 17,
+          "posterior": {
+            "AA": 0.00011398033049653635,
+            "Aa": 0.9998849459850162,
+            "aa": 1.0736844872309306e-06
+          },
+          "p_loh": 5.3481730674995565e-76
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 30,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 1.3298508571741136e-05,
+            "Aa": 0.9999853752740434,
+            "aa": 1.326217384886794e-06
+          },
+          "p_loh": 5.3481730674995565e-76
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1544076",
+      "n_measured": 87508,
+      "confusion_gt_x_map": {
+        "het->het": 57307,
+        "het->hom_alt": 1170,
+        "het->hom_ref": 2866,
+        "hom_alt->het": 1646,
+        "hom_alt->hom_alt": 24510,
+        "hom_alt->hom_ref": 9
+      },
+      "gt_vs_map_disagreements": 5691,
+      "uncertain_het_gt": 6352,
+      "uncertain_hom_gt": 1946,
+      "panel_variants": 206,
+      "panel_het_with_partner": 166,
+      "invisible_unbuffered_candidates": 158,
+      "panel_expected_unbuffered": 176.02295315989025,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 30,
+          "posterior": {
+            "AA": 2.3260140290146414e-05,
+            "Aa": 0.999976175495019,
+            "aa": 5.64364690724965e-07
+          },
+          "p_loh": 1.2442835954625067e-86
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 22,
+          "alt_depth": 28,
+          "posterior": {
+            "AA": 2.532611636293852e-06,
+            "Aa": 0.9999832776694522,
+            "aa": 1.4189718911566068e-05
+          },
+          "p_loh": 1.2442835954625067e-86
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 28,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 4.1523217882672965e-05,
+            "Aa": 0.9999577616893288,
+            "aa": 7.150927885727583e-07
+          },
+          "p_loh": 1.2442835954625067e-86
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1544598",
+      "n_measured": 104628,
+      "confusion_gt_x_map": {
+        "het->het": 91995,
+        "het->hom_alt": 621,
+        "het->hom_ref": 3430,
+        "hom_alt->het": 739,
+        "hom_alt->hom_alt": 7838,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 4795,
+      "uncertain_het_gt": 7860,
+      "uncertain_hom_gt": 863,
+      "panel_variants": 132,
+      "panel_het_with_partner": 108,
+      "invisible_unbuffered_candidates": 93,
+      "panel_expected_unbuffered": 102.89798688239794,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 83,
+          "posterior": {
+            "AA": 2.650586716576154e-22,
+            "Aa": 1.814610393361942e-08,
+            "aa": 0.9999999818538962
+          },
+          "p_loh": 2.4119667958329814e-37
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 83,
+          "posterior": {
+            "AA": 2.650586716576154e-22,
+            "Aa": 1.814610393361942e-08,
+            "aa": 0.9999999818538962
+          },
+          "p_loh": 2.4119667958329814e-37
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 27,
+          "alt_depth": 46,
+          "posterior": {
+            "AA": 1.185106117119403e-07,
+            "Aa": 0.999916215459515,
+            "aa": 8.366602987329773e-05
+          },
+          "p_loh": 2.4119667958329814e-37
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.7605668582314792e-08
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999764829842
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999982067042
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544616",
+      "n_measured": 105837,
+      "confusion_gt_x_map": {
+        "het->het": 94523,
+        "het->hom_alt": 120,
+        "het->hom_ref": 2725,
+        "hom_alt->het": 672,
+        "hom_alt->hom_alt": 7794,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3520,
+      "uncertain_het_gt": 4935,
+      "uncertain_hom_gt": 817,
+      "panel_variants": 132,
+      "panel_het_with_partner": 108,
+      "invisible_unbuffered_candidates": 103,
+      "panel_expected_unbuffered": 113.72796216323952,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 72,
+          "posterior": {
+            "AA": 3.2036340720439508e-21,
+            "Aa": 5.879067660110145e-08,
+            "aa": 0.9999999412093233
+          },
+          "p_loh": 1.824975728807865e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.70648324769917e-21,
+            "Aa": 8.315368530837718e-08,
+            "aa": 0.9999999168463147
+          },
+          "p_loh": 1.824975728807865e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 30,
+          "posterior": {
+            "AA": 4.2012480553721514e-05,
+            "Aa": 0.9999577174931024,
+            "aa": 2.700263438377243e-07
+          },
+          "p_loh": 1.824975728807865e-39
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.2062911655973976e-07
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999997907183837
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999713835949
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544621",
+      "n_measured": 88283,
+      "confusion_gt_x_map": {
+        "het->het": 62465,
+        "het->hom_alt": 311,
+        "het->hom_ref": 3019,
+        "hom_alt->het": 1450,
+        "hom_alt->hom_alt": 21031,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 4787,
+      "uncertain_het_gt": 6848,
+      "uncertain_hom_gt": 1706,
+      "panel_variants": 98,
+      "panel_het_with_partner": 57,
+      "invisible_unbuffered_candidates": 51,
+      "panel_expected_unbuffered": 84.98751510345438,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 2.384204751760591e-19,
+            "Aa": 4.3860794019237693e-07,
+            "aa": 0.9999995613920599
+          },
+          "p_loh": 1.7536191091404013e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 62,
+          "posterior": {
+            "AA": 4.227835793096935e-20,
+            "Aa": 1.965437476392383e-07,
+            "aa": 0.9999998034562523
+          },
+          "p_loh": 1.7536191091404013e-39
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 52,
+          "alt_depth": 20,
+          "posterior": {
+            "AA": 0.014963230919878764,
+            "Aa": 0.9850367680376692,
+            "aa": 1.0424520317715882e-09
+          },
+          "p_loh": 1.7536191091404013e-39
+        }
+      ],
+      "fungar_loci": [
+        {
+          "locus": "CAP1 M140I",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": null
+        },
+        {
+          "locus": "ERG11 F126L",
+          "matched": true,
+          "gt": "0/1",
+          "posterior_map": "het",
+          "p_no_wild_type_copy": 2.0934390621644796e-06
+        },
+        {
+          "locus": "ERG11 K143R",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999472422079
+        },
+        {
+          "locus": "MRR1 Q350L",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": 0.9999999977373146
+        },
+        {
+          "locus": "MRR2 V451A",
+          "matched": true,
+          "gt": "1/1",
+          "posterior_map": "hom_alt",
+          "p_no_wild_type_copy": null
+        }
+      ]
+    },
+    {
+      "isolate": "SRR1544628",
+      "n_measured": 92120,
+      "confusion_gt_x_map": {
+        "het->het": 64489,
+        "het->hom_alt": 154,
+        "het->hom_ref": 2237,
+        "hom_alt->het": 1560,
+        "hom_alt->hom_alt": 23673,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 3958,
+      "uncertain_het_gt": 4100,
+      "uncertain_hom_gt": 1862,
+      "panel_variants": 176,
+      "panel_het_with_partner": 168,
+      "invisible_unbuffered_candidates": 159,
+      "panel_expected_unbuffered": 143.79367303500018,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 22,
+          "posterior": {
+            "AA": 0.0005651392253008135,
+            "Aa": 0.9994348226320318,
+            "aa": 3.8142667303628445e-08
+          },
+          "p_loh": 1.4828237531617994e-78
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1544681",
+      "n_measured": 89850,
+      "confusion_gt_x_map": {
+        "het->het": 57409,
+        "het->hom_alt": 172,
+        "het->hom_ref": 2143,
+        "hom_alt->het": 1722,
+        "hom_alt->hom_alt": 28399,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 4042,
+      "uncertain_het_gt": 3941,
+      "uncertain_hom_gt": 2118,
+      "panel_variants": 171,
+      "panel_het_with_partner": 160,
+      "invisible_unbuffered_candidates": 153,
+      "panel_expected_unbuffered": 142.88194489813193,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 1.4348993840273027e-05,
+            "Aa": 0.9999832595071864,
+            "aa": 2.3914989733789027e-06
+          },
+          "p_loh": 1.0278118598646975e-77
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1544691",
+      "n_measured": 86481,
+      "confusion_gt_x_map": {
+        "het->het": 53408,
+        "het->hom_alt": 133,
+        "het->hom_ref": 2017,
+        "hom_alt->het": 1708,
+        "hom_alt->hom_alt": 29212,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3861,
+      "uncertain_het_gt": 3710,
+      "uncertain_hom_gt": 2251,
+      "panel_variants": 60,
+      "panel_het_with_partner": 49,
+      "invisible_unbuffered_candidates": 48,
+      "panel_expected_unbuffered": 50.7279667113157,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 28,
+          "alt_depth": 26,
+          "posterior": {
+            "AA": 2.1279848803564633e-05,
+            "Aa": 0.9999775409819288,
+            "aa": 1.1791692677325987e-06
+          },
+          "p_loh": 4.078582498181008e-81
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548194",
+      "n_measured": 104636,
+      "confusion_gt_x_map": {
+        "het->het": 90654,
+        "het->hom_alt": 142,
+        "het->hom_ref": 2835,
+        "hom_alt->het": 717,
+        "hom_alt->hom_alt": 10285,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3697,
+      "uncertain_het_gt": 4938,
+      "uncertain_hom_gt": 963,
+      "panel_variants": 227,
+      "panel_het_with_partner": 195,
+      "invisible_unbuffered_candidates": 137,
+      "panel_expected_unbuffered": 152.1278913661166,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 38,
+          "alt_depth": 31,
+          "posterior": {
+            "AA": 3.83334011044161e-05,
+            "Aa": 0.9999614005128072,
+            "aa": 2.6608608830410285e-07
+          },
+          "p_loh": 1.781246639078283e-70
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 41,
+          "alt_depth": 31,
+          "posterior": {
+            "AA": 6.624670977412956e-05,
+            "Aa": 0.9999336170898633,
+            "aa": 1.3620036251760466e-07
+          },
+          "p_loh": 1.781246639078283e-70
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 21,
+          "posterior": {
+            "AA": 7.736012686305972e-05,
+            "Aa": 0.9999220404599245,
+            "aa": 5.994132124182547e-07
+          },
+          "p_loh": 1.781246639078283e-70
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548196",
+      "n_measured": 99843,
+      "confusion_gt_x_map": {
+        "het->het": 84057,
+        "het->hom_alt": 158,
+        "het->hom_ref": 2697,
+        "hom_alt->het": 916,
+        "hom_alt->hom_alt": 12014,
+        "hom_alt->hom_ref": 1
+      },
+      "gt_vs_map_disagreements": 3772,
+      "uncertain_het_gt": 5046,
+      "uncertain_hom_gt": 1154,
+      "panel_variants": 223,
+      "panel_het_with_partner": 191,
+      "invisible_unbuffered_candidates": 138,
+      "panel_expected_unbuffered": 152.53750220825407,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 0.00010866587528635254,
+            "Aa": 0.9998911600617718,
+            "aa": 1.7406294189711802e-07
+          },
+          "p_loh": 5.885431352347183e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 22,
+          "posterior": {
+            "AA": 0.0001668125199353672,
+            "Aa": 0.9998330104354222,
+            "aa": 1.770446424443981e-07
+          },
+          "p_loh": 5.885431352347183e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 34,
+          "posterior": {
+            "AA": 1.336929684465919e-06,
+            "Aa": 0.9999856219333731,
+            "aa": 1.3041136942278404e-05
+          },
+          "p_loh": 5.885431352347183e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548198",
+      "n_measured": 105123,
+      "confusion_gt_x_map": {
+        "het->het": 89359,
+        "het->hom_alt": 136,
+        "het->hom_ref": 2524,
+        "hom_alt->het": 889,
+        "hom_alt->hom_alt": 12209,
+        "hom_alt->hom_ref": 6
+      },
+      "gt_vs_map_disagreements": 3555,
+      "uncertain_het_gt": 4683,
+      "uncertain_hom_gt": 1090,
+      "panel_variants": 237,
+      "panel_het_with_partner": 103,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 192.92413018026153,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 32,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 2.051394826562902e-05,
+            "Aa": 0.9999787240963947,
+            "aa": 7.61955339757548e-07
+          },
+          "p_loh": 2.2265582988480934e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 28,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 1.6722103805955703e-06,
+            "Aa": 0.9999897965362922,
+            "aa": 8.531253327273013e-06
+          },
+          "p_loh": 2.2265582988480934e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 30,
+          "alt_depth": 30,
+          "posterior": {
+            "AA": 9.95686201328359e-06,
+            "Aa": 0.9999883836609846,
+            "aa": 1.6594770022139298e-06
+          },
+          "p_loh": 2.2265582988480934e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548199",
+      "n_measured": 105198,
+      "confusion_gt_x_map": {
+        "het->het": 89524,
+        "het->hom_alt": 118,
+        "het->hom_ref": 2504,
+        "hom_alt->het": 848,
+        "hom_alt->hom_alt": 12200,
+        "hom_alt->hom_ref": 4
+      },
+      "gt_vs_map_disagreements": 3474,
+      "uncertain_het_gt": 4660,
+      "uncertain_hom_gt": 1077,
+      "panel_variants": 237,
+      "panel_het_with_partner": 103,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 192.9683980680177,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 37,
+          "posterior": {
+            "AA": 4.997407149552625e-07,
+            "Aa": 0.9999667851188313,
+            "aa": 3.27151404537006e-05
+          },
+          "p_loh": 2.2265582988475874e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 28,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 1.6722103805955703e-06,
+            "Aa": 0.9999897965362922,
+            "aa": 8.531253327273013e-06
+          },
+          "p_loh": 2.2265582988475874e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 4.101929819374109e-06,
+            "Aa": 0.9999897017425567,
+            "aa": 6.196327623851724e-06
+          },
+          "p_loh": 2.2265582988475874e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548200",
+      "n_measured": 105030,
+      "confusion_gt_x_map": {
+        "het->het": 89331,
+        "het->hom_alt": 143,
+        "het->hom_ref": 2471,
+        "hom_alt->het": 886,
+        "hom_alt->hom_alt": 12194,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 3505,
+      "uncertain_het_gt": 4553,
+      "uncertain_hom_gt": 1047,
+      "panel_variants": 238,
+      "panel_het_with_partner": 103,
+      "invisible_unbuffered_candidates": 69,
+      "panel_expected_unbuffered": 194.0551238075808,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 35,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 0.0001866605259105707,
+            "Aa": 0.9998132344592414,
+            "aa": 1.0501484793944104e-07
+          },
+          "p_loh": 2.966283578692934e-63
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 33,
+          "alt_depth": 33,
+          "posterior": {
+            "AA": 8.344056809477217e-06,
+            "Aa": 0.9999902652670556,
+            "aa": 1.3906761349128679e-06
+          },
+          "p_loh": 2.966283578692934e-63
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 32,
+          "alt_depth": 26,
+          "posterior": {
+            "AA": 5.166594907086274e-05,
+            "Aa": 0.9999479576378126,
+            "aa": 3.7641311653199307e-07
+          },
+          "p_loh": 2.966283578692934e-63
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548201",
+      "n_measured": 104213,
+      "confusion_gt_x_map": {
+        "het->het": 88296,
+        "het->hom_alt": 151,
+        "het->hom_ref": 2749,
+        "hom_alt->het": 855,
+        "hom_alt->hom_alt": 12157,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 3760,
+      "uncertain_het_gt": 4999,
+      "uncertain_hom_gt": 1054,
+      "panel_variants": 239,
+      "panel_het_with_partner": 106,
+      "invisible_unbuffered_candidates": 73,
+      "panel_expected_unbuffered": 195.92467601049,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 33,
+          "alt_depth": 37,
+          "posterior": {
+            "AA": 3.0824976063988345e-06,
+            "Aa": 0.9999938331284223,
+            "aa": 3.0843739712678244e-06
+          },
+          "p_loh": 2.2265582988480934e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 37,
+          "posterior": {
+            "AA": 6.836619987973161e-06,
+            "Aa": 0.9999920239433473,
+            "aa": 1.1394366646621941e-06
+          },
+          "p_loh": 2.2265582988480934e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 1.8366650622193518e-05,
+            "Aa": 0.9999799114758819,
+            "aa": 1.7218734958306188e-06
+          },
+          "p_loh": 2.2265582988480934e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548205",
+      "n_measured": 104109,
+      "confusion_gt_x_map": {
+        "het->het": 88028,
+        "het->hom_alt": 153,
+        "het->hom_ref": 2800,
+        "hom_alt->het": 901,
+        "hom_alt->hom_alt": 12221,
+        "hom_alt->hom_ref": 6
+      },
+      "gt_vs_map_disagreements": 3860,
+      "uncertain_het_gt": 5043,
+      "uncertain_hom_gt": 1114,
+      "panel_variants": 238,
+      "panel_het_with_partner": 103,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 193.96434055734633,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 27,
+          "posterior": {
+            "AA": 5.6943857839602575e-05,
+            "Aa": 0.9999427726756983,
+            "aa": 2.8346646199839526e-07
+          },
+          "p_loh": 2.089130104491189e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 39,
+          "alt_depth": 31,
+          "posterior": {
+            "AA": 4.61594450751487e-05,
+            "Aa": 0.999953628796392,
+            "aa": 2.1175853280508894e-07
+          },
+          "p_loh": 2.089130104491189e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 0.00019625882127980045,
+            "Aa": 0.9998036579021883,
+            "aa": 8.327653182259638e-08
+          },
+          "p_loh": 2.089130104491189e-62
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548207",
+      "n_measured": 103948,
+      "confusion_gt_x_map": {
+        "het->het": 87842,
+        "het->hom_alt": 143,
+        "het->hom_ref": 2890,
+        "hom_alt->het": 854,
+        "hom_alt->hom_alt": 12213,
+        "hom_alt->hom_ref": 6
+      },
+      "gt_vs_map_disagreements": 3893,
+      "uncertain_het_gt": 5175,
+      "uncertain_hom_gt": 1088,
+      "panel_variants": 235,
+      "panel_het_with_partner": 101,
+      "invisible_unbuffered_candidates": 69,
+      "panel_expected_unbuffered": 193.84897067869932,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 32,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 0.00010081245358968981,
+            "Aa": 0.9998989592819475,
+            "aa": 2.2826446286817634e-07
+          },
+          "p_loh": 2.2265582988496123e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 24,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 1.1138513342234476e-05,
+            "Aa": 0.9999855015218893,
+            "aa": 3.35996476852528e-06
+          },
+          "p_loh": 2.2265582988496123e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 33,
+          "alt_depth": 38,
+          "posterior": {
+            "AA": 2.4397640619824e-06,
+            "Aa": 0.9999938327371827,
+            "aa": 3.7274987553075608e-06
+          },
+          "p_loh": 2.2265582988496123e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548209",
+      "n_measured": 103930,
+      "confusion_gt_x_map": {
+        "het->het": 87980,
+        "het->hom_alt": 133,
+        "het->hom_ref": 2753,
+        "hom_alt->het": 893,
+        "hom_alt->hom_alt": 12170,
+        "hom_alt->hom_ref": 1
+      },
+      "gt_vs_map_disagreements": 3780,
+      "uncertain_het_gt": 4846,
+      "uncertain_hom_gt": 1231,
+      "panel_variants": 237,
+      "panel_het_with_partner": 106,
+      "invisible_unbuffered_candidates": 72,
+      "panel_expected_unbuffered": 193.52276233519734,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 32,
+          "posterior": {
+            "AA": 1.7645040963915211e-06,
+            "Aa": 0.9999862753271781,
+            "aa": 1.1960168725390415e-05
+          },
+          "p_loh": 2.226558298845056e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 27,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 1.3220430677075432e-06,
+            "Aa": 0.9999870729748224,
+            "aa": 1.160498210995643e-05
+          },
+          "p_loh": 2.226558298845056e-65
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 30,
+          "alt_depth": 27,
+          "posterior": {
+            "AA": 2.4376180035028462e-05,
+            "Aa": 0.9999747902890913,
+            "aa": 8.335308735859329e-07
+          },
+          "p_loh": 2.226558298845056e-65
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548320",
+      "n_measured": 103238,
+      "confusion_gt_x_map": {
+        "het->het": 87821,
+        "het->hom_alt": 130,
+        "het->hom_ref": 2309,
+        "hom_alt->het": 914,
+        "hom_alt->hom_alt": 12063,
+        "hom_alt->hom_ref": 1
+      },
+      "gt_vs_map_disagreements": 3354,
+      "uncertain_het_gt": 5230,
+      "uncertain_hom_gt": 1195,
+      "panel_variants": 239,
+      "panel_het_with_partner": 105,
+      "invisible_unbuffered_candidates": 70,
+      "panel_expected_unbuffered": 194.128056928976,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 17,
+          "posterior": {
+            "AA": 0.001319902941220103,
+            "Aa": 0.9986800559182523,
+            "aa": 4.1140527642989264e-08
+          },
+          "p_loh": 1.044565052246107e-60
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 27,
+          "alt_depth": 22,
+          "posterior": {
+            "AA": 6.730676154093159e-05,
+            "Aa": 0.9999321190850488,
+            "aa": 5.741534103194641e-07
+          },
+          "p_loh": 1.044565052246107e-60
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 15,
+          "alt_depth": 16,
+          "posterior": {
+            "AA": 2.9225260952747867e-05,
+            "Aa": 0.9999596229947364,
+            "aa": 1.1151744310916976e-05
+          },
+          "p_loh": 1.044565052246107e-60
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1548333",
+      "n_measured": 104935,
+      "confusion_gt_x_map": {
+        "het->het": 89252,
+        "het->hom_alt": 146,
+        "het->hom_ref": 2440,
+        "hom_alt->het": 857,
+        "hom_alt->hom_alt": 12237,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3446,
+      "uncertain_het_gt": 4566,
+      "uncertain_hom_gt": 1116,
+      "panel_variants": 240,
+      "panel_het_with_partner": 102,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 196.6672479594673,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 24,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 1.1138513342234476e-05,
+            "Aa": 0.9999855015218893,
+            "aa": 3.35996476852528e-06
+          },
+          "p_loh": 5.5663957471155706e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 32,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 7.175682674624599e-05,
+            "Aa": 0.9999279491063906,
+            "aa": 2.940668630205827e-07
+          },
+          "p_loh": 5.5663957471155706e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 17,
+          "alt_depth": 32,
+          "posterior": {
+            "AA": 1.8803854090501318e-07,
+            "Aa": 0.9997269609114968,
+            "aa": 0.0002728510499623549
+          },
+          "p_loh": 5.5663957471155706e-62
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1553997",
+      "n_measured": 102402,
+      "confusion_gt_x_map": {
+        "het->het": 85754,
+        "het->hom_alt": 174,
+        "het->hom_ref": 3194,
+        "hom_alt->het": 928,
+        "hom_alt->hom_alt": 12347,
+        "hom_alt->hom_ref": 5
+      },
+      "gt_vs_map_disagreements": 4301,
+      "uncertain_het_gt": 6721,
+      "uncertain_hom_gt": 1118,
+      "panel_variants": 239,
+      "panel_het_with_partner": 102,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 194.1109848937678,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 18,
+          "posterior": {
+            "AA": 0.000266924404133699,
+            "Aa": 0.9997328254952231,
+            "aa": 2.501006432958909e-07
+          },
+          "p_loh": 3.9203685757989225e-61
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 23,
+          "alt_depth": 23,
+          "posterior": {
+            "AA": 1.7162656362870084e-05,
+            "Aa": 0.99997997690091,
+            "aa": 2.860442727145092e-06
+          },
+          "p_loh": 3.9203685757989225e-61
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 35,
+          "alt_depth": 21,
+          "posterior": {
+            "AA": 0.000559421757700091,
+            "Aa": 0.9994405311625462,
+            "aa": 4.707975374978921e-08
+          },
+          "p_loh": 3.9203685757989225e-61
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554081",
+      "n_measured": 102960,
+      "confusion_gt_x_map": {
+        "het->het": 86930,
+        "het->hom_alt": 113,
+        "het->hom_ref": 2718,
+        "hom_alt->het": 898,
+        "hom_alt->hom_alt": 12298,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3732,
+      "uncertain_het_gt": 4972,
+      "uncertain_hom_gt": 1152,
+      "panel_variants": 236,
+      "panel_het_with_partner": 101,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 193.2212698228612,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 37,
+          "alt_depth": 28,
+          "posterior": {
+            "AA": 7.561013595390333e-05,
+            "Aa": 0.9999242183135132,
+            "aa": 1.7155053301455867e-07
+          },
+          "p_loh": 5.5663957471143045e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 44,
+          "alt_depth": 37,
+          "posterior": {
+            "AA": 2.397100265058736e-05,
+            "Aa": 0.9999757823136778,
+            "aa": 2.466836717063846e-07
+          },
+          "p_loh": 5.5663957471143045e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 2.0159637056455126e-05,
+            "Aa": 0.9999779839580091,
+            "aa": 1.8564049344225261e-06
+          },
+          "p_loh": 5.5663957471143045e-62
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554082",
+      "n_measured": 103203,
+      "confusion_gt_x_map": {
+        "het->het": 86932,
+        "het->hom_alt": 152,
+        "het->hom_ref": 2848,
+        "hom_alt->het": 905,
+        "hom_alt->hom_alt": 12364,
+        "hom_alt->hom_ref": 2
+      },
+      "gt_vs_map_disagreements": 3907,
+      "uncertain_het_gt": 5019,
+      "uncertain_hom_gt": 1173,
+      "panel_variants": 239,
+      "panel_het_with_partner": 102,
+      "invisible_unbuffered_candidates": 68,
+      "panel_expected_unbuffered": 194.87198695674326,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 41,
+          "posterior": {
+            "AA": 1.5334912786274847e-06,
+            "Aa": 0.9999934927351044,
+            "aa": 4.973773616881935e-06
+          },
+          "p_loh": 1.1132791494240867e-63
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 17,
+          "alt_depth": 26,
+          "posterior": {
+            "AA": 1.1012026260638203e-06,
+            "Aa": 0.9999290502172087,
+            "aa": 6.984858016524743e-05
+          },
+          "p_loh": 1.1132791494240867e-63
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 33,
+          "posterior": {
+            "AA": 1.0245709334085646e-05,
+            "Aa": 0.9999886805610262,
+            "aa": 1.0737296398095122e-06
+          },
+          "p_loh": 1.1132791494240867e-63
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554083",
+      "n_measured": 102463,
+      "confusion_gt_x_map": {
+        "het->het": 86240,
+        "het->hom_alt": 142,
+        "het->hom_ref": 2708,
+        "hom_alt->het": 870,
+        "hom_alt->hom_alt": 12501,
+        "hom_alt->hom_ref": 2
+      },
+      "gt_vs_map_disagreements": 3722,
+      "uncertain_het_gt": 4865,
+      "uncertain_hom_gt": 1165,
+      "panel_variants": 241,
+      "panel_het_with_partner": 104,
+      "invisible_unbuffered_candidates": 70,
+      "panel_expected_unbuffered": 195.41691820865617,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 27,
+          "alt_depth": 27,
+          "posterior": {
+            "AA": 1.2244096662963161e-05,
+            "Aa": 0.99998571522056,
+            "aa": 2.040682777160524e-06
+          },
+          "p_loh": 5.566395747113039e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 33,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 2.5300419589746237e-05,
+            "Aa": 0.999974115417342,
+            "aa": 5.841630681909802e-07
+          },
+          "p_loh": 5.566395747113039e-62
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 41,
+          "posterior": {
+            "AA": 8.172467351485173e-07,
+            "Aa": 0.9999881410329238,
+            "aa": 1.1041720340959062e-05
+          },
+          "p_loh": 5.566395747113039e-62
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554088",
+      "n_measured": 103407,
+      "confusion_gt_x_map": {
+        "het->het": 87398,
+        "het->hom_alt": 135,
+        "het->hom_ref": 2421,
+        "hom_alt->het": 878,
+        "hom_alt->hom_alt": 12572,
+        "hom_alt->hom_ref": 3
+      },
+      "gt_vs_map_disagreements": 3437,
+      "uncertain_het_gt": 4468,
+      "uncertain_hom_gt": 1176,
+      "panel_variants": 240,
+      "panel_het_with_partner": 104,
+      "invisible_unbuffered_candidates": 70,
+      "panel_expected_unbuffered": 195.61575840605312,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 1.6556594607826398e-05,
+            "Aa": 0.9999824421142036,
+            "aa": 1.0012911885908316e-06
+          },
+          "p_loh": 8.356520417966056e-66
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 31,
+          "alt_depth": 35,
+          "posterior": {
+            "AA": 3.2768852641039164e-06,
+            "Aa": 0.9999931442523459,
+            "aa": 3.578862390042167e-06
+          },
+          "p_loh": 8.356520417966056e-66
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 318065,
+          "substitution": "S14N",
+          "gt": "0/1",
+          "ref_depth": 34,
+          "alt_depth": 29,
+          "posterior": {
+            "AA": 3.106638673161931e-05,
+            "Aa": 0.9999684825875795,
+            "aa": 4.5102568876295176e-07
+          },
+          "p_loh": 8.356520417966056e-66
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554174",
+      "n_measured": 155554,
+      "confusion_gt_x_map": {
+        "het->het": 83970,
+        "het->hom_alt": 761,
+        "het->hom_ref": 2723,
+        "hom_alt->het": 3884,
+        "hom_alt->hom_alt": 64205,
+        "hom_alt->hom_ref": 11
+      },
+      "gt_vs_map_disagreements": 7379,
+      "uncertain_het_gt": 5737,
+      "uncertain_hom_gt": 4717,
+      "panel_variants": 313,
+      "panel_het_with_partner": 200,
+      "invisible_unbuffered_candidates": 168,
+      "panel_expected_unbuffered": 256.6498841627962,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 50,
+          "posterior": {
+            "AA": 1.5920311787715227e-18,
+            "Aa": 1.0516519509939072e-06,
+            "aa": 0.9999989483480491
+          },
+          "p_loh": 0.0023132893777594995
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 49,
+          "posterior": {
+            "AA": 2.226254592812013e-18,
+            "Aa": 1.2263329082976632e-06,
+            "aa": 0.9999987736670917
+          },
+          "p_loh": 0.0023132893777594995
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554177",
+      "n_measured": 150242,
+      "confusion_gt_x_map": {
+        "het->het": 74405,
+        "het->hom_alt": 919,
+        "het->hom_ref": 2564,
+        "hom_alt->het": 4193,
+        "hom_alt->hom_alt": 68141,
+        "hom_alt->hom_ref": 20
+      },
+      "gt_vs_map_disagreements": 7696,
+      "uncertain_het_gt": 5897,
+      "uncertain_hom_gt": 4839,
+      "panel_variants": 310,
+      "panel_het_with_partner": 203,
+      "invisible_unbuffered_candidates": 181,
+      "panel_expected_unbuffered": 256.8689567207354,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 36,
+          "posterior": {
+            "AA": 3.2608173809821285e-16,
+            "Aa": 1.1687252554148086e-05,
+            "aa": 0.9999883127474455
+          },
+          "p_loh": 2.073644007415955e-14
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 37,
+          "posterior": {
+            "AA": 2.1154450086775386e-16,
+            "Aa": 9.634672419332127e-06,
+            "aa": 0.9999903653275805
+          },
+          "p_loh": 2.073644007415955e-14
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554178",
+      "n_measured": 155786,
+      "confusion_gt_x_map": {
+        "het->het": 83456,
+        "het->hom_alt": 760,
+        "het->hom_ref": 2817,
+        "hom_alt->het": 3896,
+        "hom_alt->hom_alt": 64837,
+        "hom_alt->hom_ref": 20
+      },
+      "gt_vs_map_disagreements": 7493,
+      "uncertain_het_gt": 5612,
+      "uncertain_hom_gt": 4534,
+      "panel_variants": 315,
+      "panel_het_with_partner": 196,
+      "invisible_unbuffered_candidates": 169,
+      "panel_expected_unbuffered": 260.79825236919595,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.70648324769917e-21,
+            "Aa": 8.315368530837718e-08,
+            "aa": 0.9999999168463147
+          },
+          "p_loh": 1.854922440260447e-08
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 58,
+          "posterior": {
+            "AA": 1.3165747257243e-19,
+            "Aa": 3.331692014401439e-07,
+            "aa": 0.9999996668307987
+          },
+          "p_loh": 1.854922440260447e-08
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554184",
+      "n_measured": 165102,
+      "confusion_gt_x_map": {
+        "het->het": 101151,
+        "het->hom_alt": 916,
+        "het->hom_ref": 2629,
+        "hom_alt->het": 3326,
+        "hom_alt->hom_alt": 57060,
+        "hom_alt->hom_ref": 20
+      },
+      "gt_vs_map_disagreements": 6891,
+      "uncertain_het_gt": 5783,
+      "uncertain_hom_gt": 3795,
+      "panel_variants": 299,
+      "panel_het_with_partner": 224,
+      "invisible_unbuffered_candidates": 214,
+      "panel_expected_unbuffered": 248.85754536151018,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 58,
+          "posterior": {
+            "AA": 1.3165747257243e-19,
+            "Aa": 3.331692014401439e-07,
+            "aa": 0.9999996668307987
+          },
+          "p_loh": 8.326433891537313e-77
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 69,
+          "posterior": {
+            "AA": 6.70648324769917e-21,
+            "Aa": 8.315368530837718e-08,
+            "aa": 0.9999999168463147
+          },
+          "p_loh": 8.326433891537313e-77
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554287",
+      "n_measured": 162194,
+      "confusion_gt_x_map": {
+        "het->het": 94210,
+        "het->hom_alt": 895,
+        "het->hom_ref": 2655,
+        "hom_alt->het": 3677,
+        "hom_alt->hom_alt": 60732,
+        "hom_alt->hom_ref": 25
+      },
+      "gt_vs_map_disagreements": 7252,
+      "uncertain_het_gt": 5886,
+      "uncertain_hom_gt": 4218,
+      "panel_variants": 322,
+      "panel_het_with_partner": 232,
+      "invisible_unbuffered_candidates": 217,
+      "panel_expected_unbuffered": 267.52470354238017,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 71,
+          "posterior": {
+            "AA": 4.085533310007373e-21,
+            "Aa": 6.590362219025006e-08,
+            "aa": 0.9999999340963778
+          },
+          "p_loh": 0.9999999999072315
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 67,
+          "posterior": {
+            "AA": 1.1152068484499163e-20,
+            "Aa": 1.0551407720818613e-07,
+            "aa": 0.9999998944859227
+          },
+          "p_loh": 0.9999999999072315
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554289",
+      "n_measured": 161114,
+      "confusion_gt_x_map": {
+        "het->het": 93961,
+        "het->hom_alt": 886,
+        "het->hom_ref": 2638,
+        "hom_alt->het": 3489,
+        "hom_alt->hom_alt": 60129,
+        "hom_alt->hom_ref": 11
+      },
+      "gt_vs_map_disagreements": 7024,
+      "uncertain_het_gt": 5582,
+      "uncertain_hom_gt": 4164,
+      "panel_variants": 247,
+      "panel_het_with_partner": 150,
+      "invisible_unbuffered_candidates": 112,
+      "panel_expected_unbuffered": 192.2707241572072,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 95,
+          "posterior": {
+            "AA": 2.4075856395337162e-23,
+            "Aa": 5.806608704107374e-09,
+            "aa": 0.9999999941933913
+          },
+          "p_loh": 2.8950116914932326e-85
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 89,
+          "posterior": {
+            "AA": 7.699844189005537e-23,
+            "Aa": 1.0096234191705223e-08,
+            "aa": 0.9999999899037658
+          },
+          "p_loh": 2.8950116914932326e-85
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554292",
+      "n_measured": 160209,
+      "confusion_gt_x_map": {
+        "het->het": 91785,
+        "het->hom_alt": 847,
+        "het->hom_ref": 2584,
+        "hom_alt->het": 3614,
+        "hom_alt->hom_alt": 61365,
+        "hom_alt->hom_ref": 14
+      },
+      "gt_vs_map_disagreements": 7059,
+      "uncertain_het_gt": 5641,
+      "uncertain_hom_gt": 4245,
+      "panel_variants": 290,
+      "panel_het_with_partner": 203,
+      "invisible_unbuffered_candidates": 190,
+      "panel_expected_unbuffered": 241.6070748583031,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 64,
+          "posterior": {
+            "AA": 2.4538157677700884e-20,
+            "Aa": 1.525214649652774e-07,
+            "aa": 0.999999847478535
+          },
+          "p_loh": 5.416611319329643e-88
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 53,
+          "posterior": {
+            "AA": 6.019810082589723e-19,
+            "Aa": 6.725612581429109e-07,
+            "aa": 0.9999993274387418
+          },
+          "p_loh": 5.416611319329643e-88
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554296",
+      "n_measured": 164872,
+      "confusion_gt_x_map": {
+        "het->het": 98233,
+        "het->hom_alt": 937,
+        "het->hom_ref": 2917,
+        "hom_alt->het": 3501,
+        "hom_alt->hom_alt": 59266,
+        "hom_alt->hom_ref": 18
+      },
+      "gt_vs_map_disagreements": 7373,
+      "uncertain_het_gt": 6172,
+      "uncertain_hom_gt": 4075,
+      "panel_variants": 326,
+      "panel_het_with_partner": 243,
+      "invisible_unbuffered_candidates": 224,
+      "panel_expected_unbuffered": 268.08676361159263,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 53,
+          "posterior": {
+            "AA": 6.019810082589723e-19,
+            "Aa": 6.725612581429109e-07,
+            "aa": 0.9999993274387418
+          },
+          "p_loh": 0.9999999999665761
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 53,
+          "posterior": {
+            "AA": 6.019810082589723e-19,
+            "Aa": 6.725612581429109e-07,
+            "aa": 0.9999993274387418
+          },
+          "p_loh": 0.9999999999665761
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554297",
+      "n_measured": 157204,
+      "confusion_gt_x_map": {
+        "het->het": 86782,
+        "het->hom_alt": 763,
+        "het->hom_ref": 2786,
+        "hom_alt->het": 3835,
+        "hom_alt->hom_alt": 63023,
+        "hom_alt->hom_ref": 15
+      },
+      "gt_vs_map_disagreements": 7399,
+      "uncertain_het_gt": 6181,
+      "uncertain_hom_gt": 4403,
+      "panel_variants": 294,
+      "panel_het_with_partner": 179,
+      "invisible_unbuffered_candidates": 157,
+      "panel_expected_unbuffered": 241.3759621260688,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 2.384204751760591e-19,
+            "Aa": 4.3860794019237693e-07,
+            "aa": 0.9999995613920599
+          },
+          "p_loh": 5.431266381466716e-124
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 68,
+          "posterior": {
+            "AA": 8.633859574723596e-21,
+            "Aa": 9.360119863844477e-08,
+            "aa": 0.9999999063988013
+          },
+          "p_loh": 5.431266381466716e-124
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317494,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 25,
+          "alt_depth": 25,
+          "posterior": {
+            "AA": 1.4348993840273027e-05,
+            "Aa": 0.9999832595071864,
+            "aa": 2.3914989733789027e-06
+          },
+          "p_loh": 5.431266381466716e-124
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554300",
+      "n_measured": 154447,
+      "confusion_gt_x_map": {
+        "het->het": 81925,
+        "het->hom_alt": 708,
+        "het->hom_ref": 2659,
+        "hom_alt->het": 3932,
+        "hom_alt->hom_alt": 65209,
+        "hom_alt->hom_ref": 14
+      },
+      "gt_vs_map_disagreements": 7313,
+      "uncertain_het_gt": 5440,
+      "uncertain_hom_gt": 4577,
+      "panel_variants": 237,
+      "panel_het_with_partner": 90,
+      "invisible_unbuffered_candidates": 52,
+      "panel_expected_unbuffered": 191.89863720342856,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 45,
+          "posterior": {
+            "AA": 9.04923693733064e-18,
+            "Aa": 2.3257412473280705e-06,
+            "aa": 0.9999976742587527
+          },
+          "p_loh": 2.2970228418284458e-130
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 60,
+          "posterior": {
+            "AA": 7.39919417491586e-20,
+            "Aa": 2.549864313309639e-07,
+            "aa": 0.9999997450135687
+          },
+          "p_loh": 2.2970228418284458e-130
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317494,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 26,
+          "alt_depth": 28,
+          "posterior": {
+            "AA": 7.075099356900782e-06,
+            "Aa": 0.9999893782171924,
+            "aa": 3.5466834506331166e-06
+          },
+          "p_loh": 2.2970228418284458e-130
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554302",
+      "n_measured": 145125,
+      "confusion_gt_x_map": {
+        "het->het": 68342,
+        "het->hom_alt": 689,
+        "het->hom_ref": 2270,
+        "hom_alt->het": 4329,
+        "hom_alt->hom_alt": 69465,
+        "hom_alt->hom_ref": 30
+      },
+      "gt_vs_map_disagreements": 7318,
+      "uncertain_het_gt": 4915,
+      "uncertain_hom_gt": 4676,
+      "panel_variants": 236,
+      "panel_het_with_partner": 86,
+      "invisible_unbuffered_candidates": 51,
+      "panel_expected_unbuffered": 194.0248267415788,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 70,
+          "posterior": {
+            "AA": 5.226223479725762e-21,
+            "Aa": 7.397681531132184e-08,
+            "aa": 0.9999999260231845
+          },
+          "p_loh": 0.00366296638563781
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 75,
+          "posterior": {
+            "AA": 1.5721775820338353e-21,
+            "Aa": 4.2061639869542964e-08,
+            "aa": 0.99999995793836
+          },
+          "p_loh": 0.00366296638563781
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317494,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 58,
+          "posterior": {
+            "AA": 1.3165747257243e-19,
+            "Aa": 3.331692014401439e-07,
+            "aa": 0.9999996668307987
+          },
+          "p_loh": 0.00366296638563781
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554304",
+      "n_measured": 181433,
+      "confusion_gt_x_map": {
+        "het->het": 145736,
+        "het->hom_alt": 8352,
+        "het->hom_ref": 13257,
+        "hom_alt->het": 991,
+        "hom_alt->hom_alt": 13090,
+        "hom_alt->hom_ref": 7
+      },
+      "gt_vs_map_disagreements": 22607,
+      "uncertain_het_gt": 28422,
+      "uncertain_hom_gt": 1212,
+      "panel_variants": 344,
+      "panel_het_with_partner": 314,
+      "invisible_unbuffered_candidates": 233,
+      "panel_expected_unbuffered": 238.40582402532598,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "0/1",
+          "ref_depth": 11,
+          "alt_depth": 59,
+          "posterior": {
+            "AA": 6.096846911852441e-11,
+            "Aa": 0.6063391143928544,
+            "aa": 0.3936608855461772
+          },
+          "p_loh": 3.4069312805312325e-94
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 16,
+          "alt_depth": 54,
+          "posterior": {
+            "AA": 1.3059117660207816e-09,
+            "Aa": 0.9805512075299397,
+            "aa": 0.019448791164148556
+          },
+          "p_loh": 3.4069312805312325e-94
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554307",
+      "n_measured": 153833,
+      "confusion_gt_x_map": {
+        "het->het": 80137,
+        "het->hom_alt": 765,
+        "het->hom_ref": 2375,
+        "hom_alt->het": 4136,
+        "hom_alt->hom_alt": 66390,
+        "hom_alt->hom_ref": 30
+      },
+      "gt_vs_map_disagreements": 7306,
+      "uncertain_het_gt": 5356,
+      "uncertain_hom_gt": 4502,
+      "panel_variants": 274,
+      "panel_het_with_partner": 141,
+      "invisible_unbuffered_candidates": 129,
+      "panel_expected_unbuffered": 231.01137728841468,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 58,
+          "posterior": {
+            "AA": 1.3165747257243e-19,
+            "Aa": 3.331692014401439e-07,
+            "aa": 0.9999996668307987
+          },
+          "p_loh": 1.6704073640112546e-115
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 57,
+          "posterior": {
+            "AA": 1.7677086365063949e-19,
+            "Aa": 3.81901394383178e-07,
+            "aa": 0.9999996180986057
+          },
+          "p_loh": 1.6704073640112546e-115
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317494,
+          "substitution": null,
+          "gt": "0/1",
+          "ref_depth": 21,
+          "alt_depth": 28,
+          "posterior": {
+            "AA": 1.9242768015508234e-06,
+            "Aa": 0.9999773267294009,
+            "aa": 2.0748993797528606e-05
+          },
+          "p_loh": 1.6704073640112546e-115
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554308",
+      "n_measured": 149365,
+      "confusion_gt_x_map": {
+        "het->het": 67986,
+        "het->hom_alt": 758,
+        "het->hom_ref": 2769,
+        "hom_alt->het": 4212,
+        "hom_alt->hom_alt": 73627,
+        "hom_alt->hom_ref": 13
+      },
+      "gt_vs_map_disagreements": 7752,
+      "uncertain_het_gt": 6556,
+      "uncertain_hom_gt": 5078,
+      "panel_variants": 222,
+      "panel_het_with_partner": 68,
+      "invisible_unbuffered_candidates": 33,
+      "panel_expected_unbuffered": 181.7178095548952,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 68,
+          "posterior": {
+            "AA": 8.633859574723596e-21,
+            "Aa": 9.360119863844477e-08,
+            "aa": 0.9999999063988013
+          },
+          "p_loh": 6.122289290210961e-99
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 53,
+          "posterior": {
+            "AA": 6.019810082589723e-19,
+            "Aa": 6.725612581429109e-07,
+            "aa": 0.9999993274387418
+          },
+          "p_loh": 6.122289290210961e-99
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR1554310",
+      "n_measured": 136551,
+      "confusion_gt_x_map": {
+        "het->het": 43234,
+        "het->hom_alt": 615,
+        "het->hom_ref": 1746,
+        "hom_alt->het": 5033,
+        "hom_alt->hom_alt": 85899,
+        "hom_alt->hom_ref": 24
+      },
+      "gt_vs_map_disagreements": 7418,
+      "uncertain_het_gt": 4233,
+      "uncertain_hom_gt": 5760,
+      "panel_variants": 254,
+      "panel_het_with_partner": 126,
+      "invisible_unbuffered_candidates": 82,
+      "panel_expected_unbuffered": 198.9695976947948,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 90,
+          "posterior": {
+            "AA": 6.312739910697565e-23,
+            "Aa": 9.186830752644567e-09,
+            "aa": 0.9999999908131693
+          },
+          "p_loh": 2.2975179892905983e-102
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 85,
+          "posterior": {
+            "AA": 1.7401511313915227e-22,
+            "Aa": 1.4866328646453248e-08,
+            "aa": 0.9999999851336714
+          },
+          "p_loh": 2.2975179892905983e-102
+        }
+      ],
+      "fungar_loci": []
+    },
+    {
+      "isolate": "SRR33436583",
+      "n_measured": 167750,
+      "confusion_gt_x_map": {
+        "het->het": 101393,
+        "het->hom_alt": 1303,
+        "het->hom_ref": 3260,
+        "hom_alt->het": 2456,
+        "hom_alt->hom_alt": 59305,
+        "hom_alt->hom_ref": 33
+      },
+      "gt_vs_map_disagreements": 7052,
+      "uncertain_het_gt": 6608,
+      "uncertain_hom_gt": 3200,
+      "panel_variants": 366,
+      "panel_het_with_partner": 295,
+      "invisible_unbuffered_candidates": 221,
+      "panel_expected_unbuffered": 255.8790774215047,
+      "erg251": [
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317177,
+          "substitution": "R310Q",
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 61,
+          "posterior": {
+            "AA": 5.581848412008156e-20,
+            "Aa": 2.236723151891587e-07,
+            "aa": 0.9999997763276848
+          },
+          "p_loh": 7.355996401931293e-74
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317329,
+          "substitution": null,
+          "gt": "1/1",
+          "ref_depth": 0,
+          "alt_depth": 56,
+          "posterior": {
+            "AA": 2.384204751760591e-19,
+            "Aa": 4.3860794019237693e-07,
+            "aa": 0.9999995613920599
+          },
+          "p_loh": 7.355996401931293e-74
+        },
+        {
+          "chrom": "NC_032092.1",
+          "pos": 317671,
+          "substitution": "W145*",
+          "gt": "0/1",
+          "ref_depth": 39,
+          "alt_depth": 24,
+          "posterior": {
+            "AA": 0.000401181419949897,
+            "Aa": 0.9995987778696249,
+            "aa": 4.071042527453702e-08
+          },
+          "p_loh": 7.355996401931293e-74
+        }
+      ],
+      "fungar_loci": []
+    }
+  ]
+}
