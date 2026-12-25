@@ -5458,3 +5458,77 @@ that have already completed loss of heterozygosity: by the time an isolate is
 sequenced for being resistant, the buffered intermediate this library models is
 usually gone. That is a reportable property of the available data and a sharper
 statement than any of the four nulls on its own.
+
+## P(no wild-type copy) predicts azole MIC in *C. dubliniensis*, v1.33 — registered before the data exist
+
+*Plan SHA-256 immediately before this line was added:* `4ee435bd5aeb2830d92dad43f824ad176098c10abab85ddba1472eb351454767`
+
+**Why this is registered now.** Five endpoints (v1.18, v1.19, v1.23, v1.24 and
+the cross-sectional *C. tropicalis* arm) have died on predictor variance rather
+than on statistics, and the sweep of 6,536 public whole-genome runs across four
+*Candida* species established that no currently released cohort combines
+retained heterozygosity with phenotype variance. One deposit plausibly does:
+**PRJNA1347061**, the companion to bioRxiv 2025.10.23.684142 — 33 *C.
+dubliniensis* isolates from 12 patients, per-isolate fluconazole MICs in its
+Table 1, **16 of 33 at or above the fluconazole ECV**, and a mean of **9,124
+heterozygous SNPs per isolate** (range 918-13,361). It is embargoed; ENA returns
+zero runs and NCBI returns no items, re-checked 25 December 2026.
+
+This section exists so that when those reads release, the test is already fixed.
+Registering after seeing data is worth nothing, and this is the only remaining
+route to the prediction that does not require a wet lab or a collaborator's
+unpublished collection.
+
+**Everything below is fixed now and will not be moved after the data arrive.**
+
+### Primary endpoint
+
+Spearman correlation between P(no wild-type copy) at FungAMR-matched *ERG11*
+resistance variants and log2 fluconazole MIC, across isolates, one observation
+per isolate (the maximum P(no wild-type copy) over that isolate's matched
+variants).
+
+- **Threshold: rho >= 0.30 with a 95% CI excluding zero.** Below that, negative.
+- **Unit of independence: the patient, not the isolate.** 33 isolates come from
+  12 patients; intervals are patient-cluster bootstrapped and permutation nulls
+  permute whole patients. 33 observations are not 33 independent units.
+- **Minimum evaluable cohort: 20 isolates with an ERG11 call and an MIC, from at
+  least 8 patients, with at least 5 isolates carrying P(no wild-type copy) < 0.95.**
+  The last floor is the one v1.24 failed; it is set to the same value for the
+  same reason and is the floor this cohort was chosen to clear.
+
+### Secondary, reported separately and not pooled
+
+1. Does P(no wild-type copy) add to a presence-only baseline? Nested model
+   comparison, presence indicator against presence plus P(no wild-type copy),
+   with the **pre-committed margin of 0.05** in held-out log-loss. This is the
+   "does it help" endpoint and it is the one the manuscript currently cannot
+   answer.
+2. Voriconazole as a second drug, where co-reported (11 isolates per Table 1).
+
+### Named failure modes, stated in advance
+
+- **The reported *ERG11* F126L is homozygous in Cd-8, Cd-9 and Cd-10.** If the
+  resistant tail turns out to be homozygous throughout, this cohort fails the
+  same way the previous four did, and that is a negative result, not a reason to
+  switch endpoint.
+- *C. dubliniensis* zygosity windows are not calibrated; the shipped presets are
+  *C. albicans*. **If the windows must be re-derived, that is a deviation and is
+  reported as one**, and the primary is re-run only once, under the re-derived
+  windows, with this fact stated.
+- Isolate-to-accession mapping is not published. **If it cannot be recovered
+  unambiguously from the deposit, the test is NOT RUNNABLE** and is reported as
+  such rather than run on a guessed mapping.
+
+### What is already known, disclosed
+
+The preprint's abstract, its Table 1 MICs and its heterozygosity summary have
+been read. **No sequence data, no genotype and no allele depth from this cohort
+has been seen, because none is available.** That is the cleanest registration
+state this project has had, and it is an accident of the embargo rather than a
+virtue.
+
+### Ordering
+
+v1.33 runs once, on release, before any exploratory look at the reads. No
+zygosity call is inspected beforehand.
