@@ -5053,3 +5053,22 @@ corrected version reaching them before the pusher stopped.
 **No genotype, allele depth or posterior has been inspected.** v1.24 runs once,
 on all 48, and reading the calls now would spend the registered test for nothing.
 Only QC metrics were read to establish that the data is usable.
+
+### 2026-12-25 — batches 1, 2, 8 and 9 pushed with both fixes; one isolate unaccounted
+
+All four now run the corrected notebook, verified live by pulling each kernel
+back: the reference URL descends into the accession directory and
+`harshinisuresha/calb-sc5314-reference` is attached. They cover the 24
+accessions the completed batches did not.
+
+**Reconciling the cohort exposed a gap worth recording.** Batch sizes are
+7, 6, 6, 3, 6, 5, 4, 5, 6 -- 48 in total. Batches 3 to 7 covered 24 accessions
+and produced output for 23. **SRR13587621 ran inside a batch that completed and
+produced no ERG11 calls, no coverage and no flagstat.** The batch reported
+success, so nothing flagged it; only counting accessions against outputs found
+it. Cause not yet established, and it is recorded as an open gap rather than
+rounded away. If the four now running all succeed, the cohort stands at 47 of 48
+with that one isolate outstanding.
+
+Arithmetic, stated so it can be checked: 23 with calls, 24 now running, 1
+missing, 48 in the cohort.
