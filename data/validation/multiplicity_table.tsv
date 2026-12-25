@@ -33,4 +33,5 @@ v1.25 — ERG11 allele dosage in the Indian *C. tropicalis* clone (NOT RUNNABLE)
 A learned baseline against the analytic posterior, v1.26 — registered before any model is trained	v1.26	Learned baseline vs analytic posterior (synthetic)	outside BH; synthetic methods comparison, no biological claim
 Does the caller change the posterior? v1.27 — registered before either caller is run	v1.27	Caller sensitivity of the posterior (control strain)	outside BH; methods comparison on a control strain, no biological claim
 Does a protein language model predict ERG11 azole resistance? v1.28 — registered before any sequence is scored	v1.28	ESM-2 zero-shot scoring of ERG11 substitutions	outside BH; external-database methods test, no claim about any isolate
-Amortized neural posterior over copy number, v1.29 — registered before any model is built	v1.29	Registered analysis	see plan section
+Amortized neural posterior over copy number, v1.29 — registered before any model is built	v1.29	Amortized neural posterior over copy number (synthetic)	outside BH; synthetic methods comparison, no biological claim
+Within-position discrimination at mixed ERG11 positions, v1.30 — POST HOC, registered before the stratum is scored	v1.30	Within-position discrimination at mixed ERG11 positions	outside BH; POST HOC stratum of v1.28, cannot establish what v1.28 did not

@@ -66,6 +66,8 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # joins no BH set. It is NOT a sensitivity analysis: the substring matcher
     # filed it as one, under v1.2, which would have exempted a primary test
     # from correction by accident.
+    ("v1.30", "Within-position discrimination at mixed ERG11 positions",
+     "outside BH; POST HOC stratum of v1.28, cannot establish what v1.28 did not"),
     # v1.29 is another session's registration, committed here in 83f89b8 as a
     # side effect of staging the plan file. Its entry is derived from that
     # section's own text, not invented, so the guard stops failing for both.

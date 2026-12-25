@@ -1,0 +1,13 @@
+{
+  "id": "harshinisuresha/erg11-mixed-position",
+  "title": "erg11-mixed-position",
+  "code_file": "erg11_mixed_position.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

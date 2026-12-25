@@ -4885,3 +4885,128 @@ substitutions sit at or below position 511.
 Combining predicted severity with zygosity and copy number needs a severity score
 that carries signal; this one does not carry enough to be worth combining. That
 is a real finding about where not to spend effort.
+
+## Within-position discrimination at mixed ERG11 positions, v1.30 — POST HOC, registered before the stratum is scored
+
+**This is post hoc and is labelled so everywhere it appears.** v1.28 ran once,
+returned UNINFORMATIVE, and that verdict stands unaltered. Nothing here revises
+it, and v1.28 is not re-run, re-scored, re-filtered or re-modelled. This is a
+new question that v1.28's result raised and did not answer.
+
+**Why it is a harder test and not an easier one.** v1.28 measured a
+substitution-level AUROC on a label that is nearly a position-level property:
+of 201 positions, 14 are all-resistance and 94 all-sensitivity, so 54% are
+label-pure and the position baseline reaches 0.9415 by effectively naming them.
+A model can therefore look good or bad for reasons that have nothing to do with
+discriminating between substitutions.
+
+The open question lives at the **93 mixed positions** -- 1,373 substitutions,
+42.1% of the labelled set -- where the same residue position carries both
+resistance and sensitivity labels. There, position carries **no** information by
+construction, so any discrimination has to come from which substitution was
+made. That is the question a variant effect predictor exists to answer, and
+v1.28 never isolated it.
+
+**The stratum is defined by the labels alone**, not by any ESM score, so its
+selection cannot be score-dependent. That does not make it confirmatory. It is
+post hoc, and a post hoc arm cannot establish anything v1.28 failed to.
+
+**Arm 1, zero-shot, reusing the existing scores.** The ESM-2 650M
+masked-marginal LLRs already computed on GPU for v1.28, restricted to the mixed
+stratum. No new scoring, no new model, no re-tuning -- the identical numbers,
+read on the subset where the question is open. AUROC with a 10,000-replicate
+bootstrap CI.
+
+**Arm 2, supervised, and the real test.** ESM-2 650M per-residue embeddings for
+the wild-type and mutant residue at each position, with a logistic regression on
+top, under **position-grouped cross-validation**: every substitution at a given
+position goes to the same fold, so the model can never see a position in
+training and be scored on it in test. Without that grouping any classifier would
+memorise positions and reproduce the 0.94 baseline while learning nothing.
+
+**Primary, fixed now, before either arm is computed.** Arm 2's grouped
+cross-validated AUROC on the mixed stratum. **Signal is declared only if it
+exceeds 0.60 and its bootstrap 95% CI excludes 0.50.** The margin is set against
+chance rather than against the position baseline because at mixed positions the
+position baseline *is* chance -- that is what makes the stratum the right place
+to ask.
+
+**Controls, fixed now.**
+- Arm 2 with shuffled labels inside each fold: must land at 0.50 +/- 0.03.
+- Arm 2 trained on wild-type/mutant residue identity alone, no embeddings, same
+  folds. If identity alone matches the embedding model, the embeddings added
+  nothing and the primary is reported as uninformative whatever its value --
+  the same rule that decided v1.28, applied the same way.
+- A random-position control: the same pipeline on an equal-sized sample of
+  non-mixed positions, where the answer should be easy, to confirm the harness
+  can detect signal when signal exists.
+
+**Expected outcome, stated in advance so it cannot be claimed as a surprise
+later: negative.** v1.28 showed zero-shot ESM carrying little signal on the full
+set, and the mixed stratum is strictly harder. Registering this is worthwhile
+because the question is well posed and currently unanswered, not because a
+positive is anticipated. **A second negative is the most likely result and will
+be reported as plainly as the first.**
+
+**Not evaluable** if fewer than 150 resistance labels fall in the mixed stratum;
+if any fold ends up single-class; or if embeddings cannot be obtained.
+
+**What a positive would license.** A statement that sequence context
+discriminates between substitutions at the same ERG11 position -- nothing about
+clinical use, nothing about other genes, and nothing that reopens v1.28.
+
+## The analytic posterior against the Bayes-optimal bound, v1.30 — registered before anything is run
+
+v1.29 returned NOT EVALUABLE on a guard requiring training loss to fall below
+0.60 of its starting value; it fell to 0.891. **Computing the Bayes-optimal
+cross-entropy for that task afterwards gives 2.4490, and v1.29's network reached
+2.4458 on validation. The network was not undertrained. It was at the
+information-theoretic floor, and the guard fired on a model that had extracted
+every bit of information the data contains.**
+
+This arm therefore replaces the guard, and only the guard. **The primary margin
+is unchanged at 0.02 absolute ECE with a bootstrap 95% CI excluding zero**, and
+is not relaxed, because fixing a broken instrument and loosening what counts as
+a win are different acts. v1.29's seeds are retired; this arm uses
+`20261227:bound:*`.
+
+**The guard, corrected.** The oracle cross-entropy is computable in closed form
+from the generator: the true posterior over (copy number, alt copies) given the
+counts, under the same beta-binomial the simulator uses. A run is evaluable only
+if the trained network's validation cross-entropy comes within **0.02 of that
+computed oracle**. This distinguishes "the model failed to train" from "the task
+has high irreducible entropy", which the previous criterion could not.
+
+**A third comparator, which is the real improvement.** Both the analytic
+posterior and the network are compared against the **oracle posterior** itself,
+not only against each other. That makes every outcome interpretable rather than
+only the winning one.
+
+**The prediction, stated before running and derived rather than hoped.** If the
+library's marginalised analytic posterior is correctly specified, it *is* the
+oracle on this generator, and a Bayes-optimal network is also the oracle.
+**All three should then agree to within sampling noise, and the registered
+margin should not be met.** A large gap between the analytic posterior and the
+oracle would mean the library's marginalisation is misspecified -- which is a
+finding about the library, and the one genuinely worth having here.
+
+**Primary, unchanged from v1.29.** ECE of P(no wild-type copy) on held-out rows
+with copy number unknown. Network wins only if ECE improves by at least 0.02
+absolute **and** the bootstrap 95% CI on the paired difference excludes zero.
+
+**Secondary, reported always.** ECE of the oracle posterior on the same rows, and
+the absolute ECE gap between the analytic posterior and the oracle. A gap above
+0.02 is reported as a misspecification finding regardless of how the primary
+falls.
+
+**Architecture.** Three sizes, (128,128), (256,256) and (256,256,256), selected on
+validation cross-entropy only; test scored once. Selecting on test, or widening
+the grid after seeing test, voids the arm.
+
+**Control that can void the primary.** At copy number 2 the analytic posterior is
+exact. If the network beats it there by more than the margin, the harness is
+wrong rather than the finding real.
+
+**Not evaluable** if torch is unavailable, if no architecture comes within 0.02 of
+the oracle, or if the oracle computation itself fails. No further arm follows a
+third NOT EVALUABLE: that would be the point to stop rather than to re-instrument.
