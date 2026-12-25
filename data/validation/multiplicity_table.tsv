@@ -31,3 +31,4 @@ Discordance-selected call-level cohort, v1.23 — registered before the fit	v1.2
 Allele dosage in the CHIF-NET cohort, v1.24 — registered before any read is fetched	v1.24	ERG11 allele dosage (CHIF-NET)	own family; single primary, three-part conjunctive rule
 v1.25 — ERG11 allele dosage in the Indian *C. tropicalis* clone (NOT RUNNABLE)	v1.25	ERG11 allele dosage (Indian C. tropicalis)	not runnable; no test run
 A learned baseline against the analytic posterior, v1.26 — registered before any model is trained	v1.26	Learned baseline vs analytic posterior (synthetic)	outside BH; synthetic methods comparison, no biological claim
+Does the caller change the posterior? v1.27 — registered before either caller is run	v1.27	Caller sensitivity of the posterior (control strain)	outside BH; methods comparison on a control strain, no biological claim
