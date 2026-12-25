@@ -28,6 +28,18 @@ its first release.
   `copy_numbers=(2,)` with the three-state priors the two agree to 1e-12, so
   this is a generalisation and not a second model.
 
+  Calibrated after wiring, which qualified the capability rather than
+  confirming it (`examples/calibrate_supplied_copy_number.py`, 2,000 reps per
+  cell). Supplying copy number instead of inferring it recovers the exact
+  dosage label at four copies (0.818-0.857 overdispersed against 0.434
+  inferred) but not at eight (0.564 at depth 400, against 0.990
+  well-specified: a dispersion limit more reads do not fix). The binary is
+  asymmetric: a retained wild-type copy is called at 0.995-1.000, while the
+  all-mutant state -- the unbuffered call -- reaches only 0.771 to 0.869 at
+  eight copies and dips non-monotonically with depth. The error is in the
+  cautious direction, but `P(no wild-type copy)` should be read above four
+  copies as evidence a wild-type copy remains and not as evidence none does.
+
   Partner variants clear only the mass with exactly one wild-type copy
   remaining: a partner occupies one copy and cannot clear the three wild-type
   copies of a `1/4` state. Subclonal mass describes a population mixture

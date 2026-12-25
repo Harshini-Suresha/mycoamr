@@ -194,8 +194,9 @@ support the buffering association.
 | FunResDB | web resource | — | — | — | — | — |
 
 "Calibrated posterior" refers to the diploid zygosity posterior
-(ECE 0.006); the extended dosage-fraction states are calibrated separately
-and are reliable at two copies but not above, which Methods quantifies.
+(ECE 0.006); the extended dosage-fraction states are calibrated separately,
+and their reliability depends on whether copy number is inferred or supplied
+and on which question is asked of them, which Methods and Results quantify.
 Retained-output capabilities as documented in `notes/prior-art-search.md`
 and the local comparisons (Results); Pathogenwatch and FunResDB entries summarise
 Gador-Whyte et al. 2026; the TheiaEuk and MycoSNP-NF rows are read from the
@@ -249,7 +250,13 @@ likelihood prefers the correct state and the prior, 0.0632 against 0.0316
 with concentration 20 broad enough for the two to overlap, overturns it.
 Copy number therefore belongs to depth-based inference and is taken as the
 `ploidy` input, not read off a dosage label; callers with a known ploidy
-should supply it. LOH is inferred with a two-state Poisson HMM
+should supply it. Supplying it is a different measurement, reported in Results
+(Amplified loci): it recovers most of the exact label at four copies and leaves
+the label unreliable at eight, and it splits the binary the library reports
+into a near-perfect call that a wild-type copy remains and a substantially
+weaker call that none does. `P(no wild-type copy)` accepts a dosage posterior
+at a supplied copy number, and reduces to the three-state result at two copies
+to within 1e-12. LOH is inferred with a two-state Poisson HMM
 over 10 kb windows whose emissions are scaled by covered fraction, so
 sequenced-zero windows are distinguished from unsequenced ones; the
 report carries per-window posteriors and expected-false-bp accounting.
@@ -470,6 +477,85 @@ Alt text: Two bar charts per isolate. Left: GT-versus-posterior
 disagreement and uncertain het-call percentages. Right: counts of
 invisible unbuffered candidates, highest in the susceptible
 progenitor isolate.
+
+### Amplified loci: what the dosage path can and cannot answer (post hoc)
+
+A heterozygous site has one wild-type copy; a site on a locus present in eight
+copies, seven of them mutant, also has one. The question
+`P(no wild-type copy)` asks is the same in both cases, but a three-state
+posterior can only answer it in the first. This matters because amplification
+is not a corner case in azole resistance: gene-level *ERG11* amplification is
+reported as the predominant mechanism in a recent *C. tropicalis* surveillance
+population, where 28 of 30 azole-resistant isolates carry the locus at three to
+eight copies, and chromosome duplication is a documented route to functional
+homozygosity at *TAC1* and *MRR1*.
+
+The dosage posterior described above could already represent such states, but
+until this work it could not be composed with the buffering step, which
+required a three-state posterior; the quantity the library is named for was
+therefore unreachable on exactly the loci where amplification makes it
+interesting. On the published counts of one such isolate -- *ERG11* at an
+estimated 8.6 copies, 52 reference against 766 alternate reads -- the
+three-state reading returns `P(no wild-type copy) = 1.0`, which requires
+treating all 52 reference reads as error, while the dosage reading at the
+reported copy number returns 0.09 and keeps the copy that is not mutant. At two
+copies with the three-state priors the two paths agree to 1e-12, so this is a
+generalisation of the shipped model rather than a second one.
+
+**Whether the generalisation can be trusted is a separate question, and
+measuring it returns a split answer rather than a clean capability.** The
+earlier dosage calibration measured the posterior when it must choose among
+copy numbers and found the label not identifiable above two (0.434 state
+accuracy at four copies, 0.009 restricted to states pinning a single copy
+number); its conclusion was that copy number should be supplied from depth
+rather than read off an allele fraction. That supplied case had not been
+measured. Measuring it (2,000 reps per cell, two generators,
+`examples/calibrate_supplied_copy_number.py`,
+`data/validation/supplied_copy_number_calibration.md`) gives three results,
+only the first of which is good news.
+
+First, supplying copy number recovers much of what inference loses for the
+exact label: at four copies 0.818 to 0.857 overdispersed against the earlier
+0.434, and 0.964 to 1.000 well-specified. Second, it does not rescue the label
+at high copy number under overdispersion: at eight copies the label tops out at
+0.564 even at depth 400, where the well-specified generator reaches 0.990, so
+the limit is the beta-binomial's own spread rather than missing reads, and more
+sequencing does not fix it.
+
+Third, and most consequentially for how the quantity should be read, **the
+binary is strongly asymmetric, and its weak side is the side that matters.**
+Where some wild-type copy genuinely remains, the call is near-perfect at every
+copy number tested: mean 0.995 to 1.000, minimum 0.958 across the overdispersed
+cells at eight copies. Where no wild-type copy remains -- the unbuffered state,
+the one a clinical reading would act on -- accuracy falls with copy number and
+moves non-monotonically with depth: at eight copies, 0.915 at depth 10, 0.771 at
+depth 50 and 0.869 at depth 400 under overdispersion, and 0.911, 0.607 and 0.990
+respectively well-specified. The dip is interpretable rather than anomalous. At
+low depth the posterior is diffuse and the folded all-mutant state carries
+enough prior to be called by default, which is right for the wrong reason; at
+middling depth the likelihood pulls away from it without being sharp enough to
+separate an expected fraction of 0.99 from 0.875; at high depth the
+well-specified process resolves while the overdispersed one plateaus. The
+direction of the residual error is at least the cautious one -- the method
+under-calls the unbuffered state rather than over-calling it, so it does not
+manufacture resistance -- but under-calling it by 13% overdispersed, and by up
+to 39% in the worst depth cell, is a real limit on reporting the unbuffered
+state at high copy number.
+
+The reading we take from this is correspondingly narrow, and narrower than the
+capability alone would suggest. `P(no wild-type copy)` may be reported at a
+supplied copy number as evidence that a wild-type copy *remains*; it should not
+be reported above roughly four copies as evidence that none does, which is
+precisely the claim an amplified resistant isolate invites. The dosage label
+above four copies may not be reported as though it were measured, and copy
+number must come from depth-based inference rather than allele fraction. One
+sensitivity bounds all of it and is unmeasured: copy number in real data is an
+estimate, a value wrong by one shifts every state label and the binary with it,
+and that propagation is not quantified here. The *C. tropicalis* numbers above
+are an illustration on published counts, not a validation -- no isolate in that
+cohort has a measured allele count to check against, and the cohort is
+registered NOT RUNNABLE for the association question because its amplification
+and its substitutions are confounded 28 to 1.
 
 ### Orthogonal concordance
 Genome-wide bcftools vs FreeBayes: 272,093 shared sites, 99.765%
@@ -1831,10 +1917,17 @@ Breakpoint-based interpretation inherits every limitation of the breakpoints
 themselves, and the cohorts used here were assembled for surveillance or for
 mechanism studies, not sampled to represent any patient population.
 
-**The thesis applies to diploids.** Buffering requires a second copy, so the
-argument does not extend to *C. auris*, *C. glabrata*, *A. fumigatus* or
-*Cryptococcus neoformans*, which are haploid, and the tool's ploidy-aware
-machinery reduces to conventional annotation for them. Within diploids the
+**The thesis applies to diploids, and to amplified loci only in one
+direction.** Buffering requires a second copy, so the argument does not extend
+to *C. auris*, *C. glabrata*, *A. fumigatus* or *Cryptococcus neoformans*,
+which are haploid, and the tool's ploidy-aware machinery reduces to
+conventional annotation for them. Above two copies the machinery now runs, but
+asymmetrically: Results (Amplified loci) finds that at a supplied copy number
+it detects a retained wild-type copy almost perfectly and confirms that none
+remains at 0.77 to 0.87 at eight copies, so an amplified locus can be reported
+as buffered with confidence and should not be reported as unbuffered on this
+evidence alone -- the reading an amplified resistant isolate most invites is
+the one the calibration least supports. Within diploids the
 evidence is concentrated in *C. albicans* and *C. tropicalis*; *C.
 parapsilosis* enters only through re-analysis of published zygosity, and *C.
 dubliniensis* and hemizygous-*ERG11* backgrounds were not examined at all.
