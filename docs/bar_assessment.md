@@ -73,9 +73,19 @@ There is also a second result I passed over: across the 285 observations, a
 remaining wild-type copy tracks FungAMR evidence strength at Spearman
 rho = 0.301, isolate-cluster bootstrap 95% CI 0.195-0.404, isolate-level
 permutation p = 0.0002, with repeat observations within isolates resampled
-rather than ignored. "What survives is the gradient rather than the level" is
-the manuscript's own phrase, and it is a substantive finding with
-clustering-aware inference behind it.
+rather than ignored.
+
+**Corrected after the numbers audit (`numbers_audit.md`): I overstated this.**
+The artifact attaches a confound to it that I quoted it without. Evidence
+strength is not independent of study design -- strongly evidenced mutations were
+characterised largely in resistant clinical isolates, which are selected for
+homozygosity, while weakly evidenced ones are common polymorphisms from carriage
+surveys -- so part of the gradient reflects which isolates each class was
+discovered in rather than biology. The direction is also the opposite of the
+naive reading: a wild-type copy survives more often where the evidence is
+*weaker*. It remains worth reporting, with the confound attached wherever the
+rho appears, but it is not a finding that zygosity tracks resistance biology and
+should not be used as one.
 
 **Gap 3, no runtime benchmark, was correct** and is the one real gap.
 
