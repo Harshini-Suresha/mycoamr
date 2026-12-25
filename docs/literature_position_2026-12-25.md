@@ -140,3 +140,123 @@ the composite at the **position** level, where the signal demonstrably lives.
 That needs position-level severity -- already in hand, from the v1.28 LLRs --
 multiplied by zygosity, which is the CHIF-NET cohort still being called. So
 there is a real question queued behind the GPU, and it needs no GPU at all.
+
+---
+
+## 7. Patents, and the zygosity-aware models that appeared in 2026
+
+Added the same day, after the sections above. Two questions this time: is there
+patent cover over any of this, and is anyone else now treating zygosity as a
+first-class object.
+
+### 7.1 Patents: I could not search them, and that is the finding
+
+This has to be stated plainly rather than dressed up as a negative result.
+
+| attempt | outcome |
+|---|---|
+| keyword search, zygosity + AMR + diploid | returned papers and this repository, no patents |
+| keyword search, fungal AMR diagnostics + claims | returned papers only |
+| keyword search, ERG11/cyp51A + sequencing + claim | returned papers only |
+| `patents.google.com/?q=...`, four queries | HTTP 200, **14-byte JavaScript shell**, no results in the HTML |
+| `patents.google.com/xhr/query` JSON endpoint | returned 352 results, all off-target: cotton transgenic events, soybean rust, seed samplers |
+| `ppubs.uspto.gov` | HTTP 404 |
+| `patft.uspto.gov` | DNS failure |
+
+Google Patents renders results client-side, so an empty page from it is **not**
+evidence of an empty field. The one endpoint that answered ignored most of the
+query terms. Espacenet, WIPO Patentscope and Lens.org were not tried.
+
+**So: no freedom-to-operate conclusion can be drawn from this repository's
+searches, in either direction.** The nearest readable hit was US11643685B2
+(Personalis, 2023), "Methods and systems for genetic analysis", whose claim 14
+covers a biomedical report identifying the zygosity of a variant -- human
+genomics, but the closest subject matter seen. Anyone needing an actual FTO
+answer needs a patent attorney or a paid database. Recording the gap rather
+than a false all-clear.
+
+### 7.2 ZygosityPredictor: the same question, asked in oncology
+
+Found via the sweep and worth a citation, because it is the strongest evidence
+that this project's question is a real one -- somebody else asks it, in a
+different field.
+
+Rheinnecker M, Ruebsam M, Huebschmann D, Froehlich M, Hutter B.
+*ZygosityPredictor: Package for prediction of zygosity for variants/genes in NGS
+data.* Bioconductor, v1.14.0, DKFZ Heidelberg. doi:10.18129/B9.bioc.ZygosityPredictor
+
+It predicts "how many copies of a gene are affected by small variants" and
+states "if and how many wild-type copies of the gene are left". It phases
+variant pairs within a gene, consumes LOH segments, and reports a gene status of
+`all_copies_affected`, `wt_copies_left` or `undefined`.
+
+That is recognisably the same question. The differences are what matter:
+
+| | ZygosityPredictor | mycoamr |
+|---|---|---|
+| domain | **human cancer** (TP53, BRCA1; hg38/hg19) | fungal pathogens |
+| resistance | **not mentioned at all** | the entire purpose |
+| inference | **threshold**: `wt_copies_left` if > 0.5 copies remain; chi-squared tests for phase | **posterior** over genotypes from read counts |
+| needs | **tumour purity** (compulsory), **sCNA segments from an external CNV caller** (compulsory), sex (compulsory) | read counts |
+| assumes | a **fully clonal tumour**; subclonal results flagged unreliable | no such requirement |
+
+Its "no wild-type copy" means *all tumour copies affected*, computed from
+tumour purity and tumour total copy number. It would not transfer to a fungal
+genome without substantial rework, and it carries no pathogen or resistance
+content whatsoever. biocViews lists BiomedicalInformatics and SomaticMutation;
+nothing microbial.
+
+**Why this strengthens rather than weakens the position.** The sharpest framing
+available to this project is now a three-way one:
+
+- Oncology **asks** "is any wild-type copy left", and answers it with a
+  threshold on an estimated copy number.
+- Human genomics has begun **representing** zygosity in learned models (7.3).
+- Fungal AMR, where the answer decides which drug a patient receives, **does not
+  ask it at all**.
+
+mycoamr is the probabilistic form of a question one field asks with thresholds,
+in a field that does not ask it. That is a more defensible novelty claim than
+"nobody has done this", and it comes with a citation.
+
+### 7.3 Zygosity-aware sequence models, 2025-2026
+
+Two preprints appeared while this project was being built, both human, both
+converging on the same premise this library was built on.
+
+**DNT: Diploid Genomic Foundation Model.** bioRxiv 2026.09.05.749576. A diploid
+vocabulary where each position is a single token encoding homozygous and
+heterozygous state, phase and indels; continually pretrained from Nucleotide
+Transformer v3 on phased 1000 Genomes. Reported AUROC 0.649 against 0.506 for a
+vocabulary-adapted control, with models ignoring relative phase at chance --
+that figure is secondhand, from an alphaXiv listing, and is not verified here.
+The authors are explicit that this establishes a way to expose diploid genotype
+to a language model, **not** a general gain in variant prediction, and say
+validation in accurately phased clinical cohorts is still needed.
+
+**Zygosity-Aware DNA Language Modeling Improves Ancestry and Gene Expression
+Prediction.** bioRxiv 2025.11.19.689326, submitted to RECOMB 2026. Zygosity-aware
+representations beat a reference-only model on ancestry and expression.
+
+Neither touches antimicrobial resistance, and neither is fungal. Their premise
+-- that collapsing a diploid genotype to one sequence throws away information
+that matters -- is this project's premise, now independently argued in human
+genomics by two groups. That is corroboration, not competition.
+
+### 7.4 What this changes about what to build next
+
+Nothing about the pre-registrations, which stand as written. What it changes is
+the *argument* around the composite already queued behind the CHIF-NET cohort:
+
+The composite multiplies position-level severity (from the v1.28 ESM LLRs) by
+zygosity (from the cohort posterior). Before this sweep that was a reasonable
+next question. After it, it is the only place where the three threads above
+meet: oncology's wild-type-copy question, human genomics' learned zygosity
+representations, and a pathogen domain where the answer is clinically
+actionable. Nobody is at that intersection, and reaching it needs no GPU --
+only the last six isolates.
+
+The honest caveat stays attached: v1.31 established that ESM carries real
+within-position signal on ERG11 selection coefficients. It did **not**
+establish that multiplying that signal by zygosity predicts anything, and that
+remains an open, pre-registrable question rather than a result.
