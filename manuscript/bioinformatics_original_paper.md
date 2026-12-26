@@ -10,35 +10,43 @@ Correspondence: harshini.suresha@kcl.ac.uk
 
 ## Abstract
 
-### Summary
+### Motivation
 
 Antifungal resistance annotation reports whether a catalogued resistance
-mutation is present. Yet in *Candida albicans*, an obligately heterozygous
-diploid, presence is not the phenotypically relevant quantity: a heterozygous
-resistance allele is buffered by its wild-type homologue, as allele-replacement
-experiments in two *Candida* species have shown directly. A major bottleneck is
-that no annotation tool reports whether any wild-type copy remains, and the
-parameters needed to compute it are assumed rather than measured. To address this
-gap, we present mycoamr, which computes P(no wild-type copy) from read counts
-with calibrated uncertainty, propagating allelic depth, declared ploidy, phasing
-and inferred loss of heterozygosity. The posterior is calibrated against
-synthetic truth and an orthogonal caller (expected calibration error
-0.003–0.011), and the loss-of-heterozygosity hidden Markov model passes
-simulation-based calibration. Across 81 811 sites where two independent callers
-both emit a genotype, their hard calls disagree at 6.3% while the posterior
-matches the other caller's genotype at 98.9%. From 12 890 743 read-resolved
-heterozygous pairs we measure the unresolved-phase *trans* asymptote at 0.097
-rather than the assumed 0.5, and substituting the measured value reduces held-out
-prediction error by 56% in six of six held-out isolates. A pre-registered test of
-whether P(no wild-type copy) predicts minimum inhibitory concentration returned a
-null, as did four further registered endpoints; we show that no currently
-released public cohort can test it, and why.
+mutation is present. In *Candida albicans*, an obligately heterozygous diploid,
+presence is not the phenotypically relevant quantity: a heterozygous resistance
+allele is buffered by its wild-type homologue, as allele-replacement
+experiments show directly. No annotation tool reports whether any wild-type
+copy remains, and the parameters needed to compute it are assumed rather than
+measured.
+
+### Results
+
+mycoamr computes P(no wild-type copy) from read counts with calibrated
+uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
+loss of heterozygosity. Expected calibration error against an orthogonal
+caller is 0.003-0.011. Across 81 811 sites called by two independent callers
+their hard calls disagree at 6.3%, while the posterior matches the other
+caller at 98.9%. From 12 890 743 read-resolved heterozygous pairs the
+unresolved-phase *trans* asymptote measures 0.097, not the assumed 0.5, and
+substituting it cuts held-out error by 56% in six of six isolates. Five
+pre-registered endpoints returned nulls, among them whether P(no wild-type
+copy) predicts minimum inhibitory concentration, which no released public
+cohort can currently test.
 
 ### Availability and implementation
 
 mycoamr is open source and available at
 https://github.com/Harshini-Suresha/mycoamr under the Apache-2.0 license. An
 archived release (v1.0.0) is available at https://doi.org/10.5281/zenodo.25265235.
+
+### Contact
+
+harshini.suresha@kcl.ac.uk
+
+### Supplementary information
+
+Supplementary data are available at *Bioinformatics* online.
 
 ---
 
@@ -168,22 +176,18 @@ error 0.0021 over the same deciles (Fig. 2c). This calibrates the posteriors
 under the model family they assume and does not validate the emission
 distribution against real caller output.
 
-That limit is not rhetorical: simulation-based calibration draws its data from
-the same geometric prior it then checks, so it cannot detect a prior that does
-not match reality. We therefore fitted the mean tract length on held-out
-studies instead of assuming it. Over 80 isolates and 113,680 covered windows,
-leave-one-out fitting selected 100 kb in all six folds and never the 1 Mb the
-implementation assumes, improving held-out log-likelihood by 0.115 nats per
-window against a pre-registered margin of 0.002. The calls barely move: 31,255
-windows are called LOH at 1 Mb against 31,450 at 100 kb, and 385 windows (0.34%)
-change call. A transition prior mis-specified by an order of magnitude leaves
-the output almost unaffected, because the Poisson emission term dominates the
-posterior at these heterozygous depths. This cuts against the argument of
-Section 3.3, where measuring an assumed constant did change the answer, and the
-contrast is the point: whether an unmeasured prior matters is an empirical
-question, not a methodological presumption. We leave the default at 1 Mb so
-that every artifact in this paper reproduces byte-identically, and record the
-measured value rather than adopting it.
+That limit has teeth: simulation-based calibration draws its data from the same
+geometric prior it checks, so it cannot detect a prior that misses reality. We
+therefore fitted the mean tract length on held-out studies rather than assuming
+it. Over 80 isolates and 113,680 covered windows, leave-one-out fitting
+selected 100 kb in all six folds and never the 1 Mb assumed, gaining 0.115 nats
+per window against a pre-registered margin of 0.002. Yet only 385 windows
+(0.34%) change call. The Poisson emission term dominates the posterior at these
+heterozygous depths, so a transition prior wrong by an order of magnitude
+leaves the output almost unaffected. This cuts against Section 3.3, where
+measuring an assumed constant did change the answer, and the contrast is the
+point: whether an unmeasured prior matters is empirical, not presumed. We leave
+the default at 1 Mb so every artifact here reproduces byte-identically.
 
 ### 3.3 The trans prior is 0.097, not 0.5, and using the measured value halves held-out error
 
