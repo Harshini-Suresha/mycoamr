@@ -258,7 +258,7 @@ where both callers emit a call. ECE, expected calibration error.
 **The shared-site denominator flatters every number above, measurably.**
 Restricting to sites both callers report discards those they disagree about
 most. Over the union, where a site only one caller reports counts as
-disagreement about whether a variant exists, DeepVariant and FreeBayes agree at
+disagreement about whether a variant exists, DeepVariant and FreeBayes (Garrison and Marth, 2012) agree at
 15.444% rather than 94.480%, shared sites being 16.3% of the union. The 98.9%
 above therefore describes sites two callers already agree exist, and we report both
 denominators. The posterior tracks that
@@ -355,7 +355,7 @@ comparison records what each tool reports, not how accurately it reports it.
 
 ### 3.8 Against the established fungal resistance caller, higher yield at equal precision
 
-FUNGAR v2.0.3 was run read-level on eight isolates spanning four patients and
+FUNGAR v2.0.3 (Antoniolli *et al.*, 2026) was run read-level on eight isolates spanning four patients and
 a 250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
 hashed into the result. Of 43 loci FUNGAR reports, **39 are shared**.
 
