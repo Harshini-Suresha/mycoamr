@@ -12,10 +12,10 @@ TABLE = REPO / "data/validation/multiplicity_table.tsv"
 #: v1.21's telomere-proximal section (2026-12-21), v1.22's dominance-class
 #: section (2026-12-23) v1.23's discordance-selected cohort (2026-12-24) and v1.24's
 #: CHIF-NET allele-dosage section (2026-12-24) and v1.35's LOH mean
-#: tract length section (2026-12-26).
+#: tract length and v1.36's orthogonal-caller sections (2026-12-26).
 #: A new test-bearing plan section must update this count AND regenerate the
 #: table, in the same change.
-EXPECTED_TEST_SECTIONS = 42
+EXPECTED_TEST_SECTIONS = 43
 
 
 def test_table_matches_programmatic_count_from_the_plan():

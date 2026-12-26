@@ -5759,3 +5759,76 @@ it shows. No threshold attaches to it.
 No p-value is computed. Windows within a tract are not independent, so a
 per-window count overstates the effective sample size; this is registered as an
 effect size with per-fold spread, as v1.34 was.
+
+## Scaling the orthogonal-caller comparison from 4 to 28 isolates, v1.36 — registered before any new isolate is called
+
+*Plan SHA-256 immediately before this line was added:* `d9887f5d31284c7ad3098ce001396ab6ee5ead1ccd88f30cd80e3b1c4f4f90d1`
+
+**Why.** Section 3.4 is the manuscript's most striking claim and it carries its
+own refutation in the text: "Four isolates cannot establish a trend and the
+perfect rank ordering they give would arise by chance one time in twelve; we
+report the direction because it is the one the representation predicts, not as
+a demonstration." The paper names the fix. This endpoint applies it.
+
+**Isolates, fixed now.** DeepVariant has been run on 4. The 73-isolate scaled
+benchmark supplies 69 more with bcftools calls already committed. The 24 taken
+are the **first 24 by sorted accession**, chosen by that rule and no other, so
+the set cannot be curated after seeing any result:
+
+```
+SRR11235415 SRR11235420 SRR11235431 SRR11235432 SRR11347407 SRR11347408 SRR11347409 SRR11347413 SRR12130697 SRR12969466 SRR12969469 SRR12969475 SRR12969476 SRR12969478 SRR13587587 SRR13587591 SRR13587609 SRR13587615 SRR13587617 SRR13587623 SRR13587668 SRR13587728 SRR13587756 SRR13587758
+```
+
+Total after this run: 28. Any isolate whose kernel fails is reported as a
+failure with its reason and is **not** replaced by another, because replacing
+failures with successes is how a curated set is built by accident.
+
+### The circularity this endpoint must avoid, and how
+
+The obvious test — correlate the posterior's advantage
+(`map_agreement - gt_agreement`) against isolate difficulty
+(`1 - gt_agreement`) — is **mechanically positive**: `gt_agreement` appears on
+both sides, so regressing a difference on its own negated term manufactures
+correlation from nothing. The 1.8-to-12.3 percentage point spread quoted in
+section 3.4 is vulnerable to exactly this. **That test is therefore not the
+primary and will not be reported as evidence.**
+
+**Primary, free of the shared term.** Regress `map_agreement` on
+`gt_agreement` across the 28 isolates. The null is **slope = 1**: the posterior
+degrades on hard isolates exactly as the caller does. The claim in section 3.4
+predicts **slope < 1** — the posterior is attenuated against isolate difficulty.
+Nothing is differenced, so no term is shared.
+
+### Thresholds, fixed before any isolate is called
+
+1. The **upper bound of the 95% bootstrap CI on the slope must fall below 1**
+   (10,000 resamples over isolates, seed 20261226).
+2. The posterior must hold its advantage in **>= 24 of 28** isolates.
+
+Both must hold. If either fails the verdict is **NEGATIVE** and the manuscript's
+"in all four isolates with no exception" is weakened in the revision, not
+restated. **The isolate set will not be extended, the slope null will not be
+moved off 1, and 24-of-28 will not be relaxed after seeing the result.**
+
+### Secondary, pre-specified as secondary
+
+Expected calibration error against the other caller's genotype, per isolate, and
+whether the het-versus-hom-alt concentration of disagreement reported in section
+3.4 survives at 28. Reported whatever it shows; no threshold attaches.
+
+### Three ways this returns null, written down in advance
+
+1. **The slope is 1.** The posterior may degrade on hard isolates just as the
+   caller does, and the four-isolate ordering was the one-in-twelve coincidence
+   the paper already warned it might be. This is the most likely null and it
+   would require editing section 3.4 downward.
+2. **Study confounding.** The original 4 and the new 24 come from different
+   studies, so a slope below 1 could track sequencing depth or library
+   preparation rather than the representation. Per-study spread is reported
+   alongside the pooled slope for this reason; if the effect lives in one study
+   it is reported as living in one study.
+3. **Agreement is not accuracy.** This endpoint cannot become an accuracy claim
+   however it lands, because neither caller is a reference truth. The existing
+   sentence in section 3.4 saying so stands unchanged whatever the slope is.
+
+No new accuracy claim is licensed by this endpoint under any outcome.

@@ -36,6 +36,12 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.36 scales the orthogonal-caller comparison to 28 isolates and tests
+    # one regression slope against a null of 1. Its own family: a single
+    # pre-specified slope with a bootstrap CI, so the correction is internal to
+    # the section and it joins no cross-section set.
+    ("v1.36", "Orthogonal-caller agreement slope at 28 isolates",
+     "own family; one pre-specified slope, 95% bootstrap CI against a null of 1"),
     # v1.35 scores the HMM's mean tract length against the assumed 1 Mb on
     # held-out studies. Registered as an effect-size measurement, as v1.34 was:
     # windows within a tract are not independent, so no p-value is computed
