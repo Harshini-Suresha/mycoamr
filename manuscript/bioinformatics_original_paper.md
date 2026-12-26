@@ -398,7 +398,39 @@ never reached the report. **This is a documented property of one pipeline
 combination on these inputs, not evidence that ChroQueTas is less accurate on
 inputs it was tested with**, and we draw no accuracy conclusion from it.
 
-### 3.9 Loss of heterozygosity is spatially concentrated, at every window size
+### 3.9 Truth-set accuracy, an ablation of the conflict rule, and robustness to the upstream caller
+
+Against the curated truth set of 14 drug-isolate rows, all 14 evaluable,
+annotation gives 2 true positives, 0 false positives, 0 false negatives and 4
+true negatives: precision and recall are both 1.000. **The honest reading of
+that is the interval, not the point estimate**: with two positives the Wilson
+95% interval on precision runs from 0.34 to 1.00, so these data exclude almost
+nothing. Eight further resistance matches were returned caveated rather than
+asserted and are not scored as positives.
+
+The ablation is more informative than the headline, because it isolates one
+component on the same calls and the same labels. Removing only mycoamr's
+conflicting-evidence handling, so that a resistance-direction record matching
+the drug is asserted outright, holds recall at 1.000 and drops precision to
+0.500. The two false positives it introduces are variants for which FungAMR
+holds records in both directions. This is an internal ablation, not a
+comparison with other software.
+
+| Rule | TP | FP | FN | TN | F1 |
+|---|---:|---:|---:|---:|---:|
+| mycoamr | 2 | 0 | 0 | 4 | 1.000 |
+| Drug-matched record, conflicts ignored | 2 | 2 | 0 | 2 | 0.667 |
+
+A reviewer may reasonably object that the posterior simply inherits whatever
+the upstream caller decides. That was registered as v1.27 and tested before
+either caller was run: `bcftools` and `freebayes` on the identical BAM and
+reference give 57,791 shared biallelic nuclear SNVs, of which the buffering
+call flips at **48**, a discordance of **0.0008**. The registered verdict is
+**NEGATIVE**: the posterior is robust to caller choice, which is the direction
+that favours the method and is reported here because it was registered, not
+because of how it landed.
+
+### 3.10 Loss of heterozygosity is spatially concentrated, at every window size
 
 Because loss of heterozygosity removes the buffering homologue, where it
 recurs across isolates is a question about where buffering is lost. We
@@ -420,14 +452,14 @@ and significance intact: fold 0.482 and 0.580 respectively, *P* = 0.0002 at
 every scale, with the 10 kb re-aggregation reproducing the original count
 exactly.
 
-### 3.10 Annotation cost is linear and small
+### 3.11 Annotation cost is linear and small
 
 Annotating 104,366 records takes 1.236 s and 94.7 MiB peak memory, rising only
 to 1.356 s with loss-of-heterozygosity inference and phasing enabled. Scaling
 is linear from 1,000 to 50,000 records, so the inference is effectively free
 relative to parsing, which dominates.
 
-### 3.11 P(no wild-type copy) does not predict MIC: a registered null
+### 3.12 P(no wild-type copy) does not predict MIC: a registered null
 
 The central prediction — that P(no wild-type copy) predicts minimum inhibitory
 concentration better than the binary rule — was registered with its threshold
@@ -435,7 +467,15 @@ and its primary comparison fixed in advance, and tested. **It returned a null.**
 
 So did four further registered endpoints: a serial-isolate architecture test, a
 telomere-proximal analysis in a second species, a cross-sectional replication in
-*C. tropicalis*, and a severity-weighted dosage arm. Each was registered before
+*C. tropicalis*, and a severity-weighted dosage arm. A sixth, v1.28, asked
+whether a protein language model predicts *ERG11* resistance across 3,263
+labelled substitutions and returned something sharper than a null. ESM-2 650M
+scored AUROC 0.6108 and average precision 0.2675 against a no-skill floor of
+0.2182, while a baseline knowing only *which residue position* was hit, with
+the scored row left out of its own rate, reached 0.9415 and 0.8651
+(Supplementary Section S8). The model is beaten by its own baseline, so the
+endpoint is uninformative about the model rather than evidence against it, and
+the position baseline is reported because it is the more useful finding. Each was registered before
 its data were inspected, each threshold was left where it was set, and each is
 reported with the plan hash under which it ran (Supplementary Section S7).
 **Five registered endpoints returned nulls and none was rewritten after the
@@ -458,10 +498,13 @@ carriage surveys, which are phenotypically uniform. **The cohort that would test
 this prediction is not missing by accident; the sampling that produces public
 fungal genomes does not generate it.**
 
-### 3.12 Application: buffered resistance calls in a 157-isolate survey
+### 3.13 Application: buffered resistance calls in a 157-isolate survey
 
 Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
-isolates were classified by P(no wild-type copy). Restricted to the canonical
+isolates were classified by P(no wild-type copy). Across all 285, a wild-type
+copy remains in **121 (42.5%)**, is gone in 120 (42.1%), and 44 (15.4%) fall
+between the 0.1 and 0.9 cut-offs and are reported as uncertain rather than
+assigned to whichever side is more favourable. Restricted to the canonical
 resistance set at confidence strength 2 or stronger, **12 of 82 observations
 (14.6%) retain a wild-type copy** and would be reported identically by a
 presence-based rule. This is a descriptive, post-hoc measurement and not a

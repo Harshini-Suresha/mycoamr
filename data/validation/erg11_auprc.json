@@ -1,0 +1,41 @@
+{
+  "status": "post hoc, descriptive; companion to registered v1.28",
+  "n": 3263,
+  "resistance": 712,
+  "sensitivity": 2551,
+  "no_skill_auprc": 0.21820410665032178,
+  "model_auprc": 0.26749376652946555,
+  "model_auprc_ci95": [
+    0.24516364759793483,
+    0.2924721523153177
+  ],
+  "bootstrap_reps": 10000,
+  "seed": 20261225,
+  "table": [
+    {
+      "method": "ESM-2 650M, zero-shot masked-marginal LLR",
+      "auprc": 0.26749376652946555,
+      "auroc": 0.6108130100995864
+    },
+    {
+      "method": "control: shuffled labels",
+      "auprc": 0.222193912835718,
+      "auroc": 0.5097450217803989
+    },
+    {
+      "method": "control: wild-type residue alone",
+      "auprc": 0.32854559606636236,
+      "auroc": 0.6220307964710908
+    },
+    {
+      "method": "control: residue position alone",
+      "auprc": 0.8651480986381783,
+      "auroc": 0.9415094983681218
+    },
+    {
+      "method": "no-skill floor (class prevalence)",
+      "auprc": 0.21820410665032178,
+      "auroc": 0.5
+    }
+  ]
+}

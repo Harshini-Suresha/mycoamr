@@ -34,6 +34,43 @@ from pathlib import Path
 CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         (
+            "Truth set: 14 rows, 2 TP / 0 FP / 0 FN / 4 TN, precision and "
+            "recall 1.000 with a Wilson 95% interval of 0.34-1.00; ablation "
+            "dropping the conflict rule holds recall and halves precision "
+            "to 0.500, F1 1.000 to 0.667"
+        ),
+        (
+            "data/validation/truth_report_complete.json",
+            "data/validation/truth_report_complete.md",
+        ),
+        "examples/truth_set_report.py",
+    ),
+    (
+        (
+            "ERG11 average precision, post hoc companion to v1.28: ESM-2 "
+            "0.2675 against a no-skill floor of 0.2182, position-only "
+            "baseline 0.8651"
+        ),
+        (
+            "data/validation/erg11_auprc.json",
+            "data/validation/erg11_auprc.md",
+        ),
+        "examples/erg11_auprc.py",
+    ),
+    (
+        (
+            "Buffered prevalence across all 285 resistance observations in "
+            "157 isolates: 121 (42.5%) retain a wild-type copy, 120 (42.1%) "
+            "do not, 44 (15.4%) uncertain"
+        ),
+        (
+            "data/validation/buffered_prevalence.json",
+            "data/validation/buffered_prevalence.md",
+        ),
+        "examples/buffered_prevalence.py",
+    ),
+    (
+        (
             "Union-denominator bias: DeepVariant vs FreeBayes agree at 94.480% "
             "on shared sites but 15.444% over the union, shared being 16.3% of "
             "it; posterior confidence 0.9585 / 0.9833 / 0.9921 by caller count"

@@ -1,8 +1,192 @@
 {
-  "claims": 18,
-  "artifacts": 43,
+  "claims": 26,
+  "artifacts": 60,
   "gaps": [],
   "entries": [
+    {
+      "claim": "Truth set: 14 rows, 2 TP / 0 FP / 0 FN / 4 TN, precision and recall 1.000 with a Wilson 95% interval of 0.34-1.00; ablation dropping the conflict rule holds recall and halves precision to 0.500, F1 1.000 to 0.667",
+      "producer": "examples/truth_set_report.py",
+      "artifacts": [
+        {
+          "path": "data/validation/truth_report_complete.json",
+          "status": "tracked",
+          "bytes": 4690,
+          "sha256": "9a945f51e9a18d3e1a02c9995ae5b6603aaa995149315a77a49a716d8a0a478b",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/truth_report_complete.md",
+          "status": "tracked",
+          "bytes": 2122,
+          "sha256": "2416124ba618b8f56bd390f944f349080a16eb514f77014fa99acf0770542e4e",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "ERG11 average precision, post hoc companion to v1.28: ESM-2 0.2675 against a no-skill floor of 0.2182, position-only baseline 0.8651",
+      "producer": "examples/erg11_auprc.py",
+      "artifacts": [
+        {
+          "path": "data/validation/erg11_auprc.json",
+          "status": "tracked",
+          "bytes": 1006,
+          "sha256": "58fa8be67fcacdffe1ef473706aa1cde213df39fba2c880eeb82ae59e269a1fd",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/erg11_auprc.md",
+          "status": "tracked",
+          "bytes": 809,
+          "sha256": "f26615122d2efec39a6bf1b94156af4f2f334d37c1ff571f406c6d1a445a1826",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Buffered prevalence across all 285 resistance observations in 157 isolates: 121 (42.5%) retain a wild-type copy, 120 (42.1%) do not, 44 (15.4%) uncertain",
+      "producer": "examples/buffered_prevalence.py",
+      "artifacts": [
+        {
+          "path": "data/validation/buffered_prevalence.json",
+          "status": "tracked",
+          "bytes": 6537,
+          "sha256": "74ad59b1f8b1853080587c1c59b6de6532323a713b1d61335612945b8024075e",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/buffered_prevalence.md",
+          "status": "tracked",
+          "bytes": 1179,
+          "sha256": "5b0f0c41324e71286c08da8f8645f930e242d3f35fbd168b869a2dcc8d593483",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Union-denominator bias: DeepVariant vs FreeBayes agree at 94.480% on shared sites but 15.444% over the union, shared being 16.3% of it; posterior confidence 0.9585 / 0.9833 / 0.9921 by caller count",
+      "producer": "examples/orthogonal_union_concordance.py",
+      "artifacts": [
+        {
+          "path": "data/validation/orthogonal_union_concordance_genome_wide.md",
+          "status": "tracked",
+          "bytes": 1679,
+          "sha256": "41bd121df262e19518206f26473d5c7faca61c835be66da3a3708c0d86070d23",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/orthogonal_union_concordance_panel.md",
+          "status": "tracked",
+          "bytes": 1649,
+          "sha256": "808868424c625b88ab5fb177c774ce4cd03aba90413b93014b953b7459ee3411",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "Caller sensitivity, registered v1.27: bcftools against FreeBayes on one BAM, 57,791 shared SNVs, buffering call flips at 48, discordance 0.0008; verdict NEGATIVE",
+      "producer": "examples/compare_caller_sensitivity.py",
+      "artifacts": [
+        {
+          "path": "data/validation/caller_sensitivity.json",
+          "status": "tracked",
+          "bytes": 1912,
+          "sha256": "ce093371fb13196bdbadac888d55ec7959e1634bdde4e17d429098f0adddf19f",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/caller_sensitivity.md",
+          "status": "tracked",
+          "bytes": 4667,
+          "sha256": "e0788e9e0a4ac6960b639946481f285f472ad6448063e1b5df4afce7ab70b4c1",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "FUNGAR v2.0.3 head-to-head on 8 isolates: 43 loci reported, 39 shared, 4 FUNGAR-only, 8 mycoamr-only; labelled subset n=4 ties at 2 TP / 0 FP / 0 FN / 2 TN",
+      "producer": "examples/fungar_benchmark_report.py",
+      "artifacts": [
+        {
+          "path": "data/validation/fungar_benchmark.json",
+          "status": "tracked",
+          "bytes": 5329,
+          "sha256": "49b45a13949fb133182754abfb340680bef822e71189ce3a667e8eedfa9a9fde",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/fungar_benchmark.md",
+          "status": "tracked",
+          "bytes": 2808,
+          "sha256": "7e4175516c2697278f897b4ef6c57b938adb760c7f938592668b9b047c90df3c",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/fungar_benchmark_protocol.md",
+          "status": "tracked",
+          "bytes": 2842,
+          "sha256": "34c1d76d8a94ef13e19d0c18f5e54fe508a6ddbbeb32b54b5cb1f66aaf90577e",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "ChroQueTas v1.0.1 on MEGAHIT assemblies of 4 isolates: 0 of 44 protein-isolate combinations scored, insertion guard tripped by the terminal stop codon",
+      "producer": "notes/chroqueta-scope.md steps 1-4 (local rerun)",
+      "artifacts": [
+        {
+          "path": "data/validation/chroqueta_assembly_comparison.json",
+          "status": "tracked",
+          "bytes": 2428,
+          "sha256": "9ff3b1d3610e532d41b972bdfb8a53caf53210fb3d24fe8dc0f1c7a3d7c8186c",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/chroqueta_assembly_comparison.md",
+          "status": "tracked",
+          "bytes": 4045,
+          "sha256": "19d8d0ef71690ca9ae37bc00c2968c23a0381ef4c8b5ab764aad97a7f5ff5973",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "claim": "LOH mean tract length fits at 100 kb in 6/6 held-out folds, never the assumed 1 Mb; 0.115 nats/window gain, 385 of 113,680 windows (0.34%) change call",
+      "producer": "examples/loh_tract_length.py",
+      "artifacts": [
+        {
+          "path": "data/validation/loh_tract_length.json",
+          "status": "tracked",
+          "bytes": 4513,
+          "sha256": "e5dd11f025da3c990f81b3cebb4eef195e0f6bd8e149a8997e4cb76e3da0e727",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/loh_tract_length.md",
+          "status": "tracked",
+          "bytes": 926,
+          "sha256": "fd63fe8d5cfc990435bfd019a96f2a3c2f221b79bd80b04e396fed891189ee55",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
     {
       "claim": "90 logged runs, 81 usable at >=90% coverage (A 42/45, B 39/45)",
       "producer": "examples/merge_atlas.py (partitions from examples/run_atlas_continuation.py)",
