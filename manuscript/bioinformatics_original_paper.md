@@ -255,6 +255,17 @@ where both callers emit a call. ECE, expected calibration error.
 | SRR1544621 | 40,447 | 0.9750 | 0.9927 | +0.0177 | 0.0031 |
 | **Pooled** | **81,811** | **0.9375** | **0.9889** | **+0.0515** | — |
 
+**The shared-site denominator flatters every number above, measurably.**
+Restricting to sites both callers report discards those they disagree about
+most. Over the union, where a site only one caller reports counts as
+disagreement about whether a variant exists, DeepVariant and FreeBayes agree at
+15.444% rather than 94.480%, shared sites being 16.3% of the union. The 98.9%
+above therefore describes sites two callers already agree exist, and we report both
+denominators. The posterior tracks that
+structure: mean maximum confidence is 0.9585 at sites one caller reports,
+0.9833 at two and 0.9921 at three, least certain exactly where callers
+conflict. Neither rate is an error rate for mycoamr; both describe its input.
+
 ### 3.5 A trained network beats the analytic posterior, and the registered verdict is still negative
 
 Whether a learned model would outperform the analytic posterior was registered
@@ -466,8 +477,8 @@ with these data.
 
 ## 4 Discussion
 
-The measurement works and the prediction is untested. Those are separate
-findings and conflating them would misrepresent both.
+The measurement works and the prediction is untested. Conflating the two
+would misrepresent both.
 
 One utility claim is established, and it is narrower than the one the
 Introduction set out to test. Substituting the measured *trans* asymptote for the

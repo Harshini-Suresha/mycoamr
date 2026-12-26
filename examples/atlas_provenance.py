@@ -34,6 +34,30 @@ from pathlib import Path
 CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         (
+            "Union-denominator bias: DeepVariant vs FreeBayes agree at 94.480% "
+            "on shared sites but 15.444% over the union, shared being 16.3% of "
+            "it; posterior confidence 0.9585 / 0.9833 / 0.9921 by caller count"
+        ),
+        (
+            "data/validation/orthogonal_union_concordance_genome_wide.md",
+            "data/validation/orthogonal_union_concordance_panel.md",
+        ),
+        "examples/orthogonal_union_concordance.py",
+    ),
+    (
+        (
+            "Caller sensitivity, registered v1.27: bcftools against FreeBayes "
+            "on one BAM, 57,791 shared SNVs, buffering call flips at 48, "
+            "discordance 0.0008; verdict NEGATIVE"
+        ),
+        (
+            "data/validation/caller_sensitivity.json",
+            "data/validation/caller_sensitivity.md",
+        ),
+        "examples/compare_caller_sensitivity.py",
+    ),
+    (
+        (
             "FUNGAR v2.0.3 head-to-head on 8 isolates: 43 loci reported, 39 "
             "shared, 4 FUNGAR-only, 8 mycoamr-only; labelled subset n=4 ties "
             "at 2 TP / 0 FP / 0 FN / 2 TN"
