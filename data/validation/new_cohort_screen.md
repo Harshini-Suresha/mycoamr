@@ -122,3 +122,74 @@ manuscript's claim stands as written: no public cohort combines retained
 heterozygosity with phenotype variance. One of the two could support a
 separate, narrower, mechanistic endpoint, which would have to be registered
 before any of the 51 runs is called.
+
+## Second sweep, 2026-12-26: the first sweep asked the wrong question
+
+The first sweep searched **archive metadata** and concluded that no cohort
+combines retained heterozygosity with phenotype variance. It then noted, as an
+aside, that MICs live in the publications rather than the archive — and did not
+go and search the publications. That was an unfinished search reported as a
+conclusion, and the framing it produced ("there is no MIC data") was wrong.
+
+### What searching the literature actually returned
+
+Europe PMC, *C. albicans* with whole-genome sequencing and MIC and azole terms:
+**299 papers**. Four were read in full. Several are genuinely on-target, which
+the metadata sweep could never have shown.
+
+### But the binding constraint is not missing MICs, and never was
+
+This project already holds a cohort with per-isolate MICs beside deposited
+reads: **CHIF-NET `PRJNA689765`, 370 runs**, fluconazole MIC 0.12–256 µg/mL
+across eleven two-fold dilutions, joined 370/370 to the reads with no gaps.
+
+v1.24 ran on it and returned NOT EVALUABLE. The reason is recorded in
+`data/validation/gong_allele_dosage.md` and it is not about phenotype:
+
+| allele fraction at the call used | isolates |
+|---|---:|
+| >= 0.98, clean homozygous alt | 42 |
+| 0.85 – 0.98 | 2 |
+
+**42 of 48 isolates had already lost the wild-type copy entirely.** Four
+cleared P(no wild-type copy) < 0.95, against a registered floor of five.
+
+So the missing ingredient is **heterozygous resistant isolates**, not MIC
+values. By the time a resistant isolate is cultured from a patient, loss of
+heterozygosity at the resistance locus has usually run to completion. The
+buffered state this work measures is a transient intermediate, and clinical
+collections under-sample it **by construction**, because they sample after
+selection rather than during it. That is a biological claim about when
+isolates are collected, and it is testable, which "no data exists" was not.
+
+### What would actually supply the combination
+
+1. **Experimental evolution with per-lineage MIC** — catches lineages while
+   LOH is still incomplete. v1.37's cohort is exactly this design and has no
+   MIC, which is why v1.37 cannot test the clinical prediction.
+2. **Serial isolates through therapy** — catches the transition in one host.
+   This project's serial (Ford) cohort is that design, at its own small n.
+
+### Two cohorts that would move this, both embargoed today
+
+| accession | what it is | status 2026-12-26 |
+|---|---|---|
+| `PRJNA1452242` | CHIF-NET 2022–23, **604** *C. tropicalis*, 42.3% fluconazole-resistant, LOH analysed in 10 kb windows | **0 runs** in ENA, SRA and BioSample |
+| `PRJNA1427196` | 6 fluconazole- and 6 caspofungin-resistant lab-evolved *C. albicans* | **0 runs**; and 12 isolates is too few regardless |
+
+Also checked: **no *Candida* BioSample carries an antibiogram or AST attribute
+at all** — four query forms, zero hits each. The archive has no structured
+susceptibility field for this genus, so the literature is the only route to
+MICs, which is what the first sweep should have said.
+
+### Standing conclusion
+
+The manuscript's claim survives, but it should be stated the precise way: not
+that MIC data is unavailable, but that **resistant clinical isolates are
+almost always already homozygous**, so the buffering quantity has almost no
+variance among exactly the isolates that carry resistance mutations. Pooling
+cohorts to reach the registered floor of five would be curating to a
+threshold, and is not done.
+
+`PRJNA1452242` is worth re-checking as it releases. 604 diploid isolates with
+measured azole MICs is the single best candidate this project has found.
