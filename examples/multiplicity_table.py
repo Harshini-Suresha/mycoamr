@@ -36,6 +36,14 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.38 scales v1.24's dosage question to the Fan 2023 global cohort. Its
+    # own family: one pre-specified nested model comparison requiring all three
+    # of Freedman-Lane p, bootstrap CI and delta-AIC, so the correction is
+    # internal to the section. No secondary endpoint is registered, and the
+    # censored-MIC sensitivity is a robustness check on the same single test
+    # rather than a second test, so it adds no multiplicity.
+    ("v1.38", "ERG11 allele dosage in the Fan 2023 cohort",
+     "own family; one nested comparison, three conditions all required"),
     # v1.37 tests one permutation difference in P(no wild-type copy) between
     # fluconazole-evolved lineages and their untreated parents. Its own family:
     # a single pre-specified two-group contrast. The non-azole locus set is a

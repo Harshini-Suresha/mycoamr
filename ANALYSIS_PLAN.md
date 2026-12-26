@@ -6052,3 +6052,131 @@ This is also why the addendum's conditional companion is mandatory: on these
 four isolates the conditional quantity separates the groups by about 0.90
 where the primary separates them by 0.09. The conditional figure carries no
 threshold and no verdict, and nothing here changes that.
+
+## Allele dosage at *ERG11* in the Fan 2023 global cohort, v1.38 — registered before any read is fetched and before the zygosity-by-MIC cross-tab is opened
+
+*Plan SHA-256 immediately before this line was added:* `c4548fb6adc3336d87492bde8a8429b413ef9ade3e755138a846330565f6b342`
+
+**This is the section v1.24 said would be required.** v1.24 declared: "the full
+370 would be ~302 GB and is explicitly **not** being attempted; this
+registration covers the 48 only, and extending to all 370 would require its own
+section rather than being folded in afterwards as though planned." This is that
+section, on a different and larger cohort, and it does not amend, re-run or
+supersede v1.24. v1.24's NOT EVALUABLE verdict stands exactly as reported.
+
+**Why this cohort and why now.** v1.24 failed its floor by one isolate: five
+calls with P(no wild-type copy) < 0.95 were required and four were found,
+because 42 of 48 isolates sat at alternate allele fraction >= 0.98. This plan
+recorded Fan et al. 2023 and set it aside with the expectation that it would
+"fail on the same step, at a larger n". **That reasoning was wrong in direction:
+the floor is a count, not a rate, so a larger n is what clears it.** Opening
+Supplementary Data 2 shows 119 carriers of an *ERG11* key substitution, of which
+Fan report 92 heterozygous and 27 homozygous — the reverse of the earlier
+saturation, plausibly because this is a global collection rather than one
+national invasive-isolate series.
+
+### Disclosure, before the hypothesis is tested
+
+Weaker than a blind design and stated so a reader can discount it, as v1.24 and
+v1.32 did.
+
+- **Seen:** the count of *ERG11* substitution carriers (119); Fan's own
+  heterozygous/homozygous split among them (92/27); the cohort-wide fluconazole
+  MIC distribution (19 distinct values, 0.12–1024 mg/L, 612 isolates);
+  the column headings of both supplementary files.
+- **Not seen, and not opened until this section was written:** any
+  cross-tabulation or per-isolate pairing of zygosity against MIC, and any
+  association between them.
+
+**The cohort definition is not selection on the outcome.** Membership is
+"Fan et al. report an *ERG11* key substitution for this isolate", taken from
+their published column and applied without reference to MIC. The criterion is
+theirs, not ours, which is a stronger guarantee than v1.24 had.
+
+### Species scope, fixed now
+
+This cohort is ***C. tropicalis***. The manuscript's headline species is
+*C. albicans*. A positive result here is **a replication of the quantity's
+value in a second species, not a demonstration in the headline species**, and
+will be written up that way or not at all.
+
+### The registered hypothesis
+
+Among isolates carrying an *ERG11* key substitution, P(no wild-type copy) at
+that call explains fluconazole MIC beyond what the presence and number of such
+substitutions explains.
+
+**Zygosity is re-derived from the reads by this package and Fan's
+`ERG11 Heterozygosity` column is never used as the predictor.** Their column
+describes the cohort and nothing else. Using it would test their pipeline
+rather than ours, and would risk circularity if their call was derived in any
+way that tracks MIC.
+
+**Cohort.** The carriers in `data/fan2023/supplementary_data_2.xlsx` that have
+both a fluconazole MIC and an SRA accession; reads from `PRJNA946688`. The
+exact accession list is written to `data/fan2023/v138_cohort.tsv` **before any
+read is fetched**. Any run whose calling fails is reported as a failure with
+its reason and is **not** replaced.
+
+**Unit and model.** One row per isolate; `log2_mic` from Fan's fluconazole
+column.
+
+- reduced: `log2_mic ~ 1 + n_erg11_subs + erg11_cn + aneuploidy`
+- full:    `log2_mic ~ 1 + n_erg11_subs + erg11_cn + aneuploidy + p_no_wt`
+
+`erg11_cn` is Fan's reported *ERG11* copy number and `aneuploidy` their
+reported aneuploidy flag, both covariates and **not filters**, mirroring
+v1.24's treatment of `chr5_cn`. `p_no_wt` is this package's
+`BufferingEstimate.probability` at the *ERG11* call, maximum across
+substitutions where an isolate carries more than one, exactly as in v1.24.
+
+**Censored MICs, fixed now.** Fan report censored values (`<8`, `>=8`, `>64`,
+`>=64`, `>256`). The primary **includes them at their boundary value**, which is
+standard for susceptibility data and avoids dropping the high-MIC tail that
+censoring preferentially creates. A registered sensitivity analysis excludes
+them. If the two disagree in verdict, **both are reported and the primary
+stands**.
+
+**Inference.** Freedman–Lane permutation (10,000, seed 20261228) sign-flipping
+reduced-model residuals at the isolate level; isolate bootstrap (10,000) for the
+increment coefficient's 95% CI; delta-AIC from the same fits. Identical
+machinery to v1.24.
+
+**Decision rule, fixed now — the same three conditions as v1.24, unchanged.**
+
+- *Positive:* Freedman–Lane p < 0.05, bootstrap CI for the `p_no_wt`
+  coefficient excludes zero, **and** delta-AIC < −2. All three.
+- *Not evaluable:* fewer than 30 isolates successfully called, fewer than 5
+  heterozygous *ERG11* calls with P(no WT) < 0.95, or fewer than 3 isolates in
+  each of the resistant and susceptible strata.
+- *Equivalence:* against the same SESOI of |β| = 1.0 log2(MIC) fixed in
+  `examples/p_no_wt_equivalence.py` on 2026-12-24, not revisited here.
+
+**No secondary endpoint is registered.** v1.24 had one and it is not carried
+over, because the subgroup that motivated it is specific to that cohort.
+
+### The ways this fails, written before the data exist
+
+1. **Our calls disagree with Fan's.** Their 92 heterozygous may not survive
+   re-derivation from the reads at our thresholds. If fewer than 5 clear
+   P(no WT) < 0.95, the `not evaluable` branch fires again, and that is a
+   reportable finding about published zygosity calls rather than a reason to
+   adopt their column.
+2. **Copy number absorbs it.** If `erg11_cn` explains the residual and
+   `p_no_wt` adds nothing, the answer is gene amplification — which is the
+   paper's own thesis, tandem duplication — and the honest report says so.
+3. **The effect runs backwards.** If high-MIC isolates are the heterozygous
+   ones, the buffering thesis is contradicted in the largest cohort yet
+   examined, and that is the result.
+
+**Each is a result to report, not a reason to re-cut the cohort.** The cohort
+definition, model, covariates, decision rule and SESOI are fixed as of this
+section.
+
+**Compute, declared.** Only carriers need calling, not all 459 public runs:
+roughly 119 runs at about 1.4 GB each, near 170 GB, which is comparable to
+work already done here. The remaining 340 runs are **not** being called and
+extending to them would require its own section.
+
+**Status: registered, unrun.** No read fetched, no BAM built, no call made, and
+the zygosity-by-MIC cross-tab unopened.
