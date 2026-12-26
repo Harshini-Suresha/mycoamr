@@ -1,0 +1,183 @@
+{
+  "endpoint": "ANALYSIS_PLAN.md v1.35",
+  "secondary": {
+    "loh_windows_called_assumed": 31255,
+    "loh_windows_called_fitted": 31450,
+    "windows_total": 113680,
+    "windows_changing_call": 385,
+    "fraction_changing_call": 0.0033866995073891628,
+    "p_no_wt_at_panel_genes": "not computable from the atlas window counts; it needs the annotate_vcf path over per-isolate VCFs, which this artifact does not carry. Reported as not computed rather than omitted."
+  },
+  "atlas": "data/atlas_merged/atlas_windows.tsv.gz",
+  "window_bp": 10000,
+  "residual_rate": 0.02,
+  "grid": [
+    20000,
+    30000,
+    50000,
+    100000,
+    200000,
+    500000,
+    1000000,
+    2000000
+  ],
+  "assumed_mean_tract": 1000000,
+  "runs_total": 81,
+  "runs_scored": 80,
+  "runs_refused": [
+    "SRR5083827"
+  ],
+  "studies": 80,
+  "windows_scored": 113680,
+  "pooled_fitted_mean_tract": 100000,
+  "folds": [
+    {
+      "fold": 0,
+      "studies_held_out": [
+        "PRJDB45586",
+        "PRJEB55985",
+        "PRJEB73588",
+        "PRJNA1118730",
+        "PRJNA1286762",
+        "PRJNA165025",
+        "PRJNA200311",
+        "PRJNA546118",
+        "PRJNA67719",
+        "PRJNA67751",
+        "PRJNA686496",
+        "PRJNA75221",
+        "PRJNA781758",
+        "PRJNA977487"
+      ],
+      "runs_held_out": 14,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 10.833798328942082,
+      "nll_per_window_assumed": 10.950357890524078,
+      "gain_nats": 0.11655956158199565
+    },
+    {
+      "fold": 1,
+      "studies_held_out": [
+        "PRJEB11905",
+        "PRJEB56023",
+        "PRJEB86013",
+        "PRJNA1122128",
+        "PRJNA1295941",
+        "PRJNA165027",
+        "PRJNA269675",
+        "PRJNA592373",
+        "PRJNA67721",
+        "PRJNA67757",
+        "PRJNA692229",
+        "PRJNA75223",
+        "PRJNA825548",
+        "PRJNA991137"
+      ],
+      "runs_held_out": 14,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 11.490960724658285,
+      "nll_per_window_assumed": 11.601132223358745,
+      "gain_nats": 0.11017149870045984
+    },
+    {
+      "fold": 2,
+      "studies_held_out": [
+        "PRJEB128936",
+        "PRJEB56179",
+        "PRJEB88226",
+        "PRJNA1147312",
+        "PRJNA1295951",
+        "PRJNA165031",
+        "PRJNA421185",
+        "PRJNA635460",
+        "PRJNA67723",
+        "PRJNA67759",
+        "PRJNA741683",
+        "PRJNA75229",
+        "PRJNA842202"
+      ],
+      "runs_held_out": 13,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 11.108151507395704,
+      "nll_per_window_assumed": 11.210619596688067,
+      "gain_nats": 0.10246808929236373
+    },
+    {
+      "fold": 3,
+      "studies_held_out": [
+        "PRJEB1755",
+        "PRJEB58197",
+        "PRJNA1056337",
+        "PRJNA1204374",
+        "PRJNA1299409",
+        "PRJNA165035",
+        "PRJNA432884",
+        "PRJNA674870",
+        "PRJNA67729",
+        "PRJNA67765",
+        "PRJNA75209",
+        "PRJNA75241",
+        "PRJNA851971"
+      ],
+      "runs_held_out": 13,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 10.46989258934496,
+      "nll_per_window_assumed": 10.581426091520802,
+      "gain_nats": 0.1115335021758419
+    },
+    {
+      "fold": 4,
+      "studies_held_out": [
+        "PRJEB27862",
+        "PRJEB58302",
+        "PRJNA1068093",
+        "PRJNA1204910",
+        "PRJNA1342354",
+        "PRJNA165039",
+        "PRJNA433858",
+        "PRJNA67711",
+        "PRJNA67739",
+        "PRJNA67767",
+        "PRJNA75211",
+        "PRJNA75247",
+        "PRJNA889397"
+      ],
+      "runs_held_out": 13,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 11.511687132676583,
+      "nll_per_window_assumed": 11.637085722291824,
+      "gain_nats": 0.12539858961524075
+    },
+    {
+      "fold": 5,
+      "studies_held_out": [
+        "PRJEB46537",
+        "PRJEB58307",
+        "PRJNA1068683",
+        "PRJNA1264048",
+        "PRJNA165021",
+        "PRJNA194436",
+        "PRJNA510147",
+        "PRJNA67715",
+        "PRJNA67741",
+        "PRJNA67777",
+        "PRJNA75219",
+        "PRJNA776301",
+        "PRJNA973218"
+      ],
+      "runs_held_out": 13,
+      "fitted_mean_tract": 100000,
+      "nll_per_window_fitted": 10.55864246150519,
+      "nll_per_window_assumed": 10.685107143266892,
+      "gain_nats": 0.12646468176170167
+    }
+  ],
+  "pooled_gain_nats": 0.11538097576176627,
+  "folds_won": 6,
+  "thresholds": {
+    "margin_nats": 0.002,
+    "min_folds_won": 5,
+    "of_folds": 6
+  },
+  "verdict": "POSITIVE"
+}

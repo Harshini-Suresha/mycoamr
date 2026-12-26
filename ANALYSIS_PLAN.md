@@ -5832,3 +5832,52 @@ whether the het-versus-hom-alt concentration of disagreement reported in section
    sentence in section 3.4 saying so stands unchanged whatever the slope is.
 
 No new accuracy claim is licensed by this endpoint under any outcome.
+
+### v1.35 result — the prior is wrong by tenfold and it barely matters
+
+Run 2026-12-26, `examples/loh_tract_length.py`, artifacts
+`data/validation/loh_tract_length.{json,md}`.
+
+**Primary: POSITIVE, and not marginally.** The fit lands on **100,000 bp in
+every one of the six folds**, never on the assumed 1,000,000. Pooled held-out
+gain **+0.1154 nats per window** against a registered margin of 0.002 — fifty-
+eight times the threshold — and 6 of 6 folds clear it against a registered 5.
+The assumed value was on the grid and lost in every fold.
+
+The fitted 100 kb is an **interior** grid point, not the lower edge, so
+registered null 2 (censoring at the 10 kb resolution floor) does not apply: the
+data had 20,000 and 30,000 available and did not choose them. It is worth
+noting that 100 kb is still five to ten times the 10-20 kb median of called
+tracts, so the likelihood prefers a prior that sits between the assumption and
+the observed tract lengths rather than at either.
+
+**Secondary: the calls barely move.** 31,255 windows called LOH at 1 Mb against
+31,450 at 100 kb, of 113,680 scored; **385 windows change call, 0.34%**. This
+is registered null 3 almost exactly — "the emission term may simply swamp the
+transition prior, in which case the calls barely move... the prior was wrong and
+it did not matter."
+
+**So both halves landed, and the honest headline is the pair.** The transition
+prior is mis-specified by an order of magnitude, the held-out likelihood says so
+without ambiguity, and a user's LOH calls move by a third of a percent. That is
+a robustness result, not a correction: the HMM's posterior is dominated by the
+Poisson emission term at the het depths these isolates carry, which is why a
+tenfold error in the geometric prior survives in the output. It should be
+reported that way and not as a bug fix.
+
+P(no wild-type copy) at panel genes was **not computed**. It needs the
+`annotate_vcf` path over per-isolate VCFs and the atlas carries only window
+counts. Recorded as not computed rather than quietly dropped from the
+secondary.
+
+**Correction to this section's own design, found on running it.** The
+registration says the atlas carries 42 studies and splits folds by study "so
+that no study contributes to both sides". The merged atlas actually carries
+**81 runs across 81 studies — one run per study**. Leave-one-study-out is
+therefore identical to leave-one-run-out here, and the study-level grouping
+provides no protection beyond what run-level grouping already gives. It does
+not invalidate the held-out comparison, since held-out runs are genuinely held
+out, but the stated rationale for grouping by study is vacuous on this artifact
+and the "42 studies" figure in the design above is wrong. One run of 81 was
+refused by the library's own heterozygous-diploid floor and is excluded, which
+the artifact names.
