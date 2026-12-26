@@ -413,9 +413,9 @@ approaching 1.0, while \textit{ERG11} F126L is a buffered heterozygote at
 approximately 0.0. \textbf{A presence-based tool reports both identically.} One
 has lost its wild-type copy and one has not.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig4_disagreement.pdf}
+\includegraphics[width=\columnwidth]{../figures/fig4_disagreement.pdf}
 \caption{Hard genotype calls and the posterior disagree at a consistent rate
 across 73 isolates. (a) Distribution of the per-isolate rate at which the
 caller's hard genotype disagrees with the read-count posterior's maximum
@@ -425,7 +425,7 @@ against the number of sites measured per isolate, showing no systematic
 dependence on depth of ascertainment; the two clusters correspond to sequencing
 batches.}
 \label{fig:disagreement}
-\end{figure*}
+\end{figure}
 
 \begin{table*}[t]
 \caption{Capability comparison against tools that annotate fungal resistance
@@ -452,16 +452,14 @@ Fungal species support & yes & yes & yes & no \\
 \subsection{Against the established fungal resistance caller, higher yield at
 equal precision}
 
-The comparison a reader will ask for is against a tool already in use. FUNGAR
-v2.0.3 was run read-level on eight isolates spanning four patients and a
-250-fold MIC range (0.125--256\,mg/l), under a protocol fixed in advance and
+FUNGAR v2.0.3 was run read-level on eight isolates spanning four patients and
+a 250-fold MIC range (0.125--256\,mg/l), under a protocol fixed in advance and
 hashed into the result. Of 43 loci FUNGAR reports, \textbf{39 are shared}.
 
-The residual discordance is smaller than it first appears and asymmetric in our
-favour. Three of the four FUNGAR-only calls and three of the eight
-mycoamr-only calls are the same event: MRR1 S171P and MRR1 L171P sit at the
-same codon in the same isolates with different reference amino acids, one locus
-described twice by two databases. Netting that artefact leaves \textbf{one
+The residual discordance is smaller than it looks and asymmetric. Three of the
+four FUNGAR-only and three of the eight mycoamr-only calls are one event: MRR1
+S171P and L171P sit at the same codon in the same isolates with different
+reference amino acids, one locus described twice. Netting it leaves \textbf{one
 FUNGAR-only locus--isolate combination (ERG11 L238F) against five found only by
 mycoamr within the genes FUNGAR itself screens} --- three distinct
 substitutions, MRR1 V27I, S757P and G947S. On the four combinations carrying
@@ -473,10 +471,10 @@ five are read-backed at stated allele fractions and are not independently
 verified; unique yield helps only if the extra calls are real, which is exactly
 what these data cannot settle.
 
-The outputs are not interchangeable even where they agree. Every mycoamr call
-carries a zygosity state and an allele fraction; FUNGAR's carry read support
-alone, because it emits no zygosity, phase or loss-of-heterozygosity call.
-Those are therefore not scored against it in either direction.
+The outputs differ even where they agree: every mycoamr call carries a zygosity
+state and an allele fraction, FUNGAR's read support alone. FUNGAR emits no
+zygosity, phase or loss-of-heterozygosity call, so those are not scored against
+it in either direction.
 
 \textbf{The assembly route cannot answer this question in principle.}
 ChroQueTas, the other tool that annotates fungal resistance from sequence,
@@ -518,9 +516,9 @@ magnitude and significance intact: fold 0.482 and 0.580 respectively,
 \textit{P} = 0.0002 at every scale, with the 10\,kb re-aggregation reproducing
 the original count exactly.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig5_loh.pdf}
+\includegraphics[width=\columnwidth]{../figures/fig5_loh.pdf}
 \caption{Loss of heterozygosity is spatially concentrated, and the result does
 not depend on window size. (a) Observed polymorphic windows across 42 studies
 against the mean of a GC- and mappability-matched permutation null (10\,000
@@ -528,7 +526,7 @@ permutations), at 10, 20 and 50\,kb. (b) The ratio of observed to null at each
 scale, with the permutation \textit{P}-value; the concentration holds at every
 scale tested.}
 \label{fig:loh}
-\end{figure*}
+\end{figure}
 
 \subsection{Annotation cost is linear and small}
 

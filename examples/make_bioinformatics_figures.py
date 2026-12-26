@@ -62,7 +62,7 @@ def panel(ax, letter: str, dx: float = -0.085, dy: float = 1.06) -> None:
 # ---------------------------------------------------------------- Figure 1
 def figure1_workflow(outdir: Path) -> None:
     """Pipeline overview, the house opener."""
-    fig, ax = plt.subplots(figsize=(7.1, 2.9))
+    fig, ax = plt.subplots(figsize=(7.1, 2.5))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 40)
     ax.axis("off")
@@ -124,7 +124,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
         t = sum(counts[i][str(s)][1] for i in counts if str(s) in counts[i])
         obs.append(t / (c + t) if (c + t) else math.nan)
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.0),
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.8),
                              gridspec_kw={"width_ratios": [3, 2]})
 
     ax = axes[0]
@@ -153,7 +153,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
                 ha="center", fontsize=7.4, color=INK)
     ax.set_ylabel("held-out negative log-likelihood\nper pair (lower better)")
     ax.set_ylim(0, 0.80)
-    panel(ax, "b")
+    panel(ax, "b", dx=-0.13)
 
     fig.tight_layout()
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
@@ -169,7 +169,8 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     scaled = json.loads((val / "missed_calls_benchmark_scaled.json").read_text())
     rows = scaled["per_isolate"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.0))
+    # Single-column float: panels stack, so each keeps the full column width.
+    fig, axes = plt.subplots(2, 1, figsize=(3.35, 3.35))
 
     ax = axes[0]
     rates = sorted(r["gt_vs_map_disagreements"] / r["n_measured"]
@@ -180,19 +181,21 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.set_xlabel("per-isolate GT vs posterior-MAP disagreement rate")
     ax.set_ylabel("isolates")
     ax.legend(frameon=False, loc="upper right")
-    panel(ax, "a")
+    # Narrow stacked panels: the default offset puts the letter on the ticks.
+    panel(ax, "a", dx=-0.2, dy=1.12)
 
     ax = axes[1]
-    xs = [r["n_measured"] for r in rows]
+    # Thousands: six-digit ticks do not fit a single column.
+    xs = [r["n_measured"] / 1000 for r in rows]
     ys = [r["gt_vs_map_disagreements"] / r["n_measured"] for r in rows]
     ax.scatter(xs, ys, s=15, color=ACCENT, alpha=0.75, edgecolor="none")
     ax.axhline(scaled["totals"]["gt_vs_map_disagreements"]
                / scaled["totals"]["n_measured"],
                color=WARN, lw=1.3, ls="--", label="pooled 0.0422")
-    ax.set_xlabel("measured sites per isolate")
+    ax.set_xlabel("measured sites per isolate (thousands)")
     ax.set_ylabel("disagreement rate")
     ax.legend(frameon=False, loc="upper right")
-    panel(ax, "b")
+    panel(ax, "b", dx=-0.2, dy=1.12)
 
     fig.tight_layout()
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
@@ -281,7 +284,8 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     win = json.loads(
         (val / "window_sensitivity" / "window_size_sensitivity.json").read_text()
     )
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.7))
+    # Single-column float: panels stack, so each keeps the full column width.
+    fig, axes = plt.subplots(2, 1, figsize=(3.35, 3.35))
 
     # The 10 kb scale is the native one; its primary lives in the artifact the
     # sensitivity record names, and is read from there rather than restated.
@@ -311,21 +315,27 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_ylabel("polymorphic windows")
     ax.set_xlabel("window size")
     ax.legend(frameon=False, loc="upper right", fontsize=7.5)
-    panel(ax, "a")
+    # Narrow stacked panels: the default offset puts the letter on the ticks.
+    panel(ax, "a", dx=-0.2, dy=1.12)
 
     ax = axes[1]
     folds = [o / n for o, n in zip(obs, nulls, strict=True)]
     ax.plot(list(x), folds, "o-", color=ACCENT, ms=5, lw=1.4)
     ax.axhline(1.0, color=MUTED, ls="--", lw=0.9)
+    # The P value is identical at all three scales, so it is stated once
+    # rather than repeated over every point, which does not fit one column.
     for i, f in enumerate(folds):
-        ax.annotate(f"{f:.3f}\nP = 0.0002", (i, f), textcoords="offset points",
-                    xytext=(0, 9), ha="center", fontsize=6.8, color=INK)
+        align = "left" if i == 0 else "right" if i == len(folds) - 1 else "center"
+        ax.annotate(f"{f:.3f}", (i, f), textcoords="offset points",
+                    xytext=(0, 9), ha=align, fontsize=7.2, color=INK)
+    ax.text(0.5, 0.06, "P = 0.0002 at every scale", transform=ax.transAxes,
+            ha="center", fontsize=7.2, color=INK)
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels)
     ax.set_ylabel("observed / null (fold)")
     ax.set_xlabel("window size")
     ax.set_ylim(0, 1.25)
-    panel(ax, "b")
+    panel(ax, "b", dx=-0.2, dy=1.12)
 
     fig.tight_layout()
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",

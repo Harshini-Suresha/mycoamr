@@ -344,16 +344,14 @@ comparison records what each tool reports, not how accurately it reports it.
 
 ### 3.8 Against the established fungal resistance caller, higher yield at equal precision
 
-The comparison a reader will ask for is against a tool already in use. FUNGAR
-v2.0.3 was run read-level on eight isolates spanning four patients and a
-250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
+FUNGAR v2.0.3 was run read-level on eight isolates spanning four patients and
+a 250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
 hashed into the result. Of 43 loci FUNGAR reports, **39 are shared**.
 
-The residual discordance is smaller than it first appears and asymmetric in our
-favour. Three of the four FUNGAR-only calls and three of the eight
-mycoamr-only calls are the same event: MRR1 S171P and MRR1 L171P sit at the
-same codon in the same isolates with different reference amino acids, one locus
-described twice by two databases. Netting that artefact leaves **one
+The residual discordance is smaller than it looks and asymmetric. Three of the
+four FUNGAR-only and three of the eight mycoamr-only calls are one event: MRR1
+S171P and L171P sit at the same codon in the same isolates with different
+reference amino acids, one locus described twice. Netting it leaves **one
 FUNGAR-only locus-isolate combination (ERG11 L238F) against five found only by
 mycoamr within the genes FUNGAR itself screens** — three distinct substitutions,
 MRR1 V27I, S757P and G947S. On the four combinations carrying truth labels both
@@ -365,10 +363,10 @@ stated allele fractions and are not independently verified; unique yield helps
 only if the extra calls are real, which is exactly what these data cannot
 settle.
 
-The outputs are not interchangeable even where they agree. Every mycoamr call
-carries a zygosity state and an allele fraction; FUNGAR's carry read support
-alone, because it emits no zygosity, phase or loss-of-heterozygosity call.
-Those are therefore not scored against it in either direction.
+The outputs differ even where they agree: every mycoamr call carries a zygosity
+state and an allele fraction, FUNGAR's read support alone. FUNGAR emits no
+zygosity, phase or loss-of-heterozygosity call, so those are not scored against
+it in either direction.
 
 **The assembly route cannot answer this question in principle.** ChroQueTas, the
 other tool that annotates fungal resistance from sequence, consumes assemblies,
@@ -578,7 +576,7 @@ of ascertainment; the two clusters correspond to sequencing batches.
 does not depend on window size. (a) Observed polymorphic windows across 42
 studies against the mean of a GC- and mappability-matched permutation null
 (10 000 permutations), at 10, 20 and 50 kb. (b) The ratio of observed to null at
-each scale, with the permutation *P*-value; the concentration holds at every
+each scale, with the permutation *P*-value, identical at all three; the concentration holds at every
 scale tested.
 
 ---
