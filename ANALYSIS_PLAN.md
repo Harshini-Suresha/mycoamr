@@ -5682,3 +5682,80 @@ the figures themselves are regenerated and gated by
 `notebooks/manuscript_figures.ipynb`; the LaTeX has not been brought into line.
 This is the same staleness that makes `tests/test_manuscript_latex_in_sync.py`
 skip, stated plainly so it is not mistaken for a figure-numbering slip.
+
+## The LOH HMM's mean tract length, v1.35 — registered before the grid is scored
+
+*Plan SHA-256 immediately before this line was added:* `817c27bfb8fb3939c70ebac23eb6f32a018548f112e52c063d940aa102d78860`
+
+**The gap.** `src/mycoamr/zygosity/hmm.py:48` sets
+`DEFAULT_MEAN_TRACT = 1_000_000` with the comment "A tract is expected to run
+about a megabase". Every other constant in that module traces to something
+measured; this one traces to an expectation. It is load-bearing:
+`p_switch = min(0.5, window_size / max(mean_tract, window_size))`, so at 10 kb
+windows the assumption fixes the transition probability at 0.01. A mean of
+20 kb would make it 0.5 — a different model, not a tuned one.
+
+**What the atlas already shows.** `atlas_feature_coincidence.md` measures
+called tracts at a median of 20 kb near contig ends and 10 kb in the interior,
+with 1.75-4.61% reaching 100 kb and a maximum of 330 kb. The prior expects
+tracts 50 to 100 times longer than the longest observed. That descriptive
+result is already committed and reported; this endpoint asks whether correcting
+the prior changes anything a user would see.
+
+**Why SBC does not already cover this.** Section 3.2 of the manuscript states
+that simulation-based calibration "calibrates the posteriors under the model
+family they assume". SBC draws its data from the same geometric prior it then
+checks, so it cannot detect a prior that does not match reality. Passing SBC
+and having a wrong mean tract length are not in conflict.
+
+### Design
+
+Input: `data/atlas_merged/atlas_windows.tsv.gz` — 115,104 windows, 81 runs,
+42 studies, columns `run, study, contig, start, end, covered_bp, het, hom, loh`.
+
+Leave-one-study-group-out over **6 folds**, splitting by study so that no study
+contributes to both sides. For each fold: fit `mean_tract` on the training
+studies by maximising the HMM's own marginal likelihood over a fixed grid, then
+score the held-out studies.
+
+Grid, fixed now: `mean_tract` in {20_000, 30_000, 50_000, 100_000, 200_000,
+500_000, 1_000_000, 2_000_000}. The assumed value is a grid point so it can win.
+
+**Primary metric: held-out negative log-likelihood per window of the LOH state,
+lower better.** Compared between the assumed 1 Mb and the fitted value.
+
+### Thresholds, fixed before the grid is scored
+
+1. The fitted value must beat 1 Mb by **>= 0.002 nats per window**, pooled.
+2. It must win in **>= 5 of 6 folds**.
+
+Both must hold. If either fails the registered verdict is **NEGATIVE** and is
+recorded as negative. The margin is the same one v1.34 used, chosen for that
+reason and not tuned to this endpoint. **The grid will not be widened, the fold
+count will not be changed, and the margin will not be moved after seeing the
+result.**
+
+### Secondary, pre-specified as secondary and not a success criterion
+
+Change in the number of called LOH windows, and in P(no wild-type copy) at
+panel-gene variants, between the assumed and fitted priors. Reported whatever
+it shows. No threshold attaches to it.
+
+### Three ways this returns null, written down in advance
+
+1. **Circularity.** The 10-20 kb tract measurement comes from the same HMM that
+   carries the 1 Mb prior. The prior favours long tracts and the measurement
+   still came out short, so the direction is conservative, but the two are not
+   independent and a clean answer may not be extractable from called tracts.
+2. **Censoring.** A 10 kb median is one window at 10 kb resolution. The
+   distribution is censored from below; the true mean could be smaller than any
+   grid point, in which case the grid's lower edge wins trivially and the fit is
+   uninformative rather than a finding.
+3. **The likelihood may dominate.** With hundreds of het calls per window the
+   emission term may swamp the transition prior, leaving the calls unchanged.
+   That is a perfectly good result and will be reported as one: the prior was
+   wrong and it did not matter.
+
+No p-value is computed. Windows within a tract are not independent, so a
+per-window count overstates the effective sample size; this is registered as an
+effect size with per-fold spread, as v1.34 was.

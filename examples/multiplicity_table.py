@@ -36,6 +36,12 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.35 scores the HMM's mean tract length against the assumed 1 Mb on
+    # held-out studies. Registered as an effect-size measurement, as v1.34 was:
+    # windows within a tract are not independent, so no p-value is computed
+    # from the window counts and none joins any correction family.
+    ("v1.35", "Held-out predictive value of the fitted LOH mean tract length",
+     "effect size only; no p-value computed, so no correction applies"),
     # v1.34 scores the measured trans asymptote against two alternatives on
     # held-out isolates. Registered as an effect-size measurement and not as a
     # hypothesis test: one het site joins many pairs, so no p-value is computed
