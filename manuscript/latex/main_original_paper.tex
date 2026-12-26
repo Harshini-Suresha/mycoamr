@@ -76,7 +76,7 @@ heterozygosity, variant annotation, calibration}
 
 Azole resistance in \textit{Candida} species arises through a small,
 well-catalogued set of mutations, principally in \textit{ERG11} and in the
-transcription factors that regulate efflux. Current annotation tools report
+transcription factors that regulate efflux \citep{ford2015}. Current annotation tools report
 these as presence or absence: a variant call matching a catalogued resistance
 mutation is reported as that mutation, and the isolate is annotated accordingly.
 
@@ -88,7 +88,7 @@ resistance phenotype is partially or wholly buffered. This is not a hypothesis:
 it has been demonstrated directly by allele replacement, in \textit{C. albicans}
 and in \textit{C. parapsilosis}, by constructing the heterozygote and the
 homozygote in a common background and measuring each
-\citep{coste2006,heilmann2010,hartuis2024}. An early and rarely cited instance
+\citep{coste2006,heilmann2010,hartuis2024,despres2025}. An early and rarely cited instance
 makes the point sharply: replacing a single \textit{ERG11} copy in the
 Darlington strain produced only a modest increase in resistance, while
 homozygous substitution went considerably further \citep{kakeya2000}.
@@ -97,7 +97,8 @@ The phenotypically relevant quantity is therefore not whether the mutation is
 present but \textbf{whether any wild-type copy remains}. That depends on
 zygosity, on copy number, on phase when two mutations occur in one gene, and on
 loss of heterozygosity, which removes the buffering homologue and is a
-recognised route to azole resistance \citep{coste2007}. None of these is
+recognised route to azole resistance
+\citep{coste2007,todd2019,vandezande2024,scott2026}. None of these is
 reported by any current annotation tool, and the parameters required to combine
 them are, in current practice, assumed.
 
@@ -112,7 +113,10 @@ that reports a zygosity posterior for a fungal resistance variant, and no
 published analysis that treats fungal resistance annotation as a question about
 the surviving copy rather than about the mutation's presence. Two recent
 preprints apply zygosity-aware language models to variant effect prediction,
-which is convergent in reasoning and disjoint in application.
+which is convergent in reasoning and disjoint in application. A parallel
+effort predicts antifungal resistance from population-genomic footprints
+\citep{jay2026popgen}, a different route to the same clinical question that
+does not model the surviving copy.
 
 We set out to establish whether P(no wild-type copy) can be measured from
 routine short-read data with stated uncertainty, and whether that measurement
@@ -440,7 +444,8 @@ batches.}
 
 \begin{table*}[t]
 \caption{Capability comparison against tools that annotate fungal resistance
-variants, from a bounded prior-art search (December 2026). The comparison
+variants, from a bounded prior-art search (December 2026; see also
+\citealp{gadorwhyte2026}). The comparison
 records what each tool reports, not how accurately it reports it.}
 \label{tab:capability}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
@@ -622,8 +627,9 @@ rather than inferred. These do not depend on the clinical prediction holding.
 
 What is not established is that the quantity predicts resistance phenotype
 better than presence does. Five registered endpoints returned nulls, and the
-analysis above locates the cause upstream of the model: no public cohort
-combines retained heterozygosity with phenotype variance, because the sampling
+analysis above locates the cause upstream of the model: no public cohort combines retained heterozygosity with phenotype variance ---
+the large susceptibility surveys that do exist report no genomes
+\citep{mctaggart2020,alkhars2023} --- because the sampling
 that generates public fungal genomes selects against their co-occurrence. We
 report this as a structural property of the archive rather than as bad luck,
 having tested it twice across four species and 6{,}536 runs.

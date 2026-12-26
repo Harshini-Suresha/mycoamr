@@ -54,7 +54,7 @@ Supplementary data are available at *Bioinformatics* online.
 
 Azole resistance in *Candida* species arises through a small, well-catalogued
 set of mutations, principally in *ERG11* and in the transcription factors that
-regulate efflux. Current annotation tools report these as presence or absence:
+regulate efflux (Ford *et al.* 2015). Current annotation tools report these as presence or absence:
 a variant call matching a catalogued resistance mutation is reported as that
 mutation, and the isolate is annotated accordingly.
 
@@ -65,8 +65,8 @@ wild-type allele on the other. The wild-type enzyme continues to be produced,
 and the resistance phenotype is partially or wholly buffered. This is not a
 hypothesis: it has been demonstrated directly by allele replacement, in
 *C. albicans* and in *C. parapsilosis*, by constructing the heterozygote and
-the homozygote in a common background and measuring each (Coste *et al.* 2006;
-Heilmann *et al.* 2010; Hartuis *et al.* 2024). An early and rarely cited
+the homozygote in a common background and measuring each (Coste *et al.* 2006; Heilmann *et al.* 2010; Hartuis *et al.* 2024; Després
+*et al.* 2025). An early and rarely cited
 instance makes the point sharply: replacing a single *ERG11* copy in the
 Darlington strain produced only a modest increase in resistance, while
 homozygous substitution went considerably further (Kakeya *et al.* 2000).
@@ -74,8 +74,8 @@ homozygous substitution went considerably further (Kakeya *et al.* 2000).
 The phenotypically relevant quantity is therefore not whether the mutation is
 present but **whether any wild-type copy remains**. That depends on zygosity, on
 copy number, on phase when two mutations occur in one gene, and on loss of
-heterozygosity, which removes the buffering homologue and is a recognised route
-to azole resistance. None of these is reported by any current annotation tool,
+heterozygosity, which removes the buffering homologue and is a recognised route to azole resistance (Coste *et al.* 2007; Todd *et al.*
+2019; Vande Zande *et al.* 2024; Scott *et al.* 2026). None of these is reported by any current annotation tool,
 and the parameters required to combine them are, in current practice, assumed.
 
 The same question is asked in human cancer genomics, and answered differently.
@@ -89,7 +89,10 @@ zygosity posterior for a fungal resistance variant, and no published analysis
 that treats fungal resistance annotation as a question about the surviving
 copy rather than about the mutation's presence. Two recent preprints apply
 zygosity-aware language models to variant effect prediction, which is
-convergent in reasoning and disjoint in application.
+convergent in reasoning and disjoint in application. A parallel effort
+predicts antifungal resistance from population-genomic footprints (Jay *et
+al.* 2026), a different route to the same clinical question that does not
+model the surviving copy.
 
 We set out to establish whether P(no wild-type copy) can be measured from
 routine short-read data with stated uncertainty, and whether that measurement
@@ -339,7 +342,8 @@ approaching 1.0, while *ERG11* F126L is a buffered heterozygote at approximately
 wild-type copy and one has not (Fig. 4).
 
 **Table 2.** Capability comparison against tools that annotate fungal
-resistance variants, from a bounded prior-art search (December 2026). The
+resistance variants, from a bounded prior-art search (December 2026; see also Gador-Whyte
+*et al.* 2026). The
 comparison records what each tool reports, not how accurately it reports it.
 
 | Capability | mycoamr | Presence-based annotators | ChroQueTas | Oncology zygosity tools |
@@ -499,8 +503,9 @@ inferred. These do not depend on the clinical prediction holding.
 
 What is not established is that the quantity predicts resistance phenotype
 better than presence does. Five registered endpoints returned nulls, and the
-analysis above locates the cause upstream of the model: no public cohort
-combines retained heterozygosity with phenotype variance, because the sampling
+analysis above locates the cause upstream of the model: no public cohort combines retained heterozygosity with phenotype variance —
+the large susceptibility surveys that do exist report no genomes (McTaggart
+*et al.* 2020; Alkhars *et al.* 2023) — because the sampling
 that generates public fungal genomes selects against their co-occurrence. We
 report this as a structural property of the archive rather than as bad luck,
 having tested it twice across four species and 6,536 runs.
