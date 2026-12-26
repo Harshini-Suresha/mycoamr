@@ -5893,3 +5893,95 @@ verdict POSITIVE; and a set with a slope far below 1 but an advantage in only
 20 of 28 isolates returns NEGATIVE, confirming both thresholds bind
 independently. The seed, the resample count, the slope null of 1 and the
 24-of-28 floor are the registered ones and are not arguments.
+
+## Does fluconazole selection drive loss of the wild-type copy at azole loci? v1.37 — registered before a single read is downloaded
+
+*Plan SHA-256 immediately before this line was added:* `2cda1fdcb2ab6d1dbcb2bd0ed7f9e7ab3107d58e8ff6a1ad5c11471731f4669c`
+
+**Why this endpoint and not the one we wanted.** Six registered endpoints
+returned nulls, and the manuscript attributes them to the archive rather than
+the model: no public cohort combines retained heterozygosity with phenotype
+variance. A screen of the last year of deposits
+(`data/validation/new_cohort_screen.md`) confirmed that claim and turned up no
+cohort that can test the clinical prediction. It did turn up a design that can
+test something smaller and adjacent, and this registration is for that and
+nothing more.
+
+**The scope limit, stated before any result exists.** These are laboratory
+lineages of a laboratory strain under laboratory selection. **A positive result
+here supports a mechanism and does not support a clinical claim**, and it does
+not reverse, soften or replace any of the registered nulls. It will not be
+written up as though it did. If the manuscript reports this at all it reports
+it as a mechanistic observation in evolved lineages, with that sentence
+attached.
+
+**Data, fixed now.** PRJNA1394484 (*Cell* 2026, PMC13293528), the
+*C. albicans* arm only: **51 runs**, separated from the project's 102
+*S. cerevisiae* runs by NCBI per-run organism because ENA returns no tax_id
+for this project. The split by the archive's own sample titles is **47
+lineages evolved in 0.7 ug/mL fluconazole** and **4 untreated parents**:
+
+```
+parents (4):  SRR36652814 SRR36652816 SRR36652820 SRR36652821
+```
+
+The remaining 47 are the evolved arm. Group assignment comes from the
+deposited sample titles and from nothing else. Any run whose calling fails is
+reported as a failure with its reason and is **not** replaced, because
+replacing failures with successes is how a curated set gets built by accident.
+
+**Loci, fixed now by rule.** The 10 genes in this project's own committed
+*C. albicans* panel whose `drug_classes` contains `azole`:
+
+```
+CDR1 CDR2 ERG11 ERG251 ERG3 ERG6 MDR1 MRR1 TAC1 UPC2
+```
+
+Selected by that rule, not by hand, and not revisited after any result. The
+panel's 4 non-azole genes (FKS1, FUR1, FCY1, FCY2) are the **negative-control
+locus set** described below.
+
+### Primary endpoint
+
+Mean P(no wild-type copy) across the 10 azole loci, per run. **One-sided
+permutation test** of the difference in group means, evolved minus parents,
+10,000 permutations, **seed 20261227**, alternative = evolved greater.
+
+**The null is no shift**: fluconazole selection does not measurably drive loss
+of the wild-type copy at azole loci over this experiment's duration. That is
+the outcome this registration expects, on the same reasoning as every null
+before it — 0.7 ug/mL is below the SC5314 MIC and the lineages were not
+selected to fixation for resistance.
+
+### Thresholds, fixed before any read is downloaded
+
+1. Permutation **P < 0.05**.
+2. Difference in mean P(no wild-type copy) **>= 0.10**.
+
+Both must hold. Either failing gives **NEGATIVE**, which will be reported as
+such. A statistically significant shift of 0.02 is not a finding and the
+second threshold exists so that it cannot be presented as one.
+
+### The falsification check this endpoint must pass
+
+A genome-wide rise in homozygosity under any stress would move the azole loci
+without being about azoles at all. So: the same statistic is computed on the
+**4 non-azole panel genes**, for which no drug was applied. **If the
+non-azole set moves by >= 0.10 as well, the primary is reported as
+uninterpretable rather than positive**, whatever its P-value. This check can
+veto a positive result; it cannot create one.
+
+### Secondary, descriptive, no thresholds and no verdicts
+
+Per-gene breakdown; genome-wide LOH tract burden in 10 kb windows for both
+arms; and the `hsp104` wild-type against null split, which the source paper
+treats as its own contrast. None of these can change the primary verdict.
+
+**Power, stated honestly.** The baseline rests on **4 near-isogenic parents**.
+That is a weakly estimated ancestral state, and a null here is therefore weak
+evidence of absence rather than evidence of no effect. The registration says
+so now so that a null is not later dressed up as a disproof.
+
+**Scorer.** `examples/score_v137_loh_selection.py`, to be written and
+committed **before** any run is called, and validated on synthetic sets with
+known shifts, exactly as the v1.36 scorer was.
