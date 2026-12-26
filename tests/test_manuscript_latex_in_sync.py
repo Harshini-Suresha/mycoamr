@@ -21,7 +21,15 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MARKDOWN = ROOT / "manuscript" / "bioinformatics_draft.md"
+#: Both paper-length markdown documents are checked. bioinformatics_draft.md is
+#: the long draft; bioinformatics_original_paper.md is the submission source and
+#: is what main_original_paper.tex is now a rendering of. Pinning only the long
+#: draft left the submission pair unguarded, which is the drift these tests
+#: exist to catch.
+MARKDOWN_DOCS = (
+    ROOT / "manuscript" / "bioinformatics_draft.md",
+    ROOT / "manuscript" / "bioinformatics_original_paper.md",
+)
 LATEX = (
     ROOT / "manuscript" / "latex" / "main.tex",
     ROOT / "manuscript" / "latex" / "main_original_paper.tex",
@@ -35,7 +43,11 @@ def _flat(text: str) -> str:
 
 
 def _texts() -> list[tuple[str, str]]:
-    out = [(MARKDOWN.name, _flat(MARKDOWN.read_text(encoding="utf-8")))]
+    out = [
+        (m.name, _flat(m.read_text(encoding="utf-8")))
+        for m in MARKDOWN_DOCS
+        if m.exists()
+    ]
     for p in LATEX:
         if p.exists():
             out.append((p.name, _flat(p.read_text(encoding="utf-8"))))

@@ -25,7 +25,7 @@ Checked individually rather than counted. The pattern:
   `by_evidence_strength` and `evidence_trend`. The renderer does not write those
   sections into the markdown; the data is committed.
 - **Literature, not ours.** `741,793` is Gong *et al.*'s filtered site matrix,
-  cited. `25265235` and `25265236` are Zenodo DOIs. `1,309` is the test count.
+  cited. `25265235` and `25265236` are Zenodo DOIs. `1,309` was the test count when this audit ran; it is 1,315 as of 2026-12-26, when the LaTeX sync test gained the submission markdown (three further parametrized cases). The paper quotes the current figure.
 
 ## Every load-bearing figure verified against its artifact
 

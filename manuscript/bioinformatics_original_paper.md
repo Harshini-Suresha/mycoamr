@@ -135,7 +135,7 @@ registered in a version-controlled analysis plan before the data were
 inspected, with its threshold, its primary comparison and its failure modes
 stated in advance; the plan's SHA-256 is recorded in each result artifact.
 Registered endpoints that returned nulls are reported here alongside those that
-did not. Software is Apache-2.0, tested by 1,309 automated tests across six
+did not. Software is Apache-2.0, tested by 1,315 automated tests across six
 continuous-integration jobs, and every numeric claim in this paper is backed by
 a committed artifact whose integrity is checked by an automated provenance gate.
 
