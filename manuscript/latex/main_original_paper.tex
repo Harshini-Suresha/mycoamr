@@ -208,6 +208,23 @@ error 0.0021 over the same deciles (Fig.~\ref{fig:calibration}c). This
 calibrates the posteriors under the model family they assume and does not
 validate the emission distribution against real caller output.
 
+That limit is not rhetorical: simulation-based calibration draws its data from
+the same geometric prior it then checks, so it cannot detect a prior that does
+not match reality. We therefore fitted the mean tract length on held-out
+studies instead of assuming it. Over 80 isolates and 113,680 covered windows,
+leave-one-out fitting selected 100\,kb in all six folds and never the 1\,Mb the
+implementation assumes, improving held-out log-likelihood by 0.115 nats per
+window against a pre-registered margin of 0.002. The calls barely move: 31,255
+windows are called LOH at 1\,Mb against 31,450 at 100\,kb, and 385 windows
+(0.34\%) change call. A transition prior mis-specified by an order of magnitude
+leaves the output almost unaffected, because the Poisson emission term
+dominates the posterior at these heterozygous depths. This cuts against the
+argument of Section~\ref{sec:trans}, where measuring an assumed constant did
+change the answer, and the contrast is the point: whether an unmeasured prior
+matters is an empirical question, not a methodological presumption. We leave
+the default at 1\,Mb so that every artifact in this paper reproduces
+byte-identically, and record the measured value rather than adopting it.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig2_calibration.pdf}
@@ -227,6 +244,7 @@ cannot be rejected ($\chi^2$ = 13.6, 9 d.f., \textit{P} = 0.1361).}
 
 \subsection{The trans prior is 0.097, not 0.5, and using the measured value
 halves held-out error}
+\label{sec:trans}
 
 The phase prior of Section~2.4 is assumed in current practice: the published
 block-switch model fixes its long-range asymptote at 0.5, so that two distant

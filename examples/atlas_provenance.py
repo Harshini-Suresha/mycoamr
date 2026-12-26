@@ -33,6 +33,18 @@ from pathlib import Path
 #: module rather than a script, the module is named instead.
 CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
+        (
+            "LOH mean tract length fits at 100 kb in 6/6 held-out folds, never "
+            "the assumed 1 Mb; 0.115 nats/window gain, 385 of 113,680 windows "
+            "(0.34%) change call"
+        ),
+        (
+            "data/validation/loh_tract_length.json",
+            "data/validation/loh_tract_length.md",
+        ),
+        "examples/loh_tract_length.py",
+    ),
+    (
         "90 logged runs, 81 usable at >=90% coverage (A 42/45, B 39/45)",
         (
             "data/atlas_merged/atlas_summary.md",
