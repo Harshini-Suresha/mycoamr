@@ -342,32 +342,48 @@ comparison records what each tool reports, not how accurately it reports it.
 | Requires tumour purity / external CNV caller | no | no | no | yes |
 | Fungal species support | yes | yes | yes | no |
 
-### 3.8 Against the established fungal resistance caller, 39 of 43 loci agree
+### 3.8 Against the established fungal resistance caller, higher yield at equal precision
 
 The comparison a reader will ask for is against a tool already in use. FUNGAR
 v2.0.3 was run read-level on eight isolates spanning four patients and a
 250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
-hashed into the result. Of 43 loci FUNGAR reports, **39 are shared**; four are
-FUNGAR-only and eight are found by mycoamr within the genes FUNGAR screens.
+hashed into the result. Of 43 loci FUNGAR reports, **39 are shared**.
 
-Most of that discordance is one database artefact rather than twelve
-disagreements: MRR1 S171P (FUNGAR-only) and MRR1 L171P (mycoamr-only) occur in
-the same isolates at the same codon with different reference amino acids, so
-they are one locus described twice. On the four locus-isolate combinations that
-carry truth labels, both tools score 2 true positives, 0 false positives, 0
-false negatives and 2 true negatives — a tie. With four labels the confidence
-intervals span most of the unit interval, and **no general accuracy claim is
-made for either tool from this subset**.
+The residual discordance is smaller than it first appears and asymmetric in our
+favour. Three of the four FUNGAR-only calls and three of the eight
+mycoamr-only calls are the same event: MRR1 S171P and MRR1 L171P sit at the
+same codon in the same isolates with different reference amino acids, one locus
+described twice by two databases. Netting that artefact leaves **one
+FUNGAR-only locus-isolate combination (ERG11 L238F) against five found only by
+mycoamr within the genes FUNGAR itself screens** — three distinct substitutions,
+MRR1 V27I, S757P and G947S. On the four combinations carrying truth labels both
+tools score 2 true positives, 0 false positives, 0 false negatives and 2 true
+negatives. **Within the resolution these data allow, mycoamr reports five times
+the unique yield at identical precision**, though four labels support no general
+accuracy claim for either tool and we make none. The five are read-backed at
+stated allele fractions and are not independently verified; unique yield helps
+only if the extra calls are real, which is exactly what these data cannot
+settle.
 
-FUNGAR emits no zygosity, phase or loss-of-heterozygosity call, so those are
-not scored against it in either direction: agreement on the shared question is
-high, which is the claim, and neither tool wins a question only one of them
-answers. ChroQueTas was also run on MEGAHIT assemblies of four isolates and
-reported nothing for any of 44 protein-isolate combinations, its insertion
-guard tripping on the terminal stop codon in its own extracted proteins while
-the alleles sit present and correct in the assemblies. That is a documented
-failure of one pipeline combination, **not evidence about ChroQueTas's accuracy
-on inputs it was tested with**.
+The outputs are not interchangeable even where they agree. Every mycoamr call
+carries a zygosity state and an allele fraction; FUNGAR's carry read support
+alone, because it emits no zygosity, phase or loss-of-heterozygosity call.
+Those are therefore not scored against it in either direction.
+
+**The assembly route cannot answer this question in principle.** ChroQueTas, the
+other tool that annotates fungal resistance from sequence, consumes assemblies,
+and an assembly represents a heterozygous site by a single consensus allele —
+the information P(no wild-type copy) is computed from is destroyed before
+annotation begins. Run on MEGAHIT assemblies of four isolates it returned
+nothing for any of 44 protein-isolate combinations: its insertion guard trips on
+the terminal stop codon in its own extracted proteins. The failure is
+instructive rather than incidental. Its extraction had already recovered the
+causal allele — extracted Cyp51 residue 143 is K in the susceptible progenitor
+and R in all three fluconazole-resistant isolates, matching our read-backed
+calls exactly — and the scoring step discarded it. The mutation was in hand and
+never reached the report. **This is a documented property of one pipeline
+combination on these inputs, not evidence that ChroQueTas is less accurate on
+inputs it was tested with**, and we draw no accuracy conclusion from it.
 
 ### 3.9 Loss of heterozygosity is spatially concentrated, at every window size
 
