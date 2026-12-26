@@ -36,6 +36,14 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.37 tests one permutation difference in P(no wild-type copy) between
+    # fluconazole-evolved lineages and their untreated parents. Its own family:
+    # a single pre-specified two-group contrast. The non-azole locus set is a
+    # falsification check that can only veto a positive, never create one, so
+    # it is not a second test of the hypothesis and adds no multiplicity. The
+    # per-gene and hsp104 breakdowns carry no thresholds and no verdicts.
+    ("v1.37", "P(no wild-type copy) under fluconazole selection",
+     "own family; one pre-specified permutation test, veto-only control set"),
     # v1.36 scales the orthogonal-caller comparison to 28 isolates and tests
     # one regression slope against a null of 1. Its own family: a single
     # pre-specified slope with a bootstrap CI, so the correction is internal to

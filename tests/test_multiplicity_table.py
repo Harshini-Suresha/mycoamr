@@ -15,7 +15,7 @@ TABLE = REPO / "data/validation/multiplicity_table.tsv"
 #: tract length and v1.36's orthogonal-caller sections (2026-12-26).
 #: A new test-bearing plan section must update this count AND regenerate the
 #: table, in the same change.
-EXPECTED_TEST_SECTIONS = 43
+EXPECTED_TEST_SECTIONS = 44
 
 
 def test_table_matches_programmatic_count_from_the_plan():
