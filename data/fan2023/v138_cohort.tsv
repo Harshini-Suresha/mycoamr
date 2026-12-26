@@ -1,0 +1,120 @@
+sra_accession	strain_id	erg11_substitution	erg11_copy_number	aneuploidy	polyploidy	coverage_depth	fluconazole_mic_reported	fan_erg11_heterozygosity_NOT_A_PREDICTOR
+F3162	F3162	Y132F, S154F	2	－	Diploid	130.13	64/R	Homozygous
+F3328	F3328	Y132F, S154F	7	－	Diploid	129.99	512/R	Heterozygous
+F3330	F3330	Y132F, S154F	2	－	Diploid	123.96	16/R	Heterozygous
+F3334	F3334	Y132F, S154F	8	－	Diploid	120.97	512/R	Heterozygous
+F3344	F3344	Y132F, S154F, P397S	6	－	Diploid	115.11	256/R	Heterozygous
+F3348	F3348	Y132F, S154F	2	－	Diploid	122.24	16/R	Heterozygous
+F3358	F3358	Y132F, S154F	6	－	Diploid	121.66	256/R	Homozygous
+F3372	F3372	Y132F, S154F	6	－	Diploid	121.4	256/R	Heterozygous
+F3374	F3374	Y132F, S154F	8	－	Diploid	167.37	512/R	Heterozygous
+F3390	F3390	Y132F, S154F	7	－	Diploid	117.26	256/R	Heterozygous
+F3394	F3394	Y132F, S154F	4	－	Diploid	145	256/R	Heterozygous
+F3428	F3428	Y132F, S154F	2	－	Diploid	134.78	256/R	Heterozygous
+F3442	F3442	G464S	2	－	Diploid	122.73	16/R	Heterozygous
+F3454	F3454	Y257H	2	－	Diploid	126.98	4/SDD	Homozygous
+F3484	F3484	Y257H	2	－	Diploid	149.25	8/R	Homozygous
+F3500	F3500	Y132F, S154F	2	－	Diploid	144.01	16/R	Heterozygous
+F3502	F3502	Y132F, S154F	2	－	Diploid	135.03	32/R	Heterozygous
+F3504	F3504	Y132F, S154F	12	－	Diploid	136.14	512/R	Homozygous
+F3512	F3512	Y132F, S154F	6	－	Diploid	127.99	256/R	Heterozygous
+F3514	F3514	Y132F, S154F	3	－	Diploid	92.62	256/R	Heterozygous
+F3516	F3516	Y132F, S154F	8	－	Diploid	124.67	512/R	Heterozygous
+F3520	F3520	Y132F, S154F	2	－	Diploid	119.83	256/R	Homozygous
+F3526	F3526	Y132F, S154F	8	－	Diploid	116.27	512/R	Heterozygous
+F3528	F3528	Y132F, S154F	8	－	Diploid	137.38	256/R	Heterozygous
+F3532	F3532	Y132F, S154F	8	－	Diploid	335.11	512/R	Heterozygous
+F3534	F3534	Y132F, S154F	8	－	Diploid	130.53	512/R	Heterozygous
+F3540	F3540	Y132F, S154F	6	－	Diploid	132.86	256/R	Heterozygous
+F3544	F3544	Y132F, S154F	8	－	Diploid	164.93	512/R	Heterozygous
+F3548	F3548	Y132F, S154F	8	－	Diploid	147.74	512/R	Heterozygous
+F3560	F3560	Y132F, S154F	8	－	Diploid	140.59	1024/R	Heterozygous
+F3570	F3570	Y132F, S154F	6	－	Diploid	108.1	256/R	Heterozygous
+F3578	F3578	Y132F, S154F	8	－	Diploid	149.82	512/R	Heterozygous
+F3580	F3580	Y132F, S154F	8	－	Diploid	283.33	256/R	Heterozygous
+F3582	F3582	Y132F, S154F	8	－	Diploid	129.3	512/R	Heterozygous
+F3584	F3584	Y132F, S154F	8	－	Diploid	126.98	512/R	Heterozygous
+F3592	F3592	Y132F, S154F	7	Isochromosome 3q-1.5x	Diploid	147.59	1024/R	Heterozygous
+F3600	F3600	Y132F, S154F	7	－	Diploid	155.34	512/R	Heterozygous
+F3622	F3622	Y132F, S154F	5	－	Diploid	162.49	256/R	Heterozygous
+F3654	F3654	Y132F, S154F	7	－	Diploid	132.9	512/R	Heterozygous
+F3672	F3672	Y132F, S154F	5	－	Diploid	174.16	256/R	Heterozygous
+F3676	F3676	Y132F, S154F	7	Chromosome 5-1.5×	Diploid	146.86	512/R	Heterozygous
+F3706	F3706	Y132F, S154F	2	－	Diploid	210.53	64/R	Homozygous
+F3714	F3714	Y132F, S154F	2	－	Diploid	141.5	64/R	Heterozygous
+F3728	F3728	Y132F, S154F, P397S	5	－	Diploid	188.7	256/R	Heterozygous
+F3742	F3742	Y132F, S154F	2	－	Diploid	154.28	32/R	Heterozygous
+F3750	F3750	Y132F, S154F	10	－	Diploid	158.62	512/R	Heterozygous
+F3756	F3756	Y132F, S154F	8	－	Diploid	171.39	256/R	Heterozygous
+F3782	F3782	Y132F, S154F, P397S	8	－	Diploid	192.14	512/R	Heterozygous
+F3784	F3784	Y132F, S154F	6	－	Diploid	129.27	256/R	Heterozygous
+F3790	F3790	Y132F, S154F	8	－	Diploid	116.49	512/R	Heterozygous
+F3794	F3794	Y132F, S154F	7	－	Diploid	121.97	512/R	Heterozygous
+F3804	F3804	Y132F, S154F	8	－	Diploid	125.17	512/R	Heterozygous
+F3812	F3812	Y132F, S154F	8	－	Diploid	115.03	512/R	Heterozygous
+F3820	F3820	Y132F, S154F	10	－	Diploid	104.6	4/SDD	Homozygous
+F3826	F3826	Y132F, S154F	4	－	Diploid	118.64	128/R	Heterozygous
+F3828	F3828	Y132F, S154F	7	－	Diploid	119.73	256/R	Heterozygous
+F3858	F3858	Y132F, S154F	7	－	Diploid	144.82	512/R	Heterozygous
+F3862	F3862	Y132F, S154F	8	－	Diploid	411.12	512/R	Homozygous
+F3866	F3866	Y132F, S154F	8	－	Diploid	198.09	512/R	Heterozygous
+F3870	F3870	Y132F, S154F	10	－	Diploid	142.5	512/R	Heterozygous
+F3876	F3876	Y132F, S154F	13	－	Diploid	141.4	512/R	Homozygous
+F3888	F3888	Y132F, S154F	2	－	Diploid	134.12	64/R	Homozygous
+F3900	F3900	Y132F, S154F	10	－	Diploid	125.73	512/R	Heterozygous
+F3902	F3902	Y132F, S154F	9	－	Diploid	120.31	512/R	Heterozygous
+F3904	F3904	Y132F, S154F, P397S	8	－	Diploid	157.37	512/R	Heterozygous
+F3912	F3912	Y132F, S154F	2	－	Diploid	129.54	32/R	Homozygous
+F3924	F3924	Y132F, S154F	2	－	Diploid	117.6	4/SDD	Heterozygous
+F3932	F3932	Y132F, S154F	7	－	Diploid	124.01	512/R	Heterozygous
+F3946	F3946	Y132F, S154F	5	－	Diploid	302.71	256/R	Heterozygous
+F3958	F3958	Y132F, S154F	6	－	Diploid	138.66	512/R	Heterozygous
+F3964	F3964	Y132F, S154F	7	－	Diploid	151.39	512/R	Heterozygous
+F3972	F3972	Y132F, S154F	8	－	Diploid	115.21	4/SDD	Heterozygous
+F3984	F3984	Y132F, S154F	5	－	Diploid	138.89	256/R	Heterozygous
+F3996	F3996	Y132F, S154F	9	－	Diploid	125.47	256/R	Heterozygous
+F4020	F4020	Y132F, S154F	7	－	Diploid	132.05	512/R	Heterozygous
+F4026	F4026	Y132F, S154F	6	－	Diploid	167.21	256/R	Heterozygous
+F4044	F4044	Y132F, S154F	5	－	Diploid	164.74	256/R	Heterozygous
+F4070	F4070	Y257H	2	－	Diploid	182.19	16/R	Homozygous
+F4076	F4076	Y132F, S154F	7	－	Diploid	115.71	512/R	Heterozygous
+F4082	F4082	Y132F, S154F	3	－	Diploid	182.67	128/R	Heterozygous
+F4090	F4090	Y132F, S154F	2	－	Diploid	133.09	16/R	Heterozygous
+F4112	F4112	Y132F, S154F	8	－	Diploid	239.71	512/R	Heterozygous
+F4116	F4116	Y132F, S154F	7	－	Diploid	236.87	512/R	Heterozygous
+F4150	F4150	Y132F, S154F	6	－	Diploid	196.65	256/R	Heterozygous
+F4156	F4156	Y132F, S154F	16	－	Diploid	189.93	512/R	Heterozygous
+F4158	F4158	Y132F, S154F	7	－	Diploid	197.64	512/R	Heterozygous
+F7113	F7113	Y132F, S154F	2	－	Diploid	135.54	>256/R	Homozygous
+F7114	F7114	Y132F, S154F	2	－	Diploid	129.89	>256/R	Homozygous
+F9474	F9474	Y132F, S154F	2	－	Diploid	136.76	32/R	Heterozygous
+F9476	F9476	G464S	2	－	Diploid	143.3	>256/R	Homozygous
+F9478	F9478	Y132F, S154F	7	－	Diploid	151.89	512/R	Heterozygous
+F9482	F9482	Y132F, S154F	2	－	Diploid	151.49	16/R	Heterozygous
+F9484	F9484	Y132F, S154F	2	－	Diploid	153.65	32/R	Heterozygous
+F9485	F9485	Y132F, S154F	2	－	Diploid	145.91	64/R	Homozygous
+F9486	F9486	Y132F, S154F	2	－	Diploid	144.53	64/R	Homozygous
+F9489	F9489	Y132F, S154F	2	－	Diploid	168.07	64/R	Homozygous
+F9491	F9491	Y132F, S154F	2	－	Diploid	139.3	128/R	Homozygous
+F9492	F9492	Y132F, S154F	2	－	Diploid	141.67	128/R	Homozygous
+F9495	F9495	Y132F, S154F	6	－	Diploid	160	256/R	Heterozygous
+F9496	F9496	Y132F, S154F	2	－	Diploid	145.83	32/R	Homozygous
+F9507	F9507	Y132F, S154F	2	－	Diploid	137.38	16/R	Heterozygous
+F9509	F9509	Y132F, S154F	2	－	Diploid	191.57	>256/R	Heterozygous
+F9511	F9511	Y257H	2	－	Diploid	163.18	8/R	Homozygous
+F9513	F9513	Y257H	2	－	Diploid	188.73	8/R	Homozygous
+F9518	F9518	Y132F, S154F	7	－	Diploid	150.97	512/R	Heterozygous
+F9521	F9521	Y132F, S154F	2	－	Diploid	160.65	32/R	Heterozygous
+F9522	F9522	Y132F, S154F	8	－	Diploid	169.3	512/R	Heterozygous
+SRR12823711	SRR12823711	G464S	2	－	Diploid	142.28	>=64/R	Heterozygous
+SRR12823723	SRR12823723	Y132F	2	－	Diploid	53.27	>=8/R	Heterozygous
+SRR20760346	SRR20760346	Y132F, S154F	2	－	Diploid	208.2	128/R	Homozygous
+SRR20760347	SRR20760347	Y132F, S154F	2	－	Diploid	91.17	32/R	Heterozygous
+SRR20760357	SRR20760357	Y132F	2	－	Diploid	126.96	64/R	Homozygous
+SRR20760358	SRR20760358	Y132F, S154F	9	－	Diploid	132.44	256/R	Heterozygous
+SRR20760369	SRR20760369	Y132F, S154F	6	－	Diploid	165.39	256/R	Heterozygous
+SRR20760377	SRR20760377	Y132F, S154F	8	－	Diploid	174.46	256/R	Heterozygous
+SRR20760397	SRR20760397	Y132F, S154F	8	－	Diploid	163.88	256/R	Heterozygous
+SRR20760408	SRR20760408	Y132F, S154F	9	－	Diploid	89.46	>256/R	Heterozygous
+SRR20760416	SRR20760416	Y132F, S154F	11	－	Diploid	113.32	>256/R	Heterozygous
+SRR20760417	SRR20760417	Y257H	2	－	Diploid	161.72	8/R	Homozygous

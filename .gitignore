@@ -202,3 +202,8 @@ data/gong2023/calling/staging/
 # reappeared, and reports failure even though the tracked edits restored fine.
 mycoamr.Rcheck/
 /mycoamr_*.tar.gz
+# v1.38's cohort tables are named by ANALYSIS_PLAN.md and fix the endpoint's
+# membership before any read is fetched. A clone without them cannot check
+# which 119 isolates were registered, so they are tracked despite *.tsv.
+!data/fan2023/v138_cohort.tsv
+!data/fan2023/v138_cohort_resolved.tsv
