@@ -5985,3 +5985,42 @@ so now so that a null is not later dressed up as a disproof.
 **Scorer.** `examples/score_v137_loh_selection.py`, to be written and
 committed **before** any run is called, and validated on synthetic sets with
 known shifts, exactly as the v1.36 scorer was.
+
+### v1.37 addendum — two gaps closed before any run was called (2026-12-26)
+
+*Plan SHA-256 immediately before this addendum:* `1e6e09099adcfcc85e0d0c035590c4d3a3e8b58b77a519e91319b61f13c7998c`
+
+Writing the annotation step exposed two things the registration above left
+unspecified. Both are fixed here **before any VCF exists**, which is the only
+honest time to fix them. Neither relaxes a threshold and neither can turn a
+negative into a positive.
+
+**1. A locus with no called resistance variant contributes 0.** The
+denominator stays fixed at 10 azole loci and 4 control loci for every run. A
+lineage with no resistance variant at *ERG11* has not lost its wild-type copy
+there, so 0 is the faithful value; and a fixed denominator keeps the arms
+comparable, where a denominator that varied with each run's variant count
+would conflate variant count with zygosity. The statistic is therefore a
+**per-run burden**, not a per-variant average, and will be described that way.
+
+**2. A locus with several variants takes the maximum.** The question at a
+locus is whether its wild-type copy is gone, so the strongest evidence at that
+locus is the right summary. Mean across variants at one locus would let a
+second, well-buffered variant mask a first, unbuffered one.
+
+**The confound this creates, and the companion that exposes it.** Because
+absent loci score 0, a run with *more* azole-locus variants scores higher even
+with no change in zygosity at all — and fluconazole selection is expected to
+generate azole-locus variants. The non-azole control set does not fully cover
+this, because the drug acts specifically on the azole loci. So two further
+quantities are **mandatory in the report**, not optional:
+
+- the mean number of azole loci carrying a resistance variant, per arm;
+- the mean P(no wild-type copy) **conditional on a variant being present** at
+  the locus, per arm.
+
+**Interpretive rule, fixed now.** If the primary passes both thresholds while
+the conditional mean does **not** differ between arms by at least 0.10, the
+result is reported as **driven by variant burden rather than by zygosity**,
+and the buffering interpretation is not claimed. Like the control-set check,
+this can only downgrade a positive; it can never create one.
