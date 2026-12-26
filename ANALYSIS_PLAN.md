@@ -5644,3 +5644,41 @@ manuscript is otherwise honest about not filling.
 No p-value is computed: one het site joins many pairs, so log-loss per pair
 overstates the effective sample size. Reported as an effect size with per-isolate
 spread.
+
+### 2026-12-26 — the PLOS drafts are retired, not merely unsynced
+
+The entry above records that `ploscompbiol_software_draft.md` was "kept but no
+longer synced". That is no longer the arrangement. The two PLOS drafts
+(`ploscompbiol_software_draft.md`, `ploscompbiol_research_draft.md`) and their
+two cover letters have been deleted. Keeping an unsynced draft of the same
+findings is a liability rather than an asset: it carried figure references and
+section summaries that no longer match the registered record, and anyone reading
+the repository had no way to tell which document was authoritative. The
+submission target is `manuscript/bioinformatics_original_paper.md` and that is
+now the only paper-length document describing these results.
+
+Nothing analytical is retracted and no verdict is rewritten. The earlier entries
+that cite those files by name are left exactly as written, because they record
+what was true when the decision was taken; this note is the correction, in the
+place the project puts corrections.
+
+**The figures are deliberately kept.** Dropping the PLOS draft frees no figure.
+All ten of the older figures were checked against every other tracked file
+before deletion was considered, and every one of them is still referenced:
+eight by `manuscript/latex/main.tex`, six by `supplementary_tables.tex`, one by
+`main_original_paper.tex`, one by `examples/hmm_sbc.py` and one by
+`data/validation/phase_law/figfit.py` and its README. `examples/make_manuscript_figures.py`
+is kept for the same reason — it is the generator those LaTeX documents depend on.
+
+**A gap this opens, recorded rather than fixed.** Both deleted cover letters
+were addressed to PLOS Computational Biology. There is now no cover letter for
+the Bioinformatics submission, and one will have to be written.
+
+**A defect this does not fix.** `manuscript/latex/main_original_paper.tex` is
+the LaTeX of the submission target and includes exactly one figure,
+`fig2_missed_calls.pdf`, which belongs to the superseded figure set. None of the
+five current figures appears in it. The markdown carries all five captions and
+the figures themselves are regenerated and gated by
+`notebooks/manuscript_figures.ipynb`; the LaTeX has not been brought into line.
+This is the same staleness that makes `tests/test_manuscript_latex_in_sync.py`
+skip, stated plainly so it is not mistaken for a figure-numbering slip.
