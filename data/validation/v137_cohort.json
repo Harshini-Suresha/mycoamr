@@ -1,0 +1,270 @@
+{
+  "bioproject": "PRJNA1394484",
+  "derivation": "C. albicans runs separated from the project's 102 S. cerevisiae runs by NCBI SRA per-run ScientificName, because ENA returns no tax_id for this project. Arm assignment from the deposited sample titles and nothing else: 'untreated parent' -> parent, 'C. albicans lineage evolved in 0.7ug/mL fluconazole' -> evolved.",
+  "endpoint": "v1.37",
+  "n_evolved": 47,
+  "n_parents": 4,
+  "publication": {
+    "doi": "10.1016/j.cell.2026.05.018",
+    "journal": "Cell",
+    "pmcid": "PMC13293528",
+    "year": 2026
+  },
+  "runs": [
+    {
+      "arm": "parent",
+      "run": "SRR36652814",
+      "sample_title": "whole-genome sequencing of untreated parent"
+    },
+    {
+      "arm": "parent",
+      "run": "SRR36652816",
+      "sample_title": "whole-genome sequencing of untreated parent"
+    },
+    {
+      "arm": "parent",
+      "run": "SRR36652820",
+      "sample_title": "whole-genome sequencing of untreated parent"
+    },
+    {
+      "arm": "parent",
+      "run": "SRR36652821",
+      "sample_title": "whole-genome sequencing of untreated parent"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652823",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652824",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652825",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652827",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652828",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652829",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652830",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652831",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652832",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652833",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652834",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652835",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652836",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652838",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652839",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652840",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652841",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652842",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652843",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652844",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652866",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652867",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652868",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652869",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652870",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652871",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652872",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652874",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652875",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652876",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652877",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652878",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652879",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652880",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652881",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652882",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652883",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652885",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652886",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652887",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652888",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652889",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652890",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652891",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652892",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652893",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    },
+    {
+      "arm": "evolved",
+      "run": "SRR36652894",
+      "sample_title": "whole-genome sequencing of C. albicans lineage evolved in 0.7ug/mL fluconazole"
+    }
+  ]
+}
