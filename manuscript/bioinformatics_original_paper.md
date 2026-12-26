@@ -357,7 +357,33 @@ comparison records what each tool reports, not how accurately it reports it.
 | Requires tumour purity / external CNV caller | no | no | no | yes |
 | Fungal species support | yes | yes | yes | no |
 
-### 3.8 Against the established fungal resistance caller, higher yield at equal precision
+### 3.8 The capability table, checked against the pipelines' own source and output
+
+Two rows of Table 2 originally rested on a review rather than on the pipelines
+themselves, so both were re-derived from source in December 2026. **One was
+wrong in our favour, which is reported here because that is the direction a
+reader should check hardest.** The table had recorded MycoSNP-NF as preserving
+heterozygosity through haplotype-aware calling. It does not, on two independent
+grounds in the shipped defaults: `conf/modules.config` passes `--sample-ploidy`
+to GATK HaplotypeCaller with `params.sample_ploidy` set to **1**, at which a
+heterozygous site cannot be represented at all; and the default genotype filter
+requires `--min_percent_alt_in_AD 0.8`, which a true heterozygote near 0.5
+fails even if ploidy is raised. Retaining heterozygosity needs two defaults
+changed, not one.
+
+TheiaEuk's row was right and is now primary-sourced: it calls snippy 4.6.0,
+which takes no ploidy option because it reports one consensus allele per site.
+Running it bears that out. Of **27,355 reported calls across two isolates, none
+is heterozygous**, while the caller emits 135,987 heterozygous of 169,048 at
+the raw pre-filter stage. Heterozygosity is detected and then discarded before
+output, which is the sharpest available statement of the gap this work
+addresses. An equivalent execution of MycoSNP-NF produced no calls and is
+reported as inconclusive rather than counted as agreement.
+
+This is a reading of defaults and of one execution, not a claim that the
+capability is unreachable: a user can set ploidy to 2 and relax the filter.
+
+### 3.9 Against the established fungal resistance caller, higher yield at equal precision
 
 FUNGAR v2.0.3 (Antoniolli *et al.*, 2026) was run read-level on eight isolates spanning four patients and
 a 250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
@@ -398,7 +424,7 @@ never reached the report. **This is a documented property of one pipeline
 combination on these inputs, not evidence that ChroQueTas is less accurate on
 inputs it was tested with**, and we draw no accuracy conclusion from it.
 
-### 3.9 Truth-set accuracy, an ablation of the conflict rule, and robustness to the upstream caller
+### 3.10 Truth-set accuracy, an ablation of the conflict rule, and robustness to the upstream caller
 
 Against the curated truth set of 14 drug-isolate rows, all 14 evaluable,
 annotation gives 2 true positives, 0 false positives, 0 false negatives and 4
@@ -430,7 +456,7 @@ call flips at **48**, a discordance of **0.0008**. The registered verdict is
 that favours the method and is reported here because it was registered, not
 because of how it landed.
 
-### 3.10 Loss of heterozygosity is spatially concentrated, at every window size
+### 3.11 Loss of heterozygosity is spatially concentrated, at every window size
 
 Because loss of heterozygosity removes the buffering homologue, where it
 recurs across isolates is a question about where buffering is lost. We
@@ -452,14 +478,14 @@ and significance intact: fold 0.482 and 0.580 respectively, *P* = 0.0002 at
 every scale, with the 10 kb re-aggregation reproducing the original count
 exactly.
 
-### 3.11 Annotation cost is linear and small
+### 3.12 Annotation cost is linear and small
 
 Annotating 104,366 records takes 1.236 s and 94.7 MiB peak memory, rising only
 to 1.356 s with loss-of-heterozygosity inference and phasing enabled. Scaling
 is linear from 1,000 to 50,000 records, so the inference is effectively free
 relative to parsing, which dominates.
 
-### 3.12 P(no wild-type copy) does not predict MIC: a registered null
+### 3.13 P(no wild-type copy) does not predict MIC: a registered null
 
 The central prediction — that P(no wild-type copy) predicts minimum inhibitory
 concentration better than the binary rule — was registered with its threshold
@@ -498,7 +524,7 @@ carriage surveys, which are phenotypically uniform. **The cohort that would test
 this prediction is not missing by accident; the sampling that produces public
 fungal genomes does not generate it.**
 
-### 3.13 Application: buffered resistance calls in a 157-isolate survey
+### 3.14 Application: buffered resistance calls in a 157-isolate survey
 
 Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
 isolates were classified by P(no wild-type copy). Across all 285, a wild-type

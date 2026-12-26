@@ -34,6 +34,24 @@ from pathlib import Path
 CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         (
+            "Capability rows re-derived from source: MycoSNP-NF ships "
+            "sample_ploidy 1 and a 0.8 alt-fraction filter, correcting a "
+            "Table 2 row that was wrong in our favour; TheiaEuk calls snippy "
+            "4.6.0, and snippy reports 0 heterozygous of 27,355 calls while "
+            "emitting 135,987 of 169,048 heterozygous pre-filter"
+        ),
+        (
+            "data/validation/workflow_ploidy_verification.md",
+            ("data/validation/genotype_benchmarks/"
+            "snippy_genotype_measurement.corrected.json"),
+            ("data/validation/genotype_benchmarks/"
+            "mycosnp_attempt4_inconclusive.json"),
+        ),
+        ("data/validation/genotype_benchmarks/"
+        "mycoamr-snippy-genotype-benchmark.log"),
+    ),
+    (
+        (
             "Truth set: 14 rows, 2 TP / 0 FP / 0 FN / 4 TN, precision and "
             "recall 1.000 with a Wilson 95% interval of 0.34-1.00; ablation "
             "dropping the conflict rule holds recall and halves precision "

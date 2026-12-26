@@ -465,6 +465,34 @@ Fungal species support & yes & yes & yes & no \\
 \end{tabular*}
 \end{table*}
 
+\subsection{The capability table, checked against the pipelines' own source
+and output}
+
+Two rows of Table~\ref{tab:capability} originally rested on a review rather
+than on the pipelines themselves, so both were re-derived from source in
+December 2026. \textbf{One was wrong in our favour, which is reported here
+because that is the direction a reader should check hardest.} The table had
+recorded MycoSNP-NF as preserving heterozygosity through haplotype-aware
+calling. It does not, on two independent grounds in the shipped defaults:
+\texttt{conf/modules.config} passes \texttt{-{}-sample-ploidy} to GATK
+HaplotypeCaller with \texttt{params.sample\_ploidy} set to \textbf{1}, at which
+a heterozygous site cannot be represented at all; and the default genotype
+filter requires \texttt{-{}-min\_percent\_alt\_in\_AD 0.8}, which a true
+heterozygote near 0.5 fails even if ploidy is raised. Retaining heterozygosity
+needs two defaults changed, not one.
+
+TheiaEuk's row was right and is now primary-sourced: it calls snippy 4.6.0,
+which takes no ploidy option because it reports one consensus allele per site.
+Running it bears that out. Of \textbf{27{,}355 reported calls across two
+isolates, none is heterozygous}, while the caller emits 135{,}987 heterozygous
+of 169{,}048 at the raw pre-filter stage. Heterozygosity is detected and then
+discarded before output, which is the sharpest available statement of the gap
+this work addresses. An equivalent execution of MycoSNP-NF produced no calls
+and is reported as inconclusive rather than counted as agreement.
+
+This is a reading of defaults and of one execution, not a claim that the
+capability is unreachable: a user can set ploidy to 2 and relax the filter.
+
 \subsection{Against the established fungal resistance caller, higher yield at
 equal precision}
 
