@@ -244,3 +244,40 @@ jobs:
         # environment is broken, so the rendered R page in the repository
         # cannot be refreshed by hand without faking it.
         run: Rscript -e 'rmarkdown::render("notebooks/mycoamr_in_r.Rmd", output_dir = tempdir())'
+
+  manuscript:
+    # The manuscript was never compiled in CI, only the figures were gated.
+    # That is how the main text came to promise ten supplementary sections
+    # while the supplementary defined none, leaving four prose pointers
+    # dangling. Both documents are built here and the cross-references are
+    # checked, so the same drift fails the build instead of reaching a
+    # reviewer.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tectonic
+        run: |
+          curl -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/
+      - name: Compile the main paper
+        working-directory: manuscript/latex
+        run: tectonic -X compile main_original_paper.tex --outdir /tmp/tex
+      - name: Compile the supplementary
+        working-directory: manuscript/latex
+        run: tectonic -X compile supplementary.tex --outdir /tmp/tex
+      - name: Fail on an undefined reference or citation
+        # tectonic exits 0 on these: they are warnings, not errors, and an
+        # undefined \ref prints as a bold ?? in the submitted PDF.
+        working-directory: manuscript/latex
+        run: |
+          out=$(tectonic -X compile main_original_paper.tex --outdir /tmp/tex 2>&1)
+          if echo "$out" | grep -iE "undefined (reference|citation)"; then
+            echo "undefined cross-reference in the main paper"; exit 1
+          fi
+      - name: Check every supplementary pointer resolves
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_supplementary_sections.py

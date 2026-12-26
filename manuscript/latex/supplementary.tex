@@ -1,6 +1,8 @@
 % Standalone supplementary document for the Bioinformatics Original Paper
-% version (main_original_paper.tex). The body lives in
-% supplementary_tables.tex so the same fragment can be reused.
+% version (main_original_paper.tex). The body is supplementary_original_paper
+% .tex, whose sections are numbered S1..S10 to match the list the main text
+% prints. supplementary_tables.tex remains the long draft's fragment and is
+% no longer included here.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
@@ -13,6 +15,7 @@
 % defines this and article does not, so a moved float would otherwise
 % fail with an undefined control sequence and vanish from the document.
 \providecommand{\figalttext}[2][]{\relax}
+\renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \title{Supplementary Material\\
@@ -22,7 +25,7 @@
 \maketitle
 \tableofcontents
 \clearpage
-\input{supplementary_tables}
+\input{supplementary_original_paper}
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \end{document}

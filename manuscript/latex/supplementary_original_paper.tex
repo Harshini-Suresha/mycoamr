@@ -1,0 +1,576 @@
+% Supplementary body for the Bioinformatics Original Paper
+% (main_original_paper.tex). Section numbering here is S1..S10 and MUST match
+% the list the main text prints and the \ref{}-free "Supplementary Section SN"
+% pointers it makes in prose. tests/test_supplementary_sections.py enforces
+% that correspondence, because four of those pointers were dangling before
+% this file existed: the main text promised S1-S10 and the supplementary had
+% no numbered sections at all.
+%
+% The pipeline-overview figure is deliberately absent: it duplicates Figure 1
+% of the main text.
+
+% Unnumbered: the S-numbers must start at S1 = Sequencing accessions, to
+% match the main text's printed list. A numbered methods section here
+% shifted every later section by one and put the language model at S9.
+\section*{Software and reproducibility}
+\addcontentsline{toc}{section}{Software and reproducibility}
+The Python package requires Python $\ge$3.10 (CI matrix 3.10--3.12 on Linux/macOS; 1,189 tests, 1,187 passing and 2 skipped), with BCF support and the mixed-effects model as optional extras (`mycoamr[bcf]`, `mycoamr[stats]`); the R package wraps the same Python implementation via reticulate with golden-output parity tests (16 exported functions, 123 \texttt{testthat} expectations in 40 tests, \texttt{R CMD check} Status: OK on the built tarball). The R interface returns the complete per-variant payload, not a reduced view, and additionally exposes cohort report construction and manifest reading, calibration scoring (Brier, log loss, expected calibration error and reliability tables), the per-site beta-binomial posterior, the synthetic count and LOH-VCF generators, the calibration grid and the Wilson interval, so a calibration claim can be reproduced end to end from R. Running the Ford cohort from R reproduces the Python primary endpoint exactly ($\rho$ = 0.4637248). Because reticulate must locate a Python holding \texttt{mycoamr}, that check is clean conditional on it: with no discoverable Python the examples and tests error, as for any reticulate package. What stays Python-only is the command-line pipelines, which have no meaning as R calls, and the LOH atlas, which has no Python library API either, existing only as repository example scripts. FungAMR release `FungAMR\_070425` is fetched at runtime to a user cache (never bundled, CC BY-NC-ND 4.0) and its release identifier and input SHA-256 are recorded in every report. Alignment/calling used the RefSeq SC5314 Assembly 22 reference (`data/reference/calb.fa`, `calb.gff`) throughout, so coordinates are never lifted between assemblies. Randomised procedures use fixed seeds recorded in the outputs (atlas partitions 20261212, expansion 20261216, bootstrap 20261210), and every cohort report embeds the SHA-256 of `ANALYSIS\_PLAN.md` so a later edit cannot pass as the original registration. Atlas windows, per-run QC, truth-set labels and all validation artifacts are deposited with the code (Zenodo, see Availability). The calling pipeline is deposited as a containerised Snakemake workflow (`workflow/`, `Dockerfile`): `docker build -t mycoamr .` then `docker run --rm mycoamr` runs a bundled synthetic test fixture end to end and must reproduce the committed window tables byte-for-byte, which CI checks inside the pinned image; the Kaggle kernels under `kaggle/` are retained only as a convenience wrapper. End-to-end annotation of a 105,837-variant VCF takes $\sim$1.4~s locally (cached FungAMR), i.e. seconds per isolate.
+
+\section{Sequencing accessions and cohort composition}
+\label{sec:s1}
+
+\textbf{Orthogonal callers:} four retained-BAM isolates (batch4) called with bcftools (primary) \citep{li2011samtools}, FreeBayes genome-wide \citep{garrison2012freebayes}, GATK 4.6.2.0 \citep{poplin2018gatk} and FreeBayes in panel intervals (5 isolates incl.\ SC5314), and DeepVariant \citep{poplin2018deepvariant} on all four batch4 isolates (PASS sites; the SRR1544616 smoke run's VCF is byte-identical to its batch4 VCF). DeepVariant concordance is scored PASS-only: its VCF also carries RefCall/NoCall rows whose AD fields would otherwise be read as hom-ref sites.
+
+\textbf{LOH atlas:} frozen disjoint kernel-A (discovery) / kernel-B (held-out) partitions, 45 studies each, seed 20261212, selected before B outputs were examined. Recurrence rule: windows assessable in $\ge$80\% of bases in $\ge$3 studies with $\ge$2 LOH and $\ge$2 heterozygous observations. Final (90 logged, 81 usable at $\ge$90\% coverage; partition A 42/45, partition B 39/45, 3+6 excluded): 115,103 merged window rows; 1,432 recurrent windows (n\_runs $\ge$5), median LOH rate 3.8\%, and 21 recurrent windows overlapping panel genes --- all descriptive.
+
+\textbf{Ford cohort:} 42 isolates, 10 patients with serial isolates and MICs \citep{ford2015}. Pre-registered primary endpoint: $\Delta$unbuffered (hard count) vs log\(_2\) MIC fold-change (Spearman, permutation p, bootstrap CI). Secondary endpoints BH-adjusted. Prediction 3: LOH enrichment at resistance loci vs matched null. Mixed-effects model attempted with random slope, primary intercept model retained; patient-cluster bootstrap (1000$\times$). Probabilistic buffering is a labelled, non-pre-registered sensitivity (ANALYSIS\_PLAN.md v1.2, v1.3). A post hoc all-consecutive-pairs sensitivity uses the intermediate isolates the primary discards.
+
+\textbf{McTaggart cohort (v1.6):} two serial series (PA0188, PA2062; fluconazole MIC 0.5$\to$$\ge$256 and 2$\to$$\ge$256~$\mu$g/mL, endpoints entered as 256 under a censoring rule registered before calling, which biases the fold-change toward the null) \citep{mctaggart2020} were registered in ANALYSIS\_PLAN.md v1.6 on 2026-12-15 before either run was downloaded, then called and combined with Ford into a 12-series manifest (the Ford manifest is unchanged so the Ford-only primary stays reproducible). The plan states in advance that 12 series remain underpowered ($\sim$32\% power at the Ford effect size) and that the primary is expected to remain null.
+
+\textbf{Scott cohort:} 101 isolates/55 patients \citep{scott2026}. MIC is invariant (100/101 at MIC50 0.5~mg/L), so the tolerance (SMG) endpoint is analysed separately per the deposited protocol; bulk heterozygosity replication reproduces the published Chr1 correlation (Pearson r = $-$0.251 vs published $-$0.25), verifying transcription. Per-variant SMG analysis was executed per the deposited protocol on the 35 protocol runs (17/17 serial cases; `data/validation/scott\_buffering\_replication.md`): primary $\Delta$(expected unbuffered) vs $\Delta$SMG $\rho=-0.593$ (95\% CI $-0.830$ to $-0.166$, permutation $p=0.0145$) --- a signed result that is \emph{not} interpretable as a direction and is not reported as one (diagnostics in `data/validation/scott\_primary\_diagnostics.md', 2026-12-18 deviation): the correlation is stable under leave-one-out ($\rho \in [-0.703, -0.538]$, sign preserved in all 17), but the hard unbuffered count changes in none of the 17 cases and the probabilistic exposure has median $|\Delta| = 5.2\times10^{-6}$ against a $\Delta$SMG range of $-0.158$ to $+0.082$. A resolution floor removes it ($10^{-6}$: $\rho=-0.424$, $p=0.091$; $10^{-3}$: $\rho=-0.146$, $p=0.586$), and the association is strongest among the 14 cases whose exposure did not meaningfully change ($\rho=-0.688$, $p=0.0075$), the signature of an artefact. This cohort therefore \textbf{cannot address} the predicted direction; it is untestable here, not contradicted --- with LOH-bp and het-density secondaries null after BH correction, and the isolate-120 ERG251 W145* truth case passing (heterozygous, panel-novel). The remaining 66 manifest isolates were called as a separate full-cohort resource (2026-12-17 deviation in `data/validation/ANALYSIS\_DEVIATIONS.md`): 64/66 are present in `data/scott2026/calling/results\_full/`, the exceptions (SRR27719122, SRR27719125) having failed ENA fetch in their calling batches; they do not enter the frozen protocol numbers.
+
+\textbf{Mappability withholding.} The merge counted a window as LOH in a run whenever that run carried no heterozygous call there, which in a repeat array means no run carries one and the window scores a near-100\% LOH rate while measuring nothing. All 11 recurrent windows at $\ge$70\% LOH, and both at $\ge$90\%, sat on NC\_032096.1 between 1.90 and 2.23~Mb, the ChrR rDNA arm; the $\ge$90\% coverage rule cannot exclude them, because reads pile up in a repeat array so depth is adequate while mappability is not. Windows whose heterozygosity is depleted even in the runs that retained some ($<$0.5 het/kb among those runs) are therefore withheld: 27 of 1,432, every one on NC\_032096.1, taking windows at $\ge$70\% LOH from 11 to 0 with a highest retained rate of 65\%. All 21 panel-gene windows are retained, so the resistance-locus prediction is unaffected. The threshold is an empirical post-hoc QC cut, not pre-registered; withheld windows are reported in `atlas\_mappability\_suspect\_windows.tsv` rather than dropped.
+
+\begin{table}[h]
+\caption{\textbf{Resistance genes per public study} joinable to a FungAMR
+record, point mutations only.}
+\label{tab:multigene}
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+Study & Runs & With MIC & Genes & Genes \\
+\midrule
+PRJNA1264048 & 2 & 2 & 1 & Tac1 \\
+PRJNA257929 & 15 & 15 & 1 & Erg11 \\
+PRJNA613282 & 5 & 5 & 0 & --- \\
+PRJNA664290 & 5 & 5 & 2 & Erg11, Erg3 \\
+PRJNA689765 & 16 & 16 & 2 & Erg11, Tac1 \\
+PRJNA892132 & 5 & 5 & 0 & --- \\
+PRJNA893091 & 1 & 1 & 1 & Erg11 \\
+PRJNA926612 & 6 & 6 & 2 & Erg11, Fks1 \\
+PRJNA991137 & 8 & 8 & 2 & Erg11, Fks1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Full calibration grids across scenarios and depths}
+\label{sec:s2}
+
+Calibration is reported in the main text at a single summary; the grid across scenarios and depths is given here.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_calibration.pdf}
+\caption{\textbf{Calibration.} Left: observed accuracy versus mean predicted confidence for the zygosity posterior on synthetic data (marker area $\propto$ bin $n$) and on real sites scored against another caller's genotype. The heavily populated bins sit on the diagonal; the sparse mid-confidence bins, some holding a single site, scatter widely and contribute almost nothing to the pooled ECE of 0.006. No bin is removed. Right: observed hom-alt frequency versus predicted P(no wild-type copy) at synthetic LOH sites for four true residual-het rates, showing bins with $n \ge 20$ (count per series in the legend). At residual-het rates of 0--0.08 only the two extreme bins reach that size and both lie on the diagonal. At $\varepsilon_{\mathrm{true}} = 0.2$ two intermediate bins fall well below it (predicted 0.199 and 0.692 against observed 0.027 and 0.125, $n = 37$ and 24): the joint is overconfident in the mid-range, where few sites land. Brier stays $\le$0.0053 because over 98\% of sites fall in the extreme bins, so the Brier score understates this mid-range miscalibration. \textbf{Alt text:} Two reliability panels. Left: observed accuracy against mean predicted confidence; large bins lie on the perfect-calibration diagonal while small mid-confidence bins scatter above and below it. Right: observed hom-alt frequency against predicted P(no wild-type copy) for four true residual-het rates; three series lie on the diagonal at their two extreme bins, while the highest residual-het series dips well below the diagonal at two intermediate bins.}
+\label{fig:calibration}
+\end{figure*}
+
+\section{Prior and threshold sensitivity}
+\label{sec:s3}
+
+Three quantities in the model were assumed by the field rather than
+measured, and each was replaced with a measurement. The sensitivity of the
+output to all three is reported here rather than asserted to be small.
+
+\textbf{The \textit{trans} prior.} The shipped default was 0.5, meaning an
+unresolved pair of heterozygous variants in one gene is as likely in
+\textit{trans} as in \textit{cis}. Measured on read-backed resolved pairs it
+is \textbf{0.097}. The per-interval switch rate behind it is
+$q = 0.0271$ fitted on 46{,}641 read-backed resolved same-coding-gene pairs,
+and $q = 0.0375$ genome-wide over 872{,}382 pairs
+(\texttt{data/validation/trans\_prior/}). Substituting the measured value for
+the assumed one reduces held-out negative log-likelihood per pair from 0.6931
+to 0.3046, a 56\% reduction, in every isolate tested. A fitted
+separation-dependent form reaches 0.3056 and does not justify its second
+parameter, so a constant asymptote is reported and no distance law is claimed.
+
+\textbf{The LOH mean tract length.} The shipped default was 1{,}000{,}000\,bp.
+Registered as v1.35 before the grid was scored, the fitted value is
+\textbf{100{,}000\,bp} in 6 of 6 leave-one-study-out folds, with a pooled gain
+of $+0.1154$ nats per window against a pre-committed margin of 0.002. The
+effect on output is small: of 113{,}680 windows, \textbf{385 (0.34\%)} change
+their LOH call between the assumed and the fitted value. The prior was wrong
+by tenfold and it barely matters, which is itself the useful finding.
+
+\textbf{The reporting cut-offs.} A wild-type copy is taken to remain at
+P(no wild-type copy) $\le 0.1$ and to be gone at $\ge 0.9$. The band between
+is reported as uncertain rather than assigned to whichever side is more
+favourable; across the 285-observation survey it holds 44 observations
+(15.4\%), which is the quantity a narrower band would silently absorb.
+
+\section{Per-isolate annotation comparisons and missed calls}
+\label{sec:s4}
+
+\begin{table*}[t]
+\caption{FUNGAR expansion loci resolved by zygosity state (`data/validation/comparative\_benchmark.md` \S B).}
+\label{tab:s1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Isolate & FUNGAR loci & Shared & Resistance-matched shared & Het & Hom-alt & Note \\
+\midrule
+SRR1542425 & 6 & 5 & 0 & 0 & 0 & susceptible progenitor \\
+SRR1544598 & 5 & 5 & 2 & 1 & 1 & ERG11 K143R hom / F126L het \\
+SRR1544616 & 5 & 5 & 2 & 1 & 1 & ERG11 K143R hom / F126L het \\
+SRR1544621 & 5 & 5 & 2 & 1 & 1 & ERG11 K143R hom / F126L het \\
+SRR1548194 & 5 & 4 & 0 & 0 & 0 & \\
+SRR1554083 & 8 & 6 & 1 & 0 & 1 & ERG11 R467K hom \\
+SRR1554184 & 5 & 5 & 1 & 1 & 0 & ERG11 V437I het \\
+SRR1554289 & 4 & 4 & 1 & 0 & 1 & ERG11 V437I hom-by-LOH \\
+\midrule
+Total & 43 & 39 & 9 & 4 & 5 & \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textit{ERG251} variants in the four batch4 isolates (`data/validation/missed\_calls\_benchmark.json`): identical pattern in all four (two hom-alt, one het; $P(\text{LOH}) \approx 0$ at the locus in every isolate). These are shared-background polymorphisms, not the Scott tolerance-driving W145* allele (scored as the isolate-120 truth case, Results); \textit{ERG251} has no FungAMR rows and is reported as novel throughout.}
+\label{tab:s5}
+\scriptsize
+\begin{tabular}{lllcl}
+\toprule
+Locus & Substitution & Genotype (all 4 isolates) & AD range (ref, alt) & $P$(LOH) \\
+\midrule
+NC\_032092.1:317177 & R310Q & 1/1 & 0, 56--83 & $\sim$10$^{-35}$ \\
+NC\_032092.1:317329 & (non-coding) & 1/1 & 0, 62--83 & $\sim$10$^{-35}$ \\
+NC\_032092.1:318065 & S14N & 0/1 & 20--52, 20--46 & $\sim$10$^{-35}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Labelled variant truth set (18 combinations; `data/validation/truth\_set\_report.md`).}
+\label{tab:s2}
+\scriptsize
+\begin{tabular}{lllcll}
+\toprule
+Run & Locus & Drug & Expected & mycoamr & Outcome \\
+\midrule
+SRR1544621 & ERG11 K143R & Fluconazole & 1 & 1 & TP \\
+SRR1544621 & ERG11 F126L & Fluconazole & 1 & 1 & TP \\
+SRR1542425 & ERG11 K143R & Fluconazole & 0 & 0 & TN \\
+SRR1542425 & ERG11 F126L & Fluconazole & 0 & 0 & TN \\
+SRR1544598 & ERG11 K143R & Fluconazole & 1 & 1 & TP \\
+SRR1544598 & ERG11 F126L & Fluconazole & 1 & 1 & TP \\
+SRR1544616 & ERG11 K143R & Fluconazole & 1 & 1 & TP \\
+SRR1544616 & ERG11 F126L & Fluconazole & 1 & 1 & TP \\
+SRR1548194 & ERG11 R467K & Fluconazole & 0 & 0 & TN \\
+SRR1554083 & ERG11 R467K & Fluconazole & 1 & 1 & TP \\
+SRR1554184 & ERG11 V437I & Fluconazole & 0 & 0 & TN \\
+SRR1554289 & ERG11 V437I & Fluconazole & 1 & 1 & TP \\
+SRR33615100 & ERG11 S405F & Fluconazole & 1 & 1 & TP \\
+SRR33615171 & ERG11 S405F & Fluconazole & 1 & 0 & FN \\
+SRR33615171 & ERG11 Y132H & Fluconazole & 1 & 0 & FN \\
+SRR33614967 & ERG11 S405F & Fluconazole & 0 & 1 & FP \\
+SRR33614966 & ERG11 S405F & Fluconazole & 1 & 1 & TP \\
+SRR33614964 & ERG11 S405F & Fluconazole & 1 & 1 & TP \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{\textbf{Labelled truth-set performance} (18 variant combinations; Supplementary Table S2 lists every label).}
+\label{tab:truth}
+\begin{tabular}{lcccccc}
+\toprule
+Method & TP & FP & FN & TN & Precision & Recall \\
+\midrule
+mycoamr & 11 & 1 & 2 & 4 & 0.917 & 0.846 \\
+Presence ablation & 11 & 2 & 2 & 3 & 0.846 & 0.846 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize F1: mycoamr 0.880; ablation 0.833. The methods differ on 2--3 labels in total (see text); no validated accuracy margin is claimed.}
+\end{table}
+
+Coste et al.\ group C \citep{coste2007} gives a within-locus control: three
+isolates from one patient series all carrying \emph{ERG11} S405F, differing
+only in zygosity. Substitution, locus and background are constant, so
+neither variant burden nor strain background can account for the 64- to
+128-fold MIC difference; only the surviving wild-type copy differs. A
+hard-call annotator reports S405F present in all three and is therefore
+wrong about the phenotype in one. Three isolates illustrate the mechanism
+rather than measure its frequency, and group C fitted no threshold. Group B
+could not contribute: the isolate deposited as DSY289 is reference at the
+locus and carries variants inconsistent with the 2007 description, so its
+labels are excluded as unverifiable rather than scored.
+
+\begin{table}[t]
+\caption{\textbf{Single-locus zygosity control} (\textit{ERG11} S405F, Coste 2007 group C).}
+\label{tab:dsy}
+\begin{tabular}{llccr}
+\toprule
+Strain & Genotype & AD (ref, alt) & AF & MIC ($\mu$g/mL) \\
+\midrule
+DSY2321 & 0/1 & 38, 42 & 0.52 & 0.25 \\
+DSY2322 & 1/1 & 2, 88 & 0.98 & 16 \\
+DSY2323 & 1/1 & 0, 114 & 1.00 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Amplified loci and the allele-dosage path}
+\label{sec:s5}
+
+The extended dosage posterior ships states beyond the diploid three, and
+every other calibration artifact in this work fixes ploidy at two. The states
+therefore existed uncalibrated, and this section calibrates them so that the
+capability claim in Table~1 is bounded by evidence rather than by assertion.
+The regime is not hypothetical: Jay \textit{et al.} (2026) report 8 triploid,
+11 tetraploid and 7 hexaploid \textit{C. albicans} isolates among 1{,}153, all
+called at ploidy two.
+
+\textbf{Post hoc, synthetic and descriptive.} Truth is known because it is
+simulated, at seed 20261223, 2{,}000 replicates per cell, depths 10, 20, 50
+and 100, copy numbers 2, 3 and 4, with the shipped defaults. No biological
+claim attaches to it.
+
+\begin{table}[h]
+\caption{Extended dosage calibration on synthetic data
+(\texttt{data/validation/extended\_dosage\_calibration.md}).}
+\label{tab:dosage}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Generator & ECE & CN${=}2$ & CN${=}3$ & CN${=}4$ \\
+\midrule
+Beta-binomial (well specified) & 0.1360 & 0.863 & 0.505 & 0.434 \\
+Binomial (misspecified) & 0.1645 & 0.930 & 0.526 & 0.469 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Restricted to states that pin a single copy number --- 1/3, 2/3, 1/4 and 3/4,
+but not 1/2, hom\_ref or hom\_alt --- accuracy is 0.309 at CN${=}3$ and
+\textbf{0.009} at CN${=}4$. The expected calibration error is an order of
+magnitude worse than the 0.006 the diploid zygosity posterior reaches.
+
+Part of this is labelling rather than error: states are named by reduced
+fraction, and several copy numbers share one, so a correct 2-of-4 call reports
+``1/2'' and is scored as a miss against CN${=}4$. The remainder is a genuine
+limit. \textbf{The dosage path should not be used to infer copy number at
+CN${\ge}3$ from short-read allele fractions alone}, and the main text makes no
+claim that it can.
+
+\section{Loss-of-heterozygosity atlas: location, telomere analysis and held-out replication}
+\label{sec:s6}
+
+The body reports the concentration result and its headline counts; the detail
+of the nulls, the repeat-aware control and the feature-coincidence analysis is
+given here in full.
+
+\textbf{What survives.} The count holds against eight nulls, each 10,000
+permutations on the 42 partition-A runs (universe 1,432 windows): label
+permutation (1366.9, observed/expected 0.595), covariate matching on GC,
+gene density and a unique-20-mer proxy (0.649), spatial block permutation at
+3, 5 and 10 windows (0.664, 0.666, 0.673) and a circular shift (0.664).
+Every one gives $p = 0.0002$, the floor, because \textbf{the observed 814
+falls below the minimum of all 10,000 permutations under every null}, the
+lowest minimum being 1161.
+
+\textbf{Robust, not novel.} \citet{todd2019} showed long repeats drive CNV,
+LOH and inversions, with the major repeat sequences as recombination
+hotspots; we add its magnitude under eight nulls, not the phenomenon. Because our mappability covariate is built from
+unique 20-mers and so partly conditions on repeat content, we added a
+repeat-aware null from the annotation itself (141 intervals, 233,845~bp),
+not interchangeable with it ($\rho$ = 0.299). Permuting within strata of repeat overlap and distance
+gives 1365.4 (0.596); a five-way match gives 1226.0 (0.664), both at
+$p = 0.0002$, the observation again below all 10,000 permutations and
+99.995\% of labels still movable. This removes the repeat landscape as a
+\emph{sufficient} explanation but identifies none; unannotated repeats,
+segmental duplications and fine-scale mappability remain uncontrolled.
+
+\textbf{Net of the unmappable rDNA arm, the count falls and the effect size
+does not.} Twenty-seven of the 814 are withheld mappability-suspect windows:
+1.9\% of the universe carrying 11.6\% of all LOH observations. Excluding
+them gives 787 against null means of 1160--1309 (label permutation 1308.7,
+fold 0.601), each below its own permutation minimum --- so the rDNA arm did
+not create the concentration (0.601 against 0.595), but \textbf{the headline
+count is 787, not 814}.
+
+\textbf{Where it is, and is not} (Figure~\ref{fig:features})\textbf{.} The
+814 windows were tested for coincidence with annotated centromeres, major
+repeat sequences, long terminal repeats, mobile elements, their union, the
+27 suspect windows and a derived subtelomere class (first and last 50~kb),
+against a within-contig rotation null preserving each contig's label
+pattern, LOH-count distribution and spatial autocorrelation exactly, plus
+two stratified nulls, Holm-corrected. Classes and direction were chosen
+after the concentration was seen. \textbf{No annotated class carries it}:
+the union holds 65 against 87.3 expected (0.74, Holm $p = 0.0068$), and the
+MRS is the strongest departure, opposite to the hotspot hypothesis --- 2
+against 13.6 expected (Holm $p = 0.0042$), 0.96\% LOH inside against 10.78\%
+outside, 41 of 42 isolates lower there. Centromeres are similarly LOH-poor
+(3.55\% against 10.68\%). The 27 suspect windows are the exception: all
+concentrated (64.6\% against 9.6\%), every isolate LOH-positive, and
+\emph{more} unique than average (0.989 against 0.975), because the rDNA
+array is collapsed in the assembly while reads from its copies still
+multi-map. Only the withholding list detects this.
+
+\textbf{The one elevated class is derived, not annotated: the subtelomeric
+50~kb.} LOH is 22.1\% against 9.9\% ($+12.2$~pp; positive in all 42
+isolates, median $+9.7$~pp), significant under both matched nulls (Holm
+$p = 0.0042$) but not the primary rotation null ($p = 0.081$): two of three
+nulls, not three. The gradient, stated as measured rather than as a plateau,
+is 13.8\% within 10~kb of an end, peaking at 29.7\% at 40--50~kb, then
+15.7\% at 100--200~kb and 7.9\% beyond ($\rho = -0.32$ with distance). End-proximal tracts are longer but \textbf{do not run from the telomere}: only 7.3\% of
+end-proximal LOH bp lies in tracts anchored at a chromosome end, excluding
+whole-arm loss and break-induced replication.
+
+\textbf{The same pattern in 88 independent runs.} The test was defined on
+partition A; the 94-run expansion (88 usable, disjoint from A and B) had
+never been used for it, and every direction reproduces: the MRS carries 1 of
+15.2 expected with no isolate higher, the union is depleted (71 against
+98.5), and the subtelomeric burden is larger ($+19.1$~pp, positive in 87 of
+88, significant under all three nulls where partition A was not). Pooled
+across 130 disjoint runs it is $+16.9$~pp under all three, 129 of 130
+isolates positive at the subtelomere and 129 negative at the MRS.
+Out-of-sample replication, not pre-registered confirmation.
+
+\begin{table*}[t]
+\caption{Atlas negative controls on frozen partition A (descriptive sensitivities beside the B=1,000 primary).}
+\label{tab:s3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Control & Observed vs null & Result \\
+\midrule
+Label permutation B=1,000 (frozen primary) & 814 vs 1367.0 & two-sided p = 0.002 \\
+Label permutation B=10,000 & 814 vs 1366.9 & two-sided p = 0.0002 \\
+GC/gene-density/mappability-matched B=10,000 & 814 vs 1254.6 & two-sided p = 0.0002 \\
+Spatial-block (5-window) permutation B=10,000 & 814 vs 1222.4 & two-sided p = 0.0002 \\
+Panel enrichment (all runs) & --- & one-sided p = 0.52--0.67, Holm 1.0 (unsupported) \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}
+{\footnotesize Windows are not independent beyond one 50~kb block, the mappability covariate is a sequence proxy rather than aligner mappability, and local coverage correlation remains uncontrolled.}
+
+{\footnotesize Every atlas figure resolves to a committed table and the script that wrote it in `data/validation/atlas\_provenance.md', which records the SHA-256 of each artifact's committed bytes (not its working copy: line-ending normalisation means several atlas tables sit on disk with CRLF while git stores LF, so a working-copy digest would not reproduce from a clone); `examples/atlas\_provenance.py --check' fails if any artifact a claim depends on goes missing or untracked. One difference is recorded there rather than left to be discovered: the 1,432 recurrent windows and 3.8\% median rate are the figures \emph{before} the mappability withholding, while the committed table and summary hold 1,405 and 3.7\% after it ($1{,}432 - 27 = 1{,}405$); the panel-overlap count of 21 is unchanged, all 21 panel windows having been retained.}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Top retained recurrent atlas windows after mappability withholding (27 withheld windows listed in `atlas\_mappability\_suspect\_windows.tsv`). Rate = runs with LOH / assessed runs of 81 usable ($\ge$90\% coverage).}
+\label{tab:s4}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcl}
+\toprule
+Contig & Window (bp) & LOH rate & n\_LOH assessed & Resistance-panel gene \\
+\midrule
+NC\_032091.1 & 1530000--1540000 & 0.654 & 53/81 & --- \\
+NC\_032091.1 & 1520000--1530000 & 0.605 & 49/81 & --- \\
+NC\_032091.1 & 1730000--1740000 & 0.605 & 49/81 & --- \\
+NC\_032096.1 & 2150000--2160000 & 0.605 & 49/81 & --- \\
+NC\_032091.1 & 1680000--1690000 & 0.580 & 47/81 & --- \\
+NC\_032091.1 & 1740000--1750000 & 0.580 & 47/81 & --- \\
+NC\_032093.1 & 1190000--1190845 & 0.557 & 39/70 & --- \\
+NC\_032091.1 & 1580000--1590000 & 0.556 & 45/81 & --- \\
+NC\_032096.1 & 1970000--1980000 & 0.556 & 45/81 & --- \\
+NC\_032091.1 & 1670000--1680000 & 0.531 & 43/81 & --- \\
+\midrule
+\multicolumn{5}{l}{Highest retained rate 0.654 (65\%); no retained window reaches $\ge$70\%. Top panel-overlapping retained windows:} \\
+\multicolumn{5}{l}{NC\_032091.1:1330000--1340000 (rate 0.469, MRR1); NC\_032091.1:1040000--1050000 (0.370, CDR2); NC\_032091.1:1050000--1060000 (0.358, CDR2)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_atlas.pdf}
+\caption{\textbf{LOH atlas held-out replication.} A: 590 of 814 A-discovery recurrent-window candidates (72.5\%) meet the same rule in held-out partition B. B: usable runs per partition at the $\ge$90\% genome-coverage gate (42/45 in A, 39/45 in B). Held-out replication within the sampled public cohort, not external population validation. \textbf{Alt text:} Two bar charts. Left: 814 A-discovery candidate windows and 590 replicated in held-out B (72.5\%). Right: usable runs per partition, 42 of 45 in A and 39 of 45 in B at the 90\% coverage gate.}
+\label{fig:atlas}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_concentration.pdf}
+\caption{\textbf{LOH concentration, both partitions on shared axes.} Recurrently polymorphic windows observed (red point) against the label-permutation null (blue band = full range of 10,000 permutations; line = null mean). Partition A: 814 observed vs null mean 1366.9 (fold 0.595). Partition B, held out under plan v1.15: 699 vs 1351.6 (fold 0.517). In both partitions the observation falls below the minimum of all 10,000 permutations. Counts are not comparable across partitions (42 vs 39 usable runs); each is read against its own null. \textbf{Alt text:} Two horizontal panels sharing a count axis from about 500 to 1500 polymorphic windows. In each, a shaded null band sits at high counts with its mean line, and a single red point for the observed count sits far to its left, below the band.}
+\label{fig:concentration}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_features.pdf}
+\caption{\textbf{Where the LOH concentration is, and is not.} \textbf{A:} assessed-weighted LOH rate inside each feature class minus the rate outside it, for partition A (grey bars, 42 runs) and the pooled A+expansion atlas (teal where LOH is higher inside the class, red where lower; 130 runs), against the pooled primary rotation-null mean (ticks). Each annotated $p$ is Holm-adjusted and applies to the pooled analysis. \textbf{B:} LOH rate by distance to the nearest chromosome end, for both partitions, so the shape is seen to repeat. The annotated repeat classes are LOH-poor --- the major repeat sequence most of all --- and the only positive class is the derived telomere-proximal one.}
+\figalttext{Left panel, paired horizontal bars per class; every class except the mappability-suspect and subtelomere classes is negative or near zero, with the major repeat sequence the most negative, and the two partitions agree class by class. Right panel, two lines rising from about 14--17\% at the chromosome tip to a peak near 30--37\% around 40--50 kb and falling to about 8\% beyond 200 kb.}
+\label{fig:features}
+\end{figure}
+
+\section{Registered endpoints in full, with plan hashes and equivalence bounds}
+\label{sec:s7}
+
+The architecture test's predictor is the atlas LOH frequency of the window a
+resistance locus falls in, and plan v1.16 declares it not evaluable below
+three distinct windows. We therefore asked what the public archive can
+supply, joining FungAMR resistance records to ENA \emph{C. albicans} WGS runs
+(\texttt{examples/survey\_multigene\_cohorts.py}; CNV and aneuploidy records
+excluded, since a whole-chromosome duplication has no locus to place in a
+window). Across 63 joined runs the most any single study carries is
+\textbf{two} genes; pooling every study gives four (Erg11, Erg3, Fks1, Tac1); 19 isolates carry
+variants in two genes and \textbf{none carries three}. This bounds what is
+reachable from the archive by this route, not what exists: a curated
+database's silence is not nature's, and runs whose strain labels do not match
+are invisible to the join.
+
+\begin{table*}[t]
+\caption{\textbf{Serial-cohort series endpoints} (combined v1.6; `data/validation/cohort\_combined\_v16.md`). McTaggart endpoint MICs are $\ge$256 entered as 256 (censoring rule registered before calling).}
+\label{tab:cohort}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrl}
+\toprule
+Patient (cohort) & MIC fold-change & $\Delta$unbuffered (hard) & $\Delta$expected & Note \\
+\midrule
+1 (Ford) & 384$\times$ & +1 & +1.000 & \\
+9 (Ford) & 1024$\times$ & +1 & +1.000 & acquired unbuffered ERG11 \\
+14 (Ford) & 64$\times$ & +1 & +1.000 & \\
+15 (Ford) & 16$\times$ & +2 & +1.287 & \\
+16 (Ford) & 24$\times$ & 0 & $\sim$0 & \\
+30 (Ford) & 1.5$\times$ & +1 & +1.000 & \\
+42 (Ford) & 1$\times$ & 0 & $\sim$0 & no-change control \\
+43 (Ford) & 6$\times$ & 0 & $\sim$0 & \\
+59 (Ford) & 64$\times$ & +1 & +2.000 & \\
+7 (Ford) & 3$\times$ & 0 & 0.000 & \\
+PA0188 (McTaggart) & 512$\times$ & $-$1 & +0.102 & LOH missing (coverage rule) \\
+PA2062 (McTaggart) & 128$\times$ & 0 & +0.001 & LOH missing (coverage rule) \\
+\midrule
+\multicolumn{5}{l}{Combined primary (n=12): $\rho$ = 0.053, p = 0.873, 95\% CI ($-$0.570, 0.688); probabilistic $\rho$ = 0.466, p = 0.129.} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_cohort.pdf}
+\caption{\textbf{Serial cohorts.} log\(_2\) MIC fold-change against change in unbuffered count for the 12 series (10 Ford, 2 McTaggart). Hard-count (circles/X) and expected-probabilistic (squares) deltas agree closely; the no-change control patient 42 sits at the origin, patient 9 (1024-fold rise) at far right, and the McTaggart endpoints (red X) show large MIC rises with no hard-count increase. \textbf{Alt text:} Scatter of log2 MIC fold-change against change in unbuffered count for twelve patients. Hard-count and expected-probabilistic deltas agree closely; the no-change control patient sits at the origin, while the 1024-fold-rise patient sits at the far right and the two McTaggart series show large MIC rises with zero or negative hard-count change.}
+\label{fig:cohort}
+\end{figure*}
+
+\textbf{Descriptive and post hoc: not pre-registered, not an endpoint, not
+in any multiplicity family, and recorded as a deviation.} The mechanism is
+textbook and we claim no part of it; what has not been published is the
+\emph{magnitude}. That question cannot be asked of the field's reference
+database, which is the gap this instrument fills: FungAMR has 35,792 records
+across 30 columns and \textbf{not one records zygosity, allele fraction or
+copy number}; free text mentions zygosity in 130 records (0.36\%), all in
+\texttt{notes}, while 24,602 records (68.7\%) concern diploid species in
+which zygosity decides whether the reported variant does anything. The
+quantity that would close the gap is unrepresentable in the schema. This is
+a claim about a database and so cheap to refute:
+\texttt{examples/fungamr\_zygosity\_gap.py} recomputes every figure here.
+
+Across 191 VCFs, 285 matched resistance-variant observations in 157 isolates
+were classified by P(no wild-type copy). Pooled, 121/285 (42.5\%) retain a
+wild-type copy. \textbf{That figure should not be quoted}, and is given only
+so it cannot be quoted innocently: the spectrum is dominated by common
+polymorphisms FungAMR grades in the weak tail. Restricted to the canonical
+set it is 12/82 (14.6\%). What survives is the gradient: a wild-type copy
+remains in 6.5\% of strength-1 observations, 19.6\% at strength 2, 55.1\% at
+strength 3 and 53.0\% at strength 8 (Spearman $\rho = 0.301$,
+isolate-cluster CI 0.195--0.404, isolate-level permutation $p = 0.0002$).
+\textbf{This is consistent with the buffering thesis and is not independent
+confirmation of it}: strongly evidenced mutations were characterised largely
+in resistant clinical isolates, selected for homozygosity, so part of the
+gradient reflects which isolates each class was discovered in. That confound
+cannot be removed with these data.
+
+\section{Protein language model analysis of \textit{ERG11} substitutions}
+\label{sec:s8}
+
+Registered as v1.28 before any residue was scored, with a separation
+margin of 0.15 fixed in advance. The scoring job never saw the labels: it
+emitted a label-free log-likelihood-ratio matrix over all 528 positions, and
+the FungAMR labels were joined afterwards. The joined set is 3{,}263
+substitutions, 712 resistance against 2{,}551 sensitivity, all matched, none
+missing.
+
+\textbf{Verdict: UNINFORMATIVE --- not merely negative, but beaten by its own
+registered baseline.}
+
+\begin{table}[h]
+\caption{ESM-2 650M against its three registered controls. AUROC decided the
+registered verdict; average precision is a post hoc companion computed on the
+identical join (\texttt{data/validation/erg11\_esm/},
+\texttt{data/validation/erg11\_auprc.md}).}
+\label{tab:esm}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & AUROC & AUPRC \\
+\midrule
+ESM-2 650M, zero-shot masked-marginal LLR & 0.6108 & 0.2675 \\
+Control: shuffled labels & 0.5064 & 0.2222 \\
+Control: wild-type residue alone & 0.6220 & 0.3285 \\
+Control: residue position alone & \textbf{0.9415} & \textbf{0.8651} \\
+No-skill floor (class prevalence) & 0.5000 & 0.2182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary bootstrap 95\% CI on AUROC is [0.5893, 0.6317] over 10{,}000
+replicates, which excludes chance, so the model carries \emph{some} signal. It
+is 0.1108 from chance against a margin of 0.15 fixed before any residue was
+scored, so it fails the primary. The stronger statement is the comparison with
+the baselines: \textbf{knowing only which residue position was hit predicts
+resistance at 0.9415, while a 651-million-parameter protein language model
+manages 0.6108}. Knowing the wild-type residue alone also beats it.
+
+Both baselines are computed leave-one-out: a per-key resistance rate that
+included the row being scored would read its own label back. An earlier
+version did exactly that and inflated the wild-type baseline from 0.6220 to
+0.6702; the position baseline scored by raw coordinate rather than by
+per-position rate gave 0.5537 and understated what position knows.
+
+Average precision is reported because the set is imbalanced. A no-skill
+classifier scores 0.2182, not 0.5, so AUROC alone flatters every method here.
+On that scale the model clears the floor by 0.049 and position alone clears it
+by 0.647. AUPRC carries no threshold and does not revisit the v1.28 verdict.
+
+\section{\textit{C. tropicalis} replication and tolerance analysis}
+\label{sec:s9}
+
+\textbf{The architecture test could not be run, and that is reported as
+not evaluable rather than as a null.} The distinction was fixed in advance by
+v1.16, which declared the test not evaluable when the cohort's covered
+resistance loci fall in fewer than three distinct atlas windows, or when fewer
+than ten locus observations survive coverage filtering.
+
+On the completed \textit{C. tropicalis} atlas, in a single attempt, the loci
+fall in \textbf{1} distinct atlas window against a threshold of three. Ten
+locus observations survived, meeting that condition, across two distinct
+genomic positions and ten of 83 patients, one in LOH and nine not. The
+window criterion fails, so the endpoint returns NOT EVALUABLE. Reporting it as
+a null would claim the data answered a question they cannot address.
+
+\textbf{A tolerance analysis in the same species carries a correction.} The
+fluconazole-tolerance arm was written up as pre-registered under v1.7. It is
+not: every isolate-level value had already been computed in
+\texttt{data/validation/scott\_bulk\_replication.md} before the v1.7
+registration was written, and matches it to four decimal places. The Chr1
+signal it reports is Scott \textit{et al.}'s own published finding
+($r = -0.25$, $P = 0.033$), already in the literature at the time. It is
+therefore a replication of a published result, not an independent
+pre-registered test, and is reported here as such.
+
+\section{Bounded prior-art search}
+\label{sec:s10}
+
+The capability matrix below is the fuller form of main-text Table~2.
+
+\begin{table*}[t]
+\caption{\textbf{Capability matrix (bounded prior-art search, December 2026; see `notes/prior-art-search.md`).} ``Retained output'' means the quantity in the tool's own output at the version examined. TheiaEuk, MycoSNP-NF, Pathogenwatch and FunResDB entries summarise the 2026 review \citep{gadorwhyte2026}; FUNGAR and ChroQueTas entries are from their documented outputs and the local comparisons in Results. No priority claim is made beyond this search.}
+\label{tab:capability}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Tool & Input & Het preserved & AF retained & cis/trans phase & LOH & Posterior \\
+\midrule
+mycoamr (this work) & called VCF & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+FUNGAR & short reads & --- & --- & --- & --- & --- \\
+ChroQueTas & assembly/proteome & --- & --- & --- & --- & --- \\
+TheiaEuk & reads (workflow) & --- (haploid calling) & --- & --- & --- & --- \\
+MycoSNP-NF & reads (workflow) & --- (ploidy 1 by default) & --- & --- & --- & --- \\
+Pathogenwatch & reads (web) & --- & --- & --- & --- & --- \\
+FunResDB & web resource & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
