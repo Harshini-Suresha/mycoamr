@@ -13,9 +13,13 @@ The cohort is fixed by ANALYSIS_PLAN.md v1.38 and read from
 data/fan2023/v138_cohort_resolved.tsv rather than pasted, so a mismatch with
 the registration is a crash and not a silent substitution.
 
-CPU only. The pipeline is bwa, samtools and bcftools, none of which uses a GPU,
-and this project's GPU quota is needed by the amortized-posterior and
-Bayes-bound kernels, which do.
+Batches 1-4 are GPU-flagged and 5-10 are CPU. Not for speed: the pipeline is
+bwa, samtools and bcftools and none of the three has a GPU code path, so
+per-run wall-clock is identical either way. Kaggle meters GPU as a separate
+session pool from the CPU cap, so flagging some batches lets work start while
+the CPU cap is full, which is a start-time gain and not a throughput one. The
+split is deliberate: all-GPU would stall if the weekly GPU quota ran out
+mid-wave, since a GPU-flagged kernel cannot fall back to a CPU slot.
 
 Usage:
     python kaggle/make_v138_kernels.py
@@ -33,6 +37,7 @@ TEMPLATE = REPO / "kaggle" / "ctropicalis_call_1"
 COHORT = REPO / "data" / "fan2023" / "v138_cohort_resolved.tsv"
 PER_KERNEL = 12
 EXPECTED_RUNS = 119
+GPU_BATCHES = 4
 
 
 def registered_runs() -> list[str]:
@@ -100,7 +105,10 @@ def build(runs: list[str]) -> list[Path]:
         kernel_meta = dict(meta)
         kernel_meta["id"] = f"harshinisuresha/mycoamr-v138-batch-{n}"
         kernel_meta["title"] = f"mycoamr v138 batch {n}"
-        kernel_meta["enable_gpu"] = False
+        # See the module docstring: GPU here buys a separate queue pool,
+        # not speed. Batches 1-4 take it so work can start while the CPU
+        # cap is full; the rest stay CPU so they can take CPU slots.
+        kernel_meta["enable_gpu"] = n <= GPU_BATCHES
         (out_dir / "kernel-metadata.json").write_text(
             json.dumps(kernel_meta, indent=1) + "\n", encoding="utf-8"
         )
