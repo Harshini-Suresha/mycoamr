@@ -1,8 +1,38 @@
 {
-  "claims": 26,
-  "artifacts": 60,
+  "claims": 27,
+  "artifacts": 63,
   "gaps": [],
   "entries": [
+    {
+      "claim": "Capability rows re-derived from source: MycoSNP-NF ships sample_ploidy 1 and a 0.8 alt-fraction filter, correcting a Table 2 row that was wrong in our favour; TheiaEuk calls snippy 4.6.0, and snippy reports 0 heterozygous of 27,355 calls while emitting 135,987 of 169,048 heterozygous pre-filter",
+      "producer": "data/validation/genotype_benchmarks/mycoamr-snippy-genotype-benchmark.log",
+      "artifacts": [
+        {
+          "path": "data/validation/workflow_ploidy_verification.md",
+          "status": "tracked",
+          "bytes": 10300,
+          "sha256": "b89cea09b2d6313975bf7610ccef842fa3234505347f404fa0bd4f594f27d3e3",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/genotype_benchmarks/snippy_genotype_measurement.corrected.json",
+          "status": "tracked",
+          "bytes": 1310,
+          "sha256": "2cd47f6497e99793e5b199ade19cffeca849d206a50df3a63c1c73d18862a2dc",
+          "sha256_of": "index",
+          "rows": null
+        },
+        {
+          "path": "data/validation/genotype_benchmarks/mycosnp_attempt4_inconclusive.json",
+          "status": "tracked",
+          "bytes": 3919,
+          "sha256": "fbfed12d3c128ea7eca5d626c2138b86ba9463d27e569cf31d291544a4bec28d",
+          "sha256_of": "index",
+          "rows": null
+        }
+      ]
+    },
     {
       "claim": "Truth set: 14 rows, 2 TP / 0 FP / 0 FN / 4 TN, precision and recall 1.000 with a Wilson 95% interval of 0.34-1.00; ablation dropping the conflict rule holds recall and halves precision to 0.500, F1 1.000 to 0.667",
       "producer": "examples/truth_set_report.py",

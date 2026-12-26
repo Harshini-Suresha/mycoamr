@@ -73,3 +73,52 @@ support a clinical claim**, and any write-up would have to say so.
 
 Skipping step 3 would turn fourteen candidate cohorts and one reported result
 into exactly the thing the pre-registrations in this project exist to prevent.
+
+## Follow-up on the two candidates, 2026-12-26
+
+Both were traced to their publications and read. **Still availability only:
+no isolate was called and no association computed.**
+
+### PRJNA1394484 — *Cell* 2026, prion-based mutators (PMC13293528)
+
+The species split is **51 *C. albicans* runs and 102 *S. cerevisiae***,
+resolved from NCBI per-run organism because ENA returns no tax_id here.
+
+The 51 are fluconazole-evolved lineages of **SN95**, a laboratory derivative
+of SC5314, wild-type and `hsp104` null, with their unexposed parents.
+Variants were called with MuTect2 against SC5314 A21; Table S6 summarises the
+sequencing and Figure 7E reports CNV gain events.
+
+**There is no per-lineage MIC.** Of 71 MIC mentions in the paper, **none**
+sits in a *C. albicans* context: the fluconazole readout for that arm is
+adaptation and CNV size distribution, not a titre per lineage. Every
+heterozygosity passage concerns engineered *S. cerevisiae* diploids, not
+*C. albicans* zygosity at resistance loci.
+
+What it could support is narrower than the registered endpoints and still
+real: the lineages descend from a **known heterozygous parent**, so
+P(no wild-type copy) at resistance loci can be contrasted against a measured
+baseline rather than inferred from a cross-sectional archive. That is a
+mechanistic question. It is a laboratory strain under laboratory selection,
+so **a positive result would not support a clinical claim**, and the absence
+of MIC means it cannot test the prediction the registered nulls were about.
+
+### PRJNA1491355 — *mBio* 2026, catheterised urinary tract (PMC13712843)
+
+15 *C. albicans* WGS runs. MICs exist and are **environment-dependent**, which
+is the problem. By standard CLSI in RPMI the majority are susceptible and
+three are resistant; in pooled human urine **all** were resistant at up to
+128 ug/mL. The medium that gives a spread gives a badly unbalanced one, and
+the medium closest to the infection site gives no variance at all. Values are
+in bar charts (Fig. 6B–D), not a per-isolate table.
+
+It is nonetheless the closest in subject matter: it concerns *MRR1* and
+*TAC1*, both of which this work already reports.
+
+### Conclusion of the screen
+
+Neither cohort can decide what the registered nulls could not. The
+manuscript's claim stands as written: no public cohort combines retained
+heterozygosity with phenotype variance. One of the two could support a
+separate, narrower, mechanistic endpoint, which would have to be registered
+before any of the 51 runs is called.
