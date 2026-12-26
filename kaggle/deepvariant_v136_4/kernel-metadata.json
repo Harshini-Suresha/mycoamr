@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-deepvariant-v136-4",
+ "title": "mycoamr DeepVariant v136 batch 4",
+ "code_file": "deepvariant.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/calb-sc5314-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
