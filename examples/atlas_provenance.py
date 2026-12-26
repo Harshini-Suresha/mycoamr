@@ -34,6 +34,31 @@ from pathlib import Path
 CLAIMS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         (
+            "FUNGAR v2.0.3 head-to-head on 8 isolates: 43 loci reported, 39 "
+            "shared, 4 FUNGAR-only, 8 mycoamr-only; labelled subset n=4 ties "
+            "at 2 TP / 0 FP / 0 FN / 2 TN"
+        ),
+        (
+            "data/validation/fungar_benchmark.json",
+            "data/validation/fungar_benchmark.md",
+            "data/validation/fungar_benchmark_protocol.md",
+        ),
+        "examples/fungar_benchmark_report.py",
+    ),
+    (
+        (
+            "ChroQueTas v1.0.1 on MEGAHIT assemblies of 4 isolates: 0 of 44 "
+            "protein-isolate combinations scored, insertion guard tripped by "
+            "the terminal stop codon"
+        ),
+        (
+            "data/validation/chroqueta_assembly_comparison.json",
+            "data/validation/chroqueta_assembly_comparison.md",
+        ),
+        "notes/chroqueta-scope.md steps 1-4 (local rerun)",
+    ),
+    (
+        (
             "LOH mean tract length fits at 100 kb in 6/6 held-out folds, never "
             "the assumed 1 Mb; 0.115 nats/window gain, 385 of 113,680 windows "
             "(0.34%) change call"

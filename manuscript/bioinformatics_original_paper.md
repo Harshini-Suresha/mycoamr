@@ -342,7 +342,34 @@ comparison records what each tool reports, not how accurately it reports it.
 | Requires tumour purity / external CNV caller | no | no | no | yes |
 | Fungal species support | yes | yes | yes | no |
 
-### 3.8 Loss of heterozygosity is spatially concentrated, at every window size
+### 3.8 Against the established fungal resistance caller, 39 of 43 loci agree
+
+The comparison a reader will ask for is against a tool already in use. FUNGAR
+v2.0.3 was run read-level on eight isolates spanning four patients and a
+250-fold MIC range (0.125 to 256 mg/l), under a protocol fixed in advance and
+hashed into the result. Of 43 loci FUNGAR reports, **39 are shared**; four are
+FUNGAR-only and eight are found by mycoamr within the genes FUNGAR screens.
+
+Most of that discordance is one database artefact rather than twelve
+disagreements: MRR1 S171P (FUNGAR-only) and MRR1 L171P (mycoamr-only) occur in
+the same isolates at the same codon with different reference amino acids, so
+they are one locus described twice. On the four locus-isolate combinations that
+carry truth labels, both tools score 2 true positives, 0 false positives, 0
+false negatives and 2 true negatives — a tie. With four labels the confidence
+intervals span most of the unit interval, and **no general accuracy claim is
+made for either tool from this subset**.
+
+FUNGAR emits no zygosity, phase or loss-of-heterozygosity call, so those are
+not scored against it in either direction: agreement on the shared question is
+high, which is the claim, and neither tool wins a question only one of them
+answers. ChroQueTas was also run on MEGAHIT assemblies of four isolates and
+reported nothing for any of 44 protein-isolate combinations, its insertion
+guard tripping on the terminal stop codon in its own extracted proteins while
+the alleles sit present and correct in the assemblies. That is a documented
+failure of one pipeline combination, **not evidence about ChroQueTas's accuracy
+on inputs it was tested with**.
+
+### 3.9 Loss of heterozygosity is spatially concentrated, at every window size
 
 Because loss of heterozygosity removes the buffering homologue, where it
 recurs across isolates is a question about where buffering is lost. We
@@ -364,15 +391,14 @@ and significance intact: fold 0.482 and 0.580 respectively, *P* = 0.0002 at
 every scale, with the 10 kb re-aggregation reproducing the original count
 exactly.
 
-### 3.9 Annotation cost is linear and small
+### 3.10 Annotation cost is linear and small
 
-Annotating 104,366 records takes 1.236 s and 94.7 MiB peak memory; enabling
-loss-of-heterozygosity inference and phasing together raises this to 1.356 s
-and 94.8 MiB. Scaling from 1,000 to 50,000 records is linear (0.304 s to
-0.742 s). Loss-of-heterozygosity inference is therefore effectively free
+Annotating 104,366 records takes 1.236 s and 94.7 MiB peak memory, rising only
+to 1.356 s with loss-of-heterozygosity inference and phasing enabled. Scaling
+is linear from 1,000 to 50,000 records, so the inference is effectively free
 relative to parsing, which dominates.
 
-### 3.10 P(no wild-type copy) does not predict MIC: a registered null
+### 3.11 P(no wild-type copy) does not predict MIC: a registered null
 
 The central prediction — that P(no wild-type copy) predicts minimum inhibitory
 concentration better than the binary rule — was registered with its threshold
@@ -403,7 +429,7 @@ carriage surveys, which are phenotypically uniform. **The cohort that would test
 this prediction is not missing by accident; the sampling that produces public
 fungal genomes does not generate it.**
 
-### 3.11 Application: buffered resistance calls in a 157-isolate survey
+### 3.12 Application: buffered resistance calls in a 157-isolate survey
 
 Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
 isolates were classified by P(no wild-type copy). Restricted to the canonical
