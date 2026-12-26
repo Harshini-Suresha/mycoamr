@@ -13,17 +13,23 @@ The cohort is fixed by ANALYSIS_PLAN.md v1.38 and read from
 data/fan2023/v138_cohort_resolved.tsv rather than pasted, so a mismatch with
 the registration is a crash and not a silent substitution.
 
-All ten batches are GPU-flagged, at the user's explicit instruction after the
-trade-off was put to them. Not for speed: the pipeline is bwa, samtools and
-bcftools and none of the three has a GPU code path, so per-run wall-clock is
-identical either way. Kaggle meters GPU as a separate session pool from the
-CPU cap, so this lets the wave start while the CPU cap is held by v1.36 and
-v1.37, which is a start-time gain and not a throughput one.
+GPU_BATCHES is 0, so every batch generated from here is CPU. The history is
+worth keeping, because it is the whole argument for the setting.
 
-The known risk, accepted: if the weekly GPU quota runs out mid-wave, a
-GPU-flagged kernel cannot fall back to a CPU slot and simply waits. The
-recovery is to set GPU_BATCHES lower and regenerate, which re-flags the
-not-yet-pushed batches to CPU; kernels already pushed are unaffected.
+GPU was tried on the user's instruction. It is not faster here and was never
+going to be: bwa, samtools and bcftools have no GPU code path, so per-run
+wall-clock is identical and the card idles. The one real argument was that
+Kaggle meters GPU as a separate session pool from the CPU cap, so a GPU kernel
+could start while v1.36 and v1.37 held all five CPU sessions.
+
+That did not pay off. Batches 1 and 2 went to the GPU pool and sat QUEUED
+without starting, so the separate pool turned out to be a different queue
+rather than a shorter one. Those two stay as pushed; everything from batch 3
+on is CPU, so it can take a CPU slot as the running waves finish.
+
+The risk this also sidesteps, which was the reason not to go all-GPU in the
+first place: a GPU-flagged kernel cannot fall back to a CPU slot, so if the
+weekly GPU quota is exhausted it waits indefinitely rather than failing.
 
 Usage:
     python kaggle/make_v138_kernels.py
@@ -41,7 +47,7 @@ TEMPLATE = REPO / "kaggle" / "ctropicalis_call_1"
 COHORT = REPO / "data" / "fan2023" / "v138_cohort_resolved.tsv"
 PER_KERNEL = 12
 EXPECTED_RUNS = 119
-GPU_BATCHES = 10
+GPU_BATCHES = 0
 
 
 def registered_runs() -> list[str]:
