@@ -5881,3 +5881,15 @@ out, but the stated rationale for grouping by study is vacuous on this artifact
 and the "42 studies" figure in the design above is wrong. One run of 81 was
 refused by the library's own heterozygous-diploid floor and is excluded, which
 the artifact names.
+
+### v1.36 scoring note, written before the result existed
+
+`examples/score_v136_slope.py` was committed before the 28-isolate inputs were
+assembled, so the protocol could not be shaped by the answer. It was checked
+against three synthetic sets with known slopes: data generated at a true slope
+of 1 returns 1.0006 with a 95% CI of 0.9851 to 1.0149 and the verdict NEGATIVE;
+data generated at 0.3 returns 0.3002 with a CI of 0.2828 to 0.3156 and the
+verdict POSITIVE; and a set with a slope far below 1 but an advantage in only
+20 of 28 isolates returns NEGATIVE, confirming both thresholds bind
+independently. The seed, the resample count, the slope null of 1 and the
+24-of-28 floor are the registered ones and are not arguments.
