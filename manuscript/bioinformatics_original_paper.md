@@ -1,5 +1,7 @@
 # Ploidy-aware probabilistic annotation of antifungal resistance variants
 
+*Original Paper — Genome Analysis*
+
 **Harshini Suresha**
 
 King's College London, London, UK
