@@ -445,22 +445,26 @@ batches.}
 \begin{table*}[t]
 \caption{Capability comparison against tools that annotate fungal resistance
 variants, from a bounded prior-art search (December 2026; see also
-\citealp{gadorwhyte2026}). The comparison
+\citealp{gadorwhyte2026}). MARDy 2.0 \citep{webber2026mardy} is an
+interactive web platform over the same FungAMR evidence mycoamr consumes,
+not a VCF interpreter. The comparison
 records what each tool reports, not how accurately it reports it.}
 \label{tab:capability}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-Capability & mycoamr & Presence-based & ChroQueTas & Oncology zygosity \\
- & & annotators & & tools \\
+Capability & mycoamr & Presence-based & ChroQueTas & MARDy 2.0 &
+Oncology zygosity \\
+ & & annotators & & & tools \\
 \midrule
-Resistance-variant catalogue & yes & yes & yes & no \\
-Short-read VCF input & yes & yes & no (assembly) & yes \\
-Zygosity posterior with uncertainty & \textbf{yes} & no & no & yes \\
-P(no wild-type copy) & \textbf{yes} & no & no & no \\
-Phase-aware compound heterozygote call & \textbf{yes} & no & no & no \\
-LOH-aware resistance call & \textbf{yes} & no & no & partial (clonality) \\
-Requires tumour purity / external CNV caller & no & no & no & yes \\
-Fungal species support & yes & yes & yes & no \\
+Resistance-variant catalogue & yes & yes & yes & yes & no \\
+Short-read VCF input & yes & yes & no (assembly) & no (web) & yes \\
+Zygosity posterior with uncertainty & \textbf{yes} & no & no & no & yes \\
+P(no wild-type copy) & \textbf{yes} & no & no & no & no \\
+Phase-aware compound heterozygote call & \textbf{yes} & no & no & no & no \\
+LOH-aware resistance call & \textbf{yes} & no & no & no &
+partial (clonality) \\
+Requires tumour purity / external CNV caller & no & no & no & no & yes \\
+Fungal species support & yes & yes & yes & yes & no \\
 \bottomrule
 \end{tabular*}
 \end{table*}

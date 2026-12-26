@@ -342,20 +342,22 @@ approaching 1.0, while *ERG11* F126L is a buffered heterozygote at approximately
 wild-type copy and one has not (Fig. 4).
 
 **Table 2.** Capability comparison against tools that annotate fungal
-resistance variants, from a bounded prior-art search (December 2026; see also Gador-Whyte
-*et al.* 2026). The
-comparison records what each tool reports, not how accurately it reports it.
+resistance variants, from a bounded prior-art search (December 2026; see also
+Gador-Whyte *et al.* 2026). MARDy 2.0 (Webber *et al.* 2026) is an interactive
+web platform over the same FungAMR evidence mycoamr consumes, not a VCF
+interpreter. The comparison records what each tool reports, not how accurately
+it reports it.
 
-| Capability | mycoamr | Presence-based annotators | ChroQueTas | Oncology zygosity tools |
-|---|:---:|:---:|:---:|:---:|
-| Resistance-variant catalogue | yes | yes | yes | no |
-| Short-read VCF input | yes | yes | no (assembly) | yes |
-| Zygosity posterior with uncertainty | **yes** | no | no | yes |
-| P(no wild-type copy) | **yes** | no | no | no |
-| Phase-aware compound heterozygote call | **yes** | no | no | no |
-| LOH-aware resistance call | **yes** | no | no | partial (clonality) |
-| Requires tumour purity / external CNV caller | no | no | no | yes |
-| Fungal species support | yes | yes | yes | no |
+| Capability | mycoamr | Presence-based annotators | ChroQueTas | MARDy 2.0 | Oncology zygosity tools |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Resistance-variant catalogue | yes | yes | yes | yes | no |
+| Short-read VCF input | yes | yes | no (assembly) | no (web) | yes |
+| Zygosity posterior with uncertainty | **yes** | no | no | no | yes |
+| P(no wild-type copy) | **yes** | no | no | no | no |
+| Phase-aware compound heterozygote call | **yes** | no | no | no | no |
+| LOH-aware resistance call | **yes** | no | no | no | partial (clonality) |
+| Requires tumour purity / external CNV caller | no | no | no | no | yes |
+| Fungal species support | yes | yes | yes | yes | no |
 
 ### 3.8 The capability table, checked against the pipelines' own source and output
 
