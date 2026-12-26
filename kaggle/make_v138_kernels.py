@@ -13,13 +13,17 @@ The cohort is fixed by ANALYSIS_PLAN.md v1.38 and read from
 data/fan2023/v138_cohort_resolved.tsv rather than pasted, so a mismatch with
 the registration is a crash and not a silent substitution.
 
-Batches 1-4 are GPU-flagged and 5-10 are CPU. Not for speed: the pipeline is
-bwa, samtools and bcftools and none of the three has a GPU code path, so
-per-run wall-clock is identical either way. Kaggle meters GPU as a separate
-session pool from the CPU cap, so flagging some batches lets work start while
-the CPU cap is full, which is a start-time gain and not a throughput one. The
-split is deliberate: all-GPU would stall if the weekly GPU quota ran out
-mid-wave, since a GPU-flagged kernel cannot fall back to a CPU slot.
+All ten batches are GPU-flagged, at the user's explicit instruction after the
+trade-off was put to them. Not for speed: the pipeline is bwa, samtools and
+bcftools and none of the three has a GPU code path, so per-run wall-clock is
+identical either way. Kaggle meters GPU as a separate session pool from the
+CPU cap, so this lets the wave start while the CPU cap is held by v1.36 and
+v1.37, which is a start-time gain and not a throughput one.
+
+The known risk, accepted: if the weekly GPU quota runs out mid-wave, a
+GPU-flagged kernel cannot fall back to a CPU slot and simply waits. The
+recovery is to set GPU_BATCHES lower and regenerate, which re-flags the
+not-yet-pushed batches to CPU; kernels already pushed are unaffected.
 
 Usage:
     python kaggle/make_v138_kernels.py
@@ -37,7 +41,7 @@ TEMPLATE = REPO / "kaggle" / "ctropicalis_call_1"
 COHORT = REPO / "data" / "fan2023" / "v138_cohort_resolved.tsv"
 PER_KERNEL = 12
 EXPECTED_RUNS = 119
-GPU_BATCHES = 4
+GPU_BATCHES = 10
 
 
 def registered_runs() -> list[str]:
@@ -106,8 +110,8 @@ def build(runs: list[str]) -> list[Path]:
         kernel_meta["id"] = f"harshinisuresha/mycoamr-v138-batch-{n}"
         kernel_meta["title"] = f"mycoamr v138 batch {n}"
         # See the module docstring: GPU here buys a separate queue pool,
-        # not speed. Batches 1-4 take it so work can start while the CPU
-        # cap is full; the rest stay CPU so they can take CPU slots.
+        # not speed. Lower GPU_BATCHES and regenerate to push the
+        # remaining batches to CPU instead if GPU quota runs out.
         kernel_meta["enable_gpu"] = n <= GPU_BATCHES
         (out_dir / "kernel-metadata.json").write_text(
             json.dumps(kernel_meta, indent=1) + "\n", encoding="utf-8"
