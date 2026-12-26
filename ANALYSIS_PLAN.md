@@ -6024,3 +6024,31 @@ the conditional mean does **not** differ between arms by at least 0.10, the
 result is reported as **driven by variant burden rather than by zygosity**,
 and the buffering interpretation is not claimed. Like the control-set check,
 this can only downgrade a positive; it can never create one.
+
+### v1.37 note — the primary threshold is strict, recorded before the cohort is called (2026-12-26)
+
+Exercising the builder on four already-called *C. albicans* isolates from
+McTaggart 2020 — **not** the v1.37 cohort, which had not finished calling —
+showed a property of the fixed-denominator statistic worth recording before
+any v1.37 result exists, so that it cannot later read as excuse-making.
+
+All four isolates carried a called resistance variant at **one** azole locus,
+*ERG11*, and none at the other nine. Two retained a wild-type copy
+(conditional P = 0.100, 0.100) and two had lost it (0.9995, 1.0000). The
+fixed-denominator means were therefore 0.0100, 0.0100, 0.0999 and 0.1000:
+a tenfold separation in the conditional quantity compresses to a difference
+of about 0.09 once nine empty loci are averaged in.
+
+**Consequence.** If v1.37's lineages likewise carry variants at one azole
+locus, the fixed mean cannot exceed 0.1 even when the wild-type copy is
+completely gone, so the registered threshold of 0.10 is at the very edge of
+attainability and the primary is close to a one-sided impossibility. **The
+threshold is not being moved** — it was committed before the data and it
+stands. What follows is that a NEGATIVE verdict on this endpoint will be weak
+evidence about zygosity rather than strong evidence against it, and the report
+must say so rather than present a null as a refutation.
+
+This is also why the addendum's conditional companion is mandatory: on these
+four isolates the conditional quantity separates the groups by about 0.90
+where the primary separates them by 0.09. The conditional figure carries no
+threshold and no verdict, and nothing here changes that.
