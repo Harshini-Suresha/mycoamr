@@ -45,6 +45,13 @@ ACCENT = "#1f4e79"
 WARN = "#9c2f2f"
 MUTED = "#8a8a8a"
 
+# Matplotlib stamps a /CreationDate into every PDF. Two runs over identical
+# artifacts therefore produced byte-different PDFs whose only difference was
+# the clock, which defeats checking a figure against the one a reader
+# regenerates. Suppressing it makes the PDFs reproducible; the PNGs already
+# were.
+PDF_METADATA = {"CreationDate": None}
+
 
 def panel(ax, letter: str, dx: float = -0.085, dy: float = 1.06) -> None:
     """House panel label: bold lowercase in parentheses, top-left, outside."""
@@ -99,7 +106,7 @@ def figure1_workflow(outdir: Path) -> None:
     fig.tight_layout()
     fig.savefig(outdir / "fig1_workflow.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(outdir / "fig1_workflow.pdf", bbox_inches="tight")
+    fig.savefig(outdir / "fig1_workflow.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig1_workflow")
 
@@ -151,7 +158,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     fig.tight_layout()
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(outdir / "fig3_phase.pdf", bbox_inches="tight")
+    fig.savefig(outdir / "fig3_phase.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig3_phase")
 
@@ -190,7 +197,7 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     fig.tight_layout()
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(outdir / "fig4_disagreement.pdf", bbox_inches="tight")
+    fig.savefig(outdir / "fig4_disagreement.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig4_disagreement")
 
@@ -263,7 +270,7 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     fig.tight_layout()
     fig.savefig(outdir / "fig2_calibration.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(outdir / "fig2_calibration.pdf", bbox_inches="tight")
+    fig.savefig(outdir / "fig2_calibration.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig2_calibration")
 
@@ -323,7 +330,7 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     fig.tight_layout()
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(outdir / "fig5_loh.pdf", bbox_inches="tight")
+    fig.savefig(outdir / "fig5_loh.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig5_loh")
 
