@@ -72,7 +72,13 @@ EXPECTED_RUNS = 119
 # a second quota pool. Earlier in the day that pool was the scarce one and
 # moving work into it would have cut concurrency from five to two; now the CPU
 # pool is full and the GPU pool is emptying, so the same move adds capacity.
-GPU_SET = frozenset({1, 2, 3, 4, 9, 10})
+# Reverted to {1,2,3,4} the same evening. Moving 9 and 10 to GPU was aimed at
+# the wrong constraint: the binding limit is not the 2-session GPU cap but the
+# 30-hour WEEKLY GPU quota, which batches 1-4 exhausted (3 and 4 alone ran
+# ~11 h each). With the quota spent, a GPU-flagged kernel cannot be pushed at
+# all -- "Maximum weekly GPU quota of 30.00 hours reached" -- so the flip made
+# those two unrunnable rather than parallel. CPU has no such weekly cap here.
+GPU_SET = frozenset({1, 2, 3, 4})
 
 
 def registered_runs() -> list[str]:
