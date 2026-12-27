@@ -170,6 +170,33 @@ def main() -> int:
         if not re.search(rf"^{const}\s*=", body, re.M):
             raise SystemExit(f"{const} was lost in extraction")
 
+    # Fix 1: the NCBI URL was missing the assembly-directory component, so
+    # every download 404'd. This never showed on Kaggle because the dataset
+    # mount always existed and the download branch was dead code there; on
+    # CREATE it killed all 20 tasks of job 39566605's first wave.
+    old_base = ('"https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"\n'
+                '    "GCF_000006335.3_ASM633v3"')
+    if old_base not in body:
+        raise SystemExit("NCBI base URL not found where expected")
+    body = body.replace(
+        old_base,
+        '"https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"\n'
+        '    "GCF_000006335.3_ASM633v3/GCF_000006335.3_ASM633v3"')
+
+    # Fix 2: let a pre-staged reference directory satisfy REF_DS. Staging the
+    # repo's own ctrop.fa and ctrop.gff is better than downloading: it is the
+    # same bytes used for the isolates already called on Kaggle, so cluster
+    # and Kaggle genotypes stay comparable.
+    old_patterns = ('for pattern in (\n'
+                    '    "/kaggle/input/ctropicalis-mya3404-reference",')
+    if old_patterns not in body:
+        raise SystemExit("REF_DS pattern list not found where expected")
+    body = body.replace(
+        old_patterns,
+        'for pattern in (\n'
+        '    os.environ.get("MYCOAMR_REF_DIR", "/nonexistent"),\n'
+        '    "/kaggle/input/ctropicalis-mya3404-reference",')
+
     TARGET.write_text(HEADER + body + SRA_HELPER + FOOTER, encoding="utf-8")
     print(f"  wrote {TARGET.relative_to(REPO)}")
     return 0

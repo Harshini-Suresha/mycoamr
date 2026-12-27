@@ -61,7 +61,7 @@ KEEP = WORK / "bam"
 
 BASE = (
     "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"
-    "GCF_000006335.3_ASM633v3"
+    "GCF_000006335.3_ASM633v3/GCF_000006335.3_ASM633v3"
 )
 
 
@@ -140,6 +140,7 @@ import glob
 
 REF_DS = None
 for pattern in (
+    os.environ.get("MYCOAMR_REF_DIR", "/nonexistent"),
     "/kaggle/input/ctropicalis-mya3404-reference",
     "/kaggle/input/datasets/*/ctropicalis-mya3404-reference",
 ):
