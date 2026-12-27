@@ -13,8 +13,8 @@ The cohort is fixed by ANALYSIS_PLAN.md v1.38 and read from
 data/fan2023/v138_cohort_resolved.tsv rather than pasted, so a mismatch with
 the registration is a crash and not a silent substitution.
 
-GPU_BATCHES is 4: batches 1-4 GPU, 5-10 CPU. The history matters, because it
-is the whole argument for that number.
+GPU_SET is {1,2,3,4,9,10}: those batches GPU, the rest CPU. The history
+matters, because it is the whole argument for the split.
 
 GPU is not faster here and never was: bwa, samtools and bcftools have no GPU
 code path, so per-run wall-clock is identical and the card idles. The real
@@ -62,7 +62,17 @@ TEMPLATE = REPO / "kaggle" / "ctropicalis_call_1"
 COHORT = REPO / "data" / "fan2023" / "v138_cohort_resolved.tsv"
 PER_KERNEL = 12
 EXPECTED_RUNS = 119
-GPU_BATCHES = 4
+# Batches 1-4 were GPU from the start. 9 and 10 were added to the GPU set on
+# 2026-12-27, once every GPU-flagged kernel had been pushed and the two GPU
+# slots were about to fall idle with six batches still queued behind a
+# saturated CPU pool. A contiguous "n <= GPU_BATCHES" rule cannot express
+# "5-8 CPU, 9-10 GPU", hence an explicit set.
+#
+# This does not contradict the docstring above: GPU still buys no speed, only
+# a second quota pool. Earlier in the day that pool was the scarce one and
+# moving work into it would have cut concurrency from five to two; now the CPU
+# pool is full and the GPU pool is emptying, so the same move adds capacity.
+GPU_SET = frozenset({1, 2, 3, 4, 9, 10})
 
 
 def registered_runs() -> list[str]:
@@ -130,10 +140,9 @@ def build(runs: list[str]) -> list[Path]:
         kernel_meta = dict(meta)
         kernel_meta["id"] = f"harshinisuresha/mycoamr-v138-batch-{n}"
         kernel_meta["title"] = f"mycoamr v138 batch {n}"
-        # See the module docstring: GPU here buys a separate queue pool,
-        # not speed. Lower GPU_BATCHES and regenerate to push the
-        # remaining batches to CPU instead if GPU quota runs out.
-        kernel_meta["enable_gpu"] = n <= GPU_BATCHES
+        # See GPU_SET: GPU here buys a separate queue pool, not speed.
+        # Edit that set and regenerate to rebalance the pools.
+        kernel_meta["enable_gpu"] = n in GPU_SET
         (out_dir / "kernel-metadata.json").write_text(
             json.dumps(kernel_meta, indent=1) + "\n", encoding="utf-8"
         )
