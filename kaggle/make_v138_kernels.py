@@ -13,23 +13,30 @@ The cohort is fixed by ANALYSIS_PLAN.md v1.38 and read from
 data/fan2023/v138_cohort_resolved.tsv rather than pasted, so a mismatch with
 the registration is a crash and not a silent substitution.
 
-GPU_BATCHES is 0, so every batch generated from here is CPU. The history is
-worth keeping, because it is the whole argument for the setting.
+GPU_BATCHES is 4: batches 1-4 GPU, 5-10 CPU. The history matters, because it
+is the whole argument for that number.
 
-GPU was tried on the user's instruction. It is not faster here and was never
-going to be: bwa, samtools and bcftools have no GPU code path, so per-run
-wall-clock is identical and the card idles. The one real argument was that
-Kaggle meters GPU as a separate session pool from the CPU cap, so a GPU kernel
-could start while v1.36 and v1.37 held all five CPU sessions.
+GPU is not faster here and never was: bwa, samtools and bcftools have no GPU
+code path, so per-run wall-clock is identical and the card idles. The real
+argument was always that Kaggle meters GPU as a separate session pool from the
+CPU cap, so GPU kernels can run while the five CPU sessions are held.
 
-That did not pay off. Batches 1 and 2 went to the GPU pool and sat QUEUED
-without starting, so the separate pool turned out to be a different queue
-rather than a shorter one. Those two stay as pushed; everything from batch 3
-on is CPU, so it can take a CPU slot as the running waves finish.
+That argument held, but slowly. Batches 1 and 2 sat QUEUED for about 80
+minutes before both started, which looked at the time like exhausted quota --
+it was not, it was a long queue, and calling it a failure at 63 minutes was
+wrong.
 
-The risk this also sidesteps, which was the reason not to go all-GPU in the
-first place: a GPU-flagged kernel cannot fall back to a CPU slot, so if the
-weekly GPU quota is exhausted it waits indefinitely rather than failing.
+Hence the split rather than all-GPU or all-CPU. The GPU pool appears to run
+two sessions at once and the CPU cap is five, so a split uses both at once:
+all-GPU would leave CPU slots unusable by this wave, and all-CPU would leave
+the GPU pool idle. Batches 3 and 4 are GPU so they backfill that pool when 1
+and 2 finish; 5-10 are CPU so they take CPU slots as the v1.36 and v1.37 waves
+end.
+
+The failure mode that argued against all-GPU still stands: a GPU-flagged
+kernel cannot fall back to a CPU slot, so if the weekly quota ever is
+exhausted it waits rather than failing visibly. Keeping most of the wave on
+CPU bounds that exposure to two batches.
 
 Usage:
     python kaggle/make_v138_kernels.py
@@ -47,7 +54,7 @@ TEMPLATE = REPO / "kaggle" / "ctropicalis_call_1"
 COHORT = REPO / "data" / "fan2023" / "v138_cohort_resolved.tsv"
 PER_KERNEL = 12
 EXPECTED_RUNS = 119
-GPU_BATCHES = 0
+GPU_BATCHES = 4
 
 
 def registered_runs() -> list[str]:
