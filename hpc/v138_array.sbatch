@@ -25,10 +25,14 @@
 
 set -euo pipefail
 
-module load bwa samtools bcftools 2>/dev/null || true
-command -v bwa       >/dev/null || { echo "bwa not on PATH after module load"; exit 1; }
-command -v samtools  >/dev/null || { echo "samtools not on PATH"; exit 1; }
-command -v bcftools  >/dev/null || { echo "bcftools not on PATH"; exit 1; }
+# CREATE carries no bwa/samtools/bcftools module, no container runtime and no
+# conda, so the toolchain lives in a micromamba env under tools/env built by
+# hpc/setup_create.sh. sra-tools is in there too: the firewall blocks
+# ftp.sra.ebi.ac.uk, so reads come from NCBI instead of ENA.
+export PATH="$PWD/tools/env/bin:$PATH"
+for t in bwa samtools bcftools prefetch fasterq-dump; do
+  command -v "$t" >/dev/null || { echo "$t not on PATH; run hpc/setup_create.sh first"; exit 1; }
+done
 
 RUN=$(sed -n "${SLURM_ARRAY_TASK_ID}p" hpc/v138_runs.txt)
 if [ -z "$RUN" ]; then

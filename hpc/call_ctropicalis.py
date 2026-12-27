@@ -241,12 +241,9 @@ def process(run):
     d.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    # --- reads
-    for u in ena_fastq_urls(run):
-        f = d / os.path.basename(u)
-        if f.exists() and f.stat().st_size > 0:
-            continue
-        fetch_fastq(u, f)
+    # --- reads, from NCBI SRA (CREATE's firewall blocks ENA)
+    if not (d / f"{run}_1.fastq.gz").exists():
+        sra_fetch(run, d)
 
     r1, r2 = d / f"{run}_1.fastq.gz", d / f"{run}_2.fastq.gz"
     if not r1.exists():
@@ -374,6 +371,39 @@ def process(run):
         "covered_windows": n_win,
         "minutes": f"{mins:.1f}",
     }
+
+def sra_fetch(run, dest):
+    """Fetch one run's paired FASTQs from NCBI SRA into dest.
+
+    CREATE refuses outbound connections to ftp.sra.ebi.ac.uk, so ENA's
+    ready-made FASTQs are unreachable and the reads are pulled from NCBI and
+    converted locally instead. The files are written under the same names the
+    ENA path produced, so nothing downstream changes.
+
+    This is NOT equivalent to the ENA path and the difference is recorded
+    rather than glossed. fasterq-dump regenerates FASTQs from the SRA archive,
+    and read ORDER need not match ENA's submitter files. The notebook caps
+    each isolate at the first READ_PAIR_CAP pairs, so a different order means a
+    different subset of reads is kept. Isolates called here and isolates called
+    on Kaggle are therefore not guaranteed identical, which is why the whole
+    cohort is called on one platform and the overlapping runs are compared.
+    """
+    dest.mkdir(parents=True, exist_ok=True)
+    sh(f"prefetch --max-size 50G -O {dest} {run}")
+    sra = dest / run / f"{run}.sra"
+    if not sra.exists():
+        hits = list(dest.rglob(f"{run}.sra"))
+        if not hits:
+            raise RuntimeError(f"{run}: prefetch produced no .sra")
+        sra = hits[0]
+    sh(f"fasterq-dump --split-files --threads {THREADS} -O {dest} {sra}")
+    for mate in (1, 2):
+        plain = dest / f"{run}_{mate}.fastq"
+        if plain.exists():
+            sh(f"gzip -1 {plain}")
+    # The .sra is large and the FASTQs are what the pipeline reads.
+    shutil.rmtree(sra.parent, ignore_errors=True)
+
 
 def main() -> int:
     runs = sys.argv[1:]
