@@ -38,6 +38,14 @@ kernel cannot fall back to a CPU slot, so if the weekly quota ever is
 exhausted it waits rather than failing visibly. Keeping most of the wave on
 CPU bounds that exposure to two batches.
 
+Measured, so nobody has to retry it: Kaggle enforces 5 concurrent CPU
+sessions and 2 concurrent GPU sessions, and a push beyond either cap is
+REJECTED, not queued. "Maximum batch GPU session count of 2 reached" and
+"Maximum batch CPU session count of 5 reached" are push errors. There is
+therefore no way to hand Kaggle a backlog and walk away -- seven jobs can be
+in flight at once and the rest must be pushed by something still running as
+slots free. That is why queue_v138.py exists and why it has to stay alive.
+
 Usage:
     python kaggle/make_v138_kernels.py
 """
