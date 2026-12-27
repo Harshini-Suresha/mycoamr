@@ -212,3 +212,4 @@ hpc/__pycache__/
 # Local-only cluster notes: name hostnames, accounts and firewall
 # behaviour, and this repository is public.
 hpc/*.local.md
+data/validation/v136_wave/
