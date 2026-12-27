@@ -102,7 +102,13 @@ extend-include = ["examples/*.py"]
 # code. Its findings (import placement, broad excepts) are the notebook's.
 # Linting it would mean editing it, which would make it diverge from the
 # thing it exists to reproduce. The generator itself IS linted.
-exclude = ["hpc/call_ctropicalis.py"]
+# Both of these carry pipeline code lifted verbatim from the Kaggle
+# notebooks so that cluster results and Kaggle results come off the same
+# code. Their findings (import placement, unclosed file handles in the
+# notebook's own idiom) are the notebooks'. Editing them to satisfy the
+# linter would make them diverge from the thing they exist to reproduce,
+# which is the opposite of the point. The generator IS linted.
+exclude = ["hpc/call_ctropicalis.py", "hpc/setup_v136_dv.py"]
 line-length = 88
 target-version = "py310"
 
