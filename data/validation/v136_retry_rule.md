@@ -47,3 +47,17 @@ gives each roughly 3-4 h of the 12 h, with ample margin.
 This changes no registered quantity. Which accessions are called, how they are
 called, and what is tested are untouched; only the number of isolates per
 session differs, and that is invisible to the result.
+
+## Slot priority, decided 2026-12-27 23:02 UTC
+
+The retries compete with v1.37 and v1.38 for freed CPU slots -- an earlier
+commit message said they "cannot displace" those batches, which was true only
+in the narrow sense that nothing running is killed, and glossed the fact that
+nine kernels now wait for slots that free one at a time.
+
+The v1.37 and v1.38 queue runners are therefore paused until the four retries
+are pushed. The reason is priority, not convenience: v1.36 cannot be scored at
+all until those four isolates resolve, whereas v1.37 and v1.38 only progress
+more slowly. Their remaining batches lose queue position, nothing else.
+
+This is a scheduling decision and touches no registered quantity.
