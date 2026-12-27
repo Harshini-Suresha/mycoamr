@@ -1,5 +1,12 @@
 #!/bin/bash
 #SBATCH --job-name=mycoamr-v138
+# interruptible_cpu, not the default cpu partition: cpu was fully allocated
+# while this was submitted and interruptible_cpu had idle nodes. Its jobs can
+# be preempted, hence --requeue; process() skips any isolate whose VCF and
+# coverage BED already exist, so a requeued task resumes rather than redoing
+# finished work.
+#SBATCH -p interruptible_cpu
+#SBATCH --requeue
 #SBATCH --array=1-119%20
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
