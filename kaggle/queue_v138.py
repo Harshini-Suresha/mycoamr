@@ -1,5 +1,11 @@
 """Push the v1.38 wave of 10 kernels as Kaggle slots free (2026-12-26).
 
+2026-12-27: CREATE was abandoned for this endpoint and its working directory
+removed, so Kaggle is again the only route for v1.38 and this queue is the
+thing that finishes it. The kernels are GPU kernels (enable_gpu=True), so they
+contend for the 2-session GPU cap, not the 5-session CPU cap, and they do not
+compete with the v1.36 and v1.37 CPU batches.
+
 Ordered queue over the 119 registered runs of ANALYSIS_PLAN.md v1.38, 12 per
 kernel. Each cycle tries every not-yet-pushed kernel once; session-cap and
 quota rejections are waits, not failures, so this never displaces anything
@@ -19,7 +25,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 
 WAVE = [
     (f"kaggle/v138_batch_{n}", f"harshinisuresha/mycoamr-v138-batch-{n}")
-    for n in range(1, 11)
+    for n in range(1, 11)  # 1-4 already pushed; the loop skips what exists
 ]
 
 
