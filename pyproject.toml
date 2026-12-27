@@ -96,6 +96,13 @@ only-include = ["src/mycoamr", "tests", "pyproject.toml", "README.md", "LICENSE"
 # linted on the same terms as the library. It was not, and carried 24
 # findings including a zip() that silently dropped data.
 extend-include = ["examples/*.py"]
+# hpc/call_ctropicalis.py is GENERATED from kaggle/ctropicalis_call_1.ipynb
+# by hpc/make_hpc_caller.py and is a deliberate copy of that notebook's
+# pipeline, so that cluster results and Kaggle results come off the same
+# code. Its findings (import placement, broad excepts) are the notebook's.
+# Linting it would mean editing it, which would make it diverge from the
+# thing it exists to reproduce. The generator itself IS linted.
+exclude = ["hpc/call_ctropicalis.py"]
 line-length = 88
 target-version = "py310"
 

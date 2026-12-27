@@ -207,3 +207,4 @@ mycoamr.Rcheck/
 # which 119 isolates were registered, so they are tracked despite *.tsv.
 !data/fan2023/v138_cohort.tsv
 !data/fan2023/v138_cohort_resolved.tsv
+hpc/__pycache__/
