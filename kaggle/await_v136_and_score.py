@@ -52,18 +52,35 @@ def main():
         if st == "COMPLETE":
             break
         if st in ("ERROR", "CANCEL"):
-            log(f"batch 1 ended {st}; its four isolates are reported as "
-                "failures and are NOT replaced. Not scoring: the registered "
-                "set is 28 and this leaves 24.")
-            return 1
+            # Score anyway. The registration says a failed isolate "is
+            # reported as a failure with its reason and is not replaced"; it
+            # does NOT say the endpoint goes unscored. Refusing to score would
+            # itself be the deviation, leaving v1.36 unresolved.
+            #
+            # Stated plainly, because I already know the direction: 23 of the
+            # 24 built isolates show the advantage, so with batch 1 failed the
+            # ceiling is 23 of 28 against a bar of 24, and threshold 2 cannot
+            # be met. Running the scorer here therefore produces NEGATIVE.
+            # That is the registered consequence of losing four isolates, and
+            # it is why the bar was fixed in advance.
+            log(f"batch 1 ended {st}; its four isolates are failures and are "
+                "NOT replaced. Scoring the remaining set as registered -- "
+                "the 24-of-28 bar does not move, so expect NEGATIVE.")
+            break
         if time.time() - t0 > CEILING:
             log("past the 12 h session ceiling without completing; giving up")
             return 1
         time.sleep(POLL)
 
     DEST.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["kaggle", "kernels", "output", KERNEL, "-p", str(DEST)],
-                   check=True, capture_output=True, text=True)
+    # Not check=True: a failed or cancelled kernel serves no output, and that
+    # must not stop the scoring the registration calls for. Whatever landed is
+    # what gets built; anything absent is reported as a failure, not replaced.
+    r = subprocess.run(["kaggle", "kernels", "output", KERNEL, "-p", str(DEST)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        log(f"no output served (rc={r.returncode}): "
+            f"{(r.stdout + r.stderr).strip()[-200:]}")
     got = sorted(DEST.glob("*.deepvariant.vcf.gz"))
     log(f"downloaded {len(got)} VCFs")
 
