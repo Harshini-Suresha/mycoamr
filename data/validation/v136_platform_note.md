@@ -1,0 +1,48 @@
+# v1.36: batch 1 is the only MiSeq batch, and that is a confound
+
+Recorded 2026-12-27, while batch 1 was still running, before any verdict
+existed. Nothing here changes the registration or its thresholds.
+
+## Why batch 1 ran long
+
+It is not stuck. Its four isolates carry roughly 470-530 bp per read against
+~300 bp everywhere else in the 28:
+
+| isolate | instrument | read length | coverage |
+|---|---|---:|---:|
+| SRR11235415 | Illumina MiSeq | 530 bp | 124x |
+| SRR11235420 | Illumina MiSeq | ~510 bp | 114x |
+| SRR11235431 | Illumina MiSeq | ~489 bp | 118x |
+| SRR11235432 | Illumina MiSeq | 470 bp | 124x |
+| SRR11347407 | NextSeq 500 | 298 bp | 42x |
+| SRR13587587 | Illumina HiSeq 2500 | 300 bp | 159x |
+| SRR12969466 | Illumina NovaSeq 6000 | 300 bp | 300x-ish |
+
+Coverage does not explain the runtime: a completed isolate (SRR13587587) is
+deeper than any of batch 1. Read length does. bwa mem and DeepVariant's
+make_examples both do more work per base on long reads, and DeepVariant's WGS
+model is trained on ~2x150 Illumina, so 2x250/2x300 MiSeq data is off the
+distribution the model was fitted to.
+
+## Why this matters for the result, not just the schedule
+
+The registration anticipated exactly this class of problem: it asks for
+per-study spread alongside the pooled slope because "a slope below 1 could
+track library preparation rather than the representation".
+
+That worry now has a specific shape. The 28 isolates split 24 / 4, and the 4
+are not merely a different study -- they are the only MiSeq isolates, the only
+long-read isolates, and the only isolates off the DeepVariant model's training
+distribution. Those three differences are perfectly confounded with each other
+and with the study.
+
+So if batch 1's isolates behave differently from the other 24, that difference
+cannot be attributed to difficulty, to the posterior, or to the study
+separately. Whichever way the registered test lands, the per-study breakdown it
+already reports should be read with this in mind, and the paper should say so
+rather than report a pooled slope alone.
+
+This also bears on the 4 prior isolates: three are Coste 2007, a cohort the
+user asked not be used as validation and which is included here only because
+they chose to score as registered. The 28 therefore contain two separate
+provenance caveats, not one.
