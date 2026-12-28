@@ -44,22 +44,27 @@ print("results will be written to {DRIVE}")
 print("if the session dies, rerun: isolates already called are skipped")
 '''
 
-REF_CELL = f'''# Colab has no Kaggle dataset mount, so the reference is fetched.
+REF_CELL = f'''# Colab has no Kaggle dataset mount, so the reference is fetched instead.
 # The assembly name appears TWICE in NCBI's path, once as the directory and
 # once as the file stem. Omitting the directory returns 404 -- that is the
 # bug that failed 20 CREATE array tasks on 2026-12-28.
-import os, subprocess, glob
-REFDIR = "/content/ref"
-os.makedirs(REFDIR, exist_ok=True)
-REF = os.path.join(REFDIR, "ctrop.fa")
-if not os.path.exists(REF):
-    url = "{NCBI}_genomic.fna.gz"
+#
+# This sets `candidates` exactly as the Kaggle lookup did, so the later cell
+# that copies the reference into WORK and indexes it is left untouched.
+# Rewriting that cell instead would put a second, divergent copy of the
+# indexing logic in the Colab port.
+REFSRC = "/content/refsrc"
+os.makedirs(REFSRC, exist_ok=True)
+_ref = os.path.join(REFSRC, "ctrop.fa")
+if not os.path.exists(_ref):
+    _url = "{NCBI}_genomic.fna.gz"
     subprocess.run(
-        f"curl -fLsS --retry 3 --connect-timeout 30 {{url}} -o {{REF}}.gz",
+        f"curl -fLsS --retry 3 --connect-timeout 30 {{_url}} -o {{_ref}}.gz",
         shell=True, check=True)
-    subprocess.run(f"gzip -t {{REF}}.gz", shell=True, check=True)
-    subprocess.run(f"gunzip -f {{REF}}.gz", shell=True, check=True)
-print("reference:", REF, os.path.getsize(REF), "bytes")
+    subprocess.run(f"gzip -t {{_ref}}.gz", shell=True, check=True)
+    subprocess.run(f"gunzip -f {{_ref}}.gz", shell=True, check=True)
+candidates = [_ref]
+print("reference:", _ref, os.path.getsize(_ref), "bytes")
 WORK = "{DRIVE}"
 os.makedirs(WORK, exist_ok=True)
 '''
@@ -90,6 +95,19 @@ def port(kernel: int) -> Path:
     if replaced != 1:
         raise SystemExit(f"expected one reference cell, replaced {replaced}")
 
+    # glob existed only to find the reference under /kaggle/input. With the
+    # mount gone nothing uses it, and an unused import fails CI's ruff step.
+    for cell in nb["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        joined = "".join(cell["source"])
+        if "import glob" in joined and "glob." not in joined:
+            joined = (joined.replace("import glob, os, shutil, subprocess",
+                                     "import os, shutil, subprocess")
+                            .replace("import glob, os, shutil",
+                                     "import os, shutil"))
+            cell["source"] = joined.splitlines(keepends=True)
+
     nb["cells"].insert(0, {"cell_type": "code", "execution_count": None,
                            "metadata": {}, "outputs": [],
                            "source": MOUNT.splitlines(keepends=True)})
@@ -108,6 +126,10 @@ def port(kernel: int) -> Path:
     for keep in ("--model_type=WGS", "num_shards", "bwa", "drive.mount"):
         if keep not in code:
             raise SystemExit(f"{out.name}: lost {keep}")
+    # The reference cell must still define what the later cells consume, or
+    # the notebook dies at the copy step. This is how the first port broke.
+    if "candidates = [" not in code:
+        raise SystemExit(f"{out.name}: reference cell defines no candidates")
     print(f"  wrote {out.relative_to(REPO)}  "
           f"({len(runs_before)} isolates, reference fetch added)")
     return out
