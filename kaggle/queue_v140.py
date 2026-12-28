@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import subprocess
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -24,14 +24,20 @@ REPO = Path(__file__).resolve().parents[1]
 # executed. They are Kaggle's again, so nothing is held back here.
 COLAB_KERNELS: set[int] = set()
 
+# v1.40's remaining batches first -- they are the registered, unrun endpoint
+# and nothing else is waiting on them. The v1.38 SRA retries follow: they
+# recover isolates already lost, so they cost nothing by going second.
 WAVE = [(f"kaggle/deepvariant_v140_{n}",
          f"harshinisuresha/mycoamr-deepvariant-v140-batch-{n}")
         for n in range(1, 8) if n not in COLAB_KERNELS]
+WAVE += [(f"kaggle/v138_sra_retry_{n}",
+          f"harshinisuresha/mycoamr-v138-sra-retry-{n}")
+         for n in (1, 2)]
 POLL = 600
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ}] queue_v140: {msg}",
+    print(f"[{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}] queue: {msg}",
           flush=True)
 
 
