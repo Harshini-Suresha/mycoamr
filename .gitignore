@@ -213,3 +213,4 @@ hpc/__pycache__/
 # behaviour, and this repository is public.
 hpc/*.local.md
 data/validation/v136_wave/
+zenodo_upload/
