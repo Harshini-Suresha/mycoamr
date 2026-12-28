@@ -15,9 +15,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+# Kernels 6 and 7 run on Colab (colab/v140_dv_6_colab.ipynb and _7), so the
+# five left fit one Kaggle wave instead of two. Excluded here so the same
+# eight isolates are not called twice. If Colab fails, clear this set and the
+# queue picks them up again.
+COLAB_KERNELS = {6, 7}
+
 WAVE = [(f"kaggle/deepvariant_v140_{n}",
          f"harshinisuresha/mycoamr-deepvariant-v140-batch-{n}")
-        for n in range(1, 8)]
+        for n in range(1, 8) if n not in COLAB_KERNELS]
 POLL = 600
 
 
