@@ -23,11 +23,13 @@ from datetime import datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
-# Batch 10 is excluded: it runs on Google Colab instead
-# (colab/v138_batch_10_colab.ipynb), on a separate platform and the user's own
-# Google account. Leaving it here would have both platforms call the same 12
-# isolates and waste a Kaggle slot on work already in progress.
-COLAB_BATCHES = {10}
+# Nothing is excluded. Batch 10 was briefly routed to Colab, which was a
+# mistake for this user's pattern: free Colab ties the runtime to an open
+# browser tab and reclaims it after roughly 90 minutes idle, so it does not
+# survive the laptop being turned off. Kaggle queues server-side and does --
+# proven here, since v1.37 batches 6-9 finished during a two-hour shutdown.
+# Colab is only useful while someone sits at the machine with the tab open.
+COLAB_BATCHES = set()
 
 WAVE = [
     (f"kaggle/v138_batch_{n}", f"harshinisuresha/mycoamr-v138-batch-{n}")
