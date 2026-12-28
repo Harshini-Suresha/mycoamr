@@ -89,9 +89,23 @@ diploid, and they carry no resistance-variant catalogue. A bounded prior-art
 search (Table 2; Supplementary Section S10) found no tool that reports a
 zygosity posterior for a fungal resistance variant, and no published analysis
 that treats fungal resistance annotation as a question about the surviving
-copy rather than about the mutation's presence. Two recent preprints apply
-zygosity-aware language models to variant effect prediction, which is
-convergent in reasoning and disjoint in application. A parallel effort
+copy rather than about the mutation's presence. Two recent preprints bear on this
+reasoning without occupying it. One builds explicit diploid, zygosity-aware
+representations into DNA language models (El Rashidy *et al.* 2025), which is
+convergent in reasoning and disjoint in application: its tasks are ancestry
+classification and gene expression, not variant effect, and it addresses no
+resistance phenotype. The other predicts variant effects from genomic
+foundation model embeddings without treating zygosity as an input (Pearce *et
+al.* 2026), but stratifies one validation by it, and the split is the
+premise of this work stated from the outside: among carrier cell lines,
+predicted splice and nonsense-mediated-decay effects validated in 19 of 23
+cases (83%) where the variant was present on all gene copies, against 28 of 59
+(47%) in heterozygous carriers, which the authors attribute to the wild-type
+allele diluting the mutant signal. **An independent group, using an unrelated
+method on human disease variants, measures the effect we argue should be
+modelled rather than tolerated as noise.** Their numbers rest on 23 and 59
+carriers and on a splice and decay subset, so we read them as corroboration of
+the premise and not as a quantity to calibrate against. A parallel effort
 predicts antifungal resistance from population-genomic footprints (Jay *et
 al.* 2026), a different route to the same clinical question that does not
 model the surviving copy.
