@@ -3,7 +3,13 @@
     python examples/score_v136_slope.py [--outdir data/validation]
 
 Registered before any new isolate was called, plan SHA-256
-``d9887f5d31284c7ad3098ce001396ab6ee5ead1ccd88f30cd80e3b1c4f4f90d1``. This
+``8b4830533a87c86a7d8b6078329cf4aed25da0e1328fc4242a4ed9cf93dccb0f`` -- the
+plan at commit 90479132, "Register v1.36". The first scored run stamped
+d9887f5d instead, which is the plan three minutes earlier, at v1.35's
+registration: a state that does not contain v1.36's criteria at all. The
+criteria implemented below were always v1.36's and the numbers do not change,
+but a provenance stamp that points at the wrong document is worthless, so it
+is corrected here and the scorer re-run. This
 script implements that registration and nothing else. It was written before the
 28-isolate inputs existed, so the protocol could not be shaped by the answer.
 
@@ -108,7 +114,7 @@ def main() -> int:
 
     out = {
         "registration": "ANALYSIS_PLAN.md v1.36",
-        "plan_sha256": "d9887f5d31284c7ad3098ce001396ab6ee5ead1ccd88f30cd80e3b1c4f4f90d1",
+        "plan_sha256": "8b4830533a87c86a7d8b6078329cf4aed25da0e1328fc4242a4ed9cf93dccb0f",
         "n_isolates": len(rows),
         "n_expected": EXPECTED_N,
         "failures": failures,

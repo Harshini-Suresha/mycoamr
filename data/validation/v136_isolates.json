@@ -1,8 +1,52 @@
 {
   "registration": "ANALYSIS_PLAN.md v1.36",
-  "n_isolates": 24,
+  "n_isolates": 28,
   "n_expected": 28,
   "isolates": [
+    {
+      "isolate": "SRR11235415",
+      "study": "SRR112",
+      "n_shared": 96141,
+      "n_scored": 96141,
+      "gt_agreement": 0.9756087413278414,
+      "map_agreement": 0.9949449246419322,
+      "primary": "data/mctaggart2020/vcf/SRR11235415.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235415.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235420",
+      "study": "SRR112",
+      "n_shared": 96809,
+      "n_scored": 96809,
+      "gt_agreement": 0.9766963815347747,
+      "map_agreement": 0.9953929903211478,
+      "primary": "data/mctaggart2020/vcf/SRR11235420.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235420.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235431",
+      "study": "SRR112",
+      "n_shared": 105129,
+      "n_scored": 105129,
+      "gt_agreement": 0.9764574950774763,
+      "map_agreement": 0.9952534505226912,
+      "primary": "data/mctaggart2020/vcf/SRR11235431.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235431.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235432",
+      "study": "SRR112",
+      "n_shared": 108227,
+      "n_scored": 108227,
+      "gt_agreement": 0.9771129200661572,
+      "map_agreement": 0.995093645763072,
+      "primary": "data/mctaggart2020/vcf/SRR11235432.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235432.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
     {
       "isolate": "SRR11347407",
       "study": "SRR113",
@@ -268,24 +312,7 @@
       "cohort_excluded_by_user": true
     }
   ],
-  "failures": [
-    {
-      "run": "SRR11235415",
-      "error": "deepvariant VCF absent"
-    },
-    {
-      "run": "SRR11235420",
-      "error": "deepvariant VCF absent"
-    },
-    {
-      "run": "SRR11235431",
-      "error": "deepvariant VCF absent"
-    },
-    {
-      "run": "SRR11235432",
-      "error": "deepvariant VCF absent"
-    }
-  ],
+  "failures": [],
   "coste_dependence": {
     "runs": [
       "SRR33614964",

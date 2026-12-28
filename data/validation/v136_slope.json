@@ -1,0 +1,373 @@
+{
+  "registration": "ANALYSIS_PLAN.md v1.36",
+  "plan_sha256": "8b4830533a87c86a7d8b6078329cf4aed25da0e1328fc4242a4ed9cf93dccb0f",
+  "n_isolates": 28,
+  "n_expected": 28,
+  "failures": [],
+  "primary": {
+    "model": "map_agreement ~ gt_agreement",
+    "null_slope": 1.0,
+    "slope": 0.00786538708340677,
+    "intercept": 0.9863808431130862,
+    "ci95": [
+      -0.2053657028794352,
+      0.0859965578986898
+    ],
+    "resamples": 10000,
+    "seed": 20261226
+  },
+  "thresholds": {
+    "ci_upper_below_1": {
+      "required": true,
+      "value": 0.0859965578986898,
+      "met": true
+    },
+    "advantage_count": {
+      "required": 24,
+      "value": 27,
+      "of": 28,
+      "met": true
+    }
+  },
+  "verdict": "POSITIVE",
+  "per_study_slope": {
+    "SRR112": {
+      "n": 4,
+      "slope": 0.16096090055583154
+    },
+    "SRR113": {
+      "n": 4,
+      "slope": 0.3340483008431863
+    },
+    "SRR121": {
+      "n": 1,
+      "slope": null
+    },
+    "SRR129": {
+      "n": 5,
+      "slope": 0.07676715779063037
+    },
+    "SRR135": {
+      "n": 10,
+      "slope": 0.1777529928488172
+    },
+    "SRR334": {
+      "n": 1,
+      "slope": null
+    },
+    "SRR336": {
+      "n": 3,
+      "slope": 0.20516022622145638
+    }
+  },
+  "isolates": [
+    {
+      "isolate": "SRR11235415",
+      "study": "SRR112",
+      "n_shared": 96141,
+      "n_scored": 96141,
+      "gt_agreement": 0.9756087413278414,
+      "map_agreement": 0.9949449246419322,
+      "primary": "data/mctaggart2020/vcf/SRR11235415.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235415.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235420",
+      "study": "SRR112",
+      "n_shared": 96809,
+      "n_scored": 96809,
+      "gt_agreement": 0.9766963815347747,
+      "map_agreement": 0.9953929903211478,
+      "primary": "data/mctaggart2020/vcf/SRR11235420.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235420.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235431",
+      "study": "SRR112",
+      "n_shared": 105129,
+      "n_scored": 105129,
+      "gt_agreement": 0.9764574950774763,
+      "map_agreement": 0.9952534505226912,
+      "primary": "data/mctaggart2020/vcf/SRR11235431.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235431.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11235432",
+      "study": "SRR112",
+      "n_shared": 108227,
+      "n_scored": 108227,
+      "gt_agreement": 0.9771129200661572,
+      "map_agreement": 0.995093645763072,
+      "primary": "data/mctaggart2020/vcf/SRR11235432.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_1/SRR11235432.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11347407",
+      "study": "SRR113",
+      "n_shared": 119008,
+      "n_scored": 119008,
+      "gt_agreement": 0.9899502554450121,
+      "map_agreement": 0.9966388814197364,
+      "primary": "data/matched_substitution/vcf/SRR11347407.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_2/SRR11347407.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11347408",
+      "study": "SRR113",
+      "n_shared": 115215,
+      "n_scored": 115215,
+      "gt_agreement": 0.9893850627088486,
+      "map_agreement": 0.993924402204574,
+      "primary": "data/matched_substitution/vcf/SRR11347408.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_2/SRR11347408.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11347409",
+      "study": "SRR113",
+      "n_shared": 114886,
+      "n_scored": 114886,
+      "gt_agreement": 0.989755061539265,
+      "map_agreement": 0.9956652681788903,
+      "primary": "data/matched_substitution/vcf/SRR11347409.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_2/SRR11347409.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR11347413",
+      "study": "SRR113",
+      "n_shared": 117312,
+      "n_scored": 117312,
+      "gt_agreement": 0.9846392525913803,
+      "map_agreement": 0.993913666121113,
+      "primary": "data/matched_substitution/vcf/SRR11347413.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_2/SRR11347413.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12130697",
+      "study": "SRR121",
+      "n_shared": 115411,
+      "n_scored": 115411,
+      "gt_agreement": 0.9853393524014176,
+      "map_agreement": 0.9751150236979144,
+      "primary": "data/matched_substitution/vcf/SRR12130697.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_3/SRR12130697.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12969466",
+      "study": "SRR129",
+      "n_shared": 26746,
+      "n_scored": 26746,
+      "gt_agreement": 0.9531892619457115,
+      "map_agreement": 0.9930083003065879,
+      "primary": "data/matched_substitution/vcf/SRR12969466.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_3/SRR12969466.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12969469",
+      "study": "SRR129",
+      "n_shared": 91992,
+      "n_scored": 91992,
+      "gt_agreement": 0.971388816418819,
+      "map_agreement": 0.9931950604400382,
+      "primary": "data/matched_substitution/vcf/SRR12969469.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_3/SRR12969469.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12969475",
+      "study": "SRR129",
+      "n_shared": 104962,
+      "n_scored": 104962,
+      "gt_agreement": 0.9803452678112079,
+      "map_agreement": 0.995141098683333,
+      "primary": "data/matched_substitution/vcf/SRR12969475.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_3/SRR12969475.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12969476",
+      "study": "SRR129",
+      "n_shared": 39071,
+      "n_scored": 39071,
+      "gt_agreement": 0.966215351539505,
+      "map_agreement": 0.9940620920887615,
+      "primary": "data/matched_substitution/vcf/SRR12969476.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_4/SRR12969476.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR12969478",
+      "study": "SRR129",
+      "n_shared": 68958,
+      "n_scored": 68958,
+      "gt_agreement": 0.9853824066823283,
+      "map_agreement": 0.9954755068302445,
+      "primary": "data/matched_substitution/vcf/SRR12969478.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_4/SRR12969478.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587587",
+      "study": "SRR135",
+      "n_shared": 65048,
+      "n_scored": 65048,
+      "gt_agreement": 0.9831662772106752,
+      "map_agreement": 0.9947115975894724,
+      "primary": "data/matched_substitution/vcf/SRR13587587.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_4/SRR13587587.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587591",
+      "study": "SRR135",
+      "n_shared": 65982,
+      "n_scored": 65982,
+      "gt_agreement": 0.9846927950046982,
+      "map_agreement": 0.9952108150707769,
+      "primary": "data/matched_substitution/vcf/SRR13587591.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_4/SRR13587591.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587609",
+      "study": "SRR135",
+      "n_shared": 66982,
+      "n_scored": 66982,
+      "gt_agreement": 0.9828013496163148,
+      "map_agreement": 0.9949986563554388,
+      "primary": "data/matched_substitution/vcf/SRR13587609.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_5/SRR13587609.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587615",
+      "study": "SRR135",
+      "n_shared": 57523,
+      "n_scored": 57523,
+      "gt_agreement": 0.9793995445300141,
+      "map_agreement": 0.9941936268970673,
+      "primary": "data/matched_substitution/vcf/SRR13587615.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_5/SRR13587615.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587617",
+      "study": "SRR135",
+      "n_shared": 59616,
+      "n_scored": 59616,
+      "gt_agreement": 0.9810621309715513,
+      "map_agreement": 0.9947832796564681,
+      "primary": "data/matched_substitution/vcf/SRR13587617.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_5/SRR13587617.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587623",
+      "study": "SRR135",
+      "n_shared": 58613,
+      "n_scored": 58613,
+      "gt_agreement": 0.9808574889529627,
+      "map_agreement": 0.9943869107535871,
+      "primary": "data/matched_substitution/vcf/SRR13587623.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_5/SRR13587623.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587668",
+      "study": "SRR135",
+      "n_shared": 59114,
+      "n_scored": 59114,
+      "gt_agreement": 0.9810535575329026,
+      "map_agreement": 0.9946205636566634,
+      "primary": "data/matched_substitution/vcf/SRR13587668.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_6/SRR13587668.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587728",
+      "study": "SRR135",
+      "n_shared": 58439,
+      "n_scored": 58439,
+      "gt_agreement": 0.9811940656068722,
+      "map_agreement": 0.9945926521672172,
+      "primary": "data/matched_substitution/vcf/SRR13587728.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_6/SRR13587728.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587756",
+      "study": "SRR135",
+      "n_shared": 62068,
+      "n_scored": 62068,
+      "gt_agreement": 0.9811335954114841,
+      "map_agreement": 0.9947799187987368,
+      "primary": "data/matched_substitution/vcf/SRR13587756.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_6/SRR13587756.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR13587758",
+      "study": "SRR135",
+      "n_shared": 66390,
+      "n_scored": 66390,
+      "gt_agreement": 0.9823467389667119,
+      "map_agreement": 0.99514987196867,
+      "primary": "data/matched_substitution/vcf/SRR13587758.csq.vcf.gz",
+      "deepvariant": "data/validation/v136_wave/batch_6/SRR13587758.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR33436583",
+      "study": "SRR334",
+      "n_shared": 130674,
+      "n_scored": 130674,
+      "gt_agreement": 0.9845952523072685,
+      "map_agreement": 0.9947120314676217,
+      "primary": "data/scott2026/calling/results/SRR33436583.csq.vcf.gz",
+      "deepvariant": "data/validation/deepvariant_truth/SRR33436583.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": false
+    },
+    {
+      "isolate": "SRR33614964",
+      "study": "SRR336",
+      "n_shared": 80301,
+      "n_scored": 80301,
+      "gt_agreement": 0.9886427317218963,
+      "map_agreement": 0.995691211815544,
+      "primary": "data/coste2007/vcf/SRR33614964.csq.vcf.gz",
+      "deepvariant": "data/validation/deepvariant_truth/SRR33614964.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": true
+    },
+    {
+      "isolate": "SRR33614966",
+      "study": "SRR336",
+      "n_shared": 79253,
+      "n_scored": 79253,
+      "gt_agreement": 0.9830416514201356,
+      "map_agreement": 0.9944607775099996,
+      "primary": "data/coste2007/vcf/SRR33614966.csq.vcf.gz",
+      "deepvariant": "data/validation/deepvariant_truth/SRR33614966.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": true
+    },
+    {
+      "isolate": "SRR33614967",
+      "study": "SRR336",
+      "n_shared": 81159,
+      "n_scored": 81159,
+      "gt_agreement": 0.9887874419349671,
+      "map_agreement": 0.9955642627435035,
+      "primary": "data/coste2007/vcf/SRR33614967.csq.vcf.gz",
+      "deepvariant": "data/validation/deepvariant_truth/SRR33614967.deepvariant.vcf.gz",
+      "cohort_excluded_by_user": true
+    }
+  ]
+}
