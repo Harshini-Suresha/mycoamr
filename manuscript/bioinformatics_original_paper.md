@@ -39,7 +39,7 @@ cohort can currently test.
 ### Availability and implementation
 
 mycoamr is open source and available at
-https://github.com/Harshini-Suresha/mycoamr under the Apache-2.0 license. An
+https://github.com/Harshini-Suresha/mycoamr under the MIT license. An
 archived release (v1.0.0) is available at https://doi.org/10.5281/zenodo.25265235.
 
 ### Contact
@@ -162,7 +162,7 @@ registered in a version-controlled analysis plan before the data were
 inspected, with its threshold, its primary comparison and its failure modes
 stated in advance; the plan's SHA-256 is recorded in each result artifact.
 Registered endpoints that returned nulls are reported here alongside those that
-did not. Software is Apache-2.0, tested by 1,315 automated tests across six
+did not. Software is MIT, tested by 1,336 automated tests across six
 continuous-integration jobs, and every numeric claim in this paper is backed by
 a committed artifact whose integrity is checked by an automated provenance gate.
 
@@ -804,7 +804,7 @@ The author declares no conflicts of interest.
 ## Data availability
 
 mycoamr is open source and available at
-https://github.com/Harshini-Suresha/mycoamr under the Apache-2.0 license. An
+https://github.com/Harshini-Suresha/mycoamr under the MIT license. An
 archived release (v1.0.0) is available at
 https://doi.org/10.5281/zenodo.25265235. All validation artifacts, the analysis
 plan with its full registration history, and the code reproducing every figure
