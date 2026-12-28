@@ -65,3 +65,19 @@ Whatever this attempt does not recover is reported as a failure with its
 reason and is **not** replaced, exactly as the registration requires. Batches
 9 and 10 are still running and are not part of this retry; any shortfall they
 leave is governed by this same rule and gets no third attempt.
+
+## Amendment, 2026-12-28 20:52Z: batch 10 reported, adding one accession
+
+Batch 10 finished after this rule was registered and returned 10 of its 11
+isolates. The straggler is **SRR23915671**.
+
+It is added to SRA retry kernel 2, which had not been pushed when this was
+written, so it joins the existing attempt rather than needing one of its own.
+This is the case the rule above already anticipated: *"Batches 9 and 10 are
+still running and are not part of this retry; any shortfall they leave is
+governed by this same rule and gets no third attempt."*
+
+Nothing else changes. SRR23915671 is an accession the pre-registered cohort
+file already fixes, it was never called, and it is still attempt 2 of 2 for
+that isolate. Batch 9 is still running; if it leaves a shortfall it is
+governed by the same clause.
