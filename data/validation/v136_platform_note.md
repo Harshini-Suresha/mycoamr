@@ -57,3 +57,13 @@ test kernel was reverted to CPU immediately.
 
 Consequence: the two GPU session slots stay unusable, and all remaining work
 -- v1.37 b13 and v1.38 b7-10 -- runs through the five CPU slots.
+
+## GPU quota retested 2026-12-28 13:20 UTC
+
+Still "Maximum weekly GPU quota of 30.00 hours reached", nine hours after the
+previous test and two days after the hours were spent. The window is not a
+calendar-week reset on the 1st or on Monday; the last completions were dated
+Saturday 26 December, which fits a Saturday boundary, so the next opening is
+most likely Saturday 2 January. Retest then rather than assume.
+
+The test kernel (v1.38 batch 10) was reverted to CPU immediately both times.
