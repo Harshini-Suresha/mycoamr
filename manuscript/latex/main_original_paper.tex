@@ -678,6 +678,29 @@ carriage surveys, which are phenotypically uniform. \textbf{The cohort that
 would test this prediction is not missing by accident; the sampling that
 produces public fungal genomes does not generate it.}
 
+\textbf{The limiting quantity is zygosity, not phenotype, and the search for
+better data was repeated rather than assumed.} Per-isolate minimum inhibitory
+concentrations are not the obstacle: the CHIF-NET cohort supplies 370 runs with
+fluconazole MICs spanning 0.12--256\,\textmu g/mL over eleven two-fold
+dilutions, joined to the reads without gaps. What fails is the zygosity side.
+At the call used for the dosage endpoint, 42 of 48 isolates sat at an alternate
+allele fraction of 0.98 or above --- the wild-type copy was already gone --- and
+four cleared the registered probability cut, against a floor of five. In
+December 2026 the archive was searched again: no \textit{Candida} BioSample
+carries an antibiogram or antifungal-susceptibility attribute under any of four
+query forms, so susceptibility values exist only in publications, and 299
+candidate papers were screened there. The strongest candidate found, 604
+\textit{C. tropicalis} isolates at 42.3\% fluconazole resistance with
+genome-wide loss of heterozygosity already analysed, returns no runs in ENA,
+SRA or BioSample and remains embargoed. \textbf{Resistant clinical isolates are
+sampled after selection has run, not during it, so the buffered state is a
+transient intermediate that such collections under-sample by construction.} Two
+designs would supply the combination: experimental evolution with per-lineage
+MICs, which catches lineages before loss of heterozygosity completes, and
+serial isolates taken through therapy within one host. Both are a different
+study, not a reanalysis of these data, and pooling cohorts to reach a
+pre-committed floor would be curating to a threshold and was not done.
+
 \subsection{Application: buffered resistance calls in a 157-isolate survey}
 
 Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
