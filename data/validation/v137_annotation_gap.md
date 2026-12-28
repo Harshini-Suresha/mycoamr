@@ -59,3 +59,42 @@ size and in this design. Both thresholds stand where they were registered on
 The control loci carry no variants at all, so the control comparison the
 registration describes could not discriminate anything either way. That is a
 limit of the cohort, and it is reported rather than quietly dropped.
+
+## Addendum, same day: one of the two criteria could never have been met
+
+Checking the result rather than filing it turned up a design flaw worth
+stating plainly, since it changes how v1.37 should be written up.
+
+The registration required a difference in means above **0.10**. Across all 50
+isolates the largest single value of P(no wild-type copy) anywhere is
+**0.005666**, and the cohort mean is 0.001001. A difference of means cannot
+exceed the largest value present, so the 0.10 bar was **unreachable in this
+cohort before a single read was fetched**. Nothing could have passed it.
+
+That does not rescue the result, and the threshold is not being moved -- it
+stands exactly where it was registered. But it changes what the NEGATIVE
+means:
+
+* the **permutation test is informative**. P = 0.8055 says there is no
+  detectable shift between arms, and that is a real null on a real
+  comparison;
+* the **effect-size criterion is uninformative**. It was dead on arrival and
+  contributes nothing either way.
+
+The deeper finding is in the raw values. P(no wild-type copy) is near zero in
+every lineage, evolved and parent alike: nothing in this cohort is losing its
+wild-type copy at azole loci. These lineages are buffered essentially
+throughout. So v1.37 did not fail to find a difference between two populations
+that both show the phenomenon; it found a cohort in which the phenomenon
+barely occurs at all.
+
+How this should be written up: as no detectable shift under laboratory
+selection, in a cohort where the quantity sits near its floor, with the
+effect-size bar acknowledged as unattainable. Not as a refutation of
+selection-driven wild-type loss, which this design could not have detected at
+the scale it set for itself.
+
+Writing an attainable effect-size bar requires knowing the quantity's scale in
+the cohort, which was not known when v1.37 was registered. That is an argument
+for a pilot before setting absolute thresholds, not an argument for setting
+them afterwards.
