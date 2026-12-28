@@ -59,8 +59,8 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # correction is owed for the pair. The 28 isolates are the resampling unit
     # of that single test, not 28 separate tests.
     ("v1.39", "Posterior information content against climatology",
-     "own family; one pre-specified Brier skill score, 95% bootstrap CI, "
-     "criteria conjunctive so no correction owed"),
+     ("own family; one pre-specified Brier skill score, 95% bootstrap CI, "
+      "criteria conjunctive so no correction owed")),
     # v1.36 scales the orthogonal-caller comparison to 28 isolates and tests
     # one regression slope against a null of 1. Its own family: a single
     # pre-specified slope with a bootstrap CI, so the correction is internal to

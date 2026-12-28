@@ -108,7 +108,8 @@ extend-include = ["examples/*.py"]
 # notebook's own idiom) are the notebooks'. Editing them to satisfy the
 # linter would make them diverge from the thing they exist to reproduce,
 # which is the opposite of the point. The generator IS linted.
-exclude = ["hpc/call_ctropicalis.py", "hpc/setup_v136_dv.py"]
+exclude = ["hpc/call_ctropicalis.py", "hpc/setup_v136_dv.py",
+           "hpc/call_deepvariant.py"]
 line-length = 88
 target-version = "py310"
 
