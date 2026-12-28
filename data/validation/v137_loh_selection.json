@@ -1,0 +1,64 @@
+{
+  "azole_loci": [
+    "CDR1",
+    "CDR2",
+    "ERG11",
+    "ERG251",
+    "ERG3",
+    "ERG6",
+    "MDR1",
+    "MRR1",
+    "TAC1",
+    "UPC2"
+  ],
+  "baseline_caveat": "the ancestral state rests on 4 near-isogenic parents, so a null is weak evidence of absence rather than evidence of no effect",
+  "control": {
+    "difference": 0.0,
+    "mean_evolved": 0.0,
+    "mean_parents": 0.0,
+    "n_evolved": 46,
+    "n_parents": 4,
+    "p_value": 1.0,
+    "permutations_at_least_as_extreme": 10000
+  },
+  "control_loci": [
+    "FCY1",
+    "FCY2",
+    "FKS1",
+    "FUR1"
+  ],
+  "endpoint": "v1.37 P(no wild-type copy) under fluconazole selection",
+  "failures": [
+    {
+      "arm": "evolved",
+      "reason": "no VCF found",
+      "run": "SRR36652868"
+    }
+  ],
+  "permutations": 10000,
+  "plan_sha256": "2cda1fdcb2ab6d1dbcb2bd0ed7f9e7ab3107d58e8ff6a1ad5c11471731f4669c",
+  "primary": {
+    "difference": -0.0004510990538918241,
+    "mean_evolved": 0.0009653694480887735,
+    "mean_parents": 0.0014164685019805977,
+    "n_evolved": 46,
+    "n_parents": 4,
+    "p_value": 0.8055194480551945,
+    "permutations_at_least_as_extreme": 8055
+  },
+  "reasons": [
+    "permutation P = 0.8055 (not below 0.05)",
+    "difference in means = -0.0005 (below 0.1)",
+    "at least one pre-committed threshold failed"
+  ],
+  "scope": "laboratory lineages of a laboratory strain under laboratory selection; supports a mechanism, not a clinical claim, and reverses no registered null",
+  "seed": 20261227,
+  "shortfall": [
+    "1 evolved runs missing"
+  ],
+  "thresholds": {
+    "alpha": 0.05,
+    "min_difference": 0.1
+  },
+  "verdict": "NEGATIVE"
+}

@@ -1,0 +1,683 @@
+{
+  "azole_loci": [
+    "CDR1",
+    "CDR2",
+    "ERG11",
+    "ERG251",
+    "ERG3",
+    "ERG6",
+    "MDR1",
+    "MRR1",
+    "TAC1",
+    "UPC2"
+  ],
+  "control_loci": [
+    "FCY1",
+    "FCY2",
+    "FKS1",
+    "FUR1"
+  ],
+  "denominator": "fixed; a locus with no called resistance variant contributes 0",
+  "endpoint": "v1.37",
+  "failures": [
+    {
+      "arm": "evolved",
+      "reason": "no VCF found",
+      "run": "SRR36652868"
+    }
+  ],
+  "n_failures": 1,
+  "n_runs": 50,
+  "per_locus_rule": "maximum P(no wild-type copy) across variants at that locus",
+  "plan_sha256": "f3b24123c5ee4cd2667a5604694bf126a6b60707ef86977815e23217e778c5c8",
+  "runs": [
+    {
+      "arm": "parent",
+      "azole_per_locus": {
+        "ERG11": 0.05665648689830825
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005665648689830825,
+      "p_no_wild_type_azole_conditional": 0.05665648689830825,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652814",
+      "vcf": "data/v137/calling/batch_1/SRR36652814.csq.vcf.gz"
+    },
+    {
+      "arm": "parent",
+      "azole_per_locus": {
+        "ERG11": 2.2531809156584332e-06
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 2.2531809156584333e-07,
+      "p_no_wild_type_azole_conditional": 2.2531809156584332e-06,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652816",
+      "vcf": "data/v137/calling/batch_1/SRR36652816.csq.vcf.gz"
+    },
+    {
+      "arm": "parent",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652820",
+      "vcf": "data/v137/calling/batch_1/SRR36652820.csq.vcf.gz"
+    },
+    {
+      "arm": "parent",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652821",
+      "vcf": "data/v137/calling/batch_1/SRR36652821.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652823",
+      "vcf": "data/v137/calling/batch_2/SRR36652823.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652824",
+      "vcf": "data/v137/calling/batch_2/SRR36652824.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652825",
+      "vcf": "data/v137/calling/batch_2/SRR36652825.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05270855008369462
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005270855008369462,
+      "p_no_wild_type_azole_conditional": 0.05270855008369462,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652827",
+      "vcf": "data/v137/calling/batch_2/SRR36652827.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652828",
+      "vcf": "data/v137/calling/batch_3/SRR36652828.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 4.8619516267217964e-06
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 4.861951626721796e-07,
+      "p_no_wild_type_azole_conditional": 4.8619516267217964e-06,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652829",
+      "vcf": "data/v137/calling/batch_3/SRR36652829.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652830",
+      "vcf": "data/v137/calling/batch_3/SRR36652830.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652831",
+      "vcf": "data/v137/calling/batch_3/SRR36652831.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 1.1992168759909066e-06
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 1.1992168759909066e-07,
+      "p_no_wild_type_azole_conditional": 1.1992168759909066e-06,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652832",
+      "vcf": "data/v137/calling/batch_4/SRR36652832.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05274698737118244
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0052746987371182445,
+      "p_no_wild_type_azole_conditional": 0.05274698737118244,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652833",
+      "vcf": "data/v137/calling/batch_4/SRR36652833.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.052735107308620764
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005273510730862076,
+      "p_no_wild_type_azole_conditional": 0.052735107308620764,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652834",
+      "vcf": "data/v137/calling/batch_4/SRR36652834.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652835",
+      "vcf": "data/v137/calling/batch_4/SRR36652835.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652836",
+      "vcf": "data/v137/calling/batch_5/SRR36652836.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652838",
+      "vcf": "data/v137/calling/batch_5/SRR36652838.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652839",
+      "vcf": "data/v137/calling/batch_5/SRR36652839.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652840",
+      "vcf": "data/v137/calling/batch_5/SRR36652840.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05273516156568098
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005273516156568098,
+      "p_no_wild_type_azole_conditional": 0.05273516156568098,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652841",
+      "vcf": "data/v137/calling/batch_6/SRR36652841.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 2.538055060186472e-05
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 2.538055060186472e-06,
+      "p_no_wild_type_azole_conditional": 2.538055060186472e-05,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652842",
+      "vcf": "data/v137/calling/batch_6/SRR36652842.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652843",
+      "vcf": "data/v137/calling/batch_6/SRR36652843.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652844",
+      "vcf": "data/v137/calling/batch_6/SRR36652844.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 1.1122008308214054e-07
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 1.1122008308214054e-08,
+      "p_no_wild_type_azole_conditional": 1.1122008308214054e-07,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652866",
+      "vcf": "data/v137/calling/batch_7/SRR36652866.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 1.743494344437976e-05
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 1.743494344437976e-06,
+      "p_no_wild_type_azole_conditional": 1.743494344437976e-05,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652867",
+      "vcf": "data/v137/calling/batch_7/SRR36652867.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 4.249046885726724e-05
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 4.249046885726724e-06,
+      "p_no_wild_type_azole_conditional": 4.249046885726724e-05,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652869",
+      "vcf": "data/v137/calling/batch_7/SRR36652869.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652870",
+      "vcf": "data/v137/calling/batch_8/SRR36652870.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652871",
+      "vcf": "data/v137/calling/batch_8/SRR36652871.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652872",
+      "vcf": "data/v137/calling/batch_8/SRR36652872.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.0008246974051879955
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 8.246974051879955e-05,
+      "p_no_wild_type_azole_conditional": 0.0008246974051879955,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652874",
+      "vcf": "data/v137/calling/batch_8/SRR36652874.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 1.7317905483257002e-07
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 1.7317905483257002e-08,
+      "p_no_wild_type_azole_conditional": 1.7317905483257002e-07,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652875",
+      "vcf": "data/v137/calling/batch_9/SRR36652875.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 5.638846566758199e-06
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 5.638846566758199e-07,
+      "p_no_wild_type_azole_conditional": 5.638846566758199e-06,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652876",
+      "vcf": "data/v137/calling/batch_9/SRR36652876.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 2.3286263287421393e-05
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 2.328626328742139e-06,
+      "p_no_wild_type_azole_conditional": 2.3286263287421393e-05,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652877",
+      "vcf": "data/v137/calling/batch_9/SRR36652877.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05271427275777816
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005271427275777816,
+      "p_no_wild_type_azole_conditional": 0.05271427275777816,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652878",
+      "vcf": "data/v137/calling/batch_9/SRR36652878.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.0001850322987159278
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 1.8503229871592778e-05,
+      "p_no_wild_type_azole_conditional": 0.0001850322987159278,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652879",
+      "vcf": "data/v137/calling/batch_10/SRR36652879.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652880",
+      "vcf": "data/v137/calling/batch_10/SRR36652880.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05273156260130116
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0052731562601301156,
+      "p_no_wild_type_azole_conditional": 0.05273156260130116,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652881",
+      "vcf": "data/v137/calling/batch_10/SRR36652881.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 4.1317416847673097e-07
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 4.13174168476731e-08,
+      "p_no_wild_type_azole_conditional": 4.1317416847673097e-07,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652882",
+      "vcf": "data/v137/calling/batch_10/SRR36652882.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652883",
+      "vcf": "data/v137/calling/batch_11/SRR36652883.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652885",
+      "vcf": "data/v137/calling/batch_11/SRR36652885.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05274849405039541
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.005274849405039541,
+      "p_no_wild_type_azole_conditional": 0.05274849405039541,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652886",
+      "vcf": "data/v137/calling/batch_11/SRR36652886.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652887",
+      "vcf": "data/v137/calling/batch_11/SRR36652887.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 5.731212881547948e-08
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 5.731212881547948e-09,
+      "p_no_wild_type_azole_conditional": 5.731212881547948e-08,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652888",
+      "vcf": "data/v137/calling/batch_12/SRR36652888.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.05224760730075413
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0052247607300754135,
+      "p_no_wild_type_azole_conditional": 0.05224760730075413,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652889",
+      "vcf": "data/v137/calling/batch_12/SRR36652889.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652890",
+      "vcf": "data/v137/calling/batch_12/SRR36652890.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652891",
+      "vcf": "data/v137/calling/batch_12/SRR36652891.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652892",
+      "vcf": "data/v137/calling/batch_13/SRR36652892.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {
+        "ERG11": 0.021571426250828665
+      },
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 1,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0021571426250828665,
+      "p_no_wild_type_azole_conditional": 0.021571426250828665,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652893",
+      "vcf": "data/v137/calling/batch_13/SRR36652893.csq.vcf.gz"
+    },
+    {
+      "arm": "evolved",
+      "azole_per_locus": {},
+      "control_per_locus": {},
+      "n_azole_loci_with_variant": 0,
+      "n_control_loci_with_variant": 0,
+      "p_no_wild_type_azole": 0.0,
+      "p_no_wild_type_azole_conditional": null,
+      "p_no_wild_type_control": 0.0,
+      "run": "SRR36652894",
+      "vcf": "data/v137/calling/batch_13/SRR36652894.csq.vcf.gz"
+    }
+  ]
+}
