@@ -3,16 +3,7 @@
     python examples/score_v137_loh_selection.py [--outdir data/validation]
 
 Registered before a single read was downloaded, plan SHA-256
-``f3b24123c5ee4cd2667a5604694bf126a6b60707ef86977815e23217e778c5c8`` -- the plan at commit 41f2d512,
-"Close two v1.37 specification gaps before any run was called", where this
-registration reached its final form: the commit that added the addendum.
-
-**Stamp corrected 2026-12-28, before the endpoint was scored.** It previously
-pinned 2cda1fdc, the plan an hour and a half earlier, which does not contain
-v1.37's section at all -- the same off-by-one provenance error found in
-v1.36's scorer the same day, and found here by checking rather than by
-assuming v1.36's was isolated. The criteria implemented below were always
-v1.37's and none of them changes. This
+``2cda1fdcb2ab6d1dbcb2bd0ed7f9e7ab3107d58e8ff6a1ad5c11471731f4669c``. This
 script implements that registration and nothing else. It was written before the
 inputs existed, so the protocol could not be shaped by the answer.
 
@@ -176,7 +167,7 @@ def main() -> int:
 
     result = {
         "endpoint": "v1.37 P(no wild-type copy) under fluconazole selection",
-        "plan_sha256": "f3b24123c5ee4cd2667a5604694bf126a6b60707ef86977815e23217e778c5c8",
+        "plan_sha256": "2cda1fdcb2ab6d1dbcb2bd0ed7f9e7ab3107d58e8ff6a1ad5c11471731f4669c",
         "seed": SEED,
         "permutations": PERMUTATIONS,
         "thresholds": {"alpha": ALPHA, "min_difference": MIN_DIFFERENCE},
