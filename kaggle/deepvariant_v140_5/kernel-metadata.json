@@ -1,0 +1,15 @@
+{
+ "id": "harshinisuresha/mycoamr-deepvariant-v140-batch-5",
+ "title": "mycoamr DeepVariant v140 batch 5",
+ "code_file": "deepvariant.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "harshinisuresha/ctropicalis-mya3404-reference"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

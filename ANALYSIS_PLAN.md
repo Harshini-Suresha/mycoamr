@@ -6285,8 +6285,28 @@ on isolates whose posteriors have not been computed by anyone.
 
 ### The cohort, and why it needs new calls
 
-The v1.38 *C. tropicalis* cohort (BioProject PRJNA865384): a different
-species, a different study, and no posterior from it has been scored.
+The v1.38 *C. tropicalis* cohort -- the **Fan 2023 global cohort**,
+`data/fan2023/v138_cohort_resolved.tsv`, 119 resolved runs: a different
+species from the manuscript's headline *C. albicans*, a different study, and
+no posterior from it has been scored.
+
+**Correction, same day, before any call was made.** This section first named
+BioProject PRJNA865384, which is Keighley 2022, not this cohort. The error
+came from the v1.38 notebooks' markdown header, which still carries the
+*C. tropicalis* template's original study and batch numbering; the code and
+the accessions were always Fan 2023. The operative definition below -- the
+first 28 accessions in sorted order of the v1.38 cohort -- selects exactly
+the same isolates either way, because it was defined by reference to the
+cohort file and never by the BioProject number, so no part of the test
+changes. The 28 are pinned here to remove any remaining ambiguity:
+
+    SRR12823711 SRR12823723 SRR20760346 SRR20760347
+    SRR20760357 SRR20760358 SRR20760369 SRR20760377
+    SRR20760397 SRR20760408 SRR20760416 SRR20760417
+    SRR23915232 SRR23915238 SRR23915240 SRR23915242
+    SRR23915244 SRR23915258 SRR23915261 SRR23915264
+    SRR23915276 SRR23915283 SRR23915290 SRR23915294
+    SRR23915299 SRR23915302 SRR23915305 SRR23915307
 
 That cohort is currently called by bcftools alone. Scoring a posterior built
 from bcftools' own AD against bcftools' own genotypes would be circular, so
