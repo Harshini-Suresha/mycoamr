@@ -528,6 +528,37 @@ carriage surveys, which are phenotypically uniform. **The cohort that would test
 this prediction is not missing by accident; the sampling that produces public
 fungal genomes does not generate it.**
 
+**That evolution experiment now exists, and it returned a registered
+negative.** One of the two designs named above was run: 47 *C. albicans*
+lineages evolved in 0.7 ug/mL fluconazole against four untreated parents
+(PRJNA1394484), called with DeepVariant and scored under a protocol registered
+before a single read was downloaded. The pre-committed test was a one-sided
+permutation test on the difference in mean P(no wild-type copy) across ten
+azole loci, 10,000 permutations, requiring P < 0.05 and a difference above
+0.10. It returned **P = 0.8055** with a difference of **-0.00045** (evolved
+0.00097, parents 0.00142; 46 versus 4 after one download failure that is
+reported and not replaced). **No shift was detected.**
+
+Two qualifications are owed, and the second is the more informative. First,
+the effect-size criterion was unattainable: the largest value of P(no
+wild-type copy) anywhere in the cohort is 0.0057, so a difference of means
+above 0.10 was impossible before any read was fetched. That threshold is left
+where it was registered, but it carries no evidential weight in either
+direction; only the permutation test does. Second, and more to the point, the
+quantity sits near its floor in *every* lineage, evolved and parent alike.
+This is not a difference that failed to appear between two populations
+exhibiting the phenomenon -- it is a cohort in which the wild-type copy is
+almost never lost at all, so the quantity has nearly no room to move.
+
+**What this does and does not establish.** Two weeks of laboratory selection
+at a single azole concentration did not measurably erode the buffered state in
+these lineages. It does not refute selection-driven loss of the wild-type
+copy, which this design lacked the dynamic range to detect, and it bears on
+the biology rather than on the estimator: the orthogonal-caller and
+calibration endpoints that test the method are reported separately. We report
+it because it was registered; a null that is registered and then omitted is
+the failure the registration exists to prevent.
+
 ### 3.14 Application: buffered resistance calls in a 157-isolate survey
 
 Applied to 191 called VCFs, 285 FungAMR-matched resistance observations in 157
