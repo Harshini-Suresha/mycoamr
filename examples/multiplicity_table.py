@@ -52,6 +52,15 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # per-gene and hsp104 breakdowns carry no thresholds and no verdicts.
     ("v1.37", "P(no wild-type copy) under fluconazole selection",
      "own family; one pre-specified permutation test, veto-only control set"),
+    # v1.39 asks whether the posterior carries information, which v1.36 could
+    # not test. Its own family: one pre-specified Brier skill score against
+    # climatology, with a bootstrap CI. The two criteria are a conjunction,
+    # which is conservative rather than inflationary -- both must hold, so no
+    # correction is owed for the pair. The 28 isolates are the resampling unit
+    # of that single test, not 28 separate tests.
+    ("v1.39", "Posterior information content against climatology",
+     "own family; one pre-specified Brier skill score, 95% bootstrap CI, "
+     "criteria conjunctive so no correction owed"),
     # v1.36 scales the orthogonal-caller comparison to 28 isolates and tests
     # one regression slope against a null of 1. Its own family: a single
     # pre-specified slope with a bootstrap CI, so the correction is internal to
