@@ -8,7 +8,19 @@ its first release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+The validation release: the version archived alongside the manuscript. It
+carries the registered endpoints scored since 1.0.0 (v1.36 positive, v1.37
+negative, v1.39 positive, v1.40 registered and unrun) together with the data
+and scorers behind them, which 1.0.0 predates by 318 commits.
+
 ### Added
+
+- Version strings are now checked for agreement
+  (`tests/test_version_strings_agree.py`, 2026-12-28). The R package sat at
+  0.1.0 through the whole of the 1.0.0 release while Python said 1.0.0,
+  because nothing compared them. Brought to 1.1.0 with the rest.
 
 - `P(no wild-type copy)` can now be computed at a locus whose copy number is
   not two (2026-12-25). `posterior_from_counts_extended` already produced a

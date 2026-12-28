@@ -1,7 +1,7 @@
 {
   "title": "mycoamr: ploidy-aware fungal antimicrobial resistance annotation",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "An importable Python and R library for ploidy-aware fungal antimicrobial-resistance annotation, zygosity interpretation, LOH assessment and provenance-carrying reports.",
   "license": "MIT",
   "creators": [

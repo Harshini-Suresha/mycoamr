@@ -10,7 +10,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mycoamr"
-version = "1.0.0"
+version = "1.1.0"
 description = "Ploidy-aware annotation of fungal antimicrobial resistance variants"
 requires-python = ">=3.10"
 dependencies = [

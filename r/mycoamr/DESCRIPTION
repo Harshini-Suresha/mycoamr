@@ -1,7 +1,7 @@
 Package: mycoamr
 Type: Package
 Title: Fungal Antimicrobial Resistance Variant Annotation
-Version: 0.1.0
+Version: 1.1.0
 Authors@R: person("Harshini", "Suresha", role = c("aut", "cre"),
                   email = "harshinisuresha7@gmail.com")
 Author: Harshini Suresha [aut, cre]
