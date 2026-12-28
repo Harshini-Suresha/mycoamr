@@ -248,6 +248,47 @@ homozygous-alternate, which is precisely the boundary the method exists to
 resolve. This is agreement, not accuracy: neither caller is a reference
 standard, and no precision or recall is derived from it.
 
+**Scaled to 28 isolates, the direction holds; a registered slope test agrees.**
+The caveat above -- that four isolates cannot establish a trend -- was
+addressed by calling 24 further isolates with the same pipeline and scoring a
+protocol registered before any of them existed. The posterior's agreement with
+the orthogonal caller exceeds the callers' agreement with each other in **27
+of 28 isolates**. The registered primary regressed `map_agreement` on
+`gt_agreement` against a null of slope 1, which is what a posterior that
+degrades on hard isolates exactly as the hard caller does would give: the
+observed slope is **0.0079**, 95% bootstrap CI [-0.205, 0.086], so the upper
+bound falls below 1 and both pre-committed criteria are met (the second
+required an advantage in at least 24 of 28).
+
+Two limits are owed. Three of the four original isolates come from one cohort
+(Coste et al., 2007), a dependence recorded in the released input file and
+carried into the scored result rather than resolved. And the test's criteria
+are passed by a predictor that ignores the data entirely: a constant emitting
+one answer has no variance, so its slope is zero and it beats the hard caller
+on every isolate. v1.36 therefore shows the posterior does not track isolate
+difficulty and is not the hard caller relabelled; it does not show the
+posterior is accurate in absolute terms.
+
+**A proper scoring rule closes that specific gap.** Against the orthogonal
+caller's genotypes, the posterior's multiclass Brier score was compared with
+climatology -- each isolate's own empirical genotype frequencies, which is the
+best constant available and is fitted in-sample on the data it is scored
+against. A constant predictor *is* climatology and scores exactly zero by
+construction, so the control that passes the slope test fails this one before
+any data is seen. The registered result is a mean Brier skill score of
+**0.975**, 95% CI [0.968, 0.980], positive in **28 of 28**.
+
+That number should not be read as a measure of the model's quality. A skill
+score near 1 reflects how easy climatology is to beat once a predictor may
+look at read counts: a crude allele-fraction rule with no model -- thresholds
+at 0.2 and 0.8, flat 0.9/0.05 probabilities -- scores 0.919 and also beats
+climatology on all 28. Against that harder baseline the posterior remains
+ahead, by a mean paired Brier difference of 0.056 in 27 of 28 isolates, and
+that is the comparison worth defending. It was computed after the registered
+result and is therefore exploratory; a confirmatory version is registered and
+unrun on an independent *C. tropicalis* cohort, with the comparator's
+constants fixed in advance.
+
 **Table 1.** Hard-call agreement between two independent callers, against the
 read-count posterior's agreement with the same caller's genotypes, over sites
 where both callers emit a call. ECE, expected calibration error.
