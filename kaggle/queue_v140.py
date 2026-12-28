@@ -19,7 +19,10 @@ REPO = Path(__file__).resolve().parents[1]
 # five left fit one Kaggle wave instead of two. Excluded here so the same
 # eight isolates are not called twice. If Colab fails, clear this set and the
 # queue picks them up again.
-COLAB_KERNELS = {6, 7}
+# Batches 6 and 7 were ported to Colab, but Colab would not run them:
+# the free runtime is tied to an open browser tab and the port never
+# executed. They are Kaggle's again, so nothing is held back here.
+COLAB_KERNELS: set[int] = set()
 
 WAVE = [(f"kaggle/deepvariant_v140_{n}",
          f"harshinisuresha/mycoamr-deepvariant-v140-batch-{n}")

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ BATCHES = range(1, 14)
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now(UTC):%H:%M:%S}] {msg}", flush=True)
+    print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {msg}", flush=True)
 
 
 def main() -> int:
