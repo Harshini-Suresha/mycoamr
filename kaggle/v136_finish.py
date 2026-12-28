@@ -30,6 +30,10 @@ B1 = "harshinisuresha/mycoamr-deepvariant-v136-batch-1"
 DEST = REPO / "data/validation/v136_wave/batch_1"
 STATE = REPO / "data/validation/v136_attempts.json"
 RUNS = ["SRR11235415", "SRR11235420", "SRR11235431", "SRR11235432"]
+# Attempt 2 for the last isolate fetches from NCBI instead of EBI; see the
+# amendment in data/validation/v136_retry_rule.md. Watched here so the runner
+# scores only once that attempt is finished, not before.
+EXTRA = ["harshinisuresha/mycoamr-v136-b1-sra"]
 ATTEMPT_CAP = 2
 POLL = 600
 TERMINAL = ("COMPLETE", "ERROR", "CANCEL")
@@ -123,6 +127,15 @@ def main():
     if st not in TERMINAL:
         st = wait_for([B1], "batch 1")[B1]
     log(f"batch 1 terminal: {st}")
+
+    live = [k for k in EXTRA if status(k) not in TERMINAL]
+    if live:
+        states = wait_for(live, "sra attempt")
+        for k, v in states.items():
+            if v == "COMPLETE":
+                pull(k, REPO / "data/validation/v136_wave/batch_1")
+        log("after sra attempt: "
+            + ", ".join(f"{r}={'yes' if have(r) else 'no'}" for r in RUNS))
 
     pull(B1, DEST)
     log("batch-1 isolates with calls: "

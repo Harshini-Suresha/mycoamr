@@ -61,3 +61,33 @@ all until those four isolates resolve, whereas v1.37 and v1.38 only progress
 more slowly. Their remaining batches lose queue position, nothing else.
 
 This is a scheduling decision and touches no registered quantity.
+
+## Amendment, 2026-12-28 12:10 UTC: the download mirror is not the method
+
+Attempt 1 failed on the fetch, not the pipeline. ENA's FTP truncated the
+transfer for SRR11235432 twelve times over ~75 minutes (curl rc=18), leaving a
+66 MB .part file. No reads were obtained, so nothing was aligned or called and
+no result for this isolate has been seen by anyone.
+
+Attempt 2 will fetch the same accession from NCBI SRA (prefetch/fasterq-dump)
+instead of EBI. Rule 3 above says attempts "must not change the pipeline, the
+reference, or the isolates", and I am naming this amendment rather than
+reading that clause loosely, because quietly widening one's own rule after a
+setback is exactly the failure the rule exists to prevent.
+
+The reasoning for allowing it:
+
+* the accession is unchanged -- SRR11235432, as the registration fixes it;
+* ENA and SRA serve the same submitted reads, so this is a mirror, not a
+  different dataset;
+* alignment, calling, filtering and the registered test are untouched;
+* the change cannot bias the result, because the failure was a transport
+  error: there is no number here to steer towards. A mis-fetch produces no
+  isolate, not a favourable one.
+
+What would NOT be permitted, and is not being done: downsampling further,
+relaxing a depth or quality filter, substituting a different isolate, or
+re-running after seeing this isolate's calls.
+
+This is attempt 2 of 2. If it fails, SRR11235432 is reported as a failure, is
+not replaced, and v1.36 scores on 27 with the 24-of-28 bar unmoved.
