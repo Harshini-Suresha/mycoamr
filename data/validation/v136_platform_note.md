@@ -46,3 +46,14 @@ This also bears on the 4 prior isolates: three are Coste 2007, a cohort the
 user asked not be used as validation and which is included here only because
 they chose to score as registered. The 28 therefore contain two separate
 provenance caveats, not one.
+
+## GPU quota, tested 2026-12-28 00:20 UTC
+
+Checked rather than assumed, on the thought that a new week might have reset
+it: a GPU-flagged push still returns "Maximum weekly GPU quota of 30.00 hours
+reached". The window had not rolled over on 28 December, so the 30 hours spent
+by v1.38 batches 1-4 (batches 3 and 4 alone ran ~11 h each) still bind. The
+test kernel was reverted to CPU immediately.
+
+Consequence: the two GPU session slots stay unusable, and all remaining work
+-- v1.37 b13 and v1.38 b7-10 -- runs through the five CPU slots.
