@@ -10,15 +10,15 @@ Ploidy-aware annotation of fungal antimicrobial resistance variants.
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 ![status](https://img.shields.io/badge/status-v1.0.0-green)
 ![repository](https://img.shields.io/badge/repository-public-brightgreen)
-![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25265236.svg)
+![zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25729166.svg)
 
 > **Repository and archive.** The repository is public, and the version
-> reported in the manuscript is tag `v1.0.0`. The concept DOI
-> `10.5281/zenodo.25265235` always resolves to the latest archived version;
-> the currently archived one is `10.5281/zenodo.25265236` (v0.1.0, 16
-> December 2026), a snapshot that predates this release and the fixes in
-> the `1.0.0` section of [CHANGELOG.md](CHANGELOG.md). Cite the concept DOI,
-> or the version DOI minted for `v1.0.0` once it appears.
+> reported in the manuscript is tag `v1.1.0`. The concept DOI
+> `10.5281/zenodo.25265235` always resolves to the latest archived version,
+> which is now `10.5281/zenodo.25729166` (v1.1.0, 28 December 2026). That
+> archive carries the registered endpoints and the artifacts behind them,
+> which `v1.0.0` predates by 318 commits. Cite the concept DOI unless you
+> need to pin one exact version.
 
 > **Status: v1.0.0, the submission release.** The library works end to
 > end — VCF reading, gene-name resolution, zygosity, LOH, compound
