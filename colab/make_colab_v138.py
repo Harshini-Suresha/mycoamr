@@ -44,6 +44,26 @@ print("if the session dies, rerun this notebook: isolates already called are ski
 '''
 
 
+
+def check_ncbi_url(code: str, where: str) -> None:
+    """Reject a reference URL that omits NCBI's assembly directory.
+
+    NCBI repeats the assembly name: once as a directory, once as the file
+    stem. Dropping the directory gives a 404. This went unnoticed for weeks
+    because every Kaggle run mounted the reference as a dataset, leaving the
+    download branch dead code; it failed 20 CREATE array tasks and then a
+    Colab run before being fixed at source.
+    """
+    import re as _re
+    for url in _re.findall(r"GCF/\d{3}/\d{3}/\d{3}/[^\s\"']*", code):
+        tail = url.split("/", 4)[-1]
+        if tail and not tail.startswith("GCF_"):
+            continue
+        if "_genomic" in tail and "/" not in tail:
+            raise SystemExit(
+                f"{where}: reference URL omits the assembly directory: {url}"
+            )
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", type=int, default=10)
@@ -101,7 +121,12 @@ def main() -> int:
         if keep not in text:
             raise SystemExit(f"pipeline parameter lost: {keep}")
 
+    code_after = "".join("".join(c["source"]) for c in nb_out["cells"]
+                         if c["cell_type"] == "code")
+    check_ncbi_url(code_after, "colab notebook")
+
     print(f"  wrote {out.relative_to(REPO)}")
+    print("  reference URL carries NCBI's assembly directory")
     print(f"  {len(runs_after)} accessions, unchanged from the Kaggle kernel")
     print(f"  {swapped} cells had paths rewritten; parameters verified intact")
     print(f"  REMEMBER: tell the Kaggle queue to skip batch {args.batch}")

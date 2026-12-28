@@ -49,9 +49,16 @@ READ_PAIR_CAP = 4_200_000
 DATASET = "harshinisuresha/ctropicalis-mya3404-reference"
 REF_STEM = "ctrop"
 
+# The assembly name appears TWICE: once as the directory, once as the file
+# stem. Omitting the directory gives a 404 -- verified 2026-12-28, 404 without
+# it and 200 with it. The C. albicans template this was derived from had the
+# same omission, which stayed invisible on Kaggle because the reference came
+# from a mounted dataset and the download branch was dead code. It surfaced
+# the moment the pipeline ran anywhere without that mount: first on CREATE,
+# where it failed 20 array tasks, and again on Colab.
 NCBI_BASE = (
     "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"
-    "GCF_000006335.3_ASM633v3"
+    "GCF_000006335.3_ASM633v3/GCF_000006335.3_ASM633v3"
 )
 
 HEADER_MD = """\
@@ -119,6 +126,26 @@ the fifteen.
 """
 
 
+
+def check_ncbi_url(code: str, where: str) -> None:
+    """Reject a reference URL that omits NCBI's assembly directory.
+
+    NCBI repeats the assembly name: once as a directory, once as the file
+    stem. Dropping the directory gives a 404. This went unnoticed for weeks
+    because every Kaggle run mounted the reference as a dataset, leaving the
+    download branch dead code; it failed 20 CREATE array tasks and then a
+    Colab run before being fixed at source.
+    """
+    import re as _re
+    for url in _re.findall(r"GCF/\d{3}/\d{3}/\d{3}/[^\s\"']*", code):
+        tail = url.split("/", 4)[-1]
+        if tail and not tail.startswith("GCF_"):
+            continue
+        if "_genomic" in tail and "/" not in tail:
+            raise SystemExit(
+                f"{where}: reference URL omits the assembly directory: {url}"
+            )
+
 def runs_for_cohort() -> list[tuple[str, str]]:
     """``(run_accession, isolate_id)`` for all 83, in manifest order."""
     with MANIFEST.open(newline="") as fh:
@@ -137,7 +164,8 @@ def retarget(source: str) -> str:
     )
     source = source.replace(
         "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/182/965/",
-        "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/",
+        "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"
+        "GCF_000006335.3_ASM633v3/",
     )
     source = source.replace("calb-sc5314-reference", DATASET.split("/", 1)[1])
     source = source.replace("calb.fa", f"{REF_STEM}.fa")
