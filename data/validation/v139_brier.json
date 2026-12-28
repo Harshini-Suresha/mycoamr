@@ -1,0 +1,202 @@
+{
+  "registration": "ANALYSIS_PLAN.md v1.39",
+  "plan_sha256": "28e9451f66ee47c5946c4bc6a79d5dd1f417f738219d502ce31da9f17b440565",
+  "n_isolates": 28,
+  "n_expected": 28,
+  "failures": [],
+  "primary": {
+    "metric": "multiclass Brier score",
+    "comparator": "per-isolate climatology",
+    "mean_bss": 0.9747626877188468,
+    "ci95": [
+      0.9682332918441864,
+      0.9797029102183163
+    ],
+    "resamples": 10000,
+    "seed": 20261228
+  },
+  "thresholds": {
+    "ci_lower_above_0": {
+      "required": true,
+      "value": 0.9682332918441864,
+      "met": true
+    },
+    "advantage_count": {
+      "required": 24,
+      "value": 28,
+      "of": 28,
+      "met": true
+    }
+  },
+  "verdict": "POSITIVE",
+  "per_isolate": {
+    "SRR11235415": {
+      "n_sites": 96141,
+      "brier_posterior": 0.009834238563036128,
+      "brier_climatology": 0.4996691729846064,
+      "bss": 0.9803185005304718
+    },
+    "SRR11235420": {
+      "n_sites": 96809,
+      "brier_posterior": 0.009341620681383346,
+      "brier_climatology": 0.4995297173774134,
+      "bss": 0.9812991692858076
+    },
+    "SRR11235431": {
+      "n_sites": 105129,
+      "brier_posterior": 0.010388375892374485,
+      "brier_climatology": 0.4871964079703092,
+      "bss": 0.9786772321748982
+    },
+    "SRR11235432": {
+      "n_sites": 108227,
+      "brier_posterior": 0.009450570776044822,
+      "brier_climatology": 0.48537921085630464,
+      "bss": 0.9805295106080621
+    },
+    "SRR11347407": {
+      "n_sites": 119008,
+      "brier_posterior": 0.005385947159196863,
+      "brier_climatology": 0.4990810357860798,
+      "bss": 0.9892082712565632
+    },
+    "SRR11347408": {
+      "n_sites": 115215,
+      "brier_posterior": 0.010042835699971142,
+      "brier_climatology": 0.4985507092567651,
+      "bss": 0.9798559393989371
+    },
+    "SRR11347409": {
+      "n_sites": 114886,
+      "brier_posterior": 0.007874913191190765,
+      "brier_climatology": 0.4989010739084706,
+      "bss": 0.9842154815793491
+    },
+    "SRR11347413": {
+      "n_sites": 117312,
+      "brier_posterior": 0.01029572751987339,
+      "brier_climatology": 0.49266789379402676,
+      "bss": 0.9791020936221636
+    },
+    "SRR12130697": {
+      "n_sites": 115411,
+      "brier_posterior": 0.039638828861720134,
+      "brier_climatology": 0.4879225509935233,
+      "bss": 0.918759998321442
+    },
+    "SRR12969466": {
+      "n_sites": 26746,
+      "brier_posterior": 0.009381045812767889,
+      "brier_climatology": 0.48448103022275646,
+      "bss": 0.9806369182123506
+    },
+    "SRR12969469": {
+      "n_sites": 91992,
+      "brier_posterior": 0.01645151118668792,
+      "brier_climatology": 0.3941115738437567,
+      "bss": 0.9582567164261712
+    },
+    "SRR12969475": {
+      "n_sites": 104962,
+      "brier_posterior": 0.008343216217578294,
+      "brier_climatology": 0.45544078946425626,
+      "bss": 0.9816810079145687
+    },
+    "SRR12969476": {
+      "n_sites": 39071,
+      "brier_posterior": 0.008000215158680326,
+      "brier_climatology": 0.3991291458122732,
+      "bss": 0.9799558232150675
+    },
+    "SRR12969478": {
+      "n_sites": 68958,
+      "brier_posterior": 0.009054658754549479,
+      "brier_climatology": 0.3861176409862713,
+      "bss": 0.9765494818329955
+    },
+    "SRR13587587": {
+      "n_sites": 65048,
+      "brier_posterior": 0.00543987626285323,
+      "brier_climatology": 0.3000774592368984,
+      "bss": 0.9818717597893326
+    },
+    "SRR13587591": {
+      "n_sites": 65982,
+      "brier_posterior": 0.004549395125510569,
+      "brier_climatology": 0.261527124360122,
+      "bss": 0.982604499871126
+    },
+    "SRR13587609": {
+      "n_sites": 66982,
+      "brier_posterior": 0.005223230246174551,
+      "brier_climatology": 0.2407896807070637,
+      "bss": 0.9783079148955351
+    },
+    "SRR13587615": {
+      "n_sites": 57523,
+      "brier_posterior": 0.006225565631496693,
+      "brier_climatology": 0.21623126077245217,
+      "bss": 0.9712087622795296
+    },
+    "SRR13587617": {
+      "n_sites": 59616,
+      "brier_posterior": 0.005463380465790543,
+      "brier_climatology": 0.21038557800519134,
+      "bss": 0.9740315827843687
+    },
+    "SRR13587623": {
+      "n_sites": 58613,
+      "brier_posterior": 0.00594580382854159,
+      "brier_climatology": 0.25526386353886454,
+      "bss": 0.976707224649382
+    },
+    "SRR13587668": {
+      "n_sites": 59114,
+      "brier_posterior": 0.0068362910590071555,
+      "brier_climatology": 0.25853722931382883,
+      "bss": 0.9735578079909379
+    },
+    "SRR13587728": {
+      "n_sites": 58439,
+      "brier_posterior": 0.005903149925767001,
+      "brier_climatology": 0.33609569270121586,
+      "bss": 0.9824361036039375
+    },
+    "SRR13587756": {
+      "n_sites": 62068,
+      "brier_posterior": 0.006004310357059037,
+      "brier_climatology": 0.24085753370202617,
+      "bss": 0.9750711125171314
+    },
+    "SRR13587758": {
+      "n_sites": 66390,
+      "brier_posterior": 0.00509880093012015,
+      "brier_climatology": 0.24122061548648763,
+      "bss": 0.978862499294113
+    },
+    "SRR33436583": {
+      "n_sites": 130674,
+      "brier_posterior": 0.0080275091864617,
+      "brier_climatology": 0.4835279457775647,
+      "bss": 0.9833980450218806
+    },
+    "SRR33614964": {
+      "n_sites": 80301,
+      "brier_posterior": 0.004473412678828283,
+      "brier_climatology": 0.2293951614986249,
+      "bss": 0.9804990974979431
+    },
+    "SRR33614966": {
+      "n_sites": 79253,
+      "brier_posterior": 0.01592476386645084,
+      "brier_climatology": 0.21232356659664975,
+      "bss": 0.9249976621921435
+    },
+    "SRR33614967": {
+      "n_sites": 81159,
+      "brier_posterior": 0.004015741842384754,
+      "brier_climatology": 0.2086645911008834,
+      "bss": 0.9807550393615021
+    }
+  }
+}
