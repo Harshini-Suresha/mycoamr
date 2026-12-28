@@ -23,12 +23,10 @@ from datetime import datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
-# Nothing is excluded. Batch 10 was briefly routed to Colab, which was a
-# mistake for this user's pattern: free Colab ties the runtime to an open
-# browser tab and reclaims it after roughly 90 minutes idle, so it does not
-# survive the laptop being turned off. Kaggle queues server-side and does --
-# proven here, since v1.37 batches 6-9 finished during a two-hour shutdown.
-# Colab is only useful while someone sits at the machine with the tab open.
+# Nothing excluded: batch 10 is back on Kaggle. The Colab attempt was dropped
+# because the browser pane blocks pop-ups and Drive authorisation needs one,
+# so the mount cell could never complete. The ported notebook and its
+# generator stay in colab/ for anyone running it in an ordinary browser.
 COLAB_BATCHES = set()
 
 WAVE = [
