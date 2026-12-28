@@ -6262,3 +6262,84 @@ not be redefined. The isolate set is the same 28 as v1.36, with the same
 disclosed Coste dependence, and will not be extended, trimmed or reweighted.
 Neither threshold moves. A failure to score an isolate is reported, not
 replaced.
+
+---
+
+## v1.40 — Does the posterior beat a thresholding rule, on isolates nobody has looked at?
+
+Registered 2026-12-28, before any DeepVariant call exists for this cohort.
+
+### Why this exists
+
+v1.39 is POSITIVE and its criteria are sound: an information-free constant is
+climatology, scores exactly 0, and fails by construction. But
+`data/validation/v139_audit.md` records that climatology is weak. A crude
+allele-fraction rule with no model -- thresholds at 0.2 and 0.8, flat 0.9 on
+the chosen class and 0.05 on the others -- scores mean BSS +0.9185 and beats
+climatology on 28 of 28. A bar that rule clears cannot carry the claim.
+
+Against that rule the posterior was ahead by mean +0.0563 in 27 of 28. That
+comparison was computed **after** v1.39's result, so it is exploratory and
+cannot be written up as registered. This endpoint is its confirmatory form,
+on isolates whose posteriors have not been computed by anyone.
+
+### The cohort, and why it needs new calls
+
+The v1.38 *C. tropicalis* cohort (BioProject PRJNA865384): a different
+species, a different study, and no posterior from it has been scored.
+
+That cohort is currently called by bcftools alone. Scoring a posterior built
+from bcftools' own AD against bcftools' own genotypes would be circular, so
+this endpoint requires an orthogonal caller: DeepVariant, with the same
+containerless build and `--model_type=WGS` used for v1.36, against the
+*C. tropicalis* MYA-3404 reference.
+
+Isolates: the **first 28 accessions in sorted order** of the v1.38 cohort,
+fixed now so the set cannot be chosen after the fact. A run that fails to
+call is reported, never replaced. If fewer than 24 isolates yield calls the
+endpoint is **NOT EVALUABLE** -- neither POSITIVE nor NEGATIVE.
+
+### The test
+
+Per site scored by both callers: the posterior from DeepVariant's read
+counts, and proxy truth from the bcftools genotype, exactly as v1.39.
+Multiclass Brier score throughout.
+
+The comparator is no longer climatology but the AF rule, **fixed here in
+full**: allele fraction below 0.2 is 0/0, at or above 0.8 is 1/1, between is
+0/1; the chosen class gets 0.9 and the others 0.05 each; zero depth gives a
+flat third. These constants are those used in the v1.39 audit and are not
+adjustable.
+
+Per isolate, the paired difference
+
+    delta = Brier(AF rule) - Brier(posterior)
+
+is positive when the posterior is better.
+
+### Pre-committed criteria
+
+1. The 95% bootstrap CI on mean delta, resampling **isolates** (10,000
+   resamples, seed 20261228), must have a **lower bound strictly above 0**.
+2. delta must be **> 0 in at least 24 of 28** isolates.
+
+The 24-of-28 bar is v1.36's and v1.39's, reused unchanged for the third time
+rather than chosen for this endpoint.
+
+### What would make this NEGATIVE
+
+The exploratory margin was +0.0563, which is small beside the 0.9185 both
+methods score against climatology: the two predictors agree far more than
+they differ. A margin that size need not survive a different species, whose
+heterozygosity structure and depth profile differ, and *C. tropicalis* is not
+the obligate heterozygous diploid *C. albicans* is. If the posterior's priors
+are miscalibrated for this species it can lose outright, as v1.35 found one
+prior wrong by tenfold. A NEGATIVE here would mean the probabilistic
+treatment earns nothing over thresholding where it has not been tuned, and it
+would be reported as plainly as a POSITIVE.
+
+### Fixed before the run
+
+The comparator rule and its constants, the metric, the isolate set and its
+sort order, both thresholds, and the NOT EVALUABLE condition. None moves
+after a number is seen. v1.39's verdict is not restated in light of this.
