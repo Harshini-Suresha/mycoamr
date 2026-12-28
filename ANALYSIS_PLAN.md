@@ -6180,3 +6180,85 @@ extending to them would require its own section.
 
 **Status: registered, unrun.** No read fetched, no BAM built, no call made, and
 the zygosity-by-MIC cross-tab unopened.
+
+---
+
+## v1.39 — Does the posterior carry information, or merely avoid tracking difficulty?
+
+Registered 2026-12-28, after v1.36 scored POSITIVE and before this endpoint's
+scorer was run on a single isolate.
+
+### Why this exists
+
+v1.36 asked whether the posterior's accuracy degrades with isolate difficulty
+and found that it does not: slope 0.0079, CI upper 0.086, advantage in 27 of
+28. That result stands and is not reopened here.
+
+But `data/validation/v136_null_audit.md` records a negative control that
+v1.36's criteria do not reject. A predictor that **ignores the data entirely**
+and emits one constant answer has no variance, so its slope is exactly 0 and
+criterion 1 passes; at the observed mean agreement it also beats the hard
+caller on 28 of 28, so criterion 2 passes. An information-free predictor
+clears the registered test. v1.36 is therefore necessary but not sufficient:
+it shows the posterior is not the hard caller relabelled, not that the
+posterior knows anything.
+
+This endpoint is built so that the constant predictor fails **by
+construction**, not by luck of the data.
+
+### The test
+
+For every site both callers scored in an isolate, mycoamr's posterior gives a
+probability vector over (0/0, 0/1, 1/1) from the read counts. Proxy truth is
+the orthogonal caller's genotype at that site. Proxy truth is not truth: it
+carries the same caveat as v1.36, and genuine caller differences in read
+counting appear here as posterior error.
+
+Primary metric: the **multiclass Brier score**, a strictly proper scoring
+rule, of the posterior against proxy truth, computed per isolate.
+
+Comparator: **climatology** — the single constant probability vector equal to
+that isolate's own empirical genotype frequencies. This is the most
+favourable constant available, fitted in-sample on the very data it is scored
+against, so the comparison is deliberately stacked against mycoamr.
+
+    BSS = 1 - Brier(posterior) / Brier(climatology)
+
+### Pre-committed criteria
+
+1. The 95% bootstrap CI on the mean BSS, resampling **isolates** (10,000
+   resamples, seed 20261228), must have a **lower bound strictly above 0**.
+2. BSS must be **> 0 in >= 24 of 28** isolates.
+
+The 24-of-28 bar is v1.36's, reused unchanged rather than chosen for this
+endpoint, so it cannot be tuned to the answer.
+
+### Why a constant fails by construction
+
+A predictor that ignores the data and emits a constant vector is exactly
+climatology when that constant is the base rate, giving BSS = 0, which fails
+criterion 1 (strictly above 0 required) and criterion 2. Any other constant is
+worse, because climatology minimises the Brier score among constants. Perfect
+calibration does not rescue it: climatology is perfectly calibrated and still
+scores 0. Only **sharpness** — real information about which site is which —
+beats it. That is the property v1.36 could not test.
+
+### What would make this NEGATIVE, and it is a real possibility
+
+The posterior is computed from read counts, and proxy truth is another
+caller's genotype, also from reads, so some shared-information advantage is
+expected. Against that, the posterior can lose outright: a strictly proper
+score punishes confident errors hard, and if the posterior is overconfident
+at low depth, or its priors are wrong for this species, its Brier can exceed
+climatology's and BSS goes negative. v1.35 already found one of its priors
+wrong by tenfold. A NEGATIVE here would say the posterior's probabilities are
+not trustworthy as probabilities, whatever v1.36 showed about their ranking.
+
+### Fixed before the run
+
+The metric is the multiclass Brier score and will not be switched to log loss
+after seeing it. Climatology is the per-isolate empirical frequency and will
+not be redefined. The isolate set is the same 28 as v1.36, with the same
+disclosed Coste dependence, and will not be extended, trimmed or reweighted.
+Neither threshold moves. A failure to score an isolate is reported, not
+replaced.
