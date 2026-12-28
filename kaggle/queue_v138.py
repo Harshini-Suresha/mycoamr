@@ -23,9 +23,16 @@ from datetime import datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
+# Batch 10 is excluded: it runs on Google Colab instead
+# (colab/v138_batch_10_colab.ipynb), on a separate platform and the user's own
+# Google account. Leaving it here would have both platforms call the same 12
+# isolates and waste a Kaggle slot on work already in progress.
+COLAB_BATCHES = {10}
+
 WAVE = [
     (f"kaggle/v138_batch_{n}", f"harshinisuresha/mycoamr-v138-batch-{n}")
-    for n in range(1, 11)  # 1-4 already pushed; the loop skips what exists
+    for n in range(1, 11)  # 1-6 already pushed; the loop skips what exists
+    if n not in COLAB_BATCHES
 ]
 
 
