@@ -31,6 +31,13 @@ def log(msg: str) -> None:
     print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {msg}", flush=True)
 
 
+def count_records(path) -> int:
+    """Number of data records, used to catch a csq crash that truncates output."""
+    r = subprocess.run(["bcftools", "view", "-H", str(path)],
+                       capture_output=True, text=True)
+    return 0 if r.returncode else r.stdout.count("\n")
+
+
 def main() -> int:
     vcfs = sorted(p for p in ROOT.rglob("*.deepvariant.vcf.gz"))
     log(f"{len(vcfs)} DeepVariant VCFs to annotate")
@@ -48,10 +55,12 @@ def main() -> int:
         annotated = subprocess.run(
             ["bcftools", "view", "-h", str(out)],
             capture_output=True, text=True).stdout.count("BCSQ")
-        if r.returncode or not annotated:
+        n_in, n_out = count_records(vcf), count_records(out)
+        if r.returncode or not annotated or n_in != n_out:
             failed += 1
             out.unlink(missing_ok=True)
-            log(f"  FAILED {vcf.name}: {r.stderr.strip()[:110]}")
+            log(f"  FAILED {vcf.name}: records {n_out}/{n_in}; "
+                f"{r.stderr.strip()[:90]}")
         else:
             done += 1
             if done % 10 == 0:

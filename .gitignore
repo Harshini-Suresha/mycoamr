@@ -214,3 +214,9 @@ hpc/__pycache__/
 hpc/*.local.md
 data/validation/v136_wave/
 zenodo_upload/
+
+# v1.40 calling output: large, re-downloadable from Kaggle (as for v1.37/v1.38)
+data/v140/calling/**/*.vcf.gz
+data/v140/calling/**/*.vcf.gz.tbi
+data/v140/calling/**/*.log
+data/v140/calling/**/ref/
