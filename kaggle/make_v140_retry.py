@@ -27,13 +27,25 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 TEMPLATE = REPO / "kaggle" / "deepvariant_v140_1" / "deepvariant.ipynb"
 META = REPO / "kaggle" / "deepvariant_v140_1" / "kernel-metadata.json"
+# WAVE "h" is the tail hedge: a subset of an in-flight wave's accessions that
+# the 12-hour ceiling may cut, pre-emptively called in an otherwise idle slot.
+# data/validation/v140_tail_hedge.md fixes in advance that the parent wave's
+# result is authoritative and the hedge's copy counts only where the parent
+# produced none. A hedge may never introduce an accession of its own.
+HEDGE_RUNS = ["SRR23915261", "SRR23915264"]
+HEDGE_PARENT = "1"
+
 WAVE = sys.argv[1] if len(sys.argv) > 1 else "1"
+IS_HEDGE = WAVE == "h"
 URLS = (REPO / "data" / "v140" /
-        ("retry_urls.tsv" if WAVE == "1" else f"retry_urls_{WAVE}.tsv"))
+        ("retry_urls.tsv" if WAVE in ("1", "h") else f"retry_urls_{WAVE}.tsv"))
 POLICY = REPO / "data" / "validation" / "transport_retry_policy.md"
 SRC = REPO / "kaggle" / "v140_retry_src"
-OUT = REPO / "kaggle" / f"v140_retry_{WAVE}"
-SLUG = f"harshinisuresha/mycoamr-v140-retry-{WAVE}"
+OUT = REPO / "kaggle" / ("v140_tail_hedge" if IS_HEDGE
+                         else f"v140_retry_{WAVE}")
+SLUG = ("harshinisuresha/mycoamr-v140-tail-hedge" if IS_HEDGE
+        else f"harshinisuresha/mycoamr-v140-retry-{WAVE}")
+HEDGE_RULE = REPO / "data" / "validation" / "v140_tail_hedge.md"
 
 
 def load_urls() -> dict[str, list[tuple[str, str]]]:
@@ -54,6 +66,21 @@ def main() -> int:
     if not POLICY.exists():
         raise SystemExit(f"the retry policy must be registered first: {POLICY}")
     table = load_urls()
+    if IS_HEDGE:
+        if not HEDGE_RULE.exists():
+            raise SystemExit(f"the hedge rule must be registered first: {HEDGE_RULE}")
+        parent = sorted(table)
+        missing_urls = [r for r in HEDGE_RUNS if r not in table]
+        if missing_urls:
+            raise SystemExit(f"no resolved URLs for {missing_urls}")
+        # A hedge may only duplicate accessions its parent wave already
+        # carries; introducing one of its own would be a cohort change
+        # wearing a retry's clothes.
+        extra = [r for r in HEDGE_RUNS if r not in parent]
+        if extra:
+            raise SystemExit(
+                f"hedge carries accessions wave {HEDGE_PARENT} does not: {extra}")
+        table = {r: table[r] for r in HEDGE_RUNS}
     runs = sorted(table)
 
     # The accessions must be exactly those v1.40 is missing a call for, derived
@@ -76,7 +103,13 @@ def main() -> int:
             elsewhere |= {row["run_accession"].strip()
                           for row in csv.DictReader(fh, delimiter="\t")}
     want = sorted(a for a in pinned if a not in have and a not in elsewhere)
-    if runs != want:
+    if IS_HEDGE:
+        # The hedge's accessions are in flight, so they are legitimately NOT in
+        # `want`; what must hold is that none of them has already been called.
+        called = sorted(r for r in runs if r in have)
+        if called:
+            raise SystemExit(f"hedge would re-run isolates already called: {called}")
+    elif runs != want:
         raise SystemExit(f"accession mismatch: kernel has {runs}, missing is {want}")
 
     nb = json.loads(TEMPLATE.read_text())
@@ -137,7 +170,8 @@ def main() -> int:
     (OUT / "deepvariant.ipynb").write_text(json.dumps(nb, indent=1) + "\n")
     meta = json.loads(META.read_text())
     meta["id"] = SLUG
-    meta["title"] = f"mycoamr v140 retry {WAVE}"
+    meta["title"] = ("mycoamr v140 tail hedge" if IS_HEDGE
+                     else f"mycoamr v140 retry {WAVE}")
     meta["code_file"] = "deepvariant.ipynb"
     (OUT / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
 
@@ -156,7 +190,7 @@ def main() -> int:
             raise SystemExit(f"retry kernel {why}")
     if "calb" in body:
         raise SystemExit("retry kernel carries a C. albicans remnant")
-    print(f"v140_retry_{WAVE}: {len(runs)} isolates, SRA prefetch first, "
+    print(f"{OUT.name}: {len(runs)} isolates, SRA prefetch first, "
           "ENA fallback, DeepVariant kept")
     print("  " + " ".join(runs))
     return 0

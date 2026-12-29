@@ -72,3 +72,14 @@ otherwise idle slot and changed no result: the rule gave the parent authority
 in advance, so no hedge output can enter the cohort while its parent has a
 call. The per-isolate cost for SRA-fed v1.38 runs is 0.44 h, and that is the
 figure any later capacity decision should use.
+
+## Final outcome: the hedge contributed nothing, as intended
+
+`v138-sra-retry-2` also returned **12 of 12**, in 20,607 s (5.72 h, 0.48 h per
+isolate), confirming the corrected rate. **v1.38 is complete at 119 of 119**,
+119 files, 119 unique isolates, 0 corrupt, 0 duplicates.
+
+All six of this hedge's isolates were produced by their parent retries, so
+under the rule fixed before it was built, **all six hedge copies are discarded
+unread and none enters the cohort.** The hedge changed nothing about the
+result, which is the outcome the rule was written to guarantee.
