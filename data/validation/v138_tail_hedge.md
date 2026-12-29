@@ -51,3 +51,24 @@ Same reference, aligner, caller, annotator and tool versions as every other
 v1.38 batch; the cohort stays at 119; no isolate whose calls have already been
 seen is re-run; no threshold moves. Governed also by
 `data/validation/transport_retry_policy.md`.
+
+## Outcome: the prediction this hedge rested on was wrong (2026-12-29 18:4xZ)
+
+`v138-sra-retry-1` finished **12 of 12** in 19,119 s, which is 5.31 h, or
+**0.44 h per isolate** -- not the 1.04 h this file predicted from batch 9. The
+estimate was drawn from an ENA-fed batch, and NCBI SRA `prefetch` turns out to
+be roughly two and a half times faster at the fetch step, so twelve isolates
+fit inside the ceiling with hours to spare.
+
+The ceiling therefore never bit, and the hedge was unnecessary. Three of its
+six isolates (`SRR23915401`, `SRR23915425`, `SRR23915426`) were produced by
+retry 1, so under the rule fixed above those three are settled by the parent
+and the hedge's copies are discarded unread. The other three are retry 2's
+tail, which on the same measured rate retry 2 is expected to reach as well.
+
+This is recorded rather than quietly dropped because the hedge was justified
+here on a number, and that number was wrong by a factor of 2.4. It cost an
+otherwise idle slot and changed no result: the rule gave the parent authority
+in advance, so no hedge output can enter the cohort while its parent has a
+call. The per-isolate cost for SRA-fed v1.38 runs is 0.44 h, and that is the
+figure any later capacity decision should use.
