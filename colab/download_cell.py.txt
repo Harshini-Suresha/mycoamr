@@ -1,0 +1,21 @@
+# No Drive mount. The earlier Colab attempt failed because drive.mount()'s
+# OAuth pop-up was blocked, and a DeepVariant VCF is only a few MB, so the
+# results are zipped and pulled down directly instead.
+import os
+import subprocess
+
+_vcfs = [f for f in os.listdir(WORK) if f.endswith(".deepvariant.vcf.gz")]
+print(f"{len(_vcfs)} VCFs:", " ".join(sorted(_vcfs)))
+subprocess.run("apt-get -qq install -y zip > /dev/null 2>&1", shell=True,
+               check=False)
+subprocess.run(
+    f"cd {WORK} && zip -qr /content/v140_colab_vcfs.zip . "
+    f"-i '*.deepvariant.vcf.gz' '*.deepvariant.vcf.gz.tbi' "
+    f"'deepvariant_failures.tsv'", shell=True, check=False)
+print("zip bytes:", os.path.getsize("/content/v140_colab_vcfs.zip"))
+try:
+    from google.colab import files
+    files.download("/content/v140_colab_vcfs.zip")
+except Exception as _err:
+    print(f"auto-download unavailable ({_err}); use the file browser "
+          f"at /content/v140_colab_vcfs.zip")

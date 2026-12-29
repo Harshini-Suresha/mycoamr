@@ -1,9 +1,6 @@
 # NCBI SRA toolkit, pinned, exactly as the v1.38 retry kernels install it:
 # Ubuntu's sra-toolkit lags far enough behind that prefetch can fail on recent
 # submissions.
-import os
-import subprocess
-
 subprocess.run("apt-get -qq install -y pigz > /dev/null 2>&1", shell=True)
 subprocess.run(
     "curl -sSL --retry 5 --retry-delay 10 -o /tmp/sratoolkit.tar.gz "

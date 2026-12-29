@@ -70,10 +70,25 @@ def main() -> int:
     nb = json.loads(TEMPLATE.read_text())
     cells = nb["cells"]
 
-    # 1. the run list
-    c1 = "".join(cells[1]["source"])
+    # 1. the run list. The batch template defines RUNS TWICE -- once in the
+    #    setup cell and again in the calling cell -- and the later definition
+    #    wins, so every occurrence is rewritten and then checked. The first
+    #    build of this kernel set only the first one and would have re-called
+    #    batch 1's four isolates instead of the five that are missing.
     lit = "RUNS = [" + ", ".join(f'"{r}"' for r in runs) + "]"
-    cells[1]["source"] = [c1.rstrip() + "\n\n" + lit + "\n"]
+    rewritten = 0
+    for cell in cells:
+        if cell["cell_type"] != "code":
+            continue
+        body = "".join(cell["source"])
+        if re.search(r"^RUNS = \[", body, re.M):
+            body, n = re.subn(r"^RUNS = \[[^\]]*\]", lit, body, flags=re.M)
+            cell["source"] = [body]
+            rewritten += n
+    if rewritten == 0:
+        raise SystemExit("no RUNS definition found in the template")
+    cells[1]["source"] = ["".join(cells[1]["source"]).rstrip() + "\n\n" + lit + "\n"] \
+        if not re.search(r"^RUNS = \[", "".join(cells[1]["source"]), re.M) else cells[1]["source"]
 
     # 2. resolved URLs replace the API lookup, with md5 verification
     c4 = "".join(cells[4]["source"])
@@ -115,6 +130,11 @@ def main() -> int:
     (OUT / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
 
     body = "".join("".join(c["source"]) for c in cells)
+    defs = [sorted(set(re.findall(r"SRR\d+", m.group(1))))
+            for m in re.finditer(r"RUNS = \[([^\]]*)\]", body)]
+    if not defs or any(d != runs for d in defs):
+        raise SystemExit(f"RUNS definitions disagree with the plan: {defs}")
+    print(f"  {len(defs)} RUNS definition(s), all equal to the planned set")
     for probe, why in [("run_deepvariant", "lost DeepVariant"),
                        ("ctrop", "lost the C. tropicalis reference"),
                        ("prefetch", "lost the SRA fetch"),

@@ -1,0 +1,38 @@
+# Colab has no Kaggle dataset mount, so the reference comes from NCBI. This is
+# byte-for-byte the assembly the Kaggle runs used, checked on 2026-12-29:
+# GCF_000006335.3_ASM633v3, 24 contigs, 14,630,139 bp, name/length digest
+# ab3ff7d089c5089d. The assert below refuses to call against anything else,
+# because a different build would place the sites differently and the VCFs
+# would not be comparable with the bcftools arm.
+import hashlib
+
+WORK = "/content/work"
+REF = WORK + "/ctrop_src.fa"
+os.makedirs(WORK, exist_ok=True)
+if not os.path.exists(REF):
+    subprocess.run(
+        "curl -fsSL --retry 5 --retry-delay 10 -o /tmp/ref.fna.gz "
+        "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/335/"
+        "GCF_000006335.3_ASM633v3/GCF_000006335.3_ASM633v3_genomic.fna.gz",
+        shell=True, check=True)
+    subprocess.run(f"gunzip -c /tmp/ref.fna.gz > {REF}", shell=True, check=True)
+
+_names, _cur, _len = [], None, 0
+with open(REF) as _fh:
+    for _line in _fh:
+        if _line.startswith(">"):
+            if _cur:
+                _names.append((_cur, _len))
+            _cur, _len = _line[1:].split()[0], 0
+        else:
+            _len += len(_line.strip())
+_names.append((_cur, _len))
+_digest = hashlib.sha256(repr(sorted(_names)).encode()).hexdigest()[:16]
+print(f"reference: {len(_names)} contigs, {sum(n[1] for n in _names)} bp, {_digest}")
+assert _digest == "ab3ff7d089c5089d", f"unexpected reference build: {_digest}"
+
+# The Kaggle cell this replaces defined `candidates`, and the cell that
+# copies and indexes the reference still reads candidates[0]. Provide it,
+# or that cell dies with NameError (ruff F821 caught exactly this).
+candidates = [REF]
+
