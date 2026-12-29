@@ -1,0 +1,19 @@
+# NCBI SRA toolkit, pinned, exactly as the v1.38 retry kernels install it:
+# Ubuntu's sra-toolkit lags far enough behind that prefetch can fail on recent
+# submissions.
+import os
+import subprocess
+
+subprocess.run("apt-get -qq install -y pigz > /dev/null 2>&1", shell=True)
+subprocess.run(
+    "curl -sSL --retry 5 --retry-delay 10 -o /tmp/sratoolkit.tar.gz "
+    "https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/3.1.1/"
+    "sratoolkit.3.1.1-ubuntu64.tar.gz", shell=True, check=True)
+subprocess.run("mkdir -p /opt/sra && tar -xzf /tmp/sratoolkit.tar.gz "
+               "-C /opt/sra --strip-components=1", shell=True, check=True)
+os.environ["PATH"] = "/opt/sra/bin:" + os.environ["PATH"]
+subprocess.run("mkdir -p ~/.ncbi && "
+               "printf '/LIBS/GUID = \"%s\"\\n' \"$(uuidgen)\" "
+               "> ~/.ncbi/user-settings.mkfg", shell=True)
+print(subprocess.run(["prefetch", "--version"],
+                     capture_output=True, text=True).stdout.strip())

@@ -1,0 +1,63 @@
+
+
+def fetch(run, dest_dir):
+    """NCBI SRA first, EBI/ENA second.
+
+    Every v1.40 fetch failure was ENA's: `no FASTQ URLs` on four isolates, when
+    the portal API returned nothing through six attempts and path probing, and
+    `curl rc=18` on one, a truncated transfer. Resolved URLs fix only the first
+    of those, so the bytes now come from NCBI SRA and ENA is the fallback. SRA
+    and ENA serve the same submitted reads, so this is a mirror and not a
+    different dataset, exactly as data/validation/v138_retry_rule.md registered
+    for v1.38.
+    """
+    os.makedirs(dest_dir, exist_ok=True)
+    r1 = os.path.join(dest_dir, run + "_1.fastq.gz")
+    r2 = os.path.join(dest_dir, run + "_2.fastq.gz")
+    good = [p for p in (r1, r2)
+            if os.path.exists(p)
+            and subprocess.run(["gzip", "-t", p],
+                               capture_output=True).returncode == 0]
+    if len(good) == 2:
+        return sorted(good)
+
+    threads = str(os.cpu_count() or 4)
+    for attempt in range(4):
+        try:
+            sra = os.path.join(dest_dir, run + ".sra")
+            if not os.path.exists(sra):
+                run_bash("prefetch --max-size 100G -O " + dest_dir + " " + run)
+                found = glob.glob(
+                    os.path.join(dest_dir, "**", run + ".sra"), recursive=True)
+                if not found:
+                    raise RuntimeError(run + ": prefetch produced no .sra")
+                if found[0] != sra:
+                    os.replace(found[0], sra)
+            run_bash("fasterq-dump --split-files --threads " + threads +
+                     " --outdir " + dest_dir + " " + sra)
+            for mate in (1, 2):
+                plain = os.path.join(dest_dir, run + "_" + str(mate) + ".fastq")
+                if not os.path.exists(plain):
+                    raise RuntimeError(
+                        run + ": fasterq-dump produced no _" + str(mate) +
+                        ".fastq; this cohort is PAIRED throughout, so a missing"
+                        " mate means an incomplete extraction, not a"
+                        " single-end run.")
+                run_bash("pigz -p " + threads + " -f " + plain)
+            if os.path.exists(sra):
+                os.remove(sra)
+            if os.path.exists(r1) and os.path.exists(r2):
+                return sorted([r1, r2])
+            raise RuntimeError(run + ": SRA extraction left a mate missing")
+        except Exception as err:
+            print("  " + run + ": SRA attempt " + str(attempt + 1) +
+                  " failed: " + str(err), flush=True)
+            for stale in glob.glob(os.path.join(dest_dir, run + "*")):
+                try:
+                    os.remove(stale)
+                except OSError:
+                    pass
+            time.sleep(min(300, 15 * (attempt + 1) ** 2))
+
+    print("  " + run + ": SRA exhausted, falling back to ENA", flush=True)
+    return fetch_ena(run, dest_dir)

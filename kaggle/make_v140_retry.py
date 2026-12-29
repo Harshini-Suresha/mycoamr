@@ -29,6 +29,7 @@ TEMPLATE = REPO / "kaggle" / "deepvariant_v140_1" / "deepvariant.ipynb"
 META = REPO / "kaggle" / "deepvariant_v140_1" / "kernel-metadata.json"
 URLS = REPO / "data" / "v140" / "retry_urls.tsv"
 POLICY = REPO / "data" / "validation" / "transport_retry_policy.md"
+SRC = REPO / "kaggle" / "v140_retry_src"
 OUT = REPO / "kaggle" / "v140_retry_1"
 SLUG = "harshinisuresha/mycoamr-v140-retry-1"
 
@@ -89,7 +90,21 @@ def main() -> int:
     if old not in c4:
         raise SystemExit("ena_urls not found in the template")
     c4 = c4.replace(old, new, 1)
+
+    # NCBI SRA replaces ENA as the source of the bytes. Both v1.40 failure
+    # modes were ENA's, and resolved URLs fix only the API one, so prefetch is
+    # tried first and the ENA downloader is kept as the fallback.
+    if "\ndef fetch(run, dest_dir):" not in c4:
+        raise SystemExit("fetch() not found in the template")
+    c4 = c4.replace("\ndef fetch(run, dest_dir):",
+                    "\ndef fetch_ena(run, dest_dir):", 1)
+    c4 = c4.rstrip() + "\n" + (SRC / "fetch_sra.py.txt").read_text()
     cells[4]["source"] = [c4]
+
+    # the pinned NCBI toolkit, installed before the fetch cell runs
+    cells.insert(4, {"cell_type": "code", "metadata": {},
+                     "execution_count": None, "outputs": [],
+                     "source": [(SRC / "toolkit_cell.py.txt").read_text()]})
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "deepvariant.ipynb").write_text(json.dumps(nb, indent=1) + "\n")
@@ -101,12 +116,16 @@ def main() -> int:
 
     body = "".join("".join(c["source"]) for c in cells)
     for probe, why in [("run_deepvariant", "lost DeepVariant"),
-                       ("ctrop", "lost the C. tropicalis reference")]:
+                       ("ctrop", "lost the C. tropicalis reference"),
+                       ("prefetch", "lost the SRA fetch"),
+                       ("fasterq-dump", "lost the SRA extraction"),
+                       ("fetch_ena", "lost the ENA fallback")]:
         if probe not in body:
             raise SystemExit(f"retry kernel {why}")
     if "calb" in body:
         raise SystemExit("retry kernel carries a C. albicans remnant")
-    print(f"v140_retry_1: {len(runs)} isolates, resolved URLs, DeepVariant kept")
+    print(f"v140_retry_1: {len(runs)} isolates, SRA prefetch first, "
+          "ENA fallback, DeepVariant kept")
     print("  " + " ".join(runs))
     return 0
 
