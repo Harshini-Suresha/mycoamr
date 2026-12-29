@@ -32,9 +32,11 @@ their hard calls disagree at 6.3%, while the posterior matches the other
 caller at 98.9%. From 12 890 743 read-resolved heterozygous pairs the
 unresolved-phase *trans* asymptote measures 0.097, not the assumed 0.5, and
 substituting it cuts held-out error by 56% in six of six isolates. Seven
-pre-registered endpoints returned nulls, among them whether P(no wild-type
-copy) predicts minimum inhibitory concentration, which no released public
-cohort can currently test.
+pre-registered endpoints returned nulls, including the central prediction that
+P(no wild-type copy) predicts minimum inhibitory concentration: on the one
+public cohort carrying both retained heterozygosity and phenotype variance,
+119 *C. tropicalis* isolates powered to detect a one-doubling effect at 80%,
+no effect was found.
 
 ### Availability and implementation
 
@@ -580,19 +582,47 @@ absence: every interval is too wide to exclude anything of interest, which is
 the honest reading of underpowered nulls and is reported in place of a claim
 that the effect is absent.
 
-**The reason is not the model but the data, and it is structural.** Testing the
+**Such cohorts are rare, and that rarity is structural.** Testing the
 prediction requires a cohort with both retained heterozygosity and varying
-resistance phenotype, and in the public archive these are anticorrelated. Of
-two candidate cohorts, one has ten MIC doublings of phenotype variance and
-almost no heterozygosity (36 of 48 isolates have zero reference reads at the
-relevant sites, at 87-155x coverage); the other retains heterozygosity but has
-essentially no phenotype variance (100 of 101 isolates at a single MIC). A
-sweep of 6,536 whole-genome runs across four *Candida* species found no cohort
-satisfying both conditions. Isolates are sequenced either because they are
-resistant, by which point loss of heterozygosity has usually occurred, or as
-carriage surveys, which are phenotypically uniform. **The cohort that would test
-this prediction is not missing by accident; the sampling that produces public
-fungal genomes does not generate it.**
+resistance phenotype, and in the public archive these are largely
+anticorrelated. Of two early candidate cohorts, one has ten MIC doublings of
+phenotype variance and almost no heterozygosity (36 of 48 isolates have zero
+reference reads at the relevant sites, at 87-155x coverage); the other retains
+heterozygosity but has essentially no phenotype variance (100 of 101 isolates
+at a single MIC). Isolates are sequenced either because they are resistant, by
+which point loss of heterozygosity has usually occurred, or as carriage
+surveys, which are phenotypically uniform. A sweep of 6,536 whole-genome runs
+across four *Candida* species located only one cohort satisfying both
+conditions. **The sampling that produces public fungal genomes does not
+readily generate the cohort this prediction needs.**
+
+**That one cohort was then tested, and the prediction failed on it.** We do not
+offer the scarcity above as the reason this arm found nothing, because the Fan
+2023 global *C. tropicalis* cohort has the contrast the thesis is about. Its
+119 isolates split into 41 that have lost the wild-type copy at *ERG11*
+(P(no wild-type copy) > 0.95, at a median 100x with a median of **zero**
+reference reads) and 29 that retain it (P < 0.05, at a median 77x with a median
+of 36 reference reads, made of deeply read balanced heterozygotes such as
+30/23, 32/24 and 34/31), with 49 intermediate and only one isolate below 20x.
+The predictor's full range is therefore biological rather than an artefact of
+thin coverage, and it is crossed with eight MIC doublings of phenotype.
+
+**And the arm was adequately powered.** Under a protocol registered before the
+power script was written, resampling the real residuals of the registered null
+model and scoring each simulation with the arm's own Freedman-Lane test
+unmodified, this design reaches 80% power at an effect of **one MIC doubling**
+between an isolate certain to retain a wild-type copy and one certain to have
+none (power 0.035 at zero effect against a nominal 0.05, rising monotonically
+to 1.000 by 1.75 doublings). The observed +0.379 lies where the design has 19%
+power, and the bootstrap interval's upper limit of 1.011 agrees with that
+bound. **Effects of one doubling or more are therefore excluded at 80% power.
+Effects smaller than one doubling are not**, and we claim no more than that.
+
+Whether buffering matters clinically is largely the question of whether losing
+the last wild-type copy moves MIC by something of that order. On the one
+public cohort able to ask, it does not. We regard this as the most
+informative of the seven nulls precisely because it is not explained by the
+data being unavailable.
 
 **That evolution experiment now exists, and it returned a registered
 negative.** One of the two designs named above was run: 47 *C. albicans*
@@ -672,13 +702,26 @@ replaces; and that a parameter the field has assumed for phasing
 inferred. These do not depend on the clinical prediction holding.
 
 What is not established is that the quantity predicts resistance phenotype
-better than presence does. Seven registered endpoints returned nulls, and the
-analysis above locates the cause upstream of the model: no public cohort combines retained heterozygosity with phenotype variance —
-the large susceptibility surveys that do exist report no genomes (McTaggart
-*et al.* 2020; Alkhars *et al.* 2023) — because the sampling
-that generates public fungal genomes selects against their co-occurrence. We
-report this as a structural property of the archive rather than as bad luck,
-having tested it twice across four species and 6,536 runs.
+better than presence does. Seven registered endpoints returned nulls. For six
+of them the cause lies upstream of the model: cohorts combining retained
+heterozygosity with phenotype variance are scarce — the large susceptibility
+surveys that do exist report no genomes (McTaggart *et al.* 2020; Alkhars
+*et al.* 2023) — because the sampling that generates public fungal genomes
+selects against their co-occurrence. We report this as a structural property
+of the archive rather than as bad luck, having tested it twice across four
+species and 6,536 runs.
+
+**The seventh is not explained that way, and we do not explain it that way.**
+The Fan 2023 cohort does carry the contrast, with 41 isolates that have lost
+the wild-type copy at *ERG11* and 29 deeply read heterozygotes that retain it
+across eight MIC doublings, and the arm was powered to detect a one-doubling
+effect at 80%. No effect appeared. We therefore do not claim that the
+prediction is merely untested; on the one public cohort able to ask, an effect
+of the magnitude that would make buffering clinically actionable is excluded.
+Effects below one doubling remain possible and this design could not have
+resolved them. Readers should weigh the instrument on the measurement results
+above, which do not depend on this prediction holding, rather than on an
+expectation that it will hold once better cohorts appear.
 
 **Limitations.** Nothing here is validated experimentally. The premise —
 buffering — has been tested directly by others, by exactly the allele-replacement
