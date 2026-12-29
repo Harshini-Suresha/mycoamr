@@ -111,26 +111,57 @@ NEW_READS = '''    # --- reads, from NCBI SRA rather than EBI.
 '''
 
 
+# The tail hedge. Groups 1 and 2 carry 12 isolates each, which at the measured
+# 1.04 h per isolate costs about 12.5 h against a 12-hour session ceiling, so
+# their last isolates are expected to be cut off mid-run. A fifth CPU slot is
+# free and has no uncovered isolate to work on, so it pre-emptively carries the
+# tails. These accessions are DELIBERATE DUPLICATES of isolates already in
+# flight; data/validation/v138_tail_hedge.md fixes in advance that the parent
+# retry's result is authoritative and the hedge's copy is used only where the
+# parent produced none.
+HEDGE = {
+    4: ("SRR23915401 SRR23915425 SRR23915426 "
+        "SRR23915464 SRR23915467 SRR23915671"),
+}
+HEDGE_RULE = REPO / "data" / "validation" / "v138_tail_hedge.md"
+
+
 def main() -> int:
     if not RULE.exists():
         raise SystemExit(f"the retry rule must be registered first: {RULE}")
     nb_src = json.loads(TEMPLATE.read_text())
-    planned = sorted(" ".join(GROUPS.values()).split())
-    expected = sorted(
-        (REPO / "data" / "v138" / "missing_accessions.txt").read_text().split())
+    build = dict(GROUPS)
+    if "--hedge" in sys.argv:
+        if not HEDGE_RULE.exists():
+            raise SystemExit(f"the hedge rule must be registered first: {HEDGE_RULE}")
+        # A hedge may only duplicate isolates the cohort-covering groups already
+        # carry. It must never introduce an accession of its own, which would be
+        # a cohort change wearing a retry's clothes.
+        cover = set(" ".join(GROUPS.values()).split())
+        extra = sorted(set(" ".join(HEDGE.values()).split()) - cover)
+        if extra:
+            raise SystemExit(f"hedge carries accessions no group does: {extra}")
+        build = dict(HEDGE)
+    planned = sorted(set(" ".join(GROUPS.values()).split()))
+    expected = sorted(set(
+        (REPO / "data" / "v138" / "missing_accessions.txt").read_text().split()))
     if planned != expected:
         raise SystemExit(
             f"accession mismatch: {len(planned)} planned vs "
             f"{len(expected)} missing; refusing to build")
 
-    for n, runs in GROUPS.items():
+    for n, runs in build.items():
         nb = json.loads(json.dumps(nb_src))          # deep copy
         cells = nb["cells"]
 
         c1 = "".join(cells[1]["source"])
+        hedge = "--hedge" in sys.argv and n in HEDGE
         c1 = re.sub(r"^BATCH = 1.*$",
-                    f"BATCH = {n}  # v1.38 SRA retry {n} of 2, "
-                    f"see data/validation/v138_retry_rule.md",
+                    f"BATCH = {n}  # "
+                    + ("v1.38 tail hedge, see "
+                       "data/validation/v138_tail_hedge.md" if hedge else
+                       f"v1.38 SRA retry {n}, see "
+                       "data/validation/v138_retry_rule.md"),
                     c1, count=1, flags=re.M)
         c1 = re.sub(r"BATCHES = \{\n.*?\n\}",
                     f'BATCHES = {{\n    {n}: "{runs}",\n}}',
@@ -148,27 +179,45 @@ def main() -> int:
         # mate.
         cells[7]["source"] = c7.splitlines(keepends=True)
 
-        title = (
-            f"# mycoamr — v1.38 SRA retry {n} of 2: isolates ENA truncated\n"
-            "\n"
-            f"Attempt 2 of 2 for {len(runs.split())} of the 23 isolates that\n"
-            "eight COMPLETE v1.38 batches failed to download. Reads come from\n"
-            "NCBI SRA instead of EBI; nothing downstream of the fetch differs\n"
-            "from the batch kernels. Registered in\n"
-            "`data/validation/v138_retry_rule.md` before this notebook was\n"
-            "built.\n")
+        if hedge:
+            title = (
+                "# mycoamr — v1.38 tail hedge: the isolates the ceiling "
+                "is expected to cut\n"
+                "\n"
+                f"{len(runs.split())} isolates, the last three of each running\n"
+                "v1.38 SRA retry. Those retries carry 12 isolates each, which\n"
+                "at the measured 1.04 h per isolate costs about 12.5 h against\n"
+                "a 12-hour ceiling, so their tails are expected to be cut off\n"
+                "mid-run. These accessions are deliberate duplicates of\n"
+                "isolates already in flight. The parent retry's result is\n"
+                "authoritative; this kernel's copy is used only where the\n"
+                "parent produced none. Fixed in advance in\n"
+                "`data/validation/v138_tail_hedge.md`. Nothing downstream of\n"
+                "the fetch differs from the batch kernels.\n")
+        else:
+            title = (
+                f"# mycoamr — v1.38 SRA retry {n} of 2: isolates ENA truncated\n"
+                "\n"
+                f"Attempt 2 of 2 for {len(runs.split())} of the 23 isolates that\n"
+                "eight COMPLETE v1.38 batches failed to download. Reads come from\n"
+                "NCBI SRA instead of EBI; nothing downstream of the fetch differs\n"
+                "from the batch kernels. Registered in\n"
+                "`data/validation/v138_retry_rule.md` before this notebook was\n"
+                "built.\n")
         cells[0]["source"] = title.splitlines(keepends=True)
 
-        out = REPO / "kaggle" / f"v138_sra_retry_{n}"
+        stem = "v138_tail_hedge" if hedge else f"v138_sra_retry_{n}"
+        out = REPO / "kaggle" / stem
         out.mkdir(parents=True, exist_ok=True)
-        (out / f"v138_sra_retry_{n}.ipynb").write_text(
+        (out / f"{stem}.ipynb").write_text(
             json.dumps(nb, indent=1) + "\n")
 
         meta = json.loads(
             (TEMPLATE.parent / "kernel-metadata.json").read_text())
-        meta["id"] = f"harshinisuresha/mycoamr-v138-sra-retry-{n}"
-        meta["title"] = f"mycoamr v138 sra retry {n}"
-        meta["code_file"] = f"v138_sra_retry_{n}.ipynb"
+        slug = "mycoamr-v138-tail-hedge" if hedge else f"mycoamr-v138-sra-retry-{n}"
+        meta["id"] = f"harshinisuresha/{slug}"
+        meta["title"] = slug.replace("-", " ")
+        meta["code_file"] = f"{stem}.ipynb"
         # v1.38 calls with bwa/samtools/bcftools, all CPU tools, so the GPU
         # the batch template requested bought nothing and only charged the
         # 30-hour weekly quota -- which was exhausted, blocking every push
