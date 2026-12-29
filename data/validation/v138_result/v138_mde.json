@@ -1,0 +1,147 @@
+{
+  "alpha": 0.05,
+  "curve": [
+    {
+      "beta": 0.0,
+      "power": 0.035
+    },
+    {
+      "beta": 0.125,
+      "power": 0.0725
+    },
+    {
+      "beta": 0.25,
+      "power": 0.1325
+    },
+    {
+      "beta": 0.375,
+      "power": 0.19
+    },
+    {
+      "beta": 0.5,
+      "power": 0.3375
+    },
+    {
+      "beta": 0.625,
+      "power": 0.465
+    },
+    {
+      "beta": 0.75,
+      "power": 0.6225
+    },
+    {
+      "beta": 0.875,
+      "power": 0.7475
+    },
+    {
+      "beta": 1.0,
+      "power": 0.825
+    },
+    {
+      "beta": 1.125,
+      "power": 0.895
+    },
+    {
+      "beta": 1.25,
+      "power": 0.9475
+    },
+    {
+      "beta": 1.375,
+      "power": 0.98
+    },
+    {
+      "beta": 1.5,
+      "power": 0.99
+    },
+    {
+      "beta": 1.625,
+      "power": 0.9975
+    },
+    {
+      "beta": 1.75,
+      "power": 1.0
+    },
+    {
+      "beta": 1.875,
+      "power": 1.0
+    },
+    {
+      "beta": 2.0,
+      "power": 1.0
+    },
+    {
+      "beta": 2.125,
+      "power": 1.0
+    },
+    {
+      "beta": 2.25,
+      "power": 1.0
+    },
+    {
+      "beta": 2.375,
+      "power": 1.0
+    },
+    {
+      "beta": 2.5,
+      "power": 1.0
+    },
+    {
+      "beta": 2.625,
+      "power": 1.0
+    },
+    {
+      "beta": 2.75,
+      "power": 1.0
+    },
+    {
+      "beta": 2.875,
+      "power": 1.0
+    },
+    {
+      "beta": 3.0,
+      "power": 1.0
+    },
+    {
+      "beta": 3.125,
+      "power": 1.0
+    },
+    {
+      "beta": 3.25,
+      "power": 1.0
+    },
+    {
+      "beta": 3.375,
+      "power": 1.0
+    },
+    {
+      "beta": 3.5,
+      "power": 1.0
+    },
+    {
+      "beta": 3.625,
+      "power": 1.0
+    },
+    {
+      "beta": 3.75,
+      "power": 1.0
+    },
+    {
+      "beta": 3.875,
+      "power": 1.0
+    },
+    {
+      "beta": 4.0,
+      "power": 1.0
+    }
+  ],
+  "label": "v138",
+  "mde80": 1.0,
+  "n": 119,
+  "outcome_doublings": 8.0,
+  "permutations": 2000,
+  "power_target": 0.8,
+  "predictor_range": 1.0,
+  "predictor_sd": 0.417661,
+  "seed": 20261229,
+  "simulations": 400
+}
