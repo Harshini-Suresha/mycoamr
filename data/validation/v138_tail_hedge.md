@@ -83,3 +83,37 @@ All six of this hedge's isolates were produced by their parent retries, so
 under the rule fixed before it was built, **all six hedge copies are discarded
 unread and none enters the cohort.** The hedge changed nothing about the
 result, which is the outcome the rule was written to guarantee.
+
+## The hedge finished, and it bought one thing after all (2026-12-29)
+
+`v138-tail-hedge` completed and produced all six of its isolates. All six
+parents had already produced calls, so under the rule fixed before this
+kernel was built **none of its output enters the cohort**; v1.38 remains the
+119 files recorded above. Its output was pulled outside the cohort tree, to a
+scratch directory, so it cannot be picked up by the flat-directory assembly
+the scorer reads.
+
+The rule also requires that a disagreement between the two copies be reported
+rather than resolved silently. There is none:
+
+| isolate | parent records | hedge records | content |
+|---|---|---|---|
+| `SRR23915401` | 87,454 | 87,454 | **identical** |
+| `SRR23915425` | 92,912 | 92,912 | **identical** |
+| `SRR23915426` | 89,861 | 89,861 | **identical** |
+| `SRR23915464` | 95,668 | 95,668 | **identical** |
+| `SRR23915467` | 92,997 | 92,997 | **identical** |
+| `SRR23915671` | 94,965 | 94,965 | **identical** |
+
+md5 of the data records, parent against hedge, agrees in all six.
+
+**Six of six isolates reproduced byte-for-byte in a separate Kaggle session,
+fetched independently from NCBI SRA, aligned and called from scratch.** That
+is an unplanned but real reproducibility demonstration for the v1.38 calling
+path: same reads from the archive, same pipeline, same bytes out, on
+different machines at different times.
+
+It does not rescue the decision to build the hedge -- that rested on a
+per-isolate cost which was wrong by 2.4x, as recorded above -- and it changes
+no result. It is reported because it is evidence worth having, not because it
+justifies the kernel after the fact.
