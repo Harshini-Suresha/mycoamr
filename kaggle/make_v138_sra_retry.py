@@ -169,6 +169,11 @@ def main() -> int:
         meta["id"] = f"harshinisuresha/mycoamr-v138-sra-retry-{n}"
         meta["title"] = f"mycoamr v138 sra retry {n}"
         meta["code_file"] = f"v138_sra_retry_{n}.ipynb"
+        # v1.38 calls with bwa/samtools/bcftools, all CPU tools, so the GPU
+        # the batch template requested bought nothing and only charged the
+        # 30-hour weekly quota -- which was exhausted, blocking every push
+        # with "Maximum weekly GPU quota of 30.00 hours reached".
+        meta["enable_gpu"] = False
         (out / "kernel-metadata.json").write_text(
             json.dumps(meta, indent=2) + "\n")
 

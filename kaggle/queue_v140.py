@@ -33,6 +33,9 @@ WAVE = [(f"kaggle/deepvariant_v140_{n}",
 WAVE += [(f"kaggle/v138_sra_retry_{n}",
           f"harshinisuresha/mycoamr-v138-sra-retry-{n}")
          for n in (1, 2, 3)]
+# v1.40's transport retry, per data/validation/transport_retry_policy.md.
+WAVE += [("kaggle/v140_retry_1",
+          "harshinisuresha/mycoamr-v140-retry-1")]
 POLL = 600
 
 
@@ -65,7 +68,12 @@ def main() -> int:
             time.sleep(30)
             continue
         # A cap rejection is a wait, not a failure: the slot will free.
-        if "Maximum" in blob or "concurrent" in blob.lower():
+        # "Maximum" alone is not a slot cap: the weekly GPU quota uses the same
+        # word, and reporting it as "slots full" hid a GPU-quota block for
+        # hours on 2026-12-29 while four kernels sat unpushed.
+        if "quota" in blob.lower():
+            log(f"BLOCKED, not a slot cap: {blob.strip()[:120]}")
+        elif "Maximum" in blob or "concurrent" in blob.lower():
             log(f"slots full; {len(pending)} left")
         else:
             log(f"unexpected: {blob.strip()[:150]}")
