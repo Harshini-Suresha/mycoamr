@@ -135,9 +135,16 @@ def _ad(fmt: str, sample: str) -> tuple[int, int] | None:
 
 
 def p_no_wt(ref_depth: int, alt_depth: int) -> float:
-    """The package's published path, so this is what a library user would get."""
+    """The package's published path, so this is what a library user would get.
+
+    `p_no_wild_type_copy` returns a `BufferingEstimate`, not a number; the
+    headline metric is its `.probability` field. The first real-data run of
+    this script died here on `float(BufferingEstimate)`, because the self-test
+    injects `p_no_wt` values directly and so never called this function. The
+    self-test now covers it.
+    """
     posterior = posterior_from_counts(ref_depth, alt_depth)
-    return float(p_no_wild_type_copy(posterior))
+    return float(p_no_wild_type_copy(posterior).probability)
 
 
 # ------------------------------------------------------------- statistics
@@ -383,6 +390,24 @@ def self_test() -> int:
     mark = "ok " if got["verdict"] == "NOT EVALUABLE" else "FAIL"
     ok = ok and got["verdict"] == "NOT EVALUABLE"
     print(f"  {mark} all homozygous, v1.24's fate  -> {got['verdict']} ({got.get('reason')})")
+
+    # The package call itself. The statistics cases above inject p_no_wt
+    # values directly, so without this the real-data path is untested and a
+    # change in what `p_no_wild_type_copy` returns passes the self-test and
+    # then crashes on the cohort -- which is exactly what happened on the
+    # first real run.
+    try:
+        clean = p_no_wt(0, 40)          # no reference reads at all
+        mixed = p_no_wt(20, 20)         # balanced heterozygote
+        wt = p_no_wt(40, 0)             # no alternate reads
+        plumbing = (isinstance(clean, float) and isinstance(mixed, float)
+                    and clean > mixed > wt and wt >= 0.0 and clean <= 1.0)
+        detail = f"hom-alt {clean:.3f} > het {mixed:.3e} > hom-ref {wt:.3e}"
+    except Exception as exc:
+        plumbing, detail = False, f"{type(exc).__name__}: {exc}"
+    print(f"  {'ok ' if plumbing else 'FAIL'} p_no_wild_type_copy plumbing  "
+          f"-> {detail}")
+    ok = ok and plumbing
 
     a = score(_synthetic("dosage", 60, 11), 2000, 2000)
     b = score(_synthetic("dosage", 60, 11), 2000, 2000)

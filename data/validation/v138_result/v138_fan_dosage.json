@@ -1,0 +1,44 @@
+{
+  "contradicts_buffering": false,
+  "direction": "none",
+  "failures": [],
+  "n_called": 119,
+  "n_registered": 119,
+  "primary": {
+    "beta_p_no_wt": 0.3787327272463355,
+    "ci95": [
+      -0.26645054015104463,
+      1.0109089529777529
+    ],
+    "condition_aic": false,
+    "condition_ci": false,
+    "condition_p": false,
+    "contradicts_buffering": false,
+    "delta_aic": 0.7863442725723928,
+    "direction": "none",
+    "f_obs": 1.1686108668942612,
+    "freedman_lane_p": 0.28177182281771823,
+    "n": 119,
+    "verdict": "NEGATIVE"
+  },
+  "seed": 20261228,
+  "sensitivity_agrees": true,
+  "sensitivity_excluding_censored": {
+    "beta_p_no_wt": 0.2322308229075954,
+    "ci95": [
+      -0.4183381537801503,
+      0.8710430100726642
+    ],
+    "condition_aic": false,
+    "condition_ci": false,
+    "condition_p": false,
+    "contradicts_buffering": false,
+    "delta_aic": 1.5892184313892557,
+    "direction": "none",
+    "f_obs": 0.3930046488187027,
+    "freedman_lane_p": 0.5309469053094691,
+    "n": 111,
+    "verdict": "NEGATIVE"
+  },
+  "verdict": "NEGATIVE"
+}
