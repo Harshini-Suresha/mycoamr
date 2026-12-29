@@ -220,3 +220,4 @@ data/v140/calling/**/*.vcf.gz
 data/v140/calling/**/*.vcf.gz.tbi
 data/v140/calling/**/*.log
 data/v140/calling/**/ref/
+data/v140/isolates.json
