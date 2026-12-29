@@ -62,3 +62,31 @@ every other v1.40 batch; the cohort stays at the pinned 28; no isolate whose
 calls have already been seen is re-run; no threshold moves. The AF-rule
 constants and the floor of 24 scorable isolates are untouched. Governed also
 by `data/validation/transport_retry_policy.md`.
+
+## Amendment: extending the hedge to retry 1's whole payload (2026-12-29)
+
+Registered **before the second hedge kernel was built**.
+
+`v140-retry-2` returned 3 of 3 with no failure, putting v1.40 at **23 of 28**
+— one short of the registered floor of 24 scorable isolates. Every one of the
+five still outstanding sits in `v140-retry-1`, so a single kernel failing now
+takes the endpoint below its floor and makes it NOT EVALUABLE.
+
+Two of those five are already hedged above. This amendment adds a second
+hedge carrying the other three, `SRR23915232` `SRR23915244` `SRR23915258`,
+in the slot `v140-retry-2` has just freed. Together the two hedges then cover
+retry 1's entire payload, so v1.40 reaches 28 even if retry 1 produces
+nothing at all.
+
+These three are retry 1's *first* three in run order and so are the least
+likely to be cut by the ceiling. The justification here is therefore not the
+ceiling but single-point-of-failure: v1.40 has already lost isolates in
+batches 4, 5 and 7, three of its seven batches, so a kernel returning less
+than its full payload is this endpoint's normal case rather than its worst
+case. Three isolates cost about 6.7 h plus setup.
+
+**The rule is unchanged and still fixed in advance: `v140-retry-1` is
+authoritative in every case, and a hedge copy is used only for an isolate
+retry 1 did not produce.** No threshold moves — the floor of 24, the AF-rule
+constants and the pinned 28 are untouched, and this changes only how many
+kernels are trying, not what counts as a result.

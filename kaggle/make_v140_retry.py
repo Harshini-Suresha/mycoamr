@@ -32,19 +32,29 @@ META = REPO / "kaggle" / "deepvariant_v140_1" / "kernel-metadata.json"
 # data/validation/v140_tail_hedge.md fixes in advance that the parent wave's
 # result is authoritative and the hedge's copy counts only where the parent
 # produced none. A hedge may never introduce an accession of its own.
-HEDGE_RUNS = ["SRR23915261", "SRR23915264"]
+# Hedge "h" carries retry 1's tail, the isolates the ceiling may cut. Hedge
+# "h2" carries the rest of retry 1's payload: with v1.40 at 23 of 28 and a
+# registered floor of 24, retry 1 is a single point of failure for the whole
+# endpoint, and v1.40 has already lost isolates in three of its seven batches.
+HEDGE_SETS = {
+    "h": ["SRR23915261", "SRR23915264"],
+    "h2": ["SRR23915232", "SRR23915244", "SRR23915258"],
+}
 HEDGE_PARENT = "1"
 
 WAVE = sys.argv[1] if len(sys.argv) > 1 else "1"
-IS_HEDGE = WAVE == "h"
+IS_HEDGE = WAVE in HEDGE_SETS
+HEDGE_RUNS = HEDGE_SETS.get(WAVE, [])
 URLS = (REPO / "data" / "v140" /
-        ("retry_urls.tsv" if WAVE in ("1", "h") else f"retry_urls_{WAVE}.tsv"))
+        ("retry_urls.tsv" if WAVE == "1" or WAVE in HEDGE_SETS
+         else f"retry_urls_{WAVE}.tsv"))
 POLICY = REPO / "data" / "validation" / "transport_retry_policy.md"
 SRC = REPO / "kaggle" / "v140_retry_src"
-OUT = REPO / "kaggle" / ("v140_tail_hedge" if IS_HEDGE
+_SUFFIX = "" if WAVE == "h" else f"_{WAVE}"
+OUT = REPO / "kaggle" / (f"v140_tail_hedge{_SUFFIX}" if IS_HEDGE
                          else f"v140_retry_{WAVE}")
-SLUG = ("harshinisuresha/mycoamr-v140-tail-hedge" if IS_HEDGE
-        else f"harshinisuresha/mycoamr-v140-retry-{WAVE}")
+SLUG = ((f"harshinisuresha/mycoamr-v140-tail-hedge{_SUFFIX.replace('_', '-')}")
+        if IS_HEDGE else f"harshinisuresha/mycoamr-v140-retry-{WAVE}")
 HEDGE_RULE = REPO / "data" / "validation" / "v140_tail_hedge.md"
 
 
@@ -170,7 +180,7 @@ def main() -> int:
     (OUT / "deepvariant.ipynb").write_text(json.dumps(nb, indent=1) + "\n")
     meta = json.loads(META.read_text())
     meta["id"] = SLUG
-    meta["title"] = ("mycoamr v140 tail hedge" if IS_HEDGE
+    meta["title"] = (("mycoamr " + OUT.name.replace("_", " ")) if IS_HEDGE
                      else f"mycoamr v140 retry {WAVE}")
     meta["code_file"] = "deepvariant.ipynb"
     (OUT / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
