@@ -31,7 +31,7 @@ caller is 0.003-0.011. Across 81 811 sites called by two independent callers
 their hard calls disagree at 6.3%, while the posterior matches the other
 caller at 98.9%. From 12 890 743 read-resolved heterozygous pairs the
 unresolved-phase *trans* asymptote measures 0.097, not the assumed 0.5, and
-substituting it cuts held-out error by 56% in six of six isolates. Five
+substituting it cuts held-out error by 56% in six of six isolates. Seven
 pre-registered endpoints returned nulls, among them whether P(no wild-type
 copy) predicts minimum inhibitory concentration, which no released public
 cohort can currently test.
@@ -550,9 +550,20 @@ The central prediction — that P(no wild-type copy) predicts minimum inhibitory
 concentration better than the binary rule — was registered with its threshold
 and its primary comparison fixed in advance, and tested. **It returned a null.**
 
-So did four further registered endpoints: a serial-isolate architecture test, a
+So did five further registered endpoints: a serial-isolate architecture test, a
 telomere-proximal analysis in a second species, a cross-sectional replication in
-*C. tropicalis*, and a severity-weighted dosage arm. A sixth, v1.28, asked
+*C. tropicalis*, a severity-weighted dosage arm, and allele dosage at *ERG11*
+across the 119-isolate Fan 2023 global *C. tropicalis* cohort. That last arm
+called all 119 registered isolates with no download failure and cleared every
+not-evaluable floor, so it is an evaluable null rather than an underpowered
+one: beta +0.379 for P(no wild-type copy) with a bootstrap interval of
+[-0.266, +1.011], Freedman-Lane *P* = 0.282 and Delta-AIC +0.786, against
+registered requirements of an interval excluding zero, *P* < 0.05 and
+Delta-AIC <= -2.0. None was met. The point estimate is nominally in the
+direction buffering predicts, but the interval crosses zero and the
+direction field is `none`; reading the sign as weak support is what the
+registered rule exists to prevent. Excluding censored MICs rather than
+entering them at their boundary agrees (n = 111, *P* = 0.531). A sixth, v1.28, asked
 whether a protein language model predicts *ERG11* resistance across 3,263
 labelled substitutions and returned something sharper than a null. ESM-2 650M
 scored AUROC 0.6108 and average precision 0.2675 against a no-skill floor of
@@ -563,7 +574,7 @@ endpoint is uninformative about the model rather than evidence against it, and
 the position baseline is reported because it is the more useful finding. Each was registered before
 its data were inspected, each threshold was left where it was set, and each is
 reported with the plan hash under which it ran (Supplementary Section S7).
-**Five registered endpoints returned nulls and none was rewritten after the
+**Seven registered endpoints returned nulls and none was rewritten after the
 fact.** Equivalence testing on five arms supports neither an effect nor its
 absence: every interval is too wide to exclude anything of interest, which is
 the honest reading of underpowered nulls and is reported in place of a claim
@@ -661,7 +672,7 @@ replaces; and that a parameter the field has assumed for phasing
 inferred. These do not depend on the clinical prediction holding.
 
 What is not established is that the quantity predicts resistance phenotype
-better than presence does. Five registered endpoints returned nulls, and the
+better than presence does. Seven registered endpoints returned nulls, and the
 analysis above locates the cause upstream of the model: no public cohort combines retained heterozygosity with phenotype variance —
 the large susceptibility surveys that do exist report no genomes (McTaggart
 *et al.* 2020; Alkhars *et al.* 2023) — because the sampling
