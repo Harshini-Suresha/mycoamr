@@ -81,3 +81,70 @@ Nothing else changes. SRR23915671 is an accession the pre-registered cohort
 file already fixes, it was never called, and it is still attempt 2 of 2 for
 that isolate. Batch 9 is still running; if it leaves a shortfall it is
 governed by the same clause.
+
+## Amendment, 2026-12-29 01:36Z: batch 9 was cancelled, adding six accessions
+
+Registered **before the batch 9 retry kernel is built or run**, and before any
+call from these six isolates has been seen.
+
+Batch 9's status is `CANCEL_ACKNOWLEDGED`: it was cancelled, not completed. Its
+log ends at **41,144 seconds, 11.42 hours**, against Kaggle's 12-hour
+per-session ceiling, having reached `[11/12]`. It was killed by the clock.
+
+**A correction to what was first concluded.** Batch 9 was initially recorded as
+contributing nothing, because `data/v138/calling/batch_9` had never been
+pulled; the status was read instead of the output. The kernel had in fact
+produced **6 of its 12 isolates** before it died:
+
+    SRR23915568 SRR23915580 SRR23915604 SRR23915615 SRR23915616 SRR23915620
+
+These are now pulled and gzip-tested, and v1.38 stands at **89 of 119**, not
+the 83 previously reported. This is the same mistake the rule above already
+warns about -- *"A Kaggle kernel reporting COMPLETE means the notebook
+finished, not that it produced what it was asked for"* -- in its mirror image:
+a kernel that did not report COMPLETE still produced usable output.
+
+The cause of the shortfall is the one already on record. The log carries
+`curl: (7) Failed to connect to ftp.sra.ebi.ac.uk` three times in succession
+and `curl: (18) transfer closed with 98905685 bytes remaining to read`, eight
+instances of exit 18 in all, ending in
+
+    RuntimeError: could not fetch a valid
+    https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/024/SRR23915624/SRR23915624_2.fastq.gz
+
+So the time was spent on ENA retries, and the ceiling was reached because of
+them. The failure is transport, upstream of calling, exactly as for the 23.
+
+### The six accessions
+
+SRR23915582 SRR23915592 SRR23915594 SRR23915624 SRR23915627 SRR23915631
+
+They are derived, not transcribed: the `resolved_run` column of
+`data/fan2023/v138_cohort_resolved.tsv` less what is in hand, less the 24
+already in the retry list. 89 + 24 + 6 = 119.
+
+### Why this is attempt 2, not a third
+
+The rule above anticipated this case in terms: *"Batches 9 and 10 are still
+running and are not part of this retry; any shortfall they leave is governed
+by this same rule and gets no third attempt."* These six have had one attempt,
+the cancelled batch 9. This is their second and last. Whatever it does not
+recover is reported as a failure with its reason and is not replaced.
+
+They go in a **third retry kernel of their own** rather than being folded into
+the two already built. Those carry 12 isolates each and are not yet pushed, so
+folding six in would mean 15 apiece -- and batch 9 has just demonstrated that
+12 isolates plus ENA retries can exceed the 12-hour ceiling. Splitting is a
+scheduling decision with no bearing on any number.
+
+The fetch uses the pinned NCBI SRA toolkit, as the other two retry kernels do,
+for the reason already registered: ENA and SRA serve the same submitted reads,
+so this is a mirror and not a different dataset.
+
+### Unchanged
+
+The 89 isolates in hand are untouched and will not be recalled. No
+downsampling, no relaxed filter, no substituted or added isolate. The six
+recovered from batch 9 are kept as they are; they were called by the
+registered pipeline before the kernel was cancelled, and a cancellation does
+not invalidate calls already written.

@@ -32,7 +32,7 @@ WAVE = [(f"kaggle/deepvariant_v140_{n}",
         for n in range(1, 8) if n not in COLAB_KERNELS]
 WAVE += [(f"kaggle/v138_sra_retry_{n}",
           f"harshinisuresha/mycoamr-v138-sra-retry-{n}")
-         for n in (1, 2)]
+         for n in (1, 2, 3)]
 POLL = 600
 
 

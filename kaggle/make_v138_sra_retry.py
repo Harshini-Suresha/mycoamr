@@ -44,6 +44,11 @@ GROUPS = {
     2: ("SRR23915427 SRR23915435 SRR23915439 SRR23915440 SRR23915444 "
         "SRR23915445 SRR23915447 SRR23915454 SRR23915458 SRR23915464 "
         "SRR23915467 SRR23915671"),
+    # Added 2026-12-29 by the batch 9 cancellation amendment. Kept apart from
+    # groups 1 and 2 rather than folded in: batch 9 showed 12 isolates plus ENA
+    # retries can exceed the 12-hour ceiling.
+    3: ("SRR23915582 SRR23915592 SRR23915594 SRR23915624 SRR23915627 "
+        "SRR23915631"),
 }
 
 # sra-tools is not reliably current in Ubuntu's archive, so the toolkit comes
