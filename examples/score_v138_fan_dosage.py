@@ -479,6 +479,17 @@ def main() -> int:
     result["seed"] = SEED
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    # The per-isolate rows the verdict was computed from, written so that a
+    # power analysis can reuse the real design rather than a reconstruction of
+    # it. Emitting them cannot change `result`, which is already computed.
+    if rows:
+        fields = list(rows[0])
+        with (args.out_dir / "v138_rows.tsv").open("w", encoding="utf-8",
+                                                   newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields, delimiter="\t")
+            w.writeheader()
+            for r in sorted(rows, key=lambda r: str(r["run"])):
+                w.writerow(r)
     (args.out_dir / "v138_fan_dosage.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
