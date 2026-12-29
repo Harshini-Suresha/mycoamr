@@ -39,14 +39,32 @@ def pinned_accessions() -> list[str]:
     return accs
 
 
+def pick_orthogonal(acc: str) -> Path | None:
+    """The call for `acc`, with the parent retry authoritative over a hedge.
+
+    data/validation/v140_tail_hedge.md fixes that a hedge's copy is used only
+    for an isolate its parent retry did not produce. Both can now exist on
+    disk, so the choice is made here explicitly rather than left to the
+    alphabetical order of directory names, under which `retry_1` happens to
+    sort before `tail_hedge` and the rule would hold only by accident.
+    """
+    found = sorted(ORTH.rglob(f"{acc}.deepvariant.vcf.gz"))
+    if not found:
+        return None
+    parents = [f for f in found if "hedge" not in f.parent.name]
+    return parents[0] if parents else found[0]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "data" / "v140" / "isolates.json"))
     args = ap.parse_args()
 
-    rows, missing_orth, missing_prim = [], [], []
+    rows, missing_orth, missing_prim, from_hedge = [], [], [], []
     for acc in pinned_accessions():
-        o = next(iter(sorted(ORTH.rglob(f"{acc}.deepvariant.vcf.gz"))), None)
+        o = pick_orthogonal(acc)
+        if o is not None and "hedge" in o.parent.name:
+            from_hedge.append(acc)
         p = next(iter(sorted(PRIM.rglob(f"{acc}.csq.vcf.gz"))), None)
         if o is None:
             missing_orth.append(acc)
@@ -58,6 +76,9 @@ def main() -> int:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"isolates": rows}, indent=2) + "\n")
+    if from_hedge:
+        print(f"  {len(from_hedge)} call(s) taken from a hedge because the "
+              f"parent retry has not produced them: {' '.join(from_hedge)}")
     print(f"{len(rows)} of 28 isolates paired -> {out}")
     if missing_orth:
         print(f"  no DeepVariant call ({len(missing_orth)}): {' '.join(missing_orth)}")

@@ -90,3 +90,30 @@ authoritative in every case, and a hedge copy is used only for an isolate
 retry 1 did not produce.** No threshold moves — the floor of 24, the AF-rule
 constants and the pinned 28 are untouched, and this changes only how many
 kernels are trying, not what counts as a result.
+
+## The hedge delivered, and v1.40 cleared its floor (2026-12-29)
+
+`v140-tail-hedge` completed with both isolates called, 108,263 and 107,658
+records, no failures. `v140-retry-1` had not reached them, so under the rule
+fixed above these two copies are the ones in use **for now**, and v1.40 stands
+at **25 of 28 — above the registered floor of 24.** The endpoint is evaluable.
+
+| | |
+|---|---|
+| from a parent batch or retry | 23 |
+| from `tail_hedge`, parent still running | `SRR23915261` `SRR23915264` |
+| still outstanding | `SRR23915232` `SRR23915244` `SRR23915258` |
+
+**Both copies can now exist on disk, so the rule needed enforcing in code
+rather than in prose.** `examples/make_v140_isolates.py` selected the
+alphabetically first match, under which `retry_1` happens to sort before
+`tail_hedge` and the parent would have won by accident of naming. It now
+chooses explicitly: any directory whose name does not contain `hedge` is
+preferred, and a hedge copy is used only when no parent copy exists. The
+script reports which isolates came from a hedge on every run, so this cannot
+become invisible.
+
+If `retry-1` later produces `SRR23915261` or `SRR23915264`, its calls replace
+these without any decision being taken, which is what the rule was for. The
+two copies are not compared first and the better-looking one is not chosen;
+the parent simply wins.
