@@ -27,11 +27,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 TEMPLATE = REPO / "kaggle" / "deepvariant_v140_1" / "deepvariant.ipynb"
 META = REPO / "kaggle" / "deepvariant_v140_1" / "kernel-metadata.json"
-URLS = REPO / "data" / "v140" / "retry_urls.tsv"
+WAVE = sys.argv[1] if len(sys.argv) > 1 else "1"
+URLS = (REPO / "data" / "v140" /
+        ("retry_urls.tsv" if WAVE == "1" else f"retry_urls_{WAVE}.tsv"))
 POLICY = REPO / "data" / "validation" / "transport_retry_policy.md"
 SRC = REPO / "kaggle" / "v140_retry_src"
-OUT = REPO / "kaggle" / "v140_retry_1"
-SLUG = "harshinisuresha/mycoamr-v140-retry-1"
+OUT = REPO / "kaggle" / f"v140_retry_{WAVE}"
+SLUG = f"harshinisuresha/mycoamr-v140-retry-{WAVE}"
 
 
 def load_urls() -> dict[str, list[tuple[str, str]]]:
@@ -62,8 +64,18 @@ def main() -> int:
     pinned = re.findall(r"SRR\d+", blk)
     have = {p.name.split(".")[0]
             for p in (REPO / "data" / "v140" / "calling").rglob("*.deepvariant.vcf.gz")}
-    running = set(pinned[24:])          # batch 7, still in flight
-    want = sorted(a for a in pinned if a not in have and a not in running)
+    # Accessions covered by the OTHER retry waves are already in flight or
+    # pulled, so they are not this wave's job. Wave 1 additionally excluded
+    # batch 7, which was still running when it was built; batch 7 has since
+    # finished and contributed SRR23915302, so `have` now covers it.
+    elsewhere: set[str] = set()
+    for other in (REPO / "data" / "v140").glob("retry_urls*.tsv"):
+        if other == URLS:
+            continue
+        with other.open() as fh:
+            elsewhere |= {row["run_accession"].strip()
+                          for row in csv.DictReader(fh, delimiter="\t")}
+    want = sorted(a for a in pinned if a not in have and a not in elsewhere)
     if runs != want:
         raise SystemExit(f"accession mismatch: kernel has {runs}, missing is {want}")
 
@@ -125,7 +137,7 @@ def main() -> int:
     (OUT / "deepvariant.ipynb").write_text(json.dumps(nb, indent=1) + "\n")
     meta = json.loads(META.read_text())
     meta["id"] = SLUG
-    meta["title"] = "mycoamr v140 retry 1"
+    meta["title"] = f"mycoamr v140 retry {WAVE}"
     meta["code_file"] = "deepvariant.ipynb"
     (OUT / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
 
@@ -144,7 +156,7 @@ def main() -> int:
             raise SystemExit(f"retry kernel {why}")
     if "calb" in body:
         raise SystemExit("retry kernel carries a C. albicans remnant")
-    print(f"v140_retry_1: {len(runs)} isolates, SRA prefetch first, "
+    print(f"v140_retry_{WAVE}: {len(runs)} isolates, SRA prefetch first, "
           "ENA fallback, DeepVariant kept")
     print("  " + " ".join(runs))
     return 0

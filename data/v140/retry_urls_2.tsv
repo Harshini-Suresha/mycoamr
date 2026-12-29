@@ -1,0 +1,4 @@
+run_accession	fastq_ftp	fastq_md5	fastq_bytes
+SRR23915299	ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/099/SRR23915299/SRR23915299_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/099/SRR23915299/SRR23915299_2.fastq.gz	e89055a9f3b089ad861b3cc9b5e0e0fc;ab7c45f953f71ed89baa699b96cd5fb0	585745191;626710019
+SRR23915305	ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/005/SRR23915305/SRR23915305_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/005/SRR23915305/SRR23915305_2.fastq.gz	e10e5eeeb99a0e360b5d50c58f41fd2c;d3e98f4723b431d2f0c883c36e27a9ca	517098390;533148743
+SRR23915307	ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/007/SRR23915307/SRR23915307_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/007/SRR23915307/SRR23915307_2.fastq.gz	c492800e41b3e5f1e56b8417fb5f0080;86b8e3d9b1aab3b779d99739d60e1cdd	505197588;526737281

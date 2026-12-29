@@ -80,3 +80,31 @@ missing data, and batch 4's `curl rc=18` was a truncated transfer.
 Because the API lookup is itself the step that failed, the v1.40 retry kernel
 carries the resolved URLs and md5 checksums directly instead of asking the API
 again, and verifies each download against its checksum.
+
+## Wave 2 (2026-12-29 16:30Z)
+
+v1.40 batch 7 finished `COMPLETE` having called 1 of its 4 isolates. The
+other three failed at the same step as batch 5:
+
+```
+SRR23915299	RuntimeError: no FASTQ URLs for SRR23915299
+SRR23915305	RuntimeError: no FASTQ URLs for SRR23915305
+SRR23915307	RuntimeError: no FASTQ URLs for SRR23915307
+```
+
+Queried locally the same hour, the ENA portal API returns two paired FASTQs
+with md5 checksums for each of the three. The reads were never missing; the
+API lookup inside the Kaggle session was. That is a transport failure, so this
+policy's unlimited retries apply, and `kaggle/v140_retry_2` carries the three
+with URLs resolved locally (`data/v140/retry_urls_2.tsv`) and NCBI SRA
+`prefetch` ahead of the ENA fallback.
+
+Nothing else changes. Same reference, aligner, DeepVariant build and model;
+no threshold moves; `SRR23915302`, whose calls batch 7 did produce, is not
+re-run.
+
+`kaggle/make_v140_retry.py` now takes the wave number as its argument and
+derives each wave's accessions from the pinned 28 minus those already called
+minus those carried by the other waves, so two retry kernels cannot claim the
+same isolate. Rebuilding wave 1 after the change produced a byte-identical
+kernel, confirming the generalisation did not disturb the kernel now running.
