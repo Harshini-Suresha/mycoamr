@@ -60,7 +60,9 @@ homologue, as allele-replacement experiments show directly. No annotation tool
 reports whether any wild-type copy remains; the parameters needed to compute it
 are assumed rather than measured; and the magnitude of the effect on resistance
 phenotype has never been quantified, in either direction.\\
-\textbf{Results:} mycoamr computes P(no wild-type copy) from read counts with calibrated
+\textbf{Results:} This is a measurement and instrument paper: it establishes
+the parameters and the estimator, and does not establish phenotypic
+prediction. mycoamr computes P(no wild-type copy) from read counts with calibrated
 uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
 loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12\,890\,743 read-resolved heterozygous pairs the
@@ -156,12 +158,31 @@ Supplementary Section S10 and retains none of the quantities this paper needs;
 the platform is a curated catalogue rather than a caller, so it is cited here
 as context and not scored there.
 
-We set out to establish whether P(no wild-type copy) can be measured from
-routine short-read data with stated uncertainty, and whether that measurement
-improves prediction of azole resistance. \textbf{The first aim was achieved and
-the second was not}, and we report both. The software, the
-pre-registrations, the failed endpoints and the reasons they failed are
-released together.
+\textbf{What this paper establishes, and what it does not.} This is a
+measurement and instrument paper. Its contribution is that two parameters
+published practice assumes are measured here instead, that one of them is
+wrong by a wide margin and wrong in a direction that matters, and that the
+quantity those parameters feed is computed with calibrated uncertainty and
+validated against haplotype-resolved assemblies at 99.87\% on 312\,655 pairs.
+
+\textbf{It does not establish that P(no wild-type copy) predicts azole
+resistance.} We set out to test that too, and it is the one claim the data
+refuse: on the single public cohort powered to ask, any effect lies below
+1.125 MIC doublings. We state this here rather than at the end because it
+bounds how the rest should be read. A reader looking for a tool validated
+against phenotype should stop at that bound; a reader asking whether a
+parameter the field assumes is defensible will find it is not.
+
+The two are separable, and keeping them separate is the point. Whether a
+heterozygous resistance allele is buffered is established independently by
+allele-replacement experiments; what has never been available is a way to
+compute how much wild-type remains, from data clinical laboratories already
+generate, with an interval on the answer. That instrument is useful whether or
+not it also turns out to predict MIC, in the way a calibrated assay is useful
+before its clinical correlates are known --- and it is a precondition for ever
+testing the phenotypic question properly, which no public cohort currently
+allows. The software, the pre-registrations, the failed endpoints and the
+reasons they failed are released together.
 
 \section{Materials and methods}
 
@@ -580,8 +601,12 @@ and replicated, and unmeasured in magnitude for the isolates the headline value
 comes from. Cross-cohort comparisons of the two numbers conflate the
 population effect with strain divergence and we do not make them.
 
-The priors are fixed, not fitted. Denominators are small: the complete truth
-set evaluates 14 rows. The posterior is robust to caller choice; \textbf{the site set
+The priors are fixed, not fitted. Denominators are small, and smaller than the row
+count suggests: the truth set holds 63 rows, 60 of which are evaluated, but
+these yield only \textbf{18 evaluable variant labels} (11/1/2/4 TP/FP/FN/TN),
+giving precision 0.917 on $n = 12$ (Wilson 95\% CI 0.65--0.99) and recall
+0.846 on $n = 13$ (0.58--0.96). Those intervals are wide and we quote them
+rather than the point estimates alone. The posterior is robust to caller choice; \textbf{the site set
 is not} --- 17,295 sites, 23.0\% of one caller's biallelic SNV calls, are
 absent from the other's output, and 4,995 (8.0\%) the other way, so the
 robustness shown in Section 3.4 is a property of the measurement, not of the

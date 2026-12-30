@@ -168,6 +168,40 @@ MEASURED_P_TRANS_UNRESOLVED: dict[str, float] = {
     "Candida tropicalis": 0.1991,
 }
 
+#: *Trans* fraction measured on the pairs this parameter actually governs:
+#: pairs a long-read haplotype assembly resolves and short reads **cannot**.
+#:
+#: :data:`MEASURED_P_TRANS_UNRESOLVED` is named for where its value is
+#: *applied* and not for where it was *measured*, which has proved to be a
+#: trap. Those entries come from pairs the reads resolve. This table comes
+#: from the complementary population, and the two do not agree:
+#:
+#: - ``Candida albicans``: 0.3808 (NCYC 4144), 0.3897 (NCYC 4145), 0.3795
+#:   (NCYC 4146) --- three genomes, each measured against its own two
+#:   haplotype assemblies, each exceeding that same genome's resolved-pair
+#:   fraction by about 0.08 (v1.50, v1.51).
+#:
+#: Read together: 0.5 is wrong on the resolved population and a resolved-pair
+#: value is wrong on the unresolved one. Neither table is a safe default, and
+#: :data:`DEFAULT_P_TRANS_UNRESOLVED` deliberately matches neither --- it
+#: stays at 0.5 because overstating *trans* raises P(no wild-type copy) and so
+#: errs towards reporting resistance, while understating it misses resistance.
+#: Moving the parameter between 0.5 and a resolved-pair value shifts 62% of
+#: resistance calls by more than 0.05 and flips 24% of buffered verdicts
+#: (v1.51 secondary), so this is not a distinction without a difference.
+#:
+#: Three genomes, all *C. albicans*, all divergent wild isolates whose
+#: assemblies are themselves inferred. Not shipped as a default and not keyed
+#: for lookup: the entries sit here as measurements with their genomes named,
+#: so that a caller reaching for a number sees which population it came from.
+MEASURED_P_TRANS_ON_UNRESOLVED_PAIRS: dict[str, dict[str, float]] = {
+    "Candida albicans": {
+        "NCYC 4144": 0.3808,
+        "NCYC 4145": 0.3897,
+        "NCYC 4146": 0.3795,
+    },
+}
+
 
 def p_trans_unresolved_for(species: str | None) -> float | None:
     """The measured trans asymptote for ``species``, or ``None``.

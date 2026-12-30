@@ -8400,3 +8400,131 @@ records that the assertion was reversed and why. The third was written earlier
 today and asserted the table was *albicans*-only; it now checks the thing that
 actually matters for v1.51's secondary, which is that the 28-isolate cohort was
 scored at the *albicans* value because the cohort is *albicans*.
+
+## v1.52 — The third species, attempted again on different isolates
+
+*Plan SHA-256 immediately before this line was added:* `796c554a10fc190892f52e5a8b1ea8d2b61c8da30eb36fc2f0df07160cacd569`
+
+Registered 2026-12-30, after v1.44 returned NOT EVALUABLE and **before any
+isolate selected by the rule below has been called**.
+
+### Why this exists, and what went wrong before
+
+v1.44 asked whether "0.5 is wrong" holds beyond *Candida* and returned no
+measurement: none of its three *Pichia kudriavzevii* isolates reached the
+registered 100,000 read-resolved-pair floor (61,382; 32,575; 23,772).
+
+The diagnosis is **heterozygosity, not depth**. Those isolates carry
+20,807--28,222 heterozygous sites against roughly 100,000 in the *C. albicans*
+genomes measured here, while their resolved fractions were a healthy
+0.62--0.79. Pairs within a fixed window scale steeply with heterozygous-site
+density, so the shortfall is in the sites, not in the reads' ability to link
+them. Sequencing the same strains deeper would not fix it.
+
+All three came from **PRJNA1084001**. Heterozygosity varies between strains of
+one species, so the reasonable next step is different strains from different
+studies --- not more of the same.
+
+### What is NOT changed
+
+**The floors and the primary bar are identical to v1.44**: at least 2 of 3
+isolates with at least **100,000** read-resolved pairs each, and the same
+primary. Lowering a floor that a species has just failed would be moving a bar
+after seeing data, which this plan forbids; if *P. kudriavzevii* cannot clear
+it, the honest outcome is a second NOT EVALUABLE and this endpoint accepts
+that in advance. **Pooling across isolates is not permitted**, for the same
+reason it was not permitted in v1.44.
+
+### Isolate selection, fixed here
+
+From `data/pkudriavzevii_ena_snapshot.tsv` (575 runs), taking only runs that:
+
+1. are **not** in study **PRJNA1084001** --- the study every v1.44 isolate came
+   from, excluded as a block rather than isolate by isolate;
+2. are not SRR28254451, SRR28254452 or SRR28254453;
+3. carry a `base_count` of at least **2,000,000,000**;
+4. list **two** files in `fastq_ftp`, that is, are paired.
+
+Then: one run per study, the deepest; studies ordered by that run's
+`base_count` descending; **the first three studies supply the set.**
+
+**Disclosure.** The depth ranking of unused runs was inspected before this rule
+was written, so the rule is not blind to `base_count`. It is blind to the
+measured quantity: nothing about heterozygous-site count, resolved pairs or the
+*trans* fraction of any candidate has been computed or read. Depth is a
+covariate here and the outcome is pair count, which depth has just been shown
+not to determine.
+
+One study per isolate is required so that a second failure cannot again be a
+property of a single study's strains.
+
+### Criteria
+
+1. **Primary** --- as v1.44: the *trans* asymptote is below 0.5, with its 95%
+   interval excluding 0.5, in at least 2 of 3 isolates.
+2. **NOT EVALUABLE** unless at least 2 of 3 isolates yield at least 100,000
+   read-resolved pairs. Reported with per-isolate pair counts and per-isolate
+   heterozygous-site counts, so a second failure is diagnosable rather than
+   merely recorded.
+
+### What this endpoint cannot do
+
+It cannot make *P. kudriavzevii* heterozygous. If these three isolates also
+fall short, the conclusion is that this species is not measurable by this
+estimator at this window, which is a fact about the method's reach and will be
+stated as a limitation rather than retried a third time on further isolates.
+No isolate is swapped after measurement.
+
+### Three limitations addressed, and a stale citation found while addressing one
+
+*Plan SHA-256 immediately before this line was added:* `0d8ad400cc76feb45a6a6ddc9643238e5c82992be7ae8c41bcad59b9185b8dc6`
+
+**The estimand ambiguity.** `MEASURED_P_TRANS_UNRESOLVED` is named for where
+its values are *applied*, not where they were *measured*, which invites the
+substitution v1.50 and v1.51 argue against. A second table,
+`MEASURED_P_TRANS_ON_UNRESOLVED_PAIRS`, now carries the assembly-derived
+measurements for the population the parameter actually governs --- 0.3808,
+0.3897 and 0.3795 for NCYC 4144, 4145 and 4146 --- keyed by genome and not
+by species, so it cannot be used as a lookup default. Read together the two
+tables say that 0.5 is wrong on the resolved population and a resolved-pair
+value is wrong on the unresolved one, which is why the shipped default matches
+neither. No output changes.
+
+**The framing.** The paper now states in the abstract and in a dedicated
+Introduction paragraph that it is a measurement and instrument paper, that it
+does not establish phenotypic prediction, and that the MIC bound is given
+early because it bounds how the rest should be read. Nothing is retracted and
+the null is no less prominent; what changes is what the paper claims to be.
+The previous framing --- two aims, one achieved and one not --- invited the
+reading that half the work failed, when the failed half is a scope statement
+about what public cohorts can currently support.
+
+**The truth-set denominator, which was stale.** Limitations said "the complete
+truth set evaluates 14 rows". `ROADMAP.md` states that
+`truth_report_complete` (six labels) and `truth_report_expanded` (14 labels)
+are retained **as history**, and the SHA-256 of the shipped
+`data/truth_set.tsv` matches only `truth_set_report.json`. The current report
+evaluates **60 of 63 rows** and yields **18 evaluable variant labels**,
+11/1/2/4 TP/FP/FN/TN, precision 0.917 on *n* = 12 (Wilson 95% CI 0.65--0.99)
+and recall 0.846 on *n* = 13 (0.58--0.96). The manuscript was citing a report
+retained as history and so **understating its own evidence**, and the "14
+rows" figure appears to conflate that report's row count with the other
+historical report's label count.
+
+Corrected in both documents. The correction raises the denominator and at the
+same time introduces 1 false positive and 2 false negatives that the paper had
+never quoted, because the perfect 2/0/0/4 came from the six-label subset: the
+numbers are quoted with their intervals rather than the point estimates alone,
+since reporting the larger denominator while omitting what it costs would be
+cherry-picking in the other direction.
+
+Four tests pin this, because nothing else could catch it --- each of the four
+reports is valid output for a different input, so staleness is invisible to
+any check that does not compare hashes. One asserts the current report matches
+the shipped truth set, one asserts the historical reports do not, one asserts
+the manuscript quotes the current denominators, and one asserts that 0.917 and
+0.846 never appear without *n* = 12 and *n* = 13 beside them.
+
+**Not fixed: the third species.** v1.52 is registered and running. If those
+three isolates also fall short of the pair floor, the limitation stands and
+the registration forbids a fourth attempt.

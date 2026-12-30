@@ -26,6 +26,9 @@ TEX = ROOT / "manuscript" / "latex" / "main_original_paper.tex"
 
 #: wording -> why it is wrong, quoted back in the failure
 RETRACTED = {
+    "complete truth set": (
+        "named a report retained as history (six labels) while the shipped "
+        "truth set evaluates 60 rows and 18 variant labels"),
     "roughly fourfold": (
         "divides the unresolved fraction by 0.097, a value measured on a "
         "different and laboratory-adjacent cohort; NCYC 4144's own resolved "

@@ -128,6 +128,19 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # It is not in the replication family (v1.41-v1.44, v1.46), which tests
     # whether the asymptote generalises across cohorts. v1.51 tests whether
     # two populations differ and whether the parameter is live.
+    # v1.52 re-attempts v1.44 on different isolates. This IS a multiplicity
+    # concern on its face -- two goes at "0.5 is wrong in a third species" --
+    # and it is handled by what v1.44 returned, not by a correction. v1.44 was
+    # NOT EVALUABLE: it produced no test of the hypothesis, because its floors
+    # were never cleared, so there is no first p-value for a second to be
+    # compared against. v1.52 is the first actual test, at bars identical to
+    # v1.44's and lowered nowhere. The registration also forbids a third
+    # attempt, which caps the family at one evaluable test by construction
+    # rather than by our restraint after seeing the answer.
+    ("v1.52", "The third species, attempted on different isolates",
+     ("No correction: v1.44 was NOT EVALUABLE and so supplies no test to "
+      "correct against; identical floors and primary bar, no pooling, and a "
+      "pre-registered refusal to attempt a third set of isolates")),
     ("v1.51", ("Replication of the prior's population difference, and whether "
                "the prior changes the library's output"),
      ("No correction: two confirmatory criteria on different hypotheses and "

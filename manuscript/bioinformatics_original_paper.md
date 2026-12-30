@@ -496,8 +496,12 @@ designed to give.
 The *trans* prior's weakest point is a population, not a value. The asymptote is measured on pairs the reads resolve and applied to pairs they cannot, and those populations differ: in every genome with assembly truth the unresolved fraction exceeds that genome's own resolved fraction. Crucially, assembly truth exists only for divergent isolates whose resolved fractions are themselves high (0.295 and 0.308 over the same window the unresolved fraction is measured on; 0.239 and 0.248 by the library's own adjacent-pair measure), while the 0.097 measured across the six calibration isolates has **no orthogonal truth for its unresolved population at all**. The population gap is therefore established in direction and replicated, and unmeasured in magnitude for the isolates the headline value comes from. Cross-cohort comparisons of the two numbers conflate the population effect with strain divergence and we do not make them.
 
 The priors
-are fixed, not fitted. Denominators are small: the complete truth set
-evaluates 14 rows. The posterior is robust to caller choice; **the site set
+are fixed, not fitted. Denominators are small, and smaller than the row
+count suggests: the truth set holds 63 rows, 60 of which are evaluated, but
+these yield only **18 evaluable variant labels** (11/1/2/4 TP/FP/FN/TN),
+giving precision 0.917 on n = 12 (Wilson 95% CI 0.65-0.99) and recall 0.846
+on n = 13 (0.58-0.96). Those intervals are wide and we quote them rather than
+the point estimates alone. The posterior is robust to caller choice; **the site set
 is not** — 17,295 sites, 23.0% of one caller's biallelic SNV calls, are
 absent from the other's output, and 4,995 (8.0%) the other way, so the
 robustness shown in Section 3.4 is a property of the measurement, not of the

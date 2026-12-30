@@ -19,7 +19,7 @@ TABLE = REPO / "data/validation/multiplicity_table.tsv"
 #: Amendment sections carry no new thresholds and no verdicts.
 #: A new test-bearing plan section must update this count AND regenerate the
 #: table, in the same change.
-EXPECTED_TEST_SECTIONS = 58
+EXPECTED_TEST_SECTIONS = 59
 
 
 def test_table_matches_programmatic_count_from_the_plan():
