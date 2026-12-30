@@ -1,0 +1,246 @@
+{
+  "diagnostic_only": "No threshold, no verdict. Cannot revise mde_extension.json or any registered result.",
+  "registration": "data/validation/mde_extension_protocol.md",
+  "protocol_sha256": "7c2d607b10f26b641409ec92fc048f6c24f49c268e6fd93f43236bb0da93292b",
+  "parameters": {
+    "seed": 20261230,
+    "simulations": 200,
+    "permutations": 2000,
+    "bootstraps": 1000,
+    "grid": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ]
+  },
+  "arms": {
+    "albicans_matched_substitution::primary_binary_plus_p_no_wt": {
+      "n": 25,
+      "reduced_model": "y ~ 1 + binary",
+      "corr_reduced_vs_p_no_wt": 0.941176500454336,
+      "curve": [
+        {
+          "b": 0.0,
+          "significance": 0.05,
+          "ci": 0.02,
+          "aic": 0.065,
+          "all_three": 0.005
+        },
+        {
+          "b": 0.5,
+          "significance": 0.095,
+          "ci": 0.02,
+          "aic": 0.105,
+          "all_three": 0.01
+        },
+        {
+          "b": 1.0,
+          "significance": 0.085,
+          "ci": 0.04,
+          "aic": 0.095,
+          "all_three": 0.015
+        },
+        {
+          "b": 2.0,
+          "significance": 0.215,
+          "ci": 0.11,
+          "aic": 0.27,
+          "all_three": 0.055
+        },
+        {
+          "b": 4.0,
+          "significance": 0.785,
+          "ci": 0.19,
+          "aic": 0.81,
+          "all_three": 0.155
+        },
+        {
+          "b": 8.0,
+          "significance": 1.0,
+          "ci": 0.17,
+          "aic": 1.0,
+          "all_three": 0.17
+        },
+        {
+          "b": 16.0,
+          "significance": 1.0,
+          "ci": 0.255,
+          "aic": 1.0,
+          "all_three": 0.255
+        }
+      ]
+    },
+    "albicans_matched_substitution::secondary_af_plus_p_no_wt": {
+      "n": 25,
+      "reduced_model": "y ~ 1 + af_sum",
+      "corr_reduced_vs_p_no_wt": 0.9861150931979114,
+      "curve": [
+        {
+          "b": 0.0,
+          "significance": 0.06,
+          "ci": 0.005,
+          "aic": 0.08,
+          "all_three": 0.0
+        },
+        {
+          "b": 0.5,
+          "significance": 0.07,
+          "ci": 0.025,
+          "aic": 0.085,
+          "all_three": 0.02
+        },
+        {
+          "b": 1.0,
+          "significance": 0.06,
+          "ci": 0.05,
+          "aic": 0.075,
+          "all_three": 0.02
+        },
+        {
+          "b": 2.0,
+          "significance": 0.11,
+          "ci": 0.055,
+          "aic": 0.115,
+          "all_three": 0.025
+        },
+        {
+          "b": 4.0,
+          "significance": 0.31,
+          "ci": 0.15,
+          "aic": 0.345,
+          "all_three": 0.07
+        },
+        {
+          "b": 8.0,
+          "significance": 0.78,
+          "ci": 0.28,
+          "aic": 0.815,
+          "all_three": 0.25
+        },
+        {
+          "b": 16.0,
+          "significance": 1.0,
+          "ci": 0.335,
+          "aic": 1.0,
+          "all_three": 0.335
+        }
+      ]
+    },
+    "ctropicalis_primary_national_survey::primary_binary_plus_p_no_wt": {
+      "n": 50,
+      "reduced_model": "y ~ 1 + binary",
+      "corr_reduced_vs_p_no_wt": 0.6855630057372047,
+      "curve": [
+        {
+          "b": 0.0,
+          "significance": 0.035,
+          "ci": 0.0,
+          "aic": 0.04,
+          "all_three": 0.0
+        },
+        {
+          "b": 0.5,
+          "significance": 0.07,
+          "ci": 0.0,
+          "aic": 0.065,
+          "all_three": 0.0
+        },
+        {
+          "b": 1.0,
+          "significance": 0.09,
+          "ci": 0.0,
+          "aic": 0.09,
+          "all_three": 0.0
+        },
+        {
+          "b": 2.0,
+          "significance": 0.29,
+          "ci": 0.0,
+          "aic": 0.255,
+          "all_three": 0.0
+        },
+        {
+          "b": 4.0,
+          "significance": 0.755,
+          "ci": 0.0,
+          "aic": 0.78,
+          "all_three": 0.0
+        },
+        {
+          "b": 8.0,
+          "significance": 0.995,
+          "ci": 0.0,
+          "aic": 0.995,
+          "all_three": 0.0
+        },
+        {
+          "b": 16.0,
+          "significance": 1.0,
+          "ci": 0.0,
+          "aic": 1.0,
+          "all_three": 0.0
+        }
+      ]
+    },
+    "ctropicalis_primary_national_survey::secondary_af_plus_p_no_wt": {
+      "n": 50,
+      "reduced_model": "y ~ 1 + af_sum",
+      "corr_reduced_vs_p_no_wt": 0.754275619218903,
+      "curve": [
+        {
+          "b": 0.0,
+          "significance": 0.03,
+          "ci": 0.0,
+          "aic": 0.04,
+          "all_three": 0.0
+        },
+        {
+          "b": 0.5,
+          "significance": 0.06,
+          "ci": 0.0,
+          "aic": 0.065,
+          "all_three": 0.0
+        },
+        {
+          "b": 1.0,
+          "significance": 0.085,
+          "ci": 0.0,
+          "aic": 0.085,
+          "all_three": 0.0
+        },
+        {
+          "b": 2.0,
+          "significance": 0.23,
+          "ci": 0.0,
+          "aic": 0.245,
+          "all_three": 0.0
+        },
+        {
+          "b": 4.0,
+          "significance": 0.64,
+          "ci": 0.0,
+          "aic": 0.73,
+          "all_three": 0.0
+        },
+        {
+          "b": 8.0,
+          "significance": 0.995,
+          "ci": 0.0,
+          "aic": 0.995,
+          "all_three": 0.0
+        },
+        {
+          "b": 16.0,
+          "significance": 1.0,
+          "ci": 0.0,
+          "aic": 1.0,
+          "all_three": 0.0
+        }
+      ]
+    }
+  }
+}

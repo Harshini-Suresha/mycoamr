@@ -1,0 +1,1226 @@
+{
+  "registration": "data/validation/mde_extension_protocol.md",
+  "protocol_sha256": "7c2d607b10f26b641409ec92fc048f6c24f49c268e6fd93f43236bb0da93292b",
+  "plan_sha256": "b2d32f2278bd191a488a9665c723e0cff1f4eef783489aaad7659d16cf7d78fa",
+  "descriptive_only": "No threshold, no verdict; cannot revise any registered verdict.",
+  "parameters": {
+    "seed": 20261230,
+    "simulations": 400,
+    "permutations": 2000,
+    "bootstraps": 1000,
+    "alpha": 0.05,
+    "max_delta_aic": -2.0,
+    "power_target": 0.8,
+    "grid_top": 16.0
+  },
+  "arms": {
+    "albicans_matched_substitution::primary_binary_plus_p_no_wt": {
+      "n": 25,
+      "predictor_range": 2.9999999895844622,
+      "predictor_sd": 0.7999986549939118,
+      "outcome_doublings": 9.0,
+      "observed_freedman_lane_p": 0.4027986006996502,
+      "size_at_zero_p": 0.0375,
+      "size_at_zero_rule": 0.0075,
+      "mde80_p": 4.0,
+      "mde80_rule": "> 16.0",
+      "curve": [
+        {
+          "b": 0.0,
+          "power_p": 0.0375,
+          "power_rule": 0.0075
+        },
+        {
+          "b": 0.125,
+          "power_p": 0.0425,
+          "power_rule": 0.01
+        },
+        {
+          "b": 0.25,
+          "power_p": 0.06,
+          "power_rule": 0.0075
+        },
+        {
+          "b": 0.375,
+          "power_p": 0.06,
+          "power_rule": 0.01
+        },
+        {
+          "b": 0.5,
+          "power_p": 0.08,
+          "power_rule": 0.01
+        },
+        {
+          "b": 0.625,
+          "power_p": 0.0725,
+          "power_rule": 0.0075
+        },
+        {
+          "b": 0.75,
+          "power_p": 0.07,
+          "power_rule": 0.0075
+        },
+        {
+          "b": 0.875,
+          "power_p": 0.1025,
+          "power_rule": 0.015
+        },
+        {
+          "b": 1.0,
+          "power_p": 0.1075,
+          "power_rule": 0.01
+        },
+        {
+          "b": 1.125,
+          "power_p": 0.1125,
+          "power_rule": 0.02
+        },
+        {
+          "b": 1.25,
+          "power_p": 0.16,
+          "power_rule": 0.0225
+        },
+        {
+          "b": 1.375,
+          "power_p": 0.1625,
+          "power_rule": 0.035
+        },
+        {
+          "b": 1.5,
+          "power_p": 0.18,
+          "power_rule": 0.03
+        },
+        {
+          "b": 1.625,
+          "power_p": 0.2125,
+          "power_rule": 0.025
+        },
+        {
+          "b": 1.75,
+          "power_p": 0.205,
+          "power_rule": 0.0375
+        },
+        {
+          "b": 1.875,
+          "power_p": 0.25,
+          "power_rule": 0.035
+        },
+        {
+          "b": 2.0,
+          "power_p": 0.255,
+          "power_rule": 0.055
+        },
+        {
+          "b": 2.125,
+          "power_p": 0.2575,
+          "power_rule": 0.055
+        },
+        {
+          "b": 2.25,
+          "power_p": 0.32,
+          "power_rule": 0.08
+        },
+        {
+          "b": 2.375,
+          "power_p": 0.36,
+          "power_rule": 0.0625
+        },
+        {
+          "b": 2.5,
+          "power_p": 0.33,
+          "power_rule": 0.0525
+        },
+        {
+          "b": 2.625,
+          "power_p": 0.4175,
+          "power_rule": 0.075
+        },
+        {
+          "b": 2.75,
+          "power_p": 0.435,
+          "power_rule": 0.09
+        },
+        {
+          "b": 2.875,
+          "power_p": 0.44,
+          "power_rule": 0.0725
+        },
+        {
+          "b": 3.0,
+          "power_p": 0.535,
+          "power_rule": 0.1125
+        },
+        {
+          "b": 3.125,
+          "power_p": 0.53,
+          "power_rule": 0.0975
+        },
+        {
+          "b": 3.25,
+          "power_p": 0.555,
+          "power_rule": 0.1225
+        },
+        {
+          "b": 3.375,
+          "power_p": 0.5625,
+          "power_rule": 0.15
+        },
+        {
+          "b": 3.5,
+          "power_p": 0.5925,
+          "power_rule": 0.1275
+        },
+        {
+          "b": 3.625,
+          "power_p": 0.6725,
+          "power_rule": 0.1225
+        },
+        {
+          "b": 3.75,
+          "power_p": 0.6325,
+          "power_rule": 0.1425
+        },
+        {
+          "b": 3.875,
+          "power_p": 0.67,
+          "power_rule": 0.1325
+        },
+        {
+          "b": 4.0,
+          "power_p": 0.8075,
+          "power_rule": 0.1925
+        },
+        {
+          "b": 4.5,
+          "power_p": 0.86,
+          "power_rule": 0.1775
+        },
+        {
+          "b": 5.0,
+          "power_p": 0.9225,
+          "power_rule": 0.1875
+        },
+        {
+          "b": 5.5,
+          "power_p": 0.955,
+          "power_rule": 0.1975
+        },
+        {
+          "b": 6.0,
+          "power_p": 0.98,
+          "power_rule": 0.205
+        },
+        {
+          "b": 6.5,
+          "power_p": 0.995,
+          "power_rule": 0.2325
+        },
+        {
+          "b": 7.0,
+          "power_p": 0.9975,
+          "power_rule": 0.245
+        },
+        {
+          "b": 7.5,
+          "power_p": 1.0,
+          "power_rule": 0.2225
+        },
+        {
+          "b": 8.0,
+          "power_p": 1.0,
+          "power_rule": 0.205
+        },
+        {
+          "b": 8.5,
+          "power_p": 1.0,
+          "power_rule": 0.22
+        },
+        {
+          "b": 9.0,
+          "power_p": 1.0,
+          "power_rule": 0.2425
+        },
+        {
+          "b": 9.5,
+          "power_p": 1.0,
+          "power_rule": 0.165
+        },
+        {
+          "b": 10.0,
+          "power_p": 1.0,
+          "power_rule": 0.2175
+        },
+        {
+          "b": 10.5,
+          "power_p": 1.0,
+          "power_rule": 0.2075
+        },
+        {
+          "b": 11.0,
+          "power_p": 1.0,
+          "power_rule": 0.2
+        },
+        {
+          "b": 11.5,
+          "power_p": 1.0,
+          "power_rule": 0.2025
+        },
+        {
+          "b": 12.0,
+          "power_p": 1.0,
+          "power_rule": 0.2325
+        },
+        {
+          "b": 12.5,
+          "power_p": 1.0,
+          "power_rule": 0.2075
+        },
+        {
+          "b": 13.0,
+          "power_p": 1.0,
+          "power_rule": 0.2175
+        },
+        {
+          "b": 13.5,
+          "power_p": 1.0,
+          "power_rule": 0.235
+        },
+        {
+          "b": 14.0,
+          "power_p": 1.0,
+          "power_rule": 0.185
+        },
+        {
+          "b": 14.5,
+          "power_p": 1.0,
+          "power_rule": 0.22
+        },
+        {
+          "b": 15.0,
+          "power_p": 1.0,
+          "power_rule": 0.2375
+        },
+        {
+          "b": 15.5,
+          "power_p": 1.0,
+          "power_rule": 0.22
+        },
+        {
+          "b": 16.0,
+          "power_p": 1.0,
+          "power_rule": 0.235
+        }
+      ],
+      "mde80_p_doublings_over_range": 12.0,
+      "mde80_rule_doublings_over_range": "> 16.0",
+      "reduced_model": "y ~ 1 + binary",
+      "source": "data/validation/p_no_wt_input_matched_substitution.tsv"
+    },
+    "albicans_matched_substitution::secondary_af_plus_p_no_wt": {
+      "n": 25,
+      "predictor_range": 2.9999999895844622,
+      "predictor_sd": 0.7999986549939118,
+      "outcome_doublings": 9.0,
+      "observed_freedman_lane_p": 0.9695152423788106,
+      "size_at_zero_p": 0.0475,
+      "size_at_zero_rule": 0.0225,
+      "mde80_p": 8.5,
+      "mde80_rule": "> 16.0",
+      "curve": [
+        {
+          "b": 0.0,
+          "power_p": 0.0475,
+          "power_rule": 0.0225
+        },
+        {
+          "b": 0.125,
+          "power_p": 0.0475,
+          "power_rule": 0.0075
+        },
+        {
+          "b": 0.25,
+          "power_p": 0.0525,
+          "power_rule": 0.01
+        },
+        {
+          "b": 0.375,
+          "power_p": 0.0475,
+          "power_rule": 0.0125
+        },
+        {
+          "b": 0.5,
+          "power_p": 0.05,
+          "power_rule": 0.0175
+        },
+        {
+          "b": 0.625,
+          "power_p": 0.08,
+          "power_rule": 0.025
+        },
+        {
+          "b": 0.75,
+          "power_p": 0.06,
+          "power_rule": 0.01
+        },
+        {
+          "b": 0.875,
+          "power_p": 0.06,
+          "power_rule": 0.01
+        },
+        {
+          "b": 1.0,
+          "power_p": 0.08,
+          "power_rule": 0.0225
+        },
+        {
+          "b": 1.125,
+          "power_p": 0.075,
+          "power_rule": 0.0175
+        },
+        {
+          "b": 1.25,
+          "power_p": 0.0825,
+          "power_rule": 0.0175
+        },
+        {
+          "b": 1.375,
+          "power_p": 0.0925,
+          "power_rule": 0.02
+        },
+        {
+          "b": 1.5,
+          "power_p": 0.085,
+          "power_rule": 0.025
+        },
+        {
+          "b": 1.625,
+          "power_p": 0.1025,
+          "power_rule": 0.02
+        },
+        {
+          "b": 1.75,
+          "power_p": 0.1,
+          "power_rule": 0.025
+        },
+        {
+          "b": 1.875,
+          "power_p": 0.0825,
+          "power_rule": 0.015
+        },
+        {
+          "b": 2.0,
+          "power_p": 0.125,
+          "power_rule": 0.0275
+        },
+        {
+          "b": 2.125,
+          "power_p": 0.1075,
+          "power_rule": 0.0125
+        },
+        {
+          "b": 2.25,
+          "power_p": 0.1575,
+          "power_rule": 0.04
+        },
+        {
+          "b": 2.375,
+          "power_p": 0.1225,
+          "power_rule": 0.04
+        },
+        {
+          "b": 2.5,
+          "power_p": 0.1325,
+          "power_rule": 0.015
+        },
+        {
+          "b": 2.625,
+          "power_p": 0.1575,
+          "power_rule": 0.0575
+        },
+        {
+          "b": 2.75,
+          "power_p": 0.1575,
+          "power_rule": 0.0525
+        },
+        {
+          "b": 2.875,
+          "power_p": 0.1725,
+          "power_rule": 0.0375
+        },
+        {
+          "b": 3.0,
+          "power_p": 0.1825,
+          "power_rule": 0.0375
+        },
+        {
+          "b": 3.125,
+          "power_p": 0.1825,
+          "power_rule": 0.06
+        },
+        {
+          "b": 3.25,
+          "power_p": 0.1725,
+          "power_rule": 0.0475
+        },
+        {
+          "b": 3.375,
+          "power_p": 0.2,
+          "power_rule": 0.0625
+        },
+        {
+          "b": 3.5,
+          "power_p": 0.2175,
+          "power_rule": 0.05
+        },
+        {
+          "b": 3.625,
+          "power_p": 0.2525,
+          "power_rule": 0.055
+        },
+        {
+          "b": 3.75,
+          "power_p": 0.27,
+          "power_rule": 0.065
+        },
+        {
+          "b": 3.875,
+          "power_p": 0.2375,
+          "power_rule": 0.0625
+        },
+        {
+          "b": 4.0,
+          "power_p": 0.23,
+          "power_rule": 0.0875
+        },
+        {
+          "b": 4.5,
+          "power_p": 0.31,
+          "power_rule": 0.085
+        },
+        {
+          "b": 5.0,
+          "power_p": 0.385,
+          "power_rule": 0.1025
+        },
+        {
+          "b": 5.5,
+          "power_p": 0.415,
+          "power_rule": 0.105
+        },
+        {
+          "b": 6.0,
+          "power_p": 0.5225,
+          "power_rule": 0.15
+        },
+        {
+          "b": 6.5,
+          "power_p": 0.53,
+          "power_rule": 0.155
+        },
+        {
+          "b": 7.0,
+          "power_p": 0.645,
+          "power_rule": 0.19
+        },
+        {
+          "b": 7.5,
+          "power_p": 0.69,
+          "power_rule": 0.195
+        },
+        {
+          "b": 8.0,
+          "power_p": 0.7575,
+          "power_rule": 0.22
+        },
+        {
+          "b": 8.5,
+          "power_p": 0.82,
+          "power_rule": 0.25
+        },
+        {
+          "b": 9.0,
+          "power_p": 0.8475,
+          "power_rule": 0.2275
+        },
+        {
+          "b": 9.5,
+          "power_p": 0.89,
+          "power_rule": 0.2825
+        },
+        {
+          "b": 10.0,
+          "power_p": 0.94,
+          "power_rule": 0.325
+        },
+        {
+          "b": 10.5,
+          "power_p": 0.9475,
+          "power_rule": 0.325
+        },
+        {
+          "b": 11.0,
+          "power_p": 0.965,
+          "power_rule": 0.2725
+        },
+        {
+          "b": 11.5,
+          "power_p": 0.97,
+          "power_rule": 0.32
+        },
+        {
+          "b": 12.0,
+          "power_p": 0.9725,
+          "power_rule": 0.33
+        },
+        {
+          "b": 12.5,
+          "power_p": 0.995,
+          "power_rule": 0.3275
+        },
+        {
+          "b": 13.0,
+          "power_p": 0.9975,
+          "power_rule": 0.3125
+        },
+        {
+          "b": 13.5,
+          "power_p": 0.9925,
+          "power_rule": 0.31
+        },
+        {
+          "b": 14.0,
+          "power_p": 0.9925,
+          "power_rule": 0.3375
+        },
+        {
+          "b": 14.5,
+          "power_p": 0.9975,
+          "power_rule": 0.325
+        },
+        {
+          "b": 15.0,
+          "power_p": 1.0,
+          "power_rule": 0.36
+        },
+        {
+          "b": 15.5,
+          "power_p": 1.0,
+          "power_rule": 0.3625
+        },
+        {
+          "b": 16.0,
+          "power_p": 1.0,
+          "power_rule": 0.3575
+        }
+      ],
+      "mde80_p_doublings_over_range": 25.5,
+      "mde80_rule_doublings_over_range": "> 16.0",
+      "reduced_model": "y ~ 1 + af_sum",
+      "source": "data/validation/p_no_wt_input_matched_substitution.tsv"
+    },
+    "ctropicalis_primary_national_survey::primary_binary_plus_p_no_wt": {
+      "n": 50,
+      "predictor_range": 0.9999999999209135,
+      "predictor_sd": 0.14597026980600133,
+      "outcome_doublings": 9.0,
+      "observed_freedman_lane_p": 0.10294852573713144,
+      "size_at_zero_p": 0.0625,
+      "size_at_zero_rule": 0.0,
+      "mde80_p": 4.5,
+      "mde80_rule": "> 16.0",
+      "curve": [
+        {
+          "b": 0.0,
+          "power_p": 0.0625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.125,
+          "power_p": 0.055,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.25,
+          "power_p": 0.0575,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.375,
+          "power_p": 0.08,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.5,
+          "power_p": 0.0725,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.625,
+          "power_p": 0.075,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.75,
+          "power_p": 0.0625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.875,
+          "power_p": 0.1225,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.0,
+          "power_p": 0.1125,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.125,
+          "power_p": 0.1425,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.25,
+          "power_p": 0.175,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.375,
+          "power_p": 0.16,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.5,
+          "power_p": 0.1625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.625,
+          "power_p": 0.185,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.75,
+          "power_p": 0.2025,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.875,
+          "power_p": 0.2825,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.0,
+          "power_p": 0.2925,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.125,
+          "power_p": 0.325,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.25,
+          "power_p": 0.3325,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.375,
+          "power_p": 0.38,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.5,
+          "power_p": 0.4525,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.625,
+          "power_p": 0.43,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.75,
+          "power_p": 0.4875,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.875,
+          "power_p": 0.48,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.0,
+          "power_p": 0.575,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.125,
+          "power_p": 0.57,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.25,
+          "power_p": 0.65,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.375,
+          "power_p": 0.6625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.5,
+          "power_p": 0.6725,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.625,
+          "power_p": 0.7275,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.75,
+          "power_p": 0.7,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.875,
+          "power_p": 0.765,
+          "power_rule": 0.0
+        },
+        {
+          "b": 4.0,
+          "power_p": 0.7475,
+          "power_rule": 0.0
+        },
+        {
+          "b": 4.5,
+          "power_p": 0.8375,
+          "power_rule": 0.0
+        },
+        {
+          "b": 5.0,
+          "power_p": 0.905,
+          "power_rule": 0.0
+        },
+        {
+          "b": 5.5,
+          "power_p": 0.9625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 6.0,
+          "power_p": 0.96,
+          "power_rule": 0.0
+        },
+        {
+          "b": 6.5,
+          "power_p": 0.9675,
+          "power_rule": 0.0
+        },
+        {
+          "b": 7.0,
+          "power_p": 0.995,
+          "power_rule": 0.0
+        },
+        {
+          "b": 7.5,
+          "power_p": 0.9925,
+          "power_rule": 0.0
+        },
+        {
+          "b": 8.0,
+          "power_p": 0.995,
+          "power_rule": 0.0
+        },
+        {
+          "b": 8.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 9.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 9.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 10.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 10.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 11.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 11.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 12.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 12.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 13.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 13.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 14.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 14.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 15.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 15.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 16.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        }
+      ],
+      "mde80_p_doublings_over_range": 4.5,
+      "mde80_rule_doublings_over_range": "> 16.0",
+      "reduced_model": "y ~ 1 + binary",
+      "source": "data/validation/p_no_wt_input_ctropicalis_national_survey.tsv"
+    },
+    "ctropicalis_primary_national_survey::secondary_af_plus_p_no_wt": {
+      "n": 50,
+      "predictor_range": 0.9999999999209135,
+      "predictor_sd": 0.14597026980600133,
+      "outcome_doublings": 9.0,
+      "observed_freedman_lane_p": 0.4777611194402799,
+      "size_at_zero_p": 0.0525,
+      "size_at_zero_rule": 0.0,
+      "mde80_p": 5.0,
+      "mde80_rule": "> 16.0",
+      "curve": [
+        {
+          "b": 0.0,
+          "power_p": 0.0525,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.125,
+          "power_p": 0.05,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.25,
+          "power_p": 0.065,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.375,
+          "power_p": 0.0675,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.5,
+          "power_p": 0.065,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.625,
+          "power_p": 0.0725,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.75,
+          "power_p": 0.0525,
+          "power_rule": 0.0
+        },
+        {
+          "b": 0.875,
+          "power_p": 0.09,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.0,
+          "power_p": 0.0925,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.125,
+          "power_p": 0.11,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.25,
+          "power_p": 0.125,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.375,
+          "power_p": 0.19,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.5,
+          "power_p": 0.15,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.625,
+          "power_p": 0.195,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.75,
+          "power_p": 0.2225,
+          "power_rule": 0.0
+        },
+        {
+          "b": 1.875,
+          "power_p": 0.1875,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.0,
+          "power_p": 0.2125,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.125,
+          "power_p": 0.2575,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.25,
+          "power_p": 0.24,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.375,
+          "power_p": 0.2825,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.5,
+          "power_p": 0.31,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.625,
+          "power_p": 0.3975,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.75,
+          "power_p": 0.4075,
+          "power_rule": 0.0
+        },
+        {
+          "b": 2.875,
+          "power_p": 0.415,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.0,
+          "power_p": 0.4425,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.125,
+          "power_p": 0.4725,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.25,
+          "power_p": 0.4875,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.375,
+          "power_p": 0.5675,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.5,
+          "power_p": 0.5975,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.625,
+          "power_p": 0.595,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.75,
+          "power_p": 0.6625,
+          "power_rule": 0.0
+        },
+        {
+          "b": 3.875,
+          "power_p": 0.675,
+          "power_rule": 0.0
+        },
+        {
+          "b": 4.0,
+          "power_p": 0.6425,
+          "power_rule": 0.0
+        },
+        {
+          "b": 4.5,
+          "power_p": 0.7375,
+          "power_rule": 0.0
+        },
+        {
+          "b": 5.0,
+          "power_p": 0.855,
+          "power_rule": 0.0
+        },
+        {
+          "b": 5.5,
+          "power_p": 0.9075,
+          "power_rule": 0.0
+        },
+        {
+          "b": 6.0,
+          "power_p": 0.965,
+          "power_rule": 0.0
+        },
+        {
+          "b": 6.5,
+          "power_p": 0.9675,
+          "power_rule": 0.0
+        },
+        {
+          "b": 7.0,
+          "power_p": 0.9925,
+          "power_rule": 0.0
+        },
+        {
+          "b": 7.5,
+          "power_p": 0.9725,
+          "power_rule": 0.0
+        },
+        {
+          "b": 8.0,
+          "power_p": 0.995,
+          "power_rule": 0.0
+        },
+        {
+          "b": 8.5,
+          "power_p": 0.995,
+          "power_rule": 0.0
+        },
+        {
+          "b": 9.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 9.5,
+          "power_p": 0.9975,
+          "power_rule": 0.0
+        },
+        {
+          "b": 10.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 10.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 11.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 11.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 12.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 12.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 13.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 13.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 14.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 14.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 15.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 15.5,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        },
+        {
+          "b": 16.0,
+          "power_p": 1.0,
+          "power_rule": 0.0
+        }
+      ],
+      "mde80_p_doublings_over_range": 5.0,
+      "mde80_rule_doublings_over_range": "> 16.0",
+      "reduced_model": "y ~ 1 + af_sum",
+      "source": "data/validation/p_no_wt_input_ctropicalis_national_survey.tsv"
+    }
+  }
+}
