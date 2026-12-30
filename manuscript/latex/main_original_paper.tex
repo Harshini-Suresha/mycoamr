@@ -379,14 +379,14 @@ between the fitted constant and the saturating form (0.3056 against 0.3046).}
 
 Hard genotype calls from bcftools \citep{li2011samtools} and DeepVariant \citep{poplin2018deepvariant} --- one classical, one deep
 learning --- disagree at 6.3\% of the 81,811 sites where both emit a call. The
-read-count posterior's maximum \textit{a posteriori} genotype matches the
-other caller's call at \textbf{98.9\%} of those same sites (Supplementary Section S4):
+posterior's maximum \textit{a posteriori} genotype matches the other caller at
+\textbf{98.9\%} of those sites (Supplementary Section S4):
 \textbf{the posterior agrees with an independent caller better than that caller's
-hard calls agree with ours, in all four isolates with no exception.} The
-disagreement is concentrated where bcftools calls heterozygous and DeepVariant
+hard calls agree with ours, in all four isolates.} The disagreement
+concentrates where bcftools calls heterozygous and DeepVariant
 homozygous-alternate, precisely the boundary the method exists to resolve.
-This is agreement, not accuracy: neither caller is a reference standard, and
-no precision or recall is derived from it.
+This is agreement, not accuracy: neither caller is a reference standard and no
+precision or recall is derived from it.
 
 \textbf{Scaled to 28 isolates the direction holds, under a test registered
 first.} Twenty-four further isolates were called with the same pipeline
@@ -404,15 +404,15 @@ four original isolates come from one cohort \citep{coste2007}, a dependence
 recorded in the released input rather than resolved. And the test's criteria
 are passed by a predictor that ignores the data entirely: a constant has no
 variance, so its slope is zero and it beats the hard caller on every isolate.
-That test therefore shows the posterior does not track isolate difficulty and
-is not the hard caller relabelled; it does not show the posterior is accurate.
+That test shows only that the posterior does not track isolate difficulty and
+is not the hard caller relabelled, not that it is accurate.
 
 \textbf{A proper scoring rule closes that specific gap.} The posterior's
 multiclass Brier score was compared with climatology --- each isolate's own
-empirical genotype frequencies, fitted in-sample on the data it is scored
-against. A constant predictor \textit{is} climatology and scores exactly zero
-by construction, so the control that passes the slope test fails this one
-before any data is seen. The registered result is a mean Brier skill score of
+empirical genotype frequencies, fitted in-sample. A constant predictor
+\textit{is} climatology and scores exactly zero, so the control that passes the
+slope test fails this one before any data is seen. The registered result is a
+mean Brier skill score of
 \textbf{0.975}, 95\% CI [0.968, 0.980], positive in \textbf{28 of 28} --- which
 should not be read as the model's quality, because a crude allele-fraction
 rule with no model (thresholds at 0.2 and 0.8, flat 0.9/0.05 probabilities)
@@ -547,43 +547,40 @@ Introduction set out to test. Substituting the measured \textit{trans}
 asymptote for the assumed one reduces held-out prediction error by 56\% against
 read-resolved ground truth in every isolate tested. It is established \textbf{on
 read-resolved pairs}, and the parameter is applied to pairs the reads cannot
-resolve, where a long-read assembly puts the \textit{trans} fraction at 0.381
-rather than 0.097. The utility
+resolve, where in all three genomes with haplotype assemblies the \textit{trans}
+fraction exceeds that genome's own resolved fraction by about 0.08. The utility
 demonstrated and the use made of the parameter are therefore not on the same
-population, which is why the shipped default remains 0.5. That is a measured
-improvement from computing a quantity properly, and it concerns phase rather
-than phenotype.
+population, which is why the shipped default remains 0.5. That improvement
+concerns phase rather than phenotype.
 
-What is established beyond that is that P(no wild-type copy) can be computed
-from routine short-read data with calibrated uncertainty; that the
-loss-of-heterozygosity model underlying it passes simulation-based
-calibration, and recovers simulated tracts it was not given; that the quantity
-is more stable across independent variant callers than the hard genotype calls
-it replaces; and that the 0.5 the field assumes when phasing is contradicted in
-both species measured, by a model free to return it and by an independent
-phasing tool run on the same reads. \textbf{Two qualifications travel with that
-last claim.} The asymptote is bounded rather than pinned --- its profile
-intervals are too wide to quote a value --- and it is
-implementation-dependent: WhatsHap and mycoamr differ by a factor of two on
-identical BAMs, because they differ in which pairs they are willing to
-classify. A user substituting a measured value should measure it with the tool
-they will annotate with. None of this rescues 0.5, which lies outside every
-interval either tool produces.
+Beyond that: P(no wild-type copy) can be computed from routine short-read data
+with calibrated uncertainty; the loss-of-heterozygosity model passes
+simulation-based calibration and recovers tracts it was not given; the quantity
+is more stable across independent callers than the hard calls it replaces; and
+the 0.5 assumed when phasing is contradicted in both species, by a model free
+to return it and by an independent phasing tool on the same reads.
+\textbf{Two qualifications travel with that last claim.} The asymptote is
+bounded rather than pinned, its profile intervals being too wide to quote a
+value, and it is implementation-dependent: WhatsHap and mycoamr differ twofold
+on identical BAMs because they differ in which pairs they will classify, so a
+user substituting a measured value should measure it with the tool they
+annotate with. Neither rescues 0.5, which lies outside every interval either
+tool produces.
 
 What is not established is that the quantity predicts resistance phenotype
 better than presence does. Seven registered endpoints returned nulls. For six
 the cause lies upstream of the model: cohorts combining retained
 heterozygosity with phenotype variance are scarce --- the large susceptibility
-surveys that do exist report no genomes \citep{mctaggart2020,alkhars2023} --- because the sampling that generates public
-fungal genomes selects against their co-occurrence, which we report as a
-structural property of the archive, having tested it twice across four species
-and 6,536 runs. Scarcity is not the whole account: on four arms the registered
-decision rule turns out to have been close to unsatisfiable on the cohorts it
-was registered against, because P(no wild-type copy) is collinear with the
-predictor it was added to and the cohorts supply too few distinct covariate
-patterns. A pre-registration can fail this way without any threshold being
-moved, and the remedy is to register the detectable effect alongside the
-threshold, which we did for v1.38 and not for the arms before it.
+surveys report no genomes \citep{mctaggart2020,alkhars2023} --- because the
+sampling that generates public fungal genomes selects against their
+co-occurrence, a structural property of the archive we tested twice across four
+species and 6,536 runs. Scarcity is not the whole account: on four arms the
+registered decision rule was close to unsatisfiable on the cohorts it was
+registered against, P(no wild-type copy) being collinear with the predictor it
+was added to and the cohorts supplying too few distinct covariate patterns. A
+pre-registration can fail this way with no threshold moved; the remedy is to
+register the detectable effect alongside the threshold, as we did for v1.38 and
+not before it.
 
 \textbf{The seventh is not explained that way, and we do not explain it that
 way.} The \citet{fan2023} cohort carries the contrast --- 41 isolates that have
