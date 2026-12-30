@@ -6839,3 +6839,94 @@ it gets its own registration and its own untouched cohort.
 - **Primary failed.** Some *C. tropicalis* studies sit near 0.5. That would put
   v1.41 itself in question and is registered as possible rather than dismissed.
 - **NOT EVALUABLE.** Reported with per-study, per-isolate pair counts.
+
+## v1.44 — A third species: is 0.5 wrong everywhere, or only in *Candida*?
+
+*Plan SHA-256 immediately before this line was added:* `3d124d04f80c457d4b585b18c40271ba3af9f6349496d0e0879d8a1fd880e8c0`
+
+Registered 2026-12-30, **before the kernel for this endpoint exists** and
+before any read of this species has been measured.
+
+### Why this exists
+
+Section 3.3 plus v1.41 and v1.42 give two species and a claim that the
+asymptote is genome-dependent. Two points define a line through anything. A
+third species tests whether "0.5 is wrong" is a general property of
+heterozygous diploid fungal genomes or a fact about *Candida albicans* and
+*C. tropicalis*.
+
+*Pichia kudriavzevii* (*Candida krusei*) is the right third case and not a
+convenient one. It is a heterozygous diploid, so the quantity is defined; it
+is intrinsically fluconazole-resistant, so it is squarely in this paper's
+subject matter; and it is **substantially more divergent between its
+haplotypes** than either *Candida* here. That last point is why it is a real
+test rather than a formality: `mycoamr.zygosity.calibrate` records
+`REFERENCE_P_TRANS_ADJACENT = 0.042` against
+`REFERENCE_P_TRANS_ADJACENT_DIVERGENT = 0.272`, so a divergent genome is
+exactly where the asymptote might **not** sit far below 0.5, and where our
+primary criterion might fail. We register it anyway, at the same bar.
+
+### The isolates and reference, fixed here
+
+From `data/pkudriavzevii_ena_snapshot.tsv` — an ENA query for taxon 4909,
+WGS, Illumina, paired, committed with this registration — the study with the
+most qualifying runs, a run qualifying if `base_count` is at least
+**350,000,000** (about 32-fold of the 10.8 Mb genome). That is
+**PRJNA1084001**, with 28 qualifying runs, and from it the **first 3
+accessions in sorted order**:
+
+    SRR28254451 SRR28254452 SRR28254453
+
+Reference: *P. kudriavzevii* `GCF_003054445.1` (ASM305444v1), the NCBI
+reference genome for the taxon. **Fingerprint, with its recipe, verified
+against the downloaded file before this section was written**: **5 contigs**,
+**10,812,555 bases** (sequence lines, newlines stripped), and SHA-256 of the
+sequence with newlines stripped and `acgtn` folded to upper case, first 16
+hex characters, **`230ca1f15650b91f`**. The base count agrees with NCBI's own
+reported assembly length.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **2 of the 3** isolates yield a measurement
+with at least **100,000 read-resolved pairs** each. A more divergent genome
+may also be a harder one to resolve pairs in, and that outcome is reported,
+not worked around.
+
+1. **Primary.** The pooled asymptote's **95% CI upper bound below 0.25** —
+   the same bar as v1.41, v1.42 and v1.43, unchanged for a species where we
+   expect it to be hardest to clear.
+
+**No secondary window is registered, deliberately.** v1.41's and v1.42's
+windows were anchored on a prior measurement in the same species; v1.43's on
+Fan 2023's. There is no prior measurement in *P. kudriavzevii*, so any window
+here would be a number invented to be met. Instead the pooled estimate is
+**classified**, and the three readings are fixed now:
+
+- **inside [0.070, 0.130]** — the *C. albicans* range. The asymptote would
+  then not be simply genome-dependent, and two distant species landing on the
+  same value would need explaining.
+- **inside [0.150, 0.230]** — the *C. tropicalis* range, with the same
+  implication.
+- **outside both** — a third distinct value, which is what "the prior must be
+  measured per genome" predicts and what we expect.
+
+Expecting the third is not the same as being allowed to call it a success:
+the only scored criterion here is the primary.
+
+### What each outcome would mean, written before any is known
+
+- **Primary met, third distinct value.** The strongest form of Section 3.3's
+  conclusion: 0.5 is wrong across three species and three genera-worth of
+  divergence, and the correct value is specific to the genome. `calibrate`
+  stops being a convenience and becomes the only defensible way to set this
+  prior.
+- **Primary met, value inside an existing window.** 0.5 is still wrong, but
+  the asymptote is not freely genome-dependent and may cluster. We would say
+  so and stop short of "measure every genome".
+- **Primary failed.** In a divergent diploid the asymptote is **not** far
+  below 0.5. That would be the most interesting negative in this work: the
+  assumption we have spent three endpoints refuting would turn out to be
+  defensible in precisely the genomes where phase is hardest, and Section 3.3
+  would have to be bounded to low-divergence genomes. It is registered as a
+  real possibility because the library's own constants point at it.
+- **NOT EVALUABLE.** Reported with per-isolate pair counts.

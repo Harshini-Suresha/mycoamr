@@ -52,7 +52,7 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # per-gene and hsp104 breakdowns carry no thresholds and no verdicts.
     ("v1.37", "P(no wild-type copy) under fluconazole selection",
      "own family; one pre-specified permutation test, veto-only control set"),
-    # v1.41, v1.42 and v1.43 are ONE family, deliberately. All three ask
+    # v1.41, v1.42, v1.43 and v1.44 are ONE family, deliberately. All three ask
     # whether Section 3.3's measured trans asymptote generalises beyond the
     # six isolates it was measured on -- v1.41 across species in
     # C. tropicalis, v1.42 across studies within C. albicans, v1.43 across
@@ -75,17 +75,26 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # descriptive at registration because three isolates cannot support the
     # leave-one-out comparison v1.34 registered at six.
     ("v1.41", "Generality of the measured trans asymptote (C. tropicalis arm)",
-     ("Holm across the replication primaries (v1.41, v1.42, v1.43) for any "
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) for any "
       "generality claim; per-cohort primary uncorrected; window descriptive")),
     ("v1.42", "Generality of the measured trans asymptote (C. albicans arm)",
-     ("Holm across the replication primaries (v1.41, v1.42, v1.43) for any "
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) for any "
       "generality claim; per-cohort primary uncorrected; log-loss "
       "descriptive by registration")),
     ("v1.43", ("Generality of the measured trans asymptote "
                "(C. tropicalis, four further studies)"),
-     ("Holm across the replication primaries (v1.41, v1.42, v1.43) for any "
-      "generality claim; per-study primary uncorrected; window and "
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) "
+      "for any generality claim; per-study primary uncorrected; window and "
       "per-study consistency descriptive")),
+    # v1.44 is a third species, and it joins the same family for the same
+    # reason. Its own registration carries no secondary window, because
+    # there is no prior measurement in P. kudriavzevii to anchor one and an
+    # invented window would be unfalsifiable; the classification it does
+    # register is descriptive and carries no test statistic.
+    ("v1.44", "Generality of the measured trans asymptote (third species)",
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) "
+      "for any generality claim; per-cohort primary uncorrected; "
+      "classification descriptive, no window registered")),
     # v1.40 is v1.39's confirmatory form against a harder comparator, on a
     # cohort whose posteriors have not been scored. Its own family: one
     # pre-specified paired difference with a bootstrap CI. Conjunctive

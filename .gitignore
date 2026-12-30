@@ -32,6 +32,10 @@ htmlcov/
 # readable for anyone to recompute the 40-run selection.
 !data/ctropicalis_atlas_manifest.tsv
 !data/ctropicalis_ena_snapshot.tsv
+# The P. kudriavzevii snapshot is tracked for the same reason: v1.44 pins
+# its isolate set by a rule over this file, so the selection is only
+# reproducible if the file it selects from is in the repository.
+!data/pkudriavzevii_ena_snapshot.tsv
 # The v1.18 design matrix, tracked because the manuscript quotes a design
 # sensitivity computed from it; an uncheckable input is not provenance.
 !data/validation/p_no_wt_input_matched_substitution.tsv
