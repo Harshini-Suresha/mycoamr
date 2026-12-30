@@ -7450,3 +7450,702 @@ willing to classify**, not of the genome alone.
    with the tool they will annotate with.
 4. v1.46 is in the Holm replication family and carries the correction already
    recorded there.
+
+## v1.48 — is the posterior better than the genotype likelihoods the caller already gives you?
+
+*Plan SHA-256 immediately before this line was added:* `2bfc56d9ffaa88759e07c7461d61706454602a02e2ffa918038153aaa19866cb`
+
+**Why this endpoint exists.** Section 3.4 scores the genotype posterior against
+two things: how well two hard callers agree with each other, and a crude
+allele-fraction rule with no model. Neither is the comparator a reviewer will
+reach for. Every modern caller already emits per-genotype likelihoods (the
+`PL` field), and those are a probabilistic prediction of exactly the quantity
+our posterior predicts. **If the caller's own `PL` is as well calibrated as our
+beta-binomial posterior, then the posterior adds nothing at the genotype
+level**, and the paper's claim that the probabilistic treatment is worth having
+has to retreat to what it does downstream. That is a real possibility and the
+reason to register before running.
+
+GATK and Octopus are not available in this environment (GATK needs a Java
+runtime that is absent), so this is not a head-to-head against those callers.
+It is something more direct: a comparison against the genotype likelihoods
+already present in the VCFs this paper analyses.
+
+**Isolates.** The four *C. albicans* isolates with both a BAM and a VCF in the
+repository: SRR1542425, SRR1544598, SRR1544616, SRR1544621. The same set as
+v1.46. Four is what is available locally and the registration does not pretend
+otherwise.
+
+**Sites.** Biallelic SNVs where both bcftools and DeepVariant emit a call ---
+the shared-site denominator Section 3.4 already reports, and whose optimism
+Section 3.4 already quantifies.
+
+**Predictors.**
+- **A, mycoamr:** the beta-binomial genotype posterior from allelic depth,
+  with the priors (0.6, 0.3, 0.1) already fixed in the library.
+- **B, the caller's own likelihoods:** `PL` normalised to probabilities as
+  `10^(-PL/10)` divided by their sum. Scored in two variants, both registered
+  here so that neither can be chosen after the fact:
+  - **B1, prior-matched:** `PL` combined with the same (0.6, 0.3, 0.1) priors,
+    so the only difference from A is the emission model. **This is the primary
+    comparator**, because comparing our posterior to a flat-prior likelihood
+    would credit us for the prior rather than the model.
+  - **B2, flat:** `PL` normalised with no prior, which is what a user reading
+    the VCF would get.
+
+**Truth.** DeepVariant's genotype call at the same site. Orthogonal to both
+predictors, which are computed from bcftools' depths and likelihoods.
+
+**Metric.** Multiclass Brier score over the three genotype states, per site,
+averaged within isolate; paired by isolate.
+
+**Primary criterion (pre-committed).** mycoamr beats B1 if **both** hold:
+1. the mean paired Brier difference (B1 minus mycoamr) has a 95% bootstrap CI
+   over isolates strictly above 0; **and**
+2. mycoamr is ahead in **at least 3 of the 4** isolates.
+
+**Secondary (pre-committed).** The same two conditions against B2.
+
+**Evaluability floor.** At least 5,000 qualifying shared sites per isolate, and
+at least 3 of 4 isolates usable. Below that the endpoint is reported as not
+evaluable rather than as a result.
+
+**What failure means, stated before the data are seen.** If B1 matches or beats
+mycoamr, the manuscript will say so in Section 3.4 and will stop implying the
+posterior is a better genotyper. The claim then available is narrower and still
+true: the posterior propagates into P(no wild-type copy) with calibrated
+uncertainty, which a `PL` field does not do. We will not reframe a loss as a
+draw, and we will not substitute B2 for B1 if B2 is the flattering one.
+
+**Known dependence.** A and B are both computed from the same reads, and
+bcftools produced both the depths A uses and the likelihoods B uses. This is
+not an independent-data comparison and is not presented as one; it asks
+whether our model extracts more from the same evidence than the caller's own
+likelihood does.
+
+## v1.49 — does the C. albicans asymptote hold on more than three isolates?
+
+*Plan SHA-256 immediately before this line was added:* see the stamp recorded
+with this section's result, which is computed on the file as it stood before
+v1.49 was appended.
+
+**Why.** v1.47's *C. albicans* asymptote rests on the three isolates whose
+per-bin records were committed. The manuscript says so, but three is thin for
+a parameter the paper leans on.
+
+**What is added.** The v1.46 calibration run produced full per-bin records for
+four further *C. albicans* isolates (the Ford 2015 set), which will be
+committed to `data/v146/trans_prior/`. Re-fitting the free asymptote over
+**seven** isolates is the test.
+
+**This is not blind, and we say so.** The three-isolate answer is known
+(*a* = 0.1626, 95% profile CI [0.1602, 0.3720]). The criteria below are fixed
+before the seven-isolate fit is run, but they are not fixed in ignorance of the
+three-isolate one, and the result must be read with that in mind.
+
+**Criteria (pre-committed).**
+- **Primary:** the pooled seven-isolate 95% profile CI upper limit stays
+  **below 0.5**. This is the claim the manuscript makes and the one that must
+  survive a wider base.
+- **Secondary:** the seven-isolate point estimate falls **inside** the
+  three-isolate interval [0.1602, 0.3720]. Failure here means the three-isolate
+  estimate was not representative, which we would report as such.
+- **Tertiary:** the fit converges in **all seven** isolates under the
+  convergence settings recorded in `examples/free_asymptote_fit.py`.
+
+**Evaluability floor.** At least 100,000 resolved pairs per added isolate; at
+least 6 of 7 isolates converged.
+
+**What failure means.** If the primary fails, Section 3.3's central claim does
+not hold on a wider base and the manuscript must retract it rather than report
+the three-isolate version. If only the secondary fails, the bound stands and
+the point estimate is withdrawn as unrepresentative.
+
+### v1.48 — result
+
+*Plan SHA-256 immediately before this line was added:* `29df4d6e952e02006123c58a5f636fb628477e6f3a4447a0ee9d47bfe59f6790`
+
+**EVALUABLE**, 4 of 4 isolates usable. **Primary MET. Secondary MET.** The
+posterior beats the caller's own genotype likelihoods, and does so in every
+isolate.
+
+| isolate | shared sites | mycoamr | PL, prior-matched | PL, flat | difference |
+|---|---|---|---|---|---|
+| SRR1542425 | 26,351 | 1.23569 | 1.35449 | 1.35225 | +0.11880 |
+| SRR1544598 | 26,589 | 0.97978 | 1.13164 | 1.12911 | +0.15187 |
+| SRR1544616 | 33,935 | 0.81841 | 0.91085 | 0.90870 | +0.09244 |
+| SRR1544621 | 47,860 | 0.26794 | 0.32204 | 0.31932 | +0.05410 |
+| **pooled** | **134,735** | | | | **+0.10430** |
+
+Primary (prior-matched, the registered comparator): mean paired Brier
+difference **+0.10430**, 95% bootstrap CI
+**[+0.07027, +0.13701]**, ahead in
+**4 of 4**. Both conditions met: the interval is strictly above
+zero and the floor of 3 of 4 is cleared. Secondary (flat PL) agrees:
++0.10189 [+0.06767, +0.13457], ahead in
+4 of 4. The two variants differ by about 0.002, so the result
+does not depend on which prior the comparator is given, which is what
+registering both was for.
+
+**This is the comparator Section 3.4 was missing.** Not caller-versus-caller
+agreement and not a crude allele-fraction rule, but the probabilistic output a
+modern caller already hands the user. On the same reads, scored against an
+orthogonal caller's genotypes, the beta-binomial posterior is better than the
+`PL` field by about 0.10 Brier units in every isolate.
+
+#### The caveat the absolute numbers force, which we report rather than bury
+
+**The absolute Brier scores are bad.** A uniform predictor over three
+genotypes scores 0.667; mycoamr scores 0.268 to 1.236 and the `PL` comparator
+0.322 to 1.354. Three of four isolates are therefore **worse than guessing**
+for both predictors. That is not a calibration failure peculiar to either one:
+it is what happens when the scoring truth is another caller's opinion rather
+than truth. Where bcftools and DeepVariant disagree confidently, any confident
+predictor built on bcftools' evidence is punished, and both are.
+
+So v1.48 supports a strictly relative claim: **given the same reads, our model
+extracts more than the caller's own likelihood does.** It does not show the
+posterior is well calibrated against genotype truth, and nothing here should be
+read that way. Section 3.2's calibration numbers, which are measured against
+simulated truth and against an orthogonal caller on real data, remain the only
+absolute-calibration evidence in the paper.
+
+#### Dependence, stated in the registration and repeated here
+
+Both predictors come from the same reads, and bcftools produced both the
+depths the posterior uses and the likelihoods the comparator uses. This asks
+whether the model extracts more from the same evidence, not whether two
+independent measurements agree.
+
+#### What could not be done
+
+GATK and Octopus are not installed in this environment and GATK requires a
+Java runtime that is absent, so this is not a head-to-head against those
+callers. A reviewer asking specifically for GATK HaplotypeCaller will not find
+it here, and the manuscript will say that rather than implying the comparison
+was made.
+
+### v1.49 — result
+
+*Plan SHA-256 immediately before this line was added:* `b4e62a3ad4356d68e9c52c6a6b97865f486686d8e59f5c1ec2054c6f714e9606`
+
+**EVALUABLE.** **Primary MET, secondary MET, tertiary MET.** The
+*C. albicans* asymptote holds on a wider base, and the three-isolate estimate
+was representative.
+
+| | v1.47, 3 isolates | v1.49, 7 isolates |
+|---|---|---|
+| *a* | 0.1626 | **0.1716** |
+| 95% profile CI | [0.1602, 0.3720] | **[0.1695, 0.3787]** |
+| resolved pairs | 765,719 | **1,627,600** |
+| excludes 0.5 | yes | **yes** |
+
+- **Primary met:** the upper profile limit is 0.3787, far below
+  0.5. The claim Section 3.3 makes survives more than doubling the evidence.
+- **Secondary met:** 0.1716 falls inside the three-isolate interval
+  [0.1602, 0.3720], so the three-isolate estimate was not an outlier. The
+  point estimate moved by 0.0090, upward.
+- **Tertiary met:** all 19 isolates converged (12 *C. tropicalis*, 7
+  *C. albicans*) under the settings recorded in the fitting script.
+
+*C. tropicalis* is unchanged at 0.2439
+[0.2428, 0.4329], as it must be: no isolates were
+added to that arm, and reproducing it is a check that the widened run did not
+disturb the existing one.
+
+**v1.47's own secondary still fails, and that is the right answer.** The
+seven-isolate interval is 0.2092 wide against the 0.20 cap
+registered for quoting a value. More isolates bounded the asymptote better but
+did not pin it, so **"bounded, not pinned" stands** and the manuscript keeps
+reporting the bound rather than the estimate. Adding evidence did not rescue a
+criterion that was failed on its merits.
+
+**Reading this honestly: the criteria were not set in ignorance.** v1.49 was
+registered knowing the three-isolate answer, which is stated in its
+registration. The primary and secondary are the two ways this could have
+embarrassed the paper -- the bound breaking, or the estimate moving outside its
+own interval -- and neither happened. That is worth something, but it is not
+the same as a blind test, and the record says so.
+
+**What this fixes.** Section 3.3 said the *C. albicans* asymptote rested on
+three isolates. It now rests on seven and 1.63 million resolved pairs, with the
+four added isolates coming from a third independent study (Ford 2015) whose
+per-bin records are committed under `data/v146/trans_prior/`.
+
+### v1.43 — result
+
+*Plan SHA-256 immediately before this line was added:* `d3e092712c7ffdc6afef253758fe3bc7a0f893e5f5d388d65158a244f92c3526`
+
+**EVALUABLE** — all four studies yielded at least two isolates above the
+100,000-pair floor. **Primary MET. Secondary MET. Tertiary MET.**
+**0.1908 is the species' number, not Fan 2023's.**
+
+11 of 12 isolates cleared the pair floor; SRR20760337 fell short at 92,528
+pairs and is excluded, as registered, rather than admitted by relaxing the
+floor. No download or calling failures in any of the four kernels.
+
+| study | isolates | resolved pairs | pooled *p*(trans) | inside [0.150, 0.230] |
+|---|---|---|---|---|
+| PRJNA604451 | 3 | 458,055 | 0.1866 | yes |
+| PRJNA1334599 | 3 | 370,209 | 0.2009 | yes |
+| PRJNA1261104 | 3 | 500,401 | 0.2275 | yes |
+| PRJNA865384 | 2 | 234,376 | 0.2300 | **no** |
+| **pooled** | **11** | **1,563,041** | **0.2096** | **yes** |
+
+Pooled asymptote **0.2096**, 95% Wilson CI
+**[0.2090, 0.2102]** over
+1,563,041 read-resolved pairs.
+
+- **Primary met:** the CI upper bound is 0.2102, below the
+  registered 0.25. 0.5 is wrong in *C. tropicalis* outside Fan 2023 as well.
+- **Secondary met — this is the one that mattered.** The pooled estimate falls
+  inside the window fixed in advance around Fan 2023's 0.1908. v1.41's reading
+  survives: the asymptote is a property of the species, not of that cohort.
+- **Tertiary met:** 3 of 4 studies have their own pooled estimate inside the
+  window, so the pooled figure is not an average of studies scattered either
+  side.
+
+#### The one study outside, and why we are not rounding it in
+
+PRJNA865384 (Keighley 2022) pools to **0.230028** against a window whose upper
+bound is **0.230000**. It is outside by 28 parts per million. It would be easy
+to call that inside, and we do not: the bound was written as 0.230 before any
+of these reads were measured, and a criterion that bends by 0.00003 when the
+result is close is not a criterion. It is recorded as outside, the tertiary is
+scored 3 of 4 rather than 4 of 4, and the margin is stated here so no reader
+has to discover it. The study also contributes only two usable isolates, the
+minimum the registration allows, so its estimate is the least precise of the
+four.
+
+#### What this fixes in the manuscript
+
+Section 3.3 reported 0.1908 from 12 isolates **all drawn from Fan 2023**, and
+a reviewer could fairly have said the species claim rested on one cohort.
+It now rests on **five studies and 23 isolates**: Fan 2023's twelve at 0.1908
+and four further studies' eleven at 0.2096, with the new
+pooled estimate inside a window fixed around the old one.
+
+#### Descriptive, not a criterion
+
+Held-out binomial log-loss per pair: **0.6931**
+under the assumed 0.5 against **0.5134** under
+the pooled estimate. Reported as descriptive because v1.43 registered no
+held-out comparison; it is the same direction and rough magnitude as
+Section 3.3's, and is not scored.
+
+Heterozygosity density is recorded per isolate and remains descriptive by
+registration: the asymptote and the het-site count have already been seen
+together for 21 earlier isolates, so any relationship fitted including them is
+exploratory and would need its own registration and its own untouched cohort.
+
+## v1.50 — phase against a long-read phased diploid assembly
+
+*Plan SHA-256 immediately before this line was added:* `b8891b5fc76f0ab52cad0f750457962e0d7696c03e22e5e3e0af2668eeeb9cf6`
+
+**Why, and a correction.** Every validation of the phase prior in this paper
+scores short-read evidence against short-read evidence. v1.45 shows the LOH
+inference recovers tracts it generated itself; v1.46 shows two short-read
+tools disagree by a factor of two. Neither measures phase against anything
+determined independently of short reads. **We previously stated that no
+orthogonal ground truth was obtainable from public data. That was wrong**, and
+this registration records the correction: a phased diploid long-read assembly
+determines, for a heterozygous pair, which alleles sit on the same homologue,
+without using the short-read evidence mycoamr uses at all.
+
+**Truth.** The two deposited haplotype assemblies of *C. albicans* NCYC 4144
+(**GCA_005890765.1**, chromosome level, and **GCA_005890695.1**, contig
+level), from the PacBio phased diploid assemblies of the oak-strain study
+(PacBio reads SRR8928624/25/26 under PRJNA533645). Each assembly carries one
+homologue's allele at a heterozygous site. Two het sites are in *cis* when
+their alt alleles fall on the same assembly and in *trans* when they fall on
+opposite ones. Both assemblies are aligned to the SC5314 reference this paper
+uses throughout, with minimap2, so no coordinate lift between assemblies is
+needed for the variant calls.
+
+**Test data.** **ERR14839477**, Illumina reads for the NCYC 4144 parental
+strain (PRJEB88226, 4.24 Gbp). Aligned and called with the same pipeline used
+for every other isolate in this paper.
+
+**Pre-committed criteria.**
+1. **Primary — does read-backed phase agree with the assembly?** Among
+   heterozygous pairs that the assemblies resolve unambiguously **and** that
+   mycoamr resolves from spanning reads, agreement is at least **0.90**.
+2. **Secondary — is the prior's regime right where reads cannot see?** Among
+   pairs the assemblies resolve but mycoamr **cannot** resolve from reads, the
+   observed *trans* fraction has its **95% CI upper bound below 0.25** — the
+   same bar as v1.41, v1.42 and v1.43. This is the test that matters: it asks
+   an independent method whether 0.5 is wrong for exactly the pairs the prior
+   is applied to.
+3. **Tertiary — is the measured value right, not just its regime?** That
+   observed *trans* fraction falls inside **[0.070, 0.130]**, the
+   *C. albicans* window fixed in v1.41 and v1.42.
+
+**Evaluability floor.** At least **10,000** heterozygous pairs resolved by the
+assemblies within the 600 bp window this paper measures, and at least
+**60%** of SC5314 covered by an unambiguous alignment of both assemblies.
+Below either, the endpoint is reported as not evaluable.
+
+**Caveats registered in advance, because they bound what a pass would mean.**
+- The Illumina run is the parental strain of a later evolution experiment,
+  deposited years after the PacBio reads. The strain designation is the same;
+  the passage is not. Real genetic difference between the sequenced stocks is
+  possible, so disagreement cannot be attributed to method alone, and a
+  failure of the primary would have to be read with that in mind.
+- The assemblies are themselves inferred. FALCON-Unzip phases from long reads
+  and can switch haplotypes; the published assemblies phase 84--92% of the
+  genome, not all of it. "Truth" here means an independent inference from
+  different data, not ground truth in an absolute sense, and the manuscript
+  will say so wherever this result appears.
+- Pairs the assemblies cannot resolve are excluded, and that exclusion is not
+  random: it will favour regions that assemble cleanly. The fraction excluded
+  is reported.
+
+**What failure means.** If the primary fails, mycoamr's read-backed phase
+disagrees with an independent determination and Section 2.4's phase handling
+needs revisiting before anything downstream of it is trusted. If the secondary
+fails, an orthogonal method does not support the claim that 0.5 is wrong for
+unresolved pairs, and Section 3.3's central argument loses its only
+non-short-read support. If only the tertiary fails, the regime holds and the
+measured value does not transfer to this strain, which would be reported as a
+further instance of the species- and method-dependence v1.43 and v1.46 already
+establish.
+
+### v1.50 — result
+
+*Plan SHA-256 immediately before this line was added:* `5d8eeacc285aa3e8a15f395f6925784d5b3f5fdcfca13b67a0f96c2b3dc343b3`
+
+**EVALUABLE** — 85.0% of the reference covered once
+by both haplotypes, against a 60% floor, and
+382,363 assembly-resolved
+pairs against a 10,000 floor.
+
+**Primary MET, and decisively. Secondary FAILED. Tertiary FAILED.**
+This is the most informative endpoint in the paper and it does not say one
+thing.
+
+#### Primary: read-backed phase is right
+
+On the **312,655** pairs that both the assemblies and the
+reads resolve, mycoamr agrees with the assembly on
+**99.87%** (312,254 agree, 401
+disagree), against a registered bar of 90%. Where mycoamr says it knows the
+phase, an independent determination from PacBio reads and a different
+assembler says the same thing. Section 2.4's phase handling is validated
+against something that is not short-read evidence.
+
+#### Secondary: the prior is applied to a population it was not measured on
+
+On the **69,708** pairs the assemblies resolve but the
+reads **cannot**, the observed *trans* fraction is
+**0.3808** (95% Wilson CI
+[0.3772, 0.3844]). The
+registered bar was a CI upper bound below 0.25. It is
+0.3844. **The secondary fails, and not narrowly.**
+
+The tertiary fails with it: 0.3808 is nowhere near
+[0.070, 0.130].
+
+**What this means, stated plainly.** Every asymptote in this paper is measured
+on pairs the reads resolve and then applied to pairs the reads cannot. Those
+are not the same population, and now we can see by how much they differ. A
+pair is unresolved precisely because the evidence linking its two sites is
+weak — greater separation, lower coverage, fewer spanning fragments — and
+weakly linked pairs are more often in *trans*. The measured 0.097, and the
+0.1716 and 0.2439 asymptotes of v1.47 and v1.49, describe the resolved
+population. For the unresolved population the answer is about
+**3.9 times larger**.
+
+This is the same ordering every comparator in the paper has produced, and it
+is now monotonic in how weakly linked the admitted pairs are: mycoamr's
+directly resolved pairs 0.10, WhatsHap's transitively linked sets 0.20
+(v1.46), and the pairs no short-read method can link at all
+0.3808. v1.46 was read as implementation dependence. It
+is better read as the same effect seen at a different point on the same
+gradient, and v1.47's fitted distance dependence predicts the direction.
+
+#### What it does not overturn
+
+**0.5 is still excluded**, by an orthogonal method, on exactly the pairs the
+prior is applied to: the CI upper bound is 0.3844. The
+central claim of Section 3.3 — that the conventional 0.5 is wrong — survives
+contact with long reads. What does not survive is the idea that the measured
+resolved-pair value is the right number to substitute for it.
+
+#### The consequence for the shipped library, which we are not changing here
+
+`DEFAULT_P_TRANS_UNRESOLVED` is **0.5**, with the measured value shipped
+alongside as `MEASURED_P_TRANS_UNRESOLVED` rather than made the default. That
+decision was made for conservatism before any of this was known, and this
+result vindicates it: for the unresolved pairs the default actually governs,
+0.5 is wrong but far closer to right than the measured alternative would have
+been. Had the measured value been promoted to the default, the library would
+now be understating *trans* roughly fourfold on exactly those pairs. **The
+default stays 0.5.** Choosing a new default is a separate decision that needs
+its own registration and more than one strain; it is not made here, and it is
+not made by this result.
+
+#### Caveats, as registered before the measurement
+
+- The Illumina run is the parental strain of a later evolution experiment
+  (ERR14839477, PRJEB88226), deposited years after the PacBio reads
+  (SRR8928624/25/26, PRJNA533645). Same strain designation, different passage.
+  Real genetic difference between the stocks is possible. The 99.87% primary
+  agreement bounds how much of it can matter: a strain that had drifted
+  substantially could not agree with the assembly that well on a third of a
+  million pairs.
+- The assemblies are themselves inferred. FALCON-Unzip can switch haplotypes,
+  and the published assemblies phase 84--92% of the genome. A switch inside a
+  600 bp window would read as *trans*; switches at haplotig boundaries, which
+  average roughly 180 kb apart here, are far too sparse to produce a 0.38
+  *trans* fraction at this range, but mosaicism in the primary assembly cannot
+  be excluded and would inflate the figure.
+- Pairs either assembly leaves ambiguous (116,560
+  of them) are excluded, and that exclusion favours regions that assemble
+  cleanly.
+- One strain. The secondary's failure is established here on *C. albicans*
+  NCYC 4144 and is not a species constant; it is a demonstration that the
+  resolved and unresolved populations differ, not a measurement of by how much
+  in general.
+
+### 2026-12-30 — what v1.50 does to the paper's one utility claim
+
+*Plan SHA-256 immediately before this line was added:* `c8cb49cb492918560e7a92a0d5be92a2cc583f57ed85179c2fdef667309e64b9`
+
+**Descriptive, not a registered endpoint.** Everything below is arithmetic on
+v1.50's already-scored measurement, introducing no new data and no new
+threshold. It is recorded because the implication is adverse and a reader is
+owed it, not because it passed a test. A confirmatory claim in either
+direction needs its own registration, and none is made here.
+
+**The tension.** Section 3.3, the Discussion and the abstract all state that
+substituting the measured *trans* value for 0.5 **reduces held-out prediction
+error by 56% in six of six isolates**, and Section 3.3 calls it "the one
+utility claim this paper establishes". Section 3.3 and the Discussion both
+scope it, correctly, "against read-resolved ground truth". v1.50 measured the
+*trans* fraction on the pairs the reads **cannot** resolve --- the population
+the parameter is actually applied to --- at **0.3808** over 69,708 pairs. The
+56% was therefore demonstrated on the population where the measured value is
+right, while the library uses the parameter on the population where it is
+wrong.
+
+**How wrong, scored properly.** An earlier reading of this compared constants
+by absolute difference from 0.3808, which is the wrong rule for a binomial
+prediction and understates the case. Held-out binomial log-loss and Brier per
+pair, against v1.50's own counts on the unresolved population:
+
+| constant | log-loss | Brier | abs. difference |
+|---|---|---|---|
+| assumed 0.5 | 0.6931 | 0.2500 | 0.1192 |
+| measured 0.097 | 0.9516 | 0.3163 | 0.2838 |
+| v1.49 asymptote 0.1716 | 0.7878 | 0.2796 | 0.2092 |
+| v1.47 *C. tropicalis* 0.2439 | 0.7104 | 0.2545 | 0.1369 |
+| oracle (0.3808) | 0.6645 | 0.2358 | 0.0000 |
+
+On this population, substituting 0.097 for 0.5 makes held-out phase prediction
+**worse by 37.3% in log-loss and
+26.5% in Brier**. The conclusion does not
+depend on the scoring rule: every rule tried puts 0.5 closer than the measured
+value, and the assumed constant is beaten only by the oracle and, narrowly, by
+the *C. tropicalis* asymptote.
+
+**What this does and does not overturn.** The 56% is **true as stated** and is
+not retracted: on read-resolved pairs, the measured value really does predict
+held-out phase better than 0.5. What fails is the inference a reader will draw
+--- that substituting the measured value improves the library's behaviour. On
+the pairs the library actually applies it to, it does the opposite. The claim
+is therefore correctly scoped and wrongly suggestive, which is a scoping
+problem and not a false statement.
+
+**What was changed in the manuscript on the strength of this, and what was
+not.** Changed: the abstract's utility sentence now carries the same
+"read-resolvable pairs" scope its own preceding clause already carried, and
+the Discussion names the population mismatch and points to the long-read
+result. Both are statements of fact about what was measured on what, and
+neither is a new claim. **Not changed:** the 56% figure itself, which stands;
+and the degradation above is **not** written into the paper as a result. To
+state "substituting degrades prediction by 37%"
+as a finding would be a new utility claim in the opposite direction, decided
+after seeing the data, which is the trap this plan exists to avoid. If it is
+to be claimed, it gets a registration and a bar fixed first.
+
+**Consistency note against our own earlier reasoning.** The same arithmetic was
+used to conclude that `DEFAULT_P_TRANS_UNRESOLVED` should stay 0.5, and that
+conclusion was drawn for the default without being carried over to the utility
+claim in the same session. That was an inconsistency on our part, not a new
+fact, and this note is where it is reconciled.
+
+## v1.51 — Does the prior's population difference replicate, and does it change what the library outputs?
+
+*Plan SHA-256 immediately before this line was added:* `627137efd03fbf607401f49907b9e3057e2973209397e929d3413bf1603ba28f`
+
+Registered 2026-12-30, **before any genome beyond NCYC 4144 has been selected
+or measured**, and before any annotation has been re-run under a switched
+prior.
+
+### What is already known, declared so this is not mistaken for a blind test
+
+v1.50 measured, on *C. albicans* NCYC 4144, a *trans* fraction of **0.3808**
+[0.3772, 0.3844] on the 69,708 pairs its assemblies resolve and its reads
+cannot, against ~0.10 on pairs the reads do resolve. The note preceding this
+section then scored the shipped constants on that population by log-loss and
+Brier and found 0.5 closer than every measured value. **All of that is
+already computed.** A registration that pretended the direction were unknown
+on that strain would be theatre.
+
+This endpoint therefore registers the two things that are **not** determined
+by it, and fixes their bars before the data exist:
+
+1. whether the population difference is a property of *C. albicans* or of one
+   strain's assemblies, which needs genomes v1.50 did not use; and
+2. whether the choice of prior changes **mycoamr's actual output**, which no
+   endpoint in this plan has ever measured and which is the only question a
+   user of the library has.
+
+The second matters because the LOH analogue already came out the other way:
+`DEFAULT_MEAN_TRACT` is wrong by an order of magnitude and changes only 0.34%
+of calls. A parameter can be wrong and inert. We do not know which this is.
+
+### Genome selection, fixed here
+
+Candidates are public assemblies satisfying all of: a *C. albicans* genome
+with **two haplotype-resolved assemblies** in GenBank from a single BioProject;
+a short-read run for the **same strain designation** in ENA or SRA that is
+paired, Illumina, and at least 350,000,000 bases; and no overlap with
+PRJNA533645 or ERR14839477, which v1.50 used. Candidates are taken in
+ascending BioProject accession order, and **the first two that satisfy every
+condition are the set**. No genome is swapped afterwards, and one that fails
+to produce a measurement is reported rather than replaced. The selection rule
+is stated in full so the set can be regenerated.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** for the primary unless at least **2 qualifying genomes**
+yield at least **10,000 assembly-resolved-but-read-unresolved pairs** each,
+with at least **60%** of the reference covered once by both haplotypes --- the
+same floors v1.50 registered. Fewer than two qualifying genomes is reported as
+"not evaluable, no replication available", not as support.
+
+1. **Primary --- does the population difference replicate?** In **each** of
+   the qualifying genomes, the *trans* fraction on unresolved pairs has its
+   95% Wilson CI **lower bound strictly above** that same genome's own
+   resolved-pair *trans* fraction. Each genome is its own control, so this
+   tests the difference and not the magnitude, and it cannot be met by a
+   genome whose two populations agree.
+2. **Secondary --- does it change the output?** Re-annotating the 28-isolate
+   *C. tropicalis* cohort and the 6 *C. albicans* isolates of Section 3.3
+   under `p_trans_unresolved` = 0.5 against the shipped measured value, the
+   fraction of resistance-associated variant calls whose P(no wild-type copy)
+   changes by more than **0.05** is **above 0.05** --- that is, more than one
+   call in twenty moves materially. Met means the parameter is live; failed
+   means it is inert and the whole dispute is academic for users, which is a
+   result either way and will be reported as one.
+3. **Tertiary --- does any verdict flip?** The number of calls whose buffered
+   / not-buffered verdict changes sign at the library's own reporting
+   threshold, as a count with its denominator. **No bar is set and none is
+   implied**: this is registered as descriptive because we have no principled
+   threshold for "enough flips to matter", and inventing one after seeing the
+   count is precisely what this plan forbids.
+
+### What this endpoint cannot do
+
+It cannot establish the magnitude of the degradation on unresolved pairs, and
+no criterion here attempts to. The constants being compared were measured on
+the resolved population and the comparison is confounded with everything that
+makes a pair unresolvable. A claim that substituting the measured value
+degrades prediction by any particular factor would need its bar fixed before
+the data, on genomes not yet used, and is **not** registered here.
+
+It also cannot settle what the default should be. `DEFAULT_P_TRANS_UNRESOLVED`
+stays **0.5** regardless of this outcome; changing a shipped default is a
+decision about user impact, not a decision this endpoint licenses.
+
+### v1.51 — amendment to the genome selection rule, before any candidate was listed
+
+*Plan SHA-256 immediately before this line was added:* `9f452b97310a6a3b44fb672564b23f3a587b751cb65d3f4d82990456664ddabb`
+
+The selection rule registered above requires "two haplotype-resolved
+assemblies in GenBank **from a single BioProject**". That clause is factually
+wrong about how NCBI represents haplotype pairs, and applied literally it
+would exclude the very genome it was modelled on.
+
+v1.50's pair, queried from the NCBI Datasets API:
+
+| accession | BioProject | BioSample | strain | assembly_type |
+|---|---|---|---|---|
+| GCA_005890765.1 | PRJNA543141 | SAMN11464299 | NCYC 4144 | haploid |
+| GCA_005890695.1 | **PRJNA543257** | SAMN11464299 | NCYC 4144 | **alternate-pseudohaplotype** |
+
+The two haplotypes sit under **different BioProjects** and are linked by
+**BioSample** and by `assembly_type`, not by BioProject. The clause was
+written from an assumption about NCBI's data model that is simply untrue.
+
+**Corrected rule.** A candidate is a pair of GenBank assemblies that share a
+**BioSample accession**, where one carries `assembly_type` of
+`alternate-pseudohaplotype` (or the pair is otherwise a principal and
+alternate haplotype of one genome), with the short-read, exclusion and
+ordering conditions unchanged: a paired Illumina run of at least 350,000,000
+bases for the same strain designation; no use of SAMN11464299, PRJNA533645 or
+ERR14839477; candidates taken in **ascending BioSample accession order**, and
+the first two that satisfy every condition are the set.
+
+**Why this is an amendment and not a result-driven choice.** It is made
+*before any candidate has been listed*. What prompted it is a property of
+v1.50's own assemblies, which were already in the plan, not anything about the
+genomes this endpoint will use: at the time of writing we do not know how many
+*C. albicans* BioSamples carry an alternate pseudohaplotype, which strains
+they are, or whether any has matching short reads. Every bar in the
+registration above --- the conjunctive per-genome primary, the 0.05 output
+threshold, the 10,000-pair and 60%-coverage floors --- is **unchanged**, and
+none of them is touched here.
+
+**What is not fixed by this.** If fewer than two candidates satisfy the
+corrected rule, the primary is reported as "not evaluable, no replication
+available", exactly as registered. Widening the rule further to reach two
+genomes is not permitted, and the ordering rule stays so the set cannot be
+chosen for its answer.
+
+### v1.51 — the selected set, fixed before any measurement
+
+*Plan SHA-256 immediately before this line was added:* `25c0a34f104c327e840e590d1cd0ddb784d8db4ba95eba60f3c65d5a903846f5`
+
+Applying the corrected rule to all 149 GenBank *C. albicans* assemblies
+(NCBI Datasets API, taxon 5476), **four** BioSamples carry an alternate
+pseudohaplotype. One is v1.50's and is excluded. In ascending BioSample
+accession order the remainder are:
+
+| BioSample | strain | haploid | alternate pseudohaplotype |
+|---|---|---|---|
+| SAMN11464300 | NCYC 4145 | GCA_005890775.1 | GCA_005890685.1 |
+| SAMN11464301 | NCYC 4146 | GCA_005890745.1 | GCA_005890705.1 |
+| SAMN39862059 | 101 | GCA_041438225.1 | GCA_041438215.1 |
+
+**The first two are the set: NCYC 4145 and NCYC 4146.** SAMN39862059 is third
+in order and is not used; it is recorded here so the rule can be checked
+rather than taken on trust.
+
+**Short-read tie-break, stated before measuring.** The registration requires a
+paired Illumina run of at least 350,000,000 bases for the same strain
+designation but does not say which run when several qualify, and several do:
+13 for NCYC 4145 and 7 for NCYC 4146. We take the **direct analogue of
+v1.50's choice** --- the parental-strain run of PRJEB88226, the same study and
+the same passage role as v1.50's ERR14839477 --- so that the three genomes
+differ in strain and in nothing else:
+
+| strain | run | study | bases |
+|---|---|---|---|
+| NCYC 4145 | ERR14839478 | PRJEB88226 | 4,110,512,694 |
+| NCYC 4146 | ERR14839479 | PRJEB88226 | 3,815,921,927 |
+
+This rule is chosen for parallelism with v1.50 and is fixed here before either
+run is aligned. It also carries v1.50's caveat unchanged and for the same
+reason: these Illumina runs were deposited years after the PacBio reads, same
+strain designation and different passage, so real divergence between stocks is
+possible and the primary's agreement figure bounds how much of it can matter.
+
+**Assembly coverage, measured before the reads were touched.** Both genomes
+clear the registered 60% floor: NCYC 4145 covers 13,037,156 bp (**91.3%**) once
+by both haplotypes with 99,848 heterozygous sites, NCYC 4146 covers
+12,375,920 bp (**86.6%**) with 79,682. Assembly-wide *trans* fractions over all
+pairs within 600 bp are 0.3269 and 0.3432 --- reported here as the inputs they
+are, not as the endpoint, which is the resolved-versus-unresolved split and
+needs the short reads.

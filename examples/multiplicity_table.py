@@ -97,6 +97,58 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # they are reported jointly and uncorrected. It is also not a hypothesis
     # test about nature: the tracts come from the model's own generative
     # process, so there is no population parameter to be wrong about.
+    # v1.50's three criteria are hierarchical by registration: the secondary
+    # is only interpreted if read-backed phase agrees with the assembly, and
+    # the tertiary only if the regime holds. A fixed testing sequence spends
+    # no extra alpha, so no adjustment is applied; the ordering is the
+    # correction and it was fixed before the assemblies were aligned.
+    ("v1.50", "Phase against a long-read phased diploid assembly",
+     ("No correction: three hierarchically ordered criteria, the sequence "
+      "fixed in advance; a gatekeeping order spends no extra alpha")),
+    # v1.51's two confirmatory criteria test different hypotheses on
+    # different data: the primary asks whether the resolved and unresolved
+    # pair populations differ in genomes v1.50 did not use, the secondary
+    # whether switching the prior moves mycoamr's output on an annotation
+    # cohort. Neither substitutes for the other and passing one licenses no
+    # claim about the other, so Holm across them would correct for tests that
+    # cannot inflate each other's error rate -- the same reason v1.48 takes no
+    # correction. They are not hierarchical either, so v1.50's gatekeeping
+    # rationale does not carry: output impact is measurable whether or not the
+    # population difference replicates.
+    #
+    # Two further features make this conservative rather than permissive. The
+    # primary is conjunctive -- the criterion must hold in EVERY qualifying
+    # genome, each against its own resolved-pair fraction -- which lowers the
+    # false-positive rate rather than raising it. And the secondary is
+    # registered to be reported in both directions: failure means the
+    # parameter is inert, which is stated in advance as a result and not a
+    # null to be buried, so there is no single claim being given two chances.
+    # The tertiary carries no bar by registration and spends no alpha.
+    #
+    # It is not in the replication family (v1.41-v1.44, v1.46), which tests
+    # whether the asymptote generalises across cohorts. v1.51 tests whether
+    # two populations differ and whether the parameter is live.
+    ("v1.51", ("Replication of the prior's population difference, and whether "
+               "the prior changes the library's output"),
+     ("No correction: two confirmatory criteria on different hypotheses and "
+      "different data, neither substituting for the other; the primary is "
+      "conjunctive across genomes and the secondary is pre-committed to be "
+      "reported in both directions, so no claim is given two chances")),
+    # v1.48 asks a different question from the asymptote family entirely --
+    # whether the genotype posterior beats the caller's own likelihoods -- and
+    # is a single registered primary with one pre-committed criterion. It
+    # shares no hypothesis with the replications, so Holm across them would
+    # correct for tests that cannot inflate its error rate.
+    ("v1.48", "Posterior versus the caller's own genotype likelihoods",
+     ("No correction: a single registered primary on a hypothesis the "
+      "replication family does not share")),
+    # v1.49 is v1.47's own fit on a wider base, not a new sample testing
+    # whether the parameter generalises. It re-asks one question with more of
+    # the same evidence, and its criteria were set knowing the narrow answer,
+    # which is recorded with the result rather than corrected for.
+    ("v1.49", "The C. albicans asymptote on seven isolates rather than three",
+     ("No correction: re-fit of v1.47 on a wider base, registered "
+      "non-blind and reported as such; not in the replication family")),
     # v1.47 re-estimates the same quantity the replication family tests, but
     # it asks a prior question -- whether that quantity is identified at all
     # -- on data already analysed, and its primary is a model comparison

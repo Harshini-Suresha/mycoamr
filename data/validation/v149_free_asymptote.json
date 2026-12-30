@@ -1,0 +1,616 @@
+{
+  "endpoint": "v1.47",
+  "criteria": {
+    "min_converged": 13,
+    "max_ci_width": 0.2,
+    "min_aic_wins": 13
+  },
+  "n_isolates": 19,
+  "n_converged": 19,
+  "evaluable": true,
+  "registered_two_parameter": {
+    "by_species": {
+      "Candida tropicalis": {
+        "n_isolates": 12,
+        "resolved_pairs": 1979816,
+        "a": 0.19869153808691625,
+        "q": 0.4280828713356971,
+        "a_ci95": [
+          0.19799275734437372,
+          0.3990186535651872
+        ],
+        "ci_width": 0.20102589622081346,
+        "excludes_half": true,
+        "width_within_cap": false
+      },
+      "Candida albicans": {
+        "n_isolates": 7,
+        "resolved_pairs": 1627600,
+        "a": 0.1715680612273652,
+        "q": 0.14952334273450257,
+        "a_ci95": [
+          0.16951974269444883,
+          0.3786760459205239
+        ],
+        "ci_width": 0.20915630322607506,
+        "excludes_half": true,
+        "width_within_cap": false
+      }
+    },
+    "primary_met": true,
+    "secondary_met": false,
+    "tertiary_met": false,
+    "n_beating_all_existing_models": 10
+  },
+  "amendment_three_parameter": {
+    "by_species": {
+      "Candida tropicalis": {
+        "n_isolates": 12,
+        "resolved_pairs": 1979816,
+        "a": 0.24390487900932054,
+        "q": 0.07331561432023084,
+        "a_ci95": [
+          0.24275124138019594,
+          0.4329286592569904
+        ],
+        "ci_width": 0.19017741787679449,
+        "excludes_half": true,
+        "width_within_cap": true,
+        "block_bp": 115.85289910357828
+      },
+      "Candida albicans": {
+        "n_isolates": 7,
+        "resolved_pairs": 1627600,
+        "a": 0.17156820094284086,
+        "q": 0.14952030171934821,
+        "a_ci95": [
+          0.16951988074188795,
+          0.3786761507071306
+        ],
+        "ci_width": 0.20915626996524267,
+        "excludes_half": true,
+        "width_within_cap": false,
+        "block_bp": 9999999.773889571
+      }
+    },
+    "primary_met": true,
+    "secondary_met": false,
+    "tertiary_met": true,
+    "n_beating_all_existing_models": 19
+  },
+  "per_isolate": [
+    {
+      "isolate": "SRR23915309",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.17676932955649508,
+        "q": 0.4748281055621919,
+        "loglik": -77529.23069578652,
+        "aic": 155062.46139157304,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.2136517441108695,
+        "q": 0.08608731303828351,
+        "block_bp": 88.23744278094804,
+        "loglik": -76481.00222244806,
+        "aic": 152968.00444489613,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 155077.38632065913,
+        "step": 165224.33618112243,
+        "bp": 160207.9920187039,
+        "both": 156100.3827427047
+      },
+      "flat_p_trans": 0.17456762696478906,
+      "best_model_reported": "flat",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915310",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.19786932177752314,
+        "q": 0.42251927979136505,
+        "loglik": -88985.15953125342,
+        "aic": 177974.31906250684,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.24856611481355506,
+        "q": 0.06645074550759433,
+        "block_bp": 135.25429737926376,
+        "loglik": -87310.28332937903,
+        "aic": 174626.56665875806,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 178153.1976946302,
+        "step": 187052.22444313823,
+        "bp": 181931.19831701968,
+        "both": 177099.6543016738
+      },
+      "flat_p_trans": 0.18952360187506814,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915324",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.20262339380876868,
+        "q": 0.4247804789996299,
+        "loglik": -85656.61634196964,
+        "aic": 171317.23268393928,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.24887243857108865,
+        "q": 0.07119558686896749,
+        "block_bp": 123.68478993950443,
+        "loglik": -84105.17757129764,
+        "aic": 168216.35514259528,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 171487.00038741098,
+        "step": 180231.44034780588,
+        "bp": 175378.00254815823,
+        "both": 170835.74618421806
+      },
+      "flat_p_trans": 0.19414388299246316,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915325",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.18736707008919434,
+        "q": 0.43589980102703296,
+        "loglik": -73215.52603771257,
+        "aic": 146435.05207542513,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.23200630032658462,
+        "q": 0.07346676316686597,
+        "block_bp": 113.19449290273752,
+        "loglik": -71930.95313886406,
+        "aic": 143867.90627772812,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 146537.7540861977,
+        "step": 154539.28703593565,
+        "bp": 150599.2798049997,
+        "both": 146418.48374192027
+      },
+      "flat_p_trans": 0.18085456410521086,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915339",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.1939444547223269,
+        "q": 0.4484750959652203,
+        "loglik": -81855.83948546437,
+        "aic": 163715.67897092874,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.2477615135173998,
+        "q": 0.056681487279362605,
+        "block_bp": 122.41937810835164,
+        "loglik": -80295.06658882645,
+        "aic": 160596.1331776529,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 163792.67699184356,
+        "step": 173604.84327941993,
+        "bp": 166395.48518143888,
+        "both": 163051.55393891907
+      },
+      "flat_p_trans": 0.18875323845689748,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915344",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.19877987392657495,
+        "q": 0.4493733673881769,
+        "loglik": -74542.0440143455,
+        "aic": 149088.088028691,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.2586055869356312,
+        "q": 0.04983793081259619,
+        "block_bp": 110.64009430384152,
+        "loglik": -72888.75980554214,
+        "aic": 145783.51961108428,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 149154.7370532645,
+        "step": 157825.55696795744,
+        "bp": 151067.66797274118,
+        "both": 147953.3198237699
+      },
+      "flat_p_trans": 0.193535848633977,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915351",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.18651848096503784,
+        "q": 0.438179837751279,
+        "loglik": -80285.82238319721,
+        "aic": 160575.64476639443,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.23514019222425644,
+        "q": 0.06687546144834935,
+        "block_bp": 119.51943042528991,
+        "loglik": -78846.3373151872,
+        "aic": 157698.6746303744,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 160681.80316364937,
+        "step": 169591.02116088895,
+        "bp": 164009.59811319722,
+        "both": 160064.6586434313
+      },
+      "flat_p_trans": 0.18016003005700262,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915353",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.19271015419722776,
+        "q": 0.42593420385791025,
+        "loglik": -76880.71440439064,
+        "aic": 153765.4288087813,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.23777150643364087,
+        "q": 0.07325230913469336,
+        "block_bp": 122.891385155631,
+        "loglik": -75531.24832415681,
+        "aic": 151068.49664831362,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 153910.8857461112,
+        "step": 161737.4609507729,
+        "bp": 157848.6906298272,
+        "both": 153453.8174894925
+      },
+      "flat_p_trans": 0.18463288495487207,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915357",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.23615890146669463,
+        "q": 0.3766923145139821,
+        "loglik": -81110.89790530155,
+        "aic": 162225.7958106031,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.2676838741216532,
+        "q": 0.09956496530063741,
+        "block_bp": 121.88820151243107,
+        "loglik": -79837.14922641152,
+        "aic": 159680.29845282304,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 162696.36672206863,
+        "step": 168211.80317971524,
+        "bp": 168484.12245851365,
+        "both": 162249.31129250434
+      },
+      "flat_p_trans": 0.21750019314465247,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915358",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.23608984442700215,
+        "q": 0.38103959702028256,
+        "loglik": -82152.89111995346,
+        "aic": 164309.78223990693,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.2678977185632324,
+        "q": 0.09954112408943891,
+        "block_bp": 118.59917701978947,
+        "loglik": -80873.66671114476,
+        "aic": 161753.33342228952,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 164748.90194767038,
+        "step": 170427.88826263516,
+        "bp": 170741.3518618469,
+        "both": 164362.0188133815
+      },
+      "flat_p_trans": 0.2182847824286706,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915362",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.19538331741487178,
+        "q": 0.4202171177923939,
+        "loglik": -82859.9849083127,
+        "aic": 165723.9698166254,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.2375317484920707,
+        "q": 0.08355274995753297,
+        "block_bp": 118.62608702855687,
+        "loglik": -81531.71784112985,
+        "aic": 163069.4356822597,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 165904.50662729132,
+        "step": 174214.59845568452,
+        "bp": 170817.24591006603,
+        "both": 165661.86639911274
+      },
+      "flat_p_trans": 0.1866785049006807,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR23915363",
+      "species": "Candida tropicalis",
+      "two_param": {
+        "a": 0.19100786691831878,
+        "q": 0.4306922194020104,
+        "loglik": -77651.0481039407,
+        "aic": 155306.0962078814,
+        "beats_all_existing": false
+      },
+      "three_param": {
+        "a": 0.2348374574596298,
+        "q": 0.0785149981301107,
+        "block_bp": 109.92883800039012,
+        "loglik": -76337.67230385247,
+        "aic": 152681.34460770493,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 155435.99054321667,
+        "step": 163681.74074077673,
+        "bp": 159627.45001438336,
+        "both": 155123.31306808064
+      },
+      "flat_p_trans": 0.18360410326887208,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR27719056",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.17297887049746713,
+        "q": 0.151941334231337,
+        "loglik": -99034.9630739457,
+        "aic": 198073.9261478914,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.17297813565675166,
+        "q": 0.15193930897261815,
+        "block_bp": 9999999.978770731,
+        "loglik": -99034.9727472962,
+        "aic": 198075.9454945924,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 202047.07858194414,
+        "step": 199586.4626314112,
+        "bp": 223158.2554551113,
+        "both": 199666.73473635214
+      },
+      "flat_p_trans": 0.1115099198382921,
+      "best_model_reported": "step",
+      "converged": true
+    },
+    {
+      "isolate": "SRR27719057",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.1515073051289336,
+        "q": 0.17031232277886826,
+        "loglik": -85509.94206436504,
+        "aic": 171023.88412873007,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.15154525797385487,
+        "q": 0.16950441719440612,
+        "block_bp": 43859.07227614894,
+        "loglik": -85509.78507559578,
+        "aic": 171025.57015119155,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 173864.38703560655,
+        "step": 172692.77590853797,
+        "bp": 190459.98396695039,
+        "both": 172740.17695508368
+      },
+      "flat_p_trans": 0.10270790974649517,
+      "best_model_reported": "step",
+      "converged": true
+    },
+    {
+      "isolate": "SRR27719058",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.1621278526448366,
+        "q": 0.17007216360596972,
+        "loglik": -73289.54387361885,
+        "aic": 146583.0877472377,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.16214263342177462,
+        "q": 0.1693720483968134,
+        "block_bp": 47117.37771173676,
+        "loglik": -73289.42603412003,
+        "aic": 146584.85206824006,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 149133.76595915912,
+        "step": 148023.50503890094,
+        "bp": 163448.78883804948,
+        "both": 148075.13480806715
+      },
+      "flat_p_trans": 0.11079308010179068,
+      "best_model_reported": "step",
+      "converged": true
+    },
+    {
+      "isolate": "SRR1542425",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.19783757181379547,
+        "q": 0.11767477163177023,
+        "loglik": -74093.09991372359,
+        "aic": 148190.19982744718,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.19783871610010278,
+        "q": 0.11767128816296285,
+        "block_bp": 9999999.698065924,
+        "loglik": -74093.1003181776,
+        "aic": 148192.2006363552,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 152357.20479314594,
+        "step": 148758.2412888637,
+        "bp": 163175.2815877847,
+        "both": 148830.40389747106
+      },
+      "flat_p_trans": 0.09847246681616811,
+      "best_model_reported": "step",
+      "converged": true
+    },
+    {
+      "isolate": "SRR1544598",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.17370509023976935,
+        "q": 0.14974985408908947,
+        "loglik": -74268.91828413504,
+        "aic": 148541.83656827008,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.1747706948780669,
+        "q": 0.14352507161768863,
+        "block_bp": 5358.4581301219,
+        "loglik": -74261.08698437337,
+        "aic": 148528.17396874673,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 151746.18990499876,
+        "step": 149542.97311337286,
+        "bp": 162822.9252144121,
+        "both": 149532.95385259483
+      },
+      "flat_p_trans": 0.10171893691163468,
+      "best_model_reported": "both",
+      "converged": true
+    },
+    {
+      "isolate": "SRR1544616",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.19186447396003475,
+        "q": 0.1252503968443786,
+        "loglik": -75670.92442735516,
+        "aic": 151345.84885471032,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.19186470551921941,
+        "q": 0.12524764217619233,
+        "block_bp": 9999999.948591672,
+        "loglik": -75670.92837937851,
+        "aic": 151347.85675875703,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 155341.08477668208,
+        "step": 152026.90112556476,
+        "bp": 167451.5744382877,
+        "both": 152103.64777942543
+      },
+      "flat_p_trans": 0.10066933503750294,
+      "best_model_reported": "step",
+      "converged": true
+    },
+    {
+      "isolate": "SRR1544621",
+      "species": "Candida albicans",
+      "two_param": {
+        "a": 0.1705919331110559,
+        "q": 0.1618505075013864,
+        "loglik": -51521.869764383635,
+        "aic": 103047.73952876727,
+        "beats_all_existing": true
+      },
+      "three_param": {
+        "a": 0.17059172323002594,
+        "q": 0.16184835675557968,
+        "block_bp": 9999999.964057272,
+        "loglik": -51521.87395870671,
+        "aic": 103049.74791741342,
+        "beats_all_existing": true
+      },
+      "aic_existing": {
+        "flat": 105100.0775835327,
+        "step": 103876.32177313276,
+        "bp": 114660.93538338036,
+        "both": 103925.85428180054
+      },
+      "flat_p_trans": 0.10490538071325436,
+      "best_model_reported": "step",
+      "converged": true
+    }
+  ],
+  "limit": "The data reach 8 het-site steps and 600 bp, with 99.9% of resolved pairs inside 400 bp. a is a model-based extrapolation under the geometric switch form, not an observed long-range frequency."
+}

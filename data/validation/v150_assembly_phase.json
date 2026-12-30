@@ -1,0 +1,39 @@
+{
+  "agree": 312254,
+  "agreement": 0.9987174361516687,
+  "bases_covered_once_by_both": 12135276,
+  "criteria": {
+    "agreement": 0.9,
+    "ci_upper_bound": 0.25,
+    "min_coverage": 0.6,
+    "min_pairs": 10000,
+    "window": [
+      0.07,
+      0.13
+    ]
+  },
+  "disagree": 401,
+  "endpoint": "v1.50",
+  "evaluable": true,
+  "fraction_covered": 0.8496506184489646,
+  "pair_states": {
+    "assembly_unresolved": 116560,
+    "both_resolved": 312655,
+    "reads_ambiguous": 2825,
+    "reads_insufficient": 66883
+  },
+  "pairs_assembly_only": 69708,
+  "pairs_both_resolved": 312655,
+  "primary_met": true,
+  "reference_bases": 14282666,
+  "secondary_met": false,
+  "tertiary_met": false,
+  "unresolved_ci95": [
+    0.37720465466949393,
+    0.3844140370966407
+  ],
+  "unresolved_cis": 43163,
+  "unresolved_p_trans": 0.3808027772995926,
+  "unresolved_trans": 26545,
+  "verdict": "primary met, secondary failed"
+}

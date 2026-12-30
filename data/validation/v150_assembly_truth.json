@@ -1,0 +1,56 @@
+{
+  "endpoint": "v1.50 truth",
+  "max_distance_bp": 600,
+  "reference_bases": 14282666,
+  "bases_covered_once_by_both": 12135276,
+  "fraction_covered": 0.8496506184489646,
+  "het_sites": 81891,
+  "pairs_resolved": 723186,
+  "cis_pairs": 469421,
+  "trans_pairs": 253765,
+  "p_trans": 0.35089866230817524,
+  "per_chrom": {
+    "NC_032089.1": {
+      "het_sites": 22093,
+      "cis": 122548,
+      "trans": 61384
+    },
+    "NC_032090.1": {
+      "het_sites": 14603,
+      "cis": 66814,
+      "trans": 37874
+    },
+    "NC_032091.1": {
+      "het_sites": 10563,
+      "cis": 48373,
+      "trans": 25261
+    },
+    "NC_032092.1": {
+      "het_sites": 11284,
+      "cis": 70954,
+      "trans": 43106
+    },
+    "NC_032093.1": {
+      "het_sites": 31,
+      "cis": 53,
+      "trans": 4
+    },
+    "NC_032094.1": {
+      "het_sites": 9550,
+      "cis": 76115,
+      "trans": 47968
+    },
+    "NC_032095.1": {
+      "het_sites": 171,
+      "cis": 436,
+      "trans": 49
+    },
+    "NC_032096.1": {
+      "het_sites": 13596,
+      "cis": 84128,
+      "trans": 38119
+    }
+  },
+  "caveat": "Phase inferred by FALCON-Unzip from PacBio reads, not absolute truth; haplotype switches are possible and the published assemblies phase 84-92% of the genome. Positions under more than one alignment of either haplotype are dropped as ambiguous.",
+  "p_trans_is_not_comparable_to_section_3_3": "This p_trans is over every assembly-resolved pair within 600 bp, with no cap on how many heterozygous sites separate them. The asymptotes in Section 3.3 are fitted over pairs at most 8 het-site steps apart that the reads themselves resolve, which is a different and much more strongly linked population. The two numbers answer different questions and must not be quoted against each other; score_v150_assembly_phase.py builds one pair set from the called sites and judges it twice, which is the comparison v1.50 registered."
+}

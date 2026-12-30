@@ -226,9 +226,11 @@ convention that varies.
 
 ### What could not be verified, and why
 
-Fonts, font sizes, spines, gridlines, tick direction, the palette, legend
-placement and whether figures run single- or double-column **could not be
-observed**. The rendered figures were never seen: academic.oup.com answered
+**This paragraph was true when written and is now out of date; see the
+2026-12-30 sections below, where several of these were measured directly.**
+At the time: fonts, font sizes, spines, gridlines, tick direction, the
+palette, legend placement and whether figures run single- or double-column
+**could not be observed**. The rendered figures were never seen: academic.oup.com answered
 automated requests with a Cloudflare bot check, and **bot detection is not
 something to work around**, so that route was abandoned rather than defeated.
 The open-access copy in PMC (PMC13895446) was located but its PDF and
@@ -275,9 +277,11 @@ settled the schematic idiom. scPriorDiff (btag865) Fig. 3 and pdb_cpp
 (btag872) Fig. 1 were read in full. What they do, and what figures 2-5 now
 do:
 
-- **Boxed axes.** Both frame their panels. The two-spine minimal style is
-  not what the journal prints, and it was the clearest single difference
-  between our data figures and theirs.
+- **Boxed axes.** Both frame their panels. ~~The two-spine minimal style is
+  not what the journal prints~~ -- **this was an overstatement and is
+  corrected below.** Two figures is not a convention, and the claim that the
+  two-spine style "is not what the journal prints" was not supported by
+  them.
 - **Faint gridlines.** pdb_cpp has them, scPriorDiff does not. Mixed, so
   ours are kept very light and behind the data.
 - **A short descriptive title on each panel**, beside the letter, rather
@@ -296,3 +300,62 @@ every value is **below** 1 and the result is depletion; figure 4's wrapped
 two-line x-label ran into the panel beneath it; and the first two geometry
 guards written for this work read ``ax.title``, which ``set_title(loc=
 "left")`` never writes to, so they passed without checking anything.
+
+## 9. Measured against a published figure, 2026-12-30 (second pass)
+
+Section 8 claimed our figures now matched the journal's. They did not, and
+the claim had never been tested the only way that settles it: **placing our
+figure beside a published one scaled to the same width.** Doing that showed
+the match was poor, and for a reason section 8 never mentioned.
+
+### Type scale, which is the thing that actually differed
+
+Glyph height as a fraction of figure width is the one scale-invariant
+measure that can compare a web rendition with our 350 dpi PNG. Measured on
+tick-label digits:
+
+| figure | glyph height / figure width |
+|---|---|
+| ProReT (btag866) Fig. 5, published | **0.962%** |
+| ours, before | **1.278%** |
+| ours, after | **0.942%** |
+
+Ours were **a third larger**, which is why they read as slides rather than
+journal figures. The earlier eyeball estimate of "1.6x" was also wrong;
+measuring corrected it. Tick labels are now 6.5 pt, axis labels 7.5 pt, which
+lands within 2% of the published figure while staying above the 6 pt floor
+typesetters generally treat as minimum legible size.
+
+### Spines: a judgement call, recorded as one
+
+Of the published **results** figures actually looked at, three are boxed
+(pdb_cpp btag872 Fig. 1, scPriorDiff btag865 Fig. 3, CLASP btag875 Fig. 2)
+and one is two-spine with faint gridlines (ProReT btag866 Fig. 5). Boxed is
+the majority. But the three boxed figures are dense many-panel benchmark
+grids, where a frame separates panels, while ProReT is three clean
+statistical panels across the full width -- structurally what ours are. We
+follow the analogue rather than the majority and have reverted to two
+spines. **This is a choice between two published options, not a correction
+of an error**, and it can be reversed on purpose.
+
+### Panel furniture, copied from ProReT
+
+- The **letter sits alone at the far left**, outside the plot; the **title is
+  centred** above the panel. Running them together as "(a)  reliability" was
+  ours, not theirs.
+- A **small grey note under each title gives the sample size**
+  ("10,000 permutations", "8,918,330 sites"). Every one is computed from data
+  already loaded in that figure's own function. Where no such number was to
+  hand, the panel gets **no note** rather than filler -- "3 window sizes"
+  merely restated the x-axis and was removed.
+- A shared legend centred below all panels, as ProReT uses, was **not**
+  adopted: its two panels plot the same two series, and ours do not share
+  series between panels, so copying it would be cargo-cult.
+
+### Panel letter case, now a 3-3 split
+
+scPriorDiff Fig. 3, ProReT Fig. 5 and CLASP Fig. 2 are uppercase; REMAG
+Fig. 2, HARP-RPA Fig. 1 and Pathway-Transformer Fig. 2 are lowercase, the
+last of these setting them at the **bottom** of each panel. There is no
+convention to follow. Ours stay lowercase, which is what the manuscript and
+its captions already use.

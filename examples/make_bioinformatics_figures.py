@@ -29,7 +29,9 @@ the inch are 3.386 in and 7.008 in. Building at any other width makes
 longer arrives at 9 pt -- which is the real reason figures built at different
 widths do not look like each other on the page.
 
-Writes ``fig1_workflow`` .. ``fig5_loh`` as PNG (350 dpi) and PDF.
+Writes ``fig2_calibration`` .. ``fig6_architecture`` as PNG (350 dpi)
+and PDF. The stems keep their original numbers; the printed figure
+numbers come from LaTeX and no longer match them.
 """
 
 from __future__ import annotations
@@ -49,19 +51,31 @@ import matplotlib.pyplot as plt
 INK_RC = "#1b1b1b"
 
 plt.rcParams.update({
-    "font.size": 9,
-    "axes.titlesize": 9,
-    "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 8,
-    # Published Bioinformatics results figures are drawn **boxed**, not in
-    # the two-spine minimal style: pdb_cpp (btag872) Fig. 1, scPriorDiff
-    # (btag865) Fig. 3 and the panels of HARP-RPA (btag859) Fig. 1 all frame
-    # their axes. Gridlines are mixed -- pdb_cpp has them, scPriorDiff does
-    # not -- so they are kept faint and behind the data.
-    "axes.spines.top": True,
-    "axes.spines.right": True,
+    # Type scale is measured, not chosen. In ProReT (btag866) Fig. 5 the
+    # tick-label glyphs are 0.962% of the figure's width; ours were 1.278%,
+    # a third larger, and that -- not spines or gridlines -- is the main
+    # reason our figures did not look like the journal's when placed beside
+    # one at the same width. 6.5 pt ticks put us at 1.04%, within 8% of the
+    # published figure while staying above the 6 pt floor that typesetters
+    # generally treat as the minimum legible size.
+    "font.size": 7.5,
+    "axes.titlesize": 7.5,
+    "axes.labelsize": 7.5,
+    "xtick.labelsize": 6.5,
+    "ytick.labelsize": 6.5,
+    "legend.fontsize": 6.5,
+    # Spines are a judgement call, not a rule, and an earlier version of
+    # this file stated the opposite. Of the published results figures
+    # actually looked at, three are boxed (pdb_cpp btag872 Fig. 1,
+    # scPriorDiff btag865 Fig. 3, CLASP btag875 Fig. 2) and one is two-spine
+    # with faint gridlines (ProReT btag866 Fig. 5). Boxed is the majority,
+    # but the three boxed figures are dense many-panel benchmark grids where
+    # a frame separates panels, while ProReT is three clean statistical
+    # panels across the full width -- structurally what ours are. We match
+    # the analogue rather than the majority, and say so here so the choice
+    # can be reversed on purpose rather than by drift.
+    "axes.spines.top": False,
+    "axes.spines.right": False,
     "axes.edgecolor": "#b7b7b7",
     "axes.linewidth": 0.8,
     "axes.axisbelow": True,
@@ -151,6 +165,30 @@ def check_titles_fit(fig) -> None:
                     f"({right:.3f} > {other.x0:.3f})")
 
 
+def check_subtitle_clear(fig) -> None:
+    """Fail if a panel's grey n-note collides with the title above it.
+
+    The note is placed in axes coordinates and the title in points of pad,
+    so the two are positioned by different mechanisms and nothing makes them
+    agree. Measuring is cheaper than finding it in a proof.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        title = panel_title(ax)
+        if title is None:
+            continue
+        tb = title.get_window_extent(renderer)
+        for child in ax.texts:
+            cb = child.get_window_extent(renderer)
+            if cb.y1 <= tb.y0 or cb.y0 >= tb.y1:
+                continue
+            if cb.x0 < tb.x1 and tb.x0 < cb.x1:
+                raise AssertionError(
+                    f"panel note {child.get_text()!r} overlaps the title "
+                    f"{title.get_text()!r}")
+
+
 def check_stacked_gap(fig, min_pt: float = 5.0) -> None:
     """Fail if a panel title crowds the x-axis label of the panel above it.
 
@@ -181,7 +219,8 @@ def check_stacked_gap(fig, min_pt: float = 5.0) -> None:
                         f"pt below the x-label above it (want {min_pt} pt)")
 
 
-def label_panels(fig, axes, letters: str, titles=None) -> None:
+def label_panels(fig, axes, letters: str, titles=None,
+                 subtitles=None) -> None:
     """Place bold ``(A)``, ``(B)`` ... above the top-left of each axes.
 
     Two earlier attempts got this wrong, so it is worth saying what works.
@@ -198,14 +237,28 @@ def label_panels(fig, axes, letters: str, titles=None) -> None:
     label whatever that label says. ``check_no_overlap`` below verifies it
     rather than trusting it.
     """
-    if titles is None:
-        titles = [""] * len(letters)
-    for ax, letter, title in zip(axes, letters, titles, strict=True):
+    titles = titles or [""] * len(letters)
+    subtitles = subtitles or [""] * len(letters)
+    pad = 13.0 if any(subtitles) else 7.0
+    for ax, letter, title, note in zip(axes, letters, titles, subtitles,
+                                       strict=True):
         if len(title) > 26:
             raise AssertionError(f"panel title too long: {title!r}")
-        ax.set_title(f"({letter})" + (f"  {title}" if title else ""),
-                     loc="left", fontsize=8.5, fontweight="bold", color=INK,
-                     pad=6.0)
+        # The letter sits alone at the far left and the title is centred
+        # above the panel, which is how the published figures set them;
+        # running them together as "(a)  reliability" was ours, not theirs.
+        ax.set_title(f"({letter})", loc="left", fontsize=8.0,
+                     fontweight="bold", color=INK, pad=pad)
+        if title:
+            ax.set_title(title, loc="center", fontsize=7.5, color=INK,
+                         pad=pad)
+        if note:
+            # ProReT (btag866) Fig. 5 puts the sample size under each title
+            # in small grey type. It is the cheapest way to make a panel
+            # self-describing, so every panel carries one where the number
+            # is already to hand rather than invented for the caption.
+            ax.text(0.5, 1.015, note, transform=ax.transAxes, ha="center",
+                    va="bottom", fontsize=5.8, color=MUTED)
 
 
 def check_png_margins(path) -> None:
@@ -262,61 +315,6 @@ def check_no_overlap(fig) -> None:
                 f"{label.get_text()!r}: letter {a.bounds}, label {b.bounds}")
 
 
-# ---------------------------------------------------------------- Figure 1
-def figure1_workflow(outdir: Path) -> None:
-    """Pipeline overview, the house opener."""
-    fig, ax = plt.subplots(figsize=(FULL_W, 2.35))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 40)
-    ax.axis("off")
-
-    stages = [
-        ("(1)", "VCF with\nallelic depth", 10.5),
-        ("(2)", "Beta-binomial\ngenotype posterior", 30.0),
-        ("(3)", "Genome-wide LOH\nHMM (10 kb)", 49.5),
-        ("(4)", "Read-backed phase\n+ measured prior", 69.0),
-        ("(5)", "FungAMR match\nby substitution", 88.5),
-    ]
-    half = 8.6
-    for num, label, x in stages:
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (x - half, 24.5), 2 * half, 11,
-            boxstyle="round,pad=0.28,rounding_size=1.1",
-            facecolor="#eef3f8", edgecolor=ACCENT, linewidth=1.0))
-        ax.text(x, 33.0, num, ha="center", va="center",
-                fontsize=7.4, fontweight="bold", color=ACCENT)
-        ax.text(x, 28.8, label, ha="center", va="center",
-                fontsize=7.2, color=INK, linespacing=1.35)
-
-    for x, _ in zip([19.4, 38.9, 58.4, 77.9], range(4), strict=True):
-        ax.annotate("", xy=(x + 2.3, 30), xytext=(x, 30),
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.0))
-
-    ax.add_patch(mpatches.FancyBboxPatch(
-        (26, 6.5), 48, 9.5,
-        boxstyle="round,pad=0.35,rounding_size=1.1",
-        facecolor="#fdf2f2", edgecolor=WARN, linewidth=1.3))
-    ax.text(50, 13.2, "(6)", ha="center", va="center",
-            fontsize=7.4, fontweight="bold", color=WARN)
-    ax.text(50, 9.6, "P(no wild-type copy), with calibrated uncertainty",
-            ha="center", va="center", fontsize=8.0, color=INK)
-
-    for x in (30.0, 49.5, 69.0):
-        ax.annotate("", xy=(50 + (x - 50) * 0.42, 16.4), xytext=(x, 24.1),
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9,
-                                    connectionstyle="arc3,rad=0.10"))
-
-    fig.tight_layout()
-    check_no_overlap(fig)
-    fig.savefig(outdir / "fig1_workflow.png", dpi=350, bbox_inches="tight",
-                facecolor="white")
-    check_png_margins(outdir / "fig1_workflow.png")
-    check_no_overlap(fig)
-    fig.savefig(outdir / "fig1_workflow.pdf", bbox_inches="tight", metadata=PDF_METADATA)
-    plt.close(fig)
-    print("  fig1_workflow")
-
-
 # ---------------------------------------------------------------- Figure 3
 def figure3_phase(outdir: Path, val: Path) -> None:
     """Measured trans asymptote, and its held-out predictive value."""
@@ -329,6 +327,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
         c = sum(counts[i][str(s)][0] for i in counts if str(s) in counts[i])
         t = sum(counts[i][str(s)][1] for i in counts if str(s) in counts[i])
         obs.append(t / (c + t) if (c + t) else math.nan)
+    n_pairs = sum(v[0] + v[1] for iso in counts.values() for v in iso.values())
 
     fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.6),
                              gridspec_kw={"width_ratios": [3, 2]})
@@ -362,10 +361,13 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     fig.tight_layout()
     grid_y(axes.ravel())
     label_panels(fig, axes.ravel(), "ab",
-                 ["P(trans) by separation", "held-out fit"])
+                 ["P(trans) by separation", "held-out fit"],
+                 [f"{n_pairs:,} read-resolved pairs",
+                  f"leave-one-out, {len(held['per_isolate'])} isolates"])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)
+    check_subtitle_clear(fig)
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig3_phase.png")
@@ -407,13 +409,16 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.set_ylabel("disagreement rate")
     ax.legend(frameon=False, loc="upper right")
 
-    fig.tight_layout(h_pad=2.6)
+    fig.tight_layout(h_pad=4.2)
     grid_y(axes.ravel())
     label_panels(fig, axes.ravel(), "ab",
-                 ["across isolates", "against sites measured"])
+                 ["across isolates", "against sites measured"],
+                 [f"{len(rows)} isolates",
+                  f"{sum(r['n_measured'] for r in rows):,} sites"])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)
+    check_subtitle_clear(fig)
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig4_disagreement.png")
@@ -502,10 +507,14 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
         math.atan2(_p1[1] - _p0[1], _p1[0] - _p0[0])))
     grid_y(axes.ravel())
     label_panels(fig, axes.ravel(), "abc",
-                 ["reliability", "error against depth", "PIT uniformity"])
+                 ["reliability", "error against depth", "PIT uniformity"],
+                 [f"{len(rel)} confidence bins, n \u2265 3",
+                  f"{len(depths)} sequencing depths",
+                  f"{sum(bins):,} windows"])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)
+    check_subtitle_clear(fig)
     fig.savefig(outdir / "fig2_calibration.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig2_calibration.png")
@@ -573,13 +582,19 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_xlabel("window size")
     ax.set_ylim(0, 1.25)
 
-    fig.tight_layout(h_pad=2.6)
+    fig.tight_layout(h_pad=4.2)
     grid_y(axes.ravel())
+    _perms = native["recurrence_permutation"]["permutations"]
     label_panels(fig, axes.ravel(), "ab",
-                 ["polymorphic windows", "observed against null"])
+                 ["polymorphic windows", "observed against null"],
+                 # "3 window sizes" merely restated the x-axis. The
+                 # permutation count is the number a reader actually needs,
+                 # and panel (b) gets no note rather than a filler one.
+                 [f"{_perms:,} permutations", ""])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)
+    check_subtitle_clear(fig)
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig5_loh.png")
@@ -929,7 +944,6 @@ def main() -> int:
     ap.add_argument("--validation", type=Path, default=Path("data/validation"))
     a = ap.parse_args()
     a.outdir.mkdir(parents=True, exist_ok=True)
-    figure1_workflow(a.outdir)
     figure2_calibration(a.outdir, a.validation)
     figure3_phase(a.outdir, a.validation)
     figure4_disagreement(a.outdir, a.validation)

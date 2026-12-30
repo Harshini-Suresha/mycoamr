@@ -1,0 +1,90 @@
+{
+  "endpoint": "v1.48",
+  "comparator": "bcftools PL, the caller's own genotype likelihoods",
+  "truth": "DeepVariant genotype at the same site",
+  "criteria": {
+    "min_sites_per_isolate": 5000,
+    "min_isolates": 3,
+    "min_ahead": 3,
+    "ci_lower_above": 0.0
+  },
+  "states": [
+    "hom_ref",
+    "het",
+    "hom_alt"
+  ],
+  "priors": [
+    0.6,
+    0.3,
+    0.1
+  ],
+  "per_isolate": [
+    {
+      "run": "SRR1542425",
+      "status": "measured",
+      "shared_sites": 26351,
+      "meets_site_floor": true,
+      "brier_mycoamr": 1.2356892494385137,
+      "brier_pl_prior_matched": 1.354490826583772,
+      "brier_pl_flat": 1.3522455642252822,
+      "diff_vs_prior_matched": 0.11880157714525845,
+      "diff_vs_flat": 0.1165563147867686
+    },
+    {
+      "run": "SRR1544598",
+      "status": "measured",
+      "shared_sites": 26589,
+      "meets_site_floor": true,
+      "brier_mycoamr": 0.9797761134541679,
+      "brier_pl_prior_matched": 1.1316428614992866,
+      "brier_pl_flat": 1.1291083769658437,
+      "diff_vs_prior_matched": 0.1518667480451187,
+      "diff_vs_flat": 0.1493322635116756
+    },
+    {
+      "run": "SRR1544616",
+      "status": "measured",
+      "shared_sites": 33935,
+      "meets_site_floor": true,
+      "brier_mycoamr": 0.8184110059106442,
+      "brier_pl_prior_matched": 0.9108484614632535,
+      "brier_pl_flat": 0.9086967943314559,
+      "diff_vs_prior_matched": 0.09243745555260931,
+      "diff_vs_flat": 0.09028578842081168
+    },
+    {
+      "run": "SRR1544621",
+      "status": "measured",
+      "shared_sites": 47860,
+      "meets_site_floor": true,
+      "brier_mycoamr": 0.267940631984717,
+      "brier_pl_prior_matched": 0.3220369034260846,
+      "brier_pl_flat": 0.3193155105626794,
+      "diff_vs_prior_matched": 0.054096271441367576,
+      "diff_vs_flat": 0.05137487857796238
+    }
+  ],
+  "n_usable": 4,
+  "evaluable": true,
+  "primary_prior_matched": {
+    "mean_diff": 0.1043005130460885,
+    "ci95": [
+      0.07027259786734029,
+      0.13700942492199136
+    ],
+    "n_ahead": 4,
+    "met": true
+  },
+  "secondary_flat": {
+    "mean_diff": 0.10188731132430456,
+    "ci95": [
+      0.06767023763016393,
+      0.13457064473895963
+    ],
+    "n_ahead": 4,
+    "met": true
+  },
+  "primary_met": true,
+  "secondary_met": true,
+  "dependence": "Both predictors derive from the same reads, and bcftools produced both the depths the posterior uses and the likelihoods the comparator uses. Not an independent-data comparison: it asks whether the model extracts more from the same evidence than the caller's own likelihood does."
+}

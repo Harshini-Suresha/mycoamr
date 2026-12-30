@@ -44,6 +44,15 @@ SOURCES = {
     "Candida albicans": "data/v142/trans_prior/*.json",
 }
 
+#: v1.49 widens the C. albicans arm with the four Ford 2015 isolates whose
+#: per-bin records the v1.46 calibration run produced. It is a separate flag
+#: and a separate output file on purpose: v1.47's committed result must stay
+#: reproducible from SOURCES alone, so adding isolates may not silently
+#: redefine it.
+V149_EXTRA = {
+    "Candida albicans": "data/v146/trans_prior/*.json",
+}
+
 
 def bins_of(payload: dict) -> dict[str, Any]:
     """Arrays of ``distance_bp, steps, cis, trans`` for resolved bins.
@@ -217,15 +226,28 @@ def _arm(label: str, per_species_bins: dict[str, list[dict[str, Any]]],
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=pathlib.Path,
-                    default=REPO / "data" / "validation" / "v147_free_asymptote.json")
+    ap.add_argument("--out", type=pathlib.Path, default=None)
+    ap.add_argument("--v149", action="store_true",
+                    help="widen the C. albicans arm with the v1.46 Ford "
+                         "isolates (registered as v1.49)")
     args = ap.parse_args()
+
+    sources = {k: [v] for k, v in SOURCES.items()}
+    if args.v149:
+        for species, pattern in V149_EXTRA.items():
+            sources.setdefault(species, []).append(pattern)
+    if args.out is None:
+        name = "v149_free_asymptote.json" if args.v149 \
+            else "v147_free_asymptote.json"
+        args.out = REPO / "data" / "validation" / name
 
     per_isolate: list[dict[str, Any]] = []
     per_species_bins: dict[str, list[dict[str, Any]]] = {}
 
-    for species, pattern in SOURCES.items():
-        for path in sorted(glob.glob(str(REPO / pattern))):
+    for species, patterns in sources.items():
+        paths = [q for pat in patterns
+                 for q in sorted(glob.glob(str(REPO / pat)))]
+        for path in paths:
             payload = json.loads(pathlib.Path(path).read_text())
             bins = bins_of(payload)
             two = fit_joint(bins)

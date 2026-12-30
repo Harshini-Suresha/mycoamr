@@ -24,4 +24,4 @@ def test_figures_build_without_overlap_or_clipping(tmp_path) -> None:
     assert proc.returncode == 0, (
         f"figure build failed:\n{proc.stdout}\n{proc.stderr}")
     built = sorted(p.name for p in tmp_path.glob("*.pdf"))
-    assert len(built) == 6, f"expected six figures, got {built}"
+    assert len(built) == 5, f"expected five figures, got {built}"

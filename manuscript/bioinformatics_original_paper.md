@@ -30,33 +30,22 @@ uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
 loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12 890 743 read-resolved heterozygous pairs the
 unresolved-phase *trans* probability among read-resolvable pairs is
-0.097 in *C. albicans*, not the assumed 0.5, and substituting it cuts
-held-out error by 56% in six of six isolates. Two pre-registered replications
-asked whether that number travels: in a second *C. albicans* study it
-does (0.1083, 95% CI [0.1076, 0.1090], 765 719 pairs, inside a window fixed in
-advance); in *C. tropicalis* it does not (0.1908 [0.1902, 0.1913],
-1 979 816 pairs). Fitting the long-range asymptote itself — the flat model
-cannot represent the distance dependence the data show — puts it at 0.163
-(95% profile CI [0.160, 0.372]) in *C. albicans* and 0.244 ([0.243,
-0.433]) in *C. tropicalis*: **below 0.5 in a model free to return
-0.5, but bounded rather than pinned**. An independent phasing tool run on
-the same reads also excludes 0.5 and returns twice our value, so **the
-assumption of 0.5 is wrong in both species, while the correct value is
-species- and implementation-dependent — mycoamr therefore ships the
-measurement, not the constant**. The mean conversion tract is selected at
-100 kb in six of six folds, never the assumed 1 Mb. Expected calibration error
-against an orthogonal caller is 0.003-0.011, and across 81 811 sites called by
-two independent callers their hard calls disagree at 6.3% while the posterior
-matches the other caller at 98.9%; in a pre-registered test on 28
-*C. tropicalis* isolates of an independent cohort the posterior beat
-a model-free allele-fraction rule in 28 of 28 (mean paired Brier difference
-0.0172, 95% CI [0.0168, 0.0176]). Seven pre-registered endpoints returned
-nulls. The informative one bounds the central prediction: on the one public
-cohort carrying both retained heterozygosity and phenotype variance, 119
-*C. tropicalis* isolates powered to 1.125 MIC doublings, any effect of
-P(no wild-type copy) on minimum inhibitory concentration lies below that bound.
-Four of the remaining arms could not have reported an effect of any size, which
-we diagnose rather than present as evidence of absence.
+0.097 in *C. albicans*, not the assumed 0.5, and substituting it cuts held-out error on those pairs by 56% in six of six isolates — but long reads put it at 0.381 where short reads cannot resolve phase, which is where the parameter is applied; the mean conversion tract is
+selected at 100 kb in six of six folds, never the assumed 1 Mb.
+Pre-registered replications show the value does not travel: 0.1083 over 765 719 pairs in a second
+*C. albicans* study, inside a window fixed in advance, but 0.1908 over
+1 979 816 pairs in *C. tropicalis*. Fitting the long-range asymptote itself, which no model in the conventional set estimates, puts it **below 0.5 in both species even when the model is free to return 0.5** — 95% profile upper limits of 0.372 and 0.433. Those intervals are wider than the cap we registered for quoting a value, so we report the bound and not an estimate. An independent phasing tool run on the same reads
+also excludes 0.5 and returns twice our value, so the assumption is wrong in
+both species while the correct value is species- and
+implementation-dependent, and mycoamr ships the measurement rather than the
+constant. Across 81 811 sites called by two independent callers their hard
+calls disagree at 6.3% while the posterior matches the other caller at
+98.9%. Seven pre-registered endpoints returned nulls. The informative one
+bounds the central prediction: on the one public cohort able to ask — 119
+*C. tropicalis* isolates powered to 1.125 MIC doublings — any effect
+of P(no wild-type copy) on minimum inhibitory concentration lies below that
+bound. Four of the remaining arms could not have reported an effect of any
+size, which we diagnose rather than present as evidence of absence.
 
 ### Availability and implementation
 
@@ -188,7 +177,7 @@ registered in a version-controlled analysis plan before the data were
 inspected, with its threshold, its primary comparison and its failure modes
 stated in advance; the plan's SHA-256 is recorded in each result artifact.
 Registered endpoints that returned nulls are reported here alongside those that
-did not. Software is MIT, tested by 1,336 automated tests across six
+did not. Software is MIT, tested by 1,388 automated tests across six
 continuous-integration jobs, and every numeric claim in this paper is backed by
 a committed artifact whose integrity is checked by an automated provenance gate.
 
@@ -248,7 +237,7 @@ sound.
 
 Phase is unobserved for most variant pairs, and where it is unobserved the
 field assigns P(*trans*) = 0.5. That is the limiting behaviour of the
-Li-Stephens model class and the convention where no information exists; it is
+Li-Stephens model class (Li and Stephens 2003) and the convention where no information exists; it is
 not a published measurement, and we do not claim otherwise. It is also
 testable, because read pairs spanning two heterozygous sites resolve phase
 directly.
@@ -257,14 +246,14 @@ Across six isolates and **12,890,743 read-resolved heterozygous pairs**,
 the *trans* probability among read-resolvable pairs is **0.097
 (95% CI 0.090-0.104)**, stable on any five of the six (0.0950 to 0.1000).
 Substituting it for 0.5 **reduces held-out prediction error by 56% in six of
-six isolates** against read-resolved ground truth — the one utility claim
+six isolates** (Fig. 2) against read-resolved ground truth — the one utility claim
 this paper establishes.
 
 **The value does not travel across species.** Two replications were
 registered with a window fixed in advance. In a second *C. albicans*
 study it holds: 0.1083 (95% CI [0.1076, 0.1090]) over 765,719 pairs, inside the
 window. In *C. tropicalis* it does not: 0.1908 ([0.1902, 0.1913]) over
-1,979,816 pairs, far outside it. The assumption of 0.5 is wrong in both
+1,979,816 pairs, far outside it. **Four further *C. tropicalis* studies then asked whether 0.1908 was the species' number or Fan 2023's.** Eleven isolates across those four studies pool to **0.2096** (95% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong in both
 species, but the correct value is species-specific, so mycoamr ships the
 measurement rather than a constant.
 
@@ -293,12 +282,10 @@ of 0.20, so **the asymptote is bounded below 0.5, not pinned**: against
 the point estimates 0.5 is high by about 3.1-fold and 2.1-fold, and against
 the upper confidence limits by only about 1.3-fold. And *a* is a
 model-based extrapolation — 99.9% of resolved pairs lie within 400 bp, so
-nothing here observes long-range phase directly. The
-*C. albicans* asymptote rests on the three isolates whose per-bin
-records are committed; the original six are not refitted.
+nothing here observes long-range phase directly. The *C. albicans* asymptote was first fitted on the three isolates whose per-bin records were committed, and has since been re-fitted on **seven** — adding a third study's four, 1,627,600 resolved pairs in all — giving **0.1716** [0.1695, 0.3787], inside the three-isolate interval. The original six behind 0.097 are not among them and are not refitted.
 
 **An independent phasing tool agrees that 0.5 is wrong and disagrees about
-the value.** WhatsHap 2.8 (Patterson *et al.*, 2015), which solves
+the value.** WhatsHap 2.8 (Patterson *et al.*, 2015) — chosen over HapCUT2 (Edge et al. 2017) only because it reads our VCFs unmodified, not on accuracy grounds —, which solves
 the weighted minimum-error-correction problem rather than counting read-level
 majorities, returns 0.2033
 ([0.2028, 0.2038]) over
@@ -317,6 +304,8 @@ implementation-dependent at the factor-of-two level, and a user substituting a
 measured value should measure it with the tool they will annotate
 with.** Nothing in the gap rescues 0.5, which lies outside every interval
 either tool produces.
+
+**Against long reads, the phasing is right and the prior is applied to the wrong population.** The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of *C. albicans* NCYC 4144 (GCA_005890765.1 and GCA_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on **99.87%**: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads **cannot** — the pairs the prior actually governs — the *trans* fraction is **0.3808** ([0.3772, 0.3844]), about **3.9 times** the measured 0.097. **This was a registered endpoint and it failed**, against a bar of 0.25 fixed before the assemblies were aligned. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in *trans*; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are — 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all — which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. **0.5 remains excluded** by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why `DEFAULT_P_TRANS_UNRESOLVED` remains 0.5 with the measurement shipped beside it rather than in its place: had we promoted the measured value, the library would now understate *trans* roughly fourfold on the pairs the default governs. One strain, and the assemblies are themselves inferred; the point is that the two populations differ, not how much in general.
 
 ### 3.4 Where independent callers disagree, the posterior does not
 
@@ -393,6 +382,8 @@ one caller reports, 0.9833 at two and 0.9921 at three, least certain exactly
 where callers conflict. Neither rate is an error rate for mycoamr; both
 describe its input.
 
+**The comparator a reviewer will reach for is the caller's own genotype likelihoods, and the posterior beats them.** Every modern caller emits per-genotype likelihoods in the `PL` field, which predict exactly what the posterior predicts; if they are as well calibrated, the posterior adds nothing at the genotype level. Scored over 134,735 shared sites against DeepVariant's genotypes, with `PL` given the same priors as the posterior so that only the emission model differs, the posterior is ahead by a mean paired Brier difference of **0.1043** (95% bootstrap CI [0.0703, 0.1370]), in **4 of 4** isolates. Giving `PL` no prior changes the margin by about 0.002, so the result does not turn on which prior the comparator gets; both variants were registered in advance for that reason. **The absolute scores are poor for both predictors** — three of four isolates score worse than a uniform guess — because the scoring truth is another caller's opinion and any confident predictor is punished where the two callers confidently disagree. The claim is therefore strictly relative: given the same reads, the model extracts more than the caller's own likelihood does. GATK and Octopus were not available in this environment, so this is not a head-to-head against those callers.
+
 ### 3.5 Further results, reported in full in the Supplementary Material
 
 Nine further analyses are summarised here and given in full in the
@@ -413,7 +404,7 @@ which is the cleaner statement of the same point. **A trained network beats
 the analytic posterior** on held-out data, and its registered verdict remains
 negative (Supplementary Section S11). **The capability table, checked line by
 line against each pipeline's own source and output** rather than its
-documentation, is Supplementary Table S1 (Supplementary Section S12).
+documentation, is given in Supplementary Section S12.
 **Loss of heterozygosity is spatially concentrated at every window size**
 (Supplementary Section S6), which is also where the atlas, the telomere
 analysis and the held-out replication sit. **Applied to a 157-isolate survey**
@@ -491,7 +482,7 @@ misrepresent both.
 One utility claim is established, and it is narrower than the one the
 Introduction set out to test. Substituting the measured *trans*
 asymptote for the assumed one reduces held-out prediction error by 56% against
-read-resolved ground truth in every isolate tested. That is a measured
+read-resolved ground truth in every isolate tested. It is established **on read-resolved pairs**, and the parameter is applied to pairs the reads cannot resolve, where a long-read assembly puts the *trans* fraction at 0.381 rather than 0.097. The utility demonstrated and the use made of the parameter are therefore not on the same population, which is why the shipped default remains 0.5. That is a measured
 improvement from computing a quantity properly, and it concerns phase rather
 than phenotype.
 
@@ -589,7 +580,7 @@ those under `src/mycoamr`.
 *trans* fraction against separation in heterozygous-site steps, pooled over
 12 890 743 read-resolved pairs from six *C. albicans* isolates. The
 replications in Section 3.3 are not shown here. (a) The measured asymptote
-(0.097), a constant fitted to the same data, and the published block-switch
+(0.097), a constant fitted to the same data, and the conventional block-switch
 model whose asymptote is fixed at 0.5. (b) Leave-one-isolate-out held-out
 negative log-likelihood per pair for the three predictors, showing the gap to
 the assumption (0.693 against 0.305) and the near-absence of a gap between the
@@ -659,4 +650,4 @@ that notebook on every change and fails if the figures it produces differ, byte
 for byte, from the ones reproduced here. Sequencing accessions for every isolate
 analysed are listed in Supplementary Table S1; all are public and were
 downloaded from the European Nucleotide Archive and the NCBI Sequence Read
-Archive. No new sequence data were generated for this study.
+Archive. Where a source study's own data-availability statement directs readers to a corresponding author, we verified public read availability in the archive and used only runs that return public FASTQ (Supplementary Section S1); no analysis here depends on data obtained by request. No new sequence data were generated for this study.

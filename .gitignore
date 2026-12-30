@@ -230,3 +230,14 @@ data/v140/calling/**/*.vcf.gz.tbi
 data/v140/calling/**/*.log
 data/v140/calling/**/ref/
 data/v140/isolates.json
+
+# Whole-directory exclusions for alignment/calling intermediates. The rules
+# above cover v1.40 by file type; these cover the directories outright, so a
+# new output type cannot slip in. Gigabytes of BAM/VCF that the committed
+# per-bin JSON records summarise, regenerable with `mycoamr calibrate` from
+# the public accessions in ANALYSIS_PLAN.md. v1.37 and v1.38 were already
+# untracked by habit; this states the rule.
+data/v137/
+data/v138/calling/
+data/v138/vcf_flat/
+data/v140/calling/
