@@ -39,7 +39,7 @@ allele-fraction rule by a mean paired Brier difference of 0.0172, 95% CI
 returned nulls, including the central prediction that
 P(no wild-type copy) predicts minimum inhibitory concentration: on the one
 public cohort carrying both retained heterozygosity and phenotype variance,
-119 *C. tropicalis* isolates powered to detect a one-doubling effect at 80%,
+119 *C. tropicalis* isolates powered to detect a 1.125-doubling effect at 80%,
 no effect was found.
 
 ### Availability and implementation
@@ -669,8 +669,19 @@ between an isolate certain to retain a wild-type copy and one certain to have
 none (power 0.035 at zero effect against a nominal 0.05, rising monotonically
 to 1.000 by 1.75 doublings). The observed +0.379 lies where the design has 19%
 power, and the bootstrap interval's upper limit of 1.011 agrees with that
-bound. **Effects of one doubling or more are therefore excluded at 80% power.
-Effects smaller than one doubling are not**, and we claim no more than that.
+bound.
+
+That figure scores rejection on the registered significance condition alone,
+which is what the power protocol specified; the endpoint's rule for calling a
+result positive requires three conditions together, so the figure is a lower
+bound on the effect the endpoint could have *reported*. Recomputing it against
+all three conditions gives **1.125 doublings**, one grid step larger, with all
+three conditions rising together (0.785, 0.787 and 0.792 at one doubling).
+**Effects of 1.125 doublings or more are therefore excluded at 80% power, and
+effects of one doubling at 75%. Effects smaller than that are not excluded**,
+and we claim no more than that. The censored-excluded sensitivity
+specification (n = 111) returns the same 1.125, so the agreement between it and
+the primary is not an artefact of unequal power.
 
 Whether buffering matters clinically is largely the question of whether losing
 the last wild-type copy moves MIC by something of that order. On the one
@@ -777,7 +788,7 @@ preceded it.
 **The seventh is not explained that way, and we do not explain it that way.**
 The Fan 2023 cohort does carry the contrast, with 41 isolates that have lost
 the wild-type copy at *ERG11* and 29 deeply read heterozygotes that retain it
-across eight MIC doublings, and the arm was powered to detect a one-doubling
+across eight MIC doublings, and the arm was powered to detect a 1.125-doubling
 effect at 80%. No effect appeared. We therefore do not claim that the
 prediction is merely untested; on the one public cohort able to ask, an effect
 of the magnitude that would make buffering clinically actionable is excluded.

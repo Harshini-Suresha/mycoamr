@@ -1,0 +1,251 @@
+{
+  "disclosure_only": "Does not revise v1.38's verdict or its published MDE80 = 1.00, which remains the quantity mde_protocol.md defined.",
+  "registration": "data/validation/mde_extension_protocol.md",
+  "protocol_sha256": "c03a1567c94a9579534f34024061feddaf5a86daadc551e22f718dbd9858f0f8",
+  "plan_sha256": "b2d32f2278bd191a488a9665c723e0cff1f4eef783489aaad7659d16cf7d78fa",
+  "specification": "v138_primary",
+  "n": 119,
+  "published_mde80_significance_only": 1.0,
+  "mde80_full_rule": 1.125,
+  "parameters": {
+    "seed": 20261230,
+    "simulations": 400,
+    "permutations": 2000,
+    "bootstraps": 1000,
+    "grid_step": 0.125,
+    "grid_max": 4.0
+  },
+  "curve": [
+    {
+      "b": 0.0,
+      "significance": 0.065,
+      "ci": 0.08,
+      "aic": 0.07,
+      "all_three": 0.055
+    },
+    {
+      "b": 0.125,
+      "significance": 0.055,
+      "ci": 0.0625,
+      "aic": 0.0525,
+      "all_three": 0.0425
+    },
+    {
+      "b": 0.25,
+      "significance": 0.14,
+      "ci": 0.1575,
+      "aic": 0.1425,
+      "all_three": 0.1275
+    },
+    {
+      "b": 0.375,
+      "significance": 0.1975,
+      "ci": 0.205,
+      "aic": 0.205,
+      "all_three": 0.1775
+    },
+    {
+      "b": 0.5,
+      "significance": 0.2975,
+      "ci": 0.3025,
+      "aic": 0.2925,
+      "all_three": 0.265
+    },
+    {
+      "b": 0.625,
+      "significance": 0.39,
+      "ci": 0.435,
+      "aic": 0.3975,
+      "all_three": 0.3625
+    },
+    {
+      "b": 0.75,
+      "significance": 0.6075,
+      "ci": 0.6325,
+      "aic": 0.615,
+      "all_three": 0.575
+    },
+    {
+      "b": 0.875,
+      "significance": 0.6975,
+      "ci": 0.7025,
+      "aic": 0.71,
+      "all_three": 0.6675
+    },
+    {
+      "b": 1.0,
+      "significance": 0.785,
+      "ci": 0.7875,
+      "aic": 0.7925,
+      "all_three": 0.745
+    },
+    {
+      "b": 1.125,
+      "significance": 0.9,
+      "ci": 0.9025,
+      "aic": 0.9,
+      "all_three": 0.885
+    },
+    {
+      "b": 1.25,
+      "significance": 0.97,
+      "ci": 0.965,
+      "aic": 0.9725,
+      "all_three": 0.955
+    },
+    {
+      "b": 1.375,
+      "significance": 0.9625,
+      "ci": 0.9525,
+      "aic": 0.9625,
+      "all_three": 0.95
+    },
+    {
+      "b": 1.5,
+      "significance": 0.99,
+      "ci": 0.99,
+      "aic": 0.99,
+      "all_three": 0.9825
+    },
+    {
+      "b": 1.625,
+      "significance": 0.9925,
+      "ci": 0.985,
+      "aic": 0.9925,
+      "all_three": 0.985
+    },
+    {
+      "b": 1.75,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 1.875,
+      "significance": 1.0,
+      "ci": 0.9975,
+      "aic": 1.0,
+      "all_three": 0.9975
+    },
+    {
+      "b": 2.0,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.125,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.25,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.375,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.5,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.625,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.75,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 2.875,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.0,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.125,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.25,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.375,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.5,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.625,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.75,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 3.875,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    },
+    {
+      "b": 4.0,
+      "significance": 1.0,
+      "ci": 1.0,
+      "aic": 1.0,
+      "all_three": 1.0
+    }
+  ]
+}

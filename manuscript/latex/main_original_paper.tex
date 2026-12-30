@@ -75,7 +75,7 @@ Seven pre-registered endpoints returned nulls, including
 the central prediction that P(no wild-type copy) predicts minimum inhibitory
 concentration: on the one public cohort carrying both retained heterozygosity
 and phenotype variance, 119 \textit{C. tropicalis} isolates powered to detect a
-one-doubling effect at 80\%, no effect was found.\\
+1.125-doubling effect at 80\%, no effect was found.\\
 \textbf{Availability and implementation:} mycoamr is open source and available
 at \url{https://github.com/Harshini-Suresha/mycoamr} under the MIT
 license. An archived release (v1.1.0) is available at
@@ -826,9 +826,20 @@ doubling} between an isolate certain to retain a wild-type copy and one certain
 to have none (power 0.035 at zero effect against a nominal 0.05, rising
 monotonically to 1.000 by 1.75 doublings). The observed $+0.379$ lies where the
 design has 19\% power, and the bootstrap interval's upper limit of 1.011 agrees
-with that bound. \textbf{Effects of one doubling or more are therefore excluded
-at 80\% power. Effects smaller than one doubling are not}, and we claim no more
-than that.
+with that bound.
+
+That figure scores rejection on the registered significance condition alone,
+which is what the power protocol specified; the endpoint's rule for calling a
+result positive requires three conditions together, so the figure is a lower
+bound on the effect the endpoint could have \emph{reported}. Recomputing it
+against all three conditions gives \textbf{1.125 doublings}, one grid step
+larger, with all three conditions rising together (0.785, 0.787 and 0.792 at
+one doubling). \textbf{Effects of 1.125 doublings or more are therefore
+excluded at 80\% power, and effects of one doubling at 75\%. Effects smaller
+than that are not excluded}, and we claim no more than that. The
+censored-excluded sensitivity specification (n = 111) returns the same 1.125,
+so the agreement between it and the primary is not an artefact of unequal
+power.
 
 Whether buffering matters clinically is largely the question of whether losing
 the last wild-type copy moves MIC by something of that order. On the one public
@@ -958,7 +969,7 @@ we did for v1.38 and not for the arms that preceded it.
 way.} The Fan 2023 cohort does carry the contrast, with 41 isolates that have
 lost the wild-type copy at \textit{ERG11} and 29 deeply read heterozygotes that
 retain it across eight MIC doublings, and the arm was powered to detect a
-one-doubling effect at 80\%. No effect appeared. We therefore do not claim that
+1.125-doubling effect at 80\%. No effect appeared. We therefore do not claim that
 the prediction is merely untested; on the one public cohort able to ask, an
 effect of the magnitude that would make buffering clinically actionable is
 excluded. Effects below one doubling remain possible and this design could not
