@@ -352,3 +352,55 @@ PDF.** The exclusion is for the word count, not the page count, so moving a
 figure to supplementary reduces typeset pages even though it does not change
 the word figure. Three main-text figures currently occupy roughly 1.2 pages
 including captions.
+
+### Correction, same day: the 7-page reading was wrong
+
+Raised by the user, who pointed out that the reference papers run to ten or
+twelve pages. They do, and the entry above is corrected rather than kept.
+
+Article categories were checked first, because the comparison is only valid
+within one. **Eight of the nine are "Original Paper"** — the same category as
+this manuscript — and four of those are "Genome Analysis", our exact section.
+The ninth, pdb_cpp (btag872), is an **Applications Note**, a different
+category with its own shorter limit. Earlier notes called pdb_cpp "the closest
+analogue to mycoamr" and drew a structural precedent from its missing Results
+section. That was wrong and is withdrawn: it is not our article type, and
+every Original Paper in the set has a Results section.
+
+What the eight Original Papers actually are:
+
+| paper | body words | typeset pages |
+|---|---|---|
+| btag855 UniPanSurv | 3,658 | — |
+| btag856 minibwa | 3,890 | 8 |
+| btag859 HARP-RPA | 5,770 | 13 |
+| btag865 scPriorDiff | 5,200 | 13 |
+| btag866 ProReT | 5,541 | — |
+| btag875 CLASP | 8,052 | — |
+| btag890 HiCInterpolate | 7,110 | 16 |
+| btag901 REMAG | 6,097 | — |
+| **median** | **~5,650** | |
+| **mycoamr** | **6,104** | **10** |
+
+Word counts are from the PMC full-text XML body; page counts are from the
+published PDFs where seen.
+
+**Every published Original Paper exceeds 7 typeset pages, by 14% to 129%.**
+None was returned by the Editorial Office. The "43% over, past the
+desk-return threshold" conclusion in the entry above is therefore wrong, and
+the mechanism is already recorded further up this file: OUP states that the
+template "cannot be used to estimate exactly how many published pages your
+final typeset article will be." The 7 pages is a *submission-template*
+measure, not the typeset length, and our 10 pages is a tectonic render of the
+template rather than OUP's own typesetting.
+
+**On words, which is the measure that compares across both, we are inside the
+distribution.** At 6,104 we sit above the median but below CLASP (8,052) and
+HiCInterpolate (7,110); five of eight are shorter than us. There is no
+evidence here that our length triggers a desk return.
+
+What stands from the earlier entry: the verbatim quotations, the 20%
+enforcement sentence, the absence of any figure/table/reference cap, and the
+warning not to import Bioinformatics Advances' 6-figure/6-table numbers. What
+does not stand: the claim that we are past a desk-return threshold, and the
+instruction to cut to 7 typeset pages.

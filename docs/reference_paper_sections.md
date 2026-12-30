@@ -28,9 +28,18 @@ Top-level sequence, verbatim:
 | btag901 REMAG | Introduction, Materials and methods, Results, Discussion, Conclusion |
 
 Eight of nine open with Introduction then a methods section then Results.
-pdb_cpp is the single exception and is the closest analogue to mycoamr: a
-library paper, which replaces Results with "Performance benchmarks" and
-carries no Results section at all.
+pdb_cpp is the single exception --- and it is **an Applications Note, not an
+Original Paper**, checked in the front matter. It is therefore not our
+article type and sets no precedent for us. An earlier version of this file
+called it "the closest analogue to mycoamr" on the strength of its being a
+library paper; that was wrong. Every **Original Paper** in the set has a
+Results section, and so should ours.
+
+Categories, from the XML front matter: btag855, btag856, btag890 and btag901
+are Original Paper / Genome Analysis --- our exact category and section.
+btag859 and btag875 are Original Paper / Structural Bioinformatics, btag865
+Original Paper / Gene Expression, btag866 Original Paper / Systems Biology.
+btag872 alone is an Applications Note.
 
 ## Float and equation counts
 
