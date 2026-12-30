@@ -6,7 +6,7 @@ House conventions, read from two Genome Analysis papers in Volume 42 Issue 12
 (see ``docs/bioinformatics_house_style.md``):
 
 - Figure 1 is a pipeline overview schematic.
-- Panels are labelled **uppercase** ``(A)``, ``(B)``, ``(C)``, set bold above
+- Panels are labelled **lowercase** ``(a)``, ``(b)``, ``(c)``, set bold above
   the top-left of each panel, not as a title prefix. An earlier version of
   this file claimed lowercase was read from the published papers. It was not:
   the house-style notes carry no figure section, and the one paper whose
@@ -249,7 +249,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     ax.set_ylim(0, 0.80)
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "AB")
+    label_panels(fig, axes.ravel(), "ab")
     check_no_overlap(fig)
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
@@ -293,7 +293,7 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.legend(frameon=False, loc="upper right")
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "AB")
+    label_panels(fig, axes.ravel(), "ab")
     check_no_overlap(fig)
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
@@ -367,7 +367,7 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.legend(frameon=False, loc="upper center", fontsize=7)
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "ABC")
+    label_panels(fig, axes.ravel(), "abc")
     check_no_overlap(fig)
     fig.savefig(outdir / "fig2_calibration.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
@@ -436,7 +436,7 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_ylim(0, 1.25)
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "AB")
+    label_panels(fig, axes.ravel(), "ab")
     check_no_overlap(fig)
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
@@ -448,99 +448,329 @@ def figure5_loh(outdir: Path, val: Path) -> None:
 
 
 # ---------------------------------------------------------------- Figure 6
-def figure6_architecture(outdir: Path) -> None:
-    """Software architecture: the package's modules and what flows between.
+#: Pale fills and strokes for the architecture schematic.
+PALE = "#eef3f8"
+PALE_WARN = "#fdf2f2"
+GLYPH_A = "#1f4e79"
+GLYPH_B = "#c26a4a"
+GLYPH_G = "#2e7d32"
 
-    Drawn in the idiom of the workflow schematics this journal publishes, as
-    observed in a rendered figure rather than assumed: numbered stages with a
-    small sentence-case description above each, pale filled boxes for
-    components, thin arrows for flow, no heavy borders, and the whole thing
-    laid out across the full text width in two rows.
 
-    The module names are the real ones under ``src/mycoamr``; nothing here is
-    an idealised architecture that the code does not have.
-    """
-    fig, ax = plt.subplots(figsize=(FULL_W, 3.05))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 46)
-    ax.axis("off")
-
-    def stage(x, y, label):
-        ax.text(x, y, label, fontsize=6.4, color=MUTED, va="bottom",
-                ha="left", linespacing=1.3)
-
-    def box(x, y, w, h, title, body, *, face="#eef3f8", edge=ACCENT, lw=0.9):
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.0",
-            facecolor=face, edgecolor=edge, linewidth=lw))
-        ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top",
-                fontsize=6.6, fontweight="bold", color=edge)
-        ax.text(x + w / 2, y + h - 4.2, body, ha="center", va="top",
-                fontsize=6.0, color=INK, linespacing=1.3)
-
-    def arrow(x1, y1, x2, y2, rad=0.0):
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9,
-                                    connectionstyle=f"arc3,rad={rad}"))
-
-    # --- top row: evidence in, variants resolved, resistance matched
-    stage(1, 41.5, "(1) evidence in")
-    box(1, 27, 20, 13, "inputs",
-        "VCF with AD\nBAM (optional)\ncoverage BED\ndeclared ploidy",
-        face="#f7f7f7", edge=MUTED)
-
-    stage(26, 41.5, "(2) parse and place variants")
-    box(26, 27, 20, 13, "variants/",
-        "vcf  ·  consequence\ncoverage", face="#eef3f8")
-
-    stage(51, 41.5, "(3) match to catalogued resistance")
-    box(51, 27, 22, 13, "databases/  ·  annotate/",
-        "fungamr  ·  cgd\nnotation  ·  match\npanels/", face="#eef3f8")
-
-    box(78, 27, 21, 13, "signed confidence",
-        "resistance vs\nsensitivity, per\nsubstitution",
-        face="#f7f7f7", edge=MUTED)
-
-    arrow(21.5, 33.5, 25.5, 33.5)
-    arrow(46.5, 33.5, 50.5, 33.5)
-    arrow(73.5, 33.5, 77.5, 33.5)
-
-    # --- the contribution, emphasised: zygosity
-    stage(14, 22.3,
-          "(4) the quantity this paper adds: is any wild-type copy left?")
+def _frame(ax, *, face="white", edge=ACCENT, lw=0.8):
+    """Strip an inset axes back to a soft rounded card."""
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for side in ax.spines.values():
+        side.set_visible(False)
+    ax.patch.set_visible(False)
     ax.add_patch(mpatches.FancyBboxPatch(
-        (1, 2.5), 62, 17.0, boxstyle="round,pad=0.3,rounding_size=1.2",
-        facecolor="#fdf7f2", edgecolor=WARN, linewidth=1.2))
-    ax.text(2.6, 17.6, "zygosity/", fontsize=6.8, fontweight="bold",
-            color=WARN, va="top")
+        (0.02, 0.02), 0.96, 0.96, transform=ax.transAxes,
+        boxstyle="round,pad=0.012,rounding_size=0.06",
+        facecolor=face, edgecolor=edge, linewidth=lw, zorder=0,
+        clip_on=False))
 
-    inner = [
-        ("posterior", "genotype from\nallelic depth"),
-        ("hmm  ·  loh", "tracts of lost\nheterozygosity"),
-        ("phase", "read-backed,\nwhere a BAM is"),
-        ("calibrate", "measured trans\nprior, per genome"),
-    ]
-    for i, (name, body) in enumerate(inner):
-        x = 3.2 + i * 14.6
-        box(x, 4.2, 13.2, 10.2, name, body, face="white", edge=ACCENT, lw=0.8)
-        if i:
-            arrow(x - 1.4, 9.3, x - 0.2, 9.3)
 
-    arrow(6.5, 26.5, 6.5, 19.9)
+def _glyph_reads(ax):
+    """Allelic depth: a pileup over one site, with the counts that matter."""
+    _frame(ax, face="#fafbfc", edge=MUTED)
+    ax.add_patch(mpatches.Rectangle((0.06, 0.12), 0.88, 0.055,
+                                    facecolor="#c9d3dc", edgecolor="none"))
+    ax.text(0.5, 0.045, "reference", ha="center", fontsize=4.2, color=MUTED)
+    rows = [(0.26, 0), (0.39, 1), (0.52, 0), (0.65, 1), (0.78, 0)]
+    for y, is_alt in rows:
+        x0 = 0.10 + 0.06 * ((int(y * 100)) % 3)
+        ax.add_patch(mpatches.Rectangle(
+            (x0, y), 0.60, 0.085,
+            facecolor=GLYPH_B if is_alt else GLYPH_A, alpha=0.85,
+            edgecolor="none"))
+    ax.axvline(0.46, color=INK, lw=0.7, ls=":", ymin=0.18, ymax=0.95)
+    ax.text(0.97, 0.90, "AD 37,41", ha="right", va="top", fontsize=4.4,
+            color=INK)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
 
-    arrow(88.5, 26.5, 76.0, 16.8, rad=0.18)
-    box(66, 4.2, 15, 12, "buffering",
-        "P(no wild-type\ncopy), with\ncalibrated\nuncertainty",
-        face="#fdf2f2", edge=WARN, lw=1.2)
-    arrow(63.5, 10.2, 65.5, 10.2)
 
-    stage(84, 17.2, "(5) aggregate\nand report")
-    box(84, 4.2, 15, 12, "cohort/  ·  report/",
-        "metrics  ·  stats\nenrichment\nrender\n\nCLI · Python · R",
-        face="#eef3f8")
-    arrow(81.5, 10.2, 83.5, 10.2)
+def _glyph_gene(ax):
+    """A variant placed in a gene: exons, and a tick where the call is."""
+    _frame(ax)
+    ax.add_patch(mpatches.Rectangle((0.06, 0.44), 0.88, 0.035,
+                                    facecolor=MUTED, edgecolor="none"))
+    for x0, w in ((0.10, 0.17), (0.35, 0.22), (0.66, 0.20)):
+        ax.add_patch(mpatches.Rectangle((x0, 0.36), w, 0.20,
+                                        facecolor=GLYPH_A, edgecolor="none"))
+    ax.plot([0.44], [0.70], marker="v", ms=4.0, color=GLYPH_B)
+    ax.text(0.44, 0.80, "p.Y132F", ha="center", va="bottom", fontsize=4.6,
+            color=INK)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
 
-    fig.tight_layout()
+
+def _glyph_catalogue(ax):
+    """The catalogue, with the matched row picked out."""
+    _frame(ax)
+    for r in range(5):
+        y = 0.76 - r * 0.145
+        hit = r == 2
+        ax.add_patch(mpatches.Rectangle(
+            (0.10, y), 0.80, 0.105,
+            facecolor=PALE_WARN if hit else "#f2f5f8",
+            edgecolor=WARN if hit else "#d8e0e8",
+            linewidth=0.8 if hit else 0.5))
+        for c in range(3):
+            ax.add_patch(mpatches.Rectangle(
+                (0.15 + c * 0.25, y + 0.032), 0.14, 0.042,
+                facecolor=WARN if hit else MUTED,
+                alpha=0.85 if hit else 0.35, edgecolor="none"))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_posterior(ax):
+    """A genotype posterior: a density, not a hard call."""
+    _frame(ax)
+    xs = [i / 120 for i in range(121)]
+    ys = [(x ** 7) * ((1 - x) ** 3) for x in xs]
+    top = max(ys) or 1.0
+    ys = [0.16 + 0.62 * y / top for y in ys]
+    ax.fill_between(xs, 0.16, ys, color=GLYPH_A, alpha=0.30, linewidth=0)
+    ax.plot(xs, ys, color=GLYPH_A, lw=1.1)
+    ax.plot([0.12, 0.95], [0.16, 0.16], color=MUTED, lw=0.6)
+    ax.text(0.5, 0.025, "alt fraction", ha="center", fontsize=4.4,
+            color=MUTED)
+    ax.text(0.96, 0.90, "P(0/1) = 0.83", ha="right", va="top", fontsize=4.4,
+            color=INK)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_loh(ax):
+    """A chromosome with a tract of lost heterozygosity, and the state path."""
+    _frame(ax)
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (0.07, 0.56), 0.86, 0.16, boxstyle="round,pad=0.002,rounding_size=0.05",
+        facecolor="#e8eef4", edgecolor=MUTED, linewidth=0.4))
+    ax.add_patch(mpatches.Circle((0.30, 0.64), 0.028, facecolor=MUTED,
+                                 edgecolor="none"))
+    ax.add_patch(mpatches.Rectangle((0.40, 0.56), 0.27, 0.16,
+                                    facecolor=WARN, alpha=0.30,
+                                    edgecolor="none"))
+    for i in range(17):
+        x = 0.10 + i * 0.049
+        if 0.40 < x < 0.67:
+            continue
+        ax.plot([x], [0.64], marker="|", ms=3.4, color=GLYPH_A, mew=0.9)
+    ax.plot([0.07, 0.40, 0.40, 0.67, 0.67, 0.93],
+            [0.28, 0.28, 0.42, 0.42, 0.28, 0.28],
+            color=WARN, lw=1.0)
+    ax.text(0.5, 0.055, "LOH tract · 100 kb", ha="center", fontsize=4.4,
+            color=MUTED)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_phase(ax):
+    """Two haplotypes, and a read that spans both sites."""
+    _frame(ax)
+    for y, col in ((0.66, GLYPH_A), (0.40, GLYPH_G)):
+        ax.plot([0.10, 0.90], [y, y], color=col, lw=1.4, alpha=0.75)
+    ax.plot([0.34], [0.66], marker="o", ms=4.2, color=GLYPH_B)
+    ax.plot([0.66], [0.40], marker="o", ms=4.2, color=GLYPH_B)
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (0.28, 0.14), 0.44, 0.075,
+        boxstyle="round,pad=0.006,rounding_size=0.03",
+        facecolor=MUTED, alpha=0.45, edgecolor="none"))
+    ax.text(0.5, 0.025, "reads span both sites", ha="center", fontsize=4.2,
+            color=MUTED)
+    ax.text(0.04, 0.90, "cis", fontsize=4.4, color=GLYPH_A, va="top")
+    ax.text(0.96, 0.90, "trans", fontsize=4.4, color=GLYPH_B, va="top",
+            ha="right")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_calibrate(ax):
+    """The measured asymptote against the assumed 0.5 -- the paper's result."""
+    _frame(ax)
+    xs = [i / 60 for i in range(61)]
+    ys = [0.16 + 0.30 * (1 - 2.718281828 ** (-6.0 * x)) for x in xs]
+    ax.plot([0.0, 1.0], [0.82, 0.82], color=WARN, lw=1.0, ls=":")
+    ax.text(0.97, 0.845, "0.5 assumed", ha="right", va="bottom",
+            fontsize=4.4, color=WARN)
+    ax.plot(xs, ys, color=GLYPH_A, lw=1.3)
+    ax.plot([0.0, 1.0], [0.46, 0.46], color=GLYPH_G, lw=0.9, ls="--")
+    ax.text(0.97, 0.335, "0.097 measured", ha="right", va="bottom",
+            fontsize=4.4, color=GLYPH_G)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_buffering(ax):
+    """Two homologues at one locus: a wild-type copy remains, or it does not."""
+    _frame(ax, face="white", edge=WARN, lw=0.8)
+    for i, (lab, cols, p) in enumerate((
+            ("het, buffered", (GLYPH_B, GLYPH_A), "0.08"),
+            ("LOH, unbuffered", (GLYPH_B, GLYPH_B), "0.97"))):
+        y = 0.655 - i * 0.360
+        for j, col in enumerate(cols):
+            ax.add_patch(mpatches.FancyBboxPatch(
+                (0.08, y - j * 0.088), 0.50, 0.064,
+                boxstyle="round,pad=0.004,rounding_size=0.02",
+                facecolor="#e9eef3", edgecolor=MUTED, linewidth=0.4))
+            ax.add_patch(mpatches.Rectangle((0.27, y - j * 0.088), 0.09, 0.064,
+                                            facecolor=col, edgecolor="none"))
+        ax.text(0.63, y - 0.012, p, fontsize=5.0, color=WARN,
+                fontweight="bold", va="center")
+        ax.text(0.08, y + 0.135, lab, fontsize=4.2, color=INK, va="center")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def _glyph_report(ax):
+    """Cohort aggregation, and what comes out."""
+    _frame(ax)
+    for i, h in enumerate((0.20, 0.34, 0.26, 0.44, 0.30)):
+        ax.add_patch(mpatches.Rectangle(
+            (0.12 + i * 0.145, 0.30), 0.10, h,
+            facecolor=GLYPH_A, alpha=0.55 + 0.09 * i, edgecolor="none"))
+    ax.plot([0.10, 0.90], [0.30, 0.30], color=MUTED, lw=0.6)
+    ax.text(0.5, 0.10, "CLI  ·  Python  ·  R", ha="center", fontsize=4.8,
+            color=INK)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+
+def figure6_architecture(outdir: Path) -> None:
+    """Software architecture, in the idiom three published schematics share.
+
+    Modelled on figures actually looked at, not on captions: REMAG
+    (btag901) Fig. 1, scPriorDiff (btag865) Fig. 1 and HARP-RPA (btag859)
+    Fig. 1. What they have in common, and what this follows:
+
+    * every stage sits in a **rounded container with a coloured border and a
+      bold title in the same colour**, each stage carrying its own hue;
+    * containers are pale or white inside, never heavy;
+    * each stage draws **the data at that point** -- matrices, tracks,
+      ribbons, token strips -- rather than naming it in a box, which is what
+      made the first version of this figure read as a slide;
+    * panel letters are **lowercase in parentheses**, as both rendered
+      multipanel figures use;
+    * text is small and dense, and the figure runs the full text width.
+
+    Module names are the real ones under ``src/mycoamr``.
+    """
+    fig = plt.figure(figsize=(FULL_W, 4.75))
+    spine = fig.add_axes((0, 0, 1, 1))
+    spine.set_xlim(0, 1)
+    spine.set_ylim(0, 1)
+    spine.axis("off")
+    spine.set_zorder(-5)
+
+    # Every position below comes from these bands. The first version of this
+    # figure was nudged number by number until it looked right, which took
+    # three rounds and still left a caption across a border.
+    ROW1_Y, ROW1_H = 0.600, 0.330
+    ROW2_Y, ROW2_H = 0.150, 0.390
+    G1_Y, G1_H = 0.700, 0.160          # glyph band, row 1
+    G2_Y, G2_H = 0.255, 0.175          # glyph band, row 2
+    SUB1, SUB2 = 0.655, 0.205          # module name baselines
+    MID2 = G2_Y + G2_H / 2
+
+    def container(x, y, w, h, letter, title, colour, face):
+        spine.add_patch(mpatches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.006,rounding_size=0.018",
+            facecolor=face, edgecolor=colour, linewidth=1.0, zorder=-3))
+        spine.text(x + 0.010, y + h - 0.028, f"({letter})", fontsize=6.6,
+                   fontweight="bold", color=colour, va="center", ha="left")
+        spine.text(x + 0.036, y + h - 0.028, title, fontsize=6.6,
+                   fontweight="bold", color=colour, va="center", ha="left")
+
+    def sub(x, y, name, note, colour=ACCENT):
+        spine.text(x, y, name, fontsize=5.8, fontweight="bold", color=colour,
+                   ha="left", va="bottom")
+        spine.text(x, y - 0.026, note, fontsize=5.2, color=INK, ha="left",
+                   va="top", linespacing=1.25)
+
+    def step(y, h, text, colour):
+        """Left-hand phase rail, as scPriorDiff Fig. 1 carries one."""
+        spine.add_patch(mpatches.FancyBboxPatch(
+            (0.004, y), 0.030, h, boxstyle="round,pad=0.002,rounding_size=0.012",
+            facecolor=colour, edgecolor="none", alpha=0.12, zorder=-4))
+        spine.text(0.019, y + h / 2, text, rotation=90, ha="center",
+                   va="center", fontsize=6.0, fontweight="bold", color=colour)
+
+    def flow(x1, y1, x2, y2, rad=0.0):
+        spine.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                       arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9,
+                                       connectionstyle=f"arc3,rad={rad}"))
+
+    step(ROW1_Y, ROW1_H, "step 1 · annotate", ACCENT)
+    step(ROW2_Y, ROW2_H, "step 2 · quantify", WARN)
+
+    # (a) evidence in
+    container(0.050, ROW1_Y, 0.215, ROW1_H, "a", "evidence in", MUTED,
+              "#fafbfc")
+    _glyph_reads(fig.add_axes((0.075, G1_Y, 0.165, G1_H)))
+    sub(0.062, SUB1, "inputs", "VCF · alignment · ploidy", MUTED)
+
+    # (b) place the variant, then match it
+    container(0.283, ROW1_Y, 0.702, ROW1_H, "b",
+              "place each variant, then match the catalogue", ACCENT, PALE)
+    _glyph_gene(fig.add_axes((0.325, G1_Y, 0.250, G1_H)))
+    _glyph_catalogue(fig.add_axes((0.650, G1_Y, 0.250, G1_H)))
+    sub(0.325, SUB1, "variants/", "vcf · consequence · coverage")
+    sub(0.650, SUB1, "databases/ · annotate/ · panels/",
+        "fungamr · cgd · notation · match")
+    flow(0.588, G1_Y + G1_H / 2, 0.638, G1_Y + G1_H / 2)
+
+    # (c) the contribution
+    container(0.050, ROW2_Y, 0.620, ROW2_H, "c",
+              "zygosity/ — is any wild-type copy left?", WARN, "#fdf8f4")
+    cells = (
+        (0.072, _glyph_posterior, "posterior", "genotype from depth"),
+        (0.220, _glyph_loh, "hmm · loh", "tracts of lost het."),
+        (0.368, _glyph_phase, "phase", "read-backed"),
+        (0.516, _glyph_calibrate, "calibrate", "prior per genome"),
+    )
+    for x, draw, name, note in cells:
+        draw(fig.add_axes((x, G2_Y, 0.128, G2_H)))
+        sub(x, SUB2, name, note)
+    for x in (0.204, 0.352, 0.500):
+        flow(x, MID2, x + 0.012, MID2)
+
+    # (d) the quantity
+    container(0.688, ROW2_Y, 0.145, ROW2_H, "d", "buffering", WARN, PALE_WARN)
+    _glyph_buffering(fig.add_axes((0.705, G2_Y, 0.112, G2_H)))
+    sub(0.700, SUB2, "P(no wild-type copy)", "calibrated uncertainty", WARN)
+
+    # (e) out
+    container(0.851, ROW2_Y, 0.134, ROW2_H, "e", "report", GLYPH_G, "#f6faf6")
+    _glyph_report(fig.add_axes((0.868, G2_Y, 0.100, G2_H)))
+    sub(0.864, SUB2, "cohort/ · report/", "metrics · stats · render", GLYPH_G)
+
+    flow(0.100, ROW1_Y - 0.008, 0.100, ROW2_Y + ROW2_H + 0.008)
+    flow(0.800, ROW1_Y - 0.008, 0.762, ROW2_Y + ROW2_H + 0.008, rad=0.18)
+    flow(0.674, MID2, 0.686, MID2)
+    flow(0.837, MID2, 0.849, MID2)
+
+    # What the pipeline actually computes, as published schematics state their
+    # objective rather than leaving it to the text.
+    spine.add_patch(mpatches.FancyBboxPatch(
+        (0.050, 0.022), 0.935, 0.082,
+        boxstyle="round,pad=0.006,rounding_size=0.018",
+        facecolor="#f7f7f8", edgecolor=MUTED, linewidth=0.8, zorder=-3))
+    spine.text(0.066, 0.063, "what is computed", fontsize=6.0,
+               fontweight="bold", color=MUTED, va="center")
+    spine.text(0.215, 0.063,
+               r"$P(\mathrm{no\ WT\ copy}) = \sum_{g} "
+               r"P(g \mid \mathrm{AD},\ \mathrm{ploidy})\ \cdot\ "
+               r"P(\mathrm{all\ copies\ mutant} \mid g,\ "
+               r"\mathrm{LOH},\ \mathrm{phase};\ \pi_{\mathrm{trans}})$",
+               fontsize=7.0, color=INK, va="center")
+    spine.text(0.975, 0.063,
+               r"$\pi_{\mathrm{trans}}$ measured, not assumed",
+               fontsize=5.6, color=WARN, va="center", ha="right",
+               fontstyle="italic")
+
     check_no_overlap(fig)
     fig.savefig(outdir / "fig6_architecture.png", dpi=350, bbox_inches="tight",
                 facecolor="white")

@@ -156,13 +156,61 @@ of those claimed conventions was wrong.
 
 From the captions of **ABAQS** (btag832), read as text:
 
+### Survey, 2026-12-30: how many papers this rests on
+
+Asked to stop generalising from one paper, we went back for more. What was
+actually achieved, so the evidence base is not overstated:
+
+| paper | figure(s) seen rendered |
+|---|---|
+| REMAG, btag901 | Fig. 1 (workflow), Fig. 2 (six-panel grid) |
+| scPriorDiff, btag865 | Fig. 1 (architecture) |
+| HARP-RPA, btag859 | Fig. 1 (six-panel architecture) |
+| pdb_cpp, btag872 | Fig. 1 (three-panel benchmark) |
+| ABAQS, btag832 | **none** -- captions only, blocked |
+
+Figure URLs were also captured for UniPanSurv (btag855). **Twelve further
+articles in the same issue could not be read**: academic.oup.com answers
+scripted fetches with HTTP 403 and challenges some navigations with a
+Cloudflare bot check, which was not worked around. Europe PMC's full-text
+service returned HTTP 500 for every PMCID tried, and PMC's PDF and OA
+endpoints returned download interstitials. So the base is **four papers with
+figures actually looked at**, not ten, and that is the honest number.
+
+### The schematic idiom, consistent across the three architecture figures
+
+All three of REMAG Fig. 1, scPriorDiff Fig. 1 and HARP-RPA Fig. 1 do the same
+things, and our architecture figure now follows them:
+
+- Every stage sits in a **rounded container with a coloured border and a bold
+  title in that same colour**; each stage carries its own hue.
+- Containers are **white or very pale inside**, never heavy.
+- Each stage **draws the data at that point** -- matrices, tracks, ribbons,
+  token strips, node-link graphs -- instead of naming it in a box. This is the
+  single biggest difference between a figure that reads as published and one
+  that reads as a slide, and the first version of our architecture figure was
+  the latter.
+- A **colour means the same thing throughout** the figure (scPriorDiff: blue
+  is RNA and orange is ATAC in every panel).
+- Text is small and dense; figures run the full text width.
+
+Note also that these panels are drawn **boxed, with light gridlines**, rather
+than in the two-spine minimal style our data figures use. That difference is
+recorded but not acted on, because it would churn every figure for a
+convention that varies.
+
 - **Panel label case is NOT enforced by the journal**, and an earlier version
   of this section said it was. ABAQS's captions read "(A–D)", "(E and F)",
   "(G)" and its body cites "Fig. 2A–D". But REMAG's Figure 2, seen rendered,
   labels its six panels lowercase **(a)** through **(f)**. Both are published
   in the same issue and the same section. So calling our lowercase labels
   "wrong" was an overstatement drawn from captions alone, before any figure
-  had actually been looked at.
+  had actually been looked at. With rendered figures now in evidence the
+  count runs the other way: **both multipanel figures seen rendered** (REMAG
+  Fig. 2, HARP-RPA Fig. 1) label their panels lowercase, and uppercase
+  appears only in one paper's caption text. Our figures, captions and the one
+  in-text reference were moved to uppercase on the weaker evidence and have
+  been **moved back to lowercase**.
 
   What does matter is **consistency between the figures and the text that
   cites them**, which we did not have: the figures said `(a)` while one text
