@@ -6930,3 +6930,121 @@ the only scored criterion here is the primary.
   would have to be bounded to low-divergence genomes. It is registered as a
   real possibility because the library's own constants point at it.
 - **NOT EVALUABLE.** Reported with per-isolate pair counts.
+
+## v1.45 — Does the LOH HMM recover tracts it was not told about?
+
+*Plan SHA-256 immediately before this line was added:* `ee7ade9ca128bdfee8f9dafd9ca9791bfc0f2ea5aae9263a2fa991c6bb3c394c`
+
+Registered 2026-12-30, before the harness exists and before any recovery
+number has been computed.
+
+### Why this exists, and what it cannot settle
+
+Section 3.2 reports the LOH model as calibrated, and
+`examples/loh_tract_length.py` fits its tract-length prior. Neither shows the
+model **recovers a tract whose position it was not given**. A reader is
+entitled to ask whether the HMM finds LOH or merely reports the absence of
+heterozygous calls it was handed.
+
+**State the limit first, because it is the honest part.** This endpoint
+simulates tracts from a generative process we control and asks whether the
+inference recovers them. That tests the estimator, not the biology. It cannot
+show the HMM recovers *real* LOH events, because that needs a cohort with
+orthogonally established LOH boundaries, which we do not have and which this
+work does not obtain. A pass here removes "the inference machinery may be
+broken" from the table; it does not remove "the model has never been checked
+against a real LOH event". We will say exactly that when we report it.
+
+### Design, fixed here
+
+200 simulated genomes. Three 2 Mb contigs, heterozygous sites at 50 per 10 kb
+window outside tracts and 1 per window inside, matching the model's own
+residual rate of 0.02. Each genome carries exactly one injected tract, on a
+uniformly chosen contig, with start uniform over the positions that fit and
+length uniform over **500 kb to 1.5 Mb**. The lower bound is forced, not
+chosen for convenience: `scan_hmm` requires 50 windows at 10 kb, so a shorter
+tract is below what the model will call at all, and including such tracts
+would manufacture failures the model never claimed to avoid. Seed **20261230**,
+fixed here, with the RNG drawn once per genome in index order.
+
+Scored with library defaults, which means `DEFAULT_MEAN_TRACT` (1 Mb).
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **180 of 200** runs return a usable report.
+
+1. **Primary.** Recall at or above **0.80**: the fraction of injected tracts
+   overlapped by at least one called candidate at **50% reciprocal overlap**.
+2. **Secondary.** Median absolute boundary error at or below **20,000 bp**,
+   taken over both boundaries of every recovered tract. Two windows, because
+   the scan cannot localise a boundary finer than the window it works in.
+3. **Tertiary.** At most **0.10** of called candidates failing to overlap the
+   injected tract at all.
+
+A failure on any of these is reported as a defect in the model, not explained
+away. Should the primary fail, Section 3.2's description of the LOH model will
+be narrowed to what the calibration actually shows.
+
+### Declared descriptive, not scored
+
+The same recovery at `MEASURED_MEAN_TRACT` (100 kb) beside the default 1 Mb.
+This is **not** a test: `examples/loh_tract_length.py` already selected 100 kb
+in six of six folds and we have seen that result, so any comparison here is
+reported for information and carries no claim.
+
+### v1.45 — result
+
+*Plan SHA-256 immediately before this line was added:* `bb9efd0c8b900c5d7f102606398e375769347b79a815d79464ade925366b63f5`
+
+**EVALUABLE. All three criteria met.** 200 of 200 runs
+usable against a floor of 180.
+
+| criterion | threshold | measured | |
+|---|---|---|---|
+| recall at 50% reciprocal overlap | >= 0.80 | **1.0000** | met |
+| median absolute boundary error | <= 20,000 bp | **2,720 bp** | met |
+| candidates not overlapping truth | <= 0.10 | **0.0000** | met |
+
+Boundary error is over 400 boundaries of
+200 recovered tracts, and sits below one 10 kb window, which is
+the finest the scan can localise.
+
+#### A correction to the fixture, made before the result was reported
+
+The first run returned recall 1.0000 and a median boundary error of **0 bp on
+all 400 boundaries**. That is not a good result, it is a broken fixture: the
+harness drew tract starts and lengths as multiples of the 10 kb window, so
+every true boundary fell exactly on a window edge the scan already works in.
+The registration above says start and length are uniform and says nothing
+about snapping to windows, so the implementation was stricter than what was
+registered, in the direction that made the test easier.
+
+Corrected to draw both uniformly in base pairs, and to suppress heterozygous
+sites by each site's own position against the true boundary rather than by its
+window, so a boundary falling mid-window leaves that window partly
+heterozygous -- which is the case the model actually has to handle. The
+thresholds were not touched. The numbers above are from the corrected harness;
+the 0 bp figure is recorded here only as the error it was.
+
+#### The descriptive arm
+
+At the fitted 100 kb prior the recovery is recall 1.0000 and
+median boundary error 2,720 bp -- **identical to
+the 1 Mb default**. The tract-length prior improves the marginal likelihood,
+which is what selected it, but makes no difference to whether a tract of this
+size is recovered or where its edges are placed. Reported for information, as
+registered, with no claim attached.
+
+#### What this does and does not establish
+
+It removes "the inference machinery may be broken" from the table: given
+tracts of 500 kb to 1.5 Mb at a 50:1 heterozygous-site contrast, the HMM finds
+them and places their edges to within a window.
+
+It does **not** show the model recovers real loss of heterozygosity. The
+tracts here come from the generative process the model assumes, at a
+signal-to-noise ratio real data will not always offer, and with exactly one
+tract per genome. Establishing recovery of real LOH needs a cohort with
+orthogonally determined boundaries, which this work does not have and does not
+obtain. The manuscript will state the limit in those terms rather than let a
+simulation stand in for a validation.

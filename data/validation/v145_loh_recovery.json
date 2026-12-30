@@ -1,0 +1,40 @@
+{
+  "endpoint": "v1.45",
+  "seed": 20261230,
+  "criteria": {
+    "min_usable": 180,
+    "recall_floor": 0.8,
+    "boundary_ceiling_bp": 20000,
+    "false_call_ceiling": 0.1,
+    "reciprocal_overlap": 0.5
+  },
+  "scored_arm": {
+    "mean_tract": 1000000,
+    "genomes": 200,
+    "usable": 200,
+    "recovered": 200,
+    "recall": 1.0,
+    "median_boundary_error_bp": 2720,
+    "boundary_errors_scored": 400,
+    "candidates_called": 200,
+    "candidates_not_overlapping_truth": 0,
+    "false_call_rate": 0.0
+  },
+  "descriptive_arm_measured_tract": {
+    "mean_tract": 100000,
+    "genomes": 200,
+    "usable": 200,
+    "recovered": 200,
+    "recall": 1.0,
+    "median_boundary_error_bp": 2720,
+    "boundary_errors_scored": 400,
+    "candidates_called": 200,
+    "candidates_not_overlapping_truth": 0,
+    "false_call_rate": 0.0
+  },
+  "evaluable": true,
+  "primary_met": true,
+  "secondary_met": true,
+  "tertiary_met": true,
+  "limit": "Tracts are simulated from a generative process we control. This tests the inference, not the biology; it does not show the model recovers real LOH events."
+}

@@ -233,6 +233,21 @@ measuring an assumed constant did change the answer, and the contrast is the
 point: whether an unmeasured prior matters is empirical, not presumed. We leave
 the default at 1 Mb so every artifact here reproduces byte-identically.
 
+Calibration shows the posterior is well-behaved; it does not show the model
+finds a tract it was not told about. We therefore simulated 200
+genomes carrying one injected tract each, 500 kb to 1.5 Mb at uniformly drawn
+positions, and asked whether the scan recovered them (v1.45, registered before
+the harness existed). It recovered **200 of 200** at 50%
+reciprocal overlap, placed their edges to a median of **2,720 bp**
+-- below the 10 kb window, the finest the scan resolves -- and made no call
+that failed to overlap the truth. Recovery was identical at the fitted 100 kb
+prior, consistent with the insensitivity above. **This tests the inference, not
+the biology.** The tracts come from the generative process the model assumes,
+at a contrast real data will not always offer; we have no cohort with
+orthogonally determined LOH boundaries, so recovery of real loss of
+heterozygosity remains unestablished, and we claim only that the machinery is
+sound.
+
 ### 3.3 The trans prior is far below the assumed 0.5 in both species, but its value is species-specific
 
 The asymptote *a* of Section 2.4 is not, as far as we can establish, a

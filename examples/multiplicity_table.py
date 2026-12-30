@@ -91,6 +91,16 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # there is no prior measurement in P. kudriavzevii to anchor one and an
     # invented window would be unfalsifiable; the classification it does
     # register is descriptive and carries no test statistic.
+    # v1.45 is a simulation. Its three criteria ask different things about one
+    # set of runs -- was the tract detected, were its edges placed, were there
+    # spurious calls -- rather than offering three chances at one claim, so
+    # they are reported jointly and uncorrected. It is also not a hypothesis
+    # test about nature: the tracts come from the model's own generative
+    # process, so there is no population parameter to be wrong about.
+    ("v1.45", "Recovery of simulated LOH tracts by the HMM",
+     ("No correction: three distinct properties of one simulated cohort "
+      "(detection, localisation, false discovery), reported jointly; not a "
+      "test about nature, so no family")),
     ("v1.44", "Generality of the measured trans asymptote (third species)",
      ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) "
       "for any generality claim; per-cohort primary uncorrected; "
