@@ -6674,3 +6674,64 @@ scored from them. `score_v142_trans.py` reads `n_resolved_pairs` and
 *trans*, so pooling is a sum of counts and the interval is Wilson on that
 proportion. The shape recorded in earlier notes as "verified" described a
 different invocation and should not be relied on again without checking.
+
+### v1.41 — result
+
+*Plan SHA-256 immediately before this line was added:* `14c8c1afb24c7d0dde409550bb39c265c8d085a811cd815e114ffcefa9c7fddc`
+
+Scored 2026-12-30 by `examples/score_v141_trans.py` from
+`data/v141/trans_prior/`. All twelve registered accessions produced a
+measurement and every kernel's failure list is empty. The reference guard
+printed back the fingerprint corrected in amendment 2: **24 contigs,
+14,630,139 bases, `7dd0fcbf98d1d73c`**.
+
+**EVALUABLE.** 12 of 12 isolates clear the 100,000-pair floor against a
+registered requirement of 8 of 12 (151,791 to 183,460 pairs each).
+
+| | registered | observed | |
+|---|---|---|---|
+| primary | pooled 95% CI upper bound < 0.25 | **0.1913** | **met** |
+| secondary | pooled point estimate in [0.070, 0.130] | **0.1908** | **FAILED** |
+| tertiary | LOO advantage ≥ 0.002/pair in a majority | **12 of 12** | **met** |
+
+Pooled over 1,979,816 read-resolved pairs: **0.1908, 95% CI
+[0.1902, 0.1913]**. Leave-one-isolate-out, the measured value beats the
+assumed 0.5 by 0.1656 to 0.2291 per pair in every one of the twelve — two
+orders of magnitude above the 0.002 margin.
+
+**This is the registered "primary met, secondary failed" outcome, and the
+registration says what it obliges us to do.** The literature's 0.5 is wrong
+in *C. tropicalis* too, decisively. But 0.1908 is nowhere near the *C.
+albicans* 0.097 and sits far outside a window fixed before the answer was
+known — **the constant is species-specific**. Section 3.3 must recommend
+*measuring* the prior per genome rather than adopting 0.097 as a default, and
+the abstract can no longer offer 0.097 as a transferable figure.
+
+The window is not widened to fit 0.1908, and the secondary is not reported as
+"approximately met". It failed.
+
+### The two arms together
+
+With v1.42 both arms are in, and they separate the two weaknesses exactly as
+designed:
+
+- **Same species, different study** (v1.42, *C. albicans* Scott 2026):
+  0.1083, inside the window. The number is **not** an artefact of the
+  original six isolates.
+- **Different species** (v1.41, *C. tropicalis*): 0.1908, outside the window.
+  The number **is** specific to the species.
+
+Holm across the two replication primaries, as `examples/multiplicity_table.py`
+registers for any generality claim: both pooled proportions differ from the
+published 0.5 at |z| of 870 and 686 against N of 1,979,816 and 765,719, so
+the two-step ladder leaves both standing at any conventional alpha. **The
+generality claim that survives correction is "0.5 is wrong", not "0.097 is
+the value".**
+
+This is also the outcome `mycoamr.zygosity.calibrate` already anticipated:
+it documents `REFERENCE_P_TRANS_ADJACENT = 0.042` against
+`REFERENCE_P_TRANS_ADJACENT_DIVERGENT = 0.272` and states that the prior does
+not transfer between genomes. v1.41 amendment 1 recorded those as
+adjacent-site values, not asymptotes, and declined to read them as a
+prediction. They were pointing the right way regardless, and the endpoint was
+scored on its registered criteria rather than on that expectation.
