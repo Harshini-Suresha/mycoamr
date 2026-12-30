@@ -199,6 +199,8 @@ confidence scale, in which positive values indicate resistance, negative values
 sensitivity, and magnitude runs from 1 (strongest evidence) to 8 (weakest).
 Annotation returns, for every matched variant, the posterior over genotype
 states, P(no wild-type copy), and the caveats bearing on that estimate.
+The modules that carry this out, and the evidence passing between them, are
+shown in Fig.~\ref{fig:architecture}.
 
 \subsection{Probabilistic zygosity}
 
@@ -243,21 +245,8 @@ a committed artifact whose integrity is checked by an automated provenance gate.
 
 mycoamr takes a VCF with allelic depths and a coverage track, and returns for
 every FungAMR-matched variant a genotype posterior, the probability that the
-site lies in a loss-of-heterozygosity tract, and the joint P(no wild-type copy)
-(Fig.~\ref{fig:workflow}). The stages are described in Section~2 and their
+site lies in a loss-of-heterozygosity tract, and the joint P(no wild-type copy). The stages are described in Section~2 and their
 individual validation follows.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../figures/fig1_workflow.pdf}
-\caption{mycoamr workflow. Overview of the annotation pipeline, including (1)
-variant calling and allelic-depth extraction, (2) per-site beta-binomial
-genotype posteriors, (3) genome-wide loss-of-heterozygosity inference by hidden
-Markov model over 10\,kb windows, (4) read-backed phasing with a measured
-unresolved-phase prior, (5) FungAMR matching by gene and protein substitution,
-and (6) the joint P(no wild-type copy) with its caveats.}
-\label{fig:workflow}
-\end{figure*}
 
 \subsection{The posterior is calibrated, and so is the LOH model}
 
@@ -375,6 +364,18 @@ evidence that it is not an artefact of the original six isolates.
 We report the failed secondary because we pre-committed to reporting it. The
 window was fixed before the measurement existed and is not widened here to
 accommodate 0.1908.
+
+The library reflects this rather than only reporting it.
+\texttt{MEASURED\_MEAN\_TRACT} and \texttt{MEASURED\_P\_TRANS\_UNRESOLVED}
+ship the fitted tract length and the \textit{C. albicans} asymptote beside the
+conventional values, which are retained only because the comparisons above are
+defined against them and are documented as assumptions rather than
+recommendations; \texttt{p\_trans\_unresolved\_for} returns nothing for a
+species we have not measured, so a caller wanting 0.5 must name it; and the
+caveat raised whenever an unresolved partner makes this prior load-bearing now
+names \texttt{mycoamr calibrate} as the remedy. \textit{C. tropicalis} is
+deliberately absent from the shipped table while the single-study question
+above is open.
 
 \begin{figure*}[t]
 \centering

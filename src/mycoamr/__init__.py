@@ -39,16 +39,22 @@ from mycoamr.zygosity.buffering import (
     DEFAULT_LOH_RESIDUAL_HET,
     DEFAULT_P_TRANS_UNRESOLVED,
     DEFAULT_TRANS_SWITCH_Q,
+    MEASURED_P_TRANS_UNRESOLVED,
     BufferingEstimate,
     BufferingPartner,
     p_no_wild_type_copy,
     p_trans_unresolved_at,
+    p_trans_unresolved_for,
 )
 from mycoamr.zygosity.calibrate import (
     TransPriorCalibration,
     calibrate_trans_prior,
 )
-from mycoamr.zygosity.hmm import DEFAULT_MEAN_TRACT, DEFAULT_RESIDUAL_RATE
+from mycoamr.zygosity.hmm import (
+    DEFAULT_MEAN_TRACT,
+    DEFAULT_RESIDUAL_RATE,
+    MEASURED_MEAN_TRACT,
+)
 from mycoamr.zygosity.hmm import (
     DEFAULT_POSTERIOR as DEFAULT_LOH_POSTERIOR_THRESHOLD,
 )
@@ -86,6 +92,8 @@ __all__ = [
     "DEFAULT_P_TRANS_UNRESOLVED",
     "DEFAULT_RESIDUAL_RATE",
     "DEFAULT_TRANS_SWITCH_Q",
+    "MEASURED_MEAN_TRACT",
+    "MEASURED_P_TRANS_UNRESOLVED",
     "PRESETS",
     "AnnotatedCall",
     "AnnotationReport",
@@ -120,6 +128,7 @@ __all__ = [
     "model",
     "p_no_wild_type_copy",
     "p_trans_unresolved_at",
+    "p_trans_unresolved_for",
     "panels",
     "posterior_from_counts",
     "posterior_from_counts_extended",

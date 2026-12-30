@@ -145,6 +145,8 @@ confidence scale, in which positive values indicate resistance, negative values
 sensitivity, and magnitude runs from 1 (strongest evidence) to 8 (weakest).
 Annotation returns, for every matched variant, the posterior over genotype
 states, P(no wild-type copy), and the caveats bearing on that estimate.
+The modules that carry this out, and the evidence passing between them, are
+shown in Fig. 1.
 
 ### 2.2 Probabilistic zygosity
 
@@ -192,7 +194,7 @@ a committed artifact whose integrity is checked by an automated provenance gate.
 mycoamr takes a VCF with allelic depths and a
 coverage track, and returns for every FungAMR-matched variant a genotype
 posterior, the probability that the site lies in a loss-of-heterozygosity
-tract, and the joint P(no wild-type copy) (Fig. 1). The stages are described
+tract, and the joint P(no wild-type copy). The stages are described
 in Section 2 and their individual validation follows.
 
 ### 3.2 The posterior is calibrated, and so is the LOH model
@@ -284,6 +286,17 @@ original six isolates.
 We report the failed secondary because we pre-committed to reporting it. The
 window was fixed before the measurement existed and is not widened here to
 accommodate 0.1908.
+
+The library reflects this rather than only reporting it. `MEASURED_MEAN_TRACT`
+and `MEASURED_P_TRANS_UNRESOLVED` ship the fitted tract length and the
+*C. albicans* asymptote beside the conventional values, which are retained
+only because the comparisons above are defined against them and are documented
+as assumptions rather than recommendations; `p_trans_unresolved_for` returns
+nothing for a species we have not measured, so a caller wanting 0.5 must name
+it; and the caveat raised whenever an unresolved partner makes this prior
+load-bearing now names `mycoamr calibrate` as the remedy. *C. tropicalis* is
+deliberately absent from the shipped table while the single-study question
+above is open.
 
 ### 3.4 Where independent callers disagree, the posterior does not
 
@@ -895,12 +908,19 @@ variance can test the prediction directly.
 
 ## Figure captions
 
-**Figure 1.** mycoamr workflow. Overview of the annotation pipeline, including
-(1) variant calling and allelic-depth extraction, (2) per-site beta-binomial
-genotype posteriors, (3) genome-wide loss-of-heterozygosity inference by hidden
-Markov model over 10 kb windows, (4) read-backed phasing with a measured
-unresolved-phase prior, (5) FungAMR matching by gene and protein substitution,
-and (6) the joint P(no wild-type copy) with its caveats.
+**Figure 1.** Software architecture. Evidence enters as a VCF carrying allelic
+depth, optionally with an alignment and a coverage track, and a declared
+ploidy (1). The `variants` module parses and places each call (2), which
+`databases`, `annotate` and `panels` match against FungAMR and CGD to yield a
+signed confidence that distinguishes resistance from sensitivity (3). The
+`zygosity` module supplies the quantity this paper adds (4): a genotype
+posterior from allelic depth, tracts of lost heterozygosity from a hidden
+Markov model, read-backed phase where an alignment is available, and a
+*trans* prior measured on the genome at hand rather than assumed. These
+combine in `buffering` into P(no wild-type copy) with calibrated uncertainty,
+which is aggregated and rendered by `cohort` and `report` and exposed through
+the command line, the Python API and the R package (5). Module names are
+those under `src/mycoamr`.
 
 **Figure 2.** Calibration of the genotype posterior and of the
 loss-of-heterozygosity model. (a) Reliability of the zygosity posterior on
@@ -1002,17 +1022,3 @@ for byte, from the ones reproduced here. Sequencing accessions for every isolate
 analysed are listed in Supplementary Table S1; all are public and were
 downloaded from the European Nucleotide Archive and the NCBI Sequence Read
 Archive. No new sequence data were generated for this study.
-
-**Figure 6.** Software architecture. Evidence enters as a VCF carrying allelic
-depth, optionally with an alignment and a coverage track, and a declared
-ploidy (1). The `variants` module parses and places each call (2), which
-`databases`, `annotate` and `panels` match against FungAMR and CGD to yield a
-signed confidence that distinguishes resistance from sensitivity (3). The
-`zygosity` module supplies the quantity this paper adds (4): a genotype
-posterior from allelic depth, tracts of lost heterozygosity from a hidden
-Markov model, read-backed phase where an alignment is available, and a
-*trans* prior measured on the genome at hand rather than assumed. These
-combine in `buffering` into P(no wild-type copy) with calibrated uncertainty,
-which is aggregated and rendered by `cohort` and `report` and exposed through
-the command line, the Python API and the R package (5). Module names are
-those under `src/mycoamr`.

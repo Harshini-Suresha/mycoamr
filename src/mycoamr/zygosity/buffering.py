@@ -128,6 +128,45 @@ DEFAULT_LOH_RESIDUAL_HET = 0.02
 #: caveat. See ``data/validation/buffering_calibration.md``.
 DEFAULT_P_TRANS_UNRESOLVED = 0.5
 
+#: Measured large-separation trans asymptotes, by species, from
+#: read-backed phasing of real isolates. **These, not
+#: :data:`DEFAULT_P_TRANS_UNRESOLVED`, are the values to use when the
+#: species is one of these and the genome has not been calibrated
+#: directly.** 0.5 is the a priori convention, and every genome measured
+#: so far sits far below it, so 0.5 is retained only as the baseline the
+#: published comparisons are defined against -- it is not a
+#: recommendation. Prefer ``mycoamr calibrate`` on the genome in hand:
+#: the asymptote is genome-specific, so a species entry is a fallback,
+#: not a substitute for measuring.
+#:
+#: - ``Candida albicans``: 0.097, from six isolates, replicated
+#:   independently at 0.1083 in a second study (765,719 read-resolved
+#:   pairs, Wilson 95% CI [0.1076, 0.1090]).
+#:
+#: C. tropicalis is deliberately absent. Its twelve-isolate estimate of
+#: 0.1908 comes from a single study, and whether that is the species'
+#: value or that study's is an open, registered question; it is not
+#: shipped as a species default until that is settled. See
+#: ``ANALYSIS_PLAN.md`` and ``data/validation/buffering_calibration.md``.
+MEASURED_P_TRANS_UNRESOLVED: dict[str, float] = {
+    "Candida albicans": 0.097,
+}
+
+
+def p_trans_unresolved_for(species: str | None) -> float | None:
+    """The measured trans asymptote for ``species``, or ``None``.
+
+    ``None`` means no genome of this species has been measured here, and
+    the caller must either run ``mycoamr calibrate`` or decide knowingly
+    to fall back on :data:`DEFAULT_P_TRANS_UNRESOLVED`, which every
+    measurement so far contradicts. Returning ``None`` rather than 0.5 is
+    the point: a caller that wants the published assumption should have
+    to name it.
+    """
+    if species is None:
+        return None
+    return MEASURED_P_TRANS_UNRESOLVED.get(species)
+
 #: Per-step block-switch probability in :func:`p_trans_unresolved_at`:
 #: P(the reference-matching haplotype switches) per heterozygous-site
 #: interval, so a pair ``k`` het-site steps apart is trans with
@@ -663,7 +702,10 @@ def p_no_wild_type_copy(
                 "phase unresolved for at least one partner variant; its trans "
                 "probability is modelled from het-site steps/distance where "
                 "supplied (flat asymptote otherwise), so the estimate sits "
-                "between the cis and trans extremes"
+                "between the cis and trans extremes; the asymptote is "
+                "genome-specific and the 0.5 default is contradicted by every "
+                "genome measured so far, so run `mycoamr calibrate` on this "
+                "genome, or pass a measured value, rather than relying on it"
             )
         return BufferingEstimate(
             probability=no_wt + trans_component,

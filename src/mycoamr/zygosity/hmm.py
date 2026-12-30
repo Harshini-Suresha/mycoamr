@@ -44,8 +44,18 @@ if TYPE_CHECKING:
 from mycoamr.model import Zygosity
 
 DEFAULT_WINDOW = 10_000
-#: A tract is expected to run about a megabase; this sets the geometric prior.
+#: A tract is expected to run about a megabase; this sets the geometric
+#: prior. This is the *assumed* value, kept because the published
+#: comparison is defined against it (``examples/loh_tract_length.py``
+#: records it as ``assumed_mean_tract``). It is not the fitted value:
+#: see :data:`MEASURED_MEAN_TRACT`, and prefer that, or a value fitted on
+#: the genome in hand, for real work.
 DEFAULT_MEAN_TRACT = 1_000_000
+#: Mean tract length selected by the HMM's own marginal likelihood, in
+#: six of six held-out folds -- an order of magnitude below the assumed
+#: megabase. Fitted on C. albicans; no other species has been fitted, so
+#: for another genome fit it rather than assuming this transfers.
+MEASURED_MEAN_TRACT = 100_000
 #: A true LOH window may retain a little heterozygosity at its edges.
 DEFAULT_RESIDUAL_RATE = 0.02
 #: Posterior probability needed before a window is called LOH.
