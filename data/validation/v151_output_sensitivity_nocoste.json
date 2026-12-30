@@ -1,0 +1,197 @@
+{
+  "endpoint": "v1.51 secondary and tertiary",
+  "species": "Candida albicans",
+  "priors_compared": {
+    "assumed": 0.5,
+    "measured": 0.097
+  },
+  "criteria": {
+    "move_threshold": 0.05,
+    "secondary_bar": 0.05,
+    "verdict_threshold": 0.5,
+    "tertiary": "descriptive, no bar registered"
+  },
+  "n_isolates": 25,
+  "n_calls": 2309,
+  "n_moved": 1403,
+  "fraction_moved": 0.6076223473365093,
+  "secondary_met": true,
+  "n_verdict_flips": 514,
+  "per_isolate": [
+    {
+      "isolate": "SRR11235415",
+      "n_calls": 115,
+      "n_moved": 70,
+      "n_flipped": 27,
+      "max_abs_change": 0.590322
+    },
+    {
+      "isolate": "SRR11235420",
+      "n_calls": 117,
+      "n_moved": 70,
+      "n_flipped": 28,
+      "max_abs_change": 0.5903209999999999
+    },
+    {
+      "isolate": "SRR11235431",
+      "n_calls": 119,
+      "n_moved": 85,
+      "n_flipped": 25,
+      "max_abs_change": 0.58388
+    },
+    {
+      "isolate": "SRR11235432",
+      "n_calls": 124,
+      "n_moved": 86,
+      "n_flipped": 29,
+      "max_abs_change": 0.584012
+    },
+    {
+      "isolate": "SRR11347407",
+      "n_calls": 101,
+      "n_moved": 47,
+      "n_flipped": 10,
+      "max_abs_change": 0.5558639999999999
+    },
+    {
+      "isolate": "SRR11347408",
+      "n_calls": 103,
+      "n_moved": 47,
+      "n_flipped": 11,
+      "max_abs_change": 0.5624769999999999
+    },
+    {
+      "isolate": "SRR11347409",
+      "n_calls": 100,
+      "n_moved": 45,
+      "n_flipped": 10,
+      "max_abs_change": 0.5605249999999999
+    },
+    {
+      "isolate": "SRR11347413",
+      "n_calls": 119,
+      "n_moved": 62,
+      "n_flipped": 14,
+      "max_abs_change": 0.5765959999999999
+    },
+    {
+      "isolate": "SRR12130697",
+      "n_calls": 99,
+      "n_moved": 28,
+      "n_flipped": 2,
+      "max_abs_change": 0.448063
+    },
+    {
+      "isolate": "SRR12969466",
+      "n_calls": 80,
+      "n_moved": 64,
+      "n_flipped": 37,
+      "max_abs_change": 0.595602
+    },
+    {
+      "isolate": "SRR12969469",
+      "n_calls": 118,
+      "n_moved": 55,
+      "n_flipped": 11,
+      "max_abs_change": 0.502945
+    },
+    {
+      "isolate": "SRR12969475",
+      "n_calls": 121,
+      "n_moved": 64,
+      "n_flipped": 3,
+      "max_abs_change": 0.512278
+    },
+    {
+      "isolate": "SRR12969476",
+      "n_calls": 64,
+      "n_moved": 33,
+      "n_flipped": 11,
+      "max_abs_change": 0.5707519999999999
+    },
+    {
+      "isolate": "SRR12969478",
+      "n_calls": 86,
+      "n_moved": 58,
+      "n_flipped": 40,
+      "max_abs_change": 0.5978730000000001
+    },
+    {
+      "isolate": "SRR13587587",
+      "n_calls": 70,
+      "n_moved": 47,
+      "n_flipped": 18,
+      "max_abs_change": 0.5978760000000001
+    },
+    {
+      "isolate": "SRR13587591",
+      "n_calls": 73,
+      "n_moved": 59,
+      "n_flipped": 25,
+      "max_abs_change": 0.597842
+    },
+    {
+      "isolate": "SRR13587609",
+      "n_calls": 72,
+      "n_moved": 43,
+      "n_flipped": 19,
+      "max_abs_change": 0.597874
+    },
+    {
+      "isolate": "SRR13587615",
+      "n_calls": 73,
+      "n_moved": 59,
+      "n_flipped": 29,
+      "max_abs_change": 0.589456
+    },
+    {
+      "isolate": "SRR13587617",
+      "n_calls": 73,
+      "n_moved": 57,
+      "n_flipped": 29,
+      "max_abs_change": 0.58946
+    },
+    {
+      "isolate": "SRR13587623",
+      "n_calls": 75,
+      "n_moved": 49,
+      "n_flipped": 19,
+      "max_abs_change": 0.589454
+    },
+    {
+      "isolate": "SRR13587668",
+      "n_calls": 71,
+      "n_moved": 58,
+      "n_flipped": 32,
+      "max_abs_change": 0.5978749999999999
+    },
+    {
+      "isolate": "SRR13587728",
+      "n_calls": 71,
+      "n_moved": 40,
+      "n_flipped": 12,
+      "max_abs_change": 0.576447
+    },
+    {
+      "isolate": "SRR13587756",
+      "n_calls": 74,
+      "n_moved": 54,
+      "n_flipped": 29,
+      "max_abs_change": 0.589451
+    },
+    {
+      "isolate": "SRR13587758",
+      "n_calls": 68,
+      "n_moved": 52,
+      "n_flipped": 27,
+      "max_abs_change": 0.597874
+    },
+    {
+      "isolate": "SRR33436583",
+      "n_calls": 123,
+      "n_moved": 71,
+      "n_flipped": 17,
+      "max_abs_change": 0.587211
+    }
+  ]
+}

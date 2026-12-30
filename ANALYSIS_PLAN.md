@@ -8257,3 +8257,60 @@ not a claim of superior accuracy, and it should be written as such.
 
 This diagnostic is descriptive. It introduced no bar, changed none of v1.51's
 registered criteria, and the primary above is met without it.
+
+### v1.51 — secondary and tertiary result
+
+*Plan SHA-256 immediately before this line was added:* `dad54a097f24122ff9da95c94699b331399413443fcbe9c4abf8605e5be5d166`
+
+**Secondary: MET, and not narrowly.** Annotating all 28 isolates twice through
+the shipped CLI, once at `p_trans_unresolved` = 0.5 and once at the shipped
+measured 0.097, **1,580 of 2,553** resistance-associated calls move
+P(no wild-type copy) by more than 0.05 --- a fraction of **0.6189** against a
+registered bar of 0.05, roughly twelvefold over it. The largest per-isolate
+movement is ~0.59 in nearly every isolate.
+
+**Tertiary, descriptive and with no bar, as registered:** **601 of 2,553**
+calls (23.5%) change their buffered / not-buffered verdict at the library's own
+reporting threshold. No bar was set and none is read into this.
+
+**The parameter is live.** This was a real question and could have gone the
+other way: the LOH mean tract length is wrong by an order of magnitude and
+moves 0.34% of calls, so "wrong" and "matters" are genuinely separate. Here
+nearly two calls in three move materially and nearly one in four changes
+verdict. The 0.5-versus-measured choice is **not academic for users**, and the
+population mismatch the primary established is therefore consequential rather
+than a curiosity.
+
+**It also settles the default, more sharply than the earlier note did.** The
+diagnostic found 0.5 (wrong by +0.119 against the unresolved truth of 0.3808)
+and the strain's own resolved value (wrong by −0.0849) roughly comparable in
+accuracy, so the choice rested on the direction of the error. That reasoning
+now carries weight it did not before: substituting the resolved-pair value
+would move 62% of calls and flip 24% of verdicts **towards reporting a
+surviving wild-type copy**, on exactly the pairs where assembly truth says
+*trans* is more common, not less. Understating *trans* misses resistance.
+`DEFAULT_P_TRANS_UNRESOLVED` stays 0.5.
+
+**Coste 2007 dependence, checked rather than assumed.** Three of the 28
+isolates come from that cohort. Excluding them: **1,403 of 2,309** moved
+(0.6076) and **514** verdict flips (22.3%) --- materially identical, so the
+result is not carried by those isolates. Both runs are recorded.
+
+#### Two defects in the registration itself
+
+**The cohort species is mislabelled.** The registered secondary says "the
+28-isolate *C. tropicalis* cohort". The 28-isolate cohort is ***C. albicans***:
+27 of 28 record `"species": "Candida albicans"` in their zygosity calls, and
+the 28th (SRR33436583) carries identical reference contigs (NC\_032089.1
+onward). The cohort itself is unambiguous --- it is v1.39's 28 --- so the test
+was scored on the cohort the registration names and the label corrected here.
+Scoring it as written was impossible, because no 28-isolate *C. tropicalis*
+cohort exists in this project.
+
+**The second arm could not be scored.** The registration also names "the 6
+*C. albicans* isolates of Section 3.3". Those are keyed throughout by BioSample
+(SAMN53807987, 88, 91, 93, 95 and SC5314) and the phase-law analysis worked
+from read pairs, not annotation VCFs; no local mapping from those BioSamples to
+called VCFs exists. That arm is **reported as unavailable rather than replaced
+with a substitute cohort**, per this plan's rule that a set which fails to
+produce a measurement is reported and not swapped.
