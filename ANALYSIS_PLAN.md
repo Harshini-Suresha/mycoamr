@@ -6735,3 +6735,107 @@ not transfer between genomes. v1.41 amendment 1 recorded those as
 adjacent-site values, not asymptotes, and declined to read them as a
 prediction. They were pointing the right way regardless, and the endpoint was
 scored on its registered criteria rather than on that expectation.
+
+## v1.43 — Is the *C. tropicalis* asymptote the species', or Fan 2023's?
+
+*Plan SHA-256 immediately before this line was added:* `afc6ac23828b50d86abb85f46bacd8078cd6c95bb5a0420b129f6624e17e9ed6`
+
+Registered 2026-12-30, **before the kernels for this endpoint exist** and
+before any read of these studies has been measured.
+
+### Why this exists: we created the hole we are now closing
+
+v1.42 was motivated by a stated weakness in Section 3.3 — the six
+*C. albicans* isolates were, bar the reference strain, **one study**. v1.41
+then concluded that the asymptote is **species-specific** on the strength of
+twelve *C. tropicalis* isolates that are, in exactly the same way, **one
+study**: all twelve come from PRJNA946688 (Fan 2023).
+
+That is the same criticism we levelled at the original measurement, and a
+reviewer will make it. 0.1908 is currently consistent with "the
+*C. tropicalis* value" and equally consistent with "Fan 2023's value". This
+endpoint separates them before the claim is published, not after.
+
+### The studies and isolates, fixed here
+
+From `data/ctropicalis_ena_snapshot.tsv`, the **four non-Fan study accessions
+with the most qualifying runs**, where a run qualifies if it is paired (two
+FASTQ URLs) and has `base_count` at least **500,000,000** — about 34-fold of
+the 14.6 Mb genome. From each, the **first 3 qualifying run accessions in
+sorted order**:
+
+| study | isolates |
+|---|---|
+| PRJNA1334599 | SRR35650153 SRR35650154 SRR35650155 |
+| PRJNA865384 (Keighley 2022) | SRR20760335 SRR20760336 SRR20760337 |
+| PRJNA604451 | SRR10999803 SRR12823702 SRR12823703 |
+| PRJNA1261104 | SRR33510693 SRR33510695 SRR33510696 |
+
+Twelve isolates, four independent BioProjects, **none of them PRJNA946688**.
+The selection rule is stated here in full so the set can be regenerated; no
+isolate is swapped afterwards, and a run that fails to produce a measurement
+is reported rather than replaced.
+
+Reference: *C. tropicalis* MYA-3404, `GCF_000006335.3` (ASM633v3), the same
+assembly v1.41 used, with the same fingerprint and the same recipe: **24
+contigs**, **14,630,139 bases**, SHA-256 of the sequence with newlines
+stripped and `acgtn` folded to upper case, first 16 hex characters,
+**`7dd0fcbf98d1d73c`**.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **3 of the 4 studies** yield at least **2
+isolates each** with at least **100,000 read-resolved pairs**. A single study
+replicating is not a species result and will not be reported as one.
+
+1. **Primary.** The pooled asymptote over all usable new isolates has its
+   **95% CI upper bound below 0.25** — the same bar as v1.41 and v1.42. Is
+   0.5 wrong outside Fan 2023 as well?
+2. **Secondary.** The pooled point estimate falls within **[0.150, 0.230]**,
+   a window fixed here around Fan 2023's 0.1908. **This is the test that
+   matters**: inside, 0.1908 is the species' value; outside, it was
+   Fan 2023's, and v1.41's "species-specific" reading is wrong.
+3. **Tertiary — consistency, not just the pool.** The number of evaluable
+   studies whose **own** pooled point estimate falls inside [0.150, 0.230].
+   At least **3 of 4** (or all evaluable studies, if only 3 are). A pooled
+   estimate inside the window that is an average of studies scattered either
+   side would not support a species-level constant, and pooling alone cannot
+   show that.
+
+**Why the window is absolute, ±0.04, and not relative.** v1.41 and v1.42 used
+[0.070, 0.130] around 0.097, which is roughly 0.72x to 1.34x the anchor. The
+same relative width around 0.1908 would reach 0.256 and collide with the
+primary's own 0.25 bound, making the two criteria incoherent — a point
+estimate could sit inside the secondary window while failing the primary. An
+absolute ±0.04 avoids that. It is stated here, with the reason, before any
+measurement exists.
+
+**Descriptive only, not a criterion: heterozygosity density.** Each
+measurement records `n_het_sites`. Whether the asymptote tracks it across all
+cohorts is the obvious mechanistic question and would turn "the constant does
+not transfer" into "here is what predicts it". It is **not** registered as a
+criterion here, for a reason that must be on the record: **the asymptote and
+the het-site count have already been seen for the 21 isolates measured in
+Section 3.3, v1.41 and v1.42.** Any relationship fitted including them is
+exploratory, and will be reported as exploratory. If it looks worth testing,
+it gets its own registration and its own untouched cohort.
+
+### What each outcome would mean, written before any is known
+
+- **Primary and secondary met, tertiary met.** 0.1908 is the species' value,
+  established across five independent studies. "Species-specific" stands, and
+  Section 3.3 can say the asymptote is a property of the genome rather than of
+  a dataset — the strongest version of the current claim.
+- **Primary and secondary met, tertiary failed.** The pool lands in the window
+  but the studies disagree among themselves. Then the quantity varies **below**
+  the species level, and neither 0.097 nor 0.1908 is a species constant. We
+  would report that the prior must be measured per isolate set, which is a
+  weaker and more awkward claim than the one we currently make.
+- **Primary met, secondary failed.** 0.5 is still wrong, but 0.1908 was Fan
+  2023's number, not *C. tropicalis*'s. **v1.41's central reading would be
+  wrong and Section 3.3 would have to be rewritten again**, saying the
+  asymptote varies between studies of the same species. We would report it,
+  and the two-species framing of Section 3.3 would not survive.
+- **Primary failed.** Some *C. tropicalis* studies sit near 0.5. That would put
+  v1.41 itself in question and is registered as possible rather than dismissed.
+- **NOT EVALUABLE.** Reported with per-study, per-isolate pair counts.

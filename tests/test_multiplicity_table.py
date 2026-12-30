@@ -14,12 +14,12 @@ TABLE = REPO / "data/validation/multiplicity_table.tsv"
 #: CHIF-NET allele-dosage section (2026-12-24) and v1.35's LOH mean
 #: tract length and v1.36's orthogonal-caller sections (2026-12-26), and
 #: v1.39's posterior-information and v1.40's AF-rule sections
-#: (2026-12-28), and v1.41's and v1.42's trans-asymptote replication
+#: (2026-12-28), and v1.41's, v1.42's and v1.43's trans-asymptote replication
 #: sections (2026-12-31), which form one Holm-corrected family.
 #: Amendment sections carry no new thresholds and no verdicts.
 #: A new test-bearing plan section must update this count AND regenerate the
 #: table, in the same change.
-EXPECTED_TEST_SECTIONS = 49
+EXPECTED_TEST_SECTIONS = 50
 
 
 def test_table_matches_programmatic_count_from_the_plan():
