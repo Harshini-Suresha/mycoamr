@@ -8528,3 +8528,40 @@ the manuscript quotes the current denominators, and one asserts that 0.917 and
 **Not fixed: the third species.** v1.52 is registered and running. If those
 three isolates also fall short of the pair floor, the limitation stands and
 the registration forbids a fourth attempt.
+
+### v1.52 — amendment: the calling chain, fixed before any isolate was measured
+
+*Plan SHA-256 immediately before this line was added:* `2548c23abfd09c8b195f59b8a913dd0e8f429fd33f6ba2b5180addd97e4338e3`
+
+v1.52 promises bars identical to v1.44's. Identical bars require an identical
+estimator, and the download pipeline written for this run does not provide
+one. It calls with `bcftools mpileup -a AD` and applies **no quality filter**;
+v1.44's kernel called with `-a AD,DP` and then filtered on
+`QUAL>=30 && FORMAT/DP>=10`.
+
+That difference runs in the direction that would flatter this endpoint. An
+unfiltered call set carries more heterozygous sites, more het sites give more
+pairs within the window, and pairs are exactly what v1.44 fell short of.
+Scoring the pipeline's own VCFs could therefore clear a floor that v1.44's
+filtered calls could not, and the result would be a comparison between two
+calling pipelines wearing the costume of a comparison between isolates.
+
+**Calling is redone from the BAMs** with v1.44's chain, in
+`examples/score_v152_third_species.py`. The alignments are comparable without
+change: both use `bwa mem` with the same read-group format piped to
+`samtools sort`, and the `-m 1G` sort buffer in v1.44's invocation changes
+memory use rather than output. The pipeline's own VCFs are left unscored;
+their only role was the pipeline's own guard against a silent empty run.
+
+**The interval.** `calibrate` emits the per-model fits but no confidence
+interval, so the asymptote is treated as a binomial proportion on the resolved
+pairs and given a Wilson interval, as v1.43 and v1.51 did. The asymptote is
+the flat model's `p_trans`, not `p_trans_adjacent`.
+
+Recorded before any of the three isolates finished downloading, let alone
+being called. Nothing about the measured quantity is known at this point.
+
+**One further note on why depth was never the question.** v1.44's isolates
+reached a mean depth of 277x, and still returned 20,807--28,222 het sites. The
+shortfall was never coverage, so v1.52 selecting on depth does not select on
+the outcome.
