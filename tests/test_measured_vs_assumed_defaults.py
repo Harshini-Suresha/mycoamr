@@ -34,19 +34,34 @@ def test_every_measured_value_is_below_the_assumption_it_replaces():
         assert 0.0 < value < buffering.DEFAULT_P_TRANS_UNRESOLVED
 
 
-def test_c_tropicalis_is_not_shipped_while_its_question_is_open():
-    # 0.1908 rests on one study (Fan 2023). v1.43 asks whether that is the
-    # species' value or that study's; until it is scored, shipping a species
-    # default would assert what we registered as an open question.
-    assert "Candida tropicalis" not in buffering.MEASURED_P_TRANS_UNRESOLVED
+def test_c_tropicalis_is_shipped_now_that_v143_has_scored_it():
+    # This test previously asserted the opposite, on the stated condition that
+    # 0.1908 rested on one study (Fan 2023) and v1.43 had not yet been scored.
+    # v1.43 met its primary, secondary and tertiary on four further studies
+    # against a window fixed in advance, so the condition the old assertion
+    # named has been discharged and the entry ships.
+    #
+    # The value is neither Fan 2023's 0.1908 nor the replication's 0.2096: it
+    # pools all five studies, 705,306 trans of 3,542,857 read-resolved pairs.
+    assert buffering.MEASURED_P_TRANS_UNRESOLVED["Candida tropicalis"] == 0.1991
+
+
+def test_the_tropicalis_value_is_the_five_study_pool_not_either_half():
+    """Guards against quietly reverting to a single study's number."""
+    v = buffering.MEASURED_P_TRANS_UNRESOLVED["Candida tropicalis"]
+    assert v != 0.1908, "that is Fan 2023 alone"
+    assert round(v, 3) != 0.210, "that is the four replication studies alone"
+    assert 0.198 < v < 0.200
 
 
 def test_the_resolver_refuses_to_guess():
     # Returning None rather than 0.5 is the point: a caller that wants the
     # published assumption has to name it.
     assert buffering.p_trans_unresolved_for("Candida albicans") == 0.097
-    assert buffering.p_trans_unresolved_for("Candida tropicalis") is None
+    assert buffering.p_trans_unresolved_for("Candida tropicalis") == 0.1991
+    # Unmeasured species still get None rather than a guess.
     assert buffering.p_trans_unresolved_for("Saccharomyces cerevisiae") is None
+    assert buffering.p_trans_unresolved_for("Pichia kudriavzevii") is None
     assert buffering.p_trans_unresolved_for(None) is None
 
 

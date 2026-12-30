@@ -143,13 +143,29 @@ DEFAULT_P_TRANS_UNRESOLVED = 0.5
 #:   independently at 0.1083 in a second study (765,719 read-resolved
 #:   pairs, Wilson 95% CI [0.1076, 0.1090]).
 #:
-#: C. tropicalis is deliberately absent. Its twelve-isolate estimate of
-#: 0.1908 comes from a single study, and whether that is the species'
-#: value or that study's is an open, registered question; it is not
-#: shipped as a species default until that is settled. See
-#: ``ANALYSIS_PLAN.md`` and ``data/validation/buffering_calibration.md``.
+#: - ``Candida tropicalis``: 0.1991, pooled over **five** studies and 23
+#:   isolates (705,306 trans of 3,542,857 read-resolved pairs, Wilson 95%
+#:   CI [0.1987, 0.1995]). This entry was deliberately withheld while the
+#:   estimate rested on one study: 0.1908 from Fan 2023 alone left open
+#:   whether that was the species' value or that study's. v1.43 answered
+#:   it, on four further studies registered in advance around a window
+#:   fixed at [0.150, 0.230] -- three of four inside it individually, and
+#:   0.2096 pooled. The value shipped here pools all five rather than
+#:   quoting either, so it is neither Fan 2023's number nor the
+#:   replication's.
+#:
+#: **Both entries are measured on pairs the reads RESOLVE, and the
+#: parameter is applied to pairs they cannot.** Those populations differ:
+#: in all three genomes with long-read haplotype assemblies the unresolved
+#: trans fraction exceeds that genome's own resolved fraction by about
+#: 0.08 (v1.50, v1.51). Substituting a value from this table lowers
+#: P(no wild-type copy) on exactly the pairs where trans is more common,
+#: not less, which is why :data:`DEFAULT_P_TRANS_UNRESOLVED` remains 0.5
+#: and why nothing in this library reads this table automatically --
+#: a caller has to ask for it and should read that caveat first.
 MEASURED_P_TRANS_UNRESOLVED: dict[str, float] = {
     "Candida albicans": 0.097,
+    "Candida tropicalis": 0.1991,
 }
 
 

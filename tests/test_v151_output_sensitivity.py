@@ -65,12 +65,16 @@ def test_the_result_does_not_depend_on_the_coste_isolates() -> None:
     assert abs(full["fraction_moved"] - nc["fraction_moved"]) < 0.02
 
 
-def test_the_shipped_measured_value_is_still_albicans_only() -> None:
-    """The registration's C. tropicalis label was wrong; nothing ships for it."""
-    from mycoamr.zygosity.buffering import (
-        MEASURED_P_TRANS_UNRESOLVED,
-        p_trans_unresolved_for,
-    )
+def test_the_scored_cohort_was_albicans_whatever_the_registration_said() -> None:
+    """The registration called the 28-isolate cohort C. tropicalis; it is not.
 
-    assert MEASURED_P_TRANS_UNRESOLVED == {"Candida albicans": 0.097}
-    assert p_trans_unresolved_for("Candida tropicalis") is None
+    This test asserted that nothing shipped for C. tropicalis, which was true
+    when written and is no longer: v1.43's five-study pool now ships. What
+    matters for THIS endpoint is unchanged -- it was scored at the albicans
+    value 0.097, because the cohort is albicans.
+    """
+    from mycoamr.zygosity.buffering import p_trans_unresolved_for
+
+    d = _load(FULL)
+    assert d["species"] == "Candida albicans"
+    assert d["priors_compared"]["measured"] == p_trans_unresolved_for("Candida albicans")

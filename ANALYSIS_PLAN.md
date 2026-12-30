@@ -8363,3 +8363,40 @@ not this section's prior hash. v1.39 and v1.40 share this: the kernel computes
 the plan digest when it runs rather than carrying the digest fixed at
 registration, so it reflects a later state of the file. Recorded, not
 corrected --- rewriting the stamp would make the provenance worse, not better.
+
+### v1.43 — consequence: the *C. tropicalis* species entry now ships
+
+*Plan SHA-256 immediately before this line was added:* `e0a5e8987cbc2aba51262e49637de200f2bdb01893d5987f808fe0e755076e7d`
+
+`MEASURED_P_TRANS_UNRESOLVED` carried only *C. albicans*. The comment beside it
+stated the condition for adding *C. tropicalis* --- that 0.1908 rested on one
+study, and the entry would be withheld "until that is settled". v1.43 settled
+it, and the entry has now been added at **0.1991**.
+
+The value pools **all five** studies: 705,306 *trans* of 3,542,857
+read-resolved pairs, Wilson 95% CI [0.1987, 0.1995]. It is deliberately
+neither Fan 2023's 0.1908 (1,979,816 pairs) nor v1.43's 0.2096 (1,563,041
+pairs), and a test pins it against reverting to either.
+
+**This changes no output.** Nothing in the library reads the table
+automatically --- `grep` confirms the only consumers are the two `__init__`
+re-exports and tests, and the `annotate` CLI never consults it. A caller must
+ask for the value by name, `DEFAULT_P_TRANS_UNRESOLVED` stays 0.5, and an
+unmeasured species still gets `None` rather than a guess. The entry makes a
+measurement available; it does not apply it.
+
+**The caveat travels with it.** The docstring now states on both entries that
+these are measured on pairs the reads *resolve* while the parameter is applied
+to pairs they cannot, that the unresolved fraction exceeds the resolved one by
+about 0.08 in all three genomes with assembly truth, and that substituting a
+table value therefore lowers P(no wild-type copy) on exactly the pairs where
+*trans* is more common. Shipping the number without that warning would invite
+the substitution v1.50 and v1.51 argue against.
+
+Three tests encoded the old state and were updated rather than deleted. Two
+named their own condition --- "while its question is open", "until it is
+scored" --- so discharging it is what they asked for, and the replacement
+records that the assertion was reversed and why. The third was written earlier
+today and asserted the table was *albicans*-only; it now checks the thing that
+actually matters for v1.51's secondary, which is that the 28-isolate cohort was
+scored at the *albicans* value because the cohort is *albicans*.
