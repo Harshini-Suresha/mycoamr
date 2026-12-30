@@ -6534,3 +6534,91 @@ The recipe is stated rather than implied so this cannot happen again.
 This corrects a provenance error, not a threshold. No criterion, isolate,
 margin or floor changes, and the identity of the assembly was independently
 confirmed by two quantities that were always reproducible.
+
+## v1.42 — Does the *trans* asymptote hold in the same species, a different study?
+
+*Plan SHA-256 immediately before this line was added:* `1ec05d9cf42e5ae192d85d82bf1fe874518d6fff9c297998e10572b4e8ac13fb`
+
+Registered 2026-12-31, **before the kernel for this endpoint exists**.
+
+### Why this exists, and how it differs from v1.41
+
+Section 3.3's measurement rests on six *C. albicans* isolates --
+SAMN53807987, SAMN53807988, SAMN53807991, SAMN53807993, SAMN53807995 and
+SC5314 -- five of them consecutive samples from one study plus the reference
+strain. That is **two** weaknesses, not one: a single species and a single
+source. v1.41 tests the species half in *C. tropicalis*. This tests the source
+half, in the same species and a different study, so the two together separate
+"the number is specific to *C. albicans*" from "the number is specific to
+those isolates".
+
+### The isolates, fixed here
+
+The **first 3 accessions in sorted order** of `data/scott2026_cohort.tsv`:
+
+    SRR27719056 SRR27719057 SRR27719058
+
+Scott 2026, a *C. albicans* cohort from a different BioProject than the six,
+in a different accession series. It was characterised in this plan as
+"useless for MIC -- 100 of 101 isolates sit at fluconazole MIC50 0.5", and
+that is exactly what recommends it here: isolates that have not been selected
+for resistance **retain heterozygosity**, which is the structure this
+measurement needs. A run that fails to produce a measurement is reported,
+never replaced.
+
+Reference: *C. albicans* SC5314, `GCF_000182965.3` (ASM18296v3), the
+assembly `data/reference/calb.fa` carries. **Fingerprint, with its recipe
+stated** -- the omission v1.41 amendment 2 had to correct: **8 contigs**,
+**14,282,666 bases** (sequence lines, newlines stripped), and SHA-256 of the
+sequence with newlines stripped and `acgtn` folded to upper case, first 16
+hex characters, **`504c7ff6b5592170`**. Verified against the local file
+before this section was written.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **2 of the 3** isolates yield a measurement
+with at least **100,000 read-resolved pairs** each.
+
+1. **Primary.** The pooled asymptote's **95% CI upper bound below 0.25**, the
+   same bar as v1.41: is the published 0.5 wrong in these isolates too?
+2. **Secondary.** Whether the pooled point estimate falls within
+   **[0.070, 0.130]**, the same window as v1.41, around the published 0.097.
+
+**The secondary carries more weight here than it does in v1.41, and that is
+stated before the answer is known.** Across species, a value outside the window
+is the expected behaviour of a genome-dependent parameter, as v1.41 amendment 1
+records. Within the same species and a different study, a value outside the
+window would mean the published 0.097 is specific to six isolates rather than
+to *C. albicans*, which is a materially worse outcome for Section 3.3 and
+would require it to say so.
+
+**Descriptive only, not a criterion: held-out log-loss.** Three isolates cannot
+support the leave-one-isolate-out comparison v1.34 registered at six. The
+per-isolate log-loss against the assumed 0.5 is reported because it is cheap
+and informative, and it is **explicitly not** scored against the 0.002 margin.
+Calling it a criterion at n = 3 would repeat exactly the error the MDE
+extension exposed in the four MIC arms: a threshold on a design that cannot
+reach it.
+
+### What each outcome would mean, written before any is known
+
+- **Primary and secondary met.** The number survives a change of study within
+  the species. With v1.41 this is the strongest available support for 0.097 as
+  a recommended default.
+- **Primary met, secondary failed.** The assumption of 0.5 is wrong in these
+  isolates, but 0.097 is specific to the original six. Section 3.3 would have
+  to recommend measuring per genome and withdraw the number as a default. We
+  would report it that way, and the abstract would lose "0.097" as a
+  transferable figure.
+- **Primary failed.** These isolates' asymptote is not far below 0.5, which
+  would put the original measurement itself in question rather than merely its
+  generality. This is the outcome that would most damage the paper, and it is
+  registered as a possibility rather than treated as unthinkable.
+- **NOT EVALUABLE.** Reported with per-isolate pair counts.
+
+### Fixed before the run
+
+The isolates and their ordering, the reference and its fingerprint recipe, both
+criteria, the pair floor, the evaluability floor, the demotion of the log-loss
+to descriptive, and the reading of each outcome. None moves after a number is
+seen. Section 3.3, v1.34 and v1.41 are not restated in light of this.
