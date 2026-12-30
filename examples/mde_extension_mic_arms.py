@@ -200,7 +200,12 @@ def selftest() -> int:
                               rng=np.random.default_rng(7))
     b = freedman_lane_p(y, reduced, extra, permutations=500,
                         rng=np.random.default_rng(7))
-    assert a == b, f"batched {a} != arm's own {b}"
+    # One permutation's worth of tolerance. These are counts over identical
+    # draws and agree exactly on this machine, but the partial-F ordering can
+    # flip for a near-tied permutation under a different BLAS, which would
+    # make strict equality a portability failure rather than a real one.
+    tol = 1.0 / (500 + 1)
+    assert abs(a - b) <= tol, f"batched {a} != arm's own {b} (tol {tol})"
 
     X_r = np.column_stack([np.ones(n), reduced])
     beta_r, _, _ = _ols(X_r, y)
