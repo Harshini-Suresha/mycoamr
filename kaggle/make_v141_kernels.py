@@ -64,6 +64,7 @@ WORK = pathlib.Path("/kaggle/working")
 TMP = pathlib.Path("/tmp/v141")
 REF = TMP / "ref"
 CLONE = pathlib.Path("/tmp/mycoamr")   # NOT under /kaggle/working
+REPO_URL = "__REPO_URL__"
 OUT = WORK / "trans_prior"
 OUT.mkdir(parents=True, exist_ok=True)
 TMP.mkdir(parents=True, exist_ok=True)
@@ -248,6 +249,7 @@ def build(n: int) -> pathlib.Path:
         raise SystemExit("v1.41 must be registered in ANALYSIS_PLAN.md first")
     runs = GROUPS[n]
     body = (BODY
+            .replace("__REPO_URL__", REPO_URL)
             .replace("__RUNS__", runs)
             .replace("__MIN_PAIRS__", str(MIN_PAIRS))
             .replace("__N__", str(n)))
