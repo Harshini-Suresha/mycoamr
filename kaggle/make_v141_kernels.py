@@ -137,10 +137,10 @@ digest = hashlib.sha256(
     sh(f"grep -v '^>' {FA} | tr -d '\\n' | tr 'acgtn' 'ACGTN'").encode()
 ).hexdigest()[:16]
 print(f"contigs {contigs}, bases {bases}, digest {digest}", flush=True)
-if (contigs, bases) != (24, 14630139) or digest != "ab3ff7d089c5089d":
+if (contigs, bases) != (24, 14630139) or digest != "7dd0fcbf98d1d73c":
     raise SystemExit(
         f"reference fingerprint changed: {contigs}/{bases}/{digest} "
-        "vs the 24/14630139/ab3ff7d089c5089d v1.38 and v1.40 used")
+        "vs the 24/14630139/7dd0fcbf98d1d73c that amendment 2 fixes")
 if not (REF / "ctrop.fa.bwt").exists():
     sh(f"bwa index -p {REF}/ctrop.fa {FA}", timeout=3600)
 sh(f"samtools faidx {FA}")

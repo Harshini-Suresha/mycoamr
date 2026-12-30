@@ -6499,3 +6499,38 @@ Had this been noticed first, the secondary would have been described as a test
 of transferability expected to fail rather than as a replication criterion; the
 window itself would have been the same, because it was set from the published
 confidence interval and not from an expectation about the answer.
+
+### v1.41 amendment 2 — the reference digest in this registration was wrong
+
+All four kernels refused to start, correctly, because the reference
+fingerprint did not match. The guard was right and the registration was wrong.
+
+v1.41 above quotes the *C. tropicalis* MYA-3404 digest as
+`ab3ff7d089c5089d`. **That value's recipe was never recorded anywhere in this
+repository**, and it reproduces under none of the recipes tried. The v1.38 and
+v1.40 kernels, which this registration says the fingerprint came from, never
+computed a digest at all: they checked contig count only.
+
+What was checked, and what it gives, on the exact reference file v1.40 used
+(`data/v140/calling/retry_1/ref/ctrop.fa`):
+
+| quantity | value |
+|---|---|
+| contigs (`grep -c '^>'`) | **24** |
+| bases (sequence lines, newlines stripped) | **14,630,139** |
+| sequence only, newlines stripped, `acgtn` folded to upper, SHA-256, first 16 | **`7dd0fcbf98d1d73c`** |
+| whole file, SHA-256, first 16 | `9b5c2af22dc5c3a9` |
+| sequence only, no case folding, SHA-256, first 16 | `9e80a9c650f6a8cb` |
+
+The Kaggle kernels independently computed 24 contigs, 14,630,139 bases and
+`7dd0fcbf98d1d73c` from a fresh NCBI download, which agrees with the local file
+v1.40 called against. **The assembly is the right one**; only the constant
+written into this plan section was not.
+
+**The operative fingerprint for v1.41 is therefore 24 contigs, 14,630,139
+bases, and `7dd0fcbf98d1d73c` under the recipe named in the third row above.**
+The recipe is stated rather than implied so this cannot happen again.
+
+This corrects a provenance error, not a threshold. No criterion, isolate,
+margin or floor changes, and the identity of the assembly was independently
+confirmed by two quantities that were always reproducible.
