@@ -267,3 +267,32 @@ Both are now guarded rather than fixed by eye. `check_no_overlap` asserts no
 panel letter intersects a y-axis label, and `check_png_margins` reads the
 saved PNG and fails if any ink touches its border, which is what clipping
 looks like in the file that actually ships.
+
+### Results figures, not just schematics (2026-12-30)
+
+A second pass looked at published *results* figures, since the first only
+settled the schematic idiom. scPriorDiff (btag865) Fig. 3 and pdb_cpp
+(btag872) Fig. 1 were read in full. What they do, and what figures 2-5 now
+do:
+
+- **Boxed axes.** Both frame their panels. The two-spine minimal style is
+  not what the journal prints, and it was the clearest single difference
+  between our data figures and theirs.
+- **Faint gridlines.** pdb_cpp has them, scPriorDiff does not. Mixed, so
+  ours are kept very light and behind the data.
+- **A short descriptive title on each panel**, beside the letter, rather
+  than a bare "(a)". scPriorDiff titles each panel and groups pairs under a
+  shared heading.
+- **Labelling on the plot.** scPriorDiff names every point in place with
+  leader lines instead of a legend box. Figure 2 now labels the diagonal and
+  the marker encoding where they are, not only in the caption.
+- **Panel letter case varies.** scPriorDiff Fig. 3 is uppercase; REMAG
+  Fig. 2 and HARP-RPA Fig. 1 are lowercase. Two of three rendered, so
+  lowercase, used consistently -- but it is a house choice, not a rule.
+
+Three defects were found in our own figures while doing this, and fixed:
+panel (b) of figure 5 was about to be titled "enrichment over null" when
+every value is **below** 1 and the result is depletion; figure 4's wrapped
+two-line x-label ran into the panel beneath it; and the first two geometry
+guards written for this work read ``ax.title``, which ``set_title(loc=
+"left")`` never writes to, so they passed without checking anything.

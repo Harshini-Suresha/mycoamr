@@ -6,13 +6,18 @@ House conventions, read from two Genome Analysis papers in Volume 42 Issue 12
 (see ``docs/bioinformatics_house_style.md``):
 
 - Figure 1 is a pipeline overview schematic.
-- Panels are labelled **lowercase** ``(a)``, ``(b)``, ``(c)``, set bold above
-  the top-left of each panel, not as a title prefix. An earlier version of
-  this file claimed lowercase was read from the published papers. It was not:
-  the house-style notes carry no figure section, and the one paper whose
-  captions could actually be read (ABAQS, btag832) labels its panels "(A-D)"
-  and is cited in text as "Fig. 2A-D". The convention is corrected here to
-  what was verified.
+- Panels are labelled **lowercase** ``(a)``, ``(b)``, ``(c)``, set bold at the
+  top-left of each panel, followed by a short descriptive title. Case varies
+  in the journal and is not enforced: of the figures actually looked at,
+  REMAG (btag901) Fig. 2 and HARP-RPA (btag859) Fig. 1 are lowercase while
+  scPriorDiff (btag865) Fig. 3 is uppercase. Lowercase is the majority of
+  what was seen rendered, so it is what is used, consistently.
+- Axes are **boxed** and carry faint horizontal gridlines. The two-spine
+  minimal style this file used first is not what the journal prints:
+  pdb_cpp (btag872) Fig. 1, scPriorDiff Fig. 3 and the panels of HARP-RPA
+  Fig. 1 all frame their axes.
+- Values that a reader needs are labelled **on the plot** -- the diagonal, the
+  marker encoding, the medians -- rather than left to the caption.
 - Captions carry a short declarative title sentence, then the detail.
 - Named competitors appear explicitly.
 
@@ -41,6 +46,8 @@ matplotlib.use("Agg")
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 
+INK_RC = "#1b1b1b"
+
 plt.rcParams.update({
     "font.size": 9,
     "axes.titlesize": 9,
@@ -48,8 +55,22 @@ plt.rcParams.update({
     "xtick.labelsize": 8,
     "ytick.labelsize": 8,
     "legend.fontsize": 8,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
+    # Published Bioinformatics results figures are drawn **boxed**, not in
+    # the two-spine minimal style: pdb_cpp (btag872) Fig. 1, scPriorDiff
+    # (btag865) Fig. 3 and the panels of HARP-RPA (btag859) Fig. 1 all frame
+    # their axes. Gridlines are mixed -- pdb_cpp has them, scPriorDiff does
+    # not -- so they are kept faint and behind the data.
+    "axes.spines.top": True,
+    "axes.spines.right": True,
+    "axes.edgecolor": "#b7b7b7",
+    "axes.linewidth": 0.8,
+    "axes.axisbelow": True,
+    "grid.color": "#e6e6e6",
+    "grid.linewidth": 0.6,
+    "xtick.color": "#5a5a5a",
+    "ytick.color": "#5a5a5a",
+    "xtick.labelcolor": INK_RC,
+    "ytick.labelcolor": INK_RC,
     "figure.dpi": 110,
 })
 
@@ -75,7 +96,92 @@ PDF_METADATA = {"CreationDate": None}
 PANEL_PAD = 0.012
 
 
-def label_panels(fig, axes, letters: str) -> None:
+def grid_y(axes) -> None:
+    """Faint horizontal gridlines behind the data.
+
+    pdb_cpp (btag872) Fig. 1 draws them and scPriorDiff (btag865) Fig. 3 does
+    not, so the convention is genuinely mixed. They go only on the data
+    panels, never on the schematic glyph axes.
+    """
+    for ax in axes:
+        ax.grid(axis="y", zorder=0)
+
+
+def panel_title(ax):
+    """The Text artist holding this panel's title, whichever ``loc`` set it.
+
+    ``set_title(..., loc="left")`` does not write to ``ax.title``: matplotlib
+    keeps one artist per location and ``ax.title`` is the centred one. The
+    two guards below were first written against ``ax.title``, found an empty
+    string on every panel, and so passed without checking anything -- even at
+    zero padding, which is how the mistake surfaced.
+    """
+    for artist in (ax.title, ax._left_title, ax._right_title):
+        if artist.get_text():
+            return artist
+    return None
+
+
+def check_titles_fit(fig) -> None:
+    """Fail if a panel title runs into the panel beside it.
+
+    Panel titles are left-aligned, so one longer than its own panel
+    overprints its neighbour rather than being clipped.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    panels = []
+    for ax in fig.axes:
+        title = panel_title(ax)
+        if title is not None:
+            panels.append((ax.get_position(),
+                           title.get_window_extent(renderer),
+                           title.get_text()))
+    for pos, bbox, text in panels:
+        right = fig.transFigure.inverted().transform((bbox.x1, 0))[0]
+        for other, _, _ in panels:
+            # Only a panel in the same row can be run into sideways. In a
+            # stacked figure the next panel by x is the one *below*, and
+            # comparing against that flagged a figure that was fine.
+            same_row = other.y0 < pos.y1 and pos.y0 < other.y1
+            if other is not pos and same_row and other.x0 > pos.x0 \
+                    and right > other.x0:
+                raise AssertionError(
+                    f"panel title {text!r} runs into the next panel "
+                    f"({right:.3f} > {other.x0:.3f})")
+
+
+def check_stacked_gap(fig, min_pt: float = 5.0) -> None:
+    """Fail if a panel title crowds the x-axis label of the panel above it.
+
+    ``tight_layout`` packs stacked panels, and adding panel titles left
+    figures 4 and 5 with the lower title against the upper label's
+    descenders. Eyeballing a magnified crop is how that was found the first
+    time; this measures it instead.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for upper in fig.axes:
+        label = upper.xaxis.get_label()
+        if not label.get_text():
+            continue
+        lb = label.get_window_extent(renderer)
+        for lower in fig.axes:
+            title = panel_title(lower)
+            if lower is upper or title is None:
+                continue
+            tb = title.get_window_extent(renderer)
+            if tb.y1 >= lb.y0:          # not below this label
+                continue
+            if lb.x0 < tb.x1 and tb.x0 < lb.x1:
+                gap_pt = (lb.y0 - tb.y1) / fig.dpi * 72
+                if gap_pt < min_pt:
+                    raise AssertionError(
+                        f"panel title {title.get_text()!r} sits {gap_pt:.1f} "
+                        f"pt below the x-label above it (want {min_pt} pt)")
+
+
+def label_panels(fig, axes, letters: str, titles=None) -> None:
     """Place bold ``(A)``, ``(B)`` ... above the top-left of each axes.
 
     Two earlier attempts got this wrong, so it is worth saying what works.
@@ -92,9 +198,14 @@ def label_panels(fig, axes, letters: str) -> None:
     label whatever that label says. ``check_no_overlap`` below verifies it
     rather than trusting it.
     """
-    for ax, letter in zip(axes, letters, strict=True):
-        ax.set_title(f"({letter})", loc="left", fontsize=10,
-                     fontweight="bold", color=INK, pad=6.0)
+    if titles is None:
+        titles = [""] * len(letters)
+    for ax, letter, title in zip(axes, letters, titles, strict=True):
+        if len(title) > 26:
+            raise AssertionError(f"panel title too long: {title!r}")
+        ax.set_title(f"({letter})" + (f"  {title}" if title else ""),
+                     loc="left", fontsize=8.5, fontweight="bold", color=INK,
+                     pad=6.0)
 
 
 def check_png_margins(path) -> None:
@@ -249,8 +360,12 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     ax.set_ylim(0, 0.80)
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "ab")
+    grid_y(axes.ravel())
+    label_panels(fig, axes.ravel(), "ab",
+                 ["P(trans) by separation", "held-out fit"])
     check_no_overlap(fig)
+    check_titles_fit(fig)
+    check_stacked_gap(fig)
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig3_phase.png")
@@ -267,7 +382,7 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     rows = scaled["per_isolate"]
 
     # Single-column float: panels stack, so each keeps the full column width.
-    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.0))
+    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.25))
 
     ax = axes[0]
     rates = sorted(r["gt_vs_map_disagreements"] / r["n_measured"]
@@ -275,7 +390,7 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.hist(rates, bins=18, color=ACCENT, edgecolor="white", linewidth=0.6)
     med = rates[len(rates) // 2]
     ax.axvline(med, color=WARN, lw=1.4, ls="--", label=f"median {med:.4f}")
-    ax.set_xlabel("per-isolate GT vs posterior-MAP\ndisagreement rate")
+    ax.set_xlabel("disagreement rate (GT vs MAP)")
     ax.set_ylabel("isolates")
     ax.legend(frameon=False, loc="upper right")
     # Narrow stacked panels: the default offset puts the letter on the ticks.
@@ -292,9 +407,13 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.set_ylabel("disagreement rate")
     ax.legend(frameon=False, loc="upper right")
 
-    fig.tight_layout()
-    label_panels(fig, axes.ravel(), "ab")
+    fig.tight_layout(h_pad=2.6)
+    grid_y(axes.ravel())
+    label_panels(fig, axes.ravel(), "ab",
+                 ["across isolates", "against sites measured"])
     check_no_overlap(fig)
+    check_titles_fit(fig)
+    check_stacked_gap(fig)
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig4_disagreement.png")
@@ -341,6 +460,11 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.set_ylabel("observed accuracy")
     ax.set_xlim(0.45, 1.02)
     ax.set_ylim(0, 1.05)
+    diag_label = ax.text(0.80, 0.80, "perfect calibration", fontsize=6.0,
+                         color=MUTED, ha="center", va="bottom",
+                         rotation_mode="anchor")
+    ax.text(0.99, 0.03, "marker area ∝ bin size", fontsize=6.0, color=MUTED,
+            ha="right", va="bottom")
 
     ax = axes[1]
     depths = [d for d in ("10", "30", "60", "100", "200") if d in ws]
@@ -367,8 +491,21 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.legend(frameon=False, loc="upper center", fontsize=7)
 
     fig.tight_layout()
-    label_panels(fig, axes.ravel(), "abc")
+    # Align the diagonal label to the line it names. The rotation is read
+    # from the axes' own transform, and only here: the panel is not square
+    # and the axes do not span equal ranges, so a hand-set angle was wrong,
+    # and computing it before ``tight_layout`` was wrong too, because that
+    # moves the axes.
+    _p0 = axes[0].transData.transform((0.5, 0.5))
+    _p1 = axes[0].transData.transform((1.0, 1.0))
+    diag_label.set_rotation(math.degrees(
+        math.atan2(_p1[1] - _p0[1], _p1[0] - _p0[0])))
+    grid_y(axes.ravel())
+    label_panels(fig, axes.ravel(), "abc",
+                 ["reliability", "error against depth", "PIT uniformity"])
     check_no_overlap(fig)
+    check_titles_fit(fig)
+    check_stacked_gap(fig)
     fig.savefig(outdir / "fig2_calibration.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig2_calibration.png")
@@ -385,7 +522,7 @@ def figure5_loh(outdir: Path, val: Path) -> None:
         (val / "window_sensitivity" / "window_size_sensitivity.json").read_text()
     )
     # Single-column float: panels stack, so each keeps the full column width.
-    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.0))
+    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.25))
 
     # The 10 kb scale is the native one; its primary lives in the artifact the
     # sensitivity record names, and is read from there rather than restated.
@@ -414,7 +551,8 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_xticklabels(labels)
     ax.set_ylabel("polymorphic windows")
     ax.set_xlabel("window size")
-    ax.legend(frameon=False, loc="upper right", fontsize=7.5)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.8,
+              handlelength=1.4, borderaxespad=0.3)
     # Narrow stacked panels: the default offset puts the letter on the ticks.
 
     ax = axes[1]
@@ -435,9 +573,13 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_xlabel("window size")
     ax.set_ylim(0, 1.25)
 
-    fig.tight_layout()
-    label_panels(fig, axes.ravel(), "ab")
+    fig.tight_layout(h_pad=2.6)
+    grid_y(axes.ravel())
+    label_panels(fig, axes.ravel(), "ab",
+                 ["polymorphic windows", "observed against null"])
     check_no_overlap(fig)
+    check_titles_fit(fig)
+    check_stacked_gap(fig)
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
     check_png_margins(outdir / "fig5_loh.png")
