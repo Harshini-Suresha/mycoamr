@@ -31,8 +31,12 @@ caller is 0.003-0.011. Across 81 811 sites called by two independent callers
 their hard calls disagree at 6.3%, while the posterior matches the other
 caller at 98.9%. From 12 890 743 read-resolved heterozygous pairs the
 unresolved-phase *trans* asymptote measures 0.097, not the assumed 0.5, and
-substituting it cuts held-out error by 56% in six of six isolates. Seven
-pre-registered endpoints returned nulls, including the central prediction that
+substituting it cuts held-out error by 56% in six of six isolates. In a
+pre-registered test on 28 *C. tropicalis* isolates of an independent cohort,
+called with a second variant caller, the posterior beat a model-free
+allele-fraction rule by a mean paired Brier difference of 0.0172, 95% CI
+[0.0168, 0.0176], in 28 of 28 isolates. Seven pre-registered endpoints
+returned nulls, including the central prediction that
 P(no wild-type copy) predicts minimum inhibitory concentration: on the one
 public cohort carrying both retained heterozygosity and phenotype variance,
 119 *C. tropicalis* isolates powered to detect a one-doubling effect at 80%,
@@ -301,9 +305,32 @@ at 0.2 and 0.8, flat 0.9/0.05 probabilities -- scores 0.919 and also beats
 climatology on all 28. Against that harder baseline the posterior remains
 ahead, by a mean paired Brier difference of 0.056 in 27 of 28 isolates, and
 that is the comparison worth defending. It was computed after the registered
-result and is therefore exploratory; a confirmatory version is registered and
-unrun on an independent *C. tropicalis* cohort, with the comparator's
-constants fixed in advance.
+result and is therefore exploratory.
+
+**The confirmatory version of that comparison is positive, at a third of the
+exploratory effect.** It was registered with the comparator's constants, the
+metric, both thresholds and the isolate set all fixed in advance, then run on
+28 *C. tropicalis* isolates from an independent cohort (Fan et al., 2023) for
+which no posterior had been computed. Because scoring a posterior built from
+bcftools' own allele depths against bcftools' own genotypes would be circular,
+the endpoint required a second caller: all 28 were called with DeepVariant
+against the *C. tropicalis* MYA-3404 reference, and 28 of 28 yielded calls, so
+the pre-committed floor of 24 for declaring the endpoint uninterpretable was
+never approached. The posterior is ahead by a mean paired Brier difference of
+**0.0172**, 95% bootstrap CI over isolates [0.0168, 0.0176], positive in **28
+of 28** isolates; both pre-committed criteria -- a CI lower bound strictly
+above zero, and an advantage in at least 24 of 28 -- are met.
+
+The confirmatory margin is about a third of the exploratory 0.056, which is the
+ordinary behaviour of an effect first measured on the data that suggested it.
+What survived confirmation is the sign and its consistency, not the magnitude:
+no isolate favours the thresholding rule, but both predictors score close to
+0.92 against climatology and so agree far more than they differ. The claim this
+supports is therefore narrow -- that the probabilistic treatment beats fixed
+allele-fraction thresholding on a species for which its priors were not tuned,
+by a small margin whose interval excludes zero -- and it says nothing about
+that margin mattering clinically, nor anything beyond *C. tropicalis* at these
+depths.
 
 **Table 1.** Hard-call agreement between two independent callers, against the
 read-count posterior's agreement with the same caller's genotypes, over sites
