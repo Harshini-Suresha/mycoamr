@@ -7135,3 +7135,64 @@ If the secondary fails, the honest reading is **not** that WhatsHap is wrong.
 It is that the asymptote is method-dependent, and Section 3.3 would have to
 report it as such --- a weaker claim than the one currently made, and one we
 would make.
+
+### v1.18 secondary — result (the enrichment-affected all-isolate frame)
+
+*Plan SHA-256 immediately before this line was added:* `eac577f01a061edc2a8c5b029d055c91e1780afe868c721f61b70f4873daeb25`
+
+v1.18 registered two frames: the 50-isolate national survey as the primary and
+**the all-isolate frame as a labelled enrichment-affected secondary**. The
+primary was reported; the secondary had never been run. It is run here, under
+its registration, because the primary's result invited exactly one question --
+whether a null at n = 50 was a null or a power failure.
+
+**It is a null, and a flatter one than the primary.**
+
+| | primary, n = 50 | secondary, n = 80 |
+|---|---|---|
+| increment coefficient | +2.103 | **+0.2566** |
+| 95% bootstrap CI | — | **-0.7285 to 2.5797** |
+| Freedman-Lane p | 0.1019 | **0.5546** |
+| delta-AIC (full - reduced) | -0.265 | **+1.68** |
+| leave-one-out RMSE, reduced -> full | 1.199 -> 1.088 | **1.019 -> 1.046** |
+
+Isolates: 50 national survey, 19 Australia other, 11 enriched. Three of the 83
+are excluded under v1.18's standing rule -- no VCF, counted and named, never
+imputed -- and they are **SRR20760338, SRR20760354, SRR20760412**.
+
+#### What this settles
+
+The primary's +2.10 doublings at p = 0.10, with held-out RMSE falling from
+1.199 to 1.088, looked like an underpowered trend. A 60% increase in isolates
+**including the enriched ones the cohort was chosen for, which carry the MIC
+spread the national-survey frame lacks**, does not strengthen it. The
+coefficient falls to +0.2566 with a confidence interval
+spanning zero, the AIC now favours the model *without* P(no wild-type copy),
+and held-out prediction gets **worse** rather than better
+(1.019 to 1.046).
+
+So the null is not an artefact of sample size. The trend at n = 50 was noise,
+and adding the isolates most likely to reveal an effect removed it. This is a
+stronger and more honest position than the primary alone: the bound in
+Section 3.6 now survives the most favourable frame the data allow.
+
+#### The secondary model, reported because it was registered
+
+With the allele-fraction sum in the model, the increment is
+**-1.1909** (95% CI -2.4487 to
+0.5493, Freedman-Lane p = 0.0298).
+That is *negative* and nominally significant before correction. We do not
+claim it: it is a registered secondary, its direction is opposite to the
+hypothesis, and across the two models in this frame it does not survive Holm.
+It is recorded because suppressing an inconvenient nominal result is the
+failure mode pre-registration exists to prevent. What it rules out is any
+reading in which a positive signal is hiding in this cohort.
+
+#### Why no further cohort is pursued for this endpoint
+
+The limiting factor was never *n*. It is that an isolate must be **both**
+heterozygous at a resistance locus **and** carry a quantitative MIC, and the
+national-survey frame has almost no MIC spread (45 of 52 at 0.5-2 mg/L, three
+resistant) while the frames that do have spread are selected for resistance.
+Adding more isolates of either kind cannot fix that, as this run demonstrates
+rather than assumes.

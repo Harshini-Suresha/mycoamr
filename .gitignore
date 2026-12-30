@@ -39,6 +39,11 @@ htmlcov/
 # The v1.18 design matrix, tracked because the manuscript quotes a design
 # sensitivity computed from it; an uncheckable input is not provenance.
 !data/validation/p_no_wt_input_matched_substitution.tsv
+# The v1.18 enrichment-affected secondary's input, tracked for the same
+# reason: Section 3.6 quotes its coefficient and held-out error, and the
+# claim that the null survives a 60% larger cohort is only checkable if
+# the larger cohort is in the repository.
+!data/validation/p_no_wt_input_ctropicalis_all83.tsv
 !data/truth_set.tsv
 
 # local alignment/read intermediates; keep summaries and reports only
