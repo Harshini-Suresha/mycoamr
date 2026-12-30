@@ -8603,3 +8603,64 @@ pushed.
 **The local pipeline's own VCFs never mattered.** They were called with
 `-a AD` and no quality filter, and the earlier amendment already required
 re-calling from the BAMs. Discarding them costs nothing.
+
+## v1.53 — does 0.097 hold in C. albicans isolates never used to fit it?
+
+Registered 2026-12-30, before any read was downloaded. SHA-256 of this file
+immediately before this line was added: `ed40dedd5656111a`.
+
+**The question.** The shipped *C. albicans* `p_trans` of 0.097 was fitted on
+six isolates and is the paper's headline parameter. Every test of it so far
+has either reused those isolates or changed species. This endpoint asks the
+narrower question that has never been asked: in *C. albicans* isolates that
+played no part in the fit, does the measured value fall where the fit says?
+
+**What is available, and the limitation that follows.** ENA holds 6,234 runs
+already consumed by this project. Querying `tax_eq(5476)` for paired
+Illumina WGS leaves 49 unused runs at or above 2 Gbase, and lowering the bar
+to 0.7 Gbase leaves 174 — **all of them from a single study, PRJNA1378240**.
+The public *C. albicans* corpus is, for this project's purposes, exhausted.
+
+This endpoint therefore cannot distinguish "0.097 replicates" from "0.097 is
+also this study's value". It is a held-out replication in isolates, not in
+studies, and it is registered as such. A result inside the window supports
+the parameter without establishing that it travels; a result outside it is
+evidence against, and would be reported whichever way it falls.
+
+**Isolates, fixed here.** The two deepest distinct samples among the unused
+runs, one run each:
+
+- SRR36384959, sample SAMN53831839, 3,807,886,290 bases
+- SRR36384891, sample SAMN53831884, 3,530,092,194 bases
+
+**Reference.** The same *C. albicans* SC5314 assembly every earlier
+*C. albicans* endpoint used, verified by the same contig/length/digest
+fingerprint guard.
+
+**Calling chain, identical to v1.44 and v1.52.** `bcftools mpileup -a AD,DP
+-q 20 -Q 20`, `call -mv`, then `filter -i 'QUAL>=30 && FORMAT/DP>=10'`.
+Identical bars require an identical estimator.
+
+**Floor.** 100,000 read-resolved heterozygous pairs per isolate, the same
+floor v1.44 and v1.52 carry. *C. albicans* cleared roughly 100,000 het sites
+per isolate in the original six, so unlike *P. kudriavzevii* this floor is
+expected to be met; if it is not, the isolate is NOT EVALUABLE and no value
+is quoted from it.
+
+**Primary bar, fixed before measurement.** For each isolate that clears the
+floor, the near-range flat-model `p_trans` with a Wilson 95% interval. The
+endpoint is met if **both** isolates' point estimates fall within
+**[0.080, 0.115]** — the shipped 0.097 plus or minus the width of the
+published CI [0.090, 0.104] extended to cover between-isolate spread
+observed in the original six (0.0950 to 0.1000) with a margin. This window
+is written here before any read is downloaded.
+
+**Failure modes, declared.** One isolate inside and one outside is a partial
+result and is reported as "did not replicate in 1 of 2", not rounded to
+either verdict. Both outside is a failure to replicate and would require the
+manuscript to say so. Neither outcome permits re-selecting isolates: the
+corpus has one study left, and this spends it.
+
+**What will not happen.** The six-isolate fit will not be re-pooled with
+these two. The headline 0.097 stays as published; this is a test of it, not
+an update to it.
