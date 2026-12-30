@@ -311,3 +311,44 @@ the work. The main text has to be rebuilt to a different skeleton at about a
 fifth of the length, with an abstract a sixth of its current size, and the
 supplementary becomes the substantial document. That is a rewrite of the
 front matter, not an edit of it.
+
+## Every limit, measured against the current draft — 2026-12-30
+
+**The live page could not be opened.** `academic.oup.com` served a Cloudflare
+"Performing security verification" challenge (HTTP 403, Ray ID
+a724da4cbc2ec4fe) to the in-app browser; the Chrome extension was not
+connected; a scripted Wayback lookup and a page-fetch agent were both refused
+by the sandbox. The challenge was not bypassed. The verbatim quotations in the
+2026-12-25 entry above are therefore still the primary source, and the figures
+below are measured against them. A web search returned only secondary
+summaries, which agree with those quotations (7 pages, approx. 5,000 words,
+excluding figures) and add nothing new.
+
+**Do not import Bioinformatics Advances' numbers.** The sibling journal caps
+original articles at 6 figures and 6 tables. *Bioinformatics* publishes no
+figure or table cap, and the two journals' guidelines are separate pages.
+
+| limit | stated | ours | verdict |
+|---|---|---|---|
+| pages, journal template | up to 7 | **10** | **43% over — desk-return territory** |
+| body words, figures excluded | approx. 5,000 | 6,104 | 22% over |
+| abstract | no number stated; must be structured | 252 words, structured | within |
+| figures | no cap stated | 3 | within |
+| tables | no cap stated | **0** | within, but 8 of 9 peers carry at least one |
+| references | no cap stated | 27 | within |
+| keywords | no number stated | 6 | within |
+
+**Pages, not words, is the binding constraint, and it is worse than the word
+count suggests.** The rule is stated as "Up to 7 pages"; the 5,000-word figure
+is given only as an approximation of what 7 pages holds. At 10 pages we are
+43% over, and the enforcement sentence is explicit that manuscripts exceeding
+the limit by 20% or more "are usually returned by the Editorial Office
+immediately". We are past that threshold on the primary measure. Cutting to
+6,000 words would still not be enough on its own: the draft must reach 7
+typeset pages, or 8 at the very outside.
+
+**Figures do not cost pages under the stated rule but do occupy them in the
+PDF.** The exclusion is for the word count, not the page count, so moving a
+figure to supplementary reduces typeset pages even though it does not change
+the word figure. Three main-text figures currently occupy roughly 1.2 pages
+including captions.
