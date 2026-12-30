@@ -6462,3 +6462,40 @@ The isolate set and its ordering, the reference, the measurement code path, all
 three thresholds, the pair-count floor, the evaluability floor, and the
 interpretation of each outcome above. None moves after a number is seen.
 Sections 3.3 and the v1.34 verdict are not restated in light of this.
+
+### v1.41 amendment 1 — prior knowledge found after registering, before any run
+
+Reading `mycoamr.zygosity.calibrate` to build the kernels surfaced something
+that bears on the secondary criterion and that should have been accounted for
+when the thresholds were set. It is recorded rather than used to move them.
+
+The module documents that the trans prior **"does not transfer unchanged"**
+between genomes, and carries two published constants for orientation:
+`REFERENCE_P_TRANS_ADJACENT = 0.042` across eight laboratory-adjacent isolates
+against `REFERENCE_P_TRANS_ADJACENT_DIVERGENT = 0.272` for one divergent
+clinical isolate -- a 6.5-fold spread, and the CLI already tells a user to
+calibrate rather than assume.
+
+**These are adjacent-site values, not the long-range asymptote this endpoint
+measures**, so they are not directly comparable to 0.097 and do not predict the
+secondary's outcome. The two statistics differ by construction: adjacent
+heterozygous sites are mostly in *cis*, which is why their trans rate is low,
+while the asymptote is the limit at large separation. We state this because the
+looser reading -- that the published range 0.042-0.272 straddles the registered
+[0.070, 0.130] window -- would be wrong, and we would rather correct it here
+than have it quoted.
+
+What the warning does establish is that **between-genome variability in this
+quantity is real and large enough that the library already refuses to assume
+it**. That lowers the prior probability that a second species' pooled asymptote
+falls in a narrow window around *C. albicans*'s, and it means a failed
+secondary should be read as the expected behaviour of a genome-dependent
+parameter rather than as a surprise.
+
+**No threshold moves.** The primary stays at a 95% CI upper bound below 0.25,
+the secondary at [0.070, 0.130], the tertiary at 0.002 per pair in a majority
+of isolates, and the evaluability floor at 8 of 12 isolates with 100,000 pairs.
+Had this been noticed first, the secondary would have been described as a test
+of transferability expected to fail rather than as a replication criterion; the
+window itself would have been the same, because it was set from the published
+confidence interval and not from an expectation about the answer.
