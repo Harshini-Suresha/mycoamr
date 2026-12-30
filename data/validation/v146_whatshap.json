@@ -1,0 +1,112 @@
+{
+  "endpoint": "v1.46",
+  "tool": "WhatsHap 2.8",
+  "max_distance_bp": 600,
+  "criteria": {
+    "min_pairs_per_isolate": 100000,
+    "min_isolates": 3,
+    "ci_upper_bound": 0.25,
+    "window": [
+      0.07,
+      0.13
+    ]
+  },
+  "per_isolate": [
+    {
+      "run": "SRR1542425",
+      "status": "measured",
+      "phased_het_sites": 98085,
+      "resolved_pairs": 813236,
+      "trans_pairs": 164784,
+      "p_trans": 0.20262752755657645,
+      "meets_pair_floor": true
+    },
+    {
+      "run": "SRR1544598",
+      "status": "measured",
+      "phased_het_sites": 93471,
+      "resolved_pairs": 761806,
+      "trans_pairs": 153403,
+      "p_trans": 0.20136753976734234,
+      "meets_pair_floor": true
+    },
+    {
+      "run": "SRR1544616",
+      "status": "measured",
+      "phased_het_sites": 94611,
+      "resolved_pairs": 797957,
+      "trans_pairs": 162677,
+      "p_trans": 0.20386687503211326,
+      "meets_pair_floor": true
+    },
+    {
+      "run": "SRR1544621",
+      "status": "measured",
+      "phased_het_sites": 63442,
+      "resolved_pairs": 516393,
+      "trans_pairs": 106521,
+      "p_trans": 0.2062789387152808,
+      "meets_pair_floor": true
+    }
+  ],
+  "n_usable": 4,
+  "pooled_trans_pairs": 587385,
+  "pooled_resolved_pairs": 2889392,
+  "pooled_p_trans": 0.20329017315753625,
+  "pooled_ci95": [
+    0.20282652169874746,
+    0.2037546135981976
+  ],
+  "evaluable": true,
+  "primary_met": true,
+  "secondary_met": false,
+  "caveat": "WhatsHap phase sets are transitively linked through chains of overlapping reads; mycoamr requires direct read evidence per pair. Same quantity by a different route, not a replication.",
+  "matched_same_isolates": {
+    "per_isolate": [
+      {
+        "run": "SRR1542425",
+        "mycoamr_p_trans": 0.09847246681616811,
+        "mycoamr_resolved_pairs": 236787,
+        "mycoamr_best_model": "step",
+        "whatshap_p_trans": 0.20262752755657645,
+        "whatshap_resolved_pairs": 813236,
+        "ratio": 2.0577074395307746,
+        "pair_ratio": 3.434462195982043
+      },
+      {
+        "run": "SRR1544598",
+        "mycoamr_p_trans": 0.10171893691163468,
+        "mycoamr_resolved_pairs": 230724,
+        "mycoamr_best_model": "both",
+        "whatshap_p_trans": 0.20136753976734234,
+        "whatshap_resolved_pairs": 761806,
+        "ratio": 1.979646522871886,
+        "pair_ratio": 3.3018064874048645
+      },
+      {
+        "run": "SRR1544616",
+        "mycoamr_p_trans": 0.10066933503750294,
+        "mycoamr_resolved_pairs": 237848,
+        "mycoamr_best_model": "step",
+        "whatshap_p_trans": 0.20386687503211326,
+        "whatshap_resolved_pairs": 797957,
+        "ratio": 2.025113953083782,
+        "pair_ratio": 3.3549031314116577
+      },
+      {
+        "run": "SRR1544621",
+        "mycoamr_p_trans": 0.10490538071325436,
+        "mycoamr_resolved_pairs": 156522,
+        "mycoamr_best_model": "step",
+        "whatshap_p_trans": 0.2062789387152808,
+        "whatshap_resolved_pairs": 516393,
+        "ratio": 1.9663332549082329,
+        "pair_ratio": 3.299172001379998
+      }
+    ],
+    "mycoamr_pooled_p_trans": 0.10111604734296266,
+    "ratio_min": 1.9663332549082329,
+    "ratio_max": 2.0577074395307746,
+    "interpretation": "Same BAMs, VCFs and reference, so the gap is the method, not the cohort. WhatsHap classifies several times more pairs because its phase sets link transitively through chains of overlapping reads, while mycoamr requires direct read evidence for each pair. The extra pairs it admits are the more weakly linked ones, which by the distance dependence established in v1.47 are the more often trans -- so the direction of the gap is what that dependence predicts."
+  }
+}

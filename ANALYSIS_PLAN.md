@@ -7373,3 +7373,80 @@ manuscript will say so rather than implying it refits the original six.
 geometric switch form implies if that form holds beyond the range observed. It
 is not an observed long-range frequency, and the interval does not cover
 error in the functional form itself.
+
+### v1.46 — result
+
+*Plan SHA-256 immediately before this line was added:* `5632f79fbb8ff52b6bf107173d237ab7632e9549316c40d2846058b07b834c5e`
+
+**EVALUABLE**, 4 of 4 isolates usable. **Primary MET: an independent phasing
+tool also puts the trans fraction far below 0.5.** **Secondary FAILED, and the
+reason is the finding.**
+
+WhatsHap 2.8, pooled over 2,889,392 resolved pairs within
+600 bp: **0.2033**
+[0.2028, 0.2038]. The upper limit is far
+under the 0.25 bound, so 0.5 is excluded by a second implementation. But
+0.2033 sits well outside the registered
+[0.070, 0.130] window.
+
+#### The confound, and closing it
+
+The four isolates phased here are the ones with a BAM and a VCF already in the
+repository -- Ford 2015 -- **not** the six behind Section 3.3's 0.097. So the
+gap could have been method or cohort. We therefore ran `mycoamr calibrate` on
+**the same four BAMs, the same VCFs and the same reference**:
+
+| isolate | mycoamr | WhatsHap | ratio | mycoamr pairs | WhatsHap pairs | pair ratio |
+|---|---|---|---|---|---|---|
+| SRR1542425 | 0.0985 | 0.2026 | 2.06x | 236,787 | 813,236 | 3.43x |
+| SRR1544598 | 0.1017 | 0.2014 | 1.98x | 230,724 | 761,806 | 3.30x |
+| SRR1544616 | 0.1007 | 0.2039 | 2.03x | 237,848 | 797,957 | 3.35x |
+| SRR1544621 | 0.1049 | 0.2063 | 1.97x | 156,522 | 516,393 | 3.30x |
+| **pooled** | **0.1011** | **0.2033** | **1.97-2.06x** | | | **3.30-3.43x** |
+
+**It is the method, not the cohort.** On identical inputs the two tools differ
+by almost exactly a factor of two, and remarkably consistently: every isolate
+falls in 1.97-2.06x.
+
+Two things follow, and they point in opposite directions for the manuscript.
+
+**For it:** mycoamr's own value on this third, independent *C. albicans*
+cohort is **0.1011**, which is *inside* the
+registered window. The window failure is entirely WhatsHap's higher value, not
+drift in ours. Across three independent cohorts -- Section 3.3's six isolates
+(0.097), v1.42's three (0.1083) and these four
+(0.1011) -- mycoamr returns the same number.
+
+**Against it:** the quantity is **implementation-dependent at the factor-of-two
+level**, and the manuscript must say so. 0.097 is not "the *C. albicans* trans
+fraction"; it is the trans fraction *under mycoamr's pair-inclusion rule*.
+
+#### Why the tools differ, which is testable rather than hand-waved
+
+WhatsHap classifies **3.3 to 3.4 times more pairs** than mycoamr on the same
+reads. This is the methodological difference registered in advance: WhatsHap
+phase sets link transitively through chains of overlapping reads, so a pair
+with no read spanning it is still classified if a chain connects it, whereas
+mycoamr requires direct read evidence per pair and declines the rest.
+
+The extra pairs WhatsHap admits are therefore the **more weakly linked** ones
+-- further apart, or bridged only through a chain. By the distance dependence
+established in v1.47, those are exactly the pairs that are more often *trans*.
+So the direction of the gap is the one that dependence predicts, and the
+near-range fraction each tool reports is a property of **which pairs it is
+willing to classify**, not of the genome alone.
+
+#### What goes in the manuscript
+
+1. The headline conclusion is **strengthened**: 0.5 is excluded by two
+   independent implementations, on the same data, in both directions of the
+   disagreement. Nothing about the 2x gap rescues 0.5 -- the tools bracket
+   0.10 to 0.20, and 0.5 is outside both.
+2. mycoamr's number **replicates on a third cohort**, inside its registered
+   window.
+3. The value is **implementation-dependent by a factor of two**, which we
+   report as a limitation with its mechanism, not as a discrepancy to be
+   explained away. A user substituting a measured asymptote should measure it
+   with the tool they will annotate with.
+4. v1.46 is in the Holm replication family and carries the correction already
+   recorded there.

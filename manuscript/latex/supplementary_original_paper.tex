@@ -574,3 +574,79 @@ FunResDB & web resource & --- & --- & --- & --- & --- \\
 \bottomrule
 \end{tabular}}
 \end{table*}
+
+\section{The trained network, and presence-based calling on synthetic truth}
+\label{sec:s11}
+
+Both analyses were summarised in the main text's "Further results" and are
+given here in full. Neither bears on the paper's two claims: the first asks
+whether a learned predictor beats the analytic posterior, and its registered
+verdict is still negative; the second is the cleanest statement that
+presence-based calling carries no information about the buffered phenotype.
+
+\subsection*{A trained network beats the analytic posterior, and the registered verdict is still negative}
+
+Whether a learned model would outperform the analytic posterior was registered
+with a margin before the comparison ran: an improvement of 0.05 was required.
+The network improved accuracy by \textbf{0.0117} --- 0.9551 to 0.9668,
+bootstrap 95\% CI [$+$0.0105, $+$0.0130].
+
+\textbf{That interval excludes zero. The network is reliably better. The
+registered verdict is negative and is recorded as negative.} The margin was not
+moved afterwards and the architecture grid was not widened. We report this
+because a pre-registration that only ever returns the convenient answer is not a
+pre-registration, and a reader weighing our other registered verdicts is
+entitled to see one that went against the instrument we build.
+
+The registration also predicted that any network advantage would be an artifact
+of learning the offset distribution and would collapse out of distribution. The
+opposite occurred: at copy numbers 10 and 12, never trained on, the network
+scores 0.9480 against the analytic posterior's 0.8370. That arm was registered
+to be reported separately and not pooled, and it localises the remaining
+headroom at high copy number.
+
+\subsection*{On synthetic truth, presence-based calling is no better than chance}
+
+Where genotypes are known, the comparison is unambiguous. On synthetic
+variant-carrying sites, presence-only annotation reaches accuracy of
+\textbf{0.48--0.52 at every depth tested}, with specificity of \textbf{zero} on
+heterozygous sites: it asserts every carried variant, which is correct whenever
+the variant is homozygous and wrong whenever it is buffered. Hard-threshold
+genotype calling does better but still misses \textbf{9--17\% of true
+homozygous-alternate sites at depth 30 and above}, each of which is an
+unbuffered resistance call reported as heterozygous.
+
+Because no compared tool emits a zygosity posterior, we score the \textit{derived
+state} each representation can express --- whether any wild-type copy remains ---
+rather than scoring tools on outputs they do not produce. The capability
+comparison (Table~\ref{tab:capability}) records what each tool reports: none
+emits a zygosity posterior, a phase-aware compound heterozygote call, or a
+loss-of-heterozygosity-aware resistance call.
+
+\section{The capability table, checked against the pipelines' own source and output}
+\label{sec:s12}
+
+Two rows of Table~\ref{tab:capability} originally rested on a review rather
+than on the pipelines themselves, so both were re-derived from source in
+December 2026. \textbf{One was wrong in our favour, which is reported here
+because that is the direction a reader should check hardest.} The table had
+recorded MycoSNP-NF as preserving heterozygosity through haplotype-aware
+calling. It does not, on two independent grounds in the shipped defaults:
+\texttt{conf/modules.config} passes \texttt{-{}-sample-ploidy} to GATK
+HaplotypeCaller with \texttt{params.sample\_ploidy} set to \textbf{1}, at which
+a heterozygous site cannot be represented at all; and the default genotype
+filter requires \texttt{-{}-min\_percent\_alt\_in\_AD 0.8}, which a true
+heterozygote near 0.5 fails even if ploidy is raised. Retaining heterozygosity
+needs two defaults changed, not one.
+
+TheiaEuk's row was right and is now primary-sourced: it calls snippy 4.6.0,
+which takes no ploidy option because it reports one consensus allele per site.
+Running it bears that out. Of \textbf{27{,}355 reported calls across two
+isolates, none is heterozygous}, while the caller emits 135{,}987 heterozygous
+of 169{,}048 at the raw pre-filter stage. Heterozygosity is detected and then
+discarded before output, which is the sharpest available statement of the gap
+this work addresses. An equivalent execution of MycoSNP-NF produced no calls
+and is reported as inconclusive rather than counted as agreement.
+
+This is a reading of defaults and of one execution, not a claim that the
+capability is unreachable: a user can set ploidy to 2 and relax the filter.
