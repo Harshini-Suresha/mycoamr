@@ -81,7 +81,9 @@ import hashlib, json, pathlib, shutil, subprocess, time
 
 T0 = time.time()
 WORK = pathlib.Path("/kaggle/working")
-CLONE = WORK / "mycoamr"
+# NOT under /kaggle/working: that directory IS the kernel output, so
+# cloning into it ships a copy of the whole repository with every run.
+CLONE = pathlib.Path("/tmp/mycoamr")
 
 
 def sh(cmd, **kw):

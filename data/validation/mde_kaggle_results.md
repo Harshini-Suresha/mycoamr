@@ -99,3 +99,38 @@ for four JSON files. The analyses are unaffected -- nothing read the extra
 files -- but the generator should clone outside the output directory. Noted
 here rather than silently fixed, because the figures above were produced by
 kernels built the wrong way.
+
+## 4. The condition diagnostic on the full grid: the attribution is settled
+
+Amendment 1B, at 1,000 simulations over all 57 registered grid points
+(`mde_extension_conditions_full.json`, commit `78745a4`). The coarse 7-point
+run identified the binding condition; this describes its shape, and the shape
+is flat.
+
+| arm | corr with the predictor it is added to | significance across the grid | CI condition | best all-three |
+|---|---:|---|---|---:|
+| albicans primary | 0.941 | 0.045 → 1.000 | 0.020-0.242 | 0.242 |
+| albicans secondary | 0.986 | 0.049 → 1.000 | 0.013-0.372 | 0.372 |
+| *C. tropicalis* primary | 0.686 | 0.051 → 1.000 | **0.000 at all 57** | **0.000** |
+| *C. tropicalis* secondary | 0.754 | 0.052 → 1.000 | **0.000 at all 57** | **0.000** |
+
+The significance condition behaves correctly in every arm: it starts at nominal
+size and reaches certainty. The CI condition never reaches 0.80 in any arm at
+any effect size on the grid.
+
+For the two *C. tropicalis* arms this is now **57,000 simulations per arm with
+not one rejection of the CI condition**, which puts the 95% upper bound on that
+rate below 0.0001. The statement that this arm's registered rule could not have
+fired is as firmly established as a simulation can establish it.
+
+For the albicans arms the ceiling is 0.242 and 0.372, reached and then flat.
+Their failure is instability from near-collinearity (0.941 and 0.986) rather
+than rank, which is why they retain a little power where *C. tropicalis* has
+none — but not enough to matter at any effect size.
+
+**All four Kaggle runs are now accounted for.** Nothing in them changes a
+registered verdict. They corrected one published figure upward (v1.38's MDE80,
+1.00 → 1.125 under the arm's own full rule), supplied one that had never been
+computed (the sensitivity specification's, which matches the primary exactly),
+and confirmed the four arms' conclusion at five times the simulation count with
+a single one-step disagreement recorded as a disagreement.
