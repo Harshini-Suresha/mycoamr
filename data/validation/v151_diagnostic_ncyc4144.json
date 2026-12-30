@@ -1,0 +1,43 @@
+{
+  "endpoint": "v1.51",
+  "criteria": {
+    "min_pairs": 10000,
+    "min_coverage": 0.6,
+    "min_genomes": 2,
+    "primary": "per-genome unresolved 95% Wilson lower bound strictly above that genome's resolved fraction, in every qualifying genome (conjunctive)"
+  },
+  "genomes": [
+    {
+      "genome": "NCYC4144",
+      "fraction_covered": 0.8496506184489646,
+      "bases_covered_once_by_both": 12135276,
+      "pair_states": {
+        "assembly_unresolved": 116583,
+        "reads_insufficient": 66883,
+        "both_resolved": 312625,
+        "reads_ambiguous": 2828
+      },
+      "resolved": {
+        "n": 312625,
+        "trans": 92498,
+        "p_trans": 0.29587524990004
+      },
+      "unresolved": {
+        "n": 69711,
+        "trans": 26545,
+        "p_trans": 0.380786389522457,
+        "ci95": [
+          0.37718837493538326,
+          0.3843975425172357
+        ]
+      },
+      "evaluable": true,
+      "primary_met": true,
+      "margin": 0.08131312503534327
+    }
+  ],
+  "n_evaluable": 1,
+  "evaluable": false,
+  "primary_met": false,
+  "verdict": "NOT EVALUABLE, no replication available"
+}

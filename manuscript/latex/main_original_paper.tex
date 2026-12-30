@@ -66,9 +66,11 @@ loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12\,890\,743 read-resolved heterozygous pairs the
 unresolved-phase \textit{trans} probability among read-resolvable pairs is
 0.097 in \textit{C. albicans}, not the assumed 0.5, and substituting it cuts
-held-out error on those pairs by 56\% in six of six isolates --- but long reads
-put it at 0.381 where short reads cannot resolve phase, which is where the
-parameter is applied; the mean conversion tract is
+held-out error on those pairs by 56\% in six of six isolates --- but in three
+genomes with long-read haplotype assemblies the \textit{trans} fraction where
+short reads cannot resolve phase, which is where the parameter is applied,
+exceeds each genome's own resolved fraction by 0.08 (0.38 against 0.30),
+so the population the prior governs is not the one it is measured on; the mean conversion tract is
 selected at 100 kb in six of six folds, never the assumed 1 Mb.
 Pre-registered replications show the value does not travel: 0.1083 over 765\,719 pairs in a second
 \textit{C. albicans} study, inside a window fixed in advance, but 0.1908 over
@@ -359,7 +361,7 @@ measured value should measure it with the tool they will annotate
 with.} Nothing in the gap rescues 0.5, which lies outside every interval
 either tool produces.
 
-\textbf{Against long reads, the phasing is right and the prior is applied to the wrong population.} The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of \textit{C. albicans} NCYC 4144 (GCA\_005890765.1 and GCA\_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0\% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on \textbf{99.87\%}: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads \textbf{cannot} --- the pairs the prior actually governs --- the \textit{trans} fraction is \textbf{0.3808} ([0.3772, 0.3844]), about \textbf{3.9 times} the measured 0.097. \textbf{This was a registered endpoint and it failed}, against a bar of 0.25 fixed before the assemblies were aligned. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in \textit{trans}; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are --- 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all --- which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. \textbf{0.5 remains excluded} by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why \texttt{DEFAULT\_P\_TRANS\_UNRESOLVED} remains 0.5 with the measurement shipped beside it rather than in its place: had we promoted the measured value, the library would now understate \textit{trans} roughly fourfold on the pairs the default governs. One strain, and the assemblies are themselves inferred; the point is that the two populations differ, not how much in general.
+\textbf{Against long reads, the phasing is right and the prior is applied to the wrong population.} The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of \textit{C. albicans} NCYC 4144 (GCA\_005890765.1 and GCA\_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0\% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on \textbf{99.87\%}: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads \textbf{cannot} --- the pairs the prior actually governs --- the \textit{trans} fraction is \textbf{0.3808} ([0.3772, 0.3844]), against this strain's \emph{own} resolved-pair fraction of 0.2959 --- a within-genome gap of \textbf{+0.0813}. \textbf{This was a registered endpoint and it failed}, against a bar of 0.25 fixed before the assemblies were aligned. A pre-registered replication on two further genomes (NCYC 4145 and NCYC 4146, selected by a rule fixed before measurement) reproduces the gap at \textbf{+0.0785} and \textbf{+0.0810}, each genome's unresolved 95\% lower bound lying strictly above its own resolved fraction: \textbf{three genomes, the same +0.08}. The effect is a property of the species, not of one strain's assemblies. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in \textit{trans}; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are --- 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all --- which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. \textbf{0.5 remains excluded} by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why \texttt{DEFAULT\_P\_TRANS\_UNRESOLVED} remains 0.5 with the measurement shipped beside it rather than in its place. We are explicit about the grounds, because accuracy is not among them: against 0.3808 the assumed 0.5 is wrong by $+0.119$ and this strain's own resolved value by $-0.085$, so the measurement is if anything the closer of the two. The default is kept because of the \emph{direction} of the error. Higher \textit{trans} raises P(no wild-type copy) and so raises the chance of calling resistance; understating it misses resistance, the worse clinical error. The assemblies are themselves inferred, and the claim is that the two populations differ by about 0.08 wherever we can measure both --- not that any single constant is correct for an unmeasured genome.
 
 \begin{figure*}[t]
 \centering
@@ -598,11 +600,31 @@ designed to give.
 
 \textbf{Limitations.} Nothing here is validated experimentally. The premise
 has been tested directly by others, by exactly the allele-replacement
-experiment this work does not perform; \textbf{the instrument has not}, and
-every cited experimental series used the binary het/hom contrast the method
-claims to improve on. Treat the method as a hypothesis generator. The priors
-are fixed, not fitted. Denominators are small: the complete truth set
-evaluates 14 rows. The posterior is robust to caller choice; \textbf{the site set
+experiment this work does not perform, and every cited experimental series
+used the binary het/hom contrast the method claims to improve on. The
+\emph{phasing} instrument is no longer in that position: Section~3.3 scores it
+against haplotype assemblies built from long reads by a different assembler
+and finds 99.87\% agreement, so where the method reports a phase an orthogonal
+determination confirms it. What remains unvalidated experimentally is the
+clinical premise --- that the surviving copy governs the phenotype --- and
+treating the method as a hypothesis generator still follows from that.
+
+The \textit{trans} prior's weakest point is a population, not a value. The
+asymptote is measured on pairs the reads resolve and applied to pairs they
+cannot, and those populations differ: in every genome with assembly truth the
+unresolved fraction exceeds that genome's own resolved fraction. Crucially,
+assembly truth exists only for divergent isolates whose resolved fractions are
+themselves high (0.295 and 0.308 over the same window the unresolved fraction
+is measured on; 0.239 and 0.248 by the library's own adjacent-pair measure),
+while the 0.097 measured across the six
+calibration isolates has \textbf{no orthogonal truth for its unresolved
+population at all}. The population gap is therefore established in direction
+and replicated, and unmeasured in magnitude for the isolates the headline value
+comes from. Cross-cohort comparisons of the two numbers conflate the
+population effect with strain divergence and we do not make them.
+
+The priors are fixed, not fitted. Denominators are small: the complete truth
+set evaluates 14 rows. The posterior is robust to caller choice; \textbf{the site set
 is not} --- 17,295 sites, 23.0\% of one caller's biallelic SNV calls, are
 absent from the other's output, and 4,995 (8.0\%) the other way, so the
 robustness shown in Section 3.4 is a property of the measurement, not of the

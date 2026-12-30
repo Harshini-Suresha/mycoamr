@@ -8149,3 +8149,111 @@ by both haplotypes with 99,848 heterozygous sites, NCYC 4146 covers
 pairs within 600 bp are 0.3269 and 0.3432 --- reported here as the inputs they
 are, not as the endpoint, which is the resolved-versus-unresolved split and
 needs the short reads.
+
+### v1.51 — result
+
+*Plan SHA-256 immediately before this line was added:* `c9c50570604b8ac6f6944e2fe2f896b223ca70c83a204914c5b6039fcb96b73f`
+
+**Evaluable.** Two genomes qualify, both above every registered floor:
+NCYC 4145 covers 91.3% of the reference once by both haplotypes with 91,155
+unresolved pairs, NCYC 4146 covers 86.6% with 69,836. Floors were 60% and
+10,000.
+
+**Primary: MET, in both genomes.**
+
+| genome | resolved *p*(trans) | unresolved *p*(trans) | 95% Wilson CI | lower bound − resolved |
+|---|---|---|---|---|
+| NCYC 4145 | 0.3080 (n = 392,719) | **0.3897** (n = 91,155) | [0.3865, 0.3929] | **+0.0785** |
+| NCYC 4146 | 0.2949 (n = 299,627) | **0.3795** (n = 69,836) | [0.3759, 0.3831] | **+0.0810** |
+
+The conjunctive test is satisfied in every qualifying genome. **v1.50's
+population difference is a property of the species, not of NCYC 4144's
+assemblies.** Both populations are judged against the same truth source --- the
+two haplotype assemblies --- so this compares two populations of pairs, not two
+methods.
+
+**Scored with a new script, deliberately.** `examples/score_v150_assembly_phase.py`
+tests v1.50's question (does the unresolved fraction clear a fixed 0.25 bar?).
+Run on new genomes it answers that, and it answers it affirmatively here, but
+that is a replication of v1.50 and not what v1.51 registered. v1.51's primary
+is a *within-genome* comparison against that genome's own resolved fraction,
+with no external constant, so it cannot be met by a strain whose assemblies are
+merely noisy. `examples/score_v151_population_replication.py` implements the
+registered test; the read-side classifier is the shipped library's.
+
+#### An overstatement in v1.50 and in the paper, found by this endpoint
+
+The resolved fractions above are **0.295 and 0.308**, and the library's own
+`p_trans_adjacent` on the same reads is **0.2393 and 0.2483** --- not the 0.097
+the abstract quotes. These are wild oak isolates, and mycoamr's own CLI help
+states the range runs from 0.042 in laboratory-adjacent isolates to 0.272 in a
+divergent clinical one, so 0.24 sits where these strains are expected to sit.
+
+v1.50 compared its unresolved 0.3808 against **0.097**, a value measured on a
+different and laboratory-adjacent cohort, rather than against NCYC 4144's own
+resolved fraction --- which its scorer never recorded, the tally being absent
+from the output. The published "about 3.9 times" and "understate *trans*
+roughly fourfold" therefore **conflate the population effect with strain
+divergence**. On these genomes the within-strain gap is about 0.08, and the
+assumed 0.5 (off by 0.12 against an unresolved truth of 0.38) is roughly as
+wrong as the measured value (off by 0.13) rather than fourfold better.
+
+What survives, and what the paper should say: the population difference is
+real, replicated, and within-genome at +0.0785 and +0.0810; `0.5` remains
+excluded on the unresolved population; the resolved value is not a safe
+substitute for it. What does not survive is the multiplier.
+
+**Not registered, and reported as a diagnostic rather than a test:** NCYC 4144
+is being re-measured directly, because the claim at issue is arithmetic already
+in the abstract, not a new hypothesis. It is not admitted as a v1.51 genome and
+the bars above are met without it.
+
+**Secondary and tertiary** are not yet scored; they require the resistance-call
+output comparison and the verdict-flip count, which are separate computations
+from the phase populations measured here.
+
+### v1.51 — the NCYC 4144 diagnostic, resolved
+
+*Plan SHA-256 immediately before this line was added:* `7414c48ecbe83ccfce21d871fe090869003fee8462a6322f7034aee33847aaba`
+
+NCYC 4144 re-measured from ERR14839477 and its own two assemblies, scored by
+the same script as the two v1.51 genomes.
+
+**v1.50's unresolved measurement is confirmed, essentially exactly.** An
+independent reimplementation returns *p*(trans) = **0.3808**, 95% CI
+[0.3772, 0.3844], on 69,711 unresolved pairs; v1.50 reported 0.3808
+[0.3772, 0.3844] on 69,708. Three pairs differ out of ~70,000. The number in
+the paper is right.
+
+**The comparison attached to it is not.** NCYC 4144's own resolved fraction is
+**0.2959** (pooled over the same window) and **0.2357** by the library's
+adjacent-pair measure --- not 0.097. All three genomes agree closely:
+
+| genome | resolved *p*(trans) | adjacent | unresolved *p*(trans) | within-genome margin |
+|---|---|---|---|---|
+| NCYC 4144 | 0.2959 | 0.2357 | 0.3808 | **+0.0813** |
+| NCYC 4145 | 0.3080 | 0.2483 | 0.3897 | **+0.0785** |
+| NCYC 4146 | 0.2949 | 0.2393 | 0.3795 | **+0.0810** |
+
+The population effect is **+0.08, three times out of three**, strikingly
+consistent. The published "about 3.9 times" is 0.3808/0.097, which divides one
+strain's unresolved fraction by a different cohort's resolved fraction. The
+within-strain ratio is **1.29**.
+
+**The stated rationale for `DEFAULT_P_TRANS_UNRESOLVED = 0.5` does not survive
+in the form it is written.** The paper argues that promoting the measured value
+would understate *trans* roughly fourfold. Against NCYC 4144's unresolved truth
+of 0.3808: the assumed 0.5 is wrong by **+0.1192**, and the strain's own
+resolved value 0.2959 is wrong by **−0.0849**. The strain's own measurement is
+the *closer* of the two. Fourfold applies only to promoting 0.097, a value
+measured on other isolates.
+
+**Keeping 0.5 remains right, for a reason the paper does not currently give.**
+Higher *p*(trans) raises P(no wild-type copy) and so raises the chance of
+calling resistance; understating it misses resistance, which is the worse
+clinical error. 0.5 errs in the safer direction, and the resolved population is
+demonstrably not the unresolved one. That is a judgement about **direction**,
+not a claim of superior accuracy, and it should be written as such.
+
+This diagnostic is descriptive. It introduced no bar, changed none of v1.51's
+registered criteria, and the primary above is met without it.

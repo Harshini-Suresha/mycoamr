@@ -1,0 +1,71 @@
+{
+  "endpoint": "v1.51",
+  "criteria": {
+    "min_pairs": 10000,
+    "min_coverage": 0.6,
+    "min_genomes": 2,
+    "primary": "per-genome unresolved 95% Wilson lower bound strictly above that genome's resolved fraction, in every qualifying genome (conjunctive)"
+  },
+  "genomes": [
+    {
+      "genome": "NCYC4145",
+      "fraction_covered": 0.9127956923448325,
+      "bases_covered_once_by_both": 13037156,
+      "pair_states": {
+        "assembly_unresolved": 154906,
+        "both_resolved": 392719,
+        "reads_insufficient": 88208,
+        "reads_ambiguous": 2947
+      },
+      "resolved": {
+        "n": 392719,
+        "trans": 120959,
+        "p_trans": 0.3080039417496989
+      },
+      "unresolved": {
+        "n": 91155,
+        "trans": 35524,
+        "p_trans": 0.38970983489660466,
+        "ci95": [
+          0.38654859135446723,
+          0.39288037409653725
+        ]
+      },
+      "evaluable": true,
+      "primary_met": true,
+      "margin": 0.07854464960476831
+    },
+    {
+      "genome": "NCYC4146",
+      "fraction_covered": 0.8664992936192725,
+      "bases_covered_once_by_both": 12375920,
+      "pair_states": {
+        "assembly_unresolved": 129964,
+        "both_resolved": 299627,
+        "reads_insufficient": 67828,
+        "reads_ambiguous": 2008
+      },
+      "resolved": {
+        "n": 299627,
+        "trans": 88365,
+        "p_trans": 0.29491667973847485
+      },
+      "unresolved": {
+        "n": 69836,
+        "trans": 26501,
+        "p_trans": 0.3794747694598774,
+        "ci95": [
+          0.37588244451597336,
+          0.38308035358980014
+        ]
+      },
+      "evaluable": true,
+      "primary_met": true,
+      "margin": 0.0809657647774985
+    }
+  ],
+  "n_evaluable": 2,
+  "evaluable": true,
+  "primary_met": true,
+  "verdict": "primary met"
+}
