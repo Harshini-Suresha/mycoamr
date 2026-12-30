@@ -2,20 +2,26 @@ r"""Manuscript figures in Bioinformatics house style.
 
     python examples/make_bioinformatics_figures.py [--outdir manuscript/figures]
 
-House conventions, read from two Genome Analysis papers in Volume 42 Issue 12
-(see ``docs/bioinformatics_house_style.md``):
+House conventions. The style followed here is **scPriorDiff (btag865)**,
+read from the published PDF rather than from a landing page, at the user's
+instruction to follow that paper exactly. Earlier conventions in this file
+were averaged over several papers in Volume 42 Issue 12
+(see ``docs/bioinformatics_house_style.md``); where the two disagree, btag865
+wins and the disagreement is noted at the point of the change.
 
 - Figure 1 is a pipeline overview schematic.
-- Panels are labelled **lowercase** ``(a)``, ``(b)``, ``(c)``, set bold at the
-  top-left of each panel, followed by a short descriptive title. Case varies
-  in the journal and is not enforced: of the figures actually looked at,
-  REMAG (btag901) Fig. 2 and HARP-RPA (btag859) Fig. 1 are lowercase while
-  scPriorDiff (btag865) Fig. 3 is uppercase. Lowercase is the majority of
-  what was seen rendered, so it is what is used, consistently.
-- Axes are **boxed** and carry faint horizontal gridlines. The two-spine
-  minimal style this file used first is not what the journal prints:
-  pdb_cpp (btag872) Fig. 1, scPriorDiff Fig. 3 and the panels of HARP-RPA
-  Fig. 1 all frame their axes.
+- Panels are labelled **bold uppercase** ``A``, ``B``, ``C``, bare, at the
+  top-left of each panel, with a short descriptive title centred above it.
+  Captions write the same labels parenthesised, ``(A)``, ``(B)``, which is
+  the split scPriorDiff itself uses. Case varies across the journal --
+  REMAG (btag901) Fig. 2 and HARP-RPA (btag859) Fig. 1 are lowercase -- and
+  an earlier version of this file followed that majority. We now follow one
+  named paper exactly instead of averaging over several.
+- Axes are **boxed on all four sides and carry no gridlines**, read from
+  scPriorDiff's Figures 3 and 5 in the published PDF. This file has now held
+  all three positions -- two-spine bare, two-spine with gridlines, boxed
+  without -- so the reason is recorded rather than the preference: we follow
+  btag865 exactly, on instruction.
 - Values that a reader needs are labelled **on the plot** -- the diagonal, the
   marker encoding, the medians -- rather than left to the caption.
 - Captions carry a short declarative title sentence, then the detail.
@@ -64,18 +70,20 @@ plt.rcParams.update({
     "xtick.labelsize": 6.5,
     "ytick.labelsize": 6.5,
     "legend.fontsize": 6.5,
-    # Spines are a judgement call, not a rule, and an earlier version of
-    # this file stated the opposite. Of the published results figures
-    # actually looked at, three are boxed (pdb_cpp btag872 Fig. 1,
-    # scPriorDiff btag865 Fig. 3, CLASP btag875 Fig. 2) and one is two-spine
-    # with faint gridlines (ProReT btag866 Fig. 5). Boxed is the majority,
-    # but the three boxed figures are dense many-panel benchmark grids where
-    # a frame separates panels, while ProReT is three clean statistical
-    # panels across the full width -- structurally what ours are. We match
-    # the analogue rather than the majority, and say so here so the choice
-    # can be reversed on purpose rather than by drift.
-    "axes.spines.top": False,
-    "axes.spines.right": False,
+    # Boxed, with no gridlines. This reverses an earlier choice in this file,
+    # on instruction: scPriorDiff (btag865) is to be followed exactly, and
+    # its Figures 3 and 5 were read from the published PDF at 110 dpi. Every
+    # panel in both -- scatter, dot plot, horizontal bar -- is framed on all
+    # four sides and carries no gridline of either orientation.
+    #
+    # The reasoning it replaces was not wrong, only outvoted: ProReT
+    # (btag866) Fig. 5 is two-spine with faint gridlines and is the closer
+    # structural analogue, three clean statistical panels across the full
+    # width. The convention is genuinely mixed in the journal. We now match
+    # one named paper consistently rather than average over several, which
+    # is the more defensible of the two positions and the one asked for.
+    "axes.spines.top": True,
+    "axes.spines.right": True,
     "axes.edgecolor": "#b7b7b7",
     "axes.linewidth": 0.8,
     "axes.axisbelow": True,
@@ -111,14 +119,12 @@ PANEL_PAD = 0.012
 
 
 def grid_y(axes) -> None:
-    """Faint horizontal gridlines behind the data.
-
-    pdb_cpp (btag872) Fig. 1 draws them and scPriorDiff (btag865) Fig. 3 does
-    not, so the convention is genuinely mixed. They go only on the data
-    panels, never on the schematic glyph axes.
-    """
-    for ax in axes:
-        ax.grid(axis="y", zorder=0)
+    """No gridlines: scPriorDiff draws none, and this file follows it."""
+    # Deliberately a no-op. scPriorDiff draws no gridlines in Fig. 3 or
+    # Fig. 5, and this file now follows that paper. Kept as a function so
+    # the call sites still read as a decision rather than an omission, and
+    # so restoring them is one line here instead of a dozen there.
+    return None
 
 
 def panel_title(ax):
@@ -247,7 +253,12 @@ def label_panels(fig, axes, letters: str, titles=None,
         # The letter sits alone at the far left and the title is centred
         # above the panel, which is how the published figures set them;
         # running them together as "(a)  reliability" was ours, not theirs.
-        ax.set_title(f"({letter})", loc="left", fontsize=8.0,
+        #
+        # Bold UPPERCASE with no parentheses, as scPriorDiff sets it: its
+        # Fig. 3 reads "A"/"B" and its Fig. 5 "A".."E", bare, at the panel's
+        # top-left. The caption still writes them "(A)", "(B)", which is
+        # also what that paper does -- the two differ on purpose.
+        ax.set_title(letter.upper(), loc="left", fontsize=8.5,
                      fontweight="bold", color=INK, pad=pad)
         if title:
             ax.set_title(title, loc="center", fontsize=7.5, color=INK,

@@ -356,6 +356,20 @@ gap to the assumption (0.693 against 0.305) and the near-absence of a gap
 between the fitted constant and the saturating form (0.3056 against 0.3046).}
 \label{fig:phase}
 \end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig4_disagreement.pdf}
+\caption{Hard genotype calls and the posterior disagree at a consistent rate
+across 73 isolates. (A) Distribution of the per-isolate rate at which the
+caller's hard genotype disagrees with the read-count posterior's maximum
+\textit{a posteriori} state, over 8\,918\,330 measured sites; median 0.0379,
+with a single isolate at 0.1246 retained rather than trimmed. (B) The same rate
+against the number of sites measured per isolate, showing no systematic
+dependence on depth of ascertainment; the two clusters correspond to sequencing
+batches.}
+\label{fig:disagreement}
+\end{figure}
+
 \subsection{Where independent callers disagree, the posterior does not}
 
 Hard genotype calls from bcftools \citep{li2011samtools} and DeepVariant \citep{poplin2018deepvariant} --- one classical, one deep

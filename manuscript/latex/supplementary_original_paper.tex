@@ -261,6 +261,19 @@ claim that it can.
 \section{Loss-of-heterozygosity atlas: location, telomere analysis and held-out replication}
 \label{sec:s6}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig5_loh.pdf}
+\caption{Loss of heterozygosity is spatially concentrated, and the result does
+not depend on window size. (A) Observed polymorphic windows across 42 studies
+against the mean of a GC- and mappability-matched permutation null (10\,000
+permutations), at 10, 20 and 50\,kb. (B) The ratio of observed to null at each
+scale, with the permutation \textit{P}-value; the concentration holds at every
+scale tested.}
+\label{fig:loh}
+\end{figure}
+
+
 The body reports the concentration result and its headline counts; the detail
 of the nulls, the repeat-aware control and the feature-coincidence analysis is
 given here in full.
@@ -659,6 +672,24 @@ capability is unreachable: a user can set ploidy to 2 and relax the filter.
 
 \section{Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts}
 \label{sec:s13}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_calibration.pdf}
+\caption{Calibration of the genotype posterior and of the
+loss-of-heterozygosity model. (A) Reliability of the zygosity posterior on
+synthetic data: observed accuracy against mean predicted confidence, point area
+proportional to bin count, with 95\% Wilson intervals. Most probability mass
+falls in the highest-confidence bin; the sparse mid-confidence bins carry wide
+intervals and little weight. (B) Expected calibration error against sequencing
+depth, falling from 0.024 at depth 10 to 0.001--0.003 above depth 60.
+(C) Simulation-based calibration of the loss-of-heterozygosity hidden Markov
+model: randomized probability integral transform over 36\,000 windows in 200
+replicates, binned into deciles, against the uniform expectation. Uniformity
+cannot be rejected ($\chi^2$ = 13.6, 9 d.f., \textit{P} = 0.1361).}
+\label{fig:calibration}
+\end{figure*}
+
 
 On synthetic data at depths from 10 to 200 the zygosity posterior tracks the
 calibration diagonal, with expected calibration error falling from 0.024 at
