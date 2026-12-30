@@ -7196,3 +7196,98 @@ national-survey frame has almost no MIC spread (45 of 52 at 0.5-2 mg/L, three
 resistant) while the frames that do have spread are selected for resistance.
 Adding more isolates of either kind cannot fix that, as this run demonstrates
 rather than assumes.
+
+## v1.47 — Is the trans asymptote identified at all?
+
+*Plan SHA-256 immediately before this line was added:* `ad43815ce0c42534dc835432187ea0e8920a3bf7d9b8a00cdd1b969d45b43d42`
+
+Registered 2026-12-30, before any free-asymptote fit has been run. The support
+was inspected first -- pair counts per het-site step, **not** their cis/trans
+split -- to establish that the question is answerable; no trans fraction
+entered this registration.
+
+### The defect this addresses
+
+Section 3.3 reports a "long-range asymptote" of 0.097 in *C. albicans* and
+v1.41 reports 0.1908 in *C. tropicalis*, each taken from the **flat** model's
+fitted constant. Re-reading our own model set shows this cannot bear the
+weight placed on it:
+
+- `fit_trans_switch_models` compares four models. The flat model fits one
+  constant. The step, bp and both models **hold the asymptote at 0.5 by
+  construction** -- the code says so: "The per-step and per-bp models hold the
+  asymptote at 0.5 (independence)", and `trans_probability_model` defaults
+  `asymptote = 0.5` with the fit never overriding it.
+- **No model in the set has a free asymptote.** The comparison on offer is
+  therefore "flat at a fitted level" against "rising towards 0.5", and nothing
+  asks what the rise tends to.
+- `best_model` is **not** flat in 14 of the 15 isolates measured so far -- it
+  is `both` in 11 and `step` in 3 -- at ΔAIC of 119 to 2,461 against flat.
+  Those are not marginal preferences.
+
+So the data say, decisively, that P(trans) rises with separation within the
+measured range, and the flat constant we have been calling the asymptote is
+the worse description almost everywhere. The asymptote is not refuted by our
+measurement; **it has never been estimated.** A reviewer reading
+`best_model` in any committed artefact can see this.
+
+### What is fitted here
+
+The two-parameter model with the asymptote free:
+
+    P(trans | k steps) = a * (1 - (1 - 2q)^k),    0 < a <= 1, 0 <= q < 0.5
+
+fitted by maximum binomial likelihood jointly in (a, q) on the committed
+per-bin records in `measurement.genomewide`, which carry distance, steps, cis
+and trans for every bin. All **15** isolates already measured: the twelve
+*C. tropicalis* of v1.41 and the three *C. albicans* of v1.42. Confidence
+intervals for `a` by profile likelihood at the 95% level
+(2*Delta-loglik <= 3.841), pooled by summing counts across isolates within a
+species as v1.41 and v1.42 pool.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless the joint fit converges for at least **13 of 15**
+isolates.
+
+1. **Primary.** The pooled 95% profile-likelihood interval for `a` **excludes
+   0.5**, in each species separately. This is the refutation Section 3.3
+   currently asserts and does not possess: a fit that is *allowed* to return
+   0.5 and does not.
+2. **Secondary.** That interval's **width is at most 0.20**, which is what
+   would license quoting a value rather than only a bound. A wider interval
+   means the asymptote is bounded but not measured, and Section 3.3 must say
+   so.
+3. **Tertiary.** The free-asymptote model beats all four existing models by
+   AIC in at least **13 of 15** isolates. If it does not, the extra parameter
+   is not earning its place and the flat value should be reported as what it
+   is -- a near-range trans fraction -- with no asymptote claim at all.
+
+### The limit, registered in advance
+
+Even a tight interval here is **model-dependent extrapolation**. The data
+reach 8 het-site steps and 600 bp; 99.9% of resolved pairs sit within 400 bp.
+Nothing in this measurement observes behaviour beyond that, so `a` is whatever
+the geometric switch form implies if that form holds all the way out. It is
+not an observed long-range frequency, and the manuscript will say that
+wherever the number appears.
+
+### What each outcome rewrites
+
+- **Primary and secondary met.** Section 3.3 can keep a quantitative asymptote
+  claim, restated as a model-based estimate with its interval, and the
+  comparison against 0.5 becomes a real test rather than a comparison against
+  a convention. The reported value changes from the flat constant to `a`.
+- **Primary met, secondary failed.** The honest claim becomes "the asymptote
+  is below 0.5 but is not pinned by these data". Section 3.3 loses its point
+  estimate and keeps a bound. The abstract's "5.2-fold below" goes.
+- **Primary failed.** 0.5 is inside the interval and Section 3.3's central
+  claim does not survive. We would report the near-range trans fraction as the
+  measured quantity -- which it is, and which remains useful, since the
+  buffering calculation applies it to same-gene partner pairs that are close
+  -- and withdraw the asymptote claim entirely.
+
+The near-range result is unaffected in every branch: the leave-one-out
+comparisons in Section 3.3, v1.41 and v1.42 scored the measured constant
+against 0.5 on held-out *close* pairs, and that comparison stands whatever `a`
+turns out to be.
