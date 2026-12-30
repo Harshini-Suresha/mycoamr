@@ -1,0 +1,13 @@
+{
+ "id": "harshinisuresha/mycoamr-v141-trans-3",
+ "title": "mycoamr v141 trans 3",
+ "code_file": "v141_trans.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
