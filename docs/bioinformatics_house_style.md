@@ -136,3 +136,68 @@ abstract must cite the new version DOI, not the concept DOI and not v0.1.0.
 Two gaps, one small and one blocking: a runtime subsection is cheap to add and
 is expected house style; the Zenodo archive of v1.0.0 is mandatory and must
 happen before submission.
+
+## 8. Figures
+
+This section did not exist until 2026-12-30, which matters: the figure
+generator's docstring claimed its conventions were "read from two Genome
+Analysis papers", but there was nothing here to read them from. At least one
+of those claimed conventions was wrong.
+
+### What was verified
+
+From the captions of **ABAQS** (btag832), read as text:
+
+- **Panel labels are uppercase in parentheses**: the captions read "(A–D)",
+  "(E and F)", "(G)", and the body cites "Fig. 2A–D". The generator had been
+  emitting lowercase `(a)`. Corrected to uppercase.
+- **Captions open with a short declarative title sentence**, then the detail:
+  "Overview of ABAQS and datasets." / "Benchmarking PLD score." Ours already
+  do this.
+- **Captions are long** by general journal standards, roughly 75–170 words.
+- **Four main figures** in each of the two papers; ours has five.
+- **Colour carries categories or quality tiers**, not decoration.
+
+### What could not be verified, and why
+
+Fonts, font sizes, spines, gridlines, tick direction, the palette, legend
+placement and whether figures run single- or double-column **could not be
+observed**. The rendered figures were never seen: academic.oup.com answered
+automated requests with a Cloudflare bot check, and **bot detection is not
+something to work around**, so that route was abandoned rather than defeated.
+The open-access copy in PMC (PMC13895446) was located but its PDF and
+full-text endpoints returned download interstitials rather than the file.
+
+Nothing in this section is inferred from those unseen figures. Where a
+convention could not be read, ours stands on its own reasoning, and this
+paragraph is here so that no future reader mistakes the one for the other.
+
+### What was measured locally instead
+
+Figure widths come from the template itself, not from the guidelines: compiling
+the real `oup-authoring-template` documentclass and reading back
+`\the\columnwidth` and `\the\textwidth` gives **244.6937 pt** and
+**506.45905 pt**, which at TeX's 72.27 pt to the inch are **3.386 in** and
+**7.008 in**.
+
+This is not pedantry. The figures had been built at 7.1 in and 3.35 in, so
+`\includegraphics[width=\textwidth]` rescaled each one by about 1.3%, and a
+rescaled figure's 9 pt text does not arrive at 9 pt. Figures built at different
+widths and then rescaled by different factors will not match each other on the
+page however carefully their styles are matched in code.
+
+### Defects this found in the committed figures
+
+- **Panel letters printed on top of y-axis labels** in both single-column
+  figures: "(a)" over "polymorphic windows" in Fig. 5 and "(b)" over
+  "disagreement rate" in Fig. 4. The cause was a panel-label offset expressed
+  as a fraction of each panel's own width and hand-tuned per call site, so the
+  same number meant a different distance in every figure.
+- **A clipped axis label**: Fig. 4's 45-character x-axis label ran off the
+  right edge of a 3.386-inch column and reached the page as
+  "...disagreement r".
+
+Both are now guarded rather than fixed by eye. `check_no_overlap` asserts no
+panel letter intersects a y-axis label, and `check_png_margins` reads the
+saved PNG and fails if any ink touches its border, which is what clipping
+looks like in the file that actually ships.

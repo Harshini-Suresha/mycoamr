@@ -201,7 +201,7 @@ calibration under its own generative model: 200 replicates, 36,000 windows,
 with the randomised probability integral transform binned into deciles. A
 correctly implemented sampler returns a uniform histogram, and uniformity
 cannot be rejected (chi-squared 13.6, 9 d.f., *P* = 0.1361), with calibration
-error 0.0021 over the same deciles (Fig. 2c). This calibrates the posteriors
+error 0.0021 over the same deciles (Fig. 2C). This calibrates the posteriors
 under the model family they assume and does not validate the emission
 distribution against real caller output.
 

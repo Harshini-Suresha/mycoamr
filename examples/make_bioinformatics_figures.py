@@ -1,4 +1,4 @@
-"""Manuscript figures in Bioinformatics house style.
+r"""Manuscript figures in Bioinformatics house style.
 
     python examples/make_bioinformatics_figures.py [--outdir manuscript/figures]
 
@@ -6,10 +6,23 @@ House conventions, read from two Genome Analysis papers in Volume 42 Issue 12
 (see ``docs/bioinformatics_house_style.md``):
 
 - Figure 1 is a pipeline overview schematic.
-- Panels are labelled lowercase ``(a)``, ``(b)``, ``(c)``, set bold at the
-  top-left of each panel, not as a title prefix.
+- Panels are labelled **uppercase** ``(A)``, ``(B)``, ``(C)``, set bold above
+  the top-left of each panel, not as a title prefix. An earlier version of
+  this file claimed lowercase was read from the published papers. It was not:
+  the house-style notes carry no figure section, and the one paper whose
+  captions could actually be read (ABAQS, btag832) labels its panels "(A-D)"
+  and is cited in text as "Fig. 2A-D". The convention is corrected here to
+  what was verified.
 - Captions carry a short declarative title sentence, then the detail.
 - Named competitors appear explicitly.
+
+Figure widths are the template's own, measured by compiling the real
+documentclass and reading back ``\the\columnwidth`` and ``\the\textwidth``
+rather than guessing: 244.6937 pt and 506.45905 pt, which at TeX's 72.27 pt to
+the inch are 3.386 in and 7.008 in. Building at any other width makes
+``width=\textwidth`` rescale the figure, and a rescaled figure's 9 pt text no
+longer arrives at 9 pt -- which is the real reason figures built at different
+widths do not look like each other on the page.
 
 Writes ``fig1_workflow`` .. ``fig5_loh`` as PNG (350 dpi) and PDF.
 """
@@ -40,6 +53,11 @@ plt.rcParams.update({
     "figure.dpi": 110,
 })
 
+#: The template's own widths, in inches. See the module docstring: these were
+#: measured from the compiled documentclass, not taken from the guidelines.
+COL_W = 244.6937 / 72.27
+FULL_W = 506.45905 / 72.27
+
 INK = "#1b1b1b"
 ACCENT = "#1f4e79"
 WARN = "#9c2f2f"
@@ -53,16 +71,90 @@ MUTED = "#8a8a8a"
 PDF_METADATA = {"CreationDate": None}
 
 
-def panel(ax, letter: str, dx: float = -0.085, dy: float = 1.06) -> None:
-    """House panel label: bold lowercase in parentheses, top-left, outside."""
-    ax.text(dx, dy, f"({letter})", transform=ax.transAxes,
-            fontsize=10, fontweight="bold", va="top", ha="left", color=INK)
+#: Gap between the top of an axes and its panel letter, in figure fractions.
+PANEL_PAD = 0.012
+
+
+def label_panels(fig, axes, letters: str) -> None:
+    """Place bold ``(A)``, ``(B)`` ... above the top-left of each axes.
+
+    Two earlier attempts got this wrong, so it is worth saying what works.
+    The original placed the letter at a fixed negative offset in *axes*
+    coordinates, hand-tuned per call site; because that offset is a fraction
+    of each panel's own width, the same number meant different distances in a
+    7-inch two-panel figure and a 3.4-inch stacked one, and in both
+    single-column figures the letter was printed on top of the y-axis label.
+    The second attempt measured each axes' tight bounding box and placed the
+    letter just above it, which still collided.
+
+    This uses a left-aligned axes title, which matplotlib lays out above the
+    axes as part of the normal layout pass, so it cannot overlap the y-axis
+    label whatever that label says. ``check_no_overlap`` below verifies it
+    rather than trusting it.
+    """
+    for ax, letter in zip(axes, letters, strict=True):
+        ax.set_title(f"({letter})", loc="left", fontsize=10,
+                     fontweight="bold", color=INK, pad=6.0)
+
+
+def check_png_margins(path) -> None:
+    """Fail if ink touches the edge of the saved PNG, i.e. something was cut.
+
+    Figure 4's x-axis label was 45 characters at 9 pt in a 3.386-inch column
+    and reached the reader as "...disagreement r", clipped at the right edge
+    of the committed PNG and PDF.
+
+    An earlier version of this guard tested whether an artist fell outside the
+    figure canvas. That was the wrong model and it raised on a figure that was
+    fine: ``bbox_inches="tight"`` expands the saved image to include artists
+    that sit outside the canvas, so being outside it is normal and is not the
+    same as being cut. This instead reads the file that will actually ship and
+    asks whether any ink touches its border, which is what clipping looks like.
+    """
+    from PIL import Image
+
+    im = Image.open(path).convert("L")
+    w, h = im.size
+    px = im.load()
+    edges = (
+        [(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)]
+        + [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)]
+    )
+    ink = [(x, y) for x, y in edges if px[x, y] < 250]
+    if ink:
+        raise AssertionError(
+            f"{Path(path).name}: {len(ink)} non-white pixels on the "
+            f"border, so something is clipped (first at {ink[0]})")
+
+
+def check_no_overlap(fig) -> None:
+    """Fail loudly if a panel letter overlaps the y-axis label beneath it.
+
+    Two committed figures shipped with the letter printed over the label, and
+    nothing caught it because nobody looked at the corner of a PNG. This makes
+    the geometry an assertion instead of an assumption.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        title = ax.title
+        label = ax.yaxis.label
+        if not title.get_text() or not label.get_text():
+            continue
+        a = title.get_window_extent(renderer)
+        b = label.get_window_extent(renderer)
+        overlap = (a.x0 < b.x1 and b.x0 < a.x1
+                   and a.y0 < b.y1 and b.y0 < a.y1)
+        if overlap:
+            raise AssertionError(
+                f"panel letter {title.get_text()!r} overlaps y-axis label "
+                f"{label.get_text()!r}: letter {a.bounds}, label {b.bounds}")
 
 
 # ---------------------------------------------------------------- Figure 1
 def figure1_workflow(outdir: Path) -> None:
     """Pipeline overview, the house opener."""
-    fig, ax = plt.subplots(figsize=(7.1, 2.5))
+    fig, ax = plt.subplots(figsize=(FULL_W, 2.35))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 40)
     ax.axis("off")
@@ -104,8 +196,11 @@ def figure1_workflow(outdir: Path) -> None:
                                     connectionstyle="arc3,rad=0.10"))
 
     fig.tight_layout()
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig1_workflow.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
+    check_png_margins(outdir / "fig1_workflow.png")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig1_workflow.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig1_workflow")
@@ -124,7 +219,7 @@ def figure3_phase(outdir: Path, val: Path) -> None:
         t = sum(counts[i][str(s)][1] for i in counts if str(s) in counts[i])
         obs.append(t / (c + t) if (c + t) else math.nan)
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.8),
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.6),
                              gridspec_kw={"width_ratios": [3, 2]})
 
     ax = axes[0]
@@ -141,7 +236,6 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     ax.set_ylabel("P(trans)")
     ax.set_ylim(0, 0.56)
     ax.legend(frameon=False, loc="upper left", handlelength=1.7)
-    panel(ax, "a")
 
     ax = axes[1]
     pooled = held["pooled_negll_per_pair"]
@@ -153,11 +247,14 @@ def figure3_phase(outdir: Path, val: Path) -> None:
                 ha="center", fontsize=7.4, color=INK)
     ax.set_ylabel("held-out negative log-likelihood\nper pair (lower better)")
     ax.set_ylim(0, 0.80)
-    panel(ax, "b", dx=-0.13)
 
     fig.tight_layout()
+    label_panels(fig, axes.ravel(), "AB")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig3_phase.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
+    check_png_margins(outdir / "fig3_phase.png")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig3_phase.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig3_phase")
@@ -170,7 +267,7 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     rows = scaled["per_isolate"]
 
     # Single-column float: panels stack, so each keeps the full column width.
-    fig, axes = plt.subplots(2, 1, figsize=(3.35, 3.35))
+    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.0))
 
     ax = axes[0]
     rates = sorted(r["gt_vs_map_disagreements"] / r["n_measured"]
@@ -178,11 +275,10 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.hist(rates, bins=18, color=ACCENT, edgecolor="white", linewidth=0.6)
     med = rates[len(rates) // 2]
     ax.axvline(med, color=WARN, lw=1.4, ls="--", label=f"median {med:.4f}")
-    ax.set_xlabel("per-isolate GT vs posterior-MAP disagreement rate")
+    ax.set_xlabel("per-isolate GT vs posterior-MAP\ndisagreement rate")
     ax.set_ylabel("isolates")
     ax.legend(frameon=False, loc="upper right")
     # Narrow stacked panels: the default offset puts the letter on the ticks.
-    panel(ax, "a", dx=-0.2, dy=1.12)
 
     ax = axes[1]
     # Thousands: six-digit ticks do not fit a single column.
@@ -195,11 +291,14 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     ax.set_xlabel("measured sites per isolate (thousands)")
     ax.set_ylabel("disagreement rate")
     ax.legend(frameon=False, loc="upper right")
-    panel(ax, "b", dx=-0.2, dy=1.12)
 
     fig.tight_layout()
+    label_panels(fig, axes.ravel(), "AB")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig4_disagreement.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
+    check_png_margins(outdir / "fig4_disagreement.png")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig4_disagreement.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig4_disagreement")
@@ -213,7 +312,7 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     sbc = json.loads((val / "hmm_sbc.json").read_text())
     ws = cal["synthetic"]["well_specified"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.5))
+    fig, axes = plt.subplots(1, 3, figsize=(FULL_W, 2.35))
 
     ax = axes[0]
     rel = [b for b in ws["reliability_beta_binomial"] if b["n"] >= 3]
@@ -242,7 +341,6 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.set_ylabel("observed accuracy")
     ax.set_xlim(0.45, 1.02)
     ax.set_ylim(0, 1.05)
-    panel(ax, "a")
 
     ax = axes[1]
     depths = [d for d in ("10", "30", "60", "100", "200") if d in ws]
@@ -254,7 +352,6 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.set_xticks([10, 30, 60, 100, 200])
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     ax.set_ylim(0, max(eces) * 1.25)
-    panel(ax, "b")
 
     ax = axes[2]
     bins = sbc["pit_histogram_10_bins"]
@@ -268,11 +365,14 @@ def figure2_calibration(outdir: Path, val: Path) -> None:
     ax.set_xticks([0.5, 5, 9.5])
     ax.set_xticklabels(["0", "0.5", "1"])
     ax.legend(frameon=False, loc="upper center", fontsize=7)
-    panel(ax, "c")
 
     fig.tight_layout()
+    label_panels(fig, axes.ravel(), "ABC")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig2_calibration.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
+    check_png_margins(outdir / "fig2_calibration.png")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig2_calibration.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig2_calibration")
@@ -285,7 +385,7 @@ def figure5_loh(outdir: Path, val: Path) -> None:
         (val / "window_sensitivity" / "window_size_sensitivity.json").read_text()
     )
     # Single-column float: panels stack, so each keeps the full column width.
-    fig, axes = plt.subplots(2, 1, figsize=(3.35, 3.35))
+    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.0))
 
     # The 10 kb scale is the native one; its primary lives in the artifact the
     # sensitivity record names, and is read from there rather than restated.
@@ -316,7 +416,6 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_xlabel("window size")
     ax.legend(frameon=False, loc="upper right", fontsize=7.5)
     # Narrow stacked panels: the default offset puts the letter on the ticks.
-    panel(ax, "a", dx=-0.2, dy=1.12)
 
     ax = axes[1]
     folds = [o / n for o, n in zip(obs, nulls, strict=True)]
@@ -335,11 +434,14 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     ax.set_ylabel("observed / null (fold)")
     ax.set_xlabel("window size")
     ax.set_ylim(0, 1.25)
-    panel(ax, "b", dx=-0.2, dy=1.12)
 
     fig.tight_layout()
+    label_panels(fig, axes.ravel(), "AB")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig5_loh.png", dpi=350, bbox_inches="tight",
                 facecolor="white")
+    check_png_margins(outdir / "fig5_loh.png")
+    check_no_overlap(fig)
     fig.savefig(outdir / "fig5_loh.pdf", bbox_inches="tight", metadata=PDF_METADATA)
     plt.close(fig)
     print("  fig5_loh")
