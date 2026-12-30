@@ -277,6 +277,20 @@ cut: the validation programme has to be distributed into Algorithm and
 Implementation, or carried in supplementary with the main text reporting
 outcomes.
 
+**Amended 30 December 2026: no published paper in the target issue follows
+that sequence.** The quotation above is verbatim from OUP's instructions and
+stands as written. It was then checked against practice: nine open-access
+papers from *Bioinformatics* 42(12), parsed from PMC full-text XML, and not
+one uses "System and methods / Algorithm / Implementation". Eight run
+Introduction / Materials and methods / Results / Discussion. The ninth,
+pdb_cpp (btag872) --- a library paper, and the closest analogue to this one
+--- runs Introduction / Implementation and features / Performance benchmarks
+/ Conclusion. Every one of them carries the Results-equivalent section the
+template omits. The restructure this entry calls for is therefore not
+required, and the draft's present sequence matches the majority of the issue
+it is aimed at. Evidence, counts and full heading trees:
+`docs/reference_paper_sections.md`.
+
 **The abstract is 150 words, structured**, against the 1,000-word structured
 abstract in the current draft and the 299-word one written for PLOS. "A maximum
 of 150 words is recommended."
