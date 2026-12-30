@@ -447,6 +447,110 @@ def figure5_loh(outdir: Path, val: Path) -> None:
     print("  fig5_loh")
 
 
+# ---------------------------------------------------------------- Figure 6
+def figure6_architecture(outdir: Path) -> None:
+    """Software architecture: the package's modules and what flows between.
+
+    Drawn in the idiom of the workflow schematics this journal publishes, as
+    observed in a rendered figure rather than assumed: numbered stages with a
+    small sentence-case description above each, pale filled boxes for
+    components, thin arrows for flow, no heavy borders, and the whole thing
+    laid out across the full text width in two rows.
+
+    The module names are the real ones under ``src/mycoamr``; nothing here is
+    an idealised architecture that the code does not have.
+    """
+    fig, ax = plt.subplots(figsize=(FULL_W, 3.05))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 46)
+    ax.axis("off")
+
+    def stage(x, y, label):
+        ax.text(x, y, label, fontsize=6.4, color=MUTED, va="bottom",
+                ha="left", linespacing=1.3)
+
+    def box(x, y, w, h, title, body, *, face="#eef3f8", edge=ACCENT, lw=0.9):
+        ax.add_patch(mpatches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.0",
+            facecolor=face, edgecolor=edge, linewidth=lw))
+        ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top",
+                fontsize=6.6, fontweight="bold", color=edge)
+        ax.text(x + w / 2, y + h - 4.2, body, ha="center", va="top",
+                fontsize=6.0, color=INK, linespacing=1.3)
+
+    def arrow(x1, y1, x2, y2, rad=0.0):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9,
+                                    connectionstyle=f"arc3,rad={rad}"))
+
+    # --- top row: evidence in, variants resolved, resistance matched
+    stage(1, 41.5, "(1) evidence in")
+    box(1, 27, 20, 13, "inputs",
+        "VCF with AD\nBAM (optional)\ncoverage BED\ndeclared ploidy",
+        face="#f7f7f7", edge=MUTED)
+
+    stage(26, 41.5, "(2) parse and place variants")
+    box(26, 27, 20, 13, "variants/",
+        "vcf  ·  consequence\ncoverage", face="#eef3f8")
+
+    stage(51, 41.5, "(3) match to catalogued resistance")
+    box(51, 27, 22, 13, "databases/  ·  annotate/",
+        "fungamr  ·  cgd\nnotation  ·  match\npanels/", face="#eef3f8")
+
+    box(78, 27, 21, 13, "signed confidence",
+        "resistance vs\nsensitivity, per\nsubstitution",
+        face="#f7f7f7", edge=MUTED)
+
+    arrow(21.5, 33.5, 25.5, 33.5)
+    arrow(46.5, 33.5, 50.5, 33.5)
+    arrow(73.5, 33.5, 77.5, 33.5)
+
+    # --- the contribution, emphasised: zygosity
+    stage(14, 22.3,
+          "(4) the quantity this paper adds: is any wild-type copy left?")
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (1, 2.5), 62, 17.0, boxstyle="round,pad=0.3,rounding_size=1.2",
+        facecolor="#fdf7f2", edgecolor=WARN, linewidth=1.2))
+    ax.text(2.6, 17.6, "zygosity/", fontsize=6.8, fontweight="bold",
+            color=WARN, va="top")
+
+    inner = [
+        ("posterior", "genotype from\nallelic depth"),
+        ("hmm  ·  loh", "tracts of lost\nheterozygosity"),
+        ("phase", "read-backed,\nwhere a BAM is"),
+        ("calibrate", "measured trans\nprior, per genome"),
+    ]
+    for i, (name, body) in enumerate(inner):
+        x = 3.2 + i * 14.6
+        box(x, 4.2, 13.2, 10.2, name, body, face="white", edge=ACCENT, lw=0.8)
+        if i:
+            arrow(x - 1.4, 9.3, x - 0.2, 9.3)
+
+    arrow(6.5, 26.5, 6.5, 19.9)
+
+    arrow(88.5, 26.5, 76.0, 16.8, rad=0.18)
+    box(66, 4.2, 15, 12, "buffering",
+        "P(no wild-type\ncopy), with\ncalibrated\nuncertainty",
+        face="#fdf2f2", edge=WARN, lw=1.2)
+    arrow(63.5, 10.2, 65.5, 10.2)
+
+    stage(84, 17.2, "(5) aggregate\nand report")
+    box(84, 4.2, 15, 12, "cohort/  ·  report/",
+        "metrics  ·  stats\nenrichment\nrender\n\nCLI · Python · R",
+        face="#eef3f8")
+    arrow(81.5, 10.2, 83.5, 10.2)
+
+    fig.tight_layout()
+    check_no_overlap(fig)
+    fig.savefig(outdir / "fig6_architecture.png", dpi=350, bbox_inches="tight",
+                facecolor="white")
+    check_png_margins(outdir / "fig6_architecture.png")
+    fig.savefig(outdir / "fig6_architecture.pdf", bbox_inches="tight",
+                metadata=PDF_METADATA)
+    plt.close(fig)
+    print("  fig6_architecture")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", type=Path, default=Path("manuscript/figures"))
@@ -458,6 +562,7 @@ def main() -> int:
     figure3_phase(a.outdir, a.validation)
     figure4_disagreement(a.outdir, a.validation)
     figure5_loh(a.outdir, a.validation)
+    figure6_architecture(a.outdir)
     return 0
 
 

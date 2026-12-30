@@ -867,38 +867,38 @@ unresolved-phase prior, (5) FungAMR matching by gene and protein substitution,
 and (6) the joint P(no wild-type copy) with its caveats.
 
 **Figure 2.** Calibration of the genotype posterior and of the
-loss-of-heterozygosity model. (a) Reliability of the zygosity posterior on
+loss-of-heterozygosity model. (A) Reliability of the zygosity posterior on
 synthetic data: observed accuracy against mean predicted confidence, point area
 proportional to bin count, with 95% Wilson intervals. Most probability mass
 falls in the highest-confidence bin; the sparse mid-confidence bins carry wide
-intervals and little weight. (b) Expected calibration error against sequencing
+intervals and little weight. (B) Expected calibration error against sequencing
 depth, falling from 0.024 at depth 10 to 0.001–0.003 above depth 60.
-(c) Simulation-based calibration of the loss-of-heterozygosity hidden Markov
+(C) Simulation-based calibration of the loss-of-heterozygosity hidden Markov
 model: randomized probability integral transform over 36 000 windows in 200
 replicates, binned into deciles, against the uniform expectation. Uniformity
 cannot be rejected (chi-squared 13.6, 9 d.f., *P* = 0.1361).
 
 **Figure 3.** The measured *trans* asymptote predicts held-out phase. Observed
 *trans* fraction against separation in heterozygous-site steps, pooled over
-12 890 743 read-resolved pairs from six isolates. (a) The measured asymptote
+12 890 743 read-resolved pairs from six isolates. (A) The measured asymptote
 (0.097), a constant fitted to the same data, and the published block-switch
-model whose asymptote is fixed at 0.5. (b) Leave-one-isolate-out held-out
+model whose asymptote is fixed at 0.5. (B) Leave-one-isolate-out held-out
 negative log-likelihood per pair for the three predictors, showing the gap to
 the assumption (0.693 against 0.305) and the near-absence of a gap between the
 fitted constant and the saturating form (0.3056 against 0.3046).
 
 **Figure 4.** Hard genotype calls and the posterior disagree at a consistent
-rate across 73 isolates. (a) Distribution of the per-isolate rate at which the
+rate across 73 isolates. (A) Distribution of the per-isolate rate at which the
 caller's hard genotype disagrees with the read-count posterior's maximum *a
 posteriori* state, over 8 918 330 measured sites; median 0.0379, with a single
-isolate at 0.1246 retained rather than trimmed. (b) The same rate against the
+isolate at 0.1246 retained rather than trimmed. (B) The same rate against the
 number of sites measured per isolate, showing no systematic dependence on depth
 of ascertainment; the two clusters correspond to sequencing batches.
 
 **Figure 5.** Loss of heterozygosity is spatially concentrated, and the result
-does not depend on window size. (a) Observed polymorphic windows across 42
+does not depend on window size. (A) Observed polymorphic windows across 42
 studies against the mean of a GC- and mappability-matched permutation null
-(10 000 permutations), at 10, 20 and 50 kb. (b) The ratio of observed to null at
+(10 000 permutations), at 10, 20 and 50 kb. (B) The ratio of observed to null at
 each scale, with the permutation *P*-value, identical at all three; the concentration holds at every
 scale tested.
 
@@ -965,3 +965,17 @@ for byte, from the ones reproduced here. Sequencing accessions for every isolate
 analysed are listed in Supplementary Table S1; all are public and were
 downloaded from the European Nucleotide Archive and the NCBI Sequence Read
 Archive. No new sequence data were generated for this study.
+
+**Figure 6.** Software architecture. Evidence enters as a VCF carrying allelic
+depth, optionally with an alignment and a coverage track, and a declared
+ploidy (1). The `variants` module parses and places each call (2), which
+`databases`, `annotate` and `panels` match against FungAMR and CGD to yield a
+signed confidence that distinguishes resistance from sensitivity (3). The
+`zygosity` module supplies the quantity this paper adds (4): a genotype
+posterior from allelic depth, tracts of lost heterozygosity from a hidden
+Markov model, read-backed phase where an alignment is available, and a
+*trans* prior measured on the genome at hand rather than assumed. These
+combine in `buffering` into P(no wild-type copy) with calibrated uncertainty,
+which is aggregated and rendered by `cohort` and `report` and exposed through
+the command line, the Python API and the R package (5). Module names are
+those under `src/mycoamr`.

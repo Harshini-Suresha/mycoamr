@@ -57,7 +57,15 @@ Body counted from "1 Introduction" to "Author contributions", excluding
 references and front matter. So the practical target is **about 6,000 words of
 body text**, not a literal 5,000, and both published papers sit at or slightly
 above the nominal limit. The 20% desk-return rule still binds; these are inside
-it. The draft at 22,243 is not.
+it.
+
+**Updated 2026-12-30.** That last sentence read "The draft at 22,243 is not",
+which has not been true for some time: the body now measures **7,516 words**
+by the same counting rule (Introduction to the matter before the references,
+tables and code spans excluded). That is still above both published papers and
+roughly 18--26% over the ~6,000-word practical target, so it is worth another
+pass, but it is no longer the outlier the old figure implied. A stale number in
+a style note is worse than no number, because it gets quoted.
 
 ## 3. Results subsection headings are declarative claims
 
@@ -148,9 +156,19 @@ of those claimed conventions was wrong.
 
 From the captions of **ABAQS** (btag832), read as text:
 
-- **Panel labels are uppercase in parentheses**: the captions read "(A–D)",
-  "(E and F)", "(G)", and the body cites "Fig. 2A–D". The generator had been
-  emitting lowercase `(a)`. Corrected to uppercase.
+- **Panel label case is NOT enforced by the journal**, and an earlier version
+  of this section said it was. ABAQS's captions read "(A–D)", "(E and F)",
+  "(G)" and its body cites "Fig. 2A–D". But REMAG's Figure 2, seen rendered,
+  labels its six panels lowercase **(a)** through **(f)**. Both are published
+  in the same issue and the same section. So calling our lowercase labels
+  "wrong" was an overstatement drawn from captions alone, before any figure
+  had actually been looked at.
+
+  What does matter is **consistency between the figures and the text that
+  cites them**, which we did not have: the figures said `(a)` while one text
+  reference said `2c`, and the captions mixed with both. Ours are now
+  uppercase throughout -- figures, captions and the single in-text reference
+  -- which is a choice, not a correction.
 - **Captions open with a short declarative title sentence**, then the detail:
   "Overview of ABAQS and datasets." / "Benchmarking PLD score." Ours already
   do this.
