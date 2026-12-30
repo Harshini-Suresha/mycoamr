@@ -32,6 +32,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "manuscript" / "bioinformatics_original_paper.md"
 LATEX = ROOT / "manuscript" / "latex" / "main_original_paper.tex"
+# A claim moved into the Supplementary Material is still in the manuscript.
+# Searching the main text alone reported two claims as untraceable the
+# moment Section 3.2 moved to S13, which is a property of where the prose
+# sits rather than of whether the number has an artefact behind it.
+LATEX_SUPP = ROOT / "manuscript" / "latex" / "supplementary_original_paper.tex"
 SEARCH_ROOTS = [ROOT / "data" / "validation", ROOT / "data" / "fan2023"]
 
 #: (label, the string as it must appear in the manuscript, the forms an
@@ -89,6 +94,7 @@ def main() -> int:
         return 1
     text = MANUSCRIPT.read_text()
     tex = LATEX.read_text() if LATEX.exists() else ""
+    tex += LATEX_SUPP.read_text() if LATEX_SUPP.exists() else ""
 
     files = artefacts()
     blobs = {}

@@ -656,3 +656,44 @@ and is reported as inconclusive rather than counted as agreement.
 
 This is a reading of defaults and of one execution, not a claim that the
 capability is unreachable: a user can set ploidy to 2 and relax the filter.
+
+\section{Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts}
+\label{sec:s13}
+
+On synthetic data at depths from 10 to 200 the zygosity posterior tracks the
+calibration diagonal, with expected calibration error falling from 0.024 at
+depth 10 to 0.001-0.003 above depth 60; scored against an independent caller's
+genotypes on real data it is 0.003-0.011 (Supplementary Section S2).
+
+The loss-of-heterozygosity model is checked more strictly, by
+simulation-based calibration under its own generative model: 200 replicates,
+36,000 windows, the randomised probability integral transform binned into
+deciles. A correctly implemented sampler returns a uniform histogram, and
+uniformity cannot be rejected (chi-squared 13.6, 9 d.f., \textit{P} =
+0.1361), with calibration error 0.0021.
+
+\textbf{That limit has teeth:} simulation-based calibration draws its data
+from the same geometric prior it checks, so it cannot detect a prior that
+misses reality. We therefore fitted the mean tract length on held-out studies
+rather than assuming it. Over 80 isolates and 113,680 covered windows,
+leave-one-out fitting selected 100 kb in all six folds and never the 1 Mb
+assumed, gaining 0.115 nats per window against a pre-registered margin of
+0.002 --- yet only 385 windows (0.34\%) change call. The Poisson emission term
+dominates at these heterozygous depths, so a transition prior wrong by an
+order of magnitude leaves the output almost unaffected. This cuts against
+the main text's result on the \textit{trans} prior, where measuring an assumed constant did change the answer, and
+the contrast is the point: whether an unmeasured prior matters is empirical,
+not presumed.
+
+Calibration shows the posterior is well-behaved; it does not show the model
+finds a tract it was not told about. We therefore simulated 200 genomes
+carrying one injected tract each, 500 kb to 1.5 Mb at uniformly drawn
+positions, and asked whether the scan recovered them (registered before the
+harness existed). It recovered \textbf{200 of 200} at 50\% reciprocal overlap,
+placed their edges to a median of \textbf{2,720 bp} --- below the 10 kb
+window, the finest the scan resolves --- and made no call that failed to
+overlap the truth. \textbf{This tests the inference, not the biology.} The
+tracts come from the generative process the model assumes; we have no cohort
+with orthogonally determined LOH boundaries, so recovery of real loss of
+heterozygosity remains unestablished, and we claim only that the machinery is
+sound.

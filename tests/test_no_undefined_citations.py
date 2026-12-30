@@ -85,3 +85,38 @@ def test_the_pattern_matches_what_tectonic_actually_emits() -> None:
         assert UNDEFINED.search(rendering), rendering
     for innocent in ("[2]", "[12, 13]", "what? [4]", "[?x]"):
         assert not UNDEFINED.search(innocent), innocent
+
+# --- broken \ref, which renders differently from a broken \cite -------------
+# Moving Section 3.2 into the Supplementary Material left a \ref pointing at a
+# label defined in the main document. A separate LaTeX document cannot resolve
+# it, so it rendered as "??" -- and the citation checks above did not see it,
+# because an undefined reference is not an undefined citation. tectonic also
+# emitted no warning either build. Hence an explicit check.
+
+BROKEN_REF = "??"
+
+
+@pytest.mark.parametrize("name", PDFS)
+def test_built_pdf_has_no_broken_reference(name: str) -> None:
+    pdf = LATEX / name
+    if not pdf.exists():
+        pytest.skip(f"{name} not built")
+    if shutil.which("pdftotext") is None:
+        pytest.skip("pdftotext unavailable")
+    text = subprocess.run(
+        ["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=False
+    ).stdout
+    assert BROKEN_REF not in text, f"{name} renders a broken \\ref as '??'"
+
+
+def test_the_supplementary_does_not_reference_main_document_labels() -> None:
+    """A supplementary built on its own cannot resolve the main text's labels."""
+    supp = (LATEX / "supplementary_original_paper.tex")
+    if not supp.exists():
+        pytest.skip("supplementary absent")
+    main_labels = set(
+        re.findall(r"\\label\{(sec:(?!s\d)[^}]*)\}", (LATEX / "main_original_paper.tex").read_text())
+    )
+    referenced = set(re.findall(r"\\ref\{([^}]*)\}", supp.read_text()))
+    leaked = sorted(main_labels & referenced)
+    assert not leaked, f"supplementary references main-document labels: {leaked}"

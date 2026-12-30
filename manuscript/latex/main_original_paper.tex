@@ -225,7 +225,7 @@ heterozygous-site steps apart is taken to be in \textit{trans} with
 probability $a\,(1 - (1 - 2q)^{k})$, optionally damped by a per-base survival
 factor. Setting $a = 0.5$ recovers the random-assignment limit, in which phase
 carries no information at long range. We make $a$ an explicit parameter rather
-than fixing it, and measure it in Section~3.3.
+than fixing it, and measure it in Section~\ref{sec:transprior}.
 
 \subsection{Validation data and pre-registration}
 
@@ -248,48 +248,8 @@ every FungAMR-matched variant a genotype posterior, the probability that the
 site lies in a loss-of-heterozygosity tract, and the joint P(no wild-type copy). The stages are described in Section~2 and their
 individual validation follows.
 
-\subsection{The posterior is calibrated, and so is the LOH model}
-
-On synthetic data at depths from 10 to 200 the zygosity posterior tracks the
-calibration diagonal, with expected calibration error falling from 0.024 at
-depth 10 to 0.001-0.003 above depth 60; scored against an independent caller's
-genotypes on real data it is 0.003-0.011 (Supplementary Section S2).
-
-The loss-of-heterozygosity model is checked more strictly, by
-simulation-based calibration under its own generative model: 200 replicates,
-36,000 windows, the randomised probability integral transform binned into
-deciles. A correctly implemented sampler returns a uniform histogram, and
-uniformity cannot be rejected (chi-squared 13.6, 9 d.f., \textit{P} =
-0.1361), with calibration error 0.0021.
-
-\textbf{That limit has teeth:} simulation-based calibration draws its data
-from the same geometric prior it checks, so it cannot detect a prior that
-misses reality. We therefore fitted the mean tract length on held-out studies
-rather than assuming it. Over 80 isolates and 113,680 covered windows,
-leave-one-out fitting selected 100 kb in all six folds and never the 1 Mb
-assumed, gaining 0.115 nats per window against a pre-registered margin of
-0.002 --- yet only 385 windows (0.34\%) change call. The Poisson emission term
-dominates at these heterozygous depths, so a transition prior wrong by an
-order of magnitude leaves the output almost unaffected. This cuts against
-Section 3.3, where measuring an assumed constant did change the answer, and
-the contrast is the point: whether an unmeasured prior matters is empirical,
-not presumed.
-
-Calibration shows the posterior is well-behaved; it does not show the model
-finds a tract it was not told about. We therefore simulated 200 genomes
-carrying one injected tract each, 500 kb to 1.5 Mb at uniformly drawn
-positions, and asked whether the scan recovered them (registered before the
-harness existed). It recovered \textbf{200 of 200} at 50\% reciprocal overlap,
-placed their edges to a median of \textbf{2,720 bp} --- below the 10 kb
-window, the finest the scan resolves --- and made no call that failed to
-overlap the truth. \textbf{This tests the inference, not the biology.} The
-tracts come from the generative process the model assumes; we have no cohort
-with orthogonally determined LOH boundaries, so recovery of real loss of
-heterozygosity remains unestablished, and we claim only that the machinery is
-sound.
-
-
 \subsection{The trans prior is well below the assumed 0.5, but its value is species- and method-dependent}
+\label{sec:transprior}
 
 Phase is unobserved for most variant pairs, and where it is unobserved the
 field assigns P(\textit{trans}) = 0.5. That is the limiting behaviour of the
@@ -369,7 +329,7 @@ either tool produces.
 \caption{The measured \textit{trans} asymptote predicts held-out phase.
 Observed \textit{trans} fraction against separation in heterozygous-site steps,
 pooled over 12\,890\,743 read-resolved pairs from six \textit{C. albicans}
-isolates. The replications in Section 3.3 are not shown here. (a) The measured near-range \textit{trans} fraction (0.097), a constant fitted to the same data, and the conventional block-switch model whose asymptote is held at 0.5. Section~3.3 fits that asymptote rather than holding it, and the panel labels predate that fit. (b) Leave-one-isolate-out
+isolates. The replications in Section 3.3 are not shown here. (a) The measured near-range \textit{trans} fraction (0.097), a constant fitted to the same data, and the conventional block-switch model whose asymptote is held at 0.5. Section~\ref{sec:transprior} fits that asymptote rather than holding it, and the panel labels predate that fit. (b) Leave-one-isolate-out
 held-out negative log-likelihood per pair for the three predictors, showing the
 gap to the assumption (0.693 against 0.305) and the near-absence of a gap
 between the fitted constant and the saturating form (0.3056 against 0.3046).}
@@ -599,7 +559,7 @@ designed to give.
 has been tested directly by others, by exactly the allele-replacement
 experiment this work does not perform, and every cited experimental series
 used the binary het/hom contrast the method claims to improve on. The
-\emph{phasing} instrument is no longer in that position: Section~3.3 scores it
+\emph{phasing} instrument is no longer in that position: Section~\ref{sec:transprior} scores it
 against haplotype assemblies built from long reads by a different assembler
 and finds 99.87\% agreement, so where the method reports a phase an orthogonal
 determination confirms it. What remains unvalidated experimentally is the
@@ -661,6 +621,7 @@ severity
 \item \textbf{S10} Bounded prior-art search
 \item \textbf{S11} The trained network, and presence-based calling on synthetic truth
 \item \textbf{S12} The capability table, checked against the pipelines' own source and output
+\item \textbf{S13} Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts
 \end{itemize}
 
 \section*{Acknowledgements}
