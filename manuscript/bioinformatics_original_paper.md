@@ -29,14 +29,20 @@ mycoamr computes P(no wild-type copy) from read counts with calibrated
 uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
 loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12 890 743 read-resolved heterozygous pairs the
-unresolved-phase *trans* asymptote is 0.097 in *C. albicans*, not the assumed
-0.5 — a fivefold error — and substituting it cuts held-out error by 56% in six
-of six isolates. Two pre-registered replications then asked whether that
+unresolved-phase *trans* probability among read-resolvable pairs is 0.097 in
+*C. albicans*, not the assumed 0.5, and substituting it cuts held-out error by
+56% in six of six isolates. Fitting the long-range asymptote itself, rather
+than reading it off a flat model that cannot represent the distance dependence
+the data show, puts it at 0.163 (95% profile CI
+[0.160, 0.372]) in *C. albicans* and
+0.244 ([0.243, 0.433]) in
+*C. tropicalis* — **below 0.5 in a model free to return 0.5, but bounded
+rather than pinned**. Two pre-registered replications then asked whether that
 number travels. In a second *C. albicans* study it does: 0.1083 (95% CI
 [0.1076, 0.1090]) over 765 719 pairs, inside a window fixed in advance. In
 *C. tropicalis* it does not: 0.1908 ([0.1902, 0.1913]) over 1 979 816 pairs,
-far outside it. **The assumption of 0.5 is wrong in both species, by an order
-of magnitude more than any correction for multiplicity could absorb, but the
+far outside it. **The assumption of 0.5 is wrong in both species, by more than
+any correction for multiplicity could absorb, but the
 value is species-specific — so mycoamr ships the measurement, not the
 constant.** The mean conversion tract is selected at 100 kb in six of six
 folds, never the assumed 1 Mb. Expected calibration error against an orthogonal caller is
@@ -263,8 +269,38 @@ whether phase really does randomise at long range in these genomes. We measured
 *a*, and then tested whether the measurement predicts.
 
 Across six isolates and **12,890,743 read-resolved heterozygous pairs**, the
-*trans* probability asymptotes at **0.097 (95% CI 0.090-0.104)** — **5.2-fold
-below the assumed value**. The estimate is stable: fitted on any five of the six
+*trans* probability among read-resolvable pairs is
+**0.097 (95% CI 0.090-0.104)**.
+
+**That figure is a near-range fraction, not the asymptote, and we report it as
+such.** It comes from the flat model, which fits one constant to pairs at most
+600 bp and eight heterozygous-site steps apart. In 14 of the 15 isolates with
+committed per-bin records, a distance-dependent model fits better than flat --
+by 119 to 2,461 AIC units -- so P(*trans*) demonstrably rises with separation
+inside the measured range, and a flat average over close pairs must sit below
+whatever it rises towards. None of the four models in our original set
+estimates that limit: three of them hold it at 0.5 by construction.
+
+We therefore fitted it (v1.47), as *a* in
+P(*trans* | *k* steps) = *a*(1 - (1 - 2*q*)^*k*), with a per-base-pair term and
+a profile-likelihood interval. **A model free to return 0.5 does not return
+it.** The asymptote is **0.163 (95% profile CI
+[0.160, 0.372])** in *C. albicans* and
+**0.244 ([0.243, 0.433])** in
+*C. tropicalis*, and this model beats all four earlier ones in **15 of 15**
+isolates. In every isolate the fitted asymptote exceeds that isolate's flat
+constant, by 1.3 to 1.5 fold, as the rise requires.
+
+Two qualifications belong with those numbers. The intervals are
+0.21 and 0.19 wide against a pre-registered cap
+of 0.20, so **the asymptote is bounded below 0.5, not pinned**: against the
+point estimates 0.5 is high by about 3.1-fold and 2.1-fold, and against the
+upper confidence limits by only about 1.3-fold. And *a* is a model-based
+extrapolation -- 99.9% of resolved pairs lie within 400 bp, so nothing here
+observes long-range phase directly, and the interval does not cover error in
+the functional form. The *C. albicans* asymptote rests on the three isolates
+of the second study, whose per-bin records are committed; the original six
+are not refitted. The estimate is stable: fitted on any five of the six
 isolates it lies between 0.0950 and 0.1000.
 
 **The measured value predicts held-out phase far better than the assumption

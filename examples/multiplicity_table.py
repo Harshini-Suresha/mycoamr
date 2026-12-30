@@ -97,6 +97,16 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # they are reported jointly and uncorrected. It is also not a hypothesis
     # test about nature: the tracts come from the model's own generative
     # process, so there is no population parameter to be wrong about.
+    # v1.47 re-estimates the same quantity the replication family tests, but
+    # it asks a prior question -- whether that quantity is identified at all
+    # -- on data already analysed, and its primary is a model comparison
+    # rather than another sample. It takes no correction and is not in the
+    # family: Holm across the replications governs claims that the asymptote
+    # generalises, not whether the parameter exists.
+    ("v1.47", "Is the trans asymptote identified (free-asymptote fit)",
+     ("No correction: re-analysis of data already measured, asking whether "
+      "the parameter is identified rather than sampling again; not in the "
+      "replication family")),
     ("v1.46", ("Independent-tool check of the trans asymptote "
                "(WhatsHap, C. albicans)"),
      ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44, "

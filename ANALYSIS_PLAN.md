@@ -7291,3 +7291,85 @@ The near-range result is unaffected in every branch: the leave-one-out
 comparisons in Section 3.3, v1.41 and v1.42 scored the measured constant
 against 0.5 on held-out *close* pairs, and that comparison stands whatever `a`
 turns out to be.
+
+### v1.47 — result
+
+*Plan SHA-256 immediately before this line was added:* `c1a70cbb31d203c5e8877166f8850cdacd28411655dc2781b6b369132a1ee23e`
+
+**EVALUABLE**, 15 of 15 converged. **Primary MET in both arms: the asymptote
+is below 0.5 even when the model is free to return 0.5.** Secondary failed.
+Tertiary failed on the registered arm and is met on the amendment.
+
+| | *C. albicans* (3 isolates) | *C. tropicalis* (12 isolates) |
+|---|---|---|
+| registered 2-param, `a` | **0.1626** [0.1602, 0.3720] | **0.1987** [0.1980, 0.3990] |
+| amendment 3-param, `a` | **0.1626** [0.1602, 0.3720] | **0.2439** [0.2428, 0.4329] |
+| interval width (3-param) | 0.2118 | 0.1902 |
+| excludes 0.5 | yes | yes |
+| resolved pairs | 765,719 | 1,979,816 |
+
+The three-parameter model beats all four existing models by AIC in **15 of
+15** isolates; the registered two-parameter model in only 6, because it omits
+the per-base-pair term `bp` and `both` carry. For *C. albicans* the fitted
+block length pegs at the upper bound, so the distance term is unused there and
+the two arms coincide exactly.
+
+**In all 15 isolates the free asymptote exceeds the flat constant**, by about
+1.3 to 1.5 fold (per-isolate values in the artefact). That is the direction
+theory requires: where P(trans) rises with separation, a flat average over
+close pairs must sit below the limit it is rising towards.
+
+#### A correction to the result committed in 511448c
+
+That commit reported `a = 0.8150` for *C. albicans* and `a = 1.0000` for
+*C. tropicalis*, with intervals spanning 0.5, and concluded that the primary
+had failed and Section 3.3's central claim did not survive. **Those numbers
+were an optimisation failure, not a result, and the conclusion drawn from them
+was wrong.**
+
+The coordinate ascent needs far more rounds than is obvious. An explicit
+convergence check at 40, 120 and 300 rounds shows the pooled *C. albicans* fit
+returning `a = 0.483` at 40 rounds and only settling at `0.1626` past 120;
+*C. tropicalis* is stable throughout. The first implementation also evaluated
+the likelihood per bin in Python, which made the three-parameter profile
+interval intractable and was replaced with a vectorised one. The iteration
+counts in `examples/free_asymptote_fit.py` are now set from that check and the
+check is recorded in the file, because an under-converged optimum here reads
+exactly like a finding.
+
+#### What this changes in the manuscript
+
+**The argument survives and the numbers do not.** A model permitted to return
+0.5 does not return it, in either species: that is the test Section 3.3
+asserted and did not have, and it passes. But the asymptote is **not** 0.097
+or 0.1908. Those are flat constants over read-resolvable pairs — near-range
+trans fractions — and the asymptote they sit below is
+**0.163 [0.160, 0.372]** in
+*C. albicans* and
+**0.244 [0.243, 0.433]** in
+*C. tropicalis*.
+
+The secondary failed: at widths 0.212 and
+0.190 against a 0.20 cap, the asymptote is **bounded, not
+pinned**. By the registration's own branch, Section 3.3 therefore keeps a
+bound and an interval and loses its point estimate as a headline. The
+abstract's "5.2-fold below" goes: against the point estimates the factor is
+about 3.1 in *C. albicans* and 2.1 in *C. tropicalis*, and against the upper
+confidence limits only about 1.3.
+
+#### Scope, stated precisely
+
+These fits cover the 15 isolates whose per-bin records are committed: the
+twelve *C. tropicalis* of v1.41 and the **three** *C. albicans* of v1.42. The
+original six *C. albicans* isolates behind Section 3.3's 0.097 are **not**
+among them, because their per-bin records are not in the repository. The
+*C. albicans* asymptote above therefore rests on three isolates, and the
+manuscript will say so rather than implying it refits the original six.
+
+#### The limit, unchanged
+
+`a` remains a model-based extrapolation. The data reach 8 het-site steps and
+600 bp, with 99.9% of resolved pairs inside 400 bp, so `a` is what the
+geometric switch form implies if that form holds beyond the range observed. It
+is not an observed long-range frequency, and the interval does not cover
+error in the functional form itself.
