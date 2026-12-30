@@ -6622,3 +6622,55 @@ The isolates and their ordering, the reference and its fingerprint recipe, both
 criteria, the pair floor, the evaluability floor, the demotion of the log-loss
 to descriptive, and the reading of each outcome. None moves after a number is
 seen. Section 3.3, v1.34 and v1.41 are not restated in light of this.
+
+### v1.42 — result
+
+*Plan SHA-256 immediately before this line was added:* `0d7af919421cfd35dda56e471b4cbd85106b105974677b7896451f7ac3d9daee`
+
+Scored 2026-12-30 by `examples/score_v142_trans.py` from
+`data/v142/trans_prior/`, the committed Kaggle output. All three registered
+accessions — SRR27719056, SRR27719057, SRR27719058 — produced a measurement;
+the kernel's failure list is empty. The reference guard passed with the
+registered fingerprint printed back: **8 contigs, 14,282,666 bases,
+`504c7ff6b5592170`**.
+
+**EVALUABLE.** 3 of 3 isolates clear the 100,000-pair floor (214,165 to
+288,916 read-resolved pairs each), against a registered requirement of 2 of 3.
+
+| | registered | observed | |
+|---|---|---|---|
+| primary | pooled 95% CI upper bound < 0.25 | **0.1090** | **met** |
+| secondary | pooled point estimate in [0.070, 0.130] | **0.1083** | **met** |
+
+Pooled over 765,719 read-resolved pairs, 82,920 of them in *trans*:
+**0.1083, 95% CI [0.1076, 0.1090]**. Descriptive only, as registered:
+binomial log-loss per pair is 0.342926 against the assumed 0.5's 0.693147.
+It is **not** scored against v1.34's 0.002 margin, and the registration says
+why.
+
+This is the registered "primary and secondary met" outcome: *the number
+survives a change of study within the species*. The pooled 0.1083 sits above
+the published 0.097 but inside the window fixed before the answer was known,
+and the window is what was registered — the point estimate is not adjusted
+toward 0.097 and 0.097 is not restated as 0.108.
+
+**No generality claim is made here.** `examples/multiplicity_table.py`
+declares v1.41 and v1.42 as one Holm-corrected family for exactly that claim,
+and v1.41 is not yet scored. Section 3.3 is left untouched until it is.
+
+#### A correction to the kernel, not to the result
+
+The kernel wrote its own `resolved_pairs` and `meets_pair_floor` fields by
+summing a `genomewide` list of per-bin dicts. **`mycoamr calibrate` does not
+emit that shape here**; it emits a top-level `n_resolved_pairs` alongside a
+`fit.models` block. Those two kernel-written fields therefore read `0` and
+`false` in every output file of both v1.41 and v1.42, and are wrong.
+
+The measurement itself is unaffected — the kernel derived nothing from those
+fields — but they must not be read as a floor failure, and nothing should be
+scored from them. `score_v142_trans.py` reads `n_resolved_pairs` and
+`fit.models.flat.p_trans`, which is also the estimator behind the published
+0.097: the flat model's `p_trans` is the proportion of read-resolved pairs in
+*trans*, so pooling is a sum of counts and the interval is Wilson on that
+proportion. The shape recorded in earlier notes as "verified" described a
+different invocation and should not be relied on again without checking.

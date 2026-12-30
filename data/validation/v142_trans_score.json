@@ -1,0 +1,66 @@
+{
+  "ci95": [
+    0.10759631212600461,
+    0.10898837438205945
+  ],
+  "descriptive_log_loss_assumed_0.5": 0.6931471805599453,
+  "descriptive_log_loss_pooled": 0.34292596424381033,
+  "endpoint": "v1.42",
+  "evaluable": true,
+  "isolates_measured": 3,
+  "isolates_meeting_pair_floor": 3,
+  "min_isolates": 2,
+  "min_pairs": 100000,
+  "per_isolate": [
+    {
+      "best_model": "step",
+      "commit": "45587c1789ec0faa2f521e51ee4400cbcf70a6d9",
+      "flat_p_trans": 0.1115099198382921,
+      "mean_depth": 95.25,
+      "measured": true,
+      "meets_pair_floor": true,
+      "plan_sha256": "0d7af919421cfd35dda56e471b4cbd85106b105974677b7896451f7ac3d9daee",
+      "resolved_pairs": 288916,
+      "run": "SRR27719056",
+      "trans_pairs": 32217,
+      "warnings": []
+    },
+    {
+      "best_model": "step",
+      "commit": "45587c1789ec0faa2f521e51ee4400cbcf70a6d9",
+      "flat_p_trans": 0.10270790974649517,
+      "mean_depth": 87.93,
+      "measured": true,
+      "meets_pair_floor": true,
+      "plan_sha256": "0d7af919421cfd35dda56e471b4cbd85106b105974677b7896451f7ac3d9daee",
+      "resolved_pairs": 262638,
+      "run": "SRR27719057",
+      "trans_pairs": 26975,
+      "warnings": []
+    },
+    {
+      "best_model": "step",
+      "commit": "45587c1789ec0faa2f521e51ee4400cbcf70a6d9",
+      "flat_p_trans": 0.11079308010179068,
+      "mean_depth": 88.76,
+      "measured": true,
+      "meets_pair_floor": true,
+      "plan_sha256": "0d7af919421cfd35dda56e471b4cbd85106b105974677b7896451f7ac3d9daee",
+      "resolved_pairs": 214165,
+      "run": "SRR27719058",
+      "trans_pairs": 23728,
+      "warnings": []
+    }
+  ],
+  "pooled_p_trans": 0.10829037806297089,
+  "pooled_resolved_pairs": 765719,
+  "pooled_trans_pairs": 82920,
+  "primary_ci_upper_below": 0.25,
+  "primary_met": true,
+  "secondary_met": true,
+  "secondary_window": [
+    0.07,
+    0.13
+  ],
+  "verdict": "primary and secondary met"
+}
