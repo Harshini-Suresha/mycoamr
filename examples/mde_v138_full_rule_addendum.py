@@ -119,6 +119,11 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--sims", type=int, default=SIMULATIONS)
     ap.add_argument("--out", default="data/validation/v138_mde_full_rule.json")
+    ap.add_argument(
+        "--exclude-censored", action="store_true",
+        help=("v1.38's censored-excluded sensitivity specification (n=111), "
+              "registered as Amendment 1C of mde_extension_protocol.md. Drops "
+              "rows whose `censored` field is true and changes nothing else."))
     args = ap.parse_args()
     if args.check:
         return selftest()
@@ -127,12 +132,20 @@ def main() -> int:
     if selftest():
         return 1
 
-    # Only the columns `design` needs; `censored` is a boolean string and the
-    # v1.38 scorer enters censored MICs at their boundary rather than dropping
-    # them, which is the registered behaviour this addendum must not change.
+    # Only the columns `design` needs; `censored` is a boolean string. v1.38's
+    # primary enters censored MICs at their boundary rather than dropping them,
+    # and that is the default here. --exclude-censored selects v1.38's own
+    # registered sensitivity specification instead; nothing else differs.
     need = ("mic", "n_erg11_subs", "erg11_cn", "aneuploidy", "p_no_wt")
-    rows = [{k: float(r[k]) for k in need}
-            for r in csv.DictReader(ROWS.open(encoding="utf-8"), delimiter="\t")]
+    raw = list(csv.DictReader(ROWS.open(encoding="utf-8"), delimiter="\t"))
+    if args.exclude_censored:
+        raw = [r for r in raw
+               if str(r.get("censored", "")).strip().lower() not in
+               ("true", "1", "yes")]
+    rows = [{k: float(r[k]) for k in need} for r in raw]
+    print(f"  rows: {len(rows)}"
+          f"{' (censored excluded)' if args.exclude_censored else ''}",
+          flush=True)
     xr, y, p = design(rows)
     beta = ols(xr, y)
     assert beta is not None
@@ -159,7 +172,11 @@ def main() -> int:
         "protocol_sha256": hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(),
         "plan_sha256": hashlib.sha256(
             (REPO / "ANALYSIS_PLAN.md").read_bytes()).hexdigest(),
-        "published_mde80_significance_only": 1.00,
+        "specification": ("v138_censored_excluded_sensitivity"
+                          if args.exclude_censored else "v138_primary"),
+        "n": len(rows),
+        "published_mde80_significance_only": (
+            None if args.exclude_censored else 1.00),
         "mde80_full_rule": mde_rule,
         "parameters": {"seed": SEED, "simulations": args.sims,
                        "permutations": PERMUTATIONS, "bootstraps": BOOTSTRAPS,

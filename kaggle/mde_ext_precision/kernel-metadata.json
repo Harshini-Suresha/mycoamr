@@ -1,0 +1,13 @@
+{
+ "id": "harshinisuresha/mycoamr-mde-ext-precision",
+ "title": "mycoamr mde ext precision",
+ "code_file": "mde.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

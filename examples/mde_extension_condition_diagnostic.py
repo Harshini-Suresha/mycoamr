@@ -38,6 +38,7 @@ from mde_extension_mic_arms import (  # noqa: E402
     ALPHA,
     ARMS,
     BOOTSTRAPS,
+    GRID,
     MAX_DELTA_AIC,
     PERMUTATIONS,
     SEED,
@@ -105,6 +106,10 @@ def main() -> int:
     ap.add_argument("--sims", type=int, default=DIAG_SIMS)
     ap.add_argument("--out",
                     default="data/validation/mde_extension_conditions.json")
+    ap.add_argument(
+        "--full-grid", action="store_true",
+        help=("the full registered grid instead of the coarse attribution "
+              "grid, per Amendment 1B of mde_extension_protocol.md"))
     args = ap.parse_args()
     if args.check:
         return selftest()
@@ -122,8 +127,9 @@ def main() -> int:
         fitted, resid = X_r @ b_r, y - X_r @ b_r
         key = f"{cohort}::{arm}"
         print(f"  {key} (n={len(rows)})", flush=True)
+        grid = GRID if args.full_grid else DIAG_GRID
         curve = []
-        for i, b in enumerate(DIAG_GRID):
+        for i, b in enumerate(grid):
             m = marginals(fitted, resid, reduced, extra, b,
                           sims=args.sims, seed=SEED + 5_000 + i)
             curve.append({"b": b, **m})
@@ -147,7 +153,8 @@ def main() -> int:
              / "mde_extension_protocol.md").read_bytes()).hexdigest(),
         "parameters": {"seed": SEED, "simulations": args.sims,
                        "permutations": PERMUTATIONS, "bootstraps": BOOTSTRAPS,
-                       "grid": DIAG_GRID},
+                       "grid": GRID if args.full_grid else DIAG_GRID,
+                       "full_grid": args.full_grid},
         "arms": results,
     }, indent=2) + "\n")
     return 0
