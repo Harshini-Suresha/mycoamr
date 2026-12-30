@@ -51,6 +51,12 @@ CLAIMS: list[tuple[str, str, tuple[str, ...]]] = [
     ("v1.40 mean Brier difference", "0.0172", ("0.0172", "0.017176")),
     ("v1.40 CI lower", "0.0168", ("0.0168", "0.016845")),
     ("v1.40 CI upper", "0.0176", ("0.0176", "0.017569")),
+    # The two replication arms. Added when they were scored, so the numbers
+    # the abstract now leads with are traced like every other headline figure.
+    ("v1.42 pooled asymptote", "0.1083", ("0.1083", "0.10829", "0.108290")),
+    ("v1.42 pairs", "765 719", ("765719", "765,719")),
+    ("v1.41 pooled asymptote", "0.1908", ("0.1908", "0.19078", "0.190785")),
+    ("v1.41 pairs", "1 979 816", ("1979816", "1,979,816")),
     ("v1.38 cohort size", "119", ("119",)),
     ("v1.38 MDE", "1.125", ("1.125",)),
 ]

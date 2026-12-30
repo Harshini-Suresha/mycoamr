@@ -29,10 +29,17 @@ mycoamr computes P(no wild-type copy) from read counts with calibrated
 uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
 loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12 890 743 read-resolved heterozygous pairs the
-unresolved-phase *trans* asymptote is 0.097, not the assumed 0.5 — a fivefold
-error — and substituting it cuts held-out error by 56% in six of six isolates;
-the mean conversion tract is selected at 100 kb in six of six folds, never the
-assumed 1 Mb. Expected calibration error against an orthogonal caller is
+unresolved-phase *trans* asymptote is 0.097 in *C. albicans*, not the assumed
+0.5 — a fivefold error — and substituting it cuts held-out error by 56% in six
+of six isolates. Two pre-registered replications then asked whether that
+number travels. In a second *C. albicans* study it does: 0.1083 (95% CI
+[0.1076, 0.1090]) over 765 719 pairs, inside a window fixed in advance. In
+*C. tropicalis* it does not: 0.1908 ([0.1902, 0.1913]) over 1 979 816 pairs,
+far outside it. **The assumption of 0.5 is wrong in both species, by an order
+of magnitude more than any correction for multiplicity could absorb, but the
+value is species-specific — so mycoamr ships the measurement, not the
+constant.** The mean conversion tract is selected at 100 kb in six of six
+folds, never the assumed 1 Mb. Expected calibration error against an orthogonal caller is
 0.003-0.011, and across 81 811 sites called by two independent callers their
 hard calls disagree at 6.3% while the posterior matches the other caller at
 98.9%. In a pre-registered test on 28 *C. tropicalis* isolates of an
@@ -218,7 +225,7 @@ measuring an assumed constant did change the answer, and the contrast is the
 point: whether an unmeasured prior matters is empirical, not presumed. We leave
 the default at 1 Mb so every artifact here reproduces byte-identically.
 
-### 3.3 The trans prior is 0.097, not 0.5, and using the measured value halves held-out error
+### 3.3 The trans prior is far below the assumed 0.5 in both species, but its value is species-specific
 
 The phase prior of Section 2.4 is assumed in current practice: the published
 block-switch model fixes its long-range asymptote at 0.5, so that two distant
@@ -249,8 +256,34 @@ rather than a law**: the level is worth a great deal and the shape is worth
 almost nothing, and the two-parameter form is a convenient fit that
 cross-validation does not support over a constant.
 
-This corrects a default in our own software as well as an assumption in the
-literature, and the number is directly usable by anyone phasing *C. albicans*.
+**Does the number travel? We registered two replications to find out, and
+they disagree with each other in an informative way.** The six isolates above
+are one species and, bar the reference strain, one study — two weaknesses, not
+one. Endpoint v1.42 tests the source: three *C. albicans* isolates from an
+unrelated BioProject (Scott 2026), 765 719 read-resolved pairs, pooled
+asymptote **0.1083, 95% CI [0.1076, 0.1090]** — inside the [0.070, 0.130]
+window fixed before the answer was known. Endpoint v1.41 tests the species:
+twelve *C. tropicalis* isolates, 1 979 816 pairs, pooled asymptote **0.1908,
+95% CI [0.1902, 0.1913]** — the primary criterion met, since that is nowhere
+near 0.5, but **the secondary failed**, since it is nowhere near 0.097 either.
+Leave-one-isolate-out, the measured value still beats the assumed 0.5 by
+0.166 to 0.229 per pair in twelve of twelve. Holm across the two replication
+primaries, as registered, leaves both standing.
+
+**So the argument replicates and the constant does not.** Taking 0.5 as the
+long-range asymptote is wrong in both species and in three independent sets of
+isolates; taking 0.097 as a transferable default is wrong outside
+*C. albicans*. We therefore do not recommend adopting 0.097. We recommend
+measuring the prior per genome, which `mycoamr calibrate` exists to do, and we
+note that the library already documented this non-transferability — its
+reference constants differ 6.5-fold between a typical and a divergent genome —
+before either replication was run. Within *C. albicans* the number is directly
+usable, and the second study is evidence that it is not an artefact of the
+original six isolates.
+
+We report the failed secondary because we pre-committed to reporting it. The
+window was fixed before the measurement existed and is not widened here to
+accommodate 0.1908.
 
 ### 3.4 Where independent callers disagree, the posterior does not
 
@@ -414,7 +447,10 @@ P(no wild-type copy) >= 0.5 through a same-gene partner: unbuffered candidates
 that no presence-based or genotype-based rule can surface, because the quantity
 depends on the pair rather than on either variant alone. **This count depends
 strongly on the unresolved-phase prior, and we report it at the value measured
-in Section 3.3 rather than at the value the literature assumes.** At the measured
+in Section 3.3 rather than at the value the literature assumes.** These
+isolates are *C. albicans*, so the applicable measurement is the *C. albicans*
+one; Section 3.3 shows the value does not carry to *C. tropicalis*, and we do
+not apply it there. At the measured
 asymptote of 0.097 there are **88 such variants in 24 of the 73 isolates**; at the
 assumed 0.5 there are 10,677 in all 73. The assumption inflates the count
 121-fold and converts a minority phenomenon into an apparently universal one.
@@ -880,7 +916,8 @@ cannot be rejected (chi-squared 13.6, 9 d.f., *P* = 0.1361).
 
 **Figure 3.** The measured *trans* asymptote predicts held-out phase. Observed
 *trans* fraction against separation in heterozygous-site steps, pooled over
-12 890 743 read-resolved pairs from six isolates. (a) The measured asymptote
+12 890 743 read-resolved pairs from six *C. albicans* isolates. The
+replications in Section 3.3 are not shown here. (a) The measured asymptote
 (0.097), a constant fitted to the same data, and the published block-switch
 model whose asymptote is fixed at 0.5. (b) Leave-one-isolate-out held-out
 negative log-likelihood per pair for the three predictors, showing the gap to
