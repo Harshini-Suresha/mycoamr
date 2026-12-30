@@ -59,38 +59,22 @@ probabilistic annotation of antifungal resistance variants}
 catalogued resistance mutation is present. In \textit{Candida albicans}, an
 obligately heterozygous diploid, presence is not the phenotypically relevant
 quantity: a heterozygous resistance allele is buffered by its wild-type
-homologue, as allele-replacement experiments show directly. No annotation tool
-reports whether any wild-type copy remains; the parameters needed to compute it
-are assumed rather than measured; and the magnitude of the effect on resistance
-phenotype has never been quantified, in either direction.\\
-\textbf{Results:} This is a measurement and instrument paper: it establishes
-the parameters and the estimator, and does not establish phenotypic
-prediction. mycoamr computes P(no wild-type copy) from read counts with calibrated
-uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
-loss of heterozygosity. Two parameters that published practice assumes are
-measured here instead. From 12\,890\,743 read-resolved heterozygous pairs the
-unresolved-phase \textit{trans} probability among read-resolvable pairs is
-0.097 in \textit{C. albicans}, not the assumed 0.5, and substituting it cuts
-held-out error on those pairs by 56\% in six of six isolates --- but in three
-genomes with long-read haplotype assemblies the \textit{trans} fraction where
-short reads cannot resolve phase, which is where the parameter is applied,
-exceeds each genome's own resolved fraction by 0.08 (0.38 against 0.30),
-so the population the prior governs is not the one it is measured on; the mean conversion tract is
-selected at 100 kb in six of six folds, never the assumed 1 Mb.
-Pre-registered replications show the value does not travel: 0.1083 over 765\,719 pairs in a second
-\textit{C. albicans} study, inside a window fixed in advance, but 0.1908 over
-1\,979\,816 pairs in \textit{C. tropicalis}. Fitting the long-range asymptote itself, which no model in the conventional set estimates, puts it \textbf{below 0.5 in both species even when the model is free to return 0.5} --- 95\% profile upper limits of 0.372 and 0.433. Those intervals are wider than the cap we registered for quoting a value, so we report the bound and not an estimate. An independent phasing tool run on the same reads
-also excludes 0.5 and returns twice our value, so the assumption is wrong in
-both species while the correct value is species- and
-implementation-dependent, and mycoamr ships the measurement rather than the
-constant. Across 81\,811 sites called by two independent callers their hard
-calls disagree at 6.3\% while the posterior matches the other caller at
-98.9\%. Seven pre-registered endpoints returned nulls. The informative one
-bounds the central prediction: on the one public cohort able to ask --- 119
-\textit{C. tropicalis} isolates powered to 1.125 MIC doublings --- any effect
-of P(no wild-type copy) on minimum inhibitory concentration lies below that
-bound. Four of the remaining arms could not have reported an effect of any
-size, which we diagnose rather than present as evidence of absence.\\
+homologue. No annotation tool reports whether any wild-type copy remains, and
+the parameters needed to compute it are assumed rather than measured.\\
+\textbf{Results:} mycoamr computes P(no wild-type copy) from read counts with
+calibrated uncertainty, propagating allelic depth, declared ploidy, phasing
+and inferred loss of heterozygosity. We measure two parameters that published
+practice assumes. Over 12\,890\,743 read-resolved heterozygous pairs the
+\textit{trans} probability is 0.097 in \textit{C. albicans}, not the assumed
+0.5, and substituting it cuts held-out error by 56\% in six of six isolates;
+the mean conversion tract is selected at 100\,kb, not 1\,Mb. The value is
+species-specific (0.1908 in \textit{C. tropicalis}), so mycoamr ships the
+measurement rather than a constant. Where two independent callers' hard calls
+disagree, at 6.3\% of 81\,811 sites, the posterior matches the other caller at
+98.9\%. This is a measurement and instrument paper: on the one public cohort
+able to ask, any effect of P(no wild-type copy) on minimum inhibitory
+concentration lies below 1.125 doublings, so we establish the estimator and
+its parameters, not phenotypic prediction.\\
 \textbf{Availability and implementation:} mycoamr is open source and available
 at \url{https://github.com/Harshini-Suresha/mycoamr} under the MIT
 license. An archived release (v1.1.0) is available at
@@ -128,7 +112,7 @@ copy in the Darlington strain produced only a modest increase in resistance,
 while homozygous substitution went considerably further \citep{kakeya2000}.
 
 The phenotypically relevant quantity is therefore not whether the mutation is
-present but \textbf{whether any wild-type copy remains}. That depends on
+present but whether any wild-type copy remains. That depends on
 zygosity, on copy number, on phase when two mutations occur in one gene, and
 on loss of heterozygosity, which removes the buffering homologue and is a
 recognised route to azole resistance \citep{coste2007,todd2019,vandezande2024,scott2026}. None of these is reported by any current annotation tool, and
@@ -146,9 +130,9 @@ occupying it \citep{elrashidy2025zygosity,pearce2026interpretable}: the second s
 splice and decay effects validated in 83\% of carriers where the variant was
 present on all gene copies against 47\% in heterozygous carriers, attributing
 the gap to the wild-type allele diluting the mutant signal ---
-\textbf{an independent group, using an unrelated method on human disease variants,
+an independent group, using an unrelated method on human disease variants,
 measuring the effect we argue should be modelled rather than tolerated as
-noise}. We read that as corroboration of the premise, not as a quantity to
+noise. We read that as corroboration of the premise, not as a quantity to
 calibrate against. A parallel effort predicts antifungal resistance from
 population-genomic footprints \citep{jay2026popgen}, a different route
 to the same clinical question that does not model the surviving copy. The
@@ -161,15 +145,15 @@ Supplementary Section S10 and retains none of the quantities this paper needs;
 the platform is a curated catalogue rather than a caller, so it is cited here
 as context and not scored there.
 
-\textbf{What this paper establishes, and what it does not.} This is a
+What this paper establishes, and what it does not. This is a
 measurement and instrument paper. Its contribution is that two parameters
 published practice assumes are measured here instead, that one of them is
 wrong by a wide margin and wrong in a direction that matters, and that the
 quantity those parameters feed is computed with calibrated uncertainty and
 validated against haplotype-resolved assemblies at 99.87\% on 312\,655 pairs.
 
-\textbf{It does not establish that P(no wild-type copy) predicts azole
-resistance.} We set out to test that too, and it is the one claim the data
+It does not establish that P(no wild-type copy) predicts azole
+resistance. We set out to test that too, and it is the one claim the data
 refuse: on the single public cohort powered to ask, any effect lies below
 1.125 MIC doublings. We state this here rather than at the end because it
 bounds how the rest should be read. A reader looking for a tool validated
@@ -360,23 +344,23 @@ not a published measurement, and we do not claim otherwise. It is also
 testable, because read pairs spanning two heterozygous sites resolve phase
 directly.
 
-Across six isolates and \textbf{12,890,743 read-resolved heterozygous pairs},
-the \textit{trans} probability among read-resolvable pairs is \textbf{0.097
-(95\% CI 0.090-0.104)}, stable on any five of the six (0.0950 to 0.1000).
-Substituting it for 0.5 \textbf{reduces held-out prediction error by 56\% in six of
-six isolates} (Fig.~\ref{fig:phase}) against read-resolved ground truth --- the one utility claim
+Across six isolates and 12,890,743 read-resolved heterozygous pairs,
+the \textit{trans} probability among read-resolvable pairs is 0.097
+(95\% CI 0.090-0.104), stable on any five of the six (0.0950 to 0.1000).
+Substituting it for 0.5 reduces held-out prediction error by 56\% in six of
+six isolates (Fig.~\ref{fig:phase}) against read-resolved ground truth --- the one utility claim
 this paper establishes.
 
-\textbf{The value does not travel across species.} Two replications were
+The value does not travel across species. Two replications were
 registered with a window fixed in advance. In a second \textit{C. albicans}
 study it holds: 0.1083 (95\% CI [0.1076, 0.1090]) over 765,719 pairs, inside the
 window. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
-1,979,816 pairs, far outside it. \textbf{Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's.} Eleven isolates across those four studies pool to \textbf{0.2096} (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong in both
+1,979,816 pairs, far outside it. Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's. Eleven isolates across those four studies pool to 0.2096 (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong in both
 species, but the correct value is species-specific, so mycoamr ships the
 measurement rather than a constant.
 
-\textbf{That figure is a near-range fraction, not the asymptote, and we report it
-as such.} It comes from the flat model, which fits one constant to pairs
+That figure is a near-range fraction, not the asymptote, and we report it
+as such. It comes from the flat model, which fits one constant to pairs
 at most 600 bp and eight heterozygous-site steps apart. In 14 of the 15
 isolates with committed per-bin records a distance-dependent model fits better
 than flat, by 119 to 2,461 AIC units, so P(\textit{trans}) demonstrably
@@ -386,29 +370,29 @@ original set estimates that limit: three hold it at 0.5 by construction.
 
 We therefore fitted it, as $a$ in
 $P(\textit{trans} \mid k) = a\,(1 - (1 - 2q)^{k})$, with a
-per-base-pair term and a profile-likelihood interval. \textbf{A model free to
-return 0.5 does not return it.} The asymptote is
-\textbf{0.163} (95\% profile CI [0.160,
+per-base-pair term and a profile-likelihood interval. A model free to
+return 0.5 does not return it. The asymptote is
+0.163 (95\% profile CI [0.160,
 0.372]) in \textit{C. albicans} and
-\textbf{0.244} ([0.243, 0.433]) in
+0.244 ([0.243, 0.433]) in
 \textit{C. tropicalis}, and this model beats all four earlier ones in
-\textbf{15 of 15} isolates; in every isolate the fitted asymptote exceeds that
+15 of 15 isolates; in every isolate the fitted asymptote exceeds that
 isolate's flat constant, by 1.3 to 1.5 fold, as the rise requires. Two
 qualifications belong with those numbers. The intervals are
 0.21 and 0.19 wide against a pre-registered cap
-of 0.20, so \textbf{the asymptote is bounded below 0.5, not pinned}: against
+of 0.20, so the asymptote is bounded below 0.5, not pinned: against
 the point estimates 0.5 is high by about 3.1-fold and 2.1-fold, and against
 the upper confidence limits by only about 1.3-fold. And \textit{a} is a
 model-based extrapolation --- 99.9\% of resolved pairs lie within 400 bp, so
-nothing here observes long-range phase directly. The \textit{C. albicans} asymptote was first fitted on the three isolates whose per-bin records were committed, and has since been re-fitted on \textbf{seven} --- adding a third study's four, 1,627,600 resolved pairs in all --- giving \textbf{0.1716} [0.1695, 0.3787], inside the three-isolate interval. The original six behind 0.097 are not among them and are not refitted.
+nothing here observes long-range phase directly. The \textit{C. albicans} asymptote was first fitted on the three isolates whose per-bin records were committed, and has since been re-fitted on seven --- adding a third study's four, 1,627,600 resolved pairs in all --- giving 0.1716 [0.1695, 0.3787], inside the three-isolate interval. The original six behind 0.097 are not among them and are not refitted.
 
-\textbf{An independent phasing tool agrees that 0.5 is wrong and disagrees about
-the value.} WhatsHap 2.8 \citep{patterson2015whatshap} --- chosen over HapCUT2 \citep{edge2017hapcut2} only because it reads our VCFs unmodified, not on accuracy grounds --- which solves
+An independent phasing tool agrees that 0.5 is wrong and disagrees about
+the value. WhatsHap 2.8 \citep{patterson2015whatshap} --- chosen over HapCUT2 \citep{edge2017hapcut2} only because it reads our VCFs unmodified, not on accuracy grounds --- which solves
 the weighted minimum-error-correction problem rather than counting read-level
 majorities, returns 0.2033
 ([0.2028, 0.2038]) over
 2,889,392 pairs --- far below 0.5, and
-\textbf{twice mycoamr's value}. Run on the same four BAMs, the same VCFs and
+twice mycoamr's value. Run on the same four BAMs, the same VCFs and
 the same reference, mycoamr returns 0.1011, inside
 its registered window and matching its value on two earlier cohorts, so the
 gap is the method and not the cohort: every isolate falls in
@@ -417,13 +401,13 @@ times more pairs, because its phase sets link transitively through chains of
 overlapping reads while mycoamr requires direct read evidence per pair. The
 extra pairs it admits are the more weakly linked ones, which by the distance
 dependence above are the more often \textit{trans}, so the gap has the
-direction that dependence predicts. \textbf{The quantity is therefore
+direction that dependence predicts. The quantity is therefore
 implementation-dependent at the factor-of-two level, and a user substituting a
 measured value should measure it with the tool they will annotate
-with.} Nothing in the gap rescues 0.5, which lies outside every interval
+with. Nothing in the gap rescues 0.5, which lies outside every interval
 either tool produces.
 
-\textbf{Against long reads, the phasing is right and the prior is applied to the wrong population.} The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of \textit{C. albicans} NCYC 4144 (GCA\_005890765.1 and GCA\_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0\% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on \textbf{99.87\%}: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads \textbf{cannot} --- the pairs the prior actually governs --- the \textit{trans} fraction is \textbf{0.3808} ([0.3772, 0.3844]), against this strain's \emph{own} resolved-pair fraction of 0.2959 --- a within-genome gap of \textbf{+0.0813}. \textbf{This was a registered endpoint and it failed}, against a bar of 0.25 fixed before the assemblies were aligned. A pre-registered replication on two further genomes (NCYC 4145 and NCYC 4146, selected by a rule fixed before measurement) reproduces the gap at \textbf{+0.0785} and \textbf{+0.0810}, each genome's unresolved 95\% lower bound lying strictly above its own resolved fraction: \textbf{three genomes, the same +0.08}. The effect is a property of the species, not of one strain's assemblies. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in \textit{trans}; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are --- 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all --- which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. \textbf{0.5 remains excluded} by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why \texttt{DEFAULT\_P\_TRANS\_UNRESOLVED} remains 0.5 with the measurement shipped beside it rather than in its place. We are explicit about the grounds, because accuracy is not among them: against 0.3808 the assumed 0.5 is wrong by $+0.119$ and this strain's own resolved value by $-0.085$, so the measurement is if anything the closer of the two. The default is kept because of the \emph{direction} of the error. Higher \textit{trans} raises P(no wild-type copy) and so raises the chance of calling resistance; understating it misses resistance, the worse clinical error. The assemblies are themselves inferred, and the claim is that the two populations differ by about 0.08 wherever we can measure both --- not that any single constant is correct for an unmeasured genome.
+Against long reads, the phasing is right and the prior is applied to the wrong population. The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of \textit{C. albicans} NCYC 4144 (GCA\_005890765.1 and GCA\_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0\% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on 99.87\%: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads cannot --- the pairs the prior actually governs --- the \textit{trans} fraction is 0.3808 ([0.3772, 0.3844]), against this strain's \emph{own} resolved-pair fraction of 0.2959 --- a within-genome gap of +0.0813. This was a registered endpoint and it failed, against a bar of 0.25 fixed before the assemblies were aligned. A pre-registered replication on two further genomes (NCYC 4145 and NCYC 4146, selected by a rule fixed before measurement) reproduces the gap at +0.0785 and +0.0810, each genome's unresolved 95\% lower bound lying strictly above its own resolved fraction: three genomes, the same +0.08. The effect is a property of the species, not of one strain's assemblies. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in \textit{trans}; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are --- 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all --- which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. 0.5 remains excluded by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why \texttt{DEFAULT\_P\_TRANS\_UNRESOLVED} remains 0.5 with the measurement shipped beside it rather than in its place. We are explicit about the grounds, because accuracy is not among them: against 0.3808 the assumed 0.5 is wrong by $+0.119$ and this strain's own resolved value by $-0.085$, so the measurement is if anything the closer of the two. The default is kept because of the \emph{direction} of the error. Higher \textit{trans} raises P(no wild-type copy) and so raises the chance of calling resistance; understating it misses resistance, the worse clinical error. The assemblies are themselves inferred, and the claim is that the two populations differ by about 0.08 wherever we can measure both --- not that any single constant is correct for an unmeasured genome.
 
 \begin{figure*}[t]
 \centering
@@ -460,26 +444,26 @@ with every isolate drawn over the distribution rather than binned; median
 Hard genotype calls from bcftools \citep{li2011samtools} and DeepVariant \citep{poplin2018deepvariant} --- one classical, one deep
 learning --- disagree at 6.3\% of the 81,811 sites where both emit a call. The
 posterior's maximum \textit{a posteriori} genotype matches the other caller at
-\textbf{98.9\%} of those sites (Supplementary Section S4):
-\textbf{the posterior agrees with an independent caller better than that caller's
-hard calls agree with ours, in all four isolates.} The disagreement
+98.9\% of those sites (Supplementary Section S4):
+the posterior agrees with an independent caller better than that caller's
+hard calls agree with ours, in all four isolates. The disagreement
 concentrates where bcftools calls heterozygous and DeepVariant
 homozygous-alternate, precisely the boundary the method exists to resolve.
 This is agreement, not accuracy: neither caller is a reference standard and no
 precision or recall is derived from it.
 
-\textbf{Scaled to 28 isolates the direction holds, under a test registered
-first.} Twenty-four further isolates were called with the same pipeline
+Scaled to 28 isolates the direction holds, under a test registered
+first. Twenty-four further isolates were called with the same pipeline
 and scored under a protocol registered before any of them existed. The
 posterior's agreement with the orthogonal caller exceeds the callers'
-agreement with each other in \textbf{27 of 28 isolates}. The registered
+agreement with each other in 27 of 28 isolates. The registered
 primary regressed map agreement on hard-call agreement against a null of slope
 1 --- what a posterior degrading on hard isolates exactly as the hard caller
-does would give: the observed slope is \textbf{0.0079}, 95\% bootstrap CI
+does would give: the observed slope is 0.0079, 95\% bootstrap CI
 [-0.205, 0.086], so the upper bound falls below 1 and both pre-committed
 criteria are met.
 
-\textbf{Two limits are owed, and the second is the more serious.} Three of the
+Two limits are owed, and the second is the more serious. Three of the
 four original isolates come from one cohort \citep{coste2007}, a dependence
 recorded in the released input rather than resolved. And the test's criteria
 are passed by a predictor that ignores the data entirely: a constant has no
@@ -487,34 +471,34 @@ variance, so its slope is zero and it beats the hard caller on every isolate.
 That test shows only that the posterior does not track isolate difficulty and
 is not the hard caller relabelled, not that it is accurate.
 
-\textbf{A proper scoring rule closes that specific gap.} The posterior's
+A proper scoring rule closes that specific gap. The posterior's
 multiclass Brier score was compared with climatology --- each isolate's own
 empirical genotype frequencies, fitted in-sample. A constant predictor
 \textit{is} climatology and scores exactly zero, so the control that passes the
 slope test fails this one before any data is seen. The registered result is a
 mean Brier skill score of
-\textbf{0.975}, 95\% CI [0.968, 0.980], positive in \textbf{28 of 28} --- which
+0.975, 95\% CI [0.968, 0.980], positive in 28 of 28 --- which
 should not be read as the model's quality, because a crude allele-fraction
 rule with no model (thresholds at 0.2 and 0.8, flat 0.9/0.05 probabilities)
 scores 0.919 and also beats climatology on all 28. Against that harder
 baseline the posterior stays ahead by a mean paired Brier difference of 0.056
 in 27 of 28, computed after the registered result and so exploratory.
 
-\textbf{The confirmatory version is positive, at a third of that effect.} It
+The confirmatory version is positive, at a third of that effect. It
 was registered with the comparator's constants, the metric, both thresholds
 and the isolate set fixed in advance, then run on 28 \textit{C. tropicalis}
 isolates from an independent cohort \citep{fan2023}, all called with
 DeepVariant against the MYA-3404 reference --- scoring a posterior built from
 bcftools' own allele depths against bcftools' own genotypes would be circular.
-The posterior is ahead by a mean paired Brier difference of \textbf{0.0172},
-95\% bootstrap CI [0.0168, 0.0176], positive in \textbf{28 of 28}; both
+The posterior is ahead by a mean paired Brier difference of 0.0172,
+95\% bootstrap CI [0.0168, 0.0176], positive in 28 of 28; both
 pre-committed criteria are met. That is the ordinary behaviour of an effect
 first measured on the data that suggested it: what survived confirmation is
 the sign and its consistency, not the magnitude, and it says nothing about
 that margin mattering clinically.
 
-\textbf{The shared-site denominator flatters every number above,
-measurably.} Restricting to sites both callers report discards those they
+The shared-site denominator flatters every number above,
+measurably. Restricting to sites both callers report discards those they
 disagree about most. Over the union, where a site only one caller reports
 counts as disagreement about whether a variant exists, DeepVariant and
 FreeBayes \citep{garrison2012freebayes} agree at 15.444\% rather than 94.480\%,
@@ -525,7 +509,7 @@ one caller reports, 0.9833 at two and 0.9921 at three, least certain exactly
 where callers conflict. Neither rate is an error rate for mycoamr; both
 describe its input.
 
-\textbf{The comparator a reviewer will reach for is the caller's own genotype likelihoods, and the posterior beats them.} Every modern caller emits per-genotype likelihoods in the \texttt{PL} field, which predict exactly what the posterior predicts; if they are as well calibrated, the posterior adds nothing at the genotype level. Scored over 134,735 shared sites against DeepVariant's genotypes, with \texttt{PL} given the same priors as the posterior so that only the emission model differs, the posterior is ahead by a mean paired Brier difference of \textbf{0.1043} (95\% bootstrap CI [0.0703, 0.1370]), in \textbf{4 of 4} isolates. Giving \texttt{PL} no prior changes the margin by about 0.002, so the result does not turn on which prior the comparator gets; both variants were registered in advance for that reason. \textbf{The absolute scores are poor for both predictors} --- three of four isolates score worse than a uniform guess --- because the scoring truth is another caller's opinion and any confident predictor is punished where the two callers confidently disagree. The claim is therefore strictly relative: given the same reads, the model extracts more than the caller's own likelihood does. GATK and Octopus were not available in this environment, so this is not a head-to-head against those callers.
+The comparator a reviewer will reach for is the caller's own genotype likelihoods, and the posterior beats them. Every modern caller emits per-genotype likelihoods in the \texttt{PL} field, which predict exactly what the posterior predicts; if they are as well calibrated, the posterior adds nothing at the genotype level. Scored over 134,735 shared sites against DeepVariant's genotypes, with \texttt{PL} given the same priors as the posterior so that only the emission model differs, the posterior is ahead by a mean paired Brier difference of 0.1043 (95\% bootstrap CI [0.0703, 0.1370]), in 4 of 4 isolates. Giving \texttt{PL} no prior changes the margin by about 0.002, so the result does not turn on which prior the comparator gets; both variants were registered in advance for that reason. The absolute scores are poor for both predictors --- three of four isolates score worse than a uniform guess --- because the scoring truth is another caller's opinion and any confident predictor is punished where the two callers confidently disagree. The claim is therefore strictly relative: given the same reads, the model extracts more than the caller's own likelihood does. GATK and Octopus were not available in this environment, so this is not a head-to-head against those callers.
 
 \subsection{Further results, reported in full in the Supplementary Material}
 
@@ -534,25 +518,25 @@ Supplementary Material, because none of them bears on the two claims this
 paper makes. Each is pre-registered where it was registered at all, and each
 supplementary section carries its artefacts and plan hashes.
 
-\textbf{Against the established fungal resistance caller} (Supplementary
+Against the established fungal resistance caller (Supplementary
 Section S4), mycoamr reports more resistance-associated variants at equal
 precision, and the per-isolate comparisons and every missed call are
-tabulated there. \textbf{On a truth set, with the conflict rule ablated and
-the upstream caller swapped} (Supplementary Section S3), accuracy is unchanged
+tabulated there. On a truth set, with the conflict rule ablated and
+the upstream caller swapped (Supplementary Section S3), accuracy is unchanged
 by substituting the caller, so the result is not an artefact of one calling
-pipeline. \textbf{In real isolates the presence-based and zygosity-aware
-representations disagree at scale} (Supplementary Section S4), while
-\textbf{on synthetic truth presence-based calling is no better than chance}
+pipeline. In real isolates the presence-based and zygosity-aware
+representations disagree at scale (Supplementary Section S4), while
+on synthetic truth presence-based calling is no better than chance
 (Supplementary Section S11), which is the cleaner statement of the same point.
-\textbf{A trained network beats the analytic posterior} on held-out data, and
+A trained network beats the analytic posterior on held-out data, and
 its registered verdict remains negative (Supplementary Section S11).
-\textbf{The capability table, checked line by line against each pipeline's own
-source and output} rather than its documentation, is given in Supplementary Section~S12. \textbf{Loss of heterozygosity is spatially
-concentrated at every window size} (Supplementary Section S6), which is also
+The capability table, checked line by line against each pipeline's own
+source and output rather than its documentation, is given in Supplementary Section~S12. Loss of heterozygosity is spatially
+concentrated at every window size (Supplementary Section S6), which is also
 where the atlas, the telomere analysis and the held-out replication sit.
-\textbf{Applied to a 157-isolate survey} (Supplementary Section S1), the
+Applied to a 157-isolate survey (Supplementary Section S1), the
 buffered-call counts and cohort composition are reported in full.
-\textbf{Annotation cost is linear in variant count and small} --- end-to-end
+Annotation cost is linear in variant count and small --- end-to-end
 annotation of a 105,837-variant VCF takes about 1.4~s locally with FungAMR
 cached, i.e. seconds per isolate.
 
@@ -561,7 +545,7 @@ cached, i.e. seconds per isolate.
 The central prediction --- that P(no wild-type copy) predicts minimum
 inhibitory concentration better than the binary rule --- was registered with
 its threshold and its primary comparison fixed in advance, and tested.
-\textbf{It returned a null.} So did six further registered endpoints: a
+It returned a null. So did six further registered endpoints: a
 serial-isolate architecture test, a telomere-proximal analysis in a second
 species, a cross-sectional \textit{C. tropicalis} replication, a
 severity-weighted dosage arm, allele dosage at \textit{ERG11} across the
@@ -570,8 +554,8 @@ registered before its data were inspected, no threshold was moved after the
 fact, and each is reported with the plan hash under which it ran
 (Supplementary Section S7).
 
-\textbf{They are not, however, seven tests, and we report that against
-ourselves.} A null is informative only if the design could have returned
+They are not, however, seven tests, and we report that against
+ourselves. A null is informative only if the design could have returned
 the other answer, and on four of the seven it could not. By the
 residual-resampling protocol registered before the script was written, the
 four refittable MIC-regression arms reach 80\% power --- against the
@@ -584,7 +568,7 @@ designs, not the test: the \textit{C. tropicalis} cohort offers three
 distinct covariate patterns across 50 isolates, so most bootstrap resamples
 are rank-deficient and the interval's lower bound is pinned at zero.
 
-\textbf{One null is informative.} The v1.38 \textit{ERG11} dosage arm,
+One null is informative. The v1.38 \textit{ERG11} dosage arm,
 powered to 1.125 doublings on 119 isolates, called every registered isolate
 with no download failure and cleared every not-evaluable floor: beta +0.379
 for P(no wild-type copy), bootstrap interval [-0.266, +1.011], Freedman-Lane
@@ -595,17 +579,17 @@ interval crosses zero; reading the sign as weak support is what the registered
 rule exists to prevent. Excluding censored MICs rather than entering them at
 their boundary agrees (n = 111, \textit{P} = 0.531).
 
-\textbf{The obvious rescue was pre-registered, run, and it removed the
-trend.} The primary \textit{C. albicans} frame (n = 50) gave +2.103
+The obvious rescue was pre-registered, run, and it removed the
+trend. The primary \textit{C. albicans} frame (n = 50) gave +2.103
 doublings at \textit{P} = 0.102. Extending to the registered secondary frame
 --- 80 isolates, adding 19 Australian and 11 enriched isolates, the direction
-most likely to reveal an effect --- the increment falls to \textbf{+0.2566}
+most likely to reveal an effect --- the increment falls to +0.2566
 (95\% CI -0.7285 to +2.5797), Freedman-Lane \textit{P} = 0.5546, $\Delta$AIC
-\textbf{+1.68}, which now favours dropping the term, and leave-one-isolate-out
-error gets \textbf{worse} (RMSE 1.019 to 1.046). A 60\% larger cohort in the
++1.68, which now favours dropping the term, and leave-one-isolate-out
+error gets worse (RMSE 1.019 to 1.046). A 60\% larger cohort in the
 direction most likely to reveal an effect did not strengthen the trend; it
-removed it. The registered secondary model itself returns \textbf{-1.1909 at
-\textit{P} = 0.0298} --- nominally significant in the \textbf{wrong}
+removed it. The registered secondary model itself returns -1.1909 at
+\textit{P} = 0.0298 --- nominally significant in the wrong
 direction. We do not claim it, and we leave it on the record rather than drop
 it.
 
@@ -625,8 +609,8 @@ misrepresent both.
 One utility claim is established, and it is narrower than the one the
 Introduction set out to test. Substituting the measured \textit{trans}
 asymptote for the assumed one reduces held-out prediction error by 56\% against
-read-resolved ground truth in every isolate tested. It is established \textbf{on
-read-resolved pairs}, and the parameter is applied to pairs the reads cannot
+read-resolved ground truth in every isolate tested. It is established on
+read-resolved pairs, and the parameter is applied to pairs the reads cannot
 resolve, where in all three genomes with haplotype assemblies the \textit{trans}
 fraction exceeds that genome's own resolved fraction by about 0.08. The utility
 demonstrated and the use made of the parameter are therefore not on the same
@@ -639,7 +623,7 @@ simulation-based calibration and recovers tracts it was not given; the quantity
 is more stable across independent callers than the hard calls it replaces; and
 the 0.5 assumed when phasing is contradicted in both species, by a model free
 to return it and by an independent phasing tool on the same reads.
-\textbf{Two qualifications travel with that last claim.} The asymptote is
+Two qualifications travel with that last claim. The asymptote is
 bounded rather than pinned, its profile intervals being too wide to quote a
 value, and it is implementation-dependent: WhatsHap and mycoamr differ twofold
 on identical BAMs because they differ in which pairs they will classify, so a
@@ -662,12 +646,12 @@ pre-registration can fail this way with no threshold moved; the remedy is to
 register the detectable effect alongside the threshold, as we did for v1.38 and
 not before it.
 
-\textbf{The seventh is not explained that way, and we do not explain it that
-way.} The \citet{fan2023} cohort carries the contrast --- 41 isolates that have
+The seventh is not explained that way, and we do not explain it that
+way. The \citet{fan2023} cohort carries the contrast --- 41 isolates that have
 lost the wild-type copy at \textit{ERG11} and 29 deeply read heterozygotes
 that retain it, across eight MIC doublings --- and the arm was powered to
-detect 1.125 doublings at 80\%. No effect appeared. \textbf{Stated as a bound
-rather than an absence: the effect lies below 1.125 MIC doublings.}
+detect 1.125 doublings at 80\%. No effect appeared. Stated as a bound
+rather than an absence: the effect lies below 1.125 MIC doublings.
 Enlarging the \textit{C. albicans} frame from 50 to 80 isolates, the
 direction most likely to reveal an effect, removed the trend rather than
 sharpening it. The buffering mechanism itself is not in question --- the
@@ -675,7 +659,7 @@ allele-replacement experiments stand --- and nothing here contradicts them.
 What this cohort settles is the magnitude, which those experiments were never
 designed to give.
 
-\textbf{Limitations.} Nothing here is validated experimentally. The premise
+Limitations. Nothing here is validated experimentally. The premise
 has been tested directly by others, by exactly the allele-replacement
 experiment this work does not perform, and every cited experimental series
 used the binary het/hom contrast the method claims to improve on. The
@@ -694,19 +678,19 @@ assembly truth exists only for divergent isolates whose resolved fractions are
 themselves high (0.295 and 0.308 over the same window the unresolved fraction
 is measured on; 0.239 and 0.248 by the library's own adjacent-pair measure),
 while the 0.097 measured across the six
-calibration isolates has \textbf{no orthogonal truth for its unresolved
-population at all}. The population gap is therefore established in direction
+calibration isolates has no orthogonal truth for its unresolved
+population at all. The population gap is therefore established in direction
 and replicated, and unmeasured in magnitude for the isolates the headline value
 comes from. Cross-cohort comparisons of the two numbers conflate the
 population effect with strain divergence and we do not make them.
 
 The priors are fixed, not fitted. Denominators are small, and smaller than the row
 count suggests: the truth set holds 63 rows, 60 of which are evaluated, but
-these yield only \textbf{18 evaluable variant labels} (11/1/2/4 TP/FP/FN/TN),
+these yield only 18 evaluable variant labels (11/1/2/4 TP/FP/FN/TN),
 giving precision 0.917 on $n = 12$ (Wilson 95\% CI 0.65--0.99) and recall
 0.846 on $n = 13$ (0.58--0.96). Those intervals are wide and we quote them
-rather than the point estimates alone. The posterior is robust to caller choice; \textbf{the site set
-is not} --- 17,295 sites, 23.0\% of one caller's biallelic SNV calls, are
+rather than the point estimates alone. The posterior is robust to caller choice; the site set
+is not --- 17,295 sites, 23.0\% of one caller's biallelic SNV calls, are
 absent from the other's output, and 4,995 (8.0\%) the other way, so the
 robustness shown in Section 3.4 is a property of the measurement, not of the
 pipeline feeding it. Finally, nothing in this work has been reviewed by anyone
