@@ -8314,3 +8314,52 @@ from read pairs, not annotation VCFs; no local mapping from those BioSamples to
 called VCFs exists. That arm is **reported as unavailable rather than replaced
 with a substitute cohort**, per this plan's rule that a set which fails to
 produce a measurement is reported and not swapped.
+
+### v1.44 — result
+
+*Plan SHA-256 immediately before this line was added:* `5358f3ec36f63f1434872fb601ac58861155ccf8256f4a1a5be3e878bd2725b3`
+
+**NOT EVALUABLE.** The registration fixed three accessions and required at
+least **2 of 3** with at least **100,000** read-resolved pairs. **None of the
+three reaches it.**
+
+| isolate | read-resolved pairs | floor |
+|---|---|---|
+| SRR28254451 | 61,382 | below |
+| SRR28254452 | 32,575 | below |
+| SRR28254453 | 23,772 | below |
+
+117,729 pairs across all three together, against a floor of 100,000 **each**.
+The kernel completed, `v144_failures.json` is `[]`, and the cohort is complete:
+all three registered accessions ran and returned a measurement. Nothing failed
+mechanically. The isolates are simply not heterozygous enough, at these depths,
+to supply the pairs the estimator needs.
+
+**No *trans* value is quoted from these three, and that is the whole point of
+the floor.** Each isolate's JSON carries one. Reporting it because the kernel
+produced it --- or pooling the three to clear 100,000 --- would be exactly the
+move this floor was registered to prevent, and the registration's own wording
+("reported with per-isolate pair counts") anticipates this outcome. The
+artefacts are committed under `data/v144/trans_prior/` so the counts can be
+checked.
+
+**The registration expected this.** It states that the primary criterion might
+fail and registers it anyway at the same bar, and notes that a more divergent
+genome yields fewer resolved pairs. *Pichia kudriavzevii* is more divergent
+from its reference than either *Candida* species is from theirs, which is the
+same property that made it the right third case.
+
+**What this costs the paper.** The claim that 0.5 is wrong still rests on two
+species, and this endpoint does not extend it to a third. "Two points define a
+line through anything" was the stated motivation, and that objection stands
+unanswered rather than answered negatively --- the result is an absence of
+measurement, not a measurement of absence. Section 3.2's species claim is
+unchanged and no text needs revising; what changes is that a reader asking
+"does this generalise beyond *Candida*?" gets no answer from us.
+
+**Runtime plan hash.** The kernel log stamps
+`ee7ade9ca128bdfee8f9dafd9ca9791bfc0f2ea5aae9263a2fa991c6bb3c394c`, which is
+not this section's prior hash. v1.39 and v1.40 share this: the kernel computes
+the plan digest when it runs rather than carrying the digest fixed at
+registration, so it reflects a later state of the file. Recorded, not
+corrected --- rewriting the stamp would make the provenance worse, not better.
