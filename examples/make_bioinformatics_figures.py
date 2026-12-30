@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 from pathlib import Path
 
 import matplotlib
@@ -356,18 +357,47 @@ def figure3_phase(outdir: Path, val: Path) -> None:
     ax.set_xlabel("separation (heterozygous-site steps)")
     ax.set_ylabel("P(trans)")
     ax.set_ylim(0, 0.56)
-    ax.legend(frameon=False, loc="upper left", handlelength=1.7)
+    # Labelled on the plot, not in a box. The legend sat upper-left, which
+    # is exactly where the 0.5 line runs, so it printed over the series it
+    # described -- and left the middle of the panel empty doing it.
+    right = max(steps)
+    ax.text(right, 0.515, "published model (0.5)", ha="right", va="bottom",
+            fontsize=7.0, color=WARN)
+    ax.text(right, 0.137, f"measured asymptote ({A})", ha="right",
+            va="bottom", fontsize=7.0, color=ACCENT)
+    ax.text(right, 0.054, f"fitted constant ({flat:.3f})", ha="right",
+            va="top", fontsize=7.0, color="#2e7d32")
+    ax.annotate("observed", xy=(steps[2], obs[2]),
+                xytext=(steps[2] + 1.8, 0.27), fontsize=7.0, color=INK,
+                arrowprops={"arrowstyle": "-", "lw": 0.6,
+                            "color": "#9a9a9a", "shrinkA": 1, "shrinkB": 2})
 
+    # A paired slope chart over the six held-out isolates, not three pooled
+    # bars. Three bars showed three numbers and discarded the leave-one-out
+    # structure that makes them worth anything; six lines show that every
+    # isolate improves, which is the actual claim, and show the spread.
     ax = axes[1]
+    per = held["per_isolate"]
+    xs3 = [0, 1, 2]
+    for rec in per:
+        n = rec["negll_per_pair"]
+        ax.plot(xs3, [n["assumed"], n["flat_fitted"], n["measured"]],
+                "-o", ms=2.8, lw=0.9, color=ACCENT, alpha=0.55,
+                markerfacecolor="white", markeredgewidth=0.8, zorder=2)
     pooled = held["pooled_negll_per_pair"]
-    names = ["published\n(0.5)", "fitted\nconstant", "measured\nasymptote"]
-    vals = [pooled["assumed"], pooled["flat_fitted"], pooled["measured"]]
-    bars = ax.bar(names, vals, color=[WARN, "#2e7d32", ACCENT], width=0.62)
-    for b, v in zip(bars, vals, strict=True):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.4f}",
-                ha="center", fontsize=7.4, color=INK)
+    pv = [pooled["assumed"], pooled["flat_fitted"], pooled["measured"]]
+    ax.plot(xs3, pv, "-o", ms=4.4, lw=1.8, color=INK, zorder=3)
+    for x, v in zip(xs3, pv, strict=True):
+        ax.text(x, v + 0.028, f"{v:.4f}", ha="center", fontsize=7.2,
+                color=INK, zorder=4)
+    ax.text(0.5, 0.255, f"{len(per)} isolates, each improving",
+            ha="center", va="bottom", fontsize=6.8, color=ACCENT)
+    ax.set_xticks(xs3)
+    ax.set_xticklabels(["published\n(0.5)", "fitted\nconstant",
+                        "measured\nasymptote"])
+    ax.set_xlim(-0.35, 2.35)
     ax.set_ylabel("held-out negative log-likelihood\nper pair (lower better)")
-    ax.set_ylim(0, 0.80)
+    ax.set_ylim(0.22, 0.80)
 
     fig.tight_layout()
     grid_y(axes.ravel())
@@ -394,38 +424,82 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     scaled = json.loads((val / "missed_calls_benchmark_scaled.json").read_text())
     rows = scaled["per_isolate"]
 
-    # Single-column float: panels stack, so each keeps the full column width.
-    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 3.25))
+    # Full width, side by side; every scPriorDiff results figure spans both
+    # columns, and stacked in one column these printed tall and thin with
+    # half the text column empty beside them.
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.6))
 
+    # Panel A: the pooled confusion matrix, not a histogram of one rate. The
+    # text claims the disagreement concentrates where bcftools calls
+    # heterozygous and DeepVariant homozygous-alternate, "precisely the
+    # boundary the method exists to resolve" -- a claim about WHICH cells
+    # disagree, which a histogram of a single summary rate cannot show.
     ax = axes[0]
+    states = ["het", "hom_alt", "hom_ref"]
+    M = [[0] * 3 for _ in range(3)]
+    for r in rows:
+        for key, n in r["confusion_gt_x_map"].items():
+            a, b = key.split("->")
+            if a in states and b in states:
+                M[states.index(a)][states.index(b)] += n
+    tot = sum(sum(r) for r in M) or 1
+    frac = [[c / tot for c in r] for r in M]
+    # Drop any row the caller never emits -- no hard call in this cohort is
+    # hom-ref, and an empty band of cells is just dead space.
+    keep = [i for i in range(3) if sum(M[i])]
+    M = [M[i] for i in keep]
+    frac = [frac[i] for i in keep]
+    rlab = [states[i] for i in keep]
+    hi = max(max(r) for r in frac)
+    ax.imshow(frac, cmap="Blues", vmin=0, vmax=hi, aspect="auto")
+    for a in range(len(keep)):
+        for b in range(3):
+            if not M[a][b]:
+                continue
+            ax.text(b, a, f"{M[a][b]:,}\n{100 * frac[a][b]:.2f}%",
+                    ha="center", va="center", fontsize=6.6,
+                    color=INK if frac[a][b] < hi * 0.45 else "white")
+    ax.set_xticks(range(3), [s.replace("_", "-") for s in states])
+    ax.set_yticks(range(len(keep)), [s.replace("_", "-") for s in rlab])
+    ax.set_xlabel("posterior maximum a posteriori")
+    ax.set_ylabel("caller hard call")
+    ax.tick_params(length=0)
+
+    # Panel B: every isolate shown. The histogram binned them away and the
+    # scatter against depth answered a question the text does not ask.
+    ax = axes[1]
     rates = sorted(r["gt_vs_map_disagreements"] / r["n_measured"]
                    for r in rows if r["n_measured"])
-    ax.hist(rates, bins=18, color=ACCENT, edgecolor="white", linewidth=0.6)
+    parts = ax.violinplot([rates], positions=[0], widths=0.8,
+                          showextrema=False, showmedians=False)
+    for body in parts["bodies"]:
+        body.set_facecolor(ACCENT)
+        body.set_alpha(0.20)
+        body.set_edgecolor(ACCENT)
+        body.set_linewidth(0.8)
+    rng = random.Random(0)
+    ax.scatter([rng.uniform(-0.08, 0.08) for _ in rates], rates, s=8,
+               color=ACCENT, alpha=0.8, edgecolor="none", zorder=3)
     med = rates[len(rates) // 2]
-    ax.axvline(med, color=WARN, lw=1.4, ls="--", label=f"median {med:.4f}")
-    ax.set_xlabel("disagreement rate (GT vs MAP)")
-    ax.set_ylabel("isolates")
-    ax.legend(frameon=False, loc="upper right")
-    # Narrow stacked panels: the default offset puts the letter on the ticks.
+    ax.plot([-0.28, 0.28], [med, med], color=WARN, lw=1.5, zorder=4)
+    ax.text(0.34, med, f"median {med:.4f}", ha="left", va="center",
+            fontsize=7.0, color=WARN)
+    ax.annotate(f"one isolate at {rates[-1]:.4f},\nretained rather than "
+                "trimmed", xy=(0.02, rates[-1]), xytext=(0.42, rates[-1]),
+                ha="left", va="center", fontsize=6.5, color=INK,
+                arrowprops={"arrowstyle": "-", "lw": 0.6,
+                            "color": "#9a9a9a", "shrinkA": 2, "shrinkB": 3})
+    ax.set_xticks([])
+    ax.set_xlim(-0.55, 1.7)
+    ax.set_ylabel("disagreement rate (hard call vs posterior)")
 
-    ax = axes[1]
-    # Thousands: six-digit ticks do not fit a single column.
-    xs = [r["n_measured"] / 1000 for r in rows]
-    ys = [r["gt_vs_map_disagreements"] / r["n_measured"] for r in rows]
-    ax.scatter(xs, ys, s=15, color=ACCENT, alpha=0.75, edgecolor="none")
-    ax.axhline(scaled["totals"]["gt_vs_map_disagreements"]
-               / scaled["totals"]["n_measured"],
-               color=WARN, lw=1.3, ls="--", label="pooled 0.0422")
-    ax.set_xlabel("measured sites per isolate (thousands)")
-    ax.set_ylabel("disagreement rate")
-    ax.legend(frameon=False, loc="upper right")
-
-    fig.tight_layout(h_pad=4.2)
+    fig.tight_layout(w_pad=2.4)
     grid_y(axes.ravel())
     label_panels(fig, axes.ravel(), "ab",
-                 ["across isolates", "against sites measured"],
-                 [f"{len(rows)} isolates",
-                  f"{sum(r['n_measured'] for r in rows):,} sites"])
+                 ["where the two differ",
+                  "per-isolate rate"],
+                 [f"{sum(r['n_measured'] for r in rows):,} sites, "
+                  f"{len(rows)} isolates", "every isolate shown"])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)

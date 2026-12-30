@@ -350,25 +350,29 @@ either tool produces.
 \caption{The measured \textit{trans} asymptote predicts held-out phase.
 Observed \textit{trans} fraction against separation in heterozygous-site steps,
 pooled over 12\,890\,743 read-resolved pairs from six \textit{C. albicans}
-isolates. The replications in Section 3.3 are not shown here. (a) The measured near-range \textit{trans} fraction (0.097), a constant fitted to the same data, and the conventional block-switch model whose asymptote is held at 0.5. Section~\ref{sec:transprior} fits that asymptote rather than holding it, and the panel labels predate that fit. (b) Leave-one-isolate-out
+isolates. The replications in Section 3.3 are not shown here. (A) The measured near-range \textit{trans} fraction (0.097), a constant fitted to the same data, and the conventional block-switch model whose asymptote is held at 0.5. Section~\ref{sec:transprior} fits that asymptote rather than holding it, and the panel labels predate that fit. (B) Leave-one-isolate-out
 held-out negative log-likelihood per pair for the three predictors, showing the
 gap to the assumption (0.693 against 0.305) and the near-absence of a gap
 between the fitted constant and the saturating form (0.3056 against 0.3046).}
 \label{fig:phase}
 \end{figure*}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig4_disagreement.pdf}
+\includegraphics[width=\textwidth]{../figures/fig4_disagreement.pdf}
 \caption{Hard genotype calls and the posterior disagree at a consistent rate
-across 73 isolates. (A) Distribution of the per-isolate rate at which the
-caller's hard genotype disagrees with the read-count posterior's maximum
-\textit{a posteriori} state, over 8\,918\,330 measured sites; median 0.0379,
-with a single isolate at 0.1246 retained rather than trimmed. (B) The same rate
-against the number of sites measured per isolate, showing no systematic
-dependence on depth of ascertainment; the two clusters correspond to sequencing
-batches.}
+across 73 isolates, and disagree in a particular place. (A) Where they
+differ: the caller's hard genotype against the read-count posterior's maximum
+\textit{a posteriori} state, pooled over 8\,918\,330 measured sites, as counts
+and as a percentage of all sites. Disagreement is not spread evenly over the
+off-diagonal --- hard-call heterozygous against posterior homozygous-reference
+(2.15\%) and hard-call homozygous-alternate against posterior heterozygous
+(1.58\%) carry most of it, while heterozygous against homozygous-alternate
+carries 0.49\%. No hard call in this cohort is homozygous-reference, so that
+row is omitted rather than drawn empty. (B) The per-isolate disagreement rate,
+with every isolate drawn over the distribution rather than binned; median
+0.0379, and a single isolate at 0.1246 retained rather than trimmed.}
 \label{fig:disagreement}
-\end{figure}
+\end{figure*}
 
 \subsection{Where independent callers disagree, the posterior does not}
 
