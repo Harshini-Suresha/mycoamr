@@ -1,0 +1,67 @@
+{% set name = "mycoamr" %}
+{% set version = "1.0.0" %}
+
+# This recipe is kept here so it can be reviewed with the code, and is meant to
+# be copied to bioconda-recipes/recipes/mycoamr/ when submitted. Bioconda pulls
+# the sdist from PyPI, so `version` must name a release that actually exists
+# there: at the time of writing PyPI carries 1.0.0 while this repository is at
+# 1.1.0. Bump both `version` and `sha256` together when 1.1.0 is published --
+# the checksum below was verified by downloading the sdist and hashing it, not
+# copied from a template, and a stale pair will fail Bioconda's own CI rather
+# than install the wrong thing.
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: efde637321ac0cf1628bc0758d8c463de85b843c8835dfcbef0e8e40029fdf1e
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - mycoamr = mycoamr.cli:main
+
+requirements:
+  host:
+    - python >=3.10
+    - hatchling
+    - pip
+  run:
+    - python >=3.10
+    - pandas >=2.0
+    - platformdirs >=4.0
+
+test:
+  imports:
+    - mycoamr
+    - mycoamr.zygosity
+    - mycoamr.annotate
+  commands:
+    - mycoamr --version
+    - mycoamr --help
+
+about:
+  home: https://github.com/Harshini-Suresha/mycoamr
+  summary: Ploidy-aware probabilistic annotation of fungal antimicrobial-resistance variants
+  description: |
+    mycoamr annotates variants against fungal antimicrobial-resistance
+    catalogues and returns, for each matched variant, a genotype posterior, the
+    probability that the locus lies in a loss-of-heterozygosity tract, and the
+    joint probability that no wild-type copy remains. It is built for
+    obligately heterozygous diploids such as Candida albicans, where a
+    heterozygous resistance mutation may be buffered by its wild-type
+    homologue. The trans prior used where phase is unresolved can be measured
+    per genome with `mycoamr calibrate` rather than assumed.
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  doc_url: https://github.com/Harshini-Suresha/mycoamr#readme
+  dev_url: https://github.com/Harshini-Suresha/mycoamr
+
+extra:
+  recipe-maintainers:
+    - Harshini-Suresha

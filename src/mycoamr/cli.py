@@ -16,8 +16,10 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from mycoamr import __version__
 from mycoamr.annotate import ResistanceIndex, annotate
@@ -49,6 +51,48 @@ LICENCE_NOTE = (
     "unmodified to your own cache and transformed in memory; no derived copy "
     "is redistributed. Cite: " + fungamr.CITATION
 )
+
+
+
+def _asymptote_from_calibration(path: Path) -> float:
+    """The measured trans asymptote from a ``mycoamr calibrate --json`` file.
+
+    The asymptote is the flat model's ``p_trans`` -- the proportion of
+    read-resolved pairs in *trans* -- which is the estimator the analysis plan
+    registers and the one the paper's pooled figures are computed from. Not
+    ``p_trans_adjacent``, which is the adjacent-site value and is roughly half
+    of it.
+
+    A file that does not carry the field is an error rather than a silent
+    fallback: the point of passing a calibration is not to assume.
+    """
+    try:
+        payload = json.loads(path.read_text())
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"cannot read calibration {path}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"calibration {path} is not a JSON object")
+    try:
+        value = payload["fit"]["models"]["flat"]["p_trans"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError(
+            f"calibration {path} carries no fit.models.flat.p_trans; it may "
+            "not be a `mycoamr calibrate --json` file"
+        ) from exc
+    asymptote = float(value)
+    if not 0.0 <= asymptote <= 1.0:
+        raise ValueError(
+            f"calibration {path} gives a trans asymptote of {asymptote}, "
+            "which is not a probability"
+        )
+    return asymptote
+
+
+def _resolved_p_trans(args: Any) -> float:
+    """The trans asymptote to use: measured if given, else the convention."""
+    if args.buffering_calibration is not None:
+        return _asymptote_from_calibration(args.buffering_calibration)
+    return float(args.buffering_p_trans_unresolved)
 
 
 def _load_database(
@@ -268,7 +312,7 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         loh_hmm_report=loh_hmm_report,
         buffering=args.buffering,
         buffering_loh_residual_het=args.buffering_loh_residual_het,
-        buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
+        buffering_p_trans_unresolved=_resolved_p_trans(args),
         buffering_trans_q=(
             None if args.no_buffering_trans_model else args.buffering_trans_q
         ),
@@ -343,7 +387,7 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         loh_hmm_posterior_threshold=args.loh_hmm_posterior_threshold,
         buffering=args.buffering,
         buffering_loh_residual_het=args.buffering_loh_residual_het,
-        buffering_p_trans_unresolved=args.buffering_p_trans_unresolved,
+        buffering_p_trans_unresolved=_resolved_p_trans(args),
         buffering_trans_q=(
             None if args.no_buffering_trans_model else args.buffering_trans_q
         ),
@@ -703,13 +747,27 @@ def build_parser() -> argparse.ArgumentParser:
             f"(default: {DEFAULT_LOH_RESIDUAL_HET})"
         ),
     )
-    p.add_argument(
+    trans_prior = p.add_mutually_exclusive_group()
+    trans_prior.add_argument(
         "--buffering-p-trans-unresolved",
         type=float,
         default=DEFAULT_P_TRANS_UNRESOLVED,
         help=(
             "asymptote of the trans probability for an unphased same-gene "
-            f"partner (default: {DEFAULT_P_TRANS_UNRESOLVED})"
+            f"partner (default: {DEFAULT_P_TRANS_UNRESOLVED}, the "
+            "random-assignment convention, which every genome measured so far "
+            "contradicts -- prefer --buffering-calibration)"
+        ),
+    )
+    trans_prior.add_argument(
+        "--buffering-calibration",
+        type=Path,
+        default=None,
+        metavar="JSON",
+        help=(
+            "read the trans asymptote from a `mycoamr calibrate --json` file "
+            "for this genome instead of assuming one; mutually exclusive with "
+            "--buffering-p-trans-unresolved"
         ),
     )
     p.add_argument(

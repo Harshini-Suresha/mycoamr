@@ -170,8 +170,14 @@ whole callset and cannot be reproduced from a variant subset.
 
 When two mutations fall in one gene, whether they lie in *cis* or in *trans*
 determines whether a wild-type copy remains. mycoamr resolves phase from
-overlapping reads where coverage permits, and otherwise applies a prior. The
-value of that prior is itself measured here (Section 3.3).
+overlapping reads where coverage permits, and otherwise applies a prior. That
+prior rises with separation from a per-heterozygous-site switch probability
+*q* towards a long-range asymptote *a*: a pair *k* heterozygous-site steps
+apart is taken to be in *trans* with probability *a*(1 - (1 - 2*q*)^*k*),
+optionally damped by a per-base survival factor. Setting *a* = 0.5 recovers
+the random-assignment limit, in which phase carries no information at long
+range. We make *a* an explicit parameter rather than fixing it, and measure it
+in Section 3.3.
 
 ### 2.5 Validation data and pre-registration
 
@@ -229,10 +235,17 @@ the default at 1 Mb so every artifact here reproduces byte-identically.
 
 ### 3.3 The trans prior is far below the assumed 0.5 in both species, but its value is species-specific
 
-The phase prior of Section 2.4 is assumed in current practice: the published
-block-switch model fixes its long-range asymptote at 0.5, so that two distant
-heterozygous sites are taken to be as likely in *trans* as in *cis*. We measured
-it, and then tested whether the measurement predicts.
+The asymptote *a* of Section 2.4 is not, as far as we can establish, a
+quantity anyone has measured. Read-backed assemblers resolve phase only where
+reads overlap and claim nothing beyond read length [@patterson2015whatshap;
+@edge2017hapcut2]. Population models of the Li-Stephens family accumulate a
+per-step switch probability, so their long-range limit is random assignment,
+with two distant heterozygous sites as likely in *trans* as in *cis*
+[@li2003modeling]. The 0.5 we test against is therefore the limiting behaviour
+of that model class, and the convention adopted where no information exists --
+not a published measurement, and we do not claim otherwise. What is at stake is
+whether phase really does randomise at long range in these genomes. We measured
+*a*, and then tested whether the measurement predicts.
 
 Across six isolates and **12,890,743 read-resolved heterozygous pairs**, the
 *trans* probability asymptotes at **0.097 (95% CI 0.090-0.104)** — **5.2-fold

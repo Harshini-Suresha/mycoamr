@@ -225,7 +225,13 @@ callset and cannot be reproduced from a variant subset.
 When two mutations fall in one gene, whether they lie in \textit{cis} or in
 \textit{trans} determines whether a wild-type copy remains. mycoamr resolves
 phase from overlapping reads where coverage permits, and otherwise applies a
-prior. The value of that prior is itself measured here (Section~3.3).
+prior. That prior rises with separation from a per-heterozygous-site switch
+probability $q$ towards a long-range asymptote $a$: a pair $k$
+heterozygous-site steps apart is taken to be in \textit{trans} with
+probability $a\,(1 - (1 - 2q)^{k})$, optionally damped by a per-base survival
+factor. Setting $a = 0.5$ recovers the random-assignment limit, in which phase
+carries no information at long range. We make $a$ an explicit parameter rather
+than fixing it, and measure it in Section~3.3.
 
 \subsection{Validation data and pre-registration}
 
@@ -300,10 +306,18 @@ cannot be rejected ($\chi^2$ = 13.6, 9 d.f., \textit{P} = 0.1361).}
 but its value is species-specific}
 \label{sec:trans}
 
-The phase prior of Section~2.4 is assumed in current practice: the published
-block-switch model fixes its long-range asymptote at 0.5, so that two distant
-heterozygous sites are taken to be as likely in \textit{trans} as in
-\textit{cis}. We measured it, and then tested whether the measurement predicts.
+The asymptote $a$ of Section~2.4 is not, as far as we can establish, a
+quantity anyone has measured. Read-backed assemblers resolve phase only where
+reads overlap and claim nothing beyond read length
+\citep{patterson2015whatshap, edge2017hapcut2}. Population models of the
+Li--Stephens family accumulate a per-step switch probability, so their
+long-range limit is random assignment, with two distant heterozygous sites as
+likely in \textit{trans} as in \textit{cis} \citep{li2003modeling}. The 0.5 we
+test against is therefore the limiting behaviour of that model class, and the
+convention adopted where no information exists --- not a published
+measurement, and we do not claim otherwise. What is at stake is whether phase
+really does randomise at long range in these genomes. We measured $a$, and then
+tested whether the measurement predicts.
 
 % A 7-digit bold number followed by "read-resolved heterozygous" gives TeX no
 % break point inside the narrow column and ran 10.8pt into the gutter. Let the
