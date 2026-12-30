@@ -7048,3 +7048,90 @@ tract per genome. Establishing recovery of real LOH needs a cohort with
 orthogonally determined boundaries, which this work does not have and does not
 obtain. The manuscript will state the limit in those terms rather than let a
 simulation stand in for a validation.
+
+## v1.46 — Does an independent phasing tool give the same asymptote?
+
+*Plan SHA-256 immediately before this line was added:* `0ce859fc0f4a0b9d87d8f24fe2568de0e70a932cadb068b8f8a137d8204743d1`
+
+Registered 2026-12-30, before the harness exists and before any WhatsHap
+phasing has been summarised. WhatsHap 2.8 was installed and run on one
+chromosome first, to confirm it produces a phased VCF at all; no trans
+fraction was computed from it before this section was written.
+
+### Why this exists
+
+Section 3.3's asymptote is measured by mycoamr's own read-backed phasing.
+Every number in it therefore depends on one implementation of one idea, ours,
+and a reviewer is entitled to ask whether 0.097 is a property of *C. albicans*
+or of our pair-resolution code. The paper also offers no quantitative
+comparison against any established phasing tool, which for a phasing claim is
+a gap.
+
+WhatsHap \citep{patterson2015whatshap} is the natural comparator: read-based,
+widely used, independently implemented, and solving the weighted
+minimum-error-correction problem rather than counting read-level majorities as
+we do.
+
+### The isolates and reference, fixed here
+
+The four *C. albicans* isolates already aligned in this repository with both a
+BAM and a VCF, in sorted order:
+
+    SRR1542425 SRR1544598 SRR1544616 SRR1544621
+
+Reference `data/reference/calb.fa`, SC5314 `GCF_000182965.3`, the assembly
+these BAMs were aligned against: 8 contigs, 14,282,666 bases, digest
+`504c7ff6b5592170`. WhatsHap is run genome-wide with `--ignore-read-groups`
+and the same reference.
+
+From each phased VCF, every pair of heterozygous sites sharing a phase set and
+separated by no more than mycoamr's own `MAX_DISTANCE_DEFAULT` is classified
+*cis* where the two sites carry the same haplotype assignment and *trans*
+otherwise. Pooling is a sum of counts across isolates, with a Wilson 95%
+interval, exactly as in v1.41 and v1.42.
+
+### A methodological difference, registered before the result
+
+**WhatsHap's phase sets are transitively linked and ours are not.** Within a
+block WhatsHap asserts a consistent assignment propagated through chains of
+overlapping reads, so a pair tens of kilobases apart can be phased without any
+single read spanning it. mycoamr requires direct read-level evidence for each
+pair. WhatsHap will therefore classify more pairs, and its longer-separation
+pairs rest on chained inference.
+
+This is a real difference in what is being measured, not noise, and it could
+move the estimate in either direction: chaining adds pairs that our method
+declines to call, and an error anywhere in a chain flips everything downstream
+of it. **This endpoint is therefore a check of the same quantity by a
+different route, not a replication of our measurement**, and it will be
+described that way whatever it returns.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **3 of 4** isolates yield **100,000 or more**
+classifiable pairs.
+
+1. **Primary.** WhatsHap's pooled 95% CI upper bound **below 0.25** --- the
+   same bar as v1.41 to v1.44. This asks whether an independent implementation
+   also puts the asymptote far below the 0.5 convention.
+2. **Secondary.** WhatsHap's pooled point estimate inside **[0.070, 0.130]**,
+   the window already registered for the *C. albicans* asymptote in v1.41 and
+   v1.42 and not invented here. Falling inside it would mean 0.097 is not an
+   artefact of our phasing code; falling outside would mean the two methods
+   disagree about the quantity, which we would have to report as a limitation
+   of the measurement rather than a fact about the genome.
+
+### Declared descriptive, not scored
+
+The same fraction restricted to pairs close enough that both methods have
+direct read evidence, and the per-isolate counts of pairs each method
+classifies. These are descriptive because the restriction threshold is chosen
+after seeing how WhatsHap distributes its phase-set sizes, and no claim rests
+on them.
+
+### What a failure would mean
+
+If the secondary fails, the honest reading is **not** that WhatsHap is wrong.
+It is that the asymptote is method-dependent, and Section 3.3 would have to
+report it as such --- a weaker claim than the one currently made, and one we
+would make.

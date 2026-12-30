@@ -52,7 +52,7 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # per-gene and hsp104 breakdowns carry no thresholds and no verdicts.
     ("v1.37", "P(no wild-type copy) under fluconazole selection",
      "own family; one pre-specified permutation test, veto-only control set"),
-    # v1.41, v1.42, v1.43 and v1.44 are ONE family, deliberately. All three ask
+    # v1.41, v1.42, v1.43, v1.44 and v1.46 are ONE family, deliberately. All three ask
     # whether Section 3.3's measured trans asymptote generalises beyond the
     # six isolates it was measured on -- v1.41 across species in
     # C. tropicalis, v1.42 across studies within C. albicans, v1.43 across
@@ -75,10 +75,10 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # descriptive at registration because three isolates cannot support the
     # leave-one-out comparison v1.34 registered at six.
     ("v1.41", "Generality of the measured trans asymptote (C. tropicalis arm)",
-     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) for any "
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44, v1.46) for any "
       "generality claim; per-cohort primary uncorrected; window descriptive")),
     ("v1.42", "Generality of the measured trans asymptote (C. albicans arm)",
-     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44) for any "
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44, v1.46) for any "
       "generality claim; per-cohort primary uncorrected; log-loss "
       "descriptive by registration")),
     ("v1.43", ("Generality of the measured trans asymptote "
@@ -97,6 +97,11 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # they are reported jointly and uncorrected. It is also not a hypothesis
     # test about nature: the tracts come from the model's own generative
     # process, so there is no population parameter to be wrong about.
+    ("v1.46", ("Independent-tool check of the trans asymptote "
+               "(WhatsHap, C. albicans)"),
+     ("Holm across the replication primaries (v1.41, v1.42, v1.43, v1.44, "
+      "v1.46) for any generality claim; secondary window and the "
+      "direct-evidence restriction descriptive")),
     ("v1.45", "Recovery of simulated LOH tracts by the HMM",
      ("No correction: three distinct properties of one simulated cohort "
       "(detection, localisation, false discovery), reported jointly; not a "
