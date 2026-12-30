@@ -12,6 +12,9 @@
 \documentclass[numsec,webpdf,modern,large]{oup-authoring-template}%
 \usepackage{booktabs}
 \usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{array}
 \newcommand{\societylogo}{}
 
@@ -219,13 +222,36 @@ shown in Fig.~\ref{fig:architecture}.
 
 \subsection{Probabilistic zygosity}
 
-Given reference and alternate read depths at a site, a beta-binomial posterior
-over hom-ref, heterozygous and hom-alt states is computed, with the
-overdispersion parameter fitted and priors (0.6, 0.3, 0.1) fixed a priori.
-P(no wild-type copy) combines this posterior with the probability that the site
-lies in a loss-of-heterozygosity tract, with a residual heterozygosity rate of
-0.02 within tracts. Both constants are fixed rather than fitted, and their
-influence on the headline metric is reported for the grid tested (Supplementary
+Let a site carry $k$ alternate reads out of $n$, and let
+$g \in \{\mathrm{AA}, \mathrm{Aa}, \mathrm{aa}\}$ index the diploid genotype
+states. Reads are beta-binomial given the genotype, with expected alternate
+fraction $\theta_g \in \{\epsilon,\, \tfrac{1}{2},\, 1-\epsilon\}$ and
+concentration $\kappa$:
+\begin{equation}\label{eq:lik}
+P(k \mid n, g) = \mathrm{BetaBin}(k;\, n,\, \theta_g,\, \kappa).
+\end{equation}
+With priors $\pi = (0.6, 0.3, 0.1)$ fixed a priori, the genotype posterior is
+\begin{equation}\label{eq:post}
+P(g \mid k, n) \;\propto\; \pi_g \, P(k \mid n, g).
+\end{equation}
+Loss of heterozygosity enters as a prior over genotypes, not as a multiplier on
+the posterior. If the locus lies in a tract with probability $\ell$, one
+haplotype was duplicated and the other lost, so a formerly heterozygous site
+resolves to either homozygous state with equal probability, leaving a residual
+heterozygosity rate $\eta = 0.02$:
+\begin{equation}\label{eq:lohprior}
+\pi^{\mathrm{LOH}} = \bigl((1-\eta)(\pi_{\mathrm{AA}} + \tfrac{1}{2}\pi_{\mathrm{Aa}}),\;
+\eta,\; (1-\eta)(\pi_{\mathrm{aa}} + \tfrac{1}{2}\pi_{\mathrm{Aa}})\bigr).
+\end{equation}
+The effective prior is the mixture
+$\tilde{\pi}_g = (1-\ell)\pi_g + \ell\,\pi^{\mathrm{LOH}}_g$, and the
+genotype posterior is reweighted from the prior it was computed under to the
+prior it should have had:
+\begin{equation}\label{eq:reweight}
+\tilde{P}(g) \;\propto\; P(g \mid k, n)\, \frac{\tilde{\pi}_g}{\pi_g}.
+\end{equation}
+Both $\epsilon$ and $\eta$ are fixed rather than fitted, and their influence on
+the headline metric is reported for the grid tested (Supplementary
 Section~S3).
 
 \subsection{Loss of heterozygosity}
@@ -240,13 +266,68 @@ callset and cannot be reproduced from a variant subset.
 When two mutations fall in one gene, whether they lie in \textit{cis} or in
 \textit{trans} determines whether a wild-type copy remains. mycoamr resolves
 phase from overlapping reads where coverage permits, and otherwise applies a
-prior. That prior rises with separation from a per-heterozygous-site switch
-probability $q$ towards a long-range asymptote $a$: a pair $k$
-heterozygous-site steps apart is taken to be in \textit{trans} with
-probability $a\,(1 - (1 - 2q)^{k})$, optionally damped by a per-base survival
-factor. Setting $a = 0.5$ recovers the random-assignment limit, in which phase
-carries no information at long range. We make $a$ an explicit parameter rather
-than fixing it, and measure it in Section~\ref{sec:transprior}.
+prior that rises with separation from a per-heterozygous-site switch
+probability $q$ towards a long-range asymptote $a$. A pair $s$
+heterozygous-site steps apart lies in \textit{trans} with probability
+\begin{equation}\label{eq:phase}
+p_{\mathrm{trans}}(s) = a\,\bigl(1 - (1 - 2q)^{s}\bigr)
+ = a\,\bigl(1 - e^{-s/\tau}\bigr), \qquad \tau = -1/\ln(1-2q),
+\end{equation}
+optionally damped by a per-base survival factor; the two forms are the same
+curve, and we fit the right-hand one. Setting $a = 0.5$ recovers the
+random-assignment limit, in which phase carries no information at long range.
+We make $a$ an explicit parameter rather than fixing it, and measure it in
+Section~\ref{sec:transprior}.
+
+\subsection{The estimator}
+\label{sec:estimator}
+
+A variant is unbuffered if no wild-type copy of its gene remains. That happens
+in two disjoint ways: the variant is homozygous-alternate, or it is
+heterozygous and some partner variant in the same gene occupies the other
+copy. Writing $r_j$ for the probability that partner $j$ removes the wild-type
+copy --- the product of its own heterozygous probability and its
+\textit{trans} probability from Eq.~\ref{eq:phase} --- the partner
+contributions compose as independent survival, so
+\begin{equation}\label{eq:main}
+P(\text{no wild-type copy}) = \tilde{P}(\mathrm{aa})
+ + \tilde{P}(\mathrm{Aa})\Bigl(1 - \prod_{j} (1 - r_j)\Bigr).
+\end{equation}
+The second term is what no existing tool computes. Algorithm~\ref{alg:pnwt}
+gives the procedure, including the cases in which the quantity is undefined
+and is returned as missing rather than as a number.
+
+\begin{algorithm}[t]
+\caption{P(no wild-type copy) for one resistance variant}
+\label{alg:pnwt}
+\begin{algorithmic}[1]
+\Require alt/total depths $(k, n)$; LOH probability $\ell$ or \textsc{None};
+partners $\mathcal{J}$; priors $\pi$; residual $\eta$; ploidy $c$
+\Ensure probability in $[0,1]$ or \textsc{Missing}, with caveats
+\Function{PNoWildType}{$k, n, \ell, \mathcal{J}, \pi, \eta, c$}
+  \State $C \gets \emptyset$ \Comment{reported with the estimate}
+  \If{$c < 2$} \Return \textsc{Missing} \Comment{no second copy}
+  \EndIf
+  \If{$(k,n)$ absent} \Return \textsc{Missing} \Comment{missing, not prior}
+  \EndIf
+  \State $P \gets$ \Call{Posterior}{$k, n, \pi$} \Comment{Eq.~\ref{eq:lik}--\ref{eq:post}}
+  \If{$\ell = $ \textsc{None}}
+    \State $\tilde{P} \gets P$; \; $C \gets C \cup \{\text{``LOH not assessed''}\}$
+  \Else
+    \State $\pi^{\mathrm{LOH}} \gets$ Eq.~\ref{eq:lohprior} from $\pi, \eta$
+    \State $\tilde{\pi}_g \gets (1-\ell)\pi_g + \ell\,\pi^{\mathrm{LOH}}_g$ for each $g$
+    \State $\tilde{P}(g) \gets P(g)\,\tilde{\pi}_g/\pi_g$, renormalised \Comment{Eq.~\ref{eq:reweight}}
+  \EndIf
+  \State $S \gets 1$ \Comment{wild-type survival}
+  \For{$j \in \mathcal{J}$}
+    \State $r_j \gets \tilde{P}_j(\mathrm{Aa}) \cdot p_{\mathrm{trans}}(s_j)$ \Comment{Eq.~\ref{eq:phase}, or read-resolved}
+    \If{phase of $j$ unresolved} \State $C \gets C \cup \{\text{``phase unresolved''}\}$ \EndIf
+    \State $S \gets S \cdot (1 - r_j)$
+  \EndFor
+  \State \Return $\tilde{P}(\mathrm{aa}) + \tilde{P}(\mathrm{Aa})(1 - S)$, with $C$ \Comment{Eq.~\ref{eq:main}}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
 
 \subsection{Validation data and pre-registration}
 
