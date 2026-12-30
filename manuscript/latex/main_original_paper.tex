@@ -763,6 +763,35 @@ effect nor its absence: every interval is too wide to exclude anything of
 interest, which is the honest reading of underpowered nulls and is reported in
 place of a claim that the effect is absent.
 
+\textbf{On four of those arms the registered rule could not have fired, and we
+report that against ourselves.} Asked what effect each arm could have detected,
+by the same residual-resampling protocol used for v1.38 and registered before
+the script was written, the four refittable MIC-regression arms reach 80\%
+power --- against the significance condition alone --- only at effects of 12.0,
+25.5, 4.5 and 5.0 MIC doublings measured across each predictor's observed
+range, against the 9.0 doublings of MIC actually present. Three of the four
+therefore required an effect larger than the entire observed spread of the
+outcome. Worse, each arm's registered rule requires three conditions together,
+and under all three no arm reaches 80\% power at any effect size tested, up to
+nearly twice the outcome's range. Separating the conditions shows why: at that
+extreme the significance and Akaike conditions both reach certainty while the
+bootstrap confidence-interval condition sits at 0.335 in the
+\textit{C.\ albicans} arms and at \textbf{zero} in the
+\textit{C.\ tropicalis} arms. The cause is the designs, not the test --- the
+\textit{C.\ tropicalis} cohort offers only three distinct covariate patterns
+across 50 isolates, so 60\% of bootstrap resamples are rank-deficient and the
+interval's lower bound is pinned at zero, which is exactly its published value
+of $[0.0, 2.857]$; in the \textit{C.\ albicans} arms P(no wild-type copy)
+correlates with the predictor it is added to at 0.941 and 0.986. A
+well-conditioned synthetic design meets all three conditions at 1.000. The
+thresholds were left where they were set, and that record stands; but leaving a
+threshold untouched is not the same as having set it somewhere a result could
+reach, and on these four arms it was not. We state this because it is the
+sharper criticism of the registration than the one a reader would otherwise
+make, and because it makes no null into a positive: it replaces ``no effect was
+detected'' with ``this design could not have detected one, and in two arms
+could not have reported one at all''.
+
 \textbf{Such cohorts are rare, and that rarity is structural.} Testing
 the prediction requires a cohort with both retained heterozygosity and varying
 resistance phenotype, and in the public archive these are largely
@@ -915,6 +944,15 @@ surveys that do exist report no genomes \citep{mctaggart2020,alkhars2023} ---
 because the sampling that generates public fungal genomes selects against their
 co-occurrence. We report this as a structural property of the archive rather
 than as bad luck, having tested it twice across four species and 6{,}536 runs.
+Scarcity is not, however, the whole account of those six. On the four arms
+whose designs can be refitted, the registered decision rule turns out to have
+been close to unsatisfiable on the cohorts it was registered against, and on
+one of them unsatisfiable outright, because P(no wild-type copy) is collinear
+with the predictor it was added to and the cohorts supply too few distinct
+covariate patterns for a bootstrap interval on the increment to exclude zero.
+A pre-registration can fail in this way without any threshold being moved, and
+the remedy is to register the detectable effect alongside the threshold, which
+we did for v1.38 and not for the arms that preceded it.
 
 \textbf{The seventh is not explained that way, and we do not explain it that
 way.} The Fan 2023 cohort does carry the contrast, with 41 isolates that have
