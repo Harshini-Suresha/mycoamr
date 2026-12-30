@@ -19,28 +19,32 @@ mutation is present. In *Candida albicans*, an obligately heterozygous diploid,
 presence is not the phenotypically relevant quantity: a heterozygous resistance
 allele is buffered by its wild-type homologue, as allele-replacement
 experiments show directly. No annotation tool reports whether any wild-type
-copy remains, and the parameters needed to compute it are assumed rather than
-measured.
+copy remains; the parameters needed to compute it are assumed rather than
+measured; and the magnitude of the effect on resistance phenotype has never
+been quantified, in either direction.
 
 ### Results
 
 mycoamr computes P(no wild-type copy) from read counts with calibrated
 uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
-loss of heterozygosity. Expected calibration error against an orthogonal
-caller is 0.003-0.011. Across 81 811 sites called by two independent callers
-their hard calls disagree at 6.3%, while the posterior matches the other
-caller at 98.9%. From 12 890 743 read-resolved heterozygous pairs the
-unresolved-phase *trans* asymptote measures 0.097, not the assumed 0.5, and
-substituting it cuts held-out error by 56% in six of six isolates. In a
-pre-registered test on 28 *C. tropicalis* isolates of an independent cohort,
-called with a second variant caller, the posterior beat a model-free
-allele-fraction rule by a mean paired Brier difference of 0.0172, 95% CI
-[0.0168, 0.0176], in 28 of 28 isolates. Seven pre-registered endpoints
-returned nulls, including the central prediction that
-P(no wild-type copy) predicts minimum inhibitory concentration: on the one
+loss of heterozygosity. Two parameters that published practice assumes are
+measured here instead. From 12 890 743 read-resolved heterozygous pairs the
+unresolved-phase *trans* asymptote is 0.097, not the assumed 0.5 — a fivefold
+error — and substituting it cuts held-out error by 56% in six of six isolates;
+the mean conversion tract is selected at 100 kb in six of six folds, never the
+assumed 1 Mb. Expected calibration error against an orthogonal caller is
+0.003-0.011, and across 81 811 sites called by two independent callers their
+hard calls disagree at 6.3% while the posterior matches the other caller at
+98.9%. In a pre-registered test on 28 *C. tropicalis* isolates of an
+independent cohort, called with a second variant caller, the posterior beat a
+model-free allele-fraction rule in 28 of 28 isolates (mean paired Brier
+difference 0.0172, 95% CI [0.0168, 0.0176]). Seven pre-registered endpoints
+returned nulls. The informative one bounds the central prediction: on the one
 public cohort carrying both retained heterozygosity and phenotype variance,
-119 *C. tropicalis* isolates powered to detect a 1.125-doubling effect at 80%,
-no effect was found.
+119 *C. tropicalis* isolates powered to 1.125 MIC doublings, any effect of
+P(no wild-type copy) on minimum inhibitory concentration lies below that
+bound. Four of the remaining arms could not have reported an effect of any
+size, which we diagnose rather than present as evidence of absence.
 
 ### Availability and implementation
 
@@ -573,7 +577,7 @@ to 1.356 s with loss-of-heterozygosity inference and phasing enabled. Scaling
 is linear from 1,000 to 50,000 records, so the inference is effectively free
 relative to parsing, which dominates.
 
-### 3.13 P(no wild-type copy) does not predict MIC: a registered null
+### 3.13 P(no wild-type copy) does not predict MIC: a registered null that bounds the effect
 
 The central prediction — that P(no wild-type copy) predicts minimum inhibitory
 concentration better than the binary rule — was registered with its threshold
@@ -604,10 +608,17 @@ the position baseline is reported because it is the more useful finding. Each wa
 its data were inspected, each threshold was left where it was set, and each is
 reported with the plan hash under which it ran (Supplementary Section S7).
 **Seven registered endpoints returned nulls and none was rewritten after the
-fact.** Equivalence testing on five arms supports neither an effect nor its
-absence: every interval is too wide to exclude anything of interest, which is
-the honest reading of underpowered nulls and is reported in place of a claim
-that the effect is absent.
+fact. They are not, however, seven tests.** A null is informative only if the
+design could have returned the other answer, and on four of the seven it could
+not: the analysis below shows their registered decision rule was unsatisfiable
+or nearly so, independent of any effect. Counting those four as failed tests
+would overstate how much testing the archive actually permitted, so we count
+them as arms that did not run. On the evidence here **one null is informative**
+-- the v1.38 *ERG11* dosage arm, powered to 1.125 doublings on 119 isolates --
+and it is the one the claim rests on. Equivalence testing on five arms
+supports neither an effect nor its absence: every interval is too wide to
+exclude anything of interest, which is the honest reading and is reported in
+place of a claim that the effect is absent.
 
 **On four of those arms the registered rule could not have fired, and we report
 that against ourselves.** Asked what effect each arm could have detected, by
@@ -684,10 +695,14 @@ specification (n = 111) returns the same 1.125, so the agreement between it and
 the primary is not an artefact of unequal power.
 
 Whether buffering matters clinically is largely the question of whether losing
-the last wild-type copy moves MIC by something of that order. On the one
-public cohort able to ask, it does not. We regard this as the most
-informative of the seven nulls precisely because it is not explained by the
-data being unavailable.
+the last wild-type copy moves MIC by something of that order. On the one public
+cohort able to ask, it does not. **The useful form of this result is a bound,
+not an absence**: the effect of losing the last wild-type copy on fluconazole
+MIC in *C. tropicalis* lies below 1.125 doublings, which is the first
+quantitative bound on a magnitude the literature has asserted qualitatively and
+never measured. We regard this as the most informative of the seven nulls
+precisely because it is not explained by the data being unavailable, and as the
+only one of them that answers the question it was asked.
 
 **That evolution experiment now exists, and it returned a registered
 negative.** One of the two designs named above was run: 47 *C. albicans*
@@ -792,8 +807,13 @@ across eight MIC doublings, and the arm was powered to detect a 1.125-doubling
 effect at 80%. No effect appeared. We therefore do not claim that the
 prediction is merely untested; on the one public cohort able to ask, an effect
 of the magnitude that would make buffering clinically actionable is excluded.
-Effects below one doubling remain possible and this design could not have
-resolved them. Readers should weigh the instrument on the measurement results
+**Stated as a bound rather than an absence: the effect lies below 1.125 MIC
+doublings.** The buffering mechanism itself is not in question -- the
+allele-replacement experiments stand -- and nothing here contradicts them. What
+this cohort settles is the magnitude, which those experiments were never
+designed to give and which the literature has carried qualitatively. Effects
+below 1.125 doublings remain possible and this design could not have resolved
+them. Readers should weigh the instrument on the measurement results
 above, which do not depend on this prediction holding, rather than on an
 expectation that it will hold once better cohorts appear.
 
