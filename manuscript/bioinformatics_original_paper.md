@@ -30,7 +30,7 @@ uncertainty, propagating allelic depth, declared ploidy, phasing and inferred
 loss of heterozygosity. Two parameters that published practice assumes are
 measured here instead. From 12 890 743 read-resolved heterozygous pairs the
 unresolved-phase *trans* probability among read-resolvable pairs is
-0.097 in *C. albicans*, not the assumed 0.5, and substituting it cuts held-out error on those pairs by 56% in six of six isolates — but long reads put it at 0.381 where short reads cannot resolve phase, which is where the parameter is applied; the mean conversion tract is
+0.097 in *C. albicans*, not the assumed 0.5, and substituting it cuts held-out error on those pairs by 56% in six of six isolates — but in three genomes with long-read haplotype assemblies the *trans* fraction where short reads cannot resolve phase, which is where the parameter is applied, exceeds each genome's own resolved fraction by 0.08 (0.38 against 0.30), so the population the prior governs is not the one it is measured on; the mean conversion tract is
 selected at 100 kb in six of six folds, never the assumed 1 Mb.
 Pre-registered replications show the value does not travel: 0.1083 over 765 719 pairs in a second
 *C. albicans* study, inside a window fixed in advance, but 0.1908 over
@@ -114,7 +114,7 @@ measuring the effect we argue should be modelled rather than tolerated as
 noise**. We read that as corroboration of the premise, not as a quantity to
 calibrate against. A parallel effort predicts antifungal resistance from
 population-genomic footprints (Jay *et al.* 2026), a different route
-to the same clinical question that does not model the surviving copy.
+to the same clinical question that does not model the surviving copy. The field's tooling has grown in two other directions over the same period — a curated platform for exploring antifungal resistance mutations (Webber *et al.* 2026), and a pipeline that calls them directly from metagenomic short reads (Antoniolli *et al.* 2026), widening the catalogue and the admissible input respectively. The pipeline is in the capability matrix of Supplementary Section S10 and retains none of the quantities this paper needs; the platform is a curated catalogue rather than a caller, so it is cited here as context and not scored there.
 
 We set out to establish whether P(no wild-type copy) can be measured from
 routine short-read data with stated uncertainty, and whether that measurement
@@ -167,7 +167,7 @@ apart is taken to be in *trans* with probability *a*(1 - (1 - 2*q*)^*k*),
 optionally damped by a per-base survival factor. Setting *a* = 0.5 recovers
 the random-assignment limit, in which phase carries no information at long
 range. We make *a* an explicit parameter rather than fixing it, and measure it
-in Section 3.3.
+in Section 3.2.
 
 ### 2.5 Validation data and pre-registration
 
@@ -193,47 +193,7 @@ posterior, the probability that the site lies in a loss-of-heterozygosity
 tract, and the joint P(no wild-type copy). The stages are described
 in Section 2 and their individual validation follows.
 
-### 3.2 The posterior is calibrated, and so is the LOH model
-
-On synthetic data at depths from 10 to 200 the zygosity posterior tracks the
-calibration diagonal, with expected calibration error falling from 0.024 at
-depth 10 to 0.001-0.003 above depth 60; scored against an independent caller's
-genotypes on real data it is 0.003-0.011 (Supplementary Section S2).
-
-The loss-of-heterozygosity model is checked more strictly, by
-simulation-based calibration under its own generative model: 200 replicates,
-36,000 windows, the randomised probability integral transform binned into
-deciles. A correctly implemented sampler returns a uniform histogram, and
-uniformity cannot be rejected (chi-squared 13.6, 9 d.f., *P* =
-0.1361), with calibration error 0.0021.
-
-**That limit has teeth:** simulation-based calibration draws its data
-from the same geometric prior it checks, so it cannot detect a prior that
-misses reality. We therefore fitted the mean tract length on held-out studies
-rather than assuming it. Over 80 isolates and 113,680 covered windows,
-leave-one-out fitting selected 100 kb in all six folds and never the 1 Mb
-assumed, gaining 0.115 nats per window against a pre-registered margin of
-0.002 — yet only 385 windows (0.34%) change call. The Poisson emission term
-dominates at these heterozygous depths, so a transition prior wrong by an
-order of magnitude leaves the output almost unaffected. This cuts against
-Section 3.3, where measuring an assumed constant did change the answer, and
-the contrast is the point: whether an unmeasured prior matters is empirical,
-not presumed.
-
-Calibration shows the posterior is well-behaved; it does not show the model
-finds a tract it was not told about. We therefore simulated 200 genomes
-carrying one injected tract each, 500 kb to 1.5 Mb at uniformly drawn
-positions, and asked whether the scan recovered them (registered before the
-harness existed). It recovered **200 of 200** at 50% reciprocal overlap,
-placed their edges to a median of **2,720 bp** — below the 10 kb
-window, the finest the scan resolves — and made no call that failed to
-overlap the truth. **This tests the inference, not the biology.** The
-tracts come from the generative process the model assumes; we have no cohort
-with orthogonally determined LOH boundaries, so recovery of real loss of
-heterozygosity remains unestablished, and we claim only that the machinery is
-sound.
-
-### 3.3 The trans prior is well below the assumed 0.5, but its value is species- and method-dependent
+### 3.2 The trans prior is well below the assumed 0.5, but its value is species- and method-dependent
 
 Phase is unobserved for most variant pairs, and where it is unobserved the
 field assigns P(*trans*) = 0.5. That is the limiting behaviour of the
@@ -305,9 +265,9 @@ measured value should measure it with the tool they will annotate
 with.** Nothing in the gap rescues 0.5, which lies outside every interval
 either tool produces.
 
-**Against long reads, the phasing is right and the prior is applied to the wrong population.** The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of *C. albicans* NCYC 4144 (GCA_005890765.1 and GCA_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on **99.87%**: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads **cannot** — the pairs the prior actually governs — the *trans* fraction is **0.3808** ([0.3772, 0.3844]), about **3.9 times** the measured 0.097. **This was a registered endpoint and it failed**, against a bar of 0.25 fixed before the assemblies were aligned. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in *trans*; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators now line up monotonically in how weakly linked the admitted pairs are — 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all — which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. **0.5 remains excluded** by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why `DEFAULT_P_TRANS_UNRESOLVED` remains 0.5 with the measurement shipped beside it rather than in its place: had we promoted the measured value, the library would now understate *trans* roughly fourfold on the pairs the default governs. One strain, and the assemblies are themselves inferred; the point is that the two populations differ, not how much in general.
+**Against long reads, the phasing is right and the prior is applied to the wrong population.** The checks above all score short-read evidence against short-read evidence. We therefore phased heterozygous pairs from the two deposited haplotype assemblies of *C. albicans* NCYC 4144 (GCA_005890765.1 and GCA_005890695.1), built from PacBio reads by a different assembler, and scored matched Illumina reads for the same strain against them. Both assemblies cover 85.0% of the reference unambiguously. On the 312,655 pairs both the assemblies and the reads resolve, mycoamr agrees with the assembly on **99.87%**: where it reports a phase, an orthogonal determination confirms it. But on the 69,708 pairs the assemblies resolve and the reads **cannot** — the pairs the prior actually governs — the *trans* fraction is **0.3808** ([0.3772, 0.3844]), against this strain's *own* resolved-pair fraction of 0.2959 — a within-genome gap of **+0.0813**. **This was a registered endpoint and it failed**, against a bar of 0.25 fixed before the assemblies were aligned. A pre-registered replication on two further genomes (NCYC 4145 and NCYC 4146, selected by a rule fixed before measurement) reproduces the gap at **+0.0785** and **+0.0810**, each genome's unresolved 95% lower bound lying strictly above its own resolved fraction: **three genomes, the same +0.08**. The effect is a property of the species, not of one strain's assemblies. A pair is unresolved precisely because the evidence linking its sites is weak, and weakly linked pairs are more often in *trans*; the resolved population the asymptote is measured on is not the unresolved population it is applied to. The three comparators line up monotonically in how weakly linked the admitted pairs are — 0.10 for directly resolved pairs, 0.20 for WhatsHap's transitive sets, 0.3808 for pairs no short-read method links at all — which recasts the WhatsHap gap as one point on that gradient rather than mere implementation dependence. **0.5 remains excluded** by this method too, on exactly the pairs at issue. What does not survive is substituting the resolved-pair value for it, and this is why `DEFAULT_P_TRANS_UNRESOLVED` remains 0.5 with the measurement shipped beside it rather than in its place. We are explicit about the grounds, because accuracy is not among them: against 0.3808 the assumed 0.5 is wrong by +0.119 and this strain's own resolved value by −0.085, so the measurement is if anything the closer of the two. The default is kept because of the *direction* of the error. Higher *trans* raises P(no wild-type copy) and so raises the chance of calling resistance; understating it misses resistance, the worse clinical error — and that choice is consequential, since moving the parameter between 0.5 and the measured value moves 62% of resistance calls by more than 0.05 and flips 24% of buffered verdicts. The assemblies are themselves inferred, and the claim is that the two populations differ by about 0.08 wherever we can measure both — not that any single constant is correct for an unmeasured genome.
 
-### 3.4 Where independent callers disagree, the posterior does not
+### 3.3 Where independent callers disagree, the posterior does not
 
 Hard genotype calls from bcftools and DeepVariant — one classical, one deep
 learning — disagree at 6.3% of the 81,811 sites where both emit a call. The
@@ -384,7 +344,7 @@ describe its input.
 
 **The comparator a reviewer will reach for is the caller's own genotype likelihoods, and the posterior beats them.** Every modern caller emits per-genotype likelihoods in the `PL` field, which predict exactly what the posterior predicts; if they are as well calibrated, the posterior adds nothing at the genotype level. Scored over 134,735 shared sites against DeepVariant's genotypes, with `PL` given the same priors as the posterior so that only the emission model differs, the posterior is ahead by a mean paired Brier difference of **0.1043** (95% bootstrap CI [0.0703, 0.1370]), in **4 of 4** isolates. Giving `PL` no prior changes the margin by about 0.002, so the result does not turn on which prior the comparator gets; both variants were registered in advance for that reason. **The absolute scores are poor for both predictors** — three of four isolates score worse than a uniform guess — because the scoring truth is another caller's opinion and any confident predictor is punished where the two callers confidently disagree. The claim is therefore strictly relative: given the same reads, the model extracts more than the caller's own likelihood does. GATK and Octopus were not available in this environment, so this is not a head-to-head against those callers.
 
-### 3.5 Further results, reported in full in the Supplementary Material
+### 3.4 Further results, reported in full in the Supplementary Material
 
 Nine further analyses are summarised here and given in full in the
 Supplementary Material, because none of them bears on the two claims this
@@ -413,7 +373,7 @@ are reported in full. **Annotation cost is linear in variant count and small**
 -- end-to-end annotation of a 105,837-variant VCF takes about 1.4 s locally
 with FungAMR cached, i.e. seconds per isolate.
 
-### 3.6 P(no wild-type copy) does not predict MIC: a registered null that bounds the effect
+### 3.5 P(no wild-type copy) does not predict MIC: a registered null that bounds the effect
 
 The central prediction — that P(no wild-type copy) predicts minimum
 inhibitory concentration better than the binary rule — was registered with
@@ -482,7 +442,7 @@ misrepresent both.
 One utility claim is established, and it is narrower than the one the
 Introduction set out to test. Substituting the measured *trans*
 asymptote for the assumed one reduces held-out prediction error by 56% against
-read-resolved ground truth in every isolate tested. It is established **on read-resolved pairs**, and the parameter is applied to pairs the reads cannot resolve, where a long-read assembly puts the *trans* fraction at 0.381 rather than 0.097. The utility demonstrated and the use made of the parameter are therefore not on the same population, which is why the shipped default remains 0.5. That is a measured
+read-resolved ground truth in every isolate tested. It is established **on read-resolved pairs**, and the parameter is applied to pairs the reads cannot resolve, where in all three genomes with haplotype assemblies the *trans* fraction exceeds that genome's own resolved fraction by about 0.08. The utility demonstrated and the use made of the parameter are therefore not on the same population, which is why the shipped default remains 0.5. That is a measured
 improvement from computing a quantity properly, and it concerns phase rather
 than phenotype.
 
@@ -531,11 +491,11 @@ allele-replacement experiments stand — and nothing here contradicts them.
 What this cohort settles is the magnitude, which those experiments were never
 designed to give.
 
-**Limitations.** Nothing here is validated experimentally. The premise
-has been tested directly by others, by exactly the allele-replacement
-experiment this work does not perform; **the instrument has not**, and
-every cited experimental series used the binary het/hom contrast the method
-claims to improve on. Treat the method as a hypothesis generator. The priors
+**Limitations.** Nothing here is validated experimentally. The premise has been tested directly by others, by exactly the allele-replacement experiment this work does not perform, and every cited experimental series used the binary het/hom contrast the method claims to improve on. The *phasing* instrument is no longer in that position: Section 3.2 scores it against haplotype assemblies built from long reads by a different assembler and finds 99.87% agreement, so where the method reports a phase an orthogonal determination confirms it. What remains unvalidated experimentally is the clinical premise — that the surviving copy governs the phenotype — and treating the method as a hypothesis generator still follows from that.
+
+The *trans* prior's weakest point is a population, not a value. The asymptote is measured on pairs the reads resolve and applied to pairs they cannot, and those populations differ: in every genome with assembly truth the unresolved fraction exceeds that genome's own resolved fraction. Crucially, assembly truth exists only for divergent isolates whose resolved fractions are themselves high (0.295 and 0.308 over the same window the unresolved fraction is measured on; 0.239 and 0.248 by the library's own adjacent-pair measure), while the 0.097 measured across the six calibration isolates has **no orthogonal truth for its unresolved population at all**. The population gap is therefore established in direction and replicated, and unmeasured in magnitude for the isolates the headline value comes from. Cross-cohort comparisons of the two numbers conflate the population effect with strain divergence and we do not make them.
+
+The priors
 are fixed, not fitted. Denominators are small: the complete truth set
 evaluates 14 rows. The posterior is robust to caller choice; **the site set
 is not** — 17,295 sites, 23.0% of one caller's biallelic SNV calls, are
@@ -579,7 +539,7 @@ those under `src/mycoamr`.
 **Figure 2.** The measured *trans* asymptote predicts held-out phase. Observed
 *trans* fraction against separation in heterozygous-site steps, pooled over
 12 890 743 read-resolved pairs from six *C. albicans* isolates. The
-replications in Section 3.3 are not shown here. (a) The measured asymptote
+replications in Section 3.2 are not shown here. (a) The measured asymptote
 (0.097), a constant fitted to the same data, and the conventional block-switch
 model whose asymptote is fixed at 0.5. (b) Leave-one-isolate-out held-out
 negative log-likelihood per pair for the three predictors, showing the gap to
@@ -604,6 +564,7 @@ Supplementary data are available at *Bioinformatics* online.
 - **S10** Bounded prior-art search
 - **S11** The trained network, and presence-based calling on synthetic truth
 - **S12** The capability table, checked against the pipelines' own source and output
+- **S13** Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts
 
 ---
 
@@ -651,3 +612,45 @@ for byte, from the ones reproduced here. Sequencing accessions for every isolate
 analysed are listed in Supplementary Table S1; all are public and were
 downloaded from the European Nucleotide Archive and the NCBI Sequence Read
 Archive. Where a source study's own data-availability statement directs readers to a corresponding author, we verified public read availability in the archive and used only runs that return public FASTQ (Supplementary Section S1); no analysis here depends on data obtained by request. No new sequence data were generated for this study.
+
+## Supplementary Section S13 — Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts
+
+*Moved from main-text Section 3.2. The LaTeX build carries this in `supplementary_original_paper.tex`; this file has no separate supplementary document, so it is retained here.*
+
+On synthetic data at depths from 10 to 200 the zygosity posterior tracks the
+calibration diagonal, with expected calibration error falling from 0.024 at
+depth 10 to 0.001-0.003 above depth 60; scored against an independent caller's
+genotypes on real data it is 0.003-0.011 (Supplementary Section S2).
+
+The loss-of-heterozygosity model is checked more strictly, by
+simulation-based calibration under its own generative model: 200 replicates,
+36,000 windows, the randomised probability integral transform binned into
+deciles. A correctly implemented sampler returns a uniform histogram, and
+uniformity cannot be rejected (chi-squared 13.6, 9 d.f., *P* =
+0.1361), with calibration error 0.0021.
+
+**That limit has teeth:** simulation-based calibration draws its data
+from the same geometric prior it checks, so it cannot detect a prior that
+misses reality. We therefore fitted the mean tract length on held-out studies
+rather than assuming it. Over 80 isolates and 113,680 covered windows,
+leave-one-out fitting selected 100 kb in all six folds and never the 1 Mb
+assumed, gaining 0.115 nats per window against a pre-registered margin of
+0.002 — yet only 385 windows (0.34%) change call. The Poisson emission term
+dominates at these heterozygous depths, so a transition prior wrong by an
+order of magnitude leaves the output almost unaffected. This cuts against
+Section 3.3, where measuring an assumed constant did change the answer, and
+the contrast is the point: whether an unmeasured prior matters is empirical,
+not presumed.
+
+Calibration shows the posterior is well-behaved; it does not show the model
+finds a tract it was not told about. We therefore simulated 200 genomes
+carrying one injected tract each, 500 kb to 1.5 Mb at uniformly drawn
+positions, and asked whether the scan recovered them (registered before the
+harness existed). It recovered **200 of 200** at 50% reciprocal overlap,
+placed their edges to a median of **2,720 bp** — below the 10 kb
+window, the finest the scan resolves — and made no call that failed to
+overlap the truth. **This tests the inference, not the biology.** The
+tracts come from the generative process the model assumes; we have no cohort
+with orthogonally determined LOH boundaries, so recovery of real loss of
+heterozygosity remains unestablished, and we claim only that the machinery is
+sound.
