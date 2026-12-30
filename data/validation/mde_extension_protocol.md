@@ -108,3 +108,48 @@ The script must self-test before touching real data, and must include a case
 with **no predictor variance**, which has to return zero power. Any run whose
 size at `b` = 0 departs materially from 0.05 is reported as such rather than
 quietly accepted.
+
+## Amendment 1 — three further runs, registered 2026-12-30 before they were built
+
+The runs below were fixed here before the kernels that run them were written.
+All remain **descriptive**: none carries a threshold, none returns a verdict,
+and none can revise a registered verdict or a figure already published.
+
+### A. Precision rerun of the four arms (2,000 simulations)
+
+The figures in `mde_extension.json` were computed at the registered 400
+simulations per grid point, which gives a Monte Carlo standard error of about
+0.02 on a power near 0.3 -- enough to place an MDE80, but thin for the claim
+that the confidence-interval condition *plateaus* rather than climbing slowly.
+This rerun repeats the identical procedure at **2,000 simulations**, everything
+else unchanged, seed 20261230.
+
+**The 400-simulation figures remain the registered result.** This rerun is a
+precision check on them and replaces nothing. If it disagrees materially --
+if any MDE80 moves, or if a plateau turns out to climb -- the disagreement is
+reported as a disagreement, and the registered figures are not quietly
+overwritten with the newer ones.
+
+### B. Condition diagnostic on the full registered grid (1,000 simulations)
+
+`mde_extension_conditions.json` attributes the plateau using a coarse 7-point
+grid at 200 simulations, which was enough to identify the binding condition
+but not to describe its shape. This rerun uses the **full registered grid**
+(0 to 4.0 by 0.125, then 4.5 to 16.0 by 0.5) at **1,000 simulations**. Same
+attribution, finer resolution. It introduces no new condition and no threshold.
+
+### C. v1.38's censored-excluded sensitivity specification
+
+v1.38 reported a sensitivity analysis that drops the 8 censored MICs rather
+than entering them at their boundary (n = 111, beta +0.232, *P* = 0.531), and
+recorded that it agrees with the primary. Its **detectable effect was never
+computed**. This run computes it, by the same protocol and on the same grid as
+v1.38's published MDE, reporting both the significance-only and full-rule
+figures.
+
+Fixed before the run: the specification is v1.38's own -- drop rows whose
+`censored` field is true, change nothing else -- and the result is reported
+whichever way it falls. In particular, **if the sensitivity analysis turns out
+to be worse powered than the primary, that is reported**, and it does not
+license treating the primary's agreement with it as weaker or stronger
+evidence than v1.38 already recorded.
