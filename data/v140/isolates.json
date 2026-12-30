@@ -1,0 +1,144 @@
+{
+  "isolates": [
+    {
+      "isolate": "SRR12823711",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR12823711.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_1/SRR12823711.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR12823723",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/sra_retry_1/vcf/SRR12823723.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_1/SRR12823723.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760346",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760346.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_1/SRR20760346.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760347",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760347.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_1/SRR20760347.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760357",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760357.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_2/SRR20760357.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760358",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760358.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_2/SRR20760358.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760369",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760369.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_2/SRR20760369.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760377",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760377.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_2/SRR20760377.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760397",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760397.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_3/SRR20760397.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760408",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760408.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_3/SRR20760408.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760416",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760416.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_3/SRR20760416.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR20760417",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_1/vcf/SRR20760417.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_3/SRR20760417.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915232",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915232.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_1/SRR23915232.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915238",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915238.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_4/SRR23915238.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915240",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915240.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_4/SRR23915240.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915242",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915242.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_4/SRR23915242.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915244",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915244.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_1/SRR23915244.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915258",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915258.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_1/SRR23915258.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915261",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915261.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_1/SRR23915261.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915264",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915264.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_1/SRR23915264.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915276",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915276.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_6/SRR23915276.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915283",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915283.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_6/SRR23915283.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915290",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915290.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_6/SRR23915290.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915294",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_2/vcf/SRR23915294.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_6/SRR23915294.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915299",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_3/vcf/SRR23915299.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_2/SRR23915299.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915302",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_3/vcf/SRR23915302.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/batch_7/SRR23915302.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915305",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_3/vcf/SRR23915305.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_2/SRR23915305.deepvariant.vcf.gz"
+    },
+    {
+      "isolate": "SRR23915307",
+      "primary": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v138/calling/batch_3/vcf/SRR23915307.csq.vcf.gz",
+      "orthogonal": "/Users/harshinisuresha/Documents/new and unique/mycoamr/data/v140/calling/retry_2/SRR23915307.deepvariant.vcf.gz"
+    }
+  ]
+}

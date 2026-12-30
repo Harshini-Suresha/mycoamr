@@ -117,3 +117,28 @@ If `retry-1` later produces `SRR23915261` or `SRR23915264`, its calls replace
 these without any decision being taken, which is what the rule was for. The
 two copies are not compared first and the better-looking one is not chosen;
 the parent simply wins.
+
+## Amendment 3 — final outcome of hedge h2 (2026-12-30)
+
+Retry 1 completed with **5 of 5 called and zero failures**, including all
+three accessions hedge h2 carried (SRR23915232, SRR23915244, SRR23915258) and
+both that hedge h fed in earlier (SRR23915261, SRR23915264). Under the rule
+fixed above, the parent retry is authoritative in every case, so:
+
+- **No hedge copy was used.** `data/v140/isolates.json` sources all 28
+  orthogonal calls from parent batches and retry 1; a check for any path
+  containing `hedge` returns nothing.
+- Hedge h's two copies, pulled and verified earlier, were **discarded
+  unread** for scoring purposes, exactly as hedge h's own copies were in the
+  v1.38 hedge.
+- Hedge h2 was **still RUNNING when retry 1 landed** and is therefore
+  redundant. It was not cancelled: stopping a session is the user's action
+  through the web UI, and leaving it to finish costs nothing but a slot.
+  Whatever it produces cannot enter the scored set.
+
+The marginal call recorded above — hedging on 2.23 h/isolate against a
+12-hour ceiling, with retry 1 predicted at 11.2 h — resolved in the parent's
+favour. As with the v1.38 hedge, the hedge turned out not to be needed. That
+is recorded as the outcome, not as a reason the hedge was wrong to register:
+the prediction was marginal when made and the cost of being wrong was the
+endpoint.
