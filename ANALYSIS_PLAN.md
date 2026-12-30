@@ -8565,3 +8565,41 @@ being called. Nothing about the measured quantity is known at this point.
 reached a mean depth of 277x, and still returned 20,807--28,222 het sites. The
 shortfall was never coverage, so v1.52 selecting on depth does not select on
 the outcome.
+
+### v1.52 — moved to Kaggle, before any isolate was measured
+
+*Plan SHA-256 immediately before this line was added:* `50d8716499f6b766948d3ed517e442249d9c7cf479d1763f555c7760ca5a1649`
+
+The local run was stopped partway through the first isolate's alignment and
+the endpoint moved to Kaggle, at the user's instruction. **Nothing measured
+locally is carried over**: the three kernels redo download, alignment, calling
+and calibration from the accessions, so no partial local state can influence
+the result. The local scratch was deleted.
+
+**Three kernels, one isolate each** (`mycoamr-v152-trans-1`, `-2`, `-3`),
+rather than v1.44's one-kernel-for-three. v1.44's isolates cost about 98
+minutes apiece; v1.52's carry roughly four times the bases --- 11.0 to 11.8
+Gbase against a 10.8 Mb genome, about 1,100x --- and `bcftools mpileup` scales
+with depth, so three in one session would risk the 12-hour cap and a session
+dying on the third would waste the two before it. All three are RUNNING.
+
+**What is unchanged, and must be.** The accessions are the three the selection
+rule fixed. The floors are 100,000 read-resolved pairs per isolate and 2 of 3
+for evaluability. The primary bar is v1.44's. The calling chain is v1.44's:
+`mpileup -a AD,DP -q 20 -Q 20`, `call -mv`, then
+`filter -i 'QUAL>=30 && FORMAT/DP>=10'`. The measurement runs through
+`mycoamr.cli calibrate`. No downsampling. The kernels refuse to run unless
+v1.52 is registered in the commit they clone.
+
+**One defect fixed in moving.** v1.44's kernel downloaded the *P. kudriavzevii*
+genome to a file named `ctrop.fa.gz` and built its `bwa` index under that
+prefix --- a *C. tropicalis* name on a *Pichia* reference, self-consistent but
+a trap for anyone reading it. The v1.52 kernels use one name throughout and
+index the fasta itself. The reference is unchanged and verified: 5 contigs,
+10,812,555 bases, digest `230ca1f15650b91f`, matching the fingerprint v1.44
+fixed and checked locally against a fresh download before the kernels were
+pushed.
+
+**The local pipeline's own VCFs never mattered.** They were called with
+`-a AD` and no quality filter, and the earlier amendment already required
+re-calling from the BAMs. Discarding them costs nothing.
