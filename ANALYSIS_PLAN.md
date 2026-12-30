@@ -6363,3 +6363,102 @@ would be reported as plainly as a POSITIVE.
 The comparator rule and its constants, the metric, the isolate set and its
 sort order, both thresholds, and the NOT EVALUABLE condition. None moves
 after a number is seen. v1.39's verdict is not restated in light of this.
+
+## v1.41 — Does the measured *trans* asymptote replicate in a second species?
+
+*Plan SHA-256 immediately before this line was added:* `b2d32f2278bd191a488a9665c723e0cff1f4eef783489aaad7659d16cf7d78fa`
+
+Registered 2026-12-31, **before any alignment, kernel or scorer for this
+endpoint exists**, and before any *C. tropicalis* BAM has been built.
+
+### Why this exists
+
+Section 3.3 is now the paper's lead result: the unresolved-phase *trans*
+asymptote is **0.097 (95% CI 0.090-0.104)**, 5.2-fold below the 0.5 that
+published practice assumes, and substituting it cuts held-out phase log-loss by
+56.1% in six of six isolates. It is the one result here shown to improve
+prediction against ground truth on data excluded from its own fit, and the one
+that does not depend on buffering affecting phenotype.
+
+Its weakness is the obvious one. The measurement rests on **six isolates of a
+single species** -- SAMN53807987, SAMN53807988, SAMN53807991, SAMN53807993,
+SAMN53807995 and SC5314, five of them consecutive samples from one study plus
+the reference strain. The paper currently says the number is "directly usable
+by anyone phasing *C. albicans*", which is as far as six isolates of one
+species can carry it. A reviewer will ask whether 0.097 is a property of
+*C. albicans*, of that study's isolates, or of heterozygous diploid fungal
+genomes generally. We do not know, and this endpoint asks.
+
+### The isolates, fixed here
+
+The **12 accessions ranked 29th to 40th in sorted order** of the resolved
+v1.38 *C. tropicalis* cohort (`data/fan2023/v138_cohort_resolved.tsv`).
+Ranks 1-28 are the v1.40 set; taking the next twelve in the same fixed order
+means the replication set is defined by position, not chosen after any
+measurement:
+
+    SRR23915309 SRR23915310 SRR23915324 SRR23915325
+    SRR23915339 SRR23915344 SRR23915351 SRR23915353
+    SRR23915357 SRR23915358 SRR23915362 SRR23915363
+
+*C. tropicalis* MYA-3404, `GCF_000006335.3_ASM633v3`, digest
+`ab3ff7d089c5089d`: the reference already fingerprinted for v1.38 and v1.40.
+A run that fails to produce a measurement is reported, never replaced.
+
+### The measurement
+
+Identical to Section 3.3's, through the package's own supported entry point --
+`mycoamr calibrate` / `calibrate_trans_prior`, the same code that produced
+the archived *C. albicans* artifacts. Reads aligned with the same bwa path used
+for v1.38, heterozygous sites called with bcftools, read-resolved heterozygous
+pairs extracted from the BAM. **DeepVariant is not required**: this endpoint
+needs read-backed phase, not an orthogonal caller.
+
+### Pre-committed criteria
+
+**NOT EVALUABLE** unless at least **8 of the 12** isolates yield a measurement
+with at least **100,000 read-resolved pairs** each. Below that the endpoint
+returns neither a replication nor a failure.
+
+1. **Primary — is the published assumption wrong in this species too?**
+   The pooled *C. tropicalis* asymptote's **95% CI upper bound must lie below
+   0.25**, i.e. at least twofold below the assumed 0.5. This tests the claim
+   the paper actually makes about the literature, and does not presuppose any
+   particular value.
+
+2. **Secondary — is the *value* transferable, or species-specific?**
+   Whether the pooled point estimate falls within **[0.070, 0.130]**, a window
+   fixed here around the *C. albicans* 0.097. Reported separately from the
+   primary and **not** combined with it.
+
+3. **Tertiary — does the measured value still predict?**
+   Leave-one-isolate-out binomial log-loss per pair, fit on the others and
+   scored on the held-out isolate, exactly as Section 3.3. The measured value
+   must beat the assumed 0.5 by at least **0.002 per pair** -- the same margin
+   registered for v1.34 -- in a **majority of evaluable isolates**.
+
+### What each outcome would mean, written before any of them is known
+
+- **Primary met, secondary met.** The asymptote replicates across species at a
+  transferable value. The paper's claim widens from *C. albicans* to two
+  species and the number becomes a recommended default rather than one
+  organism's measurement.
+- **Primary met, secondary failed.** The literature's 0.5 is wrong in both
+  species, but the correct value is species-specific. This is still a
+  replication of the paper's *argument* and a refutation of its *constant*, and
+  it would require Section 3.3 to recommend measuring rather than adopting
+  0.097. We would report it that way.
+- **Primary failed.** The *C. tropicalis* asymptote is not far below 0.5. The
+  *C. albicans* measurement would then stand as a single-species finding with
+  its generality explicitly denied, and the abstract would have to say so. This
+  is a real possibility: *C. tropicalis* is not the obligate heterozygous
+  diploid *C. albicans* is, its heterozygosity density is lower, and the
+  quantity being measured depends on that structure.
+- **NOT EVALUABLE.** Reported as such, with the per-isolate pair counts.
+
+### Fixed before the run
+
+The isolate set and its ordering, the reference, the measurement code path, all
+three thresholds, the pair-count floor, the evaluability floor, and the
+interpretation of each outcome above. None moves after a number is seen.
+Sections 3.3 and the v1.34 verdict are not restated in light of this.
