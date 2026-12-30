@@ -48,7 +48,7 @@ BODY = r'''
 
 import hashlib, json, os, pathlib, shutil, subprocess, time
 
-RUNS = "__RUNS__".split()
+RUNS = __RUNS_LIST__
 MIN_PAIRS = __MIN_PAIRS__
 REF_CONTIGS, REF_BASES, REF_DIGEST = __CONTIGS__, __BASES__, "__DIGEST__"
 REPO_URL = "__REPO_URL__"
@@ -191,7 +191,7 @@ rows, failures = [], []
 for run in RUNS:
     try:
         rows.append(process(run))
-    except Exception as err:                      # noqa: BLE001
+    except Exception as err:
         failures.append({"run": run, "error": repr(err)[:400]})
         print(f"  {run}: FAILED {err!r:.300}", flush=True)
         shutil.rmtree(TMP / run, ignore_errors=True)
@@ -211,12 +211,12 @@ def main() -> int:
         raise SystemExit("v1.42 must be registered in ANALYSIS_PLAN.md first")
     body = (BODY
             .replace("__REPO_URL__", REPO_URL)
-            .replace("__RUNS__", RUNS)
+            .replace("__RUNS_LIST__", repr(RUNS.split()))
             .replace("__MIN_PAIRS__", str(MIN_PAIRS))
             .replace("__CONTIGS__", str(REF_CONTIGS))
             .replace("__BASES__", str(REF_BASES))
             .replace("__DIGEST__", REF_DIGEST))
-    leftover = [t for t in ("__RUNS__", "__MIN_PAIRS__", "__REPO_URL__",
+    leftover = [t for t in ("__RUNS_LIST__", "__MIN_PAIRS__", "__REPO_URL__",
                             "__CONTIGS__", "__BASES__", "__DIGEST__")
                 if t in body]
     if leftover:

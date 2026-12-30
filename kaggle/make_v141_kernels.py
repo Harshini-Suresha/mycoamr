@@ -57,7 +57,7 @@ BODY = r'''
 
 import json, os, pathlib, shutil, subprocess, time
 
-RUNS = "__RUNS__".split()
+RUNS = __RUNS_LIST__
 MIN_PAIRS = __MIN_PAIRS__
 THREADS = 4
 WORK = pathlib.Path("/kaggle/working")
@@ -229,7 +229,7 @@ rows, failures = [], []
 for run in RUNS:
     try:
         rows.append(process(run))
-    except Exception as err:                      # noqa: BLE001
+    except Exception as err:
         failures.append({"run": run, "error": repr(err)[:400]})
         print(f"  {run}: FAILED {err!r:.300}", flush=True)
         shutil.rmtree(TMP / run, ignore_errors=True)
@@ -250,7 +250,7 @@ def build(n: int) -> pathlib.Path:
     runs = GROUPS[n]
     body = (BODY
             .replace("__REPO_URL__", REPO_URL)
-            .replace("__RUNS__", runs)
+            .replace("__RUNS_LIST__", repr(runs.split()))
             .replace("__MIN_PAIRS__", str(MIN_PAIRS))
             .replace("__N__", str(n)))
     slug = f"mycoamr-v141-trans-{n}"

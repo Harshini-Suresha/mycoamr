@@ -52,6 +52,28 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # per-gene and hsp104 breakdowns carry no thresholds and no verdicts.
     ("v1.37", "P(no wild-type copy) under fluconazole selection",
      "own family; one pre-specified permutation test, veto-only control set"),
+    # v1.41 and v1.42 are ONE family, deliberately. Both ask whether Section
+    # 3.3's measured trans asymptote generalises beyond the six isolates it
+    # was measured on -- v1.41 across species in C. tropicalis, v1.42 across
+    # studies within C. albicans. They are two chances for the same claim to
+    # succeed, and treating them as separate families would be the error this
+    # table exists to prevent: any statement that the asymptote "replicates"
+    # rests on both primaries, so the two are Holm-corrected for that claim.
+    # Each cohort may still be reported on its own, uncorrected, as a
+    # measurement of that cohort -- what needs the correction is the
+    # generality claim, not the per-cohort number.
+    # Within each section, the primary (a 95% CI upper bound below 0.25) is
+    # the single confirmatory test. The window criterion is descriptive and
+    # carries no test statistic, and v1.42's held-out log-loss was demoted to
+    # descriptive at registration because three isolates cannot support the
+    # leave-one-out comparison v1.34 registered at six.
+    ("v1.41", "Generality of the measured trans asymptote (C. tropicalis arm)",
+     ("Holm across the two replication primaries (v1.41, v1.42) for any "
+      "generality claim; per-cohort primary uncorrected; window descriptive")),
+    ("v1.42", "Generality of the measured trans asymptote (C. albicans arm)",
+     ("Holm across the two replication primaries (v1.41, v1.42) for any "
+      "generality claim; per-cohort primary uncorrected; log-loss "
+      "descriptive by registration")),
     # v1.40 is v1.39's confirmatory form against a harder comparator, on a
     # cohort whose posteriors have not been scored. Its own family: one
     # pre-specified paired difference with a bootstrap CI. Conjunctive
