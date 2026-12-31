@@ -67,9 +67,11 @@ and inferred loss of heterozygosity. We measure two parameters that published
 practice assumes. Over 12\,890\,743 read-resolved heterozygous pairs the
 \textit{trans} probability is 0.097 in \textit{C. albicans}, not the assumed
 0.5, and substituting it cuts held-out error by 56\% in six of six isolates;
-the mean conversion tract is selected at 100\,kb, not 1\,Mb. The value is
-species-specific (0.1908 in \textit{C. tropicalis}), so mycoamr ships the
-measurement rather than a constant. Where two independent callers' hard calls
+the mean conversion tract is selected at 100\,kb, not 1\,Mb. No single value
+replaces 0.5: it is 0.1908 in \textit{C. tropicalis}, and in a registered
+out-of-sample test it reached 0.29 in \textit{C. albicans} isolates from a
+third study, a threefold spread within one species. mycoamr therefore ships
+the measurement rather than a constant. Where two independent callers' hard calls
 disagree, at 6.3\% of 81\,811 sites, the posterior matches the other caller at
 98.9\%. This is a measurement and instrument paper: on the one public cohort
 able to ask, any effect of P(no wild-type copy) on minimum inhibitory
@@ -334,7 +336,7 @@ every FungAMR-matched variant a genotype posterior, the probability that the
 site lies in a loss-of-heterozygosity tract, and the joint P(no wild-type copy). The stages are described in Section~2 and their
 individual validation follows.
 
-\subsection{The trans prior is well below the assumed 0.5, but its value is species- and method-dependent}
+\subsection{The trans prior is well below the assumed 0.5, but no single value replaces it}
 \label{sec:transprior}
 
 Phase is unobserved for most variant pairs, and where it is unobserved the
@@ -351,13 +353,29 @@ Substituting it for 0.5 reduces held-out prediction error by 56\% in six of
 six isolates (Fig.~\ref{fig:phase}) against read-resolved ground truth --- the one utility claim
 this paper establishes.
 
-The value does not travel across species. Two replications were
-registered with a window fixed in advance. In a second \textit{C. albicans}
-study it holds: 0.1083 (95\% CI [0.1076, 0.1090]) over 765,719 pairs, inside the
-window. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
-1,979,816 pairs, far outside it. Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's. Eleven isolates across those four studies pool to 0.2096 (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong in both
-species, but the correct value is species-specific, so mycoamr ships the
-measurement rather than a constant.
+The value does not travel, and it does not travel within the species
+either. Three replications were registered, each with a window fixed in
+advance. In a second \textit{C. albicans} study it holds: 0.1083 (95\% CI
+[0.1076, 0.1090]) over 765,719 pairs, inside the window. In a third it fails:
+two isolates never used in any fit give 0.2984 ([0.2968, 0.3000]) over
+311,185 pairs and 0.2940 ([0.2923, 0.2956]) over 285,521 pairs, both far
+outside a window of [0.080, 0.115] registered before the reads were
+downloaded. We report that as the registered failure it is. The intervals are
+narrow, so this is not imprecision: within \textit{C. albicans} the parameter
+takes at least two clearly separated values, roughly 0.09--0.11 and roughly
+0.29, and which one applies depends on the isolates rather than the species.
+That separation is not a surprise in kind --- the calibration module already
+ships 0.042 for laboratory-adjacent isolates against 0.272 for a divergent
+clinical one --- but its size within one species had not been measured, and
+the two isolates here sit near the divergent constant. Two isolates from one
+study cannot say where the boundary lies or which class is typical, which is
+why mycoamr ships \texttt{calibrate} and not a number. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
+1,979,816 pairs, far outside it. Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's. Eleven isolates across those four studies pool to 0.2096 (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong
+everywhere we have looked, but no single replacement is right: the value
+varies across species and, as the third \textit{C. albicans} study shows, by
+a factor of three within one. mycoamr therefore ships the measurement rather
+than a constant, and the 0.097 we report characterises the cohort it was
+measured on rather than the species.
 
 That figure is a near-range fraction, not the asymptote, and we report it
 as such. It comes from the flat model, which fits one constant to pairs

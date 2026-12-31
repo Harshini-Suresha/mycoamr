@@ -1,0 +1,32 @@
+{
+ "endpoint": "v1.52 third species (P. kudriavzevii), second attempt",
+ "floor": 100000,
+ "required": "2 of 3",
+ "clearing": 0,
+ "verdict": "NOT EVALUABLE",
+ "per_isolate": [
+  {
+   "run": "SRR10839695",
+   "resolved_pairs": 64010,
+   "flat_p_trans": 0.2313857209810967,
+   "mean_depth": "961.36",
+   "n_het_sites": 33106,
+   "clears_floor": false
+  },
+  {
+   "run": "SRR10839699",
+   "resolved_pairs": 64774,
+   "flat_p_trans": 0.22590854355142495,
+   "mean_depth": "1017.92",
+   "n_het_sites": 33269,
+   "clears_floor": false
+  }
+ ],
+ "failed": [
+  {
+   "run": "SRR38562927",
+   "error": "TimeoutExpired(\"bwa mem -t 4 -R '@RG\\\\tID:SRR38562927\\\\tSM:SRR38562927' /tmp/v152/ref/pkudr.fa /tmp/v152/SRR38562927/SRR38562927_1.fastq.gz /tmp/v152/SRR38562927/SRR38562927_2.fastq.gz 2>/dev/null | samtools sort -@ 2 -m 1G -o /tmp/v152/SRR38562927/SRR38562927.bam -\", 36000)"
+  }
+ ],
+ "note": "No trans value is quoted from a below-floor isolate and the two measured isolates are not pooled; v1.44 refused the same move and the registration forbids a third attempt."
+}

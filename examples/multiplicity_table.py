@@ -137,6 +137,17 @@ FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
     # v1.44's and lowered nowhere. The registration also forbids a third
     # attempt, which caps the family at one evaluable test by construction
     # rather than by our restraint after seeing the answer.
+    # v1.53 tests the published C. albicans value out of sample. It belongs to
+    # the replication family in spirit, but it is not a second chance at any
+    # hypothesis: v1.42 asked whether the value survives one change of study
+    # and reported that it did; v1.53 asks the same of a different study and
+    # reports that it did not. Both are reported, neither replaces the other,
+    # and the corpus holds no further C. albicans study to try, so the family
+    # is closed by exhaustion of the data rather than by a stopping rule.
+    ("v1.53", "Out-of-sample test of the published C. albicans value",
+     ("No correction: the window was fixed before download, the result is "
+      "reported in the direction it fell, and both this and v1.42's opposite "
+      "outcome stand together rather than one superseding the other")),
     ("v1.52", "The third species, attempted on different isolates",
      ("No correction: v1.44 was NOT EVALUABLE and so supplies no test to "
       "correct against; identical floors and primary bar, no pooling, and a "

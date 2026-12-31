@@ -1,0 +1,44 @@
+{
+ "endpoint": "v1.53 out-of-sample C. albicans trans prior",
+ "registered_window": [
+  0.08,
+  0.115
+ ],
+ "min_pairs": 100000,
+ "published_value_under_test": 0.097,
+ "evaluable": true,
+ "verdict": "FAILED TO REPLICATE",
+ "per_isolate": [
+  {
+   "run": "SRR36384959",
+   "resolved_pairs": 311185,
+   "trans_pairs": 92869,
+   "flat_p_trans": 0.2984366213024407,
+   "ci95": [
+    0.29683141297422755,
+    0.3000468061964692
+   ],
+   "mean_depth": "248.03",
+   "n_het_sites": 87510,
+   "p_trans_adjacent": 0.24608414037928564,
+   "clears_floor": true,
+   "inside_window": false
+  },
+  {
+   "run": "SRR36384891",
+   "resolved_pairs": 285521,
+   "trans_pairs": 83930,
+   "flat_p_trans": 0.29395385978614536,
+   "ci95": [
+    0.2922855766523846,
+    0.29562768742417983
+   ],
+   "mean_depth": "218.91",
+   "n_het_sites": 87005,
+   "p_trans_adjacent": 0.24545512534285896,
+   "clears_floor": true,
+   "inside_window": false
+  }
+ ],
+ "note": "The published 0.097 is not updated by this endpoint. The registration states the six-isolate fit is not re-pooled with these isolates."
+}

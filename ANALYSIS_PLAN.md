@@ -8664,3 +8664,85 @@ corpus has one study left, and this spends it.
 **What will not happen.** The six-isolate fit will not be re-pooled with
 these two. The headline 0.097 stays as published; this is a test of it, not
 an update to it.
+
+### v1.52 — result: NOT EVALUABLE, and the diagnosis from v1.44 is confirmed
+
+*Plan SHA-256 immediately before this line was added:* `4dcba19ff624a075`
+
+Scored 2026-12-31 from `data/v152/trans_prior/`, the committed Kaggle output
+of three one-isolate kernels. Two produced a measurement; the third,
+SRR38562927, did not — `bwa mem` hit the 10-hour subprocess timeout on an
+11.5 Gbase run and the kernel recorded the failure rather than a number.
+
+| isolate | pairs | floor | het sites | mean depth |
+|---|---|---|---|---|
+| SRR10839699 | 64,774 | below | 33,269 | 1017.9x |
+| SRR10839695 | 64,010 | below | 33,106 | 961.4x |
+| SRR38562927 | — | no measurement | — | — |
+
+**0 of 3 isolates clear the 100,000-pair floor against a registered
+requirement of 2 of 3. NOT EVALUABLE**, for the second time in this species.
+
+**The v1.44 diagnosis is now confirmed rather than inferred.** v1.44 argued
+the shortfall was heterozygosity and not depth, on isolates at 277x. These
+two ran at **962x and 1018x** — roughly 3.5 times deeper, on different
+isolates from different studies, with the filtered calling chain v1.52
+registered — and returned **33,106 and 33,269 heterozygous sites**, against
+roughly 100,000 in *C. albicans*. Tripling depth did not move the het-site
+count. *Pichia kudriavzevii* does not carry enough heterozygosity for this
+measurement, and no amount of sequencing will change that.
+
+**No value is quoted.** The two below-floor isolates return flat `p_trans`
+of 0.2259 and 0.2314; neither is reported as a result and they are not
+pooled. v1.44 refused that move and this endpoint refuses it on the same
+grounds. The registration forbids a third attempt and that stands.
+
+### v1.53 — result: FAILED TO REPLICATE
+
+*Plan SHA-256 immediately before this line was added:* `4dcba19ff624a075`
+
+Scored 2026-12-31 by `examples/score_v153_out_of_sample.py` from
+`data/v153/trans_prior/`. Both registered isolates produced a measurement and
+both failure lists are empty. The reference guard passed with the registered
+fingerprint printed back: 8 contigs, 14,282,666 bases, `504c7ff6b5592170`.
+
+**EVALUABLE.** Both isolates clear the 100,000-pair floor, by a wide margin.
+
+| isolate | pairs | flat `p_trans` | 95% Wilson | window [0.080, 0.115] |
+|---|---|---|---|---|
+| SRR36384959 | 311,185 | **0.2984** | [0.2968, 0.3000] | outside |
+| SRR36384891 | 285,521 | **0.2940** | [0.2923, 0.2956] | outside |
+
+**Both point estimates fall outside the registered window. By the failure
+mode declared before any read was downloaded, this is a failure to
+replicate.** The intervals are narrow — 300,000 pairs apiece — so this is not
+an imprecision result. The measured value is roughly three times the
+published 0.097, and the window is missed by a factor of 2.6.
+
+**What this does and does not overturn.** It does not touch the measurement
+itself: the original six isolates give 0.0902 to 0.0937 and v1.42's second
+study pooled 0.1083, and all three numbers stand. What it overturns is the
+*scope* those numbers were being given. Within *C. albicans* the parameter
+now takes at least two clearly separated values depending on which isolates
+are measured, and the published 0.097 characterises one of them, not the
+species.
+
+**This is consistent with prior art already recorded in this file.** v1.41
+amendment 1 noted that `mycoamr.zygosity.calibrate` ships
+`REFERENCE_P_TRANS_ADJACENT = 0.042` for eight laboratory-adjacent isolates
+against `REFERENCE_P_TRANS_ADJACENT_DIVERGENT = 0.272` for one divergent
+clinical isolate. These two isolates give `p_trans_adjacent` of 0.2461 and
+0.2455 — close to the divergent constant, while the original six sit near the
+laboratory-adjacent one. The literature already said the prior does not
+transfer; this endpoint measures how far it fails to transfer within a single
+species, which had not been quantified.
+
+**The single-study limitation registered in advance now cuts the other way.**
+The registration warned that a result inside the window could not distinguish
+"0.097 replicates" from "0.097 is also this study's value". A result this far
+outside carries the mirror-image caveat: it establishes that the value is not
+constant across *C. albicans*, but two isolates from one study cannot say
+where the boundary lies or which class is typical.
+
+**The published 0.097 is not updated and the six-isolate fit is not
+re-pooled**, exactly as registered. What changes is the claim attached to it.

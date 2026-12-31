@@ -1,0 +1,6 @@
+[
+ {
+  "run": "SRR38562927",
+  "error": "TimeoutExpired(\"bwa mem -t 4 -R '@RG\\\\tID:SRR38562927\\\\tSM:SRR38562927' /tmp/v152/ref/pkudr.fa /tmp/v152/SRR38562927/SRR38562927_1.fastq.gz /tmp/v152/SRR38562927/SRR38562927_2.fastq.gz 2>/dev/null | samtools sort -@ 2 -m 1G -o /tmp/v152/SRR38562927/SRR38562927.bam -\", 36000)"
+ }
+]
