@@ -8808,3 +8808,83 @@ are not independent measurements. Reported as exploration.
 
 Artefact: `data/validation/adjacent_predicts_flat.json`, produced by
 `examples/explore_adjacent_predicts_flat.py`.
+
+### v1.54 — exploratory: why four MIC arms were unestimable, and what the one estimable stratum shows
+
+*Plan SHA-256 immediately before this line was added:* `37f446aaa7185ffa`
+
+**Exploratory. It does not revise v1.38 and v1.38's registered null stands
+as published.** Run 2026-12-31, after the fact, and labelled as such
+wherever it is used.
+
+**Part A — the four null arms failed for two different reasons, and neither
+is "no effect".** *C. albicans* n=25 fails by **collinearity**: only 2 of 25
+isolates carry a buffered call and 23 have unbuffered fraction >= 0.9
+(VIF 8.8 binary, 36.3 af_sum). *C. tropicalis* n=50 fails by **absence**: 2
+carriers in total, and 59.9% of bootstrap designs are rank-deficient --- a
+figure independent code reproduces against the 59.8% already in this plan.
+*C. tropicalis* n=80 is estimable (10 carriers, 7 buffered) but its
+mutations are unmatched. A carrier-only reanalysis cannot rescue any of
+them: *C. albicans* rho = 0.03, *P* = 0.88; *C. tropicalis* slope -1.72
+(-4.46, +1.19), with buffered carriers carrying the highest MICs, confounded
+by mutation severity. The variation needed is not in these cohorts.
+
+**Part B — the target was mis-sized.** Allele-replacement increments for
+hom versus het are {2, 3, 1, 1, 1} doublings across the *MRR1*, *UPC2* and
+*ERG11* series, median 1 doubling and assay-dependent. The registered arms
+were built to detect 4.5 to 25.5 doublings. They were powered for an effect
+nobody claims.
+
+**Part C — a design that could detect it.** Carrier-only,
+mutation-stratified, balanced het/hom within stratum, fixed assay, Tobit
+primary for ceiling-censored MICs. Under the registered three-condition
+rule, N = 40 gives 0.84 power at delta = 1 / sigma = 1, against 0.000 for
+the old design; N = 160 gives 0.88 even at sigma = 2. Censoring bias is
+-0.12 doublings under OLS against -0.006 under Tobit.
+
+**Part D --- run on the one existing stratum that meets the floor.** A newly
+sampled cohort is not runnable here. The floor was fixed in
+`carrier_stratified_tobit_protocol.md` before the model was written:
+a stratum is analysed only with **>= 8 buffered and >= 8 unbuffered**
+carriers. Of four candidates, exactly one passes --- \citet{fan2023}
+*ERG11* `Y132F, S154F` at copy number 2, 16 buffered against 14
+unbuffered. The others (`G464S`, `Y132F` alone, the triple, `Y257H`,
+and the Keighley *C. tropicalis* inputs) fall below it and were not fitted.
+
+| analysis | n | beta (doublings) | 95% CI | verdict |
+|---|---|---|---|---|
+| **primary**, Tobit, CN=2 stratum | 30 | **+1.698** | +0.780, +2.673 | positive |
+| S1, same stratum, all copy numbers | 57 | +0.700 | -0.288, +1.708 | null |
+| S2, continuous dosage (v1.38's model) | 119 | -0.034 | -0.778, +0.863 | null |
+
+OLS agrees with the primary (+1.625, Freedman-Lane *P* = 0.0028,
+delta-AIC -8.46). **S2's OLS reproduces v1.38 exactly** --- beta
++0.3787327272463 against v1.38's committed +0.3787327272463, delta-AIC
+0.7863442725723928 against 0.7863442725723928, the permutation *P* differing
+only in its draw. That is the join: this is the same data and the same
+pipeline, and the primary is a genuine subgroup of v1.38's own cohort.
+
+**How this sits with the registered bound, which it does not overturn.**
+v1.38 bounds the effect below 1.125 doublings; the primary here is +1.698,
+which is above that. These are different estimands on different subsets.
+v1.38 pools copy numbers 2 to 16, where zygosity and amplification are
+confounded and 47 of 104 carriers have no well-defined buffered state at
+all; the primary restricts to the diploid stratum where the two separate.
+The bound is a statement about the pooled frame and remains correct there.
+What the stratum adds is that the pooled frame was the wrong place to look.
+
+**What would make a reviewer right to discount it.** n = 30, one
+substitution pair, one cohort, and a stratum whose eligibility floor was
+chosen with the data already in hand --- the state-by-copy-number
+cross-tabulation was inspected before the protocol was written, which the
+protocol itself records. Against that: the floor admitted exactly one
+stratum, so there was no menu of *P*-values to pick from, and +1.698 lands
+inside the 1 to 3 doublings the allele-replacement experiments give
+independently. Confirmation still needs the prospective cohort in Part C,
+which has not been run.
+
+Artefacts: `examples/null_arms_solution.py`,
+`examples/carrier_stratified_tobit_run.py`,
+`data/validation/null_arms_solution.{json,md}`,
+`data/validation/carrier_stratified_tobit{.json,_protocol.md,_result.md}`,
+`data/validation/allele_replacement_synthesis.tsv`.

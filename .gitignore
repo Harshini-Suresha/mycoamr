@@ -26,6 +26,10 @@ htmlcov/
 # one the generator writes is not silently ignored (see
 # tests/test_report_manifests_are_tracked.py).
 !data/validation/*mappability_suspect_windows.tsv
+# The allele-replacement synthesis is quoted by null_arms_solution.md, which
+# sizes the prospective design from it; without it a fresh clone cannot
+# check the hom-vs-het pool the sample sizes rest on.
+!data/validation/allele_replacement_synthesis.tsv
 !data/ford2015_cohort.tsv
 # C. tropicalis atlas inputs, tracked for the same reason (plan v1.16):
 # the manifest is a pure function of the snapshot, so both must be

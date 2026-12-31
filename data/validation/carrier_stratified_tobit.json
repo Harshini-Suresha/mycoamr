@@ -1,0 +1,97 @@
+{
+  "protocol": "data/validation/carrier_stratified_tobit_protocol.md",
+  "protocol_sha256": "8066ae5902aaf5889a4974e19d44663932a6b254416855c6773e5f5e7cc5ed61",
+  "exploratory": "Cannot revise v1.38. Data pre-exist; v1.38 already published on this cohort.",
+  "seed": 20261231,
+  "eligibility_audit_cn2_strata": {
+    "G464S": {
+      "n_cn2_carriers": 3,
+      "n_buffered": 2,
+      "n_unbuffered": 1,
+      "n_intermediate": 0,
+      "eligible": false
+    },
+    "Y132F": {
+      "n_cn2_carriers": 2,
+      "n_buffered": 1,
+      "n_unbuffered": 1,
+      "n_intermediate": 0,
+      "eligible": false
+    },
+    "Y132F, S154F": {
+      "n_cn2_carriers": 30,
+      "n_buffered": 16,
+      "n_unbuffered": 14,
+      "n_intermediate": 0,
+      "eligible": true
+    },
+    "Y132F, S154F, P397S": {
+      "n_cn2_carriers": 0,
+      "n_buffered": 0,
+      "n_unbuffered": 0,
+      "n_intermediate": 0,
+      "eligible": false
+    },
+    "Y257H": {
+      "n_cn2_carriers": 6,
+      "n_buffered": 0,
+      "n_unbuffered": 6,
+      "n_intermediate": 0,
+      "eligible": false
+    }
+  },
+  "primary_stratum_eligible": true,
+  "primary_excluded_intermediate_runs": [],
+  "primary": {
+    "n": 30,
+    "n_censored": 3,
+    "ceiling_log2_mic": 8.0,
+    "tobit_beta": 1.6975995653413376,
+    "tobit_bootstrap_ci95": [
+      0.7795675980340733,
+      2.6728775602134762
+    ],
+    "ols_beta": 1.625000000000001,
+    "ols_bootstrap_ci95": [
+      0.7144796380090499,
+      2.489204545454544
+    ],
+    "freedman_lane_p": 0.0027997200279972004,
+    "delta_aic_full_minus_reduced": -8.46226987639081
+  },
+  "sensitivity_s1_all_cn": {
+    "n_excluded_intermediate": 47,
+    "n": 57,
+    "n_censored": 4,
+    "ceiling_log2_mic": 8.0,
+    "tobit_beta": 0.7001377106874287,
+    "tobit_bootstrap_ci95": [
+      -0.2876895674334625,
+      1.7083651781301483
+    ],
+    "ols_beta": 0.7203530587179687,
+    "ols_bootstrap_ci95": [
+      -0.06580399997330455,
+      1.450891548370067
+    ],
+    "freedman_lane_p": 0.17178282171782822,
+    "delta_aic_full_minus_reduced": -0.00987575181230227
+  },
+  "sensitivity_s2_continuous_dosage_tobit": {
+    "n": 119,
+    "n_censored": 8,
+    "ceiling_log2_mic": 8.0,
+    "tobit_beta": -0.0340454530665924,
+    "tobit_bootstrap_ci95": [
+      -0.7775937075603221,
+      0.8634486906194331
+    ],
+    "ols_beta": 0.3787327272463313,
+    "ols_bootstrap_ci95": [
+      -0.22270780201831955,
+      0.9937330692768017
+    ],
+    "freedman_lane_p": 0.28147185281471854,
+    "delta_aic_full_minus_reduced": 0.7863442725723928
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "descriptive_only": "No threshold, no verdict; cannot revise v1.18/v1.38 or the MDE-extension figures. Part B is exploratory.",
+  "seed": 20261231,
+  "part_A_identification_audit": {
+    "albicans_matched_substitution_n25": {
+      "n": 25,
+      "n_carriers": 25,
+      "n_carriers_buffered_gt_0.25": 2,
+      "n_carriers_unbuffered_fraction_ge_0.9": 23,
+      "corr_binary_p": 0.941176500454336,
+      "corr_afsum_p": 0.9861150931979114,
+      "vif_p_given_binary": 8.757580069266586,
+      "vif_p_given_afsum": 36.26207227613665,
+      "reduced_residual_sd": 2.0402687512294286,
+      "bootstrap_rank_deficient_fraction": 0.0,
+      "mic_doublings_observed": 9.0,
+      "n_mic_censored": 0
+    },
+    "ctropicalis_national_survey_n50": {
+      "n": 50,
+      "n_carriers": 2,
+      "n_carriers_buffered_gt_0.25": 1,
+      "n_carriers_unbuffered_fraction_ge_0.9": 1,
+      "corr_binary_p": 0.6855630057372047,
+      "corr_afsum_p": 0.754275619218903,
+      "vif_p_given_binary": 1.8867804729683064,
+      "vif_p_given_afsum": 2.3198180488190014,
+      "reduced_residual_sd": 1.084117707317569,
+      "bootstrap_rank_deficient_fraction": 0.599,
+      "mic_doublings_observed": 9.0,
+      "n_mic_censored": 0
+    },
+    "ctropicalis_all83_n80": {
+      "n": 80,
+      "n_carriers": 10,
+      "n_carriers_buffered_gt_0.25": 7,
+      "n_carriers_unbuffered_fraction_ge_0.9": 3,
+      "corr_binary_p": 0.6895715833389388,
+      "corr_afsum_p": 0.7809747402803888,
+      "vif_p_given_binary": 1.9066102946177947,
+      "vif_p_given_afsum": 2.563586855591027,
+      "reduced_residual_sd": 1.0029866362734488,
+      "bootstrap_rank_deficient_fraction": 0.001,
+      "mic_doublings_observed": 9.0,
+      "n_mic_censored": 2
+    }
+  },
+  "part_B_carrier_only_contrast": {
+    "albicans_matched_substitution_n25": {
+      "n_carriers": 25,
+      "estimable": true,
+      "unbuffered_fraction_range": [
+        0.5000062433230664,
+        0.9999999999847269
+      ],
+      "slope_per_unit_fraction": 2.500201230750785,
+      "bootstrap_ci95": [
+        -4.503413060028092,
+        4787954.199228131
+      ],
+      "spearman_rho": 0.031309775718948746,
+      "permutation_p_spearman": 0.8785560721963902
+    },
+    "ctropicalis_national_survey_n50": {
+      "n_carriers": 2,
+      "estimable": false
+    },
+    "ctropicalis_all83_n80": {
+      "n_carriers": 10,
+      "estimable": true,
+      "unbuffered_fraction_range": [
+        0.027095617597291163,
+        0.9999999999209135
+      ],
+      "slope_per_unit_fraction": -1.7181494733855311,
+      "bootstrap_ci95": [
+        -4.457072720295573,
+        1.1909557010583953
+      ],
+      "spearman_rho": -0.3277385961594811,
+      "permutation_p_spearman": 0.35413229338533075
+    }
+  },
+  "part_C_balanced_design": {
+    "analytic_n_per_group_80pct": {
+      "sigma=0.75,delta=1.0": 9,
+      "sigma=0.75,delta=2.0": 3,
+      "sigma=1.0,delta=1.0": 16,
+      "sigma=1.0,delta=2.0": 4,
+      "sigma=1.5,delta=1.0": 36,
+      "sigma=1.5,delta=2.0": 9,
+      "sigma=2.0,delta=1.0": 63,
+      "sigma=2.0,delta=2.0": 16
+    },
+    "simulated_power_full_rule": {
+      "N=40,delta=1,sigma=1": {
+        "power_p_only": 0.8433333333333334,
+        "power_full_rule": 0.8433333333333334,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=40,delta=1,sigma=2": {
+        "power_p_only": 0.3233333333333333,
+        "power_full_rule": 0.32,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=40,delta=2,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=40,delta=2,sigma=2": {
+        "power_p_only": 0.89,
+        "power_full_rule": 0.89,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=80,delta=1,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=80,delta=1,sigma=2": {
+        "power_p_only": 0.5633333333333334,
+        "power_full_rule": 0.5466666666666666,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=80,delta=2,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=80,delta=2,sigma=2": {
+        "power_p_only": 0.9966666666666667,
+        "power_full_rule": 0.9966666666666667,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=120,delta=1,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=120,delta=1,sigma=2": {
+        "power_p_only": 0.7366666666666667,
+        "power_full_rule": 0.7266666666666667,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=120,delta=2,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=120,delta=2,sigma=2": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=160,delta=1,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=160,delta=1,sigma=2": {
+        "power_p_only": 0.8833333333333333,
+        "power_full_rule": 0.8766666666666667,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=160,delta=2,sigma=1": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      },
+      "N=160,delta=2,sigma=2": {
+        "power_p_only": 1.0,
+        "power_full_rule": 1.0,
+        "bootstrap_rank_deficient_fraction": 0.0
+      }
+    },
+    "censoring_check": {
+      "true_delta": 2.0,
+      "mean_censored_fraction": 0.08731249999999999,
+      "ols_mean_estimate": 1.875864703484919,
+      "tobit_mean_estimate": 1.9935881281187557,
+      "ols_mean_bias": -0.12413529651508104,
+      "tobit_mean_bias": -0.006411871881244258
+    }
+  },
+  "protocol_sha256": "c03a1567c94a9579534f34024061feddaf5a86daadc551e22f718dbd9858f0f8"
+}
