@@ -382,14 +382,35 @@ fraction tracks the near-range value closely (pooled $r = 0.977$; within
 $r = 0.926$, so this is not an artefact of between-species clustering).
 Fitted on the 36 isolates excluding this study and used to predict it, the
 mean absolute error is 0.037, against 0.199 for the published 0.097 and
-0.204 for the conventional 0.5. Adjacent pairs are the cheapest to resolve
+0.204 for the conventional 0.5 (Fig.~\ref{fig:adjacent}). Adjacent pairs are the cheapest to resolve
 and \texttt{calibrate} already reports them, so the statistic that
 identifies which regime a genome is in is one its owner can measure without
 a long-read assembly. We make no claim for this predictor: it is a line
 through points chosen after seeing the result that prompted it, and its
 input and target come from the same pairs in the same alignment. It needs
 prospective registration on fresh isolates, which the exhausted
-\textit{C. albicans} corpus cannot currently supply. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
+\textit{C. albicans} corpus cannot currently supply.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig7_adjacent.pdf}
+\caption{Exploratory, and not registered: the spread in the \textit{trans}
+prior tracks a statistic that is cheap to measure. (A) Near-range
+P(\textit{trans}) from the flat model against P(\textit{trans}) at adjacent
+heterozygous sites, for every isolate measured with both quantities across
+three species and six registered endpoints. The line is fitted on the 36
+isolates excluding the third \textit{C. albicans} study; that study's two
+isolates are circled, with the vertical mark giving the prediction error
+(0.037 mean, against 0.199 for the published 0.097 shown dotted). Pooled
+$r = 0.977$; within \textit{C. tropicalis} alone, 24 isolates spanning
+adjacent 0.092 to 0.207, $r = 0.926$. (B) The two \textit{C. albicans}
+cohorts separate at the first heterozygous-site step and keep the same curve
+shape above it, so this is a difference in level rather than in how phase
+decays with distance. Both panels are post hoc: no threshold was fixed before
+the failure that prompted them, and the predictor and its target derive from
+the same read pairs.}
+\label{fig:adjacent}
+\end{figure*} In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
 1,979,816 pairs, far outside it. Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's. Eleven isolates across those four studies pool to 0.2096 (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong
 everywhere we have looked, but no single replacement is right: the value
 varies across species and, as the third \textit{C. albicans} study shows, by

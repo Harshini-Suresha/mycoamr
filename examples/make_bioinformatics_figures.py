@@ -498,8 +498,8 @@ def figure4_disagreement(outdir: Path, val: Path) -> None:
     label_panels(fig, axes.ravel(), "ab",
                  ["where the two differ",
                   "per-isolate rate"],
-                 [f"{sum(r['n_measured'] for r in rows):,} sites, "
-                  f"{len(rows)} isolates", "every isolate shown"])
+                 [(f"{sum(r['n_measured'] for r in rows):,} sites, "
+                   f"{len(rows)} isolates"), "every isolate shown"])
     check_no_overlap(fig)
     check_titles_fit(fig)
     check_stacked_gap(fig)
@@ -1023,6 +1023,101 @@ def figure6_architecture(outdir: Path) -> None:
     print("  fig6_architecture")
 
 
+def figure7_adjacent(outdir: Path, val: Path) -> None:
+    """What the threefold spread tracks. Exploratory, and captioned as such."""
+    d = json.loads((val / "adjacent_predicts_flat.json").read_text())
+    rows = d["rows"]
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.75))
+
+    # Panel A: the relationship, with the failed replication held out of the
+    # fit and marked. Species are the natural grouping and there are three of
+    # them, so they are drawn apart rather than pooled into one cloud.
+    ax = axes[0]
+    colours = {"C. albicans": ACCENT, "C. tropicalis": "#2e7d32",
+               "P. kudriavzevii": "#8a6d1f"}
+    held = [r for r in rows if r["endpoint"] == "v153"]
+    rest = [r for r in rows if r["endpoint"] != "v153"]
+    for sp, col in colours.items():
+        pts = [r for r in rest if r["species"] == sp]
+        if pts:
+            ax.scatter([r["p_trans_adjacent"] for r in pts],
+                       [r["flat_p_trans"] for r in pts],
+                       s=16, color=col, alpha=0.85, edgecolor="none", zorder=3)
+    # the line drawn is the one fitted WITHOUT the held-out isolates, so the
+    # reader sees the prediction being made rather than a fit to everything.
+    hx = [r["p_trans_adjacent"] for r in rest]
+    hy = [r["flat_p_trans"] for r in rest]
+    n = len(hx)
+    mx, my = sum(hx) / n, sum(hy) / n
+    b = (sum((x - mx) * (y - my) for x, y in zip(hx, hy, strict=True))
+         / sum((x - mx) ** 2 for x in hx))
+    a0 = my - b * mx
+    xs = [0.04, 0.28]
+    ax.plot(xs, [a0 + b * x for x in xs], "-", color=INK, lw=1.1, zorder=2)
+    ax.scatter([r["p_trans_adjacent"] for r in held],
+               [r["flat_p_trans"] for r in held], s=42, facecolor="none",
+               edgecolor=WARN, linewidth=1.5, zorder=5)
+    for r in held:
+        ax.plot([r["p_trans_adjacent"]] * 2,
+                [a0 + b * r["p_trans_adjacent"], r["flat_p_trans"]],
+                "-", color=WARN, lw=0.9, zorder=4)
+    ax.axhline(0.097, color=MUTED, lw=1.0, ls=":", zorder=1)
+    ax.text(0.287, 0.0995, "published 0.097", ha="right", va="bottom",
+            fontsize=6.6, color=MUTED)
+    ax.text(0.236, 0.302, "held out", ha="right", va="center",
+            fontsize=6.8, color=WARN)
+    # Hand-placed, because the three clusters sit at different angles to the
+    # line and a single offset rule put one of them under the axis.
+    sited = {"C. albicans": (0.075, 0.093, "left", "top"),
+             "C. tropicalis": (0.163, 0.205, "right", "bottom"),
+             "P. kudriavzevii": (0.238, 0.218, "center", "top")}
+    for sp, col in colours.items():
+        if sp not in sited or not any(r["species"] == sp for r in rest):
+            continue
+        x, y, ha, va = sited[sp]
+        ax.text(x, y, sp.replace("C. ", "C.\n").replace("P. ", "P.\n"),
+                ha=ha, va=va, fontsize=6.4, color=col)
+    ax.set_xlabel("P(trans) at adjacent heterozygous sites")
+    ax.set_ylabel("near-range P(trans), flat model")
+    ax.set_xlim(0.03, 0.29)
+    ax.set_ylim(0.05, 0.345)
+
+    # Panel B: where the difference lives. Not a level shift at long range --
+    # the cohorts separate at the first step and stay separated.
+    ax = axes[1]
+    prof = d.get("step_profile") or {}
+    for series in prof.values():
+        steps = [int(s) for s in series["steps"]]
+        col = WARN if series["endpoint"] == "v153" else ACCENT
+        ax.plot(steps, series["trans_fraction"], "-o", ms=2.6, lw=1.0,
+                color=col, alpha=0.9)
+    ax.set_xlabel("heterozygous-site steps apart")
+    ax.set_ylabel("fraction of resolved pairs in trans")
+    ax.set_xlim(0.5, 8.5)
+    ax.set_ylim(0, 0.37)
+    ax.text(8.2, 0.355, "third study", ha="right", va="top",
+            fontsize=6.8, color=WARN)
+    ax.text(8.2, 0.145, "second study", ha="right", va="top",
+            fontsize=6.8, color=ACCENT)
+
+    fig.tight_layout(w_pad=2.2)
+    grid_y(axes.ravel())
+    label_panels(fig, axes.ravel(), "ab",
+                 ["what the spread tracks", "where it starts"],
+                 [f"{len(rows)} isolates, 3 species", "same shape, two levels"])
+    check_no_overlap(fig)
+    check_titles_fit(fig)
+    check_subtitle_clear(fig)
+    fig.savefig(outdir / "fig7_adjacent.png", dpi=350, bbox_inches="tight",
+                facecolor="white")
+    check_png_margins(outdir / "fig7_adjacent.png")
+    check_no_overlap(fig)
+    fig.savefig(outdir / "fig7_adjacent.pdf", bbox_inches="tight",
+                metadata=PDF_METADATA)
+    plt.close(fig)
+    print("  fig7_adjacent")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", type=Path, default=Path("manuscript/figures"))
@@ -1034,6 +1129,7 @@ def main() -> int:
     figure4_disagreement(a.outdir, a.validation)
     figure5_loh(a.outdir, a.validation)
     figure6_architecture(a.outdir)
+    figure7_adjacent(a.outdir, a.validation)
     return 0
 
 

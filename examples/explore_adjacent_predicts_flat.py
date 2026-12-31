@@ -123,8 +123,37 @@ def main() -> int:
         "adjacent_model_heldout": heldout["v153"]["mean_abs_error"],
     }
 
+    # The per-step profile for the two C. albicans cohorts, so the figure can
+    # show WHERE the two levels separate rather than only that they do. The
+    # bins live at measurement.genomewide -- not at the top level, which is
+    # the mistake the kernels' own resolved_pairs field makes.
+    profile = {}
+    for f in sorted(glob.glob(str(REPO / "data/v14[26]/trans_prior/*.json"))
+                    + glob.glob(str(REPO / "data/v153/trans_prior/*.json"))):
+        d = json.loads(Path(f).read_text())
+        ep = Path(f).parts[-3]
+        if ep not in ("v142", "v153"):
+            continue
+        bins = (d.get("measurement") or {}).get("genomewide") or []
+        agg: dict[int, list[int]] = {}
+        for b in bins:
+            s = int(b.get("steps", 0))
+            if 1 <= s <= 8:
+                cell = agg.setdefault(s, [0, 0])
+                cell[0] += int(b.get("cis", 0))
+                cell[1] += int(b.get("trans", 0))
+        steps = sorted(agg)
+        if not steps:
+            continue
+        profile[d.get("run") or Path(f).stem] = {
+            "endpoint": ep, "steps": steps,
+            "trans_fraction": [agg[s][1] / (agg[s][0] + agg[s][1])
+                               for s in steps],
+        }
+
     out = {
         "status": "EXPLORATORY, NOT REGISTERED",
+        "step_profile": profile,
         "caveat": ("Written after v1.53 returned its result, to understand it. "
                    "No threshold was fixed in advance. Needs prospective "
                    "registration on fresh isolates before it supports a claim."),
