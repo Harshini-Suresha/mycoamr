@@ -8746,3 +8746,65 @@ where the boundary lies or which class is typical.
 
 **The published 0.097 is not updated and the six-isolate fit is not
 re-pooled**, exactly as registered. What changes is the claim attached to it.
+
+### After v1.53 — exploratory, not registered: what the threefold spread tracks
+
+*Plan SHA-256 immediately before this line was added:* `c1f35a4c42d38e35`
+
+**This section is exploration and is labelled as such everywhere it is
+used.** It was written on 2026-12-31 after v1.53 returned its result, to
+understand that result. No threshold was fixed before the answer was known.
+Nothing confirmatory rests on it, and it would need prospective registration
+on isolates not used here before it could support a claim.
+
+**What the step profile shows.** The v1.53 isolates do not differ from
+v1.42's by a constant offset at long range; they differ from step 1 onward.
+Trans fraction by heterozygous-site step:
+
+| isolate | 1 | 2 | 4 | 6 | 8 |
+|---|---|---|---|---|---|
+| SRR27719056 (v1.42) | 0.0609 | 0.0874 | 0.1223 | 0.1534 | 0.1827 |
+| SRR27719058 (v1.42) | 0.0627 | 0.0890 | 0.1232 | 0.1519 | 0.1711 |
+| SRR36384891 (v1.53) | 0.2455 | 0.2771 | 0.3117 | 0.3306 | 0.3400 |
+| SRR36384959 (v1.53) | 0.2461 | 0.2796 | 0.3144 | 0.3354 | 0.3408 |
+
+The curves have the same shape and differ in level, and the level is already
+set at adjacent sites. The two v1.53 isolates agree with each other to three
+decimal places, so this is a reproducible property of the material rather
+than noise. Heterozygous-site counts (87,005 and 87,510 against v1.42's
+61,209 to 80,844) and resolved fractions (0.775-0.788 against 0.789-0.797)
+are close enough that neither explains a threefold difference.
+
+**The adjacent fraction predicts the near-range value across everything
+measured here.** Pooling all 38 isolates this project has measured with both
+quantities, across three species and six registered endpoints:
+
+- pooled OLS `flat = 0.0468 + 0.8868 x adjacent`, Pearson r = 0.977
+- within *C. tropicalis* alone, n = 24 spanning adjacent 0.092-0.207,
+  r = 0.926 — so this is not an artefact of between-species clustering
+- within *C. albicans*, n = 9, r = 0.999; within *P. kudriavzevii*, n = 5,
+  r = 0.993
+
+**Held out, it predicts what the published constant misses.** Fitting on the
+36 isolates excluding v1.53 and predicting v1.53's two gives a mean absolute
+error of 0.0370. On those same two isolates the published 0.097 is wrong by
+0.1992 and the conventional 0.5 by 0.2038. The cheap statistic is about 5.4
+times closer than the constant the paper publishes, on exactly the isolates
+where that constant fails. Holding out all *C. albicans* gives 0.0148, all
+*P. kudriavzevii* 0.0115.
+
+**Why this matters practically.** `mycoamr calibrate` already emits
+`p_trans_adjacent`, and adjacent pairs are the cheapest pairs to resolve —
+they need the shortest reads and the least depth. So a user who cannot
+assume 0.097 is not stuck: the quantity that tells them which regime they
+are in is one they can measure on their own genome without a long-read
+assembly.
+
+**What this is not.** It is not a validated predictor. It is a line through
+38 points chosen after seeing the result that prompted it, the error on the
+one genuine out-of-sample test is 0.037 rather than zero, and the predictor
+and the target are both derived from the same pairs in the same BAM, so they
+are not independent measurements. Reported as exploration.
+
+Artefact: `data/validation/adjacent_predicts_flat.json`, produced by
+`examples/explore_adjacent_predicts_flat.py`.

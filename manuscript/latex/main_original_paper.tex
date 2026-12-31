@@ -369,7 +369,27 @@ ships 0.042 for laboratory-adjacent isolates against 0.272 for a divergent
 clinical one --- but its size within one species had not been measured, and
 the two isolates here sit near the divergent constant. Two isolates from one
 study cannot say where the boundary lies or which class is typical, which is
-why mycoamr ships \texttt{calibrate} and not a number. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
+why mycoamr ships \texttt{calibrate} and not a number.
+
+One exploratory observation bears on what a user should do about this, and
+we label it as exploratory because it was made after the failure, with no
+threshold fixed in advance. The two cohorts do not diverge only at long
+range: they differ from adjacent sites onward, 0.246 against 0.061, with the
+same curve shape above that. Across all 38 isolates we have measured with
+both quantities --- three species, six registered endpoints --- the adjacent
+fraction tracks the near-range value closely (pooled $r = 0.977$; within
+\textit{C. tropicalis} alone, 24 isolates spanning 0.092 to 0.207,
+$r = 0.926$, so this is not an artefact of between-species clustering).
+Fitted on the 36 isolates excluding this study and used to predict it, the
+mean absolute error is 0.037, against 0.199 for the published 0.097 and
+0.204 for the conventional 0.5. Adjacent pairs are the cheapest to resolve
+and \texttt{calibrate} already reports them, so the statistic that
+identifies which regime a genome is in is one its owner can measure without
+a long-read assembly. We make no claim for this predictor: it is a line
+through points chosen after seeing the result that prompted it, and its
+input and target come from the same pairs in the same alignment. It needs
+prospective registration on fresh isolates, which the exhausted
+\textit{C. albicans} corpus cannot currently supply. In \textit{C. tropicalis} it does not: 0.1908 ([0.1902, 0.1913]) over
 1,979,816 pairs, far outside it. Four further \textit{C. tropicalis} studies then asked whether 0.1908 was the species' number or Fan 2023's. Eleven isolates across those four studies pool to 0.2096 (95\% Wilson CI [0.2090, 0.2102]) over 1,563,041 read-resolved pairs, inside a window fixed in advance around 0.1908, with 3 of 4 studies' own estimates inside it as well; the fourth misses by 28 parts per million and is counted as outside. The species reading survives. The assumption of 0.5 is wrong
 everywhere we have looked, but no single replacement is right: the value
 varies across species and, as the third \textit{C. albicans} study shows, by

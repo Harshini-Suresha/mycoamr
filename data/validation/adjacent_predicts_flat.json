@@ -1,0 +1,469 @@
+{
+ "status": "EXPLORATORY, NOT REGISTERED",
+ "caveat": "Written after v1.53 returned its result, to understand it. No threshold was fixed in advance. Needs prospective registration on fresh isolates before it supports a claim.",
+ "n_isolates": 38,
+ "pooled": {
+  "intercept": 0.04678846144087914,
+  "slope": 0.8867511580828878,
+  "pearson_r": 0.9765809749176034
+ },
+ "within_species": {
+  "C. albicans": {
+   "n": 9,
+   "pearson_r": 0.9992912653200129,
+   "adjacent_range": [
+    0.054614876275791174,
+    0.24608414037928564
+   ]
+  },
+  "C. tropicalis": {
+   "n": 24,
+   "pearson_r": 0.9258046185895203,
+   "adjacent_range": [
+    0.09202644402371271,
+    0.20731150534829115
+   ]
+  },
+  "P. kudriavzevii": {
+   "n": 5,
+   "pearson_r": 0.993414155583023,
+   "adjacent_range": [
+    0.21473045606939492,
+    0.2616196298467465
+   ]
+  }
+ },
+ "held_out": {
+  "v153": {
+   "train_n": 36,
+   "test_n": 2,
+   "mean_abs_error": 0.03695063148355343,
+   "max_abs_error": 0.03892709330410954,
+   "predictions": [
+    {
+     "run": "SRR36384891",
+     "p_trans_adjacent": 0.24545512534285896,
+     "predicted": 0.25897969012314803,
+     "observed": 0.29395385978614536
+    },
+    {
+     "run": "SRR36384959",
+     "p_trans_adjacent": 0.24608414037928564,
+     "predicted": 0.25950952799833116,
+     "observed": 0.2984366213024407
+    }
+   ]
+  },
+  "C. albicans": {
+   "train_n": 29,
+   "test_n": 9,
+   "mean_abs_error": 0.014811907299143254,
+   "max_abs_error": 0.03604098985586668,
+   "predictions": [
+    {
+     "run": "SRR27719056",
+     "p_trans_adjacent": 0.06085596010300205,
+     "predicted": 0.09605838975282201,
+     "observed": 0.1115099198382921
+    },
+    {
+     "run": "SRR27719057",
+     "p_trans_adjacent": 0.05980135191060836,
+     "predicted": 0.09511133829699739,
+     "observed": 0.10270790974649517
+    },
+    {
+     "run": "SRR27719058",
+     "p_trans_adjacent": 0.06271319863552874,
+     "predicted": 0.09772621337559392,
+     "observed": 0.11079308010179068
+    },
+    {
+     "run": "SRR1542425",
+     "p_trans_adjacent": 0.054614876275791174,
+     "predicted": 0.09045381777328146,
+     "observed": 0.09847246681616811
+    },
+    {
+     "run": "SRR1544598",
+     "p_trans_adjacent": 0.06049811135337653,
+     "predicted": 0.0957370370630343,
+     "observed": 0.10171893691163468
+    },
+    {
+     "run": "SRR1544616",
+     "p_trans_adjacent": 0.05639883862620914,
+     "predicted": 0.09205583846047613,
+     "observed": 0.10066933503750294
+    },
+    {
+     "run": "SRR1544621",
+     "p_trans_adjacent": 0.06356518779076364,
+     "predicted": 0.09849131038093825,
+     "observed": 0.10490538071325436
+    },
+    {
+     "run": "SRR36384891",
+     "p_trans_adjacent": 0.24545512534285896,
+     "predicted": 0.26183076801171734,
+     "observed": 0.29395385978614536
+    },
+    {
+     "run": "SRR36384959",
+     "p_trans_adjacent": 0.24608414037928564,
+     "predicted": 0.262395631446574,
+     "observed": 0.2984366213024407
+    }
+   ]
+  },
+  "P. kudriavzevii": {
+   "train_n": 33,
+   "test_n": 5,
+   "mean_abs_error": 0.011468314637483813,
+   "max_abs_error": 0.014254461864816464,
+   "predictions": [
+    {
+     "run": "SRR28254451",
+     "p_trans_adjacent": 0.2468934830972923,
+     "predicted": 0.26964618390091605,
+     "observed": 0.258642598807468
+    },
+    {
+     "run": "SRR28254452",
+     "p_trans_adjacent": 0.2616196298467465,
+     "predicted": 0.2831453365966209,
+     "observed": 0.2701458173445894
+    },
+    {
+     "run": "SRR28254453",
+     "p_trans_adjacent": 0.2370151529591156,
+     "predicted": 0.2605909239484935,
+     "observed": 0.251472320376914
+    },
+    {
+     "run": "SRR10839695",
+     "p_trans_adjacent": 0.216026568107558,
+     "predicted": 0.2413511243866403,
+     "observed": 0.2313857209810967
+    },
+    {
+     "run": "SRR10839699",
+     "p_trans_adjacent": 0.21473045606939492,
+     "predicted": 0.24016300541624142,
+     "observed": 0.22590854355142495
+    }
+   ]
+  }
+ },
+ "v153_mean_absolute_error_by_predictor": {
+  "published_constant": 0.19919524054429302,
+  "assumed_half": 0.20380475945570697,
+  "adjacent_model_heldout": 0.03695063148355343
+ },
+ "rows": [
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915309",
+   "p_trans_adjacent": 0.16765985265645822,
+   "flat_p_trans": 0.17456762696478906,
+   "n_resolved_pairs": 167448
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915310",
+   "p_trans_adjacent": 0.16880654299552225,
+   "flat_p_trans": 0.18952360187506814,
+   "n_resolved_pairs": 183460
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915324",
+   "p_trans_adjacent": 0.1734710608296442,
+   "flat_p_trans": 0.19414388299246316,
+   "n_resolved_pairs": 174211
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915325",
+   "p_trans_adjacent": 0.1637118966977138,
+   "flat_p_trans": 0.18085456410521086,
+   "n_resolved_pairs": 155003
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915339",
+   "p_trans_adjacent": 0.17370798788661074,
+   "flat_p_trans": 0.18875323845689748,
+   "n_resolved_pairs": 169062
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915344",
+   "p_trans_adjacent": 0.17886871239801105,
+   "flat_p_trans": 0.193535848633977,
+   "n_resolved_pairs": 151791
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915351",
+   "p_trans_adjacent": 0.16375550998279234,
+   "flat_p_trans": 0.18016003005700262,
+   "n_resolved_pairs": 170343
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915353",
+   "p_trans_adjacent": 0.16521306994657722,
+   "flat_p_trans": 0.18463288495487207,
+   "n_resolved_pairs": 160876
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915357",
+   "p_trans_adjacent": 0.18293772966530936,
+   "flat_p_trans": 0.21750019314465247,
+   "n_resolved_pairs": 155324
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915358",
+   "p_trans_adjacent": 0.18495444471804975,
+   "flat_p_trans": 0.2182847824286706,
+   "n_resolved_pairs": 156983
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915362",
+   "p_trans_adjacent": 0.16550559927720582,
+   "flat_p_trans": 0.1866785049006807,
+   "n_resolved_pairs": 172323
+  },
+  {
+   "endpoint": "v141",
+   "species": "C. tropicalis",
+   "run": "SRR23915363",
+   "p_trans_adjacent": 0.16514957685494983,
+   "flat_p_trans": 0.18360410326887208,
+   "n_resolved_pairs": 162992
+  },
+  {
+   "endpoint": "v142",
+   "species": "C. albicans",
+   "run": "SRR27719056",
+   "p_trans_adjacent": 0.06085596010300205,
+   "flat_p_trans": 0.1115099198382921,
+   "n_resolved_pairs": 288916
+  },
+  {
+   "endpoint": "v142",
+   "species": "C. albicans",
+   "run": "SRR27719057",
+   "p_trans_adjacent": 0.05980135191060836,
+   "flat_p_trans": 0.10270790974649517,
+   "n_resolved_pairs": 262638
+  },
+  {
+   "endpoint": "v142",
+   "species": "C. albicans",
+   "run": "SRR27719058",
+   "p_trans_adjacent": 0.06271319863552874,
+   "flat_p_trans": 0.11079308010179068,
+   "n_resolved_pairs": 214165
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR10999803",
+   "p_trans_adjacent": 0.09202644402371271,
+   "flat_p_trans": 0.13538281503269525,
+   "n_resolved_pairs": 126471
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR12823702",
+   "p_trans_adjacent": 0.19821839247765713,
+   "flat_p_trans": 0.22915331624479335,
+   "n_resolved_pairs": 149808
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR12823703",
+   "p_trans_adjacent": 0.15563973460072467,
+   "flat_p_trans": 0.18714791831704955,
+   "n_resolved_pairs": 181776
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR20760335",
+   "p_trans_adjacent": 0.19241880694625227,
+   "flat_p_trans": 0.2248750506551398,
+   "n_resolved_pairs": 118448
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR20760336",
+   "p_trans_adjacent": 0.20731150534829115,
+   "flat_p_trans": 0.2352925954040439,
+   "n_resolved_pairs": 115928
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR20760337",
+   "p_trans_adjacent": 0.19618862503169104,
+   "flat_p_trans": 0.23192979422445098,
+   "n_resolved_pairs": 92528
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR33510693",
+   "p_trans_adjacent": 0.20432209222298692,
+   "flat_p_trans": 0.23835677198841548,
+   "n_resolved_pairs": 153308
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR33510695",
+   "p_trans_adjacent": 0.1974127152063095,
+   "flat_p_trans": 0.22427115965343042,
+   "n_resolved_pairs": 177165
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR33510696",
+   "p_trans_adjacent": 0.19563939245467907,
+   "flat_p_trans": 0.22118779718468998,
+   "n_resolved_pairs": 169928
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR35650153",
+   "p_trans_adjacent": 0.16487590539288044,
+   "flat_p_trans": 0.16750557933279875,
+   "n_resolved_pairs": 103507
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR35650154",
+   "p_trans_adjacent": 0.19223227493205822,
+   "flat_p_trans": 0.22049727967107946,
+   "n_resolved_pairs": 112854
+  },
+  {
+   "endpoint": "v143",
+   "species": "C. tropicalis",
+   "run": "SRR35650155",
+   "p_trans_adjacent": 0.17847196085811065,
+   "flat_p_trans": 0.20903099162810046,
+   "n_resolved_pairs": 153848
+  },
+  {
+   "endpoint": "v144",
+   "species": "P. kudriavzevii",
+   "run": "SRR28254451",
+   "p_trans_adjacent": 0.2468934830972923,
+   "flat_p_trans": 0.258642598807468,
+   "n_resolved_pairs": 61382
+  },
+  {
+   "endpoint": "v144",
+   "species": "P. kudriavzevii",
+   "run": "SRR28254452",
+   "p_trans_adjacent": 0.2616196298467465,
+   "flat_p_trans": 0.2701458173445894,
+   "n_resolved_pairs": 32575
+  },
+  {
+   "endpoint": "v144",
+   "species": "P. kudriavzevii",
+   "run": "SRR28254453",
+   "p_trans_adjacent": 0.2370151529591156,
+   "flat_p_trans": 0.251472320376914,
+   "n_resolved_pairs": 23772
+  },
+  {
+   "endpoint": "v146",
+   "species": "C. albicans",
+   "run": "SRR1542425",
+   "p_trans_adjacent": 0.054614876275791174,
+   "flat_p_trans": 0.09847246681616811,
+   "n_resolved_pairs": 236787
+  },
+  {
+   "endpoint": "v146",
+   "species": "C. albicans",
+   "run": "SRR1544598",
+   "p_trans_adjacent": 0.06049811135337653,
+   "flat_p_trans": 0.10171893691163468,
+   "n_resolved_pairs": 230724
+  },
+  {
+   "endpoint": "v146",
+   "species": "C. albicans",
+   "run": "SRR1544616",
+   "p_trans_adjacent": 0.05639883862620914,
+   "flat_p_trans": 0.10066933503750294,
+   "n_resolved_pairs": 237848
+  },
+  {
+   "endpoint": "v146",
+   "species": "C. albicans",
+   "run": "SRR1544621",
+   "p_trans_adjacent": 0.06356518779076364,
+   "flat_p_trans": 0.10490538071325436,
+   "n_resolved_pairs": 156522
+  },
+  {
+   "endpoint": "v152",
+   "species": "P. kudriavzevii",
+   "run": "SRR10839695",
+   "p_trans_adjacent": 0.216026568107558,
+   "flat_p_trans": 0.2313857209810967,
+   "n_resolved_pairs": 64010
+  },
+  {
+   "endpoint": "v152",
+   "species": "P. kudriavzevii",
+   "run": "SRR10839699",
+   "p_trans_adjacent": 0.21473045606939492,
+   "flat_p_trans": 0.22590854355142495,
+   "n_resolved_pairs": 64774
+  },
+  {
+   "endpoint": "v153",
+   "species": "C. albicans",
+   "run": "SRR36384891",
+   "p_trans_adjacent": 0.24545512534285896,
+   "flat_p_trans": 0.29395385978614536,
+   "n_resolved_pairs": 285521
+  },
+  {
+   "endpoint": "v153",
+   "species": "C. albicans",
+   "run": "SRR36384959",
+   "p_trans_adjacent": 0.24608414037928564,
+   "flat_p_trans": 0.2984366213024407,
+   "n_resolved_pairs": 311185
+  }
+ ]
+}
