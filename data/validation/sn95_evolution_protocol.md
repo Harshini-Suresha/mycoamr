@@ -67,3 +67,58 @@ runs first and must produce a passing VCF + coverage for both before any
 full batch is pushed. Kernels that time out resume by their logged
 depths (Ford pattern); a batch is complete only when every accession has
 a depths row or a named failure.
+
+## Amendment, 2026-12-31 14:16 — what happens if a parent fails the gate
+
+*Protocol SHA-256 immediately before this section was added:* `48b3ab31e912550a`
+
+**Written before any full-batch output exists.** Batches 1–5 are RUNNING,
+batch 6 is unpushed, and the only files under
+`data/sn95_evolution/calling/out/` are the two batch-0 smoke runs, which
+this protocol already excludes from scoring. Nothing here is informed by a
+result. What it *is* informed by is run metadata available before launch —
+ENA `base_count` — which is not an outcome.
+
+**The expected failure, named in advance.** Of the four parents, one is
+thin: SRR36652814 carries 0.24 Gbase, which after the pipeline's 7M-pair
+positional subsample is about 16.5x. The batch-0 smoke measured it at 15.2x
+and it covered 696 of ~1428 windows, 49%, against a gate requiring ≥95%.
+**We expect SRR36652814 to fail the genome-wide gate.** We record that
+expectation now so that its failure cannot later be presented as a
+surprise, and so that its *survival* would be the informative outcome. The
+other three parents are 100.6x, 174.2x and 196.0x. On the evolved side the
+median is 96.7x and 4 of 47 fall below 30x.
+
+**Floor for the primary, fixed here.** The genome-wide LOH-burden endpoint
+is evaluable only with **at least 3 parents and at least 30 evolved**
+isolates passing the gate. Below either, the primary is reported
+**NOT EVALUABLE** and no burden contrast is quoted — not as a trend, not as
+a direction, not with a caveat.
+
+Three parents is the floor rather than two because two leaves one degree of
+freedom on the control side and no usable estimate of within-parent spread,
+which the effect interval needs; the permutation resolution is not the
+binding constraint, since it stays adequate as isolates drop:
+
+| surviving | minimum one-sided *P* |
+|---|---|
+| 47 evolved + 4 parents | 1/249,900 = 4.0e-06 |
+| 43 evolved + 3 parents | 1/15,180 = 6.6e-05 |
+| 30 evolved + 3 parents | 1/5,456 = 1.8e-04 |
+| 43 evolved + 2 parents | 1/990 = 1.0e-03 |
+
+**No substitution.** A parent that fails the gate is not replaced, not
+re-batched, and not swapped for a BY4741 run or any isolate outside the 51
+fixed above. The cohort stands as registered; only the gate removes members
+from it. A batch that times out is re-run whole, per the Guard above.
+
+**The secondary is unaffected.** Panel P(no wild-type copy) uses
+locus-level calls, which this protocol already permits from under-covered
+isolates where the locus itself is covered and flagged. All four parents
+therefore remain in the secondary even if SRR36652814 is dropped from the
+primary. Because the two endpoints may then rest on different parent sets,
+every reported figure names its own denominator.
+
+**Always reported.** The list of isolates dropped by the gate, with each
+one's mean depth and covered-window fraction, is published with the result
+whatever it shows.
