@@ -58,3 +58,44 @@ score with the committed cohort layer per the protocol endpoints
 (genome-wide LOH burden with the ≥95%-coverage gate; panel P(no WT)).
 Scoring code is written against the retrieved outputs — it does not exist
 yet, and the endpoint definitions in the protocol govern it.
+
+## Batch 2 failed, and why — 2026-12-31 16:38
+
+`sn95-evolution-call-b2` reached `ERROR` after all 8 of its accessions
+failed at download with `RuntimeError: no FASTQ URLs for <run>`, ending in
+`FileNotFoundError: /kaggle/working/depths.tsv` because the summary cell had
+nothing to write. **No isolate in b2 was aligned or called**, so nothing is
+lost but the slot; the batch is re-run whole, as the protocol's Guard
+requires, and no isolate is moved between batches.
+
+**The cause was not a transient ENA outage, though it looked like one.** The
+resolver tries a deterministic ENA path first and falls back to the portal
+API. The deterministic path was built as
+`f"{int(run[-1]):03d}"` --- the run's **last digit**, zero-padded --- but
+ENA's actual convention is the **last two digits**, zero-padded to three:
+
+    SRR36652755 -> /vol1/fastq/SRR366/055/SRR36652755/   (not 005)
+    SRR36652820 -> /vol1/fastq/SRR366/020/SRR36652820/   (not 000)
+
+Checked against the portal's own `fastq_ftp` for every run in
+PRJNA1394484: the last-two-digits rule is correct **153/153**, the shipped
+last-one-digit rule **10/153** --- the ten being coincidences where the last
+two digits are `0X`. So the deterministic path has been failing essentially
+always, every run has in fact been resolved by the API fallback, and the
+API was therefore a single point of failure rather than a backstop. When it
+answered badly during b2's window, b2 had nothing to fall back to.
+
+Fixed in the shared template `kaggle/ford_cohort_calling.ipynb` (the
+docstring stated the wrong rule too, and is corrected), push dirs
+regenerated. The corrected URL was verified live before re-pushing:
+`HTTP/1.1 200 OK` for `SRR36652820_1.fastq.gz`. **Only the URL derivation
+changed** --- alignment, calling, consequence annotation and coverage are
+byte-identical, so b2's measurement is comparable to the other batches'.
+
+b1, b3, b4, b5 and b6 are running the **unfixed** resolver and were
+deliberately left alone: re-pushing a running kernel would discard its
+progress. They are relying on the API fallback, which is working. Any of
+them that fails this way is re-pushed with the fix, like b2.
+
+Status at this point: b1, b3, b4, b5, b6 RUNNING; b2 queued for re-push
+behind the 5-session cap by a watcher.
