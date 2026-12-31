@@ -660,6 +660,52 @@ against it --- ESM-2 650M reached AUROC 0.6108 and average precision 0.2675,
 against 0.9415 and 0.8651 for a baseline knowing only which residue position
 was hit (Supplementary Section S8).
 
+Two of these arms turn out to have been unestimable rather than negative,
+and the distinction matters because it is a property of the cohorts and not
+of the biology. In the \textit{C. albicans} frame only 2 of 25 isolates
+carry a buffered call and 23 sit at an unbuffered fraction of 0.9 or above,
+giving a variance inflation factor of 8.8 on the binary predictor and 36.3
+on the allele-fraction form; in the \textit{C. tropicalis} frame there are
+2 carriers in total and 59.9\% of bootstrap designs are rank-deficient. A
+carrier-only reanalysis does not rescue either ($\rho = 0.03$,
+\textit{P} = 0.88; slope $-1.72$ with interval $-4.46$ to $+1.19$), because
+the variation the test needs is not in those isolates. The arms were also
+powered for the wrong target: allele-replacement experiments put the
+homozygous-versus-heterozygous increment at a median of 1 doubling, with
+increments of 2, 3, 1, 1 and 1 across the \textit{MRR1}, \textit{UPC2} and
+\textit{ERG11} series, while the registered arms were built to detect 4.5
+to 25.5 doublings.
+
+That reframing suggests where the test should have been run, and one
+stratum in the existing data meets it. Fixing a floor of at least eight
+buffered and eight unbuffered carriers before writing the model, exactly one
+of four candidate strata passes --- \citet{fan2023} \textit{ERG11}
+\texttt{Y132F, S154F} at copy number 2, with 16 buffered against 14
+unbuffered --- and the rest were not fitted. There, losing the wild-type
+copy is associated with $+1.70$ MIC doublings (95\% CI $+0.78$ to $+2.67$;
+Freedman--Lane \textit{P} = 0.0028, $\Delta$AIC $-8.46$), a magnitude
+inside the 1 to 3 doublings the allele-replacement experiments give
+independently. Restoring the pooled frame removes it: across all copy
+numbers the estimate falls to $+0.70$ with an interval spanning zero, and
+under the continuous-dosage model of the registered arm it is $-0.03$. The
+last of those reproduces the registered fit to thirteen significant figures,
+which establishes that this is a subgroup of the same cohort analysed
+through the same pipeline rather than a separate dataset.
+
+We report this as exploration and it does not revise the registered null.
+It rests on 30 isolates, one substitution pair and one cohort, and the
+eligibility floor was chosen with the data already in hand --- the
+state-by-copy-number cross-tabulation was inspected before the protocol was
+written, which the protocol records. What the stratum does suggest is why
+the pooled frame was the wrong place to look: it spans copy numbers 2 to 16,
+where zygosity and amplification are confounded and 47 of 104 carriers have
+no well-defined buffered state at all. The registered bound of 1.125
+doublings is a statement about that pooled frame and remains correct there.
+Settling the question needs the prospective design these numbers now make
+sizeable: carrier-only, mutation-stratified, balanced within stratum, Tobit
+primary, which reaches 88\% power at a 1-doubling effect on 160 carriers
+even under pessimistic variance.
+
 \section{Discussion}
 
 The measurement works and the prediction is untested. Conflating the two would
@@ -717,6 +763,20 @@ sharpening it. The buffering mechanism itself is not in question --- the
 allele-replacement experiments stand --- and nothing here contradicts them.
 What this cohort settles is the magnitude, which those experiments were never
 designed to give.
+
+One qualification belongs with that bound, and we would rather state it than
+have it found. The cohort spans copy numbers 2 to 16, so zygosity and
+amplification are confounded across it, and 47 of its 104 carriers have no
+well-defined buffered state at all. Restricted to the diploid stratum where
+the two separate, and on the single substitution pair with enough carriers
+either side of the contrast, the effect is $+1.70$ doublings rather than
+nothing --- close to what allele replacement gives, and above the bound.
+That analysis is exploratory, rests on 30 isolates, and does not revise the
+registered result; we report it because the alternative is to leave a
+reader to discover that the frame the bound was measured in is one where the
+mechanism cannot express itself cleanly. The bound holds for that frame. We
+no longer think it is the frame the question should be settled in, and the
+powered design that would settle it is specified above.
 
 Limitations. Nothing here is validated experimentally. The premise
 has been tested directly by others, by exactly the allele-replacement

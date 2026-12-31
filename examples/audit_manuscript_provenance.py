@@ -64,6 +64,15 @@ CLAIMS: list[tuple[str, str, tuple[str, ...]]] = [
     ("v1.41 pairs", "1 979 816", ("1979816", "1,979,816")),
     ("v1.38 cohort size", "119", ("119",)),
     ("v1.38 MDE", "1.125", ("1.125",)),
+    # v1.54, exploratory. Traced like everything else precisely BECAUSE it is
+    # the one unregistered number the paper reports as a positive: a reader
+    # should be able to find where it came from without taking our word.
+    ("v1.54 stratum effect", "+1.70", ("1.70", "1.698", "1.6976")),
+    ("v1.54 stratum CI lower", "+0.78", ("0.78", "0.780", "0.7796")),
+    ("v1.54 stratum CI upper", "+2.67", ("2.67", "2.673", "2.6729")),
+    ("v1.54 stratum size", "30", ("30",)),
+    ("v1.54 pooled-frame estimate", "+0.70", ("0.70", "0.700", "0.7001")),
+    ("v1.54 intermediate carriers", "47 of 104", ("47",)),
 ]
 
 
