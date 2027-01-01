@@ -142,3 +142,24 @@ despite 1405 of 1427 windows.
 
 That leaves the parent floor at **2 of the required 3**. The endpoint is
 therefore NOT EVALUABLE until b7 lands. Nothing has been scored.
+
+## b7 recovered the missing parent — 2027-01-01 16:05
+
+SRR36652820 came back at **90.51x with 1427 of 1427 windows**, indistinguishable
+from the other two deep parents. The `-C -` resume was the fix: the mate that
+failed six times in batch 2 downloaded once the partial file stopped being
+deleted between attempts.
+
+The cohort is now **51 of 51 called**. Against the registered gate:
+
+| class | n | clearing | below |
+|---|---|---|---|
+| parents | 4 | **3** (816 at 90.60x, 820 at 90.51x, 821 at 89.96x) | 814 at 15.21x |
+| evolved | 47 | **43** | 825, 883, 889, 893 |
+
+The 2026-12-31 amendment set the floor at **>=3 parents and >=30 evolved**.
+Both are met: 3 and 43. SRR36652814's failure was the one that amendment
+registered in advance, and the four dropped evolved isolates are published
+above as the amendment requires.
+
+**The endpoint is EVALUABLE.** Nothing has been scored.
