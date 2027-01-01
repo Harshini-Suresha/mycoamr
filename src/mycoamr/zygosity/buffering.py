@@ -128,6 +128,20 @@ DEFAULT_LOH_RESIDUAL_HET = 0.02
 #: caveat. See ``data/validation/buffering_calibration.md``.
 DEFAULT_P_TRANS_UNRESOLVED = 0.5
 
+#: Copy number at or above which :func:`p_no_wild_type_copy` attaches a
+#: caveat saying the estimate is outside its validated regime. Two
+#: independent measurements put the limit here, both on synthetic counts:
+#: the supplied-copy-number calibration tops out at 0.564 at eight
+#: overdispersed copies even at depth 400
+#: (`data/validation/supplied_copy_number_calibration.md`), and the learned
+#: baseline comparison scores the analytic posterior at 0.837 for copy
+#: numbers 10 and 12 against 0.955 in the regime it was registered against
+#: (`data/validation/learned_baseline_comparison.json`, v1.26). The
+#: registration licenses marginalising over copy number, which is not yet
+#: done; until it is, the honest thing the library can do is say so on the
+#: estimate itself rather than only in a supplement.
+HIGH_COPY_CAVEAT_THRESHOLD = 8
+
 #: Measured large-separation trans asymptotes, by species, from
 #: read-backed phasing of real isolates. **These, not
 #: :data:`DEFAULT_P_TRANS_UNRESOLVED`, are the values to use when the
@@ -732,6 +746,17 @@ def p_no_wild_type_copy(
                 "states, which describe a mixed population rather than a copy "
                 "count; that mass is excluded from this estimate rather than "
                 "assigned to a dosage"
+            )
+        if max_copies >= HIGH_COPY_CAVEAT_THRESHOLD:
+            caveats.append(
+                f"copy number reaches {max_copies}, at or above "
+                f"{HIGH_COPY_CAVEAT_THRESHOLD}, where this posterior is "
+                "outside the regime it was validated in: on synthetic counts "
+                "it scores 0.837 at copy numbers 10 and 12 against 0.955 in "
+                "the registered regime, and supplied-copy-number calibration "
+                "tops out at 0.564 at eight overdispersed copies. The value "
+                "is indicative; copy-number uncertainty is not marginalised "
+                "over and a dedicated copy-number caller should be preferred"
             )
         if p_loh is not None and max_copies > 2:
             caveats.append(

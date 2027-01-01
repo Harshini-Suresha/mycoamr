@@ -26,7 +26,11 @@ from mycoamr import (
     posterior_from_counts,
     posterior_from_counts_extended,
 )
-from mycoamr.zygosity.buffering import BufferingPartner, _dosage_components
+from mycoamr.zygosity.buffering import (
+    HIGH_COPY_CAVEAT_THRESHOLD,
+    BufferingPartner,
+    _dosage_components,
+)
 
 TRANS_PARTNER = BufferingPartner(het_probability=0.98, p_trans_given_het=1.0)
 
@@ -170,3 +174,34 @@ def test_mixed_copy_numbers_stay_a_probability():
     estimate = p_no_wild_type_copy(posterior)
     assert estimate.probability is not None
     assert 0.0 <= estimate.probability <= 1.0
+
+
+def test_high_copy_number_estimate_says_it_is_outside_its_validated_regime():
+    """The supplement's high-copy weakness reaches the estimate itself.
+
+    `learned_baseline_comparison.json` scores the analytic posterior at
+    0.837 for copy numbers 10 and 12 against 0.955 in the regime it was
+    registered against, and `supplied_copy_number_calibration.md` tops out
+    at 0.564 at eight overdispersed copies. A user holding a single
+    `BufferingEstimate` cannot be expected to know either, so the estimate
+    carries it. A caveat in a supplement the caller never reads is not a
+    caveat.
+    """
+    amplified = p_no_wild_type_copy(
+        posterior_from_counts_extended(
+            52, 766, copy_numbers=(HIGH_COPY_CAVEAT_THRESHOLD,),
+            include_subclonal=False,
+        )
+    )
+    assert any("outside the regime it was validated in" in c
+               for c in amplified.caveats), amplified.caveats
+
+    # A diploid locus is inside the validated regime and must stay quiet,
+    # or the warning is noise and gets ignored where it matters.
+    diploid = p_no_wild_type_copy(posterior_from_counts(52, 766))
+    assert not any("validated in" in c for c in diploid.caveats), diploid.caveats
+
+
+def test_the_high_copy_threshold_is_the_measured_one():
+    """Pinned so the threshold cannot drift away from its evidence."""
+    assert HIGH_COPY_CAVEAT_THRESHOLD == 8
