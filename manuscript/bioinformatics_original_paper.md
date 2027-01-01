@@ -185,7 +185,7 @@ a committed artifact whose integrity is checked by an automated provenance gate.
 
 ## 3 Results
 
-### 3.1 Pipeline overview
+### 3.1 From allelic depths to P(no wild-type copy), not a presence call
 
 mycoamr takes a VCF with allelic depths and a
 coverage track, and returns for every FungAMR-matched variant a genotype
@@ -346,7 +346,7 @@ describe its input.
 
 **The comparator a reviewer will reach for is the caller's own genotype likelihoods, and the posterior beats them.** Every modern caller emits per-genotype likelihoods in the `PL` field, which predict exactly what the posterior predicts; if they are as well calibrated, the posterior adds nothing at the genotype level. Scored over 134,735 shared sites against DeepVariant's genotypes, with `PL` given the same priors as the posterior so that only the emission model differs, the posterior is ahead by a mean paired Brier difference of **0.1043** (95% bootstrap CI [0.0703, 0.1370]), in **4 of 4** isolates. Giving `PL` no prior changes the margin by about 0.002, so the result does not turn on which prior the comparator gets; both variants were registered in advance for that reason. **The absolute scores are poor for both predictors** — three of four isolates score worse than a uniform guess — because the scoring truth is another caller's opinion and any confident predictor is punished where the two callers confidently disagree. The claim is therefore strictly relative: given the same reads, the model extracts more than the caller's own likelihood does. GATK and Octopus were not available in this environment, so this is not a head-to-head against those callers.
 
-### 3.4 Further results, reported in full in the Supplementary Material
+### 3.4 Nine further analyses: more variants at equal precision, unchanged when the caller is swapped, seconds per isolate
 
 Nine further analyses are summarised here and given in full in the
 Supplementary Material, because none of them bears on the two claims this
