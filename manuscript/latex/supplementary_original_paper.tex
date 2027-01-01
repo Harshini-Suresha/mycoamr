@@ -574,6 +574,15 @@ pre-registered test, and is reported here as such.
 
 The capability matrix below is the fuller form of main-text Table~2.
 
+\textit{Refresh, 31 December 2026.} The search was re-run for fungal
+resistance-annotation tools reporting a zygosity posterior, loss-of-
+heterozygosity state or any wild-type-copy quantity. No additional tool
+occupying that space was found: results were this work itself, resistance
+databases and platforms already in the matrix or cited in the main text
+(FungAMR, MARDy~2.0, CanDRes), the 2026 reviews already cited, and
+copy-number/allele-ratio visualisation protocols that annotate no
+resistance variants. The bounded claim stands as written.
+
 \begin{table*}[t]
 \caption{\textbf{Capability matrix (bounded prior-art search, December 2026; see `notes/prior-art-search.md`).} ``Retained output'' means the quantity in the tool's own output at the version examined. TheiaEuk, MycoSNP-NF, Pathogenwatch and FunResDB entries summarise the 2026 review \citep{gadorwhyte2026}; FUNGAR and ChroQueTas entries are from their documented outputs and the local comparisons in Results. No priority claim is made beyond this search.}
 \label{tab:capability}
@@ -728,3 +737,85 @@ tracts come from the generative process the model assumes; we have no cohort
 with orthogonally determined LOH boundaries, so recovery of real loss of
 heterozygosity remains unestablished, and we claim only that the machinery is
 sound.
+
+\section{The isogenic hom-vs-het pool, read from source; and the phase asymptote at isolate-unit resolution}
+\label{sec:s14}
+
+Every text- or table-stated heterozygous/homozygous MIC contrast from the
+allele-replacement series was extracted from the source (figure-only values
+were not estimated; machine-readable extraction in
+\texttt{data/validation/allele\_replacement\_synthesis.tsv}). Twelve
+comparisons carry both arms: five from \citet{sasse2012} and the studies it
+reports (\textit{MRR1} P683S twice, in two assay media; \textit{UPC2}
+G648D; \textit{ERG11} G464S forwards and backwards), two \textit{TAC1}
+N977D reintroductions differing only in the wild-type partner allele
+\citep{coste2006}: heterozygotes at 16 and 32~$\mu$g/mL, homozygote at
+128), and five CRISPR-engineered \textit{C.\ parapsilosis} comparisons
+\citep{hartuis2024}: \textit{ERG11} Y132F and K143R in two backgrounds,
+\textit{MRR1} G583R. The homozygous-versus-heterozygous increment is
+positive in 12 of 12, spanning 1 to 3 doublings (median 1.5, mean 1.67);
+the heterozygous-versus-wild-type increment spans 1 to 5 (median 2). Two
+further series are qualitative in their texts and excluded from the pool:
+the single-copy Darlington \textit{ERG11} replacement \citep{kakeya2000}
+and \textit{UPC2} A643T \citep{heilmann2010}, in both of which the second
+allele further raised resistance without a stated fold. \textit{TAC1}
+G980E contributes its homozygous total (+4 doublings) with the heterozygote
+figure-only.
+
+The pool is assay-conditional: the same \textit{MRR1} P683S contrast is
++2 doublings in SD medium and +3 in HR medium, and Coste's two partner
+alleles give +3 and +2 for the same hyperactive allele. It sizes the
+effect allele replacement can produce in a common background; it does not
+predict clinical MICs, and the \textit{C.\ parapsilosis} rows are a
+different species from the cohorts assayed here.
+
+Finally, the phase asymptote at isolate-unit resolution: Section~3.2's
+interval (0.090--0.104) treats pairs as independent. The six per-isolate
+saturating-exponential fits (asymptotes 0.0842--0.1038) give a $t$ interval
+across isolates of 0.0898--0.1041 --- essentially identical
+(\texttt{data/validation/phase\_law/per\_isolate.md}).
+
+\textbf{Robustness of the diploid-stratum estimate.} Widening the
+copy-number cap from 2 to 3 to 4 moves the Tobit estimate from $+1.70$ to
+$+1.42$ to $+1.19$ doublings (intervals excluding zero at each cap; $+1.05$
+at CN $\leq 6$, interval spanning zero) --- attenuation as amplified,
+state-undefined carriers enter, not a knife-edge at exactly 2.
+Leave-one-out over the 30 primary isolates spans $+1.50$ to $+1.92$.
+Aneuploidy is constant (absent) in both arms of the stratum. A
+state-by-amplification interaction on all 57 state-defined carriers is
+negative by Tobit ($-2.03$, bootstrap interval excluding zero) but not by
+Freedman--Lane permutation ($p = 0.12$); both are reported and the
+interaction is read as suggestive only
+(\texttt{data/validation/v154\_robustness.json}).
+
+\textbf{Alt-copy dosage decomposition (exploratory).} Replacing P(no
+wild-type copy) --- which saturates at copy number $>2$ --- with alt-copy
+and WT-copy dosages at \textit{ERG11} Y132F (AF $\times$ CN and
+$(1-\mathrm{AF}) \times$ CN; AF re-derived from read depths, $n=110$
+carriers with Y132F depths) gives Tobit effects of $+0.35$ doublings per
+alt copy (95\% CI $+0.20$ to $+0.52$) holding WT copies constant, and
+$+0.57$ per WT copy ($-0.17$ to $+1.26$) holding alt copies constant. The
+WT-copy estimate is wrong-signed for protection and includes zero; given
+total copy number, composition is null ($-0.22$ per alt copy, $-1.04$ to
+$+0.59$) while total copy number itself carries the association. The
+continuous-probability specification on the same rows is likewise null
+for p\_no\_wt ($+0.30$, $-0.32$ to $+0.98$) with copy number ($+0.35$,
+$+0.24$ to $+0.47$) and aneuploidy ($+1.49$, $0.00$ to $+2.13$) carrying
+the signal. Read together with the copy-number-cap attenuation above, the
+diploid-stratum estimate should not be extrapolated across copy numbers:
+above CN $=2$ the MIC tracks locus dosage and lineage background, not
+wild-type-copy protection. A pooled within-stratum fit across the
+CN-known diploid cohorts ($+1.74$, $+0.92$ to $+2.54$) is dominated by the
+same 30-isolate stratum and is reported as a sensitivity, not as
+replication (\texttt{data/validation/fan\_erg11\_alt\_dosage.json},
+\texttt{carrier\_stratified\_tobit\_pooled.json}).
+
+\textbf{What the unresolved-phase prior does to candidate counts.} On the
+73-isolate missed-calls manifest (8,918,330 measured sites, identical
+inputs), invisible unbuffered candidates number 10,677 at the shipped
+prior of 0.5 and 88 at the measured resolved-pair asymptote of 0.097;
+panel expected-unbuffered totals are 14,770 and 8,285. Neither prior is
+right for its population: on pairs the reads cannot resolve, the assembly
+genomes put the \textit{trans} fraction at 0.38, which lies 0.12 from the
+shipped 0.5 and 0.28 from 0.097 --- the quantitative reason the shipped
+default remains 0.5 for unresolved pairs.

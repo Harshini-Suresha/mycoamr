@@ -348,7 +348,9 @@ directly.
 
 Across six isolates and 12,890,743 read-resolved heterozygous pairs,
 the \textit{trans} probability among read-resolvable pairs is 0.097
-(95\% CI 0.090-0.104), stable on any five of the six (0.0950 to 0.1000).
+(95\% CI 0.090-0.104), stable on any five of the six (0.0950 to 0.1000);
+treating the isolate rather than the pair as the unit gives 0.0898-0.1041,
+essentially the same interval (Supplementary Section S14).
 Substituting it for 0.5 reduces held-out prediction error by 56\% in six of
 six isolates (Fig.~\ref{fig:phase}) against read-resolved ground truth --- the one utility claim
 this paper establishes.
@@ -671,10 +673,10 @@ carrier-only reanalysis does not rescue either ($\rho = 0.03$,
 \textit{P} = 0.88; slope $-1.72$ with interval $-4.46$ to $+1.19$), because
 the variation the test needs is not in those isolates. The arms were also
 powered for the wrong target: allele-replacement experiments put the
-homozygous-versus-heterozygous increment at a median of 1 doubling, with
-increments of 2, 3, 1, 1 and 1 across the \textit{MRR1}, \textit{UPC2} and
-\textit{ERG11} series, while the registered arms were built to detect 4.5
-to 25.5 doublings.
+homozygous-versus-heterozygous increment at a median of 1.5 doublings ---
+12 isogenic comparisons spanning 1 to 3 doublings across four genes in two
+species (Supplementary Section S14) --- while the registered arms were
+built to detect 4.5 to 25.5 doublings.
 
 That reframing suggests where the test should have been run, and one
 stratum in the existing data meets it. Fixing a floor of at least eight
@@ -683,14 +685,22 @@ of four candidate strata passes --- \citet{fan2023} \textit{ERG11}
 \texttt{Y132F, S154F} at copy number 2, with 16 buffered against 14
 unbuffered --- and the rest were not fitted. There, losing the wild-type
 copy is associated with $+1.70$ MIC doublings (95\% CI $+0.78$ to $+2.67$;
-Freedman--Lane \textit{P} = 0.0028, $\Delta$AIC $-8.46$), a magnitude
-inside the 1 to 3 doublings the allele-replacement experiments give
+Freedman--Lane \textit{P} = 0.0028, $\Delta$AIC $-8.46$), a value that
+persists as the copy-number cap widens ($+1.42$ at CN $\leq 3$, $+1.19$ at
+CN $\leq 4$) and under leave-one-out ($+1.50$ to $+1.92$; Supplementary
+Section S14), and a magnitude inside the 1 to 3 doublings the
+allele-replacement experiments give
 independently. Restoring the pooled frame removes it: across all copy
 numbers the estimate falls to $+0.70$ with an interval spanning zero, and
 under the continuous-dosage model of the registered arm it is $-0.03$. The
 last of those reproduces the registered fit to thirteen significant figures,
 which establishes that this is a subgroup of the same cohort analysed
 through the same pipeline rather than a separate dataset.
+Decomposing dosage above copy number 2 attenuates it further still:
+alt-copy dosage is $+0.35$ doublings per copy holding WT copies constant,
+WT copies show no protective effect, and given total copy number allele
+composition is null, so the pooled signal tracks locus copy number rather
+than wild-type-copy protection (Supplementary Section S14).
 
 We report this as exploration and it does not revise the registered null.
 It rests on 30 isolates, one substitution pair and one cohort, and the
@@ -849,6 +859,7 @@ severity
 \item \textbf{S11} The trained network, and presence-based calling on synthetic truth
 \item \textbf{S12} The capability table, checked against the pipelines' own source and output
 \item \textbf{S13} Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts
+\item \textbf{S14} The isogenic hom-vs-het pool, read from source; and the phase asymptote at isolate-unit resolution
 \end{itemize}
 
 \section*{Acknowledgements}

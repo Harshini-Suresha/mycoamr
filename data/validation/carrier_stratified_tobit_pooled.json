@@ -1,0 +1,455 @@
+{
+  "protocol": "data/validation/carrier_stratified_tobit_pooled_protocol.md",
+  "protocol_sha256": "cf419e67c715402c559de94c6b8fb53c3b9cec21a56507bea8974097d6d1cc63",
+  "exploratory": "Cannot revise v1.38/v1.18/v1.24. Per-stratum claims still require the v1.54 floor (>=8/>=8, CN=2), unchanged.",
+  "seed": 20270101,
+  "enumeration": {
+    "coste2007:A298T": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "coste2007:D116E": {
+      "n_buffered": 0,
+      "n_unbuffered": 5,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "coste2007:G129A": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "coste2007:G450E": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "coste2007:G464S": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "coste2007:S405F": {
+      "n_buffered": 0,
+      "n_unbuffered": 3,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "fan2023:G464S": {
+      "n_buffered": 2,
+      "n_unbuffered": 1,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "fan2023:Y132F": {
+      "n_buffered": 1,
+      "n_unbuffered": 1,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "fan2023:Y132F, S154F": {
+      "n_buffered": 25,
+      "n_unbuffered": 32,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "fan2023:Y132F, S154F, P397S": {
+      "n_buffered": 1,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "fan2023:Y257H": {
+      "n_buffered": 0,
+      "n_unbuffered": 6,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "ford2015:D116E": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:F126L": {
+      "n_buffered": 3,
+      "n_unbuffered": 0,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:F449S": {
+      "n_buffered": 1,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:G307S": {
+      "n_buffered": 1,
+      "n_unbuffered": 0,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:G450E": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:G464S": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:K143R": {
+      "n_buffered": 0,
+      "n_unbuffered": 3,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:R467K": {
+      "n_buffered": 0,
+      "n_unbuffered": 5,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:T229A": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:V437I": {
+      "n_buffered": 5,
+      "n_unbuffered": 4,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "ford2015:Y132F": {
+      "n_buffered": 0,
+      "n_unbuffered": 3,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:A114S": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:A114V": {
+      "n_buffered": 0,
+      "n_unbuffered": 3,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:G448E": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:G465S": {
+      "n_buffered": 0,
+      "n_unbuffered": 8,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:K143E": {
+      "n_buffered": 1,
+      "n_unbuffered": 0,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:K143R": {
+      "n_buffered": 1,
+      "n_unbuffered": 0,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:L301S": {
+      "n_buffered": 1,
+      "n_unbuffered": 0,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:S405F": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:T123I": {
+      "n_buffered": 1,
+      "n_unbuffered": 12,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:Y132H": {
+      "n_buffered": 0,
+      "n_unbuffered": 9,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "gong_chifnet:Y257H": {
+      "n_buffered": 0,
+      "n_unbuffered": 7,
+      "cn_diploid_known": true,
+      "passes_v154_floor": false
+    },
+    "keighley2022_tropicalis:S154F": {
+      "n_buffered": 3,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "keighley2022_tropicalis:Y132F": {
+      "n_buffered": 2,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "keighley2022_tropicalis:Y257H": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:A114S": {
+      "n_buffered": 0,
+      "n_unbuffered": 8,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:A114V": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:D116E": {
+      "n_buffered": 0,
+      "n_unbuffered": 6,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:E266D": {
+      "n_buffered": 0,
+      "n_unbuffered": 4,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:F126L": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:F145L": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:F72L": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:G450E": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:G465S": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:K128T": {
+      "n_buffered": 0,
+      "n_unbuffered": 4,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:K143R": {
+      "n_buffered": 1,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:T123I": {
+      "n_buffered": 0,
+      "n_unbuffered": 4,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:V437I": {
+      "n_buffered": 0,
+      "n_unbuffered": 1,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:V488I": {
+      "n_buffered": 1,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:Y132H": {
+      "n_buffered": 0,
+      "n_unbuffered": 7,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "matched_substitution:Y257H": {
+      "n_buffered": 0,
+      "n_unbuffered": 8,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    },
+    "mctaggart2020:E266D": {
+      "n_buffered": 0,
+      "n_unbuffered": 2,
+      "cn_diploid_known": false,
+      "passes_v154_floor": false
+    }
+  },
+  "primary_pooled_cn_known_diploid": {
+    "n_rows": 48,
+    "n_censored": 6,
+    "strata": {
+      "fan2023:G464S": {
+        "n_buffered": 2,
+        "n_unbuffered": 1
+      },
+      "fan2023:Y132F": {
+        "n_buffered": 1,
+        "n_unbuffered": 1
+      },
+      "fan2023:Y132F, S154F": {
+        "n_buffered": 16,
+        "n_unbuffered": 14
+      },
+      "gong_chifnet:T123I": {
+        "n_buffered": 1,
+        "n_unbuffered": 12
+      }
+    },
+    "tobit_beta_unbuffered": 1.7360861988704661,
+    "tobit_bootstrap_ci95": [
+      0.9238833505531697,
+      2.5398505069423307
+    ],
+    "tobit_bootstrap_ok": 1000,
+    "ols_beta_unbuffered": 1.9739737053930804,
+    "ols_bootstrap_ci95": [
+      1.2730882747518133,
+      2.652803863697346
+    ]
+  },
+  "sensitivity_pooled_all_both_state": {
+    "n_rows": 102,
+    "n_censored": 8,
+    "strata": {
+      "fan2023:G464S": {
+        "n_buffered": 2,
+        "n_unbuffered": 1
+      },
+      "fan2023:Y132F": {
+        "n_buffered": 1,
+        "n_unbuffered": 1
+      },
+      "fan2023:Y132F, S154F": {
+        "n_buffered": 25,
+        "n_unbuffered": 32
+      },
+      "fan2023:Y132F, S154F, P397S": {
+        "n_buffered": 1,
+        "n_unbuffered": 1
+      },
+      "ford2015:F449S": {
+        "n_buffered": 1,
+        "n_unbuffered": 2
+      },
+      "ford2015:V437I": {
+        "n_buffered": 5,
+        "n_unbuffered": 4
+      },
+      "gong_chifnet:T123I": {
+        "n_buffered": 1,
+        "n_unbuffered": 12
+      },
+      "keighley2022_tropicalis:S154F": {
+        "n_buffered": 3,
+        "n_unbuffered": 1
+      },
+      "keighley2022_tropicalis:Y132F": {
+        "n_buffered": 2,
+        "n_unbuffered": 2
+      },
+      "matched_substitution:K143R": {
+        "n_buffered": 1,
+        "n_unbuffered": 1
+      },
+      "matched_substitution:V488I": {
+        "n_buffered": 1,
+        "n_unbuffered": 2
+      }
+    },
+    "tobit_beta_unbuffered": 1.162398380036414,
+    "tobit_bootstrap_ci95": [
+      0.3363979462563893,
+      1.933315252118847
+    ],
+    "tobit_bootstrap_ok": 1000,
+    "ols_beta_unbuffered": 1.3169541834943779,
+    "ols_bootstrap_ci95": [
+      0.5412158299084829,
+      2.065795931466892
+    ]
+  },
+  "per_stratum_descriptive": {
+    "fan2023:Y132F, S154F": {
+      "n": 57,
+      "n_buffered": 25,
+      "n_unbuffered": 32,
+      "n_censored": 4,
+      "tobit_beta": 1.473131542835869,
+      "tobit_bootstrap_ci95": [
+        0.29532967799369547,
+        2.6085708523739792
+      ]
+    },
+    "ford2015:V437I": {
+      "n": 9,
+      "n_buffered": 5,
+      "n_unbuffered": 4,
+      "n_censored": 0,
+      "tobit_beta": -1.1122556248918265,
+      "tobit_bootstrap_ci95": [
+        -5.039547063037261,
+        3.3170864845147245
+      ]
+    },
+    "gong_chifnet:T123I": {
+      "n": 13,
+      "n_buffered": 1,
+      "n_unbuffered": 12,
+      "n_censored": 0,
+      "tobit_beta": 3.499999999999999,
+      "tobit_bootstrap_ci95": [
+        2.8333333333333353,
+        4.333333333333335
+      ]
+    }
+  }
+}

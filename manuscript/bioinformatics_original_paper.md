@@ -204,7 +204,9 @@ directly.
 
 Across six isolates and **12,890,743 read-resolved heterozygous pairs**,
 the *trans* probability among read-resolvable pairs is **0.097
-(95% CI 0.090-0.104)**, stable on any five of the six (0.0950 to 0.1000).
+(95% CI 0.090-0.104)**, stable on any five of the six (0.0950 to 0.1000);
+treating the isolate rather than the pair as the unit gives 0.0898-0.1041,
+essentially the same interval (Supplementary Section S14).
 Substituting it for 0.5 **reduces held-out prediction error by 56% in six of
 six isolates** (Fig. 2) against read-resolved ground truth — the one utility claim
 this paper establishes.
@@ -445,9 +447,10 @@ reanalysis does not rescue either (rho = 0.03, *P* = 0.88; slope −1.72 with
 interval −4.46 to +1.19), because the variation the test needs is not in
 those isolates. The arms were also powered for the wrong target:
 allele-replacement experiments put the homozygous-versus-heterozygous
-increment at a median of 1 doubling, with increments of 2, 3, 1, 1 and 1
-across the *MRR1*, *UPC2* and *ERG11* series, while the registered arms were
-built to detect 4.5 to 25.5 doublings.
+increment at a median of 1.5 doublings — 12 isogenic comparisons spanning
+1 to 3 doublings across four genes in two species (Supplementary
+Section S14) — while the registered arms were built to detect 4.5 to 25.5
+doublings.
 
 That reframing suggests where the test should have been run, and one stratum
 in the existing data meets it. Fixing a floor of at least eight buffered and
@@ -456,13 +459,21 @@ candidate strata passes — Fan *et al.* (2023) *ERG11* `Y132F, S154F` at copy
 number 2, with 16 buffered against 14 unbuffered — and the rest were not
 fitted. There, losing the wild-type copy is associated with **+1.70** MIC
 doublings (95% CI **+0.78** to **+2.67**; Freedman–Lane *P* = 0.0028, ΔAIC
-−8.46), a magnitude inside the 1 to 3 doublings the allele-replacement
+−8.46), a value that persists as the copy-number cap widens (+1.42 at
+CN ≤ 3, +1.19 at CN ≤ 4) and under leave-one-out (+1.50 to +1.92;
+Supplementary Section S14), and a magnitude inside the 1 to 3 doublings
+the allele-replacement
 experiments give independently. Restoring the pooled frame removes it:
 across all copy numbers the estimate falls to **+0.70** with an interval
 spanning zero, and under the continuous-dosage model of the registered arm
 it is −0.03. The last of those reproduces the registered fit to thirteen
 significant figures, which establishes that this is a subgroup of the same
 cohort analysed through the same pipeline rather than a separate dataset.
+Decomposing dosage above copy number 2 attenuates it further still:
+alt-copy dosage is +0.35 doublings per copy holding WT copies constant, WT
+copies show no protective effect, and given total copy number allele
+composition is null, so the pooled signal tracks locus copy number rather
+than wild-type-copy protection (Supplementary Section S14).
 
 We report this as exploration and it does not revise the registered null. It
 rests on **30** isolates, one substitution pair and one cohort, and the
@@ -627,6 +638,7 @@ Supplementary data are available at *Bioinformatics* online.
 - **S11** The trained network, and presence-based calling on synthetic truth
 - **S12** The capability table, checked against the pipelines' own source and output
 - **S13** Posterior calibration, simulation-based calibration of the LOH model, and recovery of injected tracts
+- **S14** The isogenic hom-vs-het pool, read from source; and the phase asymptote at isolate-unit resolution
 
 ---
 
@@ -716,3 +728,99 @@ tracts come from the generative process the model assumes; we have no cohort
 with orthogonally determined LOH boundaries, so recovery of real loss of
 heterozygosity remains unestablished, and we claim only that the machinery is
 sound.
+
+---
+
+## Supplementary Section S14 — The isogenic hom-vs-het pool, read from source; and the phase asymptote at isolate-unit resolution
+
+*Added in revision. Machine-readable extraction:
+`data/validation/allele_replacement_synthesis.tsv`; per-isolate phase fits:
+`data/validation/phase_law/per_isolate.md`.*
+
+**The pool.** Every text- or table-stated heterozygous/homozygous MIC
+contrast from the allele-replacement series was extracted from the source
+(figure-only values were not estimated). Twelve comparisons carry both
+arms: five from Sasse *et al.* (2012) and the studies it reports (MRR1
+P683S twice, in two assay media; UPC2 G648D; ERG11 G464S forwards and
+backwards), two TAC1 N977D reintroductions differing only in the wild-type
+partner allele (Coste *et al.* 2006: heterozygotes at 16 and 32 µg/mL,
+homozygote at 128), and five CRISPR-engineered *C. parapsilosis*
+comparisons (Hartuis *et al.* 2024, EUCAST Table 2: ERG11 Y132F and K143R
+in two backgrounds, MRR1 G583R). The homozygous-versus-heterozygous
+increment is positive in 12 of 12, spanning 1 to 3 doublings (median 1.5,
+mean 1.67); the heterozygous-versus-wild-type increment spans 1 to 5
+(median 2). Two further series are qualitative in their texts and excluded
+from the pool: the single-copy Darlington *ERG11* replacement (Kakeya
+*et al.* 2000) and UPC2 A643T (Heilmann *et al.* 2010), in both of which
+the second allele further raised resistance without a stated fold.
+TAC1 G980E contributes its homozygous total (+4 doublings, Sasse *et
+al.* 2012) with the heterozygote figure-only.
+
+**Limits.** The pool is assay-conditional: the same MRR1 P683S contrast
+is +2 doublings in SD medium and +3 in HR medium, and Coste's two partner
+alleles give +3 and +2 for the same hyperactive allele. It sizes the
+effect allele replacement can produce in a common background; it does not
+predict clinical MICs, and the *C. parapsilosis* rows are a different
+species from the cohorts assayed here. What it establishes is the target
+the registered arms should have been built for: 1 to 3 doublings, against
+the 4.5 to 25.5 they required (Section 3.5).
+
+**The phase asymptote at isolate-unit resolution.** Section 3.2's interval
+for the *trans* probability (0.090-0.104) treats pairs as independent. The
+six per-isolate saturating-exponential fits (asymptotes 0.0842-0.1038)
+give a t interval across isolates of 0.0898-0.1041 — essentially
+identical, because between-isolate variance is small against the
+within-isolate pair count. The pair-overlap concern therefore does not
+widen the interval materially at this sample size; the interval's real
+limit remains the one stated in Section 3.2, that it is measured on
+read-resolved pairs and applied to pairs the reads cannot resolve.
+
+**Robustness of the diploid-stratum estimate (Section 3.5).** Widening the
+copy-number cap from 2 to 3 to 4 moves the Tobit estimate from +1.70 to
++1.42 to +1.19 doublings (intervals excluding zero at each cap; +1.05 at
+CN ≤ 6, interval spanning zero) — attenuation as amplified, state-undefined
+carriers enter, not a knife-edge at exactly 2. Leave-one-out over the 30
+primary isolates spans +1.50 to +1.92, so no single isolate carries it.
+Aneuploidy is constant (absent) in both arms of the stratum, so it cannot
+confound there. A state-by-amplification interaction on all 57
+state-defined carriers is negative by Tobit (−2.03, bootstrap interval
+excluding zero) but not by Freedman–Lane permutation (p = 0.12); we report
+both and read the interaction as suggestive only. Artifact:
+`data/validation/v154_robustness.json`.
+
+**Alt-copy dosage decomposition (exploratory).** Replacing P(no
+wild-type copy) — which saturates at copy number > 2 — with alt-copy and
+WT-copy dosages at *ERG11* Y132F (AF × CN and (1−AF) × CN; AF re-derived
+from read depths, n = 110 carriers with Y132F depths) gives Tobit effects
+of +0.35 doublings per alt copy (95% CI +0.20 to +0.52) holding WT copies
+constant, and +0.57 per WT copy (−0.17 to +1.26) holding alt copies
+constant. The WT-copy estimate is wrong-signed for protection and
+includes zero; given total copy number, composition is null (−0.22 per
+alt copy, −1.04 to +0.59) while total copy number itself carries the
+association. The continuous-probability specification on the same rows is
+likewise null for p_no_wt (+0.30, −0.32 to +0.98) with copy number (+0.35,
++0.24 to +0.47) and aneuploidy (+1.49, 0.00 to +2.13) carrying the signal.
+Read together with the copy-number-cap attenuation above, the
+diploid-stratum estimate should not be extrapolated across copy numbers:
+above CN = 2 the MIC tracks locus dosage and lineage background, not
+wild-type-copy protection. A pooled within-stratum fit across the
+CN-known diploid cohorts (+1.74, +0.92 to +2.54) is dominated by the same
+30-isolate stratum and is reported as a sensitivity, not as replication
+(`data/validation/fan_erg11_alt_dosage.json`,
+`carrier_stratified_tobit_pooled.json`).
+
+**What the unresolved-phase prior does to candidate counts.** On the
+73-isolate missed-calls manifest (8,918,330 measured sites, identical
+inputs), the count of invisible unbuffered candidates — heterozygous
+panel-gene variants whose same-gene partner is unresolved in phase — is
+10,677 at the shipped prior of 0.5 and 88 at the measured resolved-pair
+asymptote of 0.097; panel expected-unbuffered totals are 14,770 and 8,285
+respectively (`missed_calls_benchmark_scaled{,_measured_prior}`).
+Neither number is the right prior for its population: 0.097 is measured on
+pairs the reads resolve, and on pairs they cannot the assembly genomes put
+the *trans* fraction at 0.38, which lies 0.12 from the shipped 0.5 and
+0.28 from 0.097. That asymmetry is the quantitative reason the shipped
+default remains 0.5 for unresolved pairs despite Section 3.2: of the two
+candidates, it is closer to the population it governs. Candidate counts
+quoted anywhere under a single prior should be read with this range
+attached.
