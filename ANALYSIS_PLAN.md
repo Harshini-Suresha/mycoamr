@@ -8888,3 +8888,191 @@ Artefacts: `examples/null_arms_solution.py`,
 `data/validation/null_arms_solution.{json,md}`,
 `data/validation/carrier_stratified_tobit{.json,_protocol.md,_result.md}`,
 `data/validation/allele_replacement_synthesis.tsv`.
+
+### v1.55 — a new carrier cohort: east-China *C. tropicalis* (Lancet Microbe 2026)
+
+*Plan SHA-256 immediately before this line was added:* `d3e5792d4bcb7b26`
+
+*Registered 2027-01-01 before any read in this cohort was fetched or
+called. This section is the registration; calling batches are generated
+from the Keighley template by `kaggle/make_lancet2026_kernels.py`.*
+
+**Why this cohort.** The 2027-01-01 sweep
+(`data/validation/new_cohort_sweep_2027-01-01.md`) enumerated ENA WGS
+studies for both species and traced their papers. Every previously
+unexamined candidate failed on availability (no MICs), on variance
+(Scott: FLC MIC50 0.5 in 98/101), on design (population sequencing in the
+MBE evolution study; engineered strains elsewhere), or on access
+(paywalled supplements). One candidate has all three ingredients at
+stratum-plausible size: the multicentre east-China *C. tropicalis*
+collection of *Lancet Microbe* 2026 (doi `10.1016/j.lanmic.2026.101509`,
+CC BY): 1,184 clinical isolates, 356 azole-resistant, with a published
+per-isolate supplement (MMC2 sheet p1) giving SRA accession and numeric
+fluconazole MIC for every isolate, and DNA WGS reads public under
+`PRJNA1221074`.
+
+**Cohort (fixed here, applied without reference to MIC or genotype).**
+The 245 isolates in `data/lancet2026/tropicalis_cohort.tsv`: supplement
+rows with a DNA (non-RNA) SRA accession. Membership is defined by
+accession availability alone. The remaining 939 isolates were not
+sequenced (or RNA-only) and are out of scope; that restriction is a
+property of the deposit, recorded here, and any MIC×zygosity signal must
+be read with the unsequenced majority in mind.
+
+**What was known when this was registered. Stated, not hidden.** From the
+supplement enumeration: the MIC distribution (84 isolates at the 256
+µg/mL ceiling, 69 at 2, 33 at 1, 19 at 4, 18 at 128, handfuls below/at
+8–64), the paper's group labels, and the abstract's lineage findings
+(DST225 azole-resistant ancestors retaining *ERG11* Y132F+S154F; DST849
+multidrug-resistant expansion largely from urinary isolates). **No
+zygosity call for any isolate exists yet:** no read has been fetched for
+this endpoint, no BAM built, no allele depth inspected, no copy number
+computed. The predictor is entirely unobserved. The paper's own
+*ICL1* Y43T LOH observation concerns a different locus and is not a
+predictor here.
+
+**Calling (fixed here).** The Keighley *C. tropicalis* pipeline unchanged
+(bwa → bcftools mpileup/call → csq, MYA-3404 `ctropicalis-mya3404-
+reference` dataset, uniform read-pair subsample as in the template),
+in batches of 12. Outputs: per-isolate csq VCF + coverage BED + depths
+row, exactly as the Keighley batches. One isolate per patient is *not*
+asserted: the supplement gives no patient key, so independence is
+addressed by the clonality sensitivity below, not assumed.
+
+**State and copy number (fixed here).** Zygosity state at each *ERG11*
+missense substitution from the package posterior on read depths
+(`p_no_wt` per substitution, v1.38's path): buffered `p_no_wt < 0.05`,
+unbuffered `p_no_wt > 0.95`, intermediate excluded and counted.
+*ERG11* copy number from per-contig depth in the call outputs
+(median ERG11-contig depth / genome-wide median depth × 2, rounded);
+CN=2 eligibility window [1.5, 2.5]. Fan's or the paper's heterozygosity
+columns are never predictors.
+
+**Primary analysis (fixed here).** The v1.54 design instantiated on this
+cohort: within the CN=2 stratum of the dominant *ERG11* substitution
+pair (the stratum is whichever complete *ERG11* substitution set passes
+the floor below; if more than one passes, all are fitted and reported —
+no selecting the favourable one), Tobit `log2MIC ~ 1 + unbuffered` with
+MIC = 256 µg/mL treated as censored at the ceiling (log2 = 8; Sensititre
+YeastOne top well, Appendix 1), 95% CI by within-state bootstrap, plus
+the OLS triptych (Freedman–Lane, bootstrap CI, ΔAIC) for comparability.
+A stratum is fitted only with **≥8 buffered and ≥8 unbuffered** carriers
+(v1.54 floor, unchanged). A pooled Tobit with stratum fixed effects
+across all both-state strata is reported as a labelled sensitivity,
+with the v1.55 pooled protocol's caveats, whatever it shows.
+
+**Clonality sensitivity (fixed here).** Pairwise SNP distances from the
+csq VCFs; clusters at ≤10 core SNP differences are treated as one
+epidemiological unit (one isolate per cluster, chosen by accession
+order) and the primary fit is repeated. If the effect exists only with
+clonal duplicates included, that is the result.
+
+**Decision rule (fixed here).** Positive requires all three registered
+conditions in the positive direction: Tobit CI excluding 0 with β > 0,
+Freedman–Lane p < 0.05, ΔAIC ≤ −2. A backwards effect meeting all three
+is reported as contradicting buffering, per v1.38's rule. Fewer than 30
+carriers called, or no stratum at floor, is NOT EVALUABLE with the
+reason named — as with v1.24, the floor does not move afterwards.
+
+**Declared failure modes.** (i) Saturation: resistant isolates already
+homozygous (the CHIF-NET outcome) — expect few buffered carriers.
+(ii) Clonality: one expanding lineage contributes most carriers, so
+effective n collapses under the sensitivity above. (iii) Copy number:
+tandem *ERG11* amplification puts most carriers outside CN=2 (the Fan
+AZR outcome), leaving the primary stratum empty. Each is a reportable
+result, registered in advance so none can be redescribed post hoc.
+
+### Standing registration — the MIC test, locked in advance, for any cohort that later qualifies
+
+*Plan SHA-256 immediately before this line was added:* `d3e5792d4bcb7b26`
+
+*Registered 2027-01-01. This section binds every future application of the
+carrier-stratified MIC test to a cohort that does not exist in this project
+today. It exists so that when a qualifying cohort appears, the analysis is
+read off this section rather than chosen after seeing the data. v1.55
+registers the one cohort already in hand; this section governs the next one,
+whatever it is.*
+
+**Why a standing registration and not another per-cohort one.** The screens
+(`new_cohort_screen.md`, `new_cohort_sweep_2027-01-01.md`,
+`popp2019_evolution_screen.md`) have now closed every public route: the
+species set is closed on heterozygosity grounds, clinical collections
+under-sample the buffered state by construction, and the best-designed
+evolution cohort in the literature (Popp et al. 2019) predates deposited
+reads. The remaining candidates are cohorts that have not been released or
+not been run. Registering the analysis per cohort, as each appears, lets the
+design be shaped by what the cohort turns out to contain. Registering it once,
+now, does not.
+
+**A cohort qualifies only if all five hold, checked in this order and
+recorded before any zygosity call is made.**
+
+1. **Species.** *C. albicans* or *C. tropicalis*. The v1.13 heterozygosity
+   criterion (2–6 het variants/kb in *C. tropicalis*, 3.2–9.9 in
+   *C. albicans*, 0.16–0.95 in *C. parapsilosis*) excludes the rest; it is
+   not revisited to admit a cohort.
+2. **Reads.** Per-isolate or per-colony short or long reads, publicly
+   deposited, sufficient for allele depth at the resistance locus.
+   **Population-pooled sequencing does not qualify**, because a subclonal
+   allele fraction is not a zygosity. This is what disqualified the MBE 2023
+   evolution cohort and it is not relaxed.
+3. **Zygosity instrument.** Zygosity must be derivable from read depths by
+   the package posterior. **Sanger, Southern blot, or any presence/absence
+   genotype does not qualify** — the disqualifier recorded for Popp et al.
+   2019 and the Mycopathologia 2026 cohort.
+4. **Phenotype.** A numeric per-isolate or per-lineage MIC, on a stated
+   scale, with a stated ceiling. **MIC variance is required, not merely MIC
+   presence:** at least three distinct MIC levels among carriers, with no
+   single level holding more than 80% of them. This is what the Scott 2026
+   cohort failed (MIC50 0.5 µg/mL in 98 of 101) and the reason
+   "MICs are unavailable" was the wrong diagnosis.
+5. **Stratum size.** After calling, at least one complete substitution set
+   within a single copy-number stratum carrying **≥8 buffered and ≥8
+   unbuffered** carriers. This is v1.54's floor, unchanged, and it does not
+   move after the counts are seen.
+
+A cohort failing any of the five is NOT EVALUABLE, with the failing
+criterion named. Pooling two cohorts to reach criterion 5 is curating to a
+threshold and is not done; cross-cohort pooling is reportable only as a
+labelled sensitivity with stratum fixed effects, never as the primary.
+
+**The analysis, fixed here.** Within the copy-number stratum of each
+qualifying substitution set: Tobit `log2MIC ~ 1 + unbuffered`, MIC at the
+assay ceiling treated as right-censored at that ceiling's log2, 95% CI by
+within-state bootstrap, reported beside the OLS triptych (Freedman–Lane
+permutation *P*, bootstrap CI, ΔAIC). Buffered is `p_no_wt < 0.05`,
+unbuffered `p_no_wt > 0.95`; intermediate carriers are excluded and counted,
+never reassigned. Copy number from per-contig depth against the genome-wide
+median, eligibility window [1.5, 2.5] for CN=2. **Where more than one
+substitution set passes the floor, all are fitted and all are reported.**
+Selecting the favourable one is the failure this section exists to prevent.
+
+**The decision rule, fixed here.** Positive requires all three in the
+positive direction: Tobit CI excluding 0 with β > 0, Freedman–Lane
+*P* < 0.05, and ΔAIC ≤ −2. An effect meeting all three in the **negative**
+direction is reported as contradicting buffering, per v1.38's rule. Anything
+else is a null, stated as a null.
+
+**What is not known today, and must stay not known until the cohort is
+called.** No zygosity call, allele depth, copy number or carrier count
+exists for any cohort this section will govern. Where a candidate's paper
+reports zygosity itself — as the *Nature Communications* 2023 *C. tropicalis*
+paper does for five isolates — that reported zygosity is never a predictor
+here; only the read posterior is. The published MIC distribution of a
+candidate may be known before calling, and where it is, it is recorded in
+the cohort's own registration, as v1.55 records it.
+
+**Evolution cohorts.** A cohort of evolved lineages qualifies under exactly
+the same five criteria. The additional constraint is criterion 2: colonies
+must be sequenced individually, not as a passaged population. Where per-
+lineage MICs and single-colony reads both exist, the registered contrast is
+the same one — buffered against unbuffered carriers within a copy-number
+stratum — and the parent lineage is not a comparator, because the parent's
+MIC carries no resistance substitution to stratify on.
+
+**Triggers, checked by `examples/check_cohort_triggers.py`.** The named
+candidates are `PRJNA1452242` (CHIF-NET 2022–23, 604 *C. tropicalis* with
+azole MICs, 0 runs as of 2027-01-01) and `PRJNA1427196` (12 lab-evolved
+*C. albicans*, 0 runs, and below criterion 5 regardless). Release of either
+triggers criteria 1–4; neither release nor any result changes the floors
+above. The script reports release state only. **It never scores.**

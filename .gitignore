@@ -31,6 +31,10 @@ htmlcov/
 # check the hom-vs-het pool the sample sizes rest on.
 !data/validation/allele_replacement_synthesis.tsv
 !data/ford2015_cohort.tsv
+# v1.55 fixes cohort membership by accession availability alone, before any
+# zygosity call. A registration whose membership file a fresh clone cannot
+# read is not a registration, so this table is tracked deliberately.
+!data/lancet2026/tropicalis_cohort.tsv
 # C. tropicalis atlas inputs, tracked for the same reason (plan v1.16):
 # the manifest is a pure function of the snapshot, so both must be
 # readable for anyone to recompute the 40-run selection.

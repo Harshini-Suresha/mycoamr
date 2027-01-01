@@ -1,0 +1,246 @@
+sample_id	run_accession	year	specimen_type	province	group	fluconazole_mic_ug_ml	mic_censored
+R451	SRR36347818	2022	blood	Jiangxi	non-resistant	2	false
+R110	SRR36347817	2019	urine	Shanghai	azole-R	256	true
+R141	SRR36347816	2023	urine	Shanghai	azole-R	256	true
+R408	SRR36347815	2018	catheter	Shanghai	azole-R	256	true
+R108	SRR36347814	2019	urine	Shanghai	azole-R	8	false
+R490	SRR36347813	2024	blood	Anhui	azole-R	256	true
+R365	SRR36347812	2024	secretion	Shanghai	non-resistant	2	false
+R493	SRR36347811	2024	urine	Jiangxi	azole-R	128	false
+R417	SRR36347810	2018	blood	Shanghai	azole-R	256	true
+R210	SRR36347809	2022	urine	Shanghai	mdr	256	true
+R240	SRR36347808	2022	urine	Shanghai	azole-R	256	true
+R277	SRR36347807	2020	urine	Shanghai	non-resistant	2	false
+R505	SRR36347806	2024	blood	Shanghai	azole-R	256	true
+R194	SRR36347805	2024	abdominal fluid	Shanghai	azole-R	32	false
+R457	SRR36347804	2022	urine	Jiangsu	non-resistant	1	false
+R439	SRR36347803	2021	abdominal fluid	Anhui	azole-R	32	false
+R468	SRR36347802	2023	blood	Shandong	azole-R	256	true
+R235	SRR36347801	2022	urine	Shanghai	mdr	256	true
+R232	SRR36347800	2022	urine	Shanghai	mdr	256	true
+R480	SRR36347799	2023	catheter	Jiangxi	azole-R	256	true
+R437	SRR36347798	2021	urine	Shandong	azole-R	16	false
+R399	SRR36347797	2017	cerebrospinal fluid	Shanghai	azole-R	128	false
+R229	SRR36347796	2022	urine	Shanghai	mdr	256	true
+R254	SRR36347795	2019	urine	Shanghai	non-resistant	2	false
+R369	SRR36347794	2024	urine	Shanghai	non-resistant	2	false
+R394	SRR36347793	2017	blood	Shanghai	non-resistant	4	false
+R512	SRR36347792	2024	blood	Fujian	non-resistant	2	false
+R419	SRR36347791	2018	blood	Shanghai	non-resistant	4	false
+R318	SRR36347790	2022	urine	Shanghai	non-resistant	2	false
+R347	SRR36347789	2023	urine	Shanghai	non-resistant	1	false
+R320	SRR36347788	2022	urine	Shanghai	non-resistant	1	false
+R492	SRR36347787	2024	catheter	Jiangxi	azole-R	128	false
+R270	SRR36347786	2020	urine	Shanghai	non-resistant	4	false
+R338	SRR36347785	2023	urine	Shanghai	non-resistant	2	false
+R459	SRR36347784	2022	urine	Jiangsu	azole-R	8	false
+R391	SRR36347783	2024	urine	Shanghai	non-resistant	2	false
+R486	SRR36347782	2023	BALF	Shandong	non-resistant	4	false
+R147	SRR36347781	2023	urine	Shanghai	azole-R	256	true
+R455	SRR36347780	2022	blood	Zhejiang	azole-R	256	true
+R447	SRR36347779	2022	blood	Zhejiang	non-resistant	4	false
+R413	SRR36347778	2018	BALF	Shanghai	azole-R	8	false
+R401	SRR36347777	2017	urine	Shanghai	non-resistant	2	false
+R513	SRR36347776	2024	bile	Shanghai	non-resistant	2	false
+R116	SRR36347775	2019	urine	Shanghai	azole-R	256	true
+R113	SRR36347774	2019	urine	Shanghai	azole-R	256	true
+R463	SRR36347773	2023	blood	Zhejiang	azole-R	256	true
+R471	SRR36347772	2023	tissue	Zhejiang	azole-R	256	true
+R483	SRR36347771	2023	catheter	Jiangxi	non-resistant	4	false
+R488	SRR36347770	2023	blood	Shanghai	non-resistant	2	false
+R386	SRR36347769	2024	urine	Shanghai	non-resistant	2	false
+R125	SRR36347768	2019	blood	Shanghai	azole-R	256	true
+R373	SRR36347767	2024	urine	Shanghai	non-resistant	1	false
+R285	SRR36347766	2020	abscess	Shanghai	non-resistant	2	false
+R341	SRR36347765	2023	secretion	Shanghai	non-resistant	2	false
+R258	SRR36347764	2019	urine	Shanghai	non-resistant	2	false
+R452	SRR36347763	2022	catheter	Shanghai	azole-R	256	true
+R371	SRR36347762	2024	blood	Shanghai	non-resistant	2	false
+R278	SRR36347761	2020	urine	Shanghai	non-resistant	2	false
+R319	SRR36347760	2022	urine	Shanghai	non-resistant	2	false
+R182	SRR36347759	2021	urine	Shanghai	mdr	256	true
+R504	SRR36347758	2024	urine	Shanghai	azole-R	8	false
+R239	SRR36347757	2022	urine	Shanghai	mdr	256	true
+R432	SRR36347756	2021	abdominal fluid	Jiangsu	azole-R	128	false
+R405	SRR36347755	2017	blood	Shanghai	non-resistant	0.5	false
+R441	SRR36347754	2022	secretion	Shanghai	azole-R	256	true
+R165	SRR36347753	2021	urine	Shanghai	mdr	256	true
+R219	SRR36347752	2022	urine	Shanghai	mdr	256	true
+R470	SRR36347751	2023	urine	Shanghai	non-resistant	2	false
+R209	SRR36347750	2022	urine	Shanghai	mdr	256	true
+R396	SRR36347749	2017	abdominal fluid	Shanghai	non-resistant	1	false
+R466	SRR36347748	2023	BALF	Shanghai	mdr	256	true
+R190	SRR36347747	2024	urine	Shanghai	azole-R	64	false
+R356	SRR36347746	2024	urine	Shanghai	non-resistant	2	false
+R485	SRR36347745	2023	blood	Jiangsu	non-resistant	2	false
+R429	SRR36347744	2020	urine	Shanghai	azole-R	256	true
+R442	SRR36347743	2022	blood	Anhui	azole-R	256	true
+R168	SRR36347742	2024	urine	Shanghai	azole-R	256	true
+R436	SRR36347741	2021	urine	Shandong	azole-R	128	false
+R467	SRR36347740	2023	blood	Shandong	azole-R	256	true
+R238	SRR36347739	2022	urine	Shanghai	mdr	128	false
+R491	SRR36347738	2024	blood	Anhui	azole-R	8	false
+R279	SRR36347737	2020	urine	Shanghai	non-resistant	2	false
+R228	SRR36347736	2022	urine	Shanghai	mdr	256	true
+R231	SRR36347735	2022	urine	Shanghai	mdr	256	true
+R274	SRR36347734	2020	urine	Shanghai	non-resistant	2	false
+R450	SRR36347733	2022	blood	Jiangxi	non-resistant	2	false
+R465	SRR36347732	2023	blood	Fujian	azole-R	128	false
+R477	SRR36347731	2023	catheter	Shanghai	azole-R	256	true
+R502	SRR36347730	2024	blood	Shandong	non-resistant	4	false
+R310	SRR36347729	2021	blood	Shanghai	non-resistant	1	false
+R499	SRR36347728	2024	blood	Jiangxi	mdr	32	false
+R514	SRR36347727	2024	blood	Shanghai	mdr	256	true
+R349	SRR36347726	2023	urine	Shanghai	non-resistant	2	false
+R246	SRR36347725	2018	BALF	Shanghai	non-resistant	1	false
+R294	SRR36347724	2020	catheter	Shanghai	non-resistant	2	false
+R423	SRR36347723	2020	blood	Shanghai	non-resistant	2	false
+R479	SRR36347722	2023	urine	Jiangxi	azole-R	256	true
+R481	SRR36347721	2023	shunt fluid	Shanghai	non-resistant	1	false
+R506	SRR36347720	2024	catheter	Jiangsu	non-resistant	4	false
+R290	SRR36347719	2020	urine	Shanghai	non-resistant	2	false
+R449	SRR36347718	2022	blood	Anhui	azole-R	256	true
+R482	SRR36347717	2023	shunt fluid	Zhejiang	non-resistant	2	false
+R498	SRR36347716	2024	blood	Jiangxi	azole-R	64	false
+R121	SRR36347715	2019	urine	Shanghai	azole-R	256	true
+R443	SRR36347714	2022	urine	Shandong	azole-R	256	true
+R340	SRR36347713	2023	urine	Shanghai	non-resistant	0.5	false
+R287	SRR36347712	2020	urine	Shanghai	non-resistant	2	false
+R484	SRR36347711	2023	catheter	Jiangxi	non-resistant	4	false
+R496	SRR36347710	2024	blood	Jiangxi	azole-R	256	true
+R409	SRR36347709	2018	blood	Shanghai	non-resistant	1	false
+R143	SRR36347708	2023	urine	Shanghai	azole-R	256	true
+R395	SRR36347707	2017	catheter	Shanghai	azole-R	128	false
+R224	SRR36347706	2022	urine	Shanghai	azole-R	8	false
+R183	SRR36347705	2024	urine	Shanghai	azole-R	256	true
+R515	SRR36347704	2021	active surveillance: patient foot	Shanghai	mdr	256	true
+R446	SRR36347703	2022	blood	Zhejiang	non-resistant	2	false
+R453	SRR36347702	2022	others	Shanghai	echinocandin-R	2	false
+R227	SRR36347701	2022	urine	Shanghai	mdr	256	true
+R388	SRR36347700	2024	BALF	Shanghai	non-resistant	2	false
+R435	SRR36347699	2021	catheter	Shanghai	azole-R	256	true
+R234	SRR36347698	2022	urine	Shanghai	mdr	256	true
+R252	SRR36347697	2019	urine	Shanghai	non-resistant	2	false
+R245	SRR36347696	2018	urine	Shanghai	non-resistant	2	false
+R368	SRR36347695	2024	urine	Shanghai	non-resistant	2	false
+R220	SRR36347694	2022	urine	Shanghai	mdr	128	false
+R217	SRR36347693	2022	urine	Shanghai	mdr	128	false
+R507	SRR36347692	2024	blood	Jiangxi	non-resistant	2	false
+R351	SRR36347691	2023	urine	Shanghai	non-resistant	1	false
+R275	SRR36347690	2020	urine	Shanghai	non-resistant	1	false
+R509	SRR36347689	2024	blood	Fujian	azole-R	256	true
+R397	SRR36347688	2017	puncture fluid	Shanghai	azole-R	16	false
+R440	SRR36347687	2022	urine	Shanghai	azole-R	256	true
+R407	SRR36347686	2018	blood	Shanghai	non-resistant	1	false
+R167	SRR36347685	2021	urine	Shanghai	mdr	256	true
+R151	SRR36347684	2023	blood	Shanghai	azole-R	128	false
+R135	SRR36347683	2020	urine	Shanghai	azole-R	256	true
+R145	SRR36347682	2023	urine	Shanghai	azole-R	256	true
+R300	SRR36347681	2021	catheter	Shanghai	non-resistant	2	false
+R317	SRR36347680	2022	secretion	Shanghai	non-resistant	1	false
+R474	SRR36347679	2023	bile	Shanghai	non-resistant	4	false
+R475	SRR36347678	2023	catheter	Shanghai	non-resistant	2	false
+R133	SRR36347677	2023	urine	Shanghai	azole-R	8	false
+R516	SRR36347676	2021	active surveillance: towel	Shanghai	mdr	256	true
+R508	SRR36347675	2024	blood	Jiangxi	non-resistant	4	false
+R464	SRR36347674	2023	shunt fluid	Zhejiang	non-resistant	2	false
+R390	SRR36347673	2024	blood	Shanghai	non-resistant	0.5	false
+R127	SRR36347672	2023	urine	Shanghai	mdr	256	true
+R478	SRR36347671	2023	urine	Jiangxi	azole-R	256	true
+R100	SRR36347670	2018	urine	Shanghai	azole-R	128	false
+R510	SRR36347669	2024	blood	Fujian	azole-R	256	true
+R218	SRR36347668	2022	urine	Shanghai	mdr	256	true
+R251	SRR36347667	2019	urine	Shanghai	non-resistant	4	false
+R176	SRR36347666	2024	urine	Shanghai	azole-R	8	false
+R434	SRR36347665	2021	abdominal fluid	Jiangxi	azole-R	128	false
+R158	SRR36347664	2024	urine	Shanghai	azole-R	32	false
+R411	SRR36347663	2018	urine	Shanghai	azole-R	256	true
+R494	SRR36347662	2024	urine	Jiangxi	azole-R	128	false
+R476	SRR36347661	2023	catheter	Shanghai	azole-R	256	true
+R501	SRR36347660	2024	blood	Anhui	non-resistant	2	false
+R107	SRR36347659	2019	urine	Shanghai	azole-R	256	true
+R353	SRR36347658	2023	urine	Shanghai	non-resistant	1	false
+R456	SRR36347657	2022	cerebrospinal fluid	Shanghai	non-resistant	2	false
+R313	SRR36347656	2022	urine	Shanghai	non-resistant	0.25	false
+R460	SRR36347655	2023	blood	Shanghai	azole-R	256	true
+R503	SRR36347654	2024	blood	Shandong	non-resistant	4	false
+R327	SRR36347653	2022	catheter	Shanghai	non-resistant	2	false
+R487	SRR36347652	2023	BALF	Shandong	non-resistant	2	false
+R187	SRR36347651	2024	urine	Shanghai	mdr	128	false
+R213	SRR36347650	2022	urine	Shanghai	mdr	256	true
+R324	SRR36347649	2022	secretion	Shanghai	non-resistant	4	false
+R489	SRR36347648	2023	blood	Shanghai	non-resistant	2	false
+R115	SRR36347647	2019	urine	Shanghai	azole-R	256	true
+R262	SRR36347646	2019	abscess	Shanghai	non-resistant	1	false
+R445	SRR36347645	2022	urine	Shandong	non-resistant	1	false
+R124	SRR36347644	2019	blood	Shanghai	azole-R	256	true
+R316	SRR36347643	2022	urine	Shanghai	non-resistant	1	false
+R241	SRR36347642	2022	urine	Shanghai	mdr	256	true
+R339	SRR36347641	2023	urine	Shanghai	non-resistant	2	false
+R325	SRR36347640	2022	urine	Shanghai	non-resistant	4	false
+R348	SRR36347639	2023	urine	Shanghai	non-resistant	2	false
+R458	SRR36347638	2022	urine	Jiangsu	non-resistant	4	false
+R130	SRR36347637	2023	urine	Shanghai	azole-R	256	true
+R237	SRR36347636	2022	urine	Shanghai	mdr	256	true
+R454	SRR36347635	2022	urine	Shanghai	azole-R	256	true
+R403	SRR36347634	2017	blood	Shanghai	azole-R	256	true
+R404	SRR36347633	2017	abdominal fluid	Shanghai	non-resistant	4	false
+R166	SRR36347632	2021	urine	Shanghai	mdr	256	true
+R354	SRR36347631	2023	abdominal fluid	Shanghai	non-resistant	1	false
+R154	SRR36347630	2024	urine	Shanghai	azole-R	256	true
+R500	SRR36347629	2024	blood	Anhui	non-resistant	2	false
+R328	SRR36347628	2022	urine	Shanghai	non-resistant	1	false
+R402	SRR36347627	2017	blood	Shanghai	azole-R	128	false
+R433	SRR36347626	2021	blood	Jiangsu	azole-R	128	false
+R469	SRR36347625	2023	urine	Shanghai	azole-R	256	true
+R204	SRR36347624	2024	urine	Shanghai	mdr	8	false
+R497	SRR36347623	2024	urine	Jiangsu	azole-R	128	false
+R511	SRR36347622	2024	blood	Fujian	non-resistant	1	false
+R412	SRR36347621	2018	blood	Shanghai	azole-R	256	true
+R271	SRR36347620	2020	abscess	Shanghai	non-resistant	2	false
+R265	SRR36347619	2019	urine	Shanghai	non-resistant	2	false
+R398	SRR36347618	2017	abdominal fluid	Shanghai	non-resistant	2	false
+R444	SRR36347617	2022	urine	Shandong	non-resistant	1	false
+R495	SRR36347616	2024	urine	Jiangxi	azole-R	256	true
+R41	SRR32281760	2020	urine	Shanghai	mdr	256	true
+R42	SRR32281759	2020	urine	Shanghai	mdr	256	true
+R21	SRR32281748	2021	blood	Jiangxi	non-resistant	2	false
+R22	SRR32281747	2021	blood	Jiangxi	non-resistant	2	false
+R5	SRR32281746	2021	blood	Jiangxi	non-resistant	2	false
+R7	SRR32281744	2021	lavage fluid	Jiangxi	non-resistant	2	false
+R8	SRR32281743	2021	blood	Jiangxi	non-resistant	1	false
+R17	SRR32281742	2021	blood	Jiangxi	non-resistant	1	false
+R11	SRR32281741	2021	blood	Jiangxi	non-resistant	2	false
+R47	SRR32281739	2019	blood	Shanghai	non-resistant	2	false
+R48	SRR32281738	2019	blood	Shanghai	non-resistant	2	false
+R55	SRR32281735	2020	blood	Shanghai	non-resistant	1	false
+R56	SRR32281734	2021	blood	Shanghai	non-resistant	2	false
+R57	SRR32281733	2021	blood	Anhui	non-resistant	2	false
+R13	SRR32281732	2021	blood	Jiangxi	non-resistant	1	false
+R18	SRR32281731	2021	blood	Jiangxi	non-resistant	2	false
+R12	SRR32281730	2021	puncture fluid	Shandong	non-resistant	1	false
+R43	SRR32281713	2020	urine	Shanghai	mdr	256	true
+R40	SRR32281712	2020	urine	Shanghai	mdr	256	true
+R29	SRR32281702	2020	urine	Shanghai	mdr	256	true
+R31	SRR32281701	2020	urine	Shanghai	mdr	256	true
+R30	SRR32281700	2020	urine	Shanghai	mdr	256	true
+R23	SRR32281699	2020	urine	Shanghai	mdr	256	true
+R24	SRR32281697	2020	urine	Shanghai	mdr	256	true
+R19	SRR32281696	2021	blood	Shandong	non-resistant	1	false
+R9	SRR32281694	2021	bile	Shanghai	non-resistant	1	false
+R10	SRR32281693	2021	shunt fluid	Shanghai	non-resistant	2	false
+R81	SRR32281691	2020	urine	Shanghai	non-resistant	2	false
+R82	SRR32281690	2020	secretion	Shanghai	non-resistant	2	false
+R83	SRR32281689	2020	urine	Shanghai	non-resistant	1	false
+R60	SRR32281686	2019	blood	Shanghai	azole-R	256	true
+R86	SRR32281685	2021	urine	Shanghai	non-resistant	1	false
+R1	SRR32281683	2021	bile	Shanghai	non-resistant	2	false
+R2	SRR32281682	2021	shunt fluid	Shanghai	non-resistant	4	false
+R15	SRR32281681	2021	shunt fluid	Shanghai	non-resistant	2	false
+R16	SRR32281680	2021	blood	Shanghai	non-resistant	4	false
+R46	SRR32281679	2019	abdominal fluid	Shanghai	non-resistant	2	false
+R53	SRR32281678	2020	pleural fluid	Shanghai	non-resistant	1	false
+R6	SRR32281676	2021	catheter	Jiangxi	non-resistant	1	false
+R49	SRR32281674	2019	catheter	Shanghai	non-resistant	1	false
+R52	SRR32281673	2020	catheter	Shanghai	non-resistant	0.25	false
+R3	SRR32281672	2021	abdominal fluid	Shandong	non-resistant	2	false
