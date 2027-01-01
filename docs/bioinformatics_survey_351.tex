@@ -1,0 +1,257 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{booktabs,array,xcolor,titlesec,enumitem}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\ours}[1]{\textcolor{red!75!black}{\textbf{#1}}}
+\newcommand{\ok}[1]{\textcolor{green!45!black}{#1}}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What \emph{Bioinformatics} papers actually contain}\\[0.35em]
+{\large Topics, format, figures and tables --- from 351 papers in fields close to
+\texttt{mycoamr}}\\[0.5em]
+\small Compiled 2027-01-01. Figures in \ours{red} are ours.
+\end{center}
+\section{What was surveyed, and what this can and cannot tell you}
+PubMed was searched for papers in \emph{Bioinformatics} (Oxford) across ten
+topic areas close to this manuscript: antimicrobial and antifungal resistance,
+variant annotation, probabilistic genotyping, ploidy and heterozygosity, variant
+calling, fungal genomics, haplotype phasing, calibration and uncertainty,
+pathogen surveillance, and copy number. That gave \textbf{351 unique papers},
+each confirmed as \emph{Bioinformatics} (Oxford, England) --- not
+\emph{BMC Bioinformatics}, not \emph{Bioinformatics Advances}.
+
+\textbf{259} have full text in PubMed Central and \textbf{222}
+parsed with a usable body; the remaining 37 are publisher-blocked to automated
+clients, as academic.oup.com itself is. Everything here was read through NCBI
+E-utilities. Of the 222: \textbf{112} are Original
+Papers and \textbf{85} Applications Notes, the two types that
+matter for us.
+
+Counts are taken from the article XML, not from recall:
+\textbf{705 figure captions} and
+\textbf{186 table captions} were read and classified.
+
+\textbf{Where this is weak.} Captions were classified by keyword, so a caption
+can land in two kinds at once and the ``uncategorised'' rows are real. Supplementary
+counts come from in-text references such as ``Supplementary Figure S3'', because
+PMC does not serve the supplementary files themselves --- so they are a floor, not
+a total. And 37 papers could not be read at all. Take the numbers as firm evidence
+of what is normal and loose evidence of any single figure.
+\section{The format envelope}
+Median, with the interquartile range in brackets. The \emph{tables}, \emph{supp.\ figures} and \emph{supp.\ tables} rows are computed over the papers that have at least one, so the percentages beneath them carry the rest of the story.
+\begin{center}\begin{tabular}{lccc}
+\toprule
+& Original Paper & Applications Note & ours \\
+& \small$n$=112 & \small$n$=85 & \\
+\midrule
+body words & 6,153\,\tiny{[5,249--6,838]} & 1,470\,\tiny{[1,183--2,042]} & \ours{7,569} \\
+abstract words & 223\,\tiny{[184--246]} & 156\,\tiny{[126--183]} & \ours{279} \\
+figures & 5\,\tiny{[4--6]} & 1\,\tiny{[1--1]} & \ours{4} \\
+tables & 2\,\tiny{[1--3]} & 1\,\tiny{[1--1]} & \ours{0} \\
+references & 37\,\tiny{[29--48]} & 16\,\tiny{[12--24]} & \ours{25} \\
+supp.\ figures & 4\,\tiny{[2--7]} & 2\,\tiny{[2--5]} & \ours{7} \\
+supp.\ tables & 3\,\tiny{[2--4]} & 2\,\tiny{[1--3]} & \ours{12} \\
+\midrule
+range of body words & 1,768--10,699 & 757--3,783 & \ours{--} \\
+carry $\geq$1 table & 55\% & 20\% & \ours{no} \\
+cite supplementary & 62\% & 56\% & \ours{yes} \\
+\bottomrule\end{tabular}\end{center}
+\subsection{Reading this against our draft --- including two things I had
+wrong}
+
+\textbf{Body length: over, but not disqualifying.} Ours is
+\ours{7,569} against a median of 6,153 and an upper quartile of
+6,838. But the range runs to \textbf{10,699}, so 7,569 is in the
+top quartile rather than off the scale. Earlier I called this a desk-return risk
+on the strength of two hand-picked papers; across 112 it is not. Cutting
+to about 6,838 would put us inside the normal band, and that is worth doing,
+but it is housekeeping, not survival.
+
+\textbf{Tables: I was wrong.} I told you zero tables was the clearest outlier in
+the paper, from a sample of nine. Across 112 Original Papers,
+\textbf{only 55\% carry a table at all} --- so
+45\% have none, exactly as we do. Adding one is still
+worth it, for the reason in \S5, but it is an opportunity rather than a defect.
+
+\textbf{Abstract: fine.} \ours{279} against a median of
+223 and a ceiling of
+435. Inside the field. I overstated this too.
+
+\textbf{References: genuinely low.} \ours{25} against a median of
+37 and a lower quartile of 29. This is the one format
+number where we sit outside the normal band, and it is the one a referee reads as
+not having engaged with the literature. \ok{Worth fixing properly.}
+
+\textbf{Supplementary: we are unusually heavy.} \ours{12} supplementary tables
+against a median of 3 among papers that have any, and
+\ours{7} supplementary figures against 4. Nothing is
+wrong with that, but it means a lot of our evidence is where referees weigh it
+least.
+\section{The section skeleton: what to keep}
+Top-level sections across the 112 Original Papers, counted by how many use each. Funding, conflicts and acknowledgements excluded.
+\begin{center}\begin{tabular}{lrl}\toprule Section & Papers & \\\midrule
+Introduction & 112 \small(100\%) & \ok{we have it} \\
+Supplementary Material & 101 \small(90\%) & \ok{we have it} \\
+Materials and methods & 98 \small(88\%) & \ok{we have it} \\
+Results & 95 \small(85\%) & \ok{we have it} \\
+Discussion & 89 \small(79\%) & \ok{we have it} \\
+Conclusion & 37 \small(33\%) & \ok{we have it} \\
+Approach / Algorithm & 8 \small(7\%) &  \\
+Experiments & 4 \small(4\%) &  \\
+Implementation / Availability & 4 \small(4\%) &  \\
+System and methods & 2 \small(2\%) &  \\
+Related work & 2 \small(2\%) &  \\
+Simulation study & 2 \small(2\%) &  \\
+Data & 2 \small(2\%) &  \\
+Result & 2 \small(2\%) &  \\
+\bottomrule\end{tabular}\end{center}
+\textbf{What follows.} Introduction, Materials and methods, Results and
+Discussion are effectively mandatory --- every Original Paper has the first, and
+between 79\% and 88\% have the others. \textbf{Conclusion is not}: only 33\% use
+one. Ours has one, which is fine, but it is the first thing to cut if we need the
+words, and cutting it costs nothing in the reviewer's eyes.
+
+\textbf{Approach / Algorithm} as a separate top-level section appears in only 8
+papers, CAPG among them. So pulling our model out of Methods into its own section
+is permitted and precedented, but it is not what most papers do --- it is a
+deliberate choice to make the estimator read as the contribution, not a
+convention we are violating by leaving it in Methods.
+\subsection{Recurring subsection headings}
+Subsection headings are mostly one-off, so only a few recur. Those used by three or more papers:
+\begin{center}\begin{tabular}{lr}\toprule Subsection & Papers \\\midrule
+Implementation & 8 \\
+Datasets & 8 \\
+Real data & 4 \\
+Performance metrics & 4 \\
+Overview & 4 \\
+Variant calling & 3 \\
+Limitations & 3 \\
+Data preprocessing & 3 \\
+Dataset & 3 \\
+Simulation & 3 \\
+\bottomrule\end{tabular}\end{center}
+\textbf{Worth noting:} a \emph{Limitations} subsection appears in only
+three of these papers. Ours treats limitations at length. That is a real
+difference from the field --- it is honest and defensible, and with two
+registered nulls to report it is probably necessary, but it is unusual and
+should be a deliberate choice rather than an accident.
+\section{What the figures are}
+All 705 figure captions, classified. \emph{Captions} counts
+occurrences; \emph{Papers} counts how many distinct papers use the kind at least
+once --- the second column is what tells you it is a convention rather than one
+author's habit.
+\begin{center}\begin{tabular}{lrrl}\toprule Figure kind & Captions & Papers & ours \\\midrule
+Benchmark against other tools & 216 & 113 & \ok{Fig 4} \\
+Schematic / workflow / architecture & 174 & 125 & \ok{Fig 1} \\
+Other / uncategorised & 148 & 78 &  \\
+Simulation / parameter sweep & 106 & 69 &  \\
+Distribution / histogram & 105 & 73 &  \\
+Heatmap / clustering & 93 & 52 &  \\
+Calibration / concordance / correlation & 62 & 41 & \ok{Figs 2, 3} \\
+Phylogeny / tree & 52 & 30 &  \\
+Case study on real data & 52 & 38 &  \\
+Runtime / memory / scaling & 42 & 34 &  \\
+ROC / precision-recall curve & 39 & 21 &  \\
+Genome browser / locus view & 15 & 14 &  \\
+Screenshot / web interface & 12 & 11 &  \\
+\bottomrule\end{tabular}\end{center}
+\subsection{Our four, against the field}
+\begin{center}\small\begin{tabular}{@{}p{3.1cm}p{5.1cm}p{5.2cm}r@{}}\toprule File & Shows & Kind & Papers \\\midrule
+\texttt{fig6\_architecture} & Software architecture & Schematic / workflow / architecture & 125 \\
+\texttt{fig7\_adjacent} & Spread in the \textit{trans} prior vs a cheap statistic & Calibration / concordance / correlation & 41 \\
+\texttt{fig3\_phase} & Measured \textit{trans} asymptote predicts held-out phase & Calibration / concordance / correlation & 41 \\
+\texttt{fig4\_disagreement} & Hard calls vs the posterior, 73 isolates & Benchmark against other tools & 113 \\
+\bottomrule\end{tabular}\end{center}
+All four sit in kinds the field uses heavily, and the architecture
+schematic is in the single most widely used kind of all (125 papers). The figure
+set is not the problem.
+
+\textbf{What we do not have, in order of how common it is:}
+\begin{itemize}
+\item \textbf{A head-to-head accuracy benchmark} --- 216 captions across 113
+papers, the most-used kind by volume. Our Fig 4 compares our posterior against
+one other caller's hard calls, which is adjacent but not the same thing: the
+field's convention is accuracy against named competing tools on a shared truth
+set. The honest obstacle is that no compared tool emits a zygosity posterior, which
+the supplement already says. Worth stating that plainly in the main text, because
+a referee looking for this figure and not finding it will assume we avoided it.
+\item \textbf{Runtime / memory / scaling} --- 34 papers. We claim ``seconds per
+isolate'' in a heading and never plot it. This is cheap to produce and we already
+have the timings.
+\item \textbf{ROC / precision-recall} --- 21 papers. For a method whose output is
+a posterior probability, having no ROC or PR curve anywhere is conspicuous.
+\item \textbf{Case study on real data} --- 38 papers. We have cohorts but no
+single worked isolate carried end to end.
+\end{itemize}
+\section{What the tables are}
+All 186 table captions, classified.
+\begin{center}\begin{tabular}{lrrl}\toprule Table kind & Captions & Papers & we could \\\midrule
+Other / uncategorised & 55 & 39 &  \\
+Dataset / cohort summary & 46 & 34 & \ok{add} \\
+Tool / feature capability comparison & 44 & 36 & \ok{promote S12} \\
+Gene / variant / marker list & 43 & 31 & \ok{the panel} \\
+Performance metrics & 41 & 28 & \ok{add} \\
+Simulation conditions & 14 & 13 &  \\
+Parameters / settings & 13 & 10 &  \\
+Runtime / resource benchmark & 10 & 9 &  \\
+\bottomrule\end{tabular}\end{center}
+\textbf{The two most common table kinds are both things we already own.}
+
+\emph{Tool / feature capability comparison} (36 papers) is precisely the
+capability matrix sitting in Supplementary S12. It is the most natural main-text
+table we could have, it answers ``how is this different from what exists'',
+and it is already written.
+
+\emph{Dataset / cohort summary} (34 papers) is the other. We run several
+cohorts --- the phase truth set, the 73-isolate disagreement set, the MIC cohort,
+SN95 --- and a reader currently has to assemble that picture from prose. One
+table of cohort, species, $n$, depth, what it was used for, and which
+registration governs it would do a lot of work, and would also make the two
+null results legible at a glance rather than buried.
+
+\emph{Gene / variant / marker list} (31 papers) is the resistance panel, which
+we describe but never tabulate.
+
+\emph{Performance metrics} (28 papers) would collect the numbers currently
+scattered through the Results --- 0.9551 analytic, 0.9668 net, 99.87\% phase
+agreement, 98.9\% caller concordance --- into one place.
+
+Any one of these closes the zero-table gap. The capability matrix is the cheapest,
+because it exists; the cohort table is the most useful to a referee.
+\section{Supplementary norms}
+Among Original Papers, 62\% cite supplementary material at
+all. Those that do cite a median of 4 supplementary
+figures (IQR 2--7, max
+15) and 3 supplementary tables
+(IQR 2--4, max
+12).
+
+We are at \ours{7} figures and \ours{12} tables. The figures are normal; the
+tables are at the very top of the observed range. Nothing forbids it. But the
+practical reading is that we have put an unusual share of our evidence in the
+place reviewers weigh least, and the fix is not to cut the supplement --- it is to
+promote two or three of its strongest items into the main text, where the
+length we free up by trimming prose can house them.
+\section{The short version}
+\begin{itemize}
+\item \textbf{Keep} the section skeleton exactly as it is; it matches the field.
+Conclusion is optional and is the cheapest cut if we need words.
+\item \textbf{Trim} the body from 7,569 toward 6,800. Real, but housekeeping.
+\item \textbf{Add references.} 25 against a median of 37 is the one format number
+genuinely outside the normal band.
+\item \textbf{Add one or two tables} --- the S12 capability matrix and a cohort
+summary. Not because zero is an outlier (it isn't; 45\% have none) but because
+both are already written and both answer questions referees ask.
+\item \textbf{Add a runtime figure and a ROC or PR curve} if anything is added at
+all; both are conventions we are silently missing, and we have the data for both.
+\item \textbf{Say plainly in the main text} why there is no head-to-head tool
+benchmark --- no compared tool emits a zygosity posterior. Leaving that only in the
+supplement invites the worst interpretation.
+\end{itemize}
+\end{document}
