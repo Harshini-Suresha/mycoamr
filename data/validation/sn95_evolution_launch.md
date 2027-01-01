@@ -99,3 +99,46 @@ them that fails this way is re-pushed with the fix, like b2.
 
 Status at this point: b1, b3, b4, b5, b6 RUNNING; b2 queued for re-push
 behind the 5-session cap by a watcher.
+
+**Hardening added 2026-12-31 (generator-level).** `make_push_dirs.py` now
+also embeds the ENA-resolved FASTQ URLs (`fastq_urls.json`, resolved at
+generation time) and replaces runtime resolution with a dict lookup, and
+the summary cell guards a missing `depths.tsv` instead of crashing when
+every isolate fails upstream (b2's secondary error). The calling cells are
+byte-identical to the fixed template; only the resolver cell and the
+depths guard differ. A re-push of b2 from the regenerated `push/b2` was
+attempted the same day and refused on the session cap (5 running), so b2
+remains queued for the watcher/first free slot:
+`kaggle kernels push -p kaggle/sn95_evolution_calling/push/b2`.
+
+## All six batches settled — 2027-01-01 12:44
+
+Every batch reports COMPLETE. Fifty of the 51 registered runs produced a
+VCF and a depth row; **SRR36652820, a parent, is missing.**
+
+Its failure is not the ENA path bug that killed batch 2's first version.
+The corrected URL is live (`HTTP/1.1 200 OK`, 1,163,861,872 bytes), and
+the run's `_1` mate downloaded. The `_2` mate failed six times with an
+empty curl stderr, each attempt abandoning its partial file, because
+`fetch_fastq` deleted the `.part` before every attempt and so never
+resumed. A 1.2 GB mate on a stalled link cannot finish that way.
+
+Retry pushed as `sn95-evolution-call-b7` (batch 7 = SRR36652820 alone),
+with `-C -` resume, `--max-time 7200`, and the partial file kept when
+curl fails and deleted only when the gzip test fails. If the resume also
+fails, the fallback is the SRA route already used for v1.36 batch 1.
+
+Coverage against the registered 30x / 99% gate, on the 50 runs in hand:
+
+| class | n | clearing the gate | below it |
+|---|---|---|---|
+| parents | 3 | 2 (SRR36652816 90.6x, SRR36652821 89.96x) | SRR36652814 15.21x, 696 windows |
+| evolved | 47 | 43 | SRR36652825 6.80x, SRR36652883 5.25x, SRR36652889 9.60x, SRR36652893 18.28x |
+
+SRR36652814's failure is the one the 2026-12-31 amendment registered in
+advance. SRR36652893 is the only new judgement call, and the registered
+rule decides it without discretion: 18.28x is below 30x, so it is out
+despite 1405 of 1427 windows.
+
+That leaves the parent floor at **2 of the required 3**. The endpoint is
+therefore NOT EVALUABLE until b7 lands. Nothing has been scored.
