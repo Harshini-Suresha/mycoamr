@@ -359,3 +359,77 @@ Fig. 2, HARP-RPA Fig. 1 and Pathway-Transformer Fig. 2 are lowercase, the
 last of these setting them at the **bottom** of each panel. There is no
 convention to follow. Ours stay lowercase, which is what the manuscript and
 its captions already use.
+
+# Three close matches, read 2027-01-01
+
+The four papers above were picked from one issue for *format*, and all four are
+Genome Analysis papers about assembly, alignment, annotation scoring or Hi-C.
+None of them does what this paper does. These three were picked for *subject
+and method*, and all three are in *Bioinformatics* itself. Read as full text
+through NCBI E-utilities, because academic.oup.com refuses automated clients.
+
+- **MARDy**, Nash A, Sewell T, Farrer RA, Abdolrasouli A, Shelton JMG,
+  Fisher MC, Rhodes J. Mycology Antifungal Resistance Database.
+  *Bioinformatics* 2018, **Applications Note**, Databases and Ontologies.
+  PMID 29897419, PMC6137992. *The domain twin: antifungal resistance
+  mutations, the same literature this panel is built against.*
+- **CAPG**, comprehensive allopolyploid genotyper. *Bioinformatics* 2023,
+  **Original Paper**, Genetics and Population Analysis. PMID 36367243,
+  PMC9825759. *The method twin: a probabilistic genotype model where ploidy
+  is not two.*
+- **Prediction of antimicrobial resistance based on whole-genome sequencing
+  and machine learning.** *Bioinformatics* 2022, **Original Paper**, Genome
+  Analysis. PMID 34613360, PMC8722762. *The claim twin: it makes the
+  phenotype prediction this paper reports as a registered null.*
+
+(nQuire was a candidate on subject — ploidy estimation from read data — and
+was dropped because it is in *BMC Bioinformatics*, not here.)
+
+## What they measure, against ours
+
+| | MARDy | CAPG | AMR-pred | **ours** |
+|---|---:|---:|---:|---:|
+| article type | App. Note | Original | Original | Original |
+| body words | 891 | **6,018** | **4,873** | **7,569** |
+| abstract words | 146 | 168 | 225 | **266** |
+| figures | 0 | 5 | 4 | 4 |
+| **tables** | 0 | **4** | **12** | **0** |
+| references | — | 36 | 56 | **25** |
+
+Four things fall out of that table, and none of them is about science:
+
+1. **Body length.** Both Original Papers land at 4,873–6,018 words. Ours is
+   7,569 — between 26% and 55% longer than either. This is the gating problem.
+2. **Tables.** Both have them; one has twelve. Ours has none.
+3. **References.** 36 and 56 against our 25. We are under-cited for the venue.
+4. **Figures are fine** at four; no change needed.
+
+## Their skeletons
+
+```
+CAPG:      1 Introduction · 2 Approach · 3 Materials and methods
+           · 4 Experimental results · 5 Discussion
+AMR-pred:  1 Introduction · 2 Materials and methods · 3 Results
+           · 4 Discussion · 5 Conclusion
+ours:      1 Introduction · 2 Materials and methods · 3 Results
+           · 4 Discussion · 5 Conclusion
+```
+
+Our skeleton is already AMR-pred's, exactly. So the structure is not the
+problem and does not need changing.
+
+CAPG's is worth noting for one reason: it inserts **2 Approach** — the model,
+stated before the methods that implement it — which is where the guidelines'
+unused "Algorithm" slot actually survives in practice. We state our model
+inside Materials and methods (2.1 The annotation model, 2.2 Probabilistic
+zygosity). Either is publishable here; CAPG is evidence that pulling the model
+out as its own numbered section is accepted, if we ever want the estimator to
+read as the contribution rather than as setup.
+
+## The section to submit to
+
+CAPG is the closest methodological match in the set, and it is in **Genetics
+and Population Analysis**, not Genome Analysis. A ploidy-aware genotype
+posterior was classified there rather than with the assembly and annotation
+papers. That is worth weighing against the Genome Analysis assumption the
+earlier sample was drawn from, because the handling editor follows the section.
