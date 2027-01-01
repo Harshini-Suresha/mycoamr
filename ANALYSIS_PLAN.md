@@ -9076,3 +9076,60 @@ azole MICs, 0 runs as of 2027-01-01) and `PRJNA1427196` (12 lab-evolved
 *C. albicans*, 0 runs, and below criterion 5 regardless). Release of either
 triggers criteria 1–4; neither release nor any result changes the floors
 above. The script reports release state only. **It never scores.**
+
+### v1.55 amendment — the registered copy-number definition cannot be computed, and would be the wrong one
+
+*Plan SHA-256 immediately before this line was added:* `4406bc9252cab692`
+
+*Registered 2027-01-01 while batches 1-5 were RUNNING and before any VCF
+was retrieved or any call inspected. No calling output for this cohort
+existed on disk when this was written; the predictor is still entirely
+unobserved, which is the only window in which this change is legitimate.*
+
+**What v1.55 registered.** "*ERG11* copy number from per-contig depth in
+the call outputs (median ERG11-contig depth / genome-wide median depth
+× 2, rounded); CN=2 eligibility window [1.5, 2.5]."
+
+**It cannot be computed from what the batches emit.** The Keighley-template
+pipeline pipes `samtools depth -a` through one awk pass that keeps only
+(i) 10 kb windows with at least 80% of bases at >=10x, written as a BED,
+and (ii) a single genome-wide `MEANDEPTH` to stderr, recorded in the
+depths row. Per-base depth is discarded by design — the notebook says so,
+to avoid saving a ~14-million-line file — and no per-contig figure is
+written at any point. There is no contig depth in the outputs to divide.
+
+**It would also be the wrong granularity.** The amplification mechanism at
+issue in this species is *tandem ERG11 duplication* (Nature Communications
+2023, already cited here), which is a gene-level event on a multi-megabase
+contig. A contig-mean dilutes a few extra copies of one gene to nothing, so
+even with per-contig depth retained the registered statistic could not see
+the thing the CN stratum exists to control for. This is a defect in the
+definition, not only in the plumbing.
+
+**Replacement, fixed here.** *ERG11* copy number is
+
+    CN = 2 x (median FORMAT/DP over ERG11 called sites in <run>.csq.vcf.gz)
+             / (genome-wide MEANDEPTH for <run> from its depths row)
+
+rounded for reporting, with the CN=2 eligibility window **[1.5, 2.5]
+unchanged**. `bcftools mpileup` is run with `-a AD,DP`, so DP is present at
+every call.
+
+**Known biases in the replacement, stated now rather than found later.**
+(i) DP is read from post-filter records (`QUAL>=30 && FORMAT/DP>=10`), so
+depth at surviving sites is floored at 10 and CN is biased upward in
+shallow isolates; an isolate whose genome-wide MEANDEPTH is below roughly
+20x therefore cannot produce a trustworthy CN and is excluded from the
+CN-stratified primary, counted as excluded. (ii) CN is defined only for
+isolates with at least one *ERG11* call; isolates with none are non-carriers
+and fall outside the carrier analysis regardless, so this adds no selection
+beyond carrier status itself. (iii) The median over called sites is taken,
+not the mean, so one miscalled high-depth position cannot move a stratum.
+
+**Everything else is unchanged.** The eligibility window, the >=8 buffered
+and >=8 unbuffered stratum floor, the fit-all-passing-strata rule, the
+Tobit design with ceiling censoring, the OLS triptych, the three-condition
+decision rule, the >=30-carrier NOT EVALUABLE threshold, and the clonality
+sensitivity all stand exactly as v1.55 and the standing registration fix
+them. This amendment changes one measurement definition and nothing else,
+and it does not move a floor in either direction.
