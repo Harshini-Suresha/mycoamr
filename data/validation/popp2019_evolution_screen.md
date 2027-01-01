@@ -94,3 +94,31 @@ conclusion: no public cohort combines retained heterozygosity at a
 resistance locus with per-isolate MIC variance at stratum size, and the
 named triggers (`PRJNA1452242`, the two inaccessible supplements) remain
 the route, alongside the prospective design.
+
+## Trigger recheck and second route-1 search, 2027-01-01 (later the same day)
+
+Asked directly whether a deposited evolution cohort exists that this
+project has not seen.
+
+| accession | runs in ENA today |
+|---|---:|
+| `PRJNA1452242` | 0 |
+| `PRJNA1427196` | 0 |
+
+Both still embargoed. A further literature search for evolved-clone WGS
+with per-clone MIC returned one cohort not named in the earlier sweeps --
+Nature Communications 2023, tandem *ERG11* duplications in an expanding
+*C. tropicalis* population -- and it is already cited in `ANALYSIS_PLAN.md`
+and `references.bib`. Its zygosity observation covers five isolates
+(3 heterozygous, 2 homozygous), far below stratum size, and they are
+clinical rather than evolved.
+
+Everything else returned was a cohort already screened and rejected, on
+grounds already recorded: population rather than single-colony sequencing,
+no per-clone MIC, or no deposit.
+
+**Route 1 is therefore closed for public data.** What the route needs is an
+evolution experiment run with per-lineage MIC and single-colony sequencing,
+which is bench work this project does not do. It is registered as the
+prospective design, not attempted here, and the manuscript claims nothing
+that depends on it.
