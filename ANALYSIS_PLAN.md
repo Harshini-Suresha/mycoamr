@@ -9492,3 +9492,85 @@ EVALUABLE.
 **Not known, and this is what makes the section registrable: no LOH call at
 the *ERG11* window exists for any isolate in any arm.** The outcome is wholly
 unobserved. MICs are fully seen, as in v1.24, and play no part in this test.
+
+### v1.58 amendment — three verification findings, and the design changes they force
+
+*Plan SHA-256 immediately before this line was added:* `6368225a7f1090ec`
+
+Registered before any CHIF-NET isolate outside the 48 was called. All three
+findings below come from the **existing 130-run atlas and the published
+genotype table**, never from an arm's outcome, which remains unobserved.
+
+#### 1. The binary LOH outcome is too rare. Replaced.
+
+At the *ERG11* window — `NC_032093.1:140000-150000`, the gene at 148,115 to
+149,701, and `NC_032093.1` confirmed as **chromosome 5** from the GFF's own
+`chromosome=5` attribute — the window is called in LOH in **6 of 130 atlas
+runs, 4.6%**. A 4.6% baseline cannot support the registered +0.10 difference
+at any *n* this cohort can supply.
+
+**The outcome becomes continuous:** for isolate *i*,
+
+  `d_i` = (homozygous fraction at the *ERG11* window) − (that isolate's mean
+  homozygous fraction over all its assessed windows)
+
+counting only windows with >= 10 polymorphic sites. Across 128 atlas runs the
+raw window fraction has SD 0.3757; `d` has **SD 0.2914**, cutting variance to
+60%. The within-isolate subtraction also removes each isolate's own LOH
+burden, which is the main thing clade drives.
+
+Recorded because it is a prior, not an outcome of this test: mean `d` over the
+atlas is **+0.1054**, so the *ERG11* neighbourhood is already more homozygous
+than the genome average in runs that are mostly non-carriers. The arms share
+that baseline, which is why the test is a **between-arm comparison of `d`**
+and never `d` against zero.
+
+Condition 3 of v1.58 becomes **a difference in mean `d` of >= 0.15** between
+arms A and C. Power at SD 0.2914: MDE 0.258 at n=20 per arm, 0.231 at n=25.
+
+#### 2. Carriage is nearly collinear with clade. Disclosed, not fixed.
+
+| | arm A | arm B | arm C |
+|---|---:|---:|---:|
+| Clade 1-R + 1-R-α + 1-R-β | **39 (81%)** | 1 | 4 |
+| all other clades | 9 | 217 | 100 |
+
+**81% of arm A is one expanded resistant lineage.** Clades holding both A and
+C isolates contain only A=28 and C=23 between them, across six strata, and
+Clade 1-R alone is 21 against 4.
+
+This cannot be fully repaired in this cohort and the registration says so
+rather than implying otherwise. Consequences, all fixed now:
+
+- The **unstratified A − C contrast stays the primary** and is well powered
+  (48 against 104), but it is **confounded with lineage** and is reported with
+  that word attached.
+- The **within-clade stratified contrast is a registered co-report, expected
+  to be underpowered.** If unstratified passes and within-clade does not, the
+  registered reading is **"lineage and carriage cannot be separated in this
+  cohort"** — not support. That reading is fixed here, before the numbers.
+- Arm B does not rescue this, since arm B is also almost absent from Clade
+  1-R. Its job remains separating resistance from mere carriage, not
+  separating carriage from lineage.
+
+#### 3. The shape test is promoted to co-primary, because it is the only part
+that lineage cannot easily explain
+
+A lineage-wide difference in LOH is broad. Selection to lose a wild-type copy
+at one gene is **centred on that gene** and decays over roughly the measured
+100 kb tract length. So the distance profile discriminates where the level
+comparison cannot.
+
+Co-primary, with A − C in 10 kb bins to 500 kb either side of *ERG11*:
+support requires the A − C gap to be **largest in the bin containing *ERG11***
+and to fall to at most half its peak by 250 kb. A profile that is flat across
+500 kb is a chromosome-scale or lineage difference and is registered **now**
+as not support, whatever the level contrast does.
+
+#### What does not change
+
+Arms and their definitions, the 248 isolates called, the seed, the clonality
+rule, the `chr5_cn` != 2 exclusion, the four-condition structure, and
+condition 4 on A − B. Floors are unchanged for the unstratified primary; the
+within-clade co-report is exempt from the 20-isolate floor because it is
+registered in advance as probably underpowered and is reported as such.
