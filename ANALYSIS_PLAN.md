@@ -9330,3 +9330,57 @@ clinical collections under-sample it.
 
 It would **not** license: any claim that P(no wild-type copy) predicts MIC, nor
 any change to `DEFAULT_P_TRANS_UNRESOLVED`.
+
+### v1.57 amendment — a closely related test already exists and it is null
+
+*Plan SHA-256 immediately before this line was added:* `76e61d6db7fd9ce7`
+
+Registered the same day as v1.57 and before any v1.57 computation, on finding
+prior work that v1.57 as written did not acknowledge. A registration that
+ignores a near-neighbour null would misrepresent the prior, so it is recorded
+here rather than left for a referee to find.
+
+`atlas_negative_controls_A10k_stratified_gc_matched_v2.json`, section
+`panel_enrichment`, already asked whether the 14-gene resistance panel is
+enriched for LOH against covariate-matched non-panel windows, over 130 runs,
+19 panel windows and 10,000 permutations:
+
+| quantity | value |
+|---|---:|
+| panel LOH rate | 0.1244 |
+| non-panel LOH rate | 0.1060 |
+| observed rate delta | +0.0183 |
+| null mean rate delta | +0.0217 |
+| *P* | **0.5396** (Holm 1.0) |
+
+**Flatly null, and the observed delta sits below the null mean.**
+
+### Why v1.57 is still a different question, and why the prior is now lower
+
+The atlas test is **unconditional**: it asks whether panel windows are in LOH
+more often across all runs, most of which carry no resistance mutation at all.
+The buffering hypothesis predicts selection only **where a resistance mutation
+is present** — there is nothing to buffer, and so nothing to select on, at a
+wild-type ERG11. v1.57 conditions on carriage, which is the comparison the
+hypothesis actually makes. The two are not the same test and the null above
+does not settle v1.57.
+
+That said, the dilution argument cuts both ways and the honest arithmetic is
+unfavourable. If carriers are a tenth of the atlas runs and carriers were
+homozygous at the panel locus 87.5% of the time against a 10.6% background,
+the unconditional panel rate would be near 0.18 against 0.106, a delta of
+roughly +0.077 — four times the +0.018 observed. The quantities are not
+identical, since the atlas scores a 10 kb window as in LOH or not while v1.57
+scores one variant site as homozygous or not, and the carrier fraction of the
+atlas is not known. But the comparison is not reassuring and it is recorded
+because it is not reassuring.
+
+**No threshold, floor or decision rule in v1.57 is changed by this
+amendment.** What changes is the stated expectation: v1.57 is now registered
+as a test whose most likely outcome, on this evidence, is its registered null
+branch. It is still worth running, because the conditional comparison has
+never been made and a substantive null is worth more here than no answer. It
+is no longer reasonable to describe it as probably positive, and the earlier
+feasibility note in
+`data/validation/zygosity_selection_test_proposal.md` §4, which cited a
+2.4-fold gap, must be read together with this section.
