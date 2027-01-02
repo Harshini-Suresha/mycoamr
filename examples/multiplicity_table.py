@@ -36,6 +36,11 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.58 supersedes v1.57's primary. One estimand, A - C, with A - B as a
+    # required fourth condition rather than a second test: it can only veto
+    # support, never create it. Its own family; correction internal.
+    ("v1.58", "LOH at ERG11 by carriage class",
+     "own family; one contrast, four conditions all required"),
     # v1.57 tests one thing: whether resistance loci are homozygous in excess
     # of each isolate's own matched-locus background. Its own family. One
     # estimand, one permutation test, three conditions all required, so the

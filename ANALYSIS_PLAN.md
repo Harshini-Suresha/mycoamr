@@ -9384,3 +9384,111 @@ is no longer reasonable to describe it as probably positive, and the earlier
 feasibility note in
 `data/validation/zygosity_selection_test_proposal.md` §4, which cited a
 2.4-fold gap, must be read together with this section.
+
+## LOH at ERG11 by carriage class, v1.58 — supersedes v1.57's primary
+
+*Plan SHA-256 immediately before this line was added:* `a92310756b338f5c`
+
+**Registered 2027-01-02, before any LOH value at ERG11 was computed for any
+CHIF-NET isolate in any arm.** v1.57 is withdrawn as the primary design and
+survives only as the covariate-matched sensitivity described at its §5. The
+reason for replacing it is in the v1.57 amendment: comparing a resistance
+locus against *other loci* requires covariate matching to carry the whole
+argument, and the atlas already returned a flat null on that comparison.
+
+### The design change
+
+Compare the **same genomic position across isolates that differ in carriage**,
+rather than different positions within an isolate. At one position, GC
+content, mappability, repeat content, recombination rate and gene density are
+identical by construction. Nothing has to be matched because nothing differs.
+
+Gong's Table S1 reports the *ERG11* genotype of all 370 CHIF-NET isolates and
+`data/gong2023/gong2023_manifest.tsv` carries a run accession for every one,
+so three arms are available:
+
+| arm | *n* | buffering predicts |
+|---|---:|---|
+| A. functional *ERG11* substitution | 48 | selection to lose the wild-type copy |
+| B. substitution without functional support | 218 | **nothing** — carriage but no resistance |
+| C. *ERG11* wild-type | 104 | nothing |
+
+**Arm B is the point of this design.** It carries a variant at the same gene
+and is not resistant, so it separates "selection because the variant confers
+resistance" from "anything whatever about carrying a substitution at *ERG11*".
+v1.57 had no such control and could not have made that distinction.
+
+### Predictions, stated before the data
+
+- Buffering true: LOH at *ERG11* in **A > B ≈ C**.
+- All three equal: the registered null. No selection for loss of the
+  wild-type copy.
+- **A ≈ B > C**: not support. Something about substitution-bearing lineages,
+  not about resistance, and it is reported that way.
+
+### Cohort and arms actually called
+
+All 48 of arm A (already called under v1.24), all 104 of arm C, and a seeded
+random **96** of arm B (seed 20270102, drawn before any call). 248 isolates.
+Arm B is sampled rather than taken whole only because of compute; the sample
+is fixed in advance and is not re-drawn.
+
+### Outcome
+
+Whether the 10 kb window containing *ERG11* is in LOH, by the atlas criterion
+and the atlas pipeline's own parameters (`kaggle/loh_atlas_a/loh_atlas.ipynb`:
+window 10,000 bp, MIN_DEPTH 10, MIN_FRACTION 0.8, MIN_QUAL 30, MIN_VAR_DP 10,
+MIN_RUN_COVERAGE 0.90), so the numbers are commensurable with the 130-run
+atlas already built. The outcome is measured from surrounding heterozygous
+sites and does **not** use the resistance variant's own allele fraction, so it
+is defined identically in all three arms.
+
+### Primary estimand and rule
+
+P(*ERG11* window in LOH | arm A) − P(*ERG11* window in LOH | arm C).
+
+All three required:
+
+1. Two-sided permutation *P* < 0.05, arm labels permuted, 10,000 draws,
+   seed 20270102, clusters as the resampling unit.
+2. Cluster-bootstrap 95% CI on the difference excluding zero.
+3. Difference >= **+0.10**.
+
+And, because arm B exists and is the reason this design is worth running, a
+fourth condition for the result to be called support for buffering:
+
+4. A − B is itself positive with a 95% CI excluding zero. If A − C passes but
+   A − B does not, the finding is reported as **carriage-associated, not
+   resistance-associated**, which is not support for the hypothesis.
+
+### Secondary, registered now: the shape
+
+LOH probability in 10 kb bins by distance from *ERG11*, to 500 kb either side,
+per arm. Selection centred on the variant should raise arm A near zero
+distance and decay to the others within roughly the measured LOH tract length
+of 100 kb. A uniform elevation flat across 500 kb is a chromosome-scale
+difference, not local selection, and is reported as such rather than as
+support.
+
+### Held fixed from v1.57
+
+Aneuploidy: `chr5_cn` != 2 excluded from the primary, *ERG11* being on
+chromosome 5 in *C. albicans*, with those isolates as a sensitivity.
+Clonality: single-linkage at 10 SNPs, one isolate per cluster in the primary.
+Floors: >= 20 declustered diploid isolates in each of arms A and C, else NOT
+EVALUABLE.
+
+### What was known at registration. Stated, not hidden.
+
+- The atlas `panel_enrichment` null, *P* = 0.5396.
+- The 42/48 saturation of allele fractions at the resistance locus.
+- All 370 fluconazole MICs and all *ERG11* genotypes, from Table S1; the arm
+  sizes above were counted from the manifest before writing this section.
+- A follow-up CHIF-NET *C. tropicalis* paper reporting 104/104 heterozygous
+  isolates without LOH against 6/7 homozygous isolates with it. A different
+  species and a cohort whose reads are embargoed, but it is prior expectation
+  in the direction of arm A and is disclosed for that reason.
+
+**Not known, and this is what makes the section registrable: no LOH call at
+the *ERG11* window exists for any isolate in any arm.** The outcome is wholly
+unobserved. MICs are fully seen, as in v1.24, and play no part in this test.
