@@ -9133,3 +9133,86 @@ decision rule, the >=30-carrier NOT EVALUABLE threshold, and the clonality
 sensitivity all stand exactly as v1.55 and the standing registration fix
 them. This amendment changes one measurement definition and nothing else,
 and it does not move a floor in either direction.
+
+## ONT het calling: the aggregation rule for extending phase to ONT-only isolates, v1.56 — POST HOC
+
+*Plan SHA-256 immediately before this line was added:* `7b680783fbe0b53e`
+
+**This rule is post hoc and is labelled so. It was written on 2027-01-02,
+after the eight benchmark results were on screen.** What was visible when it
+was written: six of eight samples clear F1 >= 0.90 (0.9304, 0.9296, 0.9253,
+0.9253, 0.9192, 0.9156) and two do not (0.8904, 0.8634); precision across all
+eight runs between 0.913 and 0.953; both failures are recall failures. A
+reader should discount this section accordingly, and the discount is the
+reason the section says what it says rather than picking the bar that passes.
+
+### Why an F1 bar cannot be the rule, whatever number it is set to
+
+`UNLOCK_F1 = 0.90` (`kaggle/make_ont_het_calling_benchmark_kernel.py:65`) is a
+per-sample verdict and was never an aggregation rule. Setting one now by
+choosing between "all eight must pass" (fails) and "a majority must pass"
+(passes) would be choosing the answer.
+
+There is a stronger objection, and it is the paper's own. The benchmark scores
+ONT het calls **against Illumina het calls**, so it measures ONT on the
+population Illumina can already call. The extension applies ONT to the pairs
+**short reads cannot resolve** — by `docs/LONGREAD_VALIDATION_PLAN.md`,
+"exactly the population the 0.5 asymptote and the step-model extrapolation
+serve". Validating on the resolvable population and applying to the
+unresolvable one is precisely the error this paper already documented and
+reported as a failed registered endpoint: trans is 0.2959 on resolved pairs
+and 0.3808 on the pairs the reads cannot link, a +0.0813 gap reproduced at
++0.0785 and +0.0810 on two further genomes. Any F1 number, however high, is
+measured on the wrong population to license this extension by itself.
+
+### The rule
+
+The extension of the phase measurement to the 40 ONT-only isolates is
+permitted only if **all three** conditions hold. They are in increasing order
+of what is currently unknown.
+
+1. **Per-isolate screening gate, unchanged.** An isolate's ONT calls may enter
+   only if its benchmark F1 >= 0.90. This remains what it always was: a filter
+   on which isolates are usable, not the decision to extend. On present
+   results this admits six of eight and excludes SAMN17317142 and
+   SAMN53807988.
+
+2. **Precision floor on every benchmarked sample: min precision >= 0.90.**
+   Not symmetric with recall, and the asymmetry is the point. A false-positive
+   het site is phased and contributes a spurious pair, which biases the trans
+   fraction. A false negative removes a pair, which costs power and widens the
+   interval but does not move the estimate, provided the loss is independent
+   of phase. Bias is not recoverable downstream; variance is, and is reported.
+   This condition is met at present (minimum 0.913) and that was visible when
+   it was written, which is why it is not sufficient on its own.
+
+3. **Population-transfer check. This is the condition that decides it, and its
+   outcome is not known.** Stratify the benchmark sites by how well short
+   reads link them — the same linkage strata the trans measurement already
+   uses, directly resolved / transitively resolved / unresolved. Compute ONT
+   F1 within each stratum. The extension is refused if ONT F1 in the
+   **short-read-unresolved stratum** falls more than 0.05 below its overall
+   F1 on the same sample, in more than one of the admitted isolates. 0.05 is
+   half the margin between the 0.90 gate and a perfect call, fixed here before
+   the stratified numbers exist.
+
+   This has not been computed. It requires re-running the benchmark with
+   per-site linkage strata carried through, and it may fail. If ONT degrades
+   on exactly the pairs the extension targets, the extension is worthless and
+   the honest outcome is to say so.
+
+### What the extension may claim if all three hold
+
+The trans fraction on short-read-unresolved pairs, **with the ONT error rate
+carried explicitly into the interval**, never as a point estimate treated as
+exact. It does not license changing `DEFAULT_P_TRANS_UNRESOLVED`, which stays
+0.5 for the directional reason already recorded: understating trans understates
+P(no wild-type copy) and so misses resistance, the worse clinical error.
+
+### What would falsify the extension
+
+Condition 3 failing in more than one admitted isolate. Or the ONT-derived
+trans fraction on unresolved pairs disagreeing with the assembly-derived
+0.3808 by more than the two intervals' overlap allows, on the isolates where
+both can be computed — in which case the two orthogonal measurements of the
+same population disagree and neither should be trusted until that is resolved.

@@ -36,6 +36,16 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.56 is a gating rule for whether the phase measurement may extend to
+    # the ONT-only isolates, written post hoc and labelled so in the plan. It
+    # registers one comparison that can yield a reported verdict: ONT F1
+    # within the short-read-unresolved stratum against ONT F1 overall, on the
+    # same sample, refused if the drop exceeds 0.05 in more than one admitted
+    # isolate. Its own family: a single stratified contrast whose only
+    # function is to veto an extension, never to create a positive finding,
+    # so it adds no multiplicity to any reported endpoint.
+    ("v1.56", "ONT het calling transfer to short-read-unresolved pairs",
+     "own family; one stratified contrast, veto-only"),
     # v1.38 scales v1.24's dosage question to the Fan 2023 global cohort. Its
     # own family: one pre-specified nested model comparison requiring all three
     # of Freedman-Lane p, bootstrap CI and delta-AIC, so the correction is
