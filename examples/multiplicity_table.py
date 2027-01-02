@@ -36,6 +36,14 @@ NON_TEST_HEADINGS = {
 _VERSION_KEY = re.compile(r"v\d+\.\d+")
 
 FAMILY_RULES: tuple[tuple[str, str, str], ...] = (
+    # v1.57 tests one thing: whether resistance loci are homozygous in excess
+    # of each isolate's own matched-locus background. Its own family. One
+    # estimand, one permutation test, three conditions all required, so the
+    # correction is internal to the section. The same-chromosome and
+    # genome-wide control universes are not two tests: the first is the
+    # registered primary and the second a sensitivity reported beside it.
+    ("v1.57", "Excess homozygosity at resistance loci",
+     "own family; one permutation test, three conditions all required"),
     # v1.56 is a gating rule for whether the phase measurement may extend to
     # the ONT-only isolates, written post hoc and labelled so in the plan. It
     # registers one comparison that can yield a reported verdict: ONT F1

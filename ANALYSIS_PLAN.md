@@ -9216,3 +9216,117 @@ trans fraction on unresolved pairs disagreeing with the assembly-derived
 0.3808 by more than the two intervals' overlap allows, on the isolates where
 both can be computed — in which case the two orthogonal measurements of the
 same population disagree and neither should be trusted until that is resolved.
+
+## Excess homozygosity at resistance loci: selection on zygosity, v1.57
+
+*Plan SHA-256 immediately before this line was added:* `111e21610d191836`
+
+**Registered 2027-01-02, before any control locus was extracted, before any
+matched set was built, and before any statistic was computed.** The only
+numbers seen at the time of writing are those already in the repository: the
+42/48 saturation of `gong_allele_dosage.md` and the SN95 genome-wide LOH
+burden near 0.357. Neither is an input to this test. Rationale and the
+feasibility argument are in `data/validation/zygosity_selection_test_proposal.md`.
+
+### Question
+
+If a heterozygous resistance mutation is buffered by its wild-type homologue,
+there is selection under drug pressure to lose that homologue. Resistance loci
+should then be homozygous **in excess of what each isolate's own local LOH
+background predicts**. If buffering carries no consequence, a resistance locus
+should go homozygous at its neighbourhood's background rate.
+
+This tests selection on zygosity. It does **not** test whether P(no wild-type
+copy) predicts MIC; that question needs the `null_arms_solution.md` §D cohort
+and remains unanswered.
+
+### Cohort
+
+CHIF-NET `PRJNA689765`, the 48 carrier isolates already called under v1.24.
+No new sequencing. Control loci are obtained by re-processing the same reads.
+
+### Estimand
+
+Per isolate *i*: `y_i` = 1 if the resistance locus is homozygous, else 0;
+`p_i` = the proportion of that isolate's matched control loci that are
+homozygous. The estimand is **mean(`y_i`) − mean(`p_i`)**, the excess
+homozygosity at resistance loci over the isolate's own matched background.
+
+### Definitions fixed here
+
+- **Resistance locus.** The variant at `call_used` in
+  `gong_allele_dosage.json`, already defined per isolate by v1.24. One
+  observation per isolate; no new choice is made about multi-carriers.
+- **Homozygous.** Allele fraction >= **0.95**, matching the project's existing
+  P(no wild-type copy) convention. **Sensitivity at 0.98**, both pre-stated.
+- **Control loci.** Sites polymorphic in the species, so they are capable of
+  being heterozygous in this isolate — a monomorphic position is not a
+  control. Panel loci are excluded from the control universe.
+- **Matching.** On the four covariates the atlas protocol already uses: GC
+  content, unique-20-mer mappability fraction, repeat overlap, distance to
+  nearest repeat; plus local depth, since depth drives calling. Tolerances:
+  GC within 0.05, mappability within 0.05, repeat overlap exact on the
+  zero/non-zero split, repeat distance within the same tercile as the atlas
+  protocol (edges 16,234 and 54,039 bp), depth within 0.5x to 2x of the
+  resistance locus depth.
+- **Primary control universe: same chromosome as the resistance locus.** This
+  is the conservative choice and is deliberate. Chromosome identity is the
+  largest confounder available, and if LOH on that chromosome is itself under
+  selection because it carries the resistance gene, same-chromosome controls
+  absorb part of the signal and bias the test **toward the null**.
+  **Sensitivity: genome-wide matched controls.** If the two disagree, the
+  chromosome-level effect is itself the finding and is reported as such,
+  not resolved by choosing the more favourable one.
+- **Aneuploidy.** Isolates with `chr5_cn` != 2 are **excluded from the
+  primary**, because at three copies an allele fraction of 1/3 or 2/3 makes
+  "homozygous" ambiguous. They are analysed as a registered sensitivity.
+  `chr5_cn` is already recorded per isolate.
+- **Clonality.** Single-linkage clustering at a 10-SNP distance, the same rule
+  and implementation as `examples/score_v155_lancet2026.py`. The primary uses
+  **one isolate per cluster**, the one with the highest mean depth. All
+  isolates together are a registered sensitivity.
+
+### Floors, all required, else NOT EVALUABLE
+
+- >= **20** declustered carrier isolates with `chr5_cn` == 2;
+- >= **30** matched control loci per isolate;
+- resistance locus and control loci each at >= **20x** depth.
+
+A cohort failing any floor returns NOT EVALUABLE and no estimate is reported,
+as in v1.24. The floors are not moved afterwards.
+
+### Inference
+
+Permutation, 10,000 draws, seed 20270102. Under the null the resistance locus
+behaves like one of its matched controls, so each draw replaces each isolate's
+resistance locus with one of that isolate's matched control loci chosen at
+random and recomputes the statistic. Clusters, not isolates, are the
+resampling unit. The 95% interval is a cluster bootstrap at 10,000 resamples.
+
+### Decision rule — all three required
+
+1. Two-sided permutation *P* < 0.05. **Two-sided, although the hypothesis is
+   directional**, because the directional version is the weaker test and this
+   result would carry the paper's central claim.
+2. Cluster-bootstrap 95% CI on mean(`y_i`) − mean(`p_i`) excluding zero.
+3. Point difference >= **+0.10**. A smaller excess is not worth the claim even
+   if it is detectable.
+
+### What falsifies it
+
+A difference at or below zero, or a CI containing zero, or an excess below
++0.10. Any of these is reported as the registered null branch: resistance loci
+go homozygous at their background rate, which is evidence against selection for
+loss of the wild-type copy, and it is a **substantive** null rather than the
+uninformative kind v1.18 and v1.24 returned, because the design is powered by
+construction — every isolate supplies its own matched background, so there is
+no stratum that resampling can empty.
+
+### What a positive result would and would not license
+
+It would license: the wild-type copy is lost faster than chance at resistance
+loci, so the buffered state is selected against and is transient, which is why
+clinical collections under-sample it.
+
+It would **not** license: any claim that P(no wild-type copy) predicts MIC, nor
+any change to `DEFAULT_P_TRANS_UNRESOLVED`.
